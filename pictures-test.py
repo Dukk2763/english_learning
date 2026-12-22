@@ -24,7 +24,7 @@ with sync_playwright() as pw:
  assert page.locator('.picWord').count()>=1
  page.fill('#picSearch','')
  fit()
- assert page.locator('.picTopic').count()==120
+ assert page.locator('.picTopic').count()==300
  page.fill('#picSearch','qua tao')
  page.fill('#picSearch','apple')
  page.locator('.picWord').first.locator('.remember').click()
@@ -41,10 +41,16 @@ with sync_playwright() as pw:
  ev('picAnswer(picRun.order[0][0]);picNext()')
  assert ev('picErrors().length')==0
  ev('''async()=>{
- if(pictureTranslations.length!==1200)throw Error('translations')
+ if(pictureTranslations.length!==3000)throw Error('translations')
  await Promise.all(pictureArt.map(async src=>{const img=new Image();img.src=src;await img.decode()}))
- if(new Set(picWords.map(w=>w.en.toLowerCase())).size!==1200)throw Error('duplicates')
- for(let t=0;t<120;t++){
+ if(new Set(picWords.map(w=>w.en.toLowerCase())).size!==3000)throw Error('duplicates')
+ if(picCourses.map(c=>c.length).join()!=='50,50,100,100')throw Error('course counts')
+ if(picNextTopic(109)!==120||picNextTopic(119)!==210||picNextTopic(209)!=null)throw Error('navigation')
+ // Keep the bulk scoring loop independent of browser navigation throttling.
+ const originalVisit=visit, originalScroll=Element.prototype.scrollIntoView
+ visit=()=>{}
+ Element.prototype.scrollIntoView=()=>{}
+ for(let t=0;t<300;t++){
  if(new Set(picTopics[t].words.map(w=>pictureArt[w.id])).size!==10)throw Error('duplicate images '+t)
  for(let m=0;m<4;m++){
  picStart(t,m)
@@ -59,12 +65,20 @@ with sync_playwright() as pw:
  if(picProgress.best[t+'-'+m]!==10)throw Error('score')
  }
  }
+ visit=originalVisit
+ Element.prototype.scrollIntoView=originalScroll
  }''')
- page.goto('http://localhost:4388/tu-vung-tranh/120')
- assert ev('Object.keys(picProgress.best).length')==480
+ for course,first in [('toeic',121),('ielts',211)]:
+  page.goto('http://localhost:4388/tu-vung-tranh/'+course,timeout=90000)
+  assert page.locator('.picTopic').count()==100
+  page.locator('.picTopic').nth(9).click()
+  page.get_by_text('Chủ đề tiếp theo',exact=False).last.click()
+  assert page.url.endswith('/'+str(first))
+  assert page.locator('.picWord').count()==10
+ assert ev('Object.keys(picProgress.best).length')==1200
  for w in (360,768,1152):
   page.set_viewport_size({'width':w,'height':810})
-  for cmd in ['picHome()','picTopic(29)','picStart(29,1)','picStart(1,3)','zeroHome()','show(4)']:
+  for cmd in ['picHome()','picTopic(29)','picTopic(120)','picTopic(210)','picTopic(299)','picStart(29,1)','picStart(1,3)','zeroHome()','show(4)']:
    ev(cmd)
    fit()
  print('Pictures OK',errors)

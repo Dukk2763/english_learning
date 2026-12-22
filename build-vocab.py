@@ -120,7 +120,9 @@ for g,row in enumerate(data[1::2]):
   assert en.lower() in ex.lower(),(en,ex)
   w=dict(icon=icon,en=en,vi=vi,ipa=' '.join(ipa(k) for k in en.split()),example=ex,translation=tr,title=title,t=30+g,i=j,id=len(items))
   items.append(w);extra.append(w)
-assert len(set(w['en'].lower() for w in items))==len(items)==1200
+from exam_vocab import append_cards
+append_cards(items,extra,ipa,custom)
+assert len(set(w['en'].lower() for w in items))==len(items)==3000
 z=zipfile.ZipFile('twemoji-art.zip')
 files={x.split('/')[-1][:-4]:x for x in z.namelist() if '/svg/' in x and x.endswith('.svg')}
 pics=[]

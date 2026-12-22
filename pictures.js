@@ -343,7 +343,10 @@ for(const w of extraWords){
 const picWords=picTopics.flatMap(t=>t.words)
 const picLevels=['Mất gốc','Cơ bản','TOEIC','IELTS']
 const picPaths=['mat-goc','co-ban','toeic','ielts','nen-tang']
-const picLevel=t=>t>=110?3:t>=100?2:t<15||t>=30&&t<65?0:1
+const picLevel=t=>t>=210?3:t>=120?2:t>=110?3:t>=100?2:t<15||t>=30&&t<65?0:1
+const picCourses=picLevels.map((_,level)=>picTopics.map((_,t)=>t).filter(t=>picLevel(t)===level))
+const picNumber=t=>picCourses[picLevel(t)].indexOf(t)+1
+const picNextTopic=t=>picCourses[picLevel(t)][picNumber(t)]
 const picIn=(t,f)=>f===4?t<100:f<0||picLevel(t)===f
 const picFilterForCourse=c=>[4,2,3][c]??-1
 const picModes=['Nhìn hình chọn từ','Nghe chọn hình','Điền từ vào câu','Nghe và viết']
@@ -388,7 +391,7 @@ function picSearchFor(query,f){
   if(!words.length)return []
   if(s&&!norm(t.title).includes(s))return words.map(w=>picCard(w,true))
   const score=picModes.filter((_,m)=>picProgress.best[i+'-'+m]>=8).length
-  return [`<button class="card picTopic" onclick="picTopic(${i})"><div style="background:${picTags[i%6]}">${words.slice(0,3).map(w=>picImg(w.id)).join('')}</div><section><small>${picLevels[picLevel(i)]} · Chủ đề ${i+1}</small><h3>${t.title}</h3><small>${picCount(i)}/10 đã nhớ · ${score}/4 bài đạt</small></section></button>`]
+  return [`<button class="card picTopic" onclick="picTopic(${i})"><div style="background:${picTags[i%6]}">${words.slice(0,3).map(w=>picImg(w.id)).join('')}</div><section><small>${picLevels[picLevel(i)]} · Chủ đề ${picNumber(i)}</small><h3>${t.title}</h3><small>${picCount(i)}/10 đã nhớ · ${score}/4 bài đạt</small></section></button>`]
  })
  el('picResults').innerHTML='<div class="picGrid">'+(matches.join('')||'<p>Chưa tìm thấy. Thử từ ngắn hơn hoặc chọn Tất cả.</p>')+'</div>'
 }
@@ -442,13 +445,13 @@ function picRemember(id,b){
  if(el('rememberCount'))el('rememberCount').textContent=picCount(picWords[id].t)
 }
 function picTopic(t){
- const topic=picTopics[t],errors=picErrors(t).length
+ const next=picNextTopic(t),topic=picTopics[t],errors=picErrors(t).length
  picShell('/'+(t+1),topic.title,`<p>${picLevels[picLevel(t)]} · <span id="rememberCount">${picCount(t)}</span>/10 từ đã nhớ · Mỗi bài đạt khi đúng từ 8/10.</p>
  <div class="filters">${picModes.map((name,m)=>`<button onclick="picStart(${t},${m})">${name} ${picProgress.best[t+'-'+m]!=null?'· '+picProgress.best[t+'-'+m]+'/10':''}</button>`).join('')}${errors?`<button onclick="picReview(${t})">Ôn lỗi · ${errors}</button>`:''}</div>
  <details class="panel"><summary>Cách đọc IPA giọng Mỹ</summary><p>Hai dấu / / bao quanh cách đọc. Dấu ˈ đứng trước âm tiết nhấn chính, ˌ trước âm tiết nhấn phụ. Trong /bəˈnænə/, nhấn phần /næ/ và đọc hai âm /ə/ thật nhẹ. Ký hiệu /r/ ở đây chỉ âm r kiểu Mỹ. Mở “Cách phát âm” trên từng thẻ, nghe chậm rồi nhắc lại ở tốc độ thường.</p>${link('Thử phân biệt 10 cặp âm','zeroTools(2)')}</details>
  <div class="picGrid">${topic.words.map(w=>picCard(w)).join('')}</div>
  <div class="filters">${picModes.map((name,m)=>`<button onclick="picStart(${t},${m})">${name}</button>`).join('')}</div>
- ${t<119&&picLevel(t+1)===picLevel(t)?link('Chủ đề tiếp theo · '+picTopics[t+1].title,'picTopic('+(t+1)+')'):''}`,'picHome('+picLevel(t)+')','Chủ đề '+picLevels[picLevel(t)])
+ ${next!=null?link('Chủ đề tiếp theo · '+picTopics[next].title,'picTopic('+next+')'):''}`,'picHome('+picLevel(t)+')','Chủ đề '+picLevels[picLevel(t)])
 }
 let picRun
 function picStart(t,m){
@@ -461,12 +464,25 @@ function picReview(t){
  picRun={t,order:mix(order),pos:0,wrong:[],retry:true}
  picQuestion()
 }
+// Avoid offering near-synonyms together when the clue alone cannot distinguish them.
+const picSynonyms=[
+ ['solve','tackle','handle'],['dramatically','sharply','considerably','significantly'],
+ ['rarely','seldom'],['usually','normally','generally','often','frequently'],
+ ['substantial','significant','major','dramatic'],['moreover','furthermore','in addition'],
+ ['however','nevertheless'],['rise steadily','go up','go up slightly','soar'],
+ ['important','essential','crucial','critical','necessary','fundamental']
+]
+function picDistractors(w,topic){
+ const similar=picSynonyms.find(group=>group.includes(w.en))
+ const pool=topic.words.filter(x=>x!==w&&x.vi!==w.vi&&!similar?.includes(x.en))
+ return mix(pool).slice(0,3)
+}
 function picQuestion(){
  const r=picRun,[id,m]=r.order[r.pos],w=picWords[id],topic=picTopics[w.t]
  r.lock=false
- const opts=mix([w,...mix(topic.words.filter(x=>x!==w)).slice(0,3)])
+ const opts=mix([w,...picDistractors(w,topic)])
  const audio=`<div class="filters"><button class="active" onclick="picListen(${id})">▶ Nghe từ</button><button onclick="picListen(${id},'en',.7)">▶ Nghe chậm</button></div>`
- const clue=[picImg(id)+(w.t>=30?'<p>'+w.vi+'</p>':''),'',picImg(id)+'<h3 lang="en">'+w.example.replace(new RegExp(w.en,'i'),'____')+'</h3><small>Gợi ý · '+w.vi+'</small>',''][m]
+ const clue=[picImg(id)+(w.t>=30?'<p>'+w.vi+'</p>':''),'',picImg(id)+'<h3 lang="en">'+w.example.replace(new RegExp('\\b'+w.en+'\\b','i'),'____')+'</h3><small>Gợi ý · '+w.vi+'</small>',''][m]
  const options=m===3?`<form onsubmit="event.preventDefault();picAnswer(el('picTyped').value)"><input id="picTyped" required maxlength="80" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Gõ từ tiếng Anh bạn nghe được…" aria-label="Chính tả"><div class="filters"><button class="active">Kiểm tra</button><button type="button" onclick="picAnswer('')">Chưa nhớ</button></div></form>`:
  '<div class="picOptions">'+opts.map((o,k)=>`<button class="item" data-pic="${o.id}" onclick="picAnswer(${o.id})"><b>${letters[k]}.</b>${m===1?'<span>'+picImg(o.id,o.vi)+(w.t>=30?'<small>'+o.vi+'</small>':'')+'</span>':o.en}</button>`).join('')+'</div>'
  picShell(r.retry?'/on-loi':'/'+(w.t+1)+'/'+picSkills[m],picModes[m],`<div class="quiz"><small>${topic.title} · Câu ${r.pos+1}/${r.order.length}</small>${track(4*r.pos/r.order.length)}

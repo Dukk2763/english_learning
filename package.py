@@ -6,8 +6,8 @@ files += ['audio/'+f+'.mp3' for f in json.loads(Path('jobs.json').read_text('utf
 files += ['photos/'+str(i)+'.jpg' for i in range(12)]
 files += sorted(p.as_posix() for p in Path('audio').glob('p-*-*.mp3'))
 files += ['audio/basic-'+str(i)+'.mp3' for i in range(219)]
-files += [f'audio/pic-{i}-{field}.mp3' for i in range(1200) for field in ('en','example')]
-assert len(files)==2824
+files += [f'audio/pic-{i}-{field}.mp3' for i in range(3000) for field in ('en','example')]
+assert len(files)==6424
 assert all(Path(x).is_file() for x in files)
 with ZipFile('Lingo.zip','w',ZIP_DEFLATED) as z:
  for f in files:z.write(f)

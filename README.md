@@ -5,7 +5,7 @@
 ## Học từ bằng tranh
 
 - [Mất gốc và cơ bản](http://localhost:4388/tu-vung-tranh/nen-tang) có 100 chủ đề, mỗi chủ đề 10 từ hoặc cụm từ.
-- [TOEIC](http://localhost:4388/tu-vung-tranh/toeic) và [IELTS](http://localhost:4388/tu-vung-tranh/ielts) mỗi phần có 100 mục.
+- [TOEIC](http://localhost:4388/tu-vung-tranh/toeic) và [IELTS](http://localhost:4388/tu-vung-tranh/ielts) mỗi khóa có 100 chủ đề, gồm 1.000 từ và cụm từ.
 - Bốn bài luyện trên mỗi chủ đề dùng lại 10 mục theo bốn cách. Một số hình chỉ gợi nghĩa. Các câu ví dụ mở rộng được biên soạn theo mẫu.
 - Điểm và từ đã nhớ được lưu trong trình duyệt. Âm thanh tổng hợp dùng giọng Mỹ, có thể có khác biệt với IPA.
 
@@ -14,6 +14,8 @@
 Các đề là bài luyện tự biên soạn. AI là tùy chọn, cần khóa Gemini riêng. Dùng Setup-AI.cmd trên Windows hoặc đặt GEMINI_API_KEY trong .env. Không chia sẻ tệp .env. Khi bấm gửi chấm, bài viết hoặc âm thanh sẽ gửi đến Google. Kiểm tra giá và chính sách dữ liệu của Google trước khi dùng.
 
 ## Kiểm tra và dữ liệu
+
+Các chủ đề mở rộng nằm trong `toeic.txt` và `ielts.txt`. Chạy `python build-vocab.py` để tạo lại dữ liệu với `exam_vocab.py`. Giữ nguyên thứ tự các dòng để bảo toàn mã thẻ và tiến độ.
 
 Chạy `node test.cjs` và `node ai-test.cjs`. Để kiểm tra trên giao diện, khởi động máy chủ, cài Playwright cho Python và Chrome rồi chạy `python pictures-test.py`. Không cần dựng lại dữ liệu để sử dụng ứng dụng.
 
