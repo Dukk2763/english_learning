@@ -1,0 +1,16 @@
+﻿$ErrorActionPreference='Stop'
+Add-Type -AssemblyName System.Speech
+$tts=New-Object System.Speech.Synthesis.SpeechSynthesizer
+$tts.SelectVoice('Microsoft Zira Desktop')
+$tts.Rate=-1
+$words=Get-Content -Raw -Encoding utf8 picture-data.json | ConvertFrom-Json
+foreach($word in $words){
+ foreach($field in 'en','example'){
+  $tts.SetOutputToWaveFile("$PWD\audio\pic-$($word.id)-$field.wav")
+    $line=$word.$field
+  if($word.en -eq 'resume'){$line=$line.Replace('resume','résumé')}
+  $tts.Speak($line)
+  $tts.SetOutputToNull()
+ }
+}
+$tts.Dispose()

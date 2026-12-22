@@ -1,0 +1,30 @@
+const http = require('node:http')
+const fs = require('node:fs')
+const path = require('node:path')
+const grading=require('./grading.cjs')
+const types = {js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',jpg:'image/jpeg',mp3:'audio/mpeg'}
+const publicFile = /^\/(?:pictures\.js|picture-art\.js|picture-extra\.js|basics\.js|ai\.js|learner\.js|app\.js|art\.js|bank\.js|data\.js|library\.js|exam\.(?:js|css)|audio\/[\w-]+\.mp3|photos\/\d+\.jpg)$/
+http.createServer((req,res)=>{
+ const url=req.url.split('?')[0]
+ res.setHeader('Cache-Control','no-cache')
+ if(url==='/api/grade')return grading.handle(req,res)
+ if(!publicFile.test(url)){
+  if(url!='/index.html' && !/^\/[a-z0-9/-]*$/i.test(url))return res.writeHead(404).end()
+  const html=fs.readFileSync(path.join(__dirname,'index.html'),'utf8').replace('<html lang="vi">','<html lang="vi"><base href="/">')
+  return res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'}).end(html)
+ }
+ const file=path.join(__dirname,url.slice(1))
+ const stat=fs.statSync(file,{throwIfNoEntry:false})
+ if(!stat)return res.writeHead(404).end()
+ const range=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range||'')
+ const start=range?Number(range[1]):0,end=Math.min(range?.[2]?Number(range[2]):stat.size-1,stat.size-1)
+ if(start>end)return res.writeHead(416,{'Content-Range':'bytes */'+stat.size}).end()
+ res.setHeader('Content-Type',types[path.extname(file).slice(1)])
+ res.setHeader('Content-Length',end-start+1)
+ res.setHeader('Accept-Ranges','bytes')
+ if(range)res.setHeader('Content-Range','bytes '+start+'-'+end+'/'+stat.size)
+ res.writeHead(range?206:200)
+ const stream=fs.createReadStream(file,{start,end})
+ res.on('close',()=>stream.destroy())
+ stream.on('error',()=>res.destroy()).pipe(res)
+}).listen(4388,'127.0.0.1',()=>console.log('Lingo http://localhost:4388'))

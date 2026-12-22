@@ -1,0 +1,72 @@
+from pathlib import Path
+import sys
+sys.path.insert(0,'.test-tools')
+from playwright.sync_api import sync_playwright
+with sync_playwright() as pw:
+ b=pw.chromium.launch(channel="chrome",headless=True,args=["--use-fake-device-for-media-stream","--use-fake-ui-for-media-stream"])
+ page=b.new_page(viewport={"width":390,"height":844})
+ page.set_default_timeout(30000)
+ errors=[]
+ page.on("pageerror",lambda ex: errors.append(str(ex)))
+ page.on("dialog",lambda d:d.accept())
+ page.goto('http://localhost:4388/')
+ ev=page.evaluate
+ print(errors)
+ def fit():
+  assert ev('document.documentElement.scrollWidth<=innerWidth'),ev('[document.documentElement.scrollWidth,document.body.innerText.slice(0,80)]')
+ fit()
+
+
+
+ ev('show(4)')
+ page.fill('#search','qua tao')
+ page.locator('#results .item').first.click()
+ assert page.locator('.picWord').count()>=1
+ page.fill('#picSearch','')
+ fit()
+ assert page.locator('.picTopic').count()==120
+ page.fill('#picSearch','qua tao')
+ page.fill('#picSearch','apple')
+ page.locator('.picWord').first.locator('.remember').click()
+ page.reload()
+ assert ev('picProgress.known[0]')
+ page.locator('.picTopic').first.click()
+ page.locator('.picWord .filters button').first.click()
+ page.wait_for_function('zeroAudio.currentTime>0')
+ fit()
+ ev('picStart(0,0)')
+ page.locator('[data-pic]').first.wait_for()
+ ev('picAnswer((picRun.order[0][0]+1)%10)')
+ ev('picHome();picReview()')
+ ev('picAnswer(picRun.order[0][0]);picNext()')
+ assert ev('picErrors().length')==0
+ ev('''async()=>{
+ if(pictureTranslations.length!==1200)throw Error('translations')
+ await Promise.all(pictureArt.map(async src=>{const img=new Image();img.src=src;await img.decode()}))
+ if(new Set(picWords.map(w=>w.en.toLowerCase())).size!==1200)throw Error('duplicates')
+ for(let t=0;t<120;t++){
+ if(new Set(picTopics[t].words.map(w=>pictureArt[w.id])).size!==10)throw Error('duplicate images '+t)
+ for(let m=0;m<4;m++){
+ picStart(t,m)
+ for(let i=0;i<10;i++){
+ const id=picRun.order[i][0],w=picWords[id]
+ if(m===2&&!el('picChoices').parentNode.innerText.includes('____'))throw Error(w.en)
+ if(!w.vi||!w.ipa||!picGuide(w)||!pictureTranslations[id])throw Error(w.en)
+ if(m!==3&&document.querySelectorAll('[data-pic]').length!==4)throw Error('options')
+ picAnswer(m===3?w.en:id)
+ picNext()
+ }
+ if(picProgress.best[t+'-'+m]!==10)throw Error('score')
+ }
+ }
+ }''')
+ page.goto('http://localhost:4388/tu-vung-tranh/120')
+ assert ev('Object.keys(picProgress.best).length')==480
+ for w in (360,768,1152):
+  page.set_viewport_size({'width':w,'height':810})
+  for cmd in ['picHome()','picTopic(29)','picStart(29,1)','picStart(1,3)','zeroHome()','show(4)']:
+   ev(cmd)
+   fit()
+ print('Pictures OK',errors)
+ assert not errors
+ b.close()

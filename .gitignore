@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.audio-tools/
+.test-tools/
+__pycache__/
+*.wav
+*.zip
+*.tgz
+.env*
+!.env.example
+cmu.dict
+picture-data.json
+preview.png
+audio/0-[0-5].mp3
+audio/1-[0-5].mp3

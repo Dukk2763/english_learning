@@ -1,0 +1,180 @@
+Trái cây bốn mùa|fruit
+🍒 cherry anh đào|🍑 peach đào|🥝 kiwi kiwi|🥥 coconut dừa|🫐 blueberry việt quất|🍈 melon dưa lưới|🥑 avocado bơ|🍏 green_apple táo xanh|🍎 fruit trái cây|🍇 grape quả nho
+Bánh và món ăn nhẹ|food
+🥐 croissant bánh sừng bò|🥖 baguette bánh mì dài|🥯 bagel bánh mì vòng|🥨 pretzel bánh xoắn|🧇 waffle bánh quế|🍩 donut bánh vòng|🧁 cupcake bánh cốc|🥧 pie bánh nướng|🍿 popcorn bỏng ngô|🍮 pudding bánh pudding
+Thực phẩm và gia vị|food
+🥩 beef thịt bò|🥓 bacon thịt xông khói|🍖 meat thịt|🍗 fried_chicken gà rán|🌶️ chili ớt|🧈 butter bơ sữa|🥜 peanuts đậu phộng|🥬 lettuce rau diếp|🌰 chestnuts hạt dẻ|🍠 sweet_potatoes khoai lang
+Món ăn thế giới|food
+🍔 hamburger bánh kẹp thịt|🌭 hot_dog bánh mì xúc xích|🌮 taco bánh taco|🌯 burrito bánh cuốn kiểu Mexico|🍝 pasta mì Ý|🍣 sushi sushi|🥟 dumplings bánh há cảo|🍤 fried_shrimp tôm chiên|🍛 curry cà ri|🍲 soup súp
+Đồ uống và vật đựng|food
+💧 water nước|🥤 soda nước ngọt có ga|🧋 bubble_tea trà sữa trân châu|🍋 lemonade nước chanh|🫗 drinking_water nước uống|🧊 cold_water nước lạnh|🍊 orange_juice nước cam|☕ hot_chocolate sô cô la nóng|🍵 green_tea trà xanh|🍼 baby_formula sữa công thức
+Động vật quanh ta|animal
+🐀 rat chuột cống|🐿️ squirrel sóc|🦔 hedgehog nhím nhỏ|🦇 bat dơi|🐌 snail ốc sên|🐛 caterpillar sâu bướm|🪱 worm giun|🕷️ spider nhện|🦗 cricket dế|🦎 lizard thằn lằn
+Thú hoang và bò sát|animal
+🐍 snake rắn|🦏 rhinoceros tê giác|🦛 hippo hà mã|🦍 gorilla khỉ đột|🐆 leopard báo đốm|🐺 wolf sói|🦌 deer hươu|🦬 bison bò rừng|🐪 camel lạc đà|🐨 koala gấu túi
+Vườn chim và thủy cung|animal
+🦜 parrot vẹt|🦢 swan thiên nga|🦩 flamingo hồng hạc|🦚 peacock công|🦃 turkey gà tây|🐓 rooster gà trống|🐥 chick gà con|🦭 seal hải cẩu|🦞 lobster tôm hùm|🦑 squid mực
+Thú cưng|pet
+🐕 puppy cún con|🐈 kitten mèo con|🐩 poodle chó lông xù|🐠 goldfish cá vàng|🦴 bone xương|🐾 paw_print dấu chân thú|🪶 feather lông vũ|🦮 guide_dog chó dẫn đường|🐇 pet thú cưng|🧶 yarn len sợi
+Hoa và cây cối|nature
+🌹 rose hoa hồng|🌻 sunflower hoa hướng dương|🌷 tulip hoa tulip|🌴 palm_tree cây cọ|🌲 pine_tree cây thông|🌱 seedling cây non|🍀 clover cỏ ba lá|🌿 herb cây thảo mộc|🪴 plant cây trồng|💐 bouquet bó hoa
+Cảnh quan ngoài trời|nature
+🏖️ beach bãi biển|🏜️ desert sa mạc|🌲 forest rừng|🏞️ river sông|🌅 lake hồ|🌄 hill đồi|🏔️ peak đỉnh núi|🌾 field cánh đồng|🛣️ road đường bộ|🌃 city thành phố
+Bầu trời và không gian|nature
+🌍 Earth Trái Đất|🪐 planet hành tinh|🌌 galaxy thiên hà|☄️ comet sao chổi|🚀 rocket tên lửa|🛰️ satellite vệ tinh|🌕 full_moon trăng tròn|🌠 shooting_star sao băng|🌅 sunrise bình minh|🌇 sunset hoàng hôn
+Thời điểm trong ngày|time
+🌄 morning buổi sáng|🕛 noon buổi trưa|🌤️ afternoon buổi chiều|🌆 evening buổi tối|🌌 night ban đêm|🌙 midnight nửa đêm|🌅 dawn rạng đông|🌇 dusk chạng vạng|🍳 breakfast bữa sáng|🍽️ dinner bữa tối
+Thời gian và lịch|time2
+⏱️ second giây|⏲️ minute phút|🕐 hour giờ|☀️ day ngày|📅 week tuần|🗓️ month tháng|📆 year năm|🏖️ holiday kỳ nghỉ|🛏️ weekend cuối tuần|🍱 lunch bữa trưa
+Bốn mùa và khí hậu|weather
+🌸 spring mùa xuân|🏖️ summer mùa hè|🍂 autumn mùa thu|⛄ winter mùa đông|💨 wind gió|⛈️ storm bão|🌩️ thunder sấm|☀️ sunshine ánh nắng|🌦️ weather thời tiết|🌡️ temperature nhiệt độ
+Cảm nhận thời tiết|adjday
+☀️ sunny nắng|🌧️ rainy mưa|🌬️ windy nhiều gió|☁️ cloudy nhiều mây|🌫️ foggy nhiều sương mù|❄️ snowy có tuyết|⛈️ stormy có bão|🌤️ warm ấm áp|🧊 cool mát mẻ|🏜️ dry khô ráo
+Gia đình thân thuộc|people
+👨 father bố|👩 mother mẹ|👦 brother anh hoặc em trai|👧 sister chị hoặc em gái|👶 son con trai|👧🏻 daughter con gái|👨‍🦳 uncle chú hoặc bác trai|👩‍🦳 aunt cô hoặc dì|🧒 cousin anh chị em họ|🧑 friend bạn
+Người trong đời sống|people
+👫 parents bố mẹ|👧 children các con|🤵 husband chồng|👰 wife vợ|🧑‍🎓 classmate bạn cùng lớp|🏘️ neighbor hàng xóm|🧑‍💼 colleague đồng nghiệp|🧑‍🤝‍🧑 partner bạn đồng hành|🧑‍🦱 guest khách mời|🧑‍🏫 tutor gia sư
+Việc làm quen thuộc|jobs
+🧑‍🎓 student học sinh|🧑‍⚕️ nurse y tá|🦷 dentist nha sĩ|🚕 driver tài xế|🧑‍🚀 explorer nhà thám hiểm|🧑‍🏭 worker công nhân|🧑‍🔬 scientist nhà khoa học|🧑‍💻 programmer lập trình viên|🧑‍🎤 singer ca sĩ|🧑‍⚖️ judge thẩm phán
+Nghề dịch vụ|jobs
+🥖 baker thợ làm bánh|💇 hairdresser thợ cắt tóc|📸 photographer nhiếp ảnh gia|🎬 actor diễn viên|🎻 musician nhạc sĩ|🕺 dancer vũ công|🖋️ writer nhà văn|💰 cashier thu ngân|🍽️ waiter phục vụ bàn|🏊 lifeguard nhân viên cứu hộ
+Các bộ phận cơ thể|body
+🙂 face khuôn mặt|🗣️ head đầu|💇 hair tóc|👀 eyes đôi mắt|👃🏻 nostril lỗ mũi|💪 arm cánh tay|👍 thumb ngón cái|☝️ finger ngón tay|🦶 toe ngón chân|🫀 heart tim
+Sức khỏe và chăm sóc|health
+💊 medicine thuốc|🌡️ thermometer nhiệt kế|🩹 bandage băng cá nhân|🩺 stethoscope ống nghe|💉 vaccine vắc xin|🩸 blood máu|🩻 X-ray ảnh chụp X-quang|🚑 ambulance xe cứu thương|😷 mask khẩu trang|🩼 crutch nạng
+Cảm giác cơ thể|feel
+😋 hungry đói|🥤 thirsty khát|😫 tired mệt|😵 dizzy chóng mặt|😌 relaxed thư giãn|💪 strong khỏe|🥀 weak yếu|🤢 nauseous buồn nôn|🤕 hurt đau|😁 great tuyệt vời
+Tâm trạng hằng ngày|feel
+😟 worried lo lắng|😬 nervous hồi hộp|🤩 excited hào hứng|😳 embarrassed ngượng ngùng|🥱 bored chán|🥹 proud tự hào|😔 lonely cô đơn|😇 calm bình tĩnh|🤔 curious tò mò|🥰 loved được yêu thương
+Tính cách|person
+😇 kind tốt bụng|😊 friendly thân thiện|🤭 shy nhút nhát|🦸 brave dũng cảm|🧠 smart thông minh|🤡 funny hài hước|🤫 quiet trầm tính|🎁 generous hào phóng|🤝 helpful hay giúp đỡ|🧘 patient kiên nhẫn
+Trang phục thường ngày|wear
+👚 blouse áo kiểu|👔 shirt áo sơ mi|🧥 jacket áo khoác|🥼 uniform đồng phục|👗 skirt chân váy|👖 pants quần dài|🩱 swimsuit đồ bơi|🥿 flat_shoes giày bệt|👡 sandals xăng đan|🥾 hiking_boots giày leo núi
+Mang theo bên mình|bring
+🎒 bag túi|👛 wallet ví tiền|☂️ umbrella ô|💼 briefcase cặp tài liệu|💄 lipstick son môi|🪞 pocket_mirror gương bỏ túi|🧴 lotion kem dưỡng|🧻 tissue khăn giấy|📰 newspaper báo|🔌 charger bộ sạc
+Trang sức và thời trang|wear
+📿 necklace vòng cổ|💎 diamond kim cương|👑 crown vương miện|🎀 ribbon ruy băng|🎩 top_hat mũ chóp cao|⛑️ helmet mũ bảo hộ|🦺 safety_vest áo phản quang|🥽 goggles kính bảo hộ|👠 high_heels giày cao gót|🩴 flip-flops dép xỏ ngón
+Các phòng trong nhà|room
+🛏️ bedroom phòng ngủ|🚿 bathroom phòng tắm|🛋️ living_room phòng khách|🍳 kitchen nhà bếp|🚙 garage nhà để xe|🌷 garden vườn|🍽️ dining_room phòng ăn|📚 study phòng làm việc|🪴 balcony ban công|🏠 basement tầng hầm
+Nội thất và vật dụng|home
+🛋️ couch ghế dài|🛏️ pillow gối|🧣 blanket chăn|🪑 furniture đồ nội thất|🪟 curtain rèm cửa|🖼️ picture bức tranh|🧸 toy đồ chơi|🕯️ candle nến|🪴 flowerpot chậu hoa|🧺 laundry quần áo cần giặt
+Đồ dùng trong nhà|home2
+🌀 fan quạt|🔔 bell chuông|📻 speaker loa|🔌 plug phích cắm|🧯 fire_extinguisher bình chữa cháy|🪝 hook móc treo|📌 pin ghim|🛎️ service_bell chuông gọi|🪜 step bậc thang|🪵 wood gỗ
+Vật đựng và dụng cụ ăn|bring
+🥛 glass cốc thủy tinh|☕ cup tách|🍴 fork nĩa|🍼 bottle chai|🫙 jar lọ|🥫 can lon|🍶 jug bình đựng nước|🥡 container hộp đựng|🥤 straw ống hút|🍱 lunch_box hộp cơm
+Đồ dùng học sinh|bring
+📄 paper giấy|✉️ envelope phong bì|📁 folder bìa hồ sơ|📅 calendar lịch|📋 clipboard bảng kẹp giấy|🔍 magnifying_glass kính lúp|🖌️ brush cọ vẽ|🖋️ fountain_pen bút máy|📕 textbook sách giáo khoa|📙 dictionary từ điển
+Môn học ở trường|subjects
+➕ math toán|🧪 chemistry hóa học|🧬 biology sinh học|🌍 geography địa lý|🏛️ history lịch sử|🎨 art mỹ thuật|🎼 music âm nhạc|📚 literature văn học|🔭 science khoa học|🇺🇸 English tiếng Anh
+Học và thi|school
+📖 lesson bài học|📝 homework bài tập về nhà|📋 test bài kiểm tra|💯 grade điểm số|❓ question câu hỏi|✅ answer câu trả lời|❌ mistake lỗi sai|📑 page trang sách|🔤 alphabet bảng chữ cái|🔢 number con số
+Chào hỏi và phản hồi|say
+👋 hello xin chào|🙋 hi chào bạn|🫡 goodbye tạm biệt|🙏 please làm ơn|💐 thanks cảm ơn|😔 sorry xin lỗi|✅ yes có|❌ no không|👌 okay được rồi|🤗 welcome chào mừng
+Động từ sinh hoạt|routine
+🛏️ wake_up thức dậy|🚿 wash rửa ráy|👕 get_dressed mặc quần áo|🍳 cook nấu ăn|🍽️ eat ăn|🥛 drink uống|😴 sleep ngủ|🛋️ rest nghỉ ngơi|🪥 brush_my_teeth đánh răng|🧹 clean dọn dẹp
+Nấu ăn tại nhà|kitchen
+🔪 cut cắt|🥕 chop thái nhỏ|🍌 peel bóc vỏ|🍳 fry chiên|♨️ boil đun sôi|🍞 bake nướng bằng lò|🔥 grill nướng trên vỉ|🥣 mix trộn|🧂 add thêm|🫗 pour rót
+Học và giao tiếp|ability
+📖 read đọc|👂 listen lắng nghe|🗣️ speak nói|💬 talk trò chuyện|🎤 sing hát|🎨 draw vẽ|🔢 count đếm|🔤 spell đánh vần|🧠 remember ghi nhớ|💡 understand hiểu
+Di chuyển cơ thể|ability
+🦘 jump nhảy|🏊 swim bơi|🚴 ride đạp xe|🧍 stand đứng|🪑 sit ngồi|🧎 kneel quỳ|🛌 lie_down nằm xuống|🤸 stretch vươn người|🕊️ fly bay|⛸️ skate trượt băng
+Thao tác với đồ vật|action
+👐 open mở|🔒 close đóng|🛒 push đẩy|🪢 pull kéo|🏋️ lift nhấc lên|📦 carry mang|🤲 hold cầm|🎁 give tặng|🫳 drop thả xuống|🗑️ throw_away vứt bỏ
+Nét mặt và cử chỉ|ability
+😁 smile mỉm cười|😂 laugh cười lớn|😭 cry khóc|😉 wink nháy mắt|😮‍💨 sigh thở dài|🥱 yawn ngáp|🤗 hug ôm|😘 kiss hôn|👀 look nhìn|👆 point chỉ tay
+Việc nhà|housework
+🧹 sweep quét nhà|🪣 mop lau nhà|🧽 scrub chà rửa|🧺 do_the_laundry giặt đồ|🛏️ make_the_bed dọn giường|🪴 water_the_plants tưới cây|🗑️ take_out_the_trash đổ rác|🍽️ do_the_dishes rửa bát|🛒 shop mua sắm|🧰 repair_things sửa đồ
+Giải trí cuối tuần|hobby
+🎣 fishing câu cá|🏕️ camping cắm trại|🥾 hiking đi bộ đường dài|🚴 cycling đạp xe|🎨 painting vẽ tranh|📸 photography nhiếp ảnh|🌻 gardening làm vườn|🎮 gaming chơi trò chơi điện tử|🧘 yoga yoga|🏃 jogging chạy bộ
+Nhạc cụ và sân khấu|ent
+🎷 saxophone kèn saxophone|🪕 banjo đàn banjo|🪗 accordion đàn xếp|🎼 song bài hát|🎭 play vở kịch|🎪 circus rạp xiếc|🎬 movie phim|🎟️ show buổi biểu diễn|🎻 concert buổi hòa nhạc|🎙️ performance màn biểu diễn
+Ngày vui và lễ hội|party
+🎂 birthday sinh nhật|💒 wedding đám cưới|🎉 party bữa tiệc|🎄 Christmas Giáng sinh|🎃 Halloween lễ Halloween|🎆 fireworks pháo hoa|🎈 balloon bóng bay|🕯️ birthday_candle nến sinh nhật|💌 invitation thiệp mời|🎊 celebration lễ kỷ niệm
+Đồ chơi và trò chơi|game
+🧸 doll búp bê|🎮 video_game trò chơi điện tử|♟️ chess cờ vua|🃏 card lá bài|🪀 yo-yo con quay yo-yo|🎯 target bia ngắm|🔫 water_pistol súng nước|🛹 skateboard ván trượt|🛼 roller_skates giày trượt patin|🛝 slide cầu trượt
+Khi thi đấu|sport
+🏆 trophy cúp|🥇 gold_medal huy chương vàng|🥈 silver_medal huy chương bạc|🥉 bronze_medal huy chương đồng|🏅 medal huy chương|🏁 race cuộc đua|🥅 goal khung thành|⚾ baseball bóng chày|🏈 football bóng bầu dục Mỹ|🎳 bowling trò bowling
+Trên phố|street
+🚏 bus_stop trạm xe buýt|⛽ gas_station trạm xăng|🏪 store cửa hàng|🏣 post_office bưu điện|🏛️ museum bảo tàng|📚 library thư viện|🍽️ restaurant nhà hàng|☕ cafe quán cà phê|🌳 park công viên|🏬 mall trung tâm thương mại
+Ngoài thành phố|street
+🏘️ village làng|🌽 farm nông trại|🛤️ railway đường sắt|🏝️ coast bờ biển|⛲ fountain đài phun nước|🏕️ campsite khu cắm trại|🌉 crossing chỗ băng qua|🚂 track đường ray|🛣️ highway đường cao tốc|🛬 airport sân bay
+Giao thông công cộng|travel
+🚇 subway tàu điện ngầm|🚊 tram xe điện|🚐 minibus xe buýt nhỏ|🚄 express_train tàu tốc hành|⛴️ ferry phà|🚤 speedboat ca nô cao tốc|⛵ sailboat thuyền buồm|🛵 scooter xe tay ga|🚛 lorry xe tải lớn|🚋 streetcar xe điện đường phố
+Đi đường an toàn|street
+🛑 stop_sign biển dừng|🚧 barrier rào chắn|🚸 school_zone khu vực trường học|🅿️ parking_lot bãi đỗ xe|🚓 police_car xe cảnh sát|🚒 fire_engine xe cứu hỏa|🚨 warning cảnh báo|🚥 signal tín hiệu|🚶 pedestrian người đi bộ|🚴 cyclist người đi xe đạp
+Chỉ đường và vị trí|direction
+⬅️ left bên trái|➡️ right bên phải|⬆️ up lên trên|⬇️ down xuống dưới|↗️ northeast đông bắc|↘️ southeast đông nam|↖️ northwest tây bắc|↙️ southwest tây nam|🔙 back trở lại|⏩ forward về phía trước
+Hình học đơn giản|shape
+🔵 circle hình tròn|🟧 square hình vuông|🔷 diamond_shape hình thoi|➕ plus_sign dấu cộng|➖ minus_sign dấu trừ|❎ cross dấu chéo|⭕ ring_shape hình vòng|⭐ star_shape hình ngôi sao|❤️ heart_shape hình trái tim|🔻 red_triangle tam giác đỏ
+Số đếm đầu tiên|numbers
+1️⃣ one một|2️⃣ two hai|3️⃣ three ba|4️⃣ four bốn|5️⃣ five năm|6️⃣ six sáu|7️⃣ seven bảy|8️⃣ eight tám|9️⃣ nine chín|🔟 ten mười
+Đọc giờ tròn|hours
+🕐 one_o'clock một giờ|🕑 two_o'clock hai giờ|🕒 three_o'clock ba giờ|🕓 four_o'clock bốn giờ|🕔 five_o'clock năm giờ|🕕 six_o'clock sáu giờ|🕖 seven_o'clock bảy giờ|🕗 eight_o'clock tám giờ|🕘 nine_o'clock chín giờ|🕙 ten_o'clock mười giờ
+So sánh và miêu tả|adj
+🐘 big to|🐜 small nhỏ|🦒 tall cao|🐢 slow chậm|🐆 fast nhanh|🪶 light nhẹ|🏋️ heavy nặng|💪 powerful mạnh mẽ|🪨 hard cứng|🧸 soft mềm
+Trạng thái và đặc điểm|adj
+🆕 new mới|🏚️ old cũ|🔋 full đầy|🪫 empty trống|🧊 frozen đông lạnh|💦 wet ướt|🪞 shiny sáng bóng|🌑 dark tối|☀️ bright sáng|💔 broken bị hỏng
+Mùi vị món ăn|taste
+🍯 sweet ngọt|🍋 sour chua|🌶️ spicy cay|🧂 salty mặn|☕ bitter đắng|🍎 fresh tươi|🍪 crunchy giòn|🍦 creamy béo ngậy|🥭 ripe chín|😋 delicious ngon
+Đồ điện và tiện ích|device
+📲 smartphone điện thoại thông minh|🖥️ computer máy tính|📀 disc đĩa quang|📠 fax_machine máy fax|📟 pager máy nhắn tin|📡 antenna ăng ten|🎥 video_camera máy quay phim|🕹️ joystick cần điều khiển|📺 screen màn hình|⏰ alarm_clock đồng hồ báo thức
+Internet và tin nhắn|net
+📧 email thư điện tử|💬 message tin nhắn|🖼️ photo ảnh|🎥 video video|🔗 link đường dẫn|🔑 password mật khẩu|📂 file tệp|🌐 website trang web|📞 call cuộc gọi|💻 app ứng dụng
+Động từ công nghệ|tech
+🔍 search tìm kiếm|📥 download tải xuống|📤 upload tải lên|💾 save lưu|🖨️ print in|✂️ copy sao chép|🗑️ delete xóa|📨 send gửi|🔄 update cập nhật|🔌 connect kết nối
+Sách báo và thư từ|read
+✉️ letter thư|📰 news tin tức|📖 story truyện|🗞️ article bài báo|📔 diary nhật ký|📝 note ghi chú|📕 novel tiểu thuyết|📑 chapter chương sách|🗒️ list danh sách|🪧 sign biển hiệu
+Lịch hẹn và kế hoạch|plan
+🛫 flight chuyến bay|🏝️ vacation kỳ nghỉ|🚗 trip chuyến đi|👥 meeting cuộc họp|🎤 interview buổi phỏng vấn|🗓️ appointment cuộc hẹn|🏫 class buổi học|🏕️ picnic buổi dã ngoại|🍽️ dinner_party tiệc tối|🎫 tour chuyến tham quan
+Sửa chữa và vật liệu|material
+🧱 brick gạch|🪵 timber gỗ xây dựng|🔩 metal kim loại|🧴 plastic nhựa|🧶 wool len|🧵 cotton vải bông|🪨 stone đá|🪢 rope dây thừng|📦 cardboard bìa cứng|🥾 leather da thuộc
+Môi trường sống|nature
+🌿 grass cỏ|🌱 seed hạt giống|🌳 branch cành cây|🌾 crop cây trồng|🍂 fallen_leaves lá rụng|🪺 nest tổ chim|🪹 bird_nest tổ chim trống|🪸 coral san hô|🐚 shell vỏ sò|🏝️ sand cát
+Đồ ăn và khẩu phần|portion
+🍕 slice lát|🍰 piece miếng|🍇 bunch chùm|🍞 loaf ổ bánh|🍫 bar thanh|🥛 glass_of_milk ly sữa|🍵 cup_of_tea tách trà|🍚 bowl_of_rice bát cơm|🥣 serving suất ăn|🥪 snack món ăn nhẹ
+Kỳ nghỉ bên biển|beach
+🏊 swimmer người bơi|🏄 surfer người lướt sóng|🛟 life_ring phao cứu sinh|🤿 diving_mask kính lặn|🩱 swimwear đồ bơi|🧴 sunscreen kem chống nắng|🏖️ sandcastle lâu đài cát|🛥️ boat thuyền|🪣 pail xô nhỏ|🩴 slipper dép lê
+Tình yêu và quan hệ|life
+❤️ love tình yêu|🤝 friendship tình bạn|🥰 kindness lòng tốt|🫂 support sự hỗ trợ|🕊️ peace hòa bình|🙏 respect sự tôn trọng|🔐 trust lòng tin|💪 courage lòng can đảm|😊 happiness hạnh phúc|💡 hope hy vọng
+Các việc thường làm|basicverb
+🛒 buy mua|🏷️ sell bán|📚 learn học|🧑‍🏫 teach dạy|🤝 help giúp đỡ|🔎 find tìm thấy|⏳ wait chờ|👜 pack đóng gói|💼 work làm việc|🛠️ build xây dựng
+TOEIC · Tuyển dụng|jobs
+👔 manager quản lý|🧑‍💼 applicant ứng viên|📞 receptionist nhân viên lễ tân|📊 accountant kế toán viên|📋 supervisor giám sát viên|🛠️ technician kỹ thuật viên|🧑‍🎓 intern thực tập sinh|🧑‍⚖️ lawyer luật sư|🏗️ engineer kỹ sư|🖥️ designer nhà thiết kế
+TOEIC · Hồ sơ công việc|doc
+📄 resume bản lý lịch|✉️ cover_letter thư xin việc|📝 application đơn ứng tuyển|📜 certificate chứng chỉ|📊 report báo cáo|📑 contract hợp đồng|📂 portfolio hồ sơ năng lực|🪪 identification giấy tờ tùy thân|🗓️ schedule lịch trình|📋 questionnaire bảng câu hỏi
+TOEIC · Công tác|business
+🛬 arrival giờ đến|🛫 departure giờ khởi hành|🏨 reservation đặt chỗ|🚐 shuttle xe đưa đón|🗺️ itinerary lịch trình chuyến đi|🎫 booking đơn đặt chỗ|🎤 conference hội nghị|🏭 site_visit chuyến thăm cơ sở|🧑‍🏫 workshop buổi tập huấn|🥂 reception tiệc đón tiếp
+TOEIC · Vận chuyển|doc
+📦 shipment lô hàng|🧾 invoice hóa đơn|🏷️ price_tag nhãn giá|🛒 order đơn hàng|📋 inventory danh sách hàng tồn|📍 address địa chỉ|🔢 tracking_number mã theo dõi|🚛 delivery việc giao hàng|✉️ parcel bưu kiện|🗃️ record hồ sơ
+TOEIC · Khu vực công sở|street
+🏢 headquarters trụ sở chính|🛗 elevator thang máy|🚪 entrance lối vào|🚰 water_cooler máy nước uống|🏭 warehouse nhà kho|🍱 cafeteria nhà ăn|💼 office văn phòng|🛋️ lobby sảnh|🪜 staircase cầu thang|🅿️ parking_space chỗ đỗ xe
+TOEIC · Tài chính|finance
+💰 budget ngân sách|🪙 fee phí|💳 payment khoản thanh toán|📈 profit lợi nhuận|📉 loss khoản lỗ|💵 salary tiền lương|🏦 loan khoản vay|🧾 expense khoản chi|💸 refund khoản hoàn tiền|🏷️ discount mức giảm giá
+TOEIC · Trao đổi qua thư|officeverb
+✅ confirm xác nhận|📎 attach đính kèm|📩 receive nhận|📬 reply trả lời|🖋️ approve phê duyệt|❌ cancel hủy|📅 postpone hoãn|🔁 reschedule đổi lịch|📨 submit nộp|🔍 review xem xét
+TOEIC · Người liên hệ|contact
+🤝 client khách hàng dịch vụ|🛍️ customer người mua hàng|🚚 supplier nhà cung cấp|👷 contractor nhà thầu|👔 director giám đốc|🧑‍💻 assistant trợ lý|📞 representative người đại diện|🗣️ presenter người thuyết trình|💼 employer người sử dụng lao động|🪪 employee nhân viên
+TOEIC · Thương mại|doc
+📰 advertisement quảng cáo|📕 catalog danh mục sản phẩm|🏷️ offer đề nghị|📜 warranty bảo hành|💬 complaint khiếu nại|📣 announcement thông báo|📈 forecast dự báo|📄 proposal đề xuất|📊 survey khảo sát|📝 request yêu cầu
+TOEIC · Vận hành|operation
+🛠️ maintenance bảo trì|🔍 inspection kiểm tra|🏗️ construction xây dựng|🔧 installation lắp đặt|🏭 production sản xuất|🧹 cleaning vệ sinh|🎓 training đào tạo|📦 packaging đóng gói|🔒 security an ninh|🚛 transportation vận tải
+IELTS · Khí hậu|issue
+🌡️ climate khí hậu|💨 emissions khí thải|🏜️ drought hạn hán|🌊 flooding ngập lụt|🏭 pollution ô nhiễm|🌳 deforestation nạn phá rừng|🔥 warming sự nóng lên|♻️ recycling tái chế|🗑️ waste chất thải|🧊 melting băng tan
+IELTS · Giáo dục|issue
+🎓 education giáo dục|📚 literacy khả năng đọc viết|🏫 tuition học phí|🏅 scholarship học bổng|💻 online_learning học trực tuyến|📝 assessment đánh giá|📋 curriculum chương trình học|🎒 attendance việc đi học|🧑‍🎓 graduation tốt nghiệp|📖 knowledge kiến thức
+IELTS · Đô thị|issue
+🏙️ urbanization đô thị hóa|🏘️ housing nhà ở|🚗 traffic giao thông|🚦 congestion ùn tắc|🚇 public_transport giao thông công cộng|🌉 infrastructure cơ sở hạ tầng|👥 population dân số|🏗️ development phát triển|🌳 green_space không gian xanh|🚴 cycling_safety an toàn khi đạp xe
+IELTS · Nghiên cứu|research
+🔬 research nghiên cứu|🧪 experiment thí nghiệm|📊 data dữ liệu|📉 analysis phân tích|🧬 sample mẫu|🧾 evidence bằng chứng|💡 hypothesis giả thuyết|📋 method phương pháp|🧮 calculation phép tính|📄 conclusion kết luận
+IELTS · Xu hướng biểu đồ|trend
+📈 increase sự gia tăng|📉 decline sự suy giảm|🏔️ peak_level mức đỉnh|📊 comparison so sánh|🥧 proportion tỷ lệ|💯 percentage phần trăm|⚖️ average mức trung bình|🔄 fluctuation sự dao động|💹 growth tăng trưởng|📏 difference sự khác biệt
+IELTS · Y tế|clinic
+🏥 healthcare chăm sóc sức khỏe|🥦 nutrition dinh dưỡng|🏃 exercise vận động|🛏️ sleep_quality chất lượng giấc ngủ|🧠 mental_health sức khỏe tinh thần|💉 vaccination tiêm chủng|🩺 treatment điều trị|🚑 emergency trường hợp khẩn cấp|🦠 infection nhiễm trùng|😰 stress căng thẳng
+IELTS · Công nghệ|modern
+🤖 automation tự động hóa|🧠 artificial_intelligence trí tuệ nhân tạo|🔐 privacy quyền riêng tư|💡 innovation đổi mới|📱 device thiết bị|🌐 internet mạng internet|📡 communication giao tiếp|🖥️ technology công nghệ|💾 storage lưu trữ|🛰️ satellite_navigation định vị vệ tinh
+IELTS · Nguồn năng lượng|issue
+☀️ solar_power năng lượng mặt trời|🌬️ wind_power năng lượng gió|⛽ fuel nhiên liệu|💡 electricity điện|🔋 energy năng lượng|🛢️ oil dầu mỏ|⛏️ coal than đá|☢️ nuclear_power điện hạt nhân|💧 hydropower thủy điện|🏠 insulation cách nhiệt
+IELTS · Xã hội|issue
+⚖️ equality bình đẳng|💸 poverty nghèo đói|🧳 migration di cư|🌍 globalization toàn cầu hóa|👨‍👩‍👧‍👦 community cộng đồng|🏛️ government chính phủ|🗳️ democracy dân chủ|🫂 cooperation hợp tác|💼 employment việc làm|🎭 culture văn hóa
+IELTS · Kinh tế|issue
+📈 inflation lạm phát|🏦 investment đầu tư|💵 income thu nhập|🌐 trade thương mại|🛒 consumption tiêu dùng|📉 unemployment thất nghiệp|🏭 industry công nghiệp|🌾 agriculture nông nghiệp|🧳 tourism du lịch|💰 wealth của cải

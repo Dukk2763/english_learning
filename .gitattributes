@@ -1,0 +1,5 @@
+*.mp3 binary
+*.jpg binary
+*.js text eol=lf
+*.cjs text eol=lf
+*.py text eol=lf
