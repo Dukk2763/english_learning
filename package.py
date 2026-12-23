@@ -7,7 +7,9 @@ files += ['photos/'+str(i)+'.jpg' for i in range(12)]
 files += sorted(p.as_posix() for p in Path('audio').glob('p-*-*.mp3'))
 files += ['audio/basic-'+str(i)+'.mp3' for i in range(219)]
 files += [f'audio/pic-{i}-{field}.mp3' for i in range(3000) for field in ('en','example')]
-assert len(files)==6424
+files += [f'photos/{10000+i}.jpg' for i in range(3000)]
+files.append('photo-sources.json')
+assert len(files)==9425
 assert all(Path(x).is_file() for x in files)
 with ZipFile('Lingo.zip','w',ZIP_DEFLATED) as z:
  for f in files:z.write(f)

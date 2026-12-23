@@ -123,15 +123,13 @@ for g,row in enumerate(data[1::2]):
 from exam_vocab import append_cards
 append_cards(items,extra,ipa,custom)
 assert len(set(w['en'].lower() for w in items))==len(items)==3000
-z=zipfile.ZipFile('twemoji-art.zip')
-files={x.split('/')[-1][:-4]:x for x in z.namelist() if '/svg/' in x and x.endswith('.svg')}
-pics=[]
+from card_examples import update
+update(items)
 for w in items:
- k='-'.join(f'{ord(x):x}' for x in w['icon'])
- if w['en']=='gray':svg=b'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36"><circle fill="#89909a" cx="18" cy="18" r="18"/></svg>'
- else:svg=z.read(files.get(k) or files[k.replace('-fe0f','')])
- pics.append('data:image/svg+xml;base64,'+base64.b64encode(svg).decode())
-Path('picture-art.js').write_text('const pictureArt='+json.dumps(pics),'utf8')
+ w.pop('icon',None)
+sources=json.loads(Path('photo-sources.json').read_text('utf8'))
+assert len(sources)==3000
+Path('picture-art.js').write_text("const pictureArt=Array.from({length:3000},(_,i)=>'photos/'+(10000+i)+'.jpg')\n"+'const basicExamples='+json.dumps([[w['example'],w['translation']] for w in items[:300]],ensure_ascii=False)+'\nconst photoSources='+json.dumps([r[0] for r in sources]),'utf8')
 Path('picture-data.json').write_text(json.dumps(items,ensure_ascii=False),'utf8')
 Path('picture-extra.js').write_text('const extraWords='+json.dumps(extra,ensure_ascii=False,indent=1),'utf8')
 print(len(items))

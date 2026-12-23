@@ -2,6 +2,9 @@ from pathlib import Path
 import sys
 sys.path.insert(0,'.test-tools')
 from playwright.sync_api import sync_playwright
+import hashlib
+photos=[Path(f'photos/{10000+i}.jpg') for i in range(3000)]
+assert len({hashlib.sha256(p.read_bytes()).digest() for p in photos})==3000
 with sync_playwright() as pw:
  b=pw.chromium.launch(channel="chrome",headless=True,args=["--use-fake-device-for-media-stream","--use-fake-ui-for-media-stream"])
  page=b.new_page(viewport={"width":390,"height":844})
@@ -41,8 +44,9 @@ with sync_playwright() as pw:
  ev('picAnswer(picRun.order[0][0]);picNext()')
  assert ev('picErrors().length')==0
  ev('''async()=>{
+ if(photoSources.length!==3000||new Set(photoSources).size!==3000)throw Error('photo sources')
  if(pictureTranslations.length!==3000)throw Error('translations')
- await Promise.all(pictureArt.map(async src=>{const img=new Image();img.src=src;await img.decode()}))
+ for(let start=0;start<3000;start+=20)await Promise.all(pictureArt.slice(start,start+20).map(async src=>{const img=new Image();img.src=src;await img.decode()}))
  if(new Set(picWords.map(w=>w.en.toLowerCase())).size!==3000)throw Error('duplicates')
  if(picCourses.map(c=>c.length).join()!=='50,50,100,100')throw Error('course counts')
  if(picNextTopic(109)!==120||picNextTopic(119)!==210||picNextTopic(209)!=null)throw Error('navigation')

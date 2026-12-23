@@ -341,6 +341,7 @@ for(const w of extraWords){
  picTopics[w.t].words.push(w)
 }
 const picWords=picTopics.flatMap(t=>t.words)
+basicExamples.forEach(([example],i)=>{picWords[i].example=example})
 const picLevels=['Mất gốc','Cơ bản','TOEIC','IELTS']
 const picPaths=['mat-goc','co-ban','toeic','ielts','nen-tang']
 const picLevel=t=>t>=210?3:t>=120?2:t>=110?3:t>=100?2:t<15||t>=30&&t<65?0:1
@@ -353,13 +354,17 @@ const picModes=['Nhìn hình chọn từ','Nghe chọn hình','Điền từ vào
 const picSkills=['nhin','nghe','dien-tu','viet']
 const picProgress={best:{},errors:{},known:{}}
 try{Object.assign(picProgress,JSON.parse(localStorage.lingoPictures1||'{}'))}catch{}
-const picCredit='<small class="picCredit">Hình minh họa · <a href="https://github.com/twitter/twemoji/tree/v14.0.2" target="_blank" rel="noopener">Twemoji © Twitter và cộng tác viên</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · Âm thanh tổng hợp giọng Mỹ · IPA mở rộng chuyển từ <a href="https://github.com/cmusphinx/cmudict" target="_blank" rel="noopener">CMUdict</a> · Hình cho khái niệm trừu tượng mang tính gợi ý.</small>'
+const picCredit='<small class="picCredit">Ảnh từ <a href="https://www.pexels.com/" target="_blank" rel="noopener">Pexels</a> · Âm thanh tổng hợp giọng Mỹ · IPA mở rộng chuyển từ <a href="https://github.com/cmusphinx/cmudict" target="_blank" rel="noopener">CMUdict</a> · Hình cho khái niệm trừu tượng mang tính gợi ý.</small>'
 const picCount=t=>picTopics[t].words.filter(w=>picProgress.known[w.id]).length
 const picErrors=t=>Object.keys(picProgress.errors).filter(k=>t==null||picWords[Number(k.split('-')[0])].t===t)
 function picSave(){
  try{localStorage.lingoPictures1=JSON.stringify(picProgress)}catch{if(el('picWarn'))el('picWarn').textContent='Không lưu được khi đóng tab.'}
 }
-function picImg(id,alt=''){return `<img src="${pictureArt[id]}" alt="${alt}" width="96" height="96">`}
+function picImg(id,alt=''){
+ const label=id>=840&&id<850?id-839:id>=850&&id<860?(id-849)+':00':''
+ const photo=`<img loading="lazy" decoding="async" src="${pictureArt[id]}" alt="${alt}" width="400" height="320">`
+ return label?`<span class="numericPhoto">${photo}<b>${label}</b></span>`:photo
+}
 const picTags=['#ffeedb','#ddf4e6','#e4efff','#f1e9ff','#fff2c8','#e0f4f4']
 function picJump(f=-1){
  const cards=picWords.filter(w=>picIn(w.t,f))
@@ -436,6 +441,7 @@ function picCard(w,search=false){
  <section><h3 lang="en">${en}</h3><span class="ipa">/${ipa}/</span><p>${vi}</p>${picControls(id)}
  <button class="picSentence" lang="en" onclick="picListen(${id},'example')">▶ ${example}</button><small>${pictureTranslations[id]}</small>
  <details><summary>Cách phát âm</summary>${picGuide(w)}</details>
+ <small><a href="https://www.pexels.com/photo/${photoSources[id]}/" target="_blank" rel="noopener">Nguồn ảnh · Pexels</a></small>
  ${search?link(picTopics[t].title,'picTopic('+t+')'):''}</section></section>`
 }
 function picRemember(id,b){
@@ -531,35 +537,4 @@ function picRoute(key,part){
  if(m>=0)return picStart(t,m)
  picTopic(t)
 }
-const pictureTranslations=`Tôi ăn một quả táo.|Bóc vỏ quả chuối.|Quả cam này ngọt.|Cắt quả chanh.|Rửa nho đi.|Tôi thích quả dâu này.|Hãy chia nhau quả dưa hấu.|Quả dứa đã chín.|Tôi muốn một quả xoài.|Quả lê có màu xanh.
-Thái nhỏ củ cà rốt.|Nướng một củ khoai tây.|Thái lát quả cà chua.|Tôi thích dưa chuột.|Bóc vỏ củ hành tây.|Thêm một ít tỏi.|Chúng tôi trồng ngô.|Hấp bông cải xanh.|Nướng cà tím trên vỉ.|Tôi thấy một cây nấm.
-Chúng ta cần bánh mì.|Tôi ăn cơm hằng ngày.|Luộc một quả trứng.|Thêm chút phô mai.|Chúng tôi làm bánh kếp.|Tôi đã gọi một phần rau trộn.|Bánh mì kẹp của bạn đây.|Chúng tôi chia nhau một chiếc pizza.|Mì còn nóng.|Tôi thích khoai tây chiên.
-Rót sữa ra.|Tôi uống cà phê.|Trà của bạn đã sẵn sàng.|Tôi muốn một ít nước ép.|Thêm mật ong vào trà.|Tôi rất thích sô cô la.|Lấy một chiếc bánh quy đi.|Cắt bánh đi.|Tôi thích kem.|Viên kẹo này ngọt.
-Chó của tôi chạy.|Con mèo đang ngủ.|Con thỏ nhảy.|Tôi nuôi một con chuột hamster.|Bò ăn cỏ.|Con lợn có màu hồng.|Cưỡi ngựa.|Con cừu màu trắng.|Con dê đang đói.|Con gà đẻ trứng.
-Sư tử gầm.|Hổ có sọc.|Con voi to.|Hươu cao cổ rất cao.|Tôi thấy một con ngựa vằn.|Con khỉ leo trèo.|Con gấu màu nâu.|Một con cáo chạy ngang qua.|Gấu trúc ăn tre.|Chuột túi có thể nhảy.
-Cá biết bơi.|Cá heo nhảy lên.|Cá voi rất lớn.|Nhìn con cá mập kìa.|Bạch tuộc có tám xúc tu.|Cua bò ngang.|Con tôm nhỏ.|Rùa có mai.|Cá sấu có răng sắc.|Con ếch màu xanh lá.
-Chim hót.|Vịt biết bơi.|Cú săn mồi vào ban đêm.|Đại bàng bay cao.|Chim cánh cụt bơi.|Một con bướm đậu ở đây.|Ong làm mật.|Kiến rất nhỏ.|Bọ rùa có đốm.|Một con muỗi đã đốt tôi.
-Nhắm một mắt lại.|Chạm vào tai của bạn.|Mũi tôi lạnh.|Mở miệng ra.|Cho tôi xem lưỡi của bạn.|Tôi bị đau răng.|Giơ tay lên.|Bàn chân tôi đau.|Co chân lại.|Não cần nghỉ ngơi.
-Tôi cảm thấy vui.|Anh ấy trông buồn.|Cô ấy đang giận.|Tôi buồn ngủ.|Đứa bé đang sợ.|Tôi ngạc nhiên.|Tôi thấy trong người không khỏe.|Tôi thấy lạnh.|Tôi thấy nóng.|Tôi thấy bối rối.
-Áo phông của tôi màu xanh dương.|Chiếc quần bò này vừa vặn.|Tôi thích váy của bạn.|Mặc áo khoác vào.|Tất của tôi đâu rồi?|Hãy đeo găng tay.|Khăn của tôi rất ấm.|Anh ấy đeo cà vạt.|Chiếc quần đùi này còn mới.|Cô ấy mặc kimono.
-Tôi cần kính của mình.|Nhớ mang theo kính râm.|Tôi đội mũ lưỡi trai.|Chiếc mũ kia đẹp.|Xem đồng hồ của bạn đi.|Chiếc nhẫn làm bằng vàng.|Túi xách của tôi nặng.|Xếp đồ vào ba lô.|Chiếc giày thể thao này sạch.|Chiếc ủng của tôi bị ướt.
-Quả táo màu đỏ.|Bầu trời màu xám.|Mặt trời màu vàng.|Cỏ màu xanh lá.|Bầu trời màu xanh dương.|Túi của tôi màu tím.|Chiếc hộp màu nâu.|Con mèo màu đen.|Tuyết màu trắng.|Bông hoa màu hồng.
-Em bé đang ngủ.|Cậu bé đang đọc.|Cô bé đang cười.|Người đàn ông cao.|Người phụ nữ tốt bụng.|Ông tôi kể chuyện.|Bà tôi hát.|Tôi yêu gia đình mình.|Cặp song sinh trông giống nhau.|Cô dâu đang cười.
-Đóng cửa lại.|Mở cửa sổ ra.|Dọn giường đi.|Mời bạn ngồi.|Ngồi trên ghế dài đi.|Nhìn vào gương.|Thay bóng đèn.|Nhìn đồng hồ kìa.|Tôi đã làm mất chìa khóa.|Cho đầy giỏ đi.
-Dùng một ít xà phòng.|Rửa sạch bàn chải đánh răng.|Mở vòi sen.|Xả nước đầy bồn tắm.|Cọ bồn cầu.|Chúng ta cần giấy vệ sinh.|Dùng một miếng bọt biển ẩm.|Lấy chổi đi.|Đổ đầy xô.|Đổ rác trong thùng đi.
-Tôi cần một cái thìa.|Con dao sắc.|Tôi dùng đũa.|Rửa đĩa của bạn.|Cho đầy bát đi.|Ấm trà nóng.|Chuyền lọ muối giúp tôi.|Cho thêm ít đá.|Chúng tôi đã mua đồ hộp.|Làm nóng chảo rán.
-Mở sách ra.|Mang vở theo.|Gọt bút chì.|Dùng bút mực xanh.|Dùng thước kẻ.|Cái kéo này sắc.|Tôi cần một chiếc kẹp giấy.|Lấy một cây bút sáp màu xanh lá.|Chúng ta cần thêm màu vẽ.|Vẽ một hình tam giác.
-Điện thoại tôi đang reo.|Mở máy tính xách tay ra.|Dùng bàn phím.|Nhấp chuột.|Máy in chậm.|Mang máy ảnh theo.|Tắt tivi đi.|Nghe đài đi.|Đeo tai nghe vào.|Pin sắp hết.
-Ô tô của tôi màu đỏ.|Hãy đi xe buýt.|Tôi đi xe đạp.|Anh ấy đi xe máy.|Gọi taxi đi.|Tàu đến muộn.|Máy bay cất cánh.|Con tàu rất lớn.|Tôi nghe thấy tiếng trực thăng.|Xe tải chở các thùng hàng.
-Nhà chúng tôi nhỏ.|Tôi đi bộ tới trường.|Cô ấy làm việc tại bệnh viện.|Ngân hàng mở cửa sớm.|Chúng tôi đã đặt phòng khách sạn.|Nhà máy sản xuất đồ chơi.|Chúng tôi tham quan một lâu đài.|Nhà thờ đã cũ.|Chúng tôi ngủ trong lều.|Sân vận động kín chỗ.
-Cô ấy là bác sĩ.|Giáo viên của chúng tôi tốt bụng.|Đầu bếp nấu súp.|Người nông dân trồng ngô.|Lính cứu hỏa đội mũ bảo hộ.|Phi công lái máy bay.|Thợ máy sửa ô tô.|Họa sĩ vẽ hoa.|Phi hành gia lơ lửng.|Một cảnh sát giúp chúng tôi.
-Mặt trời sáng chói.|Nhìn mặt trăng kìa.|Tìm một ngôi sao.|Tôi thấy một đám mây.|Tôi nghe thấy tiếng mưa.|Chúng tôi chơi trong tuyết.|Một cầu vồng xuất hiện.|Tôi thấy tia chớp.|Một cơn lốc xoáy đang tới.|Sương mù dày đặc.
-Leo lên cây.|Ngửi bông hoa.|Chiếc lá màu đỏ.|Xương rồng có gai.|Chúng tôi leo núi.|Họ sống trên một hòn đảo.|Đại dương sâu thẳm.|Lửa nóng.|Ngồi lên tảng đá đi.|Núi lửa đang hoạt động.
-Chúng tôi chơi bóng đá.|Tôi chơi bóng rổ.|Họ chơi bóng chuyền.|Chúng tôi chơi quần vợt.|Tôi thích chơi cầu lông.|Chúng tôi chơi bóng bàn.|Tôi xem quyền anh.|Tôi thích bơi lội.|Chúng tôi đi trượt tuyết.|Tôi thích bắn cung.
-Tôi chơi ghi-ta.|Cô ấy chơi piano.|Tôi nghe thấy tiếng vĩ cầm.|Đánh trống đi.|Thổi kèn trumpet đi.|Hãy dùng micro.|Gieo xúc xắc.|Ôm gấu bông của bạn.|Thả diều.|Ghép xong bức hình đi.
-Tôi đi bộ đến trường.|Chúng tôi chạy nhanh.|Tôi thích nhảy múa.|Viết tên bạn ra.|Vẫy tay chào bạn mình đi.|Vỗ tay đi.|Chúng tôi bắt tay nhau.|Ở đây xin hãy nói thầm.|Bụi làm tôi hắt hơi.|Chúng tôi leo đồi.
-Đẩy xe đi.|Xách các túi mua sắm.|Tôi trả bằng tiền mặt.|Dùng thẻ tín dụng.|Tôi tìm thấy một đồng xu.|Hãy giữ biên lai.|Đọc nhãn đi.|Mở hộp ra.|Món quà này dành cho bạn.|Ví tôi trống rỗng.
-Dùng búa đi.|Lấy một chiếc tua vít.|Chuyền cờ lê giúp tôi.|Cái cưa sắc.|Dùng rìu đi.|Trèo lên thang.|Bật đèn pin.|Nam châm này mạnh.|Kiểm tra ổ khóa.|Tôi cần một ít chỉ.
-Xếp đồ vào va li.|Nhìn bản đồ đi.|Dùng la bàn.|Xuất trình vé của bạn.|Mở ô che nắng ở biển.|Chúng tôi chèo xuồng.|Thả neo.|Tòa tháp cao.|Đi qua cầu.|Dừng ở đèn giao thông.`.split('\n').flatMap(row=>row.split('|'))
-
-pictureTranslations.push(...extraWords.map(w=>w.translation))
+const pictureTranslations=basicExamples.map(pair=>pair[1]).concat(extraWords.map(w=>w.translation))

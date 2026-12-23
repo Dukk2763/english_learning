@@ -1,0 +1,143 @@
+apple|I packed an apple in your lunch box.|Mẹ để một quả táo trong hộp cơm của con rồi nhé.
+banana|This banana is too ripe to carry in my bag.|Quả chuối này chín quá, bỏ vào túi mang đi sẽ bị nát.
+orange|Would you like half of my orange?|Bạn ăn nửa quả cam với mình nhé?
+lemon|A squeeze of lemon makes the soup taste fresher.|Vắt chút chanh vào thì súp có vị thanh hơn.
+grapes|Wash the grapes before you put them in the bowl.|Rửa nho trước khi cho vào bát nhé.
+strawberry|She put a strawberry on top of each cupcake.|Cô ấy đặt một quả dâu lên mỗi chiếc bánh nhỏ.
+watermelon|We shared a cold watermelon after football practice.|Tập bóng đá xong chúng tôi chia nhau ăn một quả dưa hấu lạnh.
+pineapple|Have you ever tried grilled pineapple?|Bạn đã ăn dứa nướng bao giờ chưa?
+mango|This mango smells sweet, but it's still hard.|Quả xoài này thơm ngọt nhưng vẫn còn cứng.
+pear|I sliced a pear into my salad.|Tôi thái một quả lê vào món rau trộn.
+egg|Could you crack an egg into this bowl?|Bạn đập một quả trứng vào bát này giúp tôi nhé?
+sandwich|I made a sandwich with the last two slices of bread.|Tôi dùng hai lát bánh mì cuối cùng để làm bánh kẹp.
+coffee|I can't drink coffee after four or I won't sleep.|Sau bốn giờ tôi không uống được cà phê vì sẽ mất ngủ.
+milk|We're almost out of milk. Can you pick some up?|Sắp hết sữa rồi. Bạn mua thêm giúp mình nhé?
+dog|My dog waits by the door when he hears my bike.|Cứ nghe tiếng xe tôi là chú chó ra cửa đợi.
+cat|Our cat loves sleeping on my keyboard.|Mèo nhà tôi thích ngủ trên bàn phím.
+baby|Please speak softly. The baby just fell asleep.|Nói khẽ nhé. Em bé vừa ngủ rồi.
+family|My family gets together every Sunday for lunch.|Gia đình tôi tụ họp ăn trưa vào mỗi Chủ nhật.
+twins|The twins are in different classes this year.|Năm nay hai anh em sinh đôi học khác lớp.
+mouse|My mouse stopped working in the middle of the presentation.|Chuột máy tính của tôi ngừng hoạt động giữa buổi thuyết trình.
+key|I had to go back upstairs for my key.|Tôi phải quay lên lầu lấy chìa khóa.
+door|Could you close the door on your way out?|Lúc ra ngoài bạn đóng cửa giúp mình nhé?
+bank|The bank closes early on Fridays.|Ngân hàng đóng cửa sớm vào thứ Sáu.
+rain|We waited under a tree for the rain to stop.|Chúng tôi trú dưới gốc cây chờ tạnh mưa.
+morning|I take my dog out for a walk every morning.|Sáng nào tôi cũng dắt chó đi dạo.
+night|I heard a strange sound in the middle of the night.|Tôi nghe thấy một âm thanh lạ giữa đêm.
+breakfast|I skipped breakfast because I was late for school.|Tôi bỏ bữa sáng vì trễ học.
+dinner|What are we having for dinner tonight?|Tối nay nhà mình ăn gì?
+dawn|They set off at dawn to avoid the traffic.|Họ khởi hành lúc bình minh để tránh tắc đường.
+holiday|The shops are closed for the holiday.|Các cửa hàng đóng cửa nghỉ lễ.
+lunch|I'd love to join you for lunch tomorrow.|Mai mình rất muốn ăn trưa cùng bạn.
+hair|My hair takes ages to dry in winter.|Mùa đông tóc tôi rất lâu khô.
+eyes|Close your eyes and make a wish.|Nhắm mắt lại rồi ước một điều nhé.
+great|I feel great after a good night's sleep.|Ngủ ngon một đêm xong tôi thấy rất khỏe.
+sleep|I can't sleep with the lights on.|Tôi không ngủ được khi đèn vẫn sáng.
+add|When do I add the garlic?|Khi nào thì tôi cho tỏi vào?
+pour|Could you pour the milk into this jug?|Bạn rót sữa vào bình này nhé?
+give|Could you give me a hand with this box?|Bạn giúp tôi một tay với chiếc hộp này nhé?
+back|We had to turn back because of the rain.|Chúng tôi phải quay lại vì trời mưa.
+one|We need one more chair for our guest.|Chúng ta cần thêm một chiếc ghế cho khách.
+slow|The bus was so slow that I got off and walked.|Xe buýt chậm đến nỗi tôi xuống đi bộ.
+fast|This train is fast enough to get us there by noon.|Tàu này chạy đủ nhanh để chúng ta đến đó trước trưa.
+tall|Is your son tall enough to reach the shelf?|Con trai bạn đủ cao để với đến kệ chưa?
+powerful|We need a more powerful engine for this boat.|Thuyền này cần động cơ mạnh hơn.
+frozen|The lake was still frozen in March.|Đến tháng Ba mặt hồ vẫn đóng băng.
+crunchy|The apples are still crunchy after a week in the fridge.|Để tủ lạnh một tuần mà táo vẫn giòn.
+ripe|How can I tell if this avocado is ripe?|Làm sao biết quả bơ này đã chín chưa?
+delete|Don't delete that photo. It's the only copy I have.|Đừng xóa ảnh đó. Tôi chỉ còn mỗi bản ấy.
+connect|I can't connect my phone to the hotel Wi-Fi.|Tôi không kết nối điện thoại với Wi-Fi khách sạn được.
+search|You can search the website by date.|Bạn có thể tìm trên trang web theo ngày.
+wait|Can you wait for me outside the station?|Bạn đợi tôi ngoài ga được không?
+work|I work from home twice a week.|Tôi làm việc tại nhà hai ngày mỗi tuần.
+help|Can you help me carry these bags upstairs?|Bạn giúp tôi mang mấy túi này lên lầu nhé?
+receive|Did you receive the invoice I sent yesterday?|Bạn nhận được hóa đơn tôi gửi hôm qua chưa?
+reply|Please reply to this email by Friday.|Vui lòng trả lời email này trước thứ Sáu.
+attach|Don't forget to attach your resume to the email.|Đừng quên đính kèm hồ sơ xin việc vào email.
+president|The company president welcomed the new employees in person.|Chủ tịch công ty trực tiếp chào đón nhân viên mới.
+daily|The kitchen staff check the fridge temperature daily.|Nhân viên bếp kiểm tra nhiệt độ tủ lạnh hằng ngày.
+weekly|Our team meets weekly to review sales figures.|Nhóm chúng tôi họp hằng tuần để xem lại doanh số.
+monthly|Can I pay the rent monthly instead of every three months?|Tôi trả tiền thuê mỗi tháng thay vì ba tháng một lần được không?
+annually|All staff must renew their passes annually.|Tất cả nhân viên phải gia hạn thẻ hằng năm.
+occasionally|We occasionally work late when a deadline is close.|Thỉnh thoảng chúng tôi làm muộn khi sắp đến hạn.
+never|I never order coffee on an empty stomach.|Tôi không bao giờ gọi cà phê lúc đói.
+in recent years|Train fares have risen sharply in recent years.|Giá vé tàu đã tăng mạnh trong những năm gần đây.
+global warming|How does global warming affect coastal cities?|Sự nóng lên toàn cầu ảnh hưởng thế nào đến các thành phố ven biển?
+climate change|Farmers are changing what they grow because of climate change.|Nông dân đang thay đổi loại cây trồng vì biến đổi khí hậu.
+inflation|My pay went up, but it didn't keep pace with inflation.|Lương tôi tăng nhưng không theo kịp lạm phát.
+in my opinion|In my opinion, smaller classes give students more chances to speak.|Theo tôi, lớp ít học sinh giúp các em có nhiều cơ hội phát biểu hơn.
+personally|Personally, I'd rather cycle than sit in traffic.|Cá nhân tôi thà đạp xe còn hơn ngồi chờ giữa đường đông.
+in my view|In my view, every neighborhood needs a library.|Theo tôi, khu dân cư nào cũng cần thư viện.
+I think|I think we should leave before rush hour.|Tôi nghĩ chúng ta nên đi trước giờ cao điểm.
+I believe|I believe children learn best through play.|Tôi tin rằng trẻ học hiệu quả nhất qua vui chơi.
+it seems to me|It seems to me that rents are rising faster than wages.|Tôi thấy giá thuê nhà tăng nhanh hơn tiền lương.
+I would argue|I would argue that walking is the easiest way to stay active.|Tôi cho rằng đi bộ là cách đơn giản nhất để duy trì vận động.
+I suppose|I suppose we could take the earlier train.|Tôi nghĩ có lẽ mình có thể đi chuyến tàu sớm hơn.
+I would say|I would say the biggest challenge is finding time to study.|Theo tôi, khó nhất là tìm thời gian học.
+I feel|I feel more confident when I practice with a friend.|Tôi thấy tự tin hơn khi luyện tập cùng bạn.
+honey|I like a spoonful of honey in my tea.|Tôi thích cho một thìa mật ong vào trà.
+grandfather|My grandfather taught me to play chess.|Ông dạy tôi chơi cờ vua.
+grandmother|My grandmother grows tomatoes on her balcony.|Bà tôi trồng cà chua trên ban công.
+evening|Are you free this evening after work?|Tối nay tan làm bạn có rảnh không?
+month|We're moving into our new apartment next month.|Tháng sau chúng tôi sẽ chuyển vào căn hộ mới.
+year|I spent a year working in a small hotel.|Tôi làm việc một năm ở một khách sạn nhỏ.
+weekend|We're going camping this weekend if it stays dry.|Cuối tuần này nếu trời khô ráo thì mình đi cắm trại.
+spring|The first flowers appear in early spring.|Những bông hoa đầu tiên nở vào đầu xuân.
+summer|We used to swim in this lake every summer.|Hè nào chúng tôi cũng từng bơi ở hồ này.
+autumn|The leaves turn yellow in autumn.|Lá cây chuyển vàng vào mùa thu.
+winter|Does it snow here in winter?|Ở đây mùa đông có tuyết không?
+wind|The wind blew my hat into the river.|Gió thổi bay mũ tôi xuống sông.
+thunder|The sound of thunder woke the baby.|Tiếng sấm làm em bé thức giấc.
+weather|Let's check the weather before we book our flights.|Mình xem thời tiết trước khi đặt vé máy bay nhé.
+temperature|The temperature dropped ten degrees overnight.|Nhiệt độ giảm mười độ chỉ sau một đêm.
+mix|Mix the flour with a little water first.|Trước tiên trộn bột với một chút nước.
+song|I know this song, but I can't remember the title.|Tôi biết bài hát này nhưng không nhớ tên.
+play|My sister has a small role in the school play.|Em gái tôi có một vai nhỏ trong vở kịch ở trường.
+movie|We missed the first ten minutes of the movie.|Chúng tôi bỏ lỡ mười phút đầu phim.
+show|What time does the show start tonight?|Tối nay buổi diễn bắt đầu lúc mấy giờ?
+performance|The audience stood up at the end of her performance.|Khán giả đứng dậy khi cô ấy kết thúc phần trình diễn.
+birthday|What would you like for your birthday?|Bạn thích nhận gì vào sinh nhật?
+wedding|We met at a friend's wedding last year.|Chúng tôi gặp nhau trong đám cưới bạn năm ngoái.
+party|Can I bring a friend to the party?|Tôi dẫn bạn đến dự tiệc cùng được không?
+Christmas|We're spending Christmas with my grandparents.|Chúng tôi sẽ đón Giáng sinh cùng ông bà.
+Halloween|My son wants to dress up as a dinosaur for Halloween.|Con trai tôi muốn hóa trang thành khủng long dịp Halloween.
+bowling|Let's go bowling after class on Friday.|Tan học thứ Sáu mình đi chơi bowling nhé.
+goal|She scored the winning goal in the last minute.|Cô ấy ghi bàn quyết định ở phút cuối.
+basketball|We play basketball after school on Tuesdays.|Chúng tôi chơi bóng rổ sau giờ học vào thứ Ba.
+hard|The bread was so hard I couldn't cut it.|Bánh mì cứng đến mức tôi không cắt được.
+soft|This pillow is too soft for me.|Chiếc gối này quá mềm với tôi.
+light|This suitcase is light enough to carry upstairs.|Va li này đủ nhẹ để xách lên lầu.
+heavy|Could you help me lift this heavy box?|Bạn giúp mình nhấc chiếc hộp nặng này nhé?
+sweet|This tea is already sweet enough without sugar.|Trà này không thêm đường cũng đủ ngọt rồi.
+salty|The soup was a bit salty, so I added some water.|Canh hơi mặn nên tôi cho thêm nước.
+bitter|The coffee tasted bitter after it cooled down.|Cà phê nguội đi thì có vị đắng.
+delicious|That smells delicious. What are you cooking?|Thơm ngon quá. Bạn đang nấu món gì vậy?
+brick|They live in a red brick house near the river.|Họ sống trong ngôi nhà gạch đỏ gần sông.
+metal|The metal handle gets hot in the sun.|Tay cầm kim loại nóng lên dưới ánh nắng.
+wool|This sweater is made of pure wool.|Chiếc áo len này làm hoàn toàn từ lông cừu.
+stone|The old bridge was built of stone.|Cây cầu cũ được xây bằng đá.
+bunch|I picked up a bunch of bananas on my way home.|Trên đường về tôi mua một nải chuối.
+loaf|Can you get a loaf of bread from the bakery?|Bạn mua giúp mình một ổ bánh mì ở tiệm nhé?
+bar|We shared a bar of chocolate on the train.|Chúng tôi chia nhau một thanh sô cô la trên tàu.
+learn|I want to learn how to cook for myself.|Tôi muốn học cách tự nấu ăn.
+teach|Could you teach me how to use this camera?|Bạn dạy tôi dùng máy ảnh này nhé?
+find|I can't find my glasses anywhere.|Tôi tìm mãi không thấy kính.
+pack|Don't forget to pack a warm jacket.|Nhớ xếp áo khoác ấm vào hành lý nhé.
+reschedule|Can we reschedule our meeting for next Wednesday?|Chúng ta dời cuộc họp sang thứ Tư tới nhé?
+submit|Please submit your application by the end of May.|Vui lòng nộp đơn trước khi hết tháng Năm.
+roof|We had the roof repaired before the rainy season.|Chúng tôi cho sửa mái nhà trước mùa mưa.
+ceiling|Water started dripping from the ceiling during the storm.|Trong cơn bão nước bắt đầu nhỏ từ trần nhà xuống.
+ground floor|The pharmacy is on the ground floor, next to the elevators.|Hiệu thuốc ở tầng trệt cạnh thang máy.
+hallway|Please keep the hallway clear of boxes.|Vui lòng đừng để thùng chắn hành lang.
+terrace|Breakfast is served on the terrace when the weather is nice.|Khi thời tiết đẹp, bữa sáng được phục vụ ngoài sân hiên.
+on time|We left early to make sure we arrived on time.|Chúng tôi đi sớm để chắc chắn đến đúng giờ.
+important|It's important to keep a copy of your rental agreement.|Điều quan trọng là giữ một bản hợp đồng thuê nhà.
+essential|A reliable internet connection is essential for online classes.|Kết nối mạng ổn định rất cần thiết cho các lớp trực tuyến.
+crucial|The final five minutes were crucial to the team's victory.|Năm phút cuối có vai trò quyết định với chiến thắng của đội.
+necessary|Is it necessary to book a seat in advance?|Có cần đặt chỗ trước không?
+critical|The first few weeks are critical for young plants.|Những tuần đầu rất quan trọng với cây non.
+valuable for students|Work experience can be valuable for students looking for their first job.|Kinh nghiệm làm việc có thể hữu ích với sinh viên đang tìm việc đầu tiên.
+relevant|Include only the experience that's relevant to the job.|Chỉ nêu kinh nghiệm liên quan đến công việc.
+fundamental|Trust is fundamental to a lasting partnership.|Sự tin tưởng là nền tảng của mối quan hệ hợp tác lâu dài.
+beneficial|Regular breaks can be beneficial for students who study online.|Nghỉ giải lao đều đặn có thể có lợi cho học sinh học trực tuyến.
+useful|I found the map especially useful in the old part of town.|Tôi thấy bản đồ đặc biệt hữu ích khi đi trong khu phố cổ.

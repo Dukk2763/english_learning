@@ -5,6 +5,7 @@ import lameenc
 for w in json.load(open('picture-data.json',encoding='utf8')):
  if len(sys.argv)>1 and w["id"]<int(sys.argv[1]): continue
  for field in ['en','example']:
+  if '--examples' in sys.argv and field=='en':continue
   file=Path('audio')/f"pic-{w['id']}-{field}.wav"
   with wave.open(str(file)) as f:
    enc=lameenc.Encoder()
