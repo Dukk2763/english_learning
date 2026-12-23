@@ -1,0 +1,82 @@
+corn|Can you cut the corn off the cob for me?
+candy|Who left a candy wrapper on the sofa?
+hamster|The hamster stuffed both cheeks with seeds.
+shrimp|Is there shrimp in this dumpling?
+mosquito|That mosquito bite still itches.
+leg|The cat rubbed its head against my leg.
+scared|You look scared. What happened?
+ring|He wore his wedding ring on a chain.
+key|I left a spare key with my neighbor.
+teapot|Mind the lid when you tip the teapot.
+ice|The ice melted before we got home.
+keyboard|The space bar on this keyboard sticks.
+pilot|My aunt trained as a helicopter pilot.
+tornado|A tornado tore the roof off the barn.
+guitar|Dad taught me three chords on the guitar.
+violin|I can hear someone practicing the violin upstairs.
+clap|The baby learned to clap today.
+coin|Let's flip a coin to see who goes first.
+coconut|We sprinkled coconut over the cake.
+green apple|She sliced a green apple into the salad.
+waffle|I'd like a waffle with fresh berries.
+butter|We're out of butter again.
+peanuts|I roasted the peanuts in a dry pan.
+bubble tea|Could I have my bubble tea with less sugar?
+baby formula|I packed enough baby formula for the trip.
+parrot|The parrot perched on her shoulder.
+chick|The chick hid under its mother's wing.
+feather|There's a feather sticking out of your pillow.
+toe|There's a hole in my sock right by my big toe.
+mask|Pull your mask up over your nose.
+tissue|I wrapped the loose tooth in a tissue.
+service bell|A brass service bell sat beside the register.
+envelope|She wrote my address on the back of an envelope.
+stand|I had to stand all the way home on the bus.
+wink|Can you wink with either eye?
+copy|How do I copy these photos to my laptop?
+delete|You can delete the empty rows now.
+bar|I keep a cereal bar in my backpack.
+cover letter|Her cover letter explained the gap in her résumé.
+drought|After months of drought, farmers finally saw rain.
+degree|Does this job require a college degree?
+thumbtack|Watch out for that thumbtack on the floor.
+binder|Insert a divider in the binder for each month.
+wastebasket|The wastebasket under my desk is overflowing.
+toner|Ask Max where we keep the spare toner cartridges.
+packing tape|Run a strip of packing tape along the seam.
+minutes|The board approved the minutes without any changes.
+signature|I barely recognized his signature.
+hold the line|Please hold the line for our next available agent.
+barcode|You'll find the barcode on the back of the box.
+ship it back|Do I need the original box to ship it back?
+billboard|We rented a billboard near the stadium.
+coverage|Your coverage begins on the first day of work.
+spare part|The mechanic found a spare part that fit perfectly.
+replace|The store agreed to replace my faulty charger.
+report a problem|I called to report a problem with the elevator.
+forklift|Only trained staff may operate the forklift.
+weigh the package|Can you weigh the package with the box closed?
+seal the box|Did you seal the box before the courier arrived?
+scale|This scale measures weight in grams.
+seat belt|Keep your seat belt fastened until we stop.
+paste|Can I paste a table directly into this email?
+accident|Did anyone see the accident?
+toxic waste|Residents found barrels of toxic waste near the river.
+bacteria|The lab grew bacteria from a water sample.
+groundwater|The team measured groundwater levels after the rains.
+tornadoes|Researchers use radar to track tornadoes.
+mortality|The study compared mortality across age groups.
+job security|Short contracts offer little job security.
+dropout rates|The report compares dropout rates in rural and urban schools.
+accents|Listeners heard six regional accents in the recording.
+meteors|City lights make faint meteors hard to see.
+blood pressure|I keep a record of my blood pressure at home.
+fiber|How much fiber is there in a pear?
+fossils|These fossils tell us what the coast once looked like.
+horizontal axis|Label the horizontal axis in seconds.
+vertical axis|Why does the vertical axis start at fifty?
+patience|I ran out of patience after the third delay.
+atoms|The dots in this model represent carbon atoms.
+evolution|Fossils provide evidence of evolution.
+never|My brother never drinks coffee after lunch.
+moreover|The trial was brief. Moreover, only ten people took part.

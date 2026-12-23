@@ -1,0 +1,206 @@
+cover letter|Please [attach a cover letter] to your application.
+tracking number|Where can I [find my tracking number]?
+warranty|The camera comes with a [two-year warranty].
+warming|The exhibit explains [global warming] through photographs of glaciers.
+online learning|The move to [online learning] took just a week.
+assessment|Each trainee completes a [skills assessment].
+congestion|New bus lanes could [ease congestion] downtown.
+public transport|I [use public transport] to get to work.
+infrastructure|The budget sets aside funds to [upgrade infrastructure].
+green space|Residents want to [preserve green space] near the river.
+cycling safety|Schools are running a [cycling safety campaign].
+peak level|Demand reached its [peak level] in July.
+sleep quality|The app lets me [track sleep quality] over time.
+automation|The factory invested in [industrial automation] last year.
+satellite navigation|Our boat relies on [satellite navigation] in fog.
+wind power|The island generates electricity from [offshore wind power].
+hydropower|Low rainfall affected [hydropower production] this summer.
+migration|We watched the [annual migration] of wild geese.
+qualification|A [professional qualification] helped me get my first job.
+paid leave|Can I [take paid leave] next month?
+travel allowance|The job includes a [monthly travel allowance].
+meal allowance|Staff receive a [daily meal allowance] on business trips.
+morning shift|Who's covering the [morning shift] tomorrow?
+workweek|Our team is testing a [shorter workweek].
+working hours|I need [flexible working hours] during term time.
+dismissal|The union challenged his [unfair dismissal].
+relocation|Does the company [cover relocation expenses]?
+recruitment|The hospital launched a [recruitment drive] for night nurses.
+thumbtack|Use a [red thumbtack] to mark your hometown.
+binder|Keep all the receipts in a [ring binder].
+wastebasket|I found the missing note in the [office wastebasket].
+marker|Write your name with a [permanent marker].
+measuring tape|Hold the [measuring tape] against the wall.
+paper cutter|The [paper cutter blade] needs replacing.
+notepad|She carries a [pocket notepad] on every site visit.
+copier|A sheet got stuck in the [office copier].
+toner|We need to [replace the toner cartridge].
+packing tape|Seal both ends with [packing tape].
+copy paper|A [ream of copy paper] should last a week.
+handbook|Please read the [employee handbook] before Monday.
+summary|Can you [write a brief summary] for the team?
+footnote|The author added a [footnote explaining] the abbreviation.
+outbox|A large attachment was stuck in my [email outbox].
+subject line|Put your order number in the [subject line].
+recipient|Only the [intended recipient] should open the letter.
+inquiry|I called to [make an inquiry] about evening classes.
+registration form|Please [complete the registration form] in blue ink.
+welcome package|Your [welcome package includes] a map of campus.
+event calendar|We've added the concert to our [event calendar].
+floor plan|The architect drew up a [floor plan] for the studio.
+deadline|We had to [extend the deadline] by two days.
+assignment|When do we [hand in the assignment]?
+orientation|All new staff attend an [orientation session].
+online course|I decided to [take an online course] in design.
+practice session|Rain cut our [practice session] short.
+certification|She earned [professional certification] last spring.
+welcome session|Parents are invited to the [welcome session] on Friday.
+bank statement|A [recent bank statement] shows the payment.
+personal code|Enter your [personal code] to confirm the booking.
+wire transfer|They paid the deposit by [wire transfer].
+due date|The [payment due date] is printed in red.
+credit limit|The bank agreed to [raise my credit limit].
+earnings|Our [quarterly earnings] exceeded expectations.
+asset|Her local knowledge is a [valuable asset] to the team.
+cash flow|Earlier payments helped us [improve cash flow].
+balance sheet|Where does this loan appear on the [balance sheet]?
+sales figures|Can you send me the [latest sales figures]?
+expense report|I forgot to [submit my expense report] before the trip.
+tax return|She helped me [file my tax return] online.
+financial statement|The board reviewed the [annual financial statement].
+budget plan|We drew up a [budget plan] for the renovation.
+loan agreement|Read the terms before you [sign the loan agreement].
+quarterly report|The [quarterly report shows] a rise in exports.
+purchase order|We cannot ship until you [issue a purchase order].
+order number|Quote your [order number] when contacting support.
+packing list|Check each box against the [packing list].
+delivery note|The driver asked me to [sign the delivery note].
+barcode|Could you [scan the barcode] again?
+free gift|Every new subscriber receives a [free gift].
+price cut|The store announced a [price cut] on laptops.
+special offer|This [special offer expires] at midnight.
+promotion code|Where do I [enter the promotion code]?
+billboard|We saw a [roadside billboard] advertising the festival.
+promotional video|Students made a [promotional video] for their club.
+market research|We need to [conduct market research] before launching.
+target audience|Young parents are our [target audience].
+international market|The firm hopes to [enter the international market] next year.
+pricing|Customers liked our [transparent pricing].
+penalty|Late entries incur a [financial penalty].
+confidentiality agreement|Both parties must [sign a confidentiality agreement].
+requirement|Is prior experience a [minimum requirement]?
+trademark|The logo is a [registered trademark].
+legal notice|The landlord sent a [formal legal notice].
+commercial space|They're looking for [commercial space] near the station.
+security deposit|When will you [return my security deposit]?
+floor area|The extension doubles the [total floor area].
+wireless network|Visitors can [join the wireless network] at reception.
+plumbing|The plumber replaced the [old plumbing] upstairs.
+assembly line|The last car rolled off the [assembly line] at noon.
+raw material|Clay is the [main raw material] for these tiles.
+spare part|We had to [order a spare part] from Japan.
+protective clothing|Visitors must [wear protective clothing] in this area.
+work boots|My [steel-toed work boots] are surprisingly comfortable.
+fire hose|The crew unrolled a [fire hose] across the road.
+warning sign|A [warning sign] marks the sharp bend.
+specification|The prototype meets every [technical specification].
+performance test|A fuel leak delayed the [final performance test] by a week.
+trolley|Could you push the [luggage trolley] for me?
+shipping label|Please [print the shipping label] before pickup.
+pallet|The boxes arrived on a [wooden pallet].
+loading dock|A truck is blocking the [loading dock].
+stock list|We [update the stock list] after each sale.
+air freight|Fresh flowers travel by [air freight].
+customs form|I had to [fill out a customs form] at the post office.
+delivery address|Can I [change the delivery address] after checkout?
+delivery time|The [estimated delivery time] is three days.
+home delivery|Does the shop [offer home delivery]?
+proof of delivery|A signature serves as [proof of delivery].
+shipping date|The supplier confirmed the [expected shipping date].
+mailbag|A parcel fell out of the [canvas mailbag].
+postal code|Your [postal code] goes below the city name.
+return address|Write the [return address] on the back.
+airfare|The package includes [round-trip airfare] to Seoul.
+rail pass|We bought a [monthly rail pass] at the station.
+client visit|Let's [schedule a client visit] for next week.
+travel document|You'll need a [valid travel document] at check-in.
+travel expenses|The grant will [cover travel expenses] for two people.
+taxi fare|We split the [taxi fare] four ways.
+life jacket|Everyone on the boat wore a [life jacket].
+safety instructions|Please [follow the safety instructions] posted by the lift.
+rail service|The town wants to [restore rail service] to the coast.
+single ticket|Could I have a [single ticket] to Oxford?
+subway line|The [new subway line] runs beneath the river.
+train service|Heavy snow disrupted the [local train service].
+rental agreement|Can we [extend the rental agreement] until June?
+navigation system|The car has a [built-in navigation system].
+rental fee|Does the [rental fee include] insurance?
+baggage storage|The hotel offers [free baggage storage] until six.
+fitness center|Guests have access to a [fitness center] downstairs.
+breakfast buffet|The [breakfast buffet opens] at seven.
+banquet hall|We booked the [banquet hall] for our wedding.
+table setting|Each [table setting includes] a folded napkin.
+gratuity|The restaurant adds a [service gratuity] for large groups.
+takeout|Let's [order takeout] after the game.
+food delivery|We launched a [food delivery service] in April.
+medical exam|The job requires a [routine medical exam].
+medical record|The clinic keeps an [electronic medical record] for each patient.
+emergency service|Which [emergency service] do you need?
+appointment time|Please [confirm your appointment time] by email.
+firewall|The [network firewall] blocked the connection.
+connection problem|A [connection problem] interrupted our call.
+system failure|A [system failure] delayed several flights.
+technical issue|The team resolved a [technical issue] with the microphone.
+road closure|A [temporary road closure] forced us to turn back.
+claim form|Where can I [download a claim form]?
+medical costs|The policy covers [medical costs] abroad.
+car insurance|I need to [renew my car insurance] this week.
+home insurance|We compared [home insurance quotes] online.
+renewal|The library sent a [renewal reminder] yesterday.
+net profit|The café made a [net profit] of $500 in May.
+sales volume|Our [monthly sales volume] doubled in June.
+gross income|The form asks for your [annual gross income].
+operating cost|Electricity is our biggest [operating cost].
+unit price|Compare the [unit price] before buying in bulk.
+account balance|I [check my account balance] every Friday.
+sales target|Our team finally [met its sales target].
+computing|The lab specialises in [high-performance computing].
+satellite technology|We use [satellite technology] to map forest fires.
+wireless communication|The tunnel has a [wireless communication system].
+internet use|The survey measured [daily internet use] among teenagers.
+data protection|Staff completed [data protection training] in May.
+digital printing|For small orders we recommend [digital printing].
+virtual reality|Students explored a Roman city in [virtual reality].
+television programs|My grandparents enjoy [television programs] about wildlife.
+screen time|I try to [limit screen time] before bed.
+photo editing|This laptop runs [photo editing software] smoothly.
+news coverage|The flood received [extensive news coverage].
+media bias|Our class compared headlines for signs of [media bias].
+online privacy|The workshop focuses on [protecting online privacy].
+online shopping|I do most of my [online shopping] on Sundays.
+digital communication|Email remains a popular form of [digital communication].
+internet accessibility|The project aims to [improve internet accessibility] in villages.
+virtual classrooms|Teachers use [virtual classrooms] to reach remote learners.
+misinformation|False captions can [spread misinformation] quickly.
+data storage|Our [data storage needs] have doubled.
+cloud computing|The startup switched to [cloud computing] last year.
+data analysis|The course covers [statistical data analysis] with spreadsheets.
+lunar cycles|The calendar follows [lunar cycles].
+meteors|We counted [bright meteors] from the hilltop.
+traditional clothing|Dancers wore [traditional clothing] at the festival.
+cultural identity|Language is central to her [cultural identity].
+international tourism|The port relies on [international tourism] for jobs.
+mass tourism|Local residents debate the impact of [mass tourism].
+ecotourism|The reserve promotes [community-based ecotourism].
+adventure travel|The agency specialises in [adventure travel].
+tourist spending|The city tracks [tourist spending] each summer.
+warfare|The exhibition explores [naval warfare] in the Pacific.
+ancient texts|Scholars are translating [ancient texts] from Greek.
+fossils|Children searched for [marine fossils] in the rocks.
+monuments|Volunteers help preserve [historic monuments].
+logging|The park patrols aim to prevent [illegal logging].
+resource extraction|The report examines [resource extraction] in mountain regions.
+soil erosion|Farmers plant grass to [prevent soil erosion].
+sustainability|The council adopted new [sustainability goals].
+wood products|The factory exports [finished wood products].
+land use|Old maps reveal changes in [land use].

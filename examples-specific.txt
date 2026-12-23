@@ -18,7 +18,7 @@ baby|Please speak softly. The baby just fell asleep.|Nói khẽ nhé. Em bé v�
 family|My family gets together every Sunday for lunch.|Gia đình tôi tụ họp ăn trưa vào mỗi Chủ nhật.
 twins|The twins are in different classes this year.|Năm nay hai anh em sinh đôi học khác lớp.
 mouse|My mouse stopped working in the middle of the presentation.|Chuột máy tính của tôi ngừng hoạt động giữa buổi thuyết trình.
-key|I had to go back upstairs for my key.|Tôi phải quay lên lầu lấy chìa khóa.
+key|Does this key fit the back door?|Chìa này có mở được cửa sau không?
 door|Could you close the door on your way out?|Lúc ra ngoài bạn đóng cửa giúp mình nhé?
 bank|The bank closes early on Fridays.|Ngân hàng đóng cửa sớm vào thứ Sáu.
 rain|We waited under a tree for the rain to stop.|Chúng tôi trú dưới gốc cây chờ tạnh mưa.
@@ -45,7 +45,7 @@ powerful|We need a more powerful engine for this boat.|Thuyền này cần độ
 frozen|The lake was still frozen in March.|Đến tháng Ba mặt hồ vẫn đóng băng.
 crunchy|The apples are still crunchy after a week in the fridge.|Để tủ lạnh một tuần mà táo vẫn giòn.
 ripe|How can I tell if this avocado is ripe?|Làm sao biết quả bơ này đã chín chưa?
-delete|Don't delete that photo. It's the only copy I have.|Đừng xóa ảnh đó. Tôi chỉ còn mỗi bản ấy.
+delete|Don't delete the original file.|Đừng xóa tệp gốc.
 connect|I can't connect my phone to the hotel Wi-Fi.|Tôi không kết nối điện thoại với Wi-Fi khách sạn được.
 search|You can search the website by date.|Bạn có thể tìm trên trang web theo ngày.
 wait|Can you wait for me outside the station?|Bạn đợi tôi ngoài ga được không?
@@ -60,7 +60,7 @@ weekly|Our team meets weekly to review sales figures.|Nhóm chúng tôi họp h�
 monthly|Can I pay the rent monthly instead of every three months?|Tôi trả tiền thuê mỗi tháng thay vì ba tháng một lần được không?
 annually|All staff must renew their passes annually.|Tất cả nhân viên phải gia hạn thẻ hằng năm.
 occasionally|We occasionally work late when a deadline is close.|Thỉnh thoảng chúng tôi làm muộn khi sắp đến hạn.
-never|I never order coffee on an empty stomach.|Tôi không bao giờ gọi cà phê lúc đói.
+never|I've never seen snow.|Tôi chưa bao giờ thấy tuyết.
 in recent years|Train fares have risen sharply in recent years.|Giá vé tàu đã tăng mạnh trong những năm gần đây.
 global warming|How does global warming affect coastal cities?|Sự nóng lên toàn cầu ảnh hưởng thế nào đến các thành phố ven biển?
 climate change|Farmers are changing what they grow because of climate change.|Nông dân đang thay đổi loại cây trồng vì biến đổi khí hậu.
@@ -118,7 +118,7 @@ wool|This sweater is made of pure wool.|Chiếc áo len này làm hoàn toàn t�
 stone|The old bridge was built of stone.|Cây cầu cũ được xây bằng đá.
 bunch|I picked up a bunch of bananas on my way home.|Trên đường về tôi mua một nải chuối.
 loaf|Can you get a loaf of bread from the bakery?|Bạn mua giúp mình một ổ bánh mì ở tiệm nhé?
-bar|We shared a bar of chocolate on the train.|Chúng tôi chia nhau một thanh sô cô la trên tàu.
+bar|We split a bar of chocolate.|Chúng tôi chia nhau một thanh sô cô la.
 learn|I want to learn how to cook for myself.|Tôi muốn học cách tự nấu ăn.
 teach|Could you teach me how to use this camera?|Bạn dạy tôi dùng máy ảnh này nhé?
 find|I can't find my glasses anywhere.|Tôi tìm mãi không thấy kính.
@@ -157,7 +157,7 @@ poodle|My aunt takes her poodle to the park every morning.|Sáng nào dì tôi c
 goldfish|Can you feed my goldfish while I'm away?|Bạn cho cá vàng của tôi ăn khi tôi đi vắng nhé?
 bone|Watch out for the bone in that piece of fish.|Cẩn thận xương trong miếng cá đó.
 paw print|I found a muddy paw print on the sofa.|Tôi thấy một dấu chân thú dính bùn trên ghế sofa.
-feather|A white feather floated past the window.|Một chiếc lông vũ trắng bay qua cửa sổ.
+feather|A white feather floated past my window.|Một chiếc lông vũ trắng bay ngang cửa sổ tôi.
 guide dog|The guide dog led him to the door.|Chú chó dẫn đường đưa anh ấy đến cửa.
 pet|Our landlord lets us keep one pet.|Chủ nhà cho phép chúng tôi nuôi một con vật cưng.
 yarn|Grandma bought blue yarn to knit a scarf.|Bà mua len xanh để đan khăn.
@@ -179,7 +179,7 @@ vaccine|I asked the nurse which vaccine I'd received.|Tôi hỏi y tá mình v�
 blood|My brother donates blood twice a year.|Anh tôi hiến máu mỗi năm hai lần.
 X-ray|The X-ray showed a small crack in my wrist.|Ảnh X-quang cho thấy cổ tay tôi có một vết nứt nhỏ.
 ambulance|We pulled over to let the ambulance pass.|Chúng tôi tấp vào lề để xe cứu thương đi qua.
-mask|I could tell she was smiling behind her mask.|Tôi nhận ra cô ấy đang cười sau lớp khẩu trang.
+mask|My glasses fog up when I wear a mask.|Kính tôi bị mờ hơi nước khi đeo khẩu trang.
 crutch|He leaned on a crutch as he waited for the lift.|Anh ấy chống nạng trong lúc đợi thang máy.
 saxophone|Who plays the saxophone on this track?|Ai chơi kèn saxophone trong bản nhạc này?
 banjo|My uncle taught himself to play the banjo.|Chú tôi tự học chơi đàn banjo.
@@ -381,7 +381,7 @@ output|The factory increased output by ten percent.|Nhà máy tăng sản lượ
 sales target|Our team reached its sales target a week early.|Nhóm chúng tôi đạt chỉ tiêu bán hàng sớm một tuần.
 climate|The mild climate allows farmers to grow fruit year-round.|Khí hậu ôn hòa giúp nông dân trồng trái cây quanh năm.
 emissions|The city hopes to cut emissions by expanding its tram network.|Thành phố hy vọng giảm khí thải bằng cách mở rộng mạng lưới tàu điện.
-drought|Months of drought left the reservoir nearly empty.|Hạn hán kéo dài nhiều tháng khiến hồ chứa gần cạn.
+drought|The well ran dry during the drought.|Giếng cạn nước trong đợt hạn hán.
 flooding|Heavy rain caused flooding in low-lying neighborhoods.|Mưa lớn gây ngập lụt ở các khu dân cư vùng trũng.
 pollution|Air pollution is worst near the main road.|Ô nhiễm không khí nghiêm trọng nhất ở gần đường lớn.
 deforestation|Satellite images reveal the extent of deforestation in the valley.|Ảnh vệ tinh cho thấy mức độ phá rừng trong thung lũng.
@@ -491,7 +491,7 @@ transportation|The hotel provides free transportation to the airport.|Khách s�
 qualification|A teaching qualification is required for this role.|Vị trí này yêu cầu chứng chỉ giảng dạy.
 experience|Do you have any experience in retail?|Bạn có kinh nghiệm bán lẻ không?
 skill|Listening is a skill you can develop.|Lắng nghe là kỹ năng có thể rèn luyện.
-degree|She earned a degree in accounting.|Cô ấy lấy bằng kế toán.
+degree|She earned a degree in nursing while working nights.|Cô ấy vừa làm ca đêm vừa học lấy bằng điều dưỡng.
 language ability|We test language ability through a short interview.|Chúng tôi kiểm tra năng lực ngôn ngữ qua một cuộc phỏng vấn ngắn.
 expertise|We need someone with expertise in logistics.|Chúng tôi cần người có chuyên môn về hậu cần.
 fluency|The position requires fluency in French.|Vị trí này yêu cầu sử dụng thành thạo tiếng Pháp.
@@ -550,7 +550,7 @@ certification|The job requires first aid certification.|Công việc yêu cầu 
 welcome session|You'll meet your mentor at the welcome session.|Bạn sẽ gặp người hướng dẫn tại buổi chào đón.
 campaign|Our summer campaign brought in new customers.|Chiến dịch mùa hè thu hút khách hàng mới.
 commercial|I heard your commercial on the radio.|Tôi nghe quảng cáo của bạn trên đài.
-billboard|Drivers can see our billboard from the highway.|Tài xế có thể thấy biển quảng cáo của chúng tôi từ đường cao tốc.
+billboard|Turn left just past the billboard.|Qua biển quảng cáo một chút thì rẽ trái.
 social media|We announce new products on social media.|Chúng tôi giới thiệu sản phẩm mới trên mạng xã hội.
 press release|The company issued a press release about the merger.|Công ty phát hành thông cáo báo chí về vụ sáp nhập.
 promotional video|Our promotional video shows the product in use.|Video quảng bá cho thấy cách sử dụng sản phẩm.
@@ -605,7 +605,7 @@ technical issue|The team resolved the technical issue overnight.|Nhóm đã xử
 bad weather|The flight was canceled because of bad weather.|Chuyến bay bị hủy do thời tiết xấu.
 delay|We apologize for the delay in replying.|Chúng tôi xin lỗi vì phản hồi chậm.
 shortage|A staff shortage forced us to close early.|Thiếu nhân viên khiến chúng tôi phải đóng cửa sớm.
-accident|An accident blocked two lanes of traffic.|Một vụ tai nạn làm tắc hai làn đường.
+accident|An accident blocked the bridge this morning.|Một vụ tai nạn làm tắc cầu sáng nay.
 road closure|The road closure added twenty minutes to my commute.|Việc đóng đường khiến tôi đi làm lâu thêm hai mươi phút.
 damage|Please photograph any damage to the package.|Hãy chụp lại mọi hư hại của kiện hàng.
 house|Our house has a blue front door.|Nhà tôi có cửa chính màu xanh.
@@ -658,7 +658,7 @@ website|Our website lists all available courses.|Trang web của chúng tôi li�
 call|I missed your call during class.|Tôi lỡ cuộc gọi của bạn trong giờ học.
 app|The app works without Wi-Fi.|Ứng dụng này hoạt động cả khi không có Wi-Fi.
 resume|I updated my resume before applying.|Tôi cập nhật hồ sơ trước khi ứng tuyển.
-cover letter|Keep your cover letter to one page.|Hãy viết thư xin việc trong một trang.
+cover letter|Keep your cover letter to one page.|Hãy viết thư xin việc gọn trong một trang.
 application|We received your application yesterday.|Hôm qua chúng tôi đã nhận đơn của bạn.
 certificate|You'll receive a certificate after the course.|Bạn sẽ nhận chứng chỉ sau khóa học.
 report|The report is due tomorrow morning.|Sáng mai phải nộp báo cáo.
@@ -688,10 +688,10 @@ proposal|The board approved our proposal yesterday.|Hôm qua hội đồng đã 
 survey|Over a thousand people completed the survey.|Hơn một nghìn người hoàn thành khảo sát.
 request|Your leave request has been approved.|Đơn xin nghỉ phép của bạn đã được duyệt.
 stapler|My stapler is out of staples.|Dập ghim của tôi hết ghim rồi.
-thumbtack|I used a thumbtack to pin up the notice.|Tôi dùng đinh ghim gắn thông báo lên bảng.
-binder|File the receipts in the blue binder.|Hãy kẹp biên lai vào bìa còng màu xanh.
+thumbtack|A red thumbtack marks our office on the map.|Một chiếc đinh ghim đỏ đánh dấu văn phòng chúng tôi trên bản đồ.
+binder|The invoices are in the blue binder.|Hóa đơn nằm trong bìa còng màu xanh.
 filing cabinet|Who has the key to the filing cabinet?|Ai giữ chìa khóa tủ hồ sơ?
-wastebasket|I dropped the draft in the wastebasket.|Tôi bỏ bản nháp vào sọt rác.
+wastebasket|I tossed the draft into the wastebasket.|Tôi vứt bản nháp vào sọt rác.
 marker|This marker has dried out.|Bút dạ này khô mực rồi.
 measuring tape|Use a measuring tape to check the width.|Dùng thước dây để kiểm tra chiều rộng.
 paper cutter|The paper cutter is next to the printer.|Bàn cắt giấy ở cạnh máy in.
@@ -699,7 +699,7 @@ bulletin board|Check the bulletin board for shift changes.|Xem bảng thông bá
 notepad|I wrote her number on my notepad.|Tôi ghi số của cô ấy vào sổ tay.
 copier|There's a paper jam in the copier.|Máy photocopy bị kẹt giấy.
 scanner|The scanner saves each page as a separate file.|Máy quét lưu mỗi trang thành một tệp riêng.
-toner|The printer is running low on toner.|Máy in sắp hết mực bột.
+toner|The printer is low on toner again.|Máy in lại sắp hết mực bột.
 desktop|This desktop has two monitors.|Máy tính để bàn này có hai màn hình.
 projector|Can you connect my laptop to the projector?|Bạn nối máy tính của tôi với máy chiếu nhé?
 monitor|I adjusted the brightness of my monitor.|Tôi chỉnh độ sáng màn hình.
@@ -708,7 +708,7 @@ tablet|Sign your name on the tablet.|Hãy ký tên lên máy tính bảng.
 adapter|I need an adapter for this plug.|Tôi cần đầu chuyển cho phích cắm này.
 calculator|I checked the total with a calculator.|Tôi dùng máy tính cầm tay kiểm tra tổng tiền.
 ink|The pen has run out of ink.|Bút hết mực rồi.
-packing tape|Seal the box with packing tape.|Dán kín thùng bằng băng keo đóng hàng.
+packing tape|We're down to our last roll of packing tape.|Chúng ta chỉ còn một cuộn băng keo đóng hàng.
 sticker|Put a red sticker on each box.|Dán nhãn đỏ lên mỗi thùng.
 paper towel|I wiped up the spill with a paper towel.|Tôi dùng khăn giấy lau chỗ nước đổ.
 copy paper|We're down to our last pack of copy paper.|Chúng tôi chỉ còn một ram giấy photocopy.
@@ -721,7 +721,7 @@ memo|I sent a memo about the new hours.|Tôi gửi thông báo nội bộ về g
 handbook|The employee handbook explains our leave policy.|Sổ tay nhân viên giải thích chính sách nghỉ phép.
 guidelines|Follow the safety guidelines posted by the door.|Hãy tuân thủ hướng dẫn an toàn dán cạnh cửa.
 notice|The landlord gave us a month's notice.|Chủ nhà báo trước cho chúng tôi một tháng.
-minutes|Who's taking the minutes today?|Hôm nay ai ghi biên bản họp?
+minutes|Who took the minutes at Monday's meeting?|Ai ghi biên bản cuộc họp hôm thứ Hai vậy?
 summary|Please add a short summary at the top.|Hãy thêm phần tóm tắt ngắn ở đầu trang.
 newsletter|Our newsletter goes out every Monday.|Bản tin được gửi vào thứ Hai hằng tuần.
 policy|What's your return policy?|Chính sách trả hàng của bạn thế nào?
@@ -735,7 +735,7 @@ appendix|Raw data appears in the appendix.|Dữ liệu thô nằm trong phụ l�
 footnote|A footnote explains the symbol.|Chú thích cuối trang giải thích ký hiệu đó.
 introduction|Keep the introduction short.|Hãy viết phần giới thiệu ngắn gọn.
 outline|I sketched an outline before writing.|Tôi phác dàn ý trước khi viết.
-signature|Your signature is missing on page two.|Trang hai thiếu chữ ký của bạn.
+signature|We need your signature on both copies.|Chúng tôi cần chữ ký của bạn trên cả hai bản.
 comment|I left a comment beside the table.|Tôi để lại nhận xét cạnh bảng.
 inbox|My inbox is full of unread messages.|Hộp thư đến của tôi đầy thư chưa đọc.
 outbox|The message is stuck in my outbox.|Thư bị kẹt trong hộp thư đi.
@@ -756,7 +756,7 @@ aisle seat|I prefer an aisle seat on long flights.|Tôi thích ghế cạnh lố
 life jacket|There's a life jacket under your seat.|Dưới ghế của bạn có áo phao.
 safety instructions|Please listen to the safety instructions.|Vui lòng lắng nghe hướng dẫn an toàn.
 overhead bin|My bag won't fit in the overhead bin.|Túi của tôi không vừa ngăn hành lý phía trên.
-seat belt|Please fasten your seat belt.|Vui lòng thắt dây an toàn.
+seat belt|My seat belt is twisted.|Dây an toàn của tôi bị xoắn.
 software|We updated the software last night.|Chúng tôi cập nhật phần mềm tối qua.
 hardware|The new system requires faster hardware.|Hệ thống mới cần phần cứng nhanh hơn.
 router|The router is behind the television.|Bộ định tuyến ở sau tivi.
@@ -784,7 +784,7 @@ cloud|A dark cloud passed over the sun.|Một đám mây đen che khuất mặt 
 snow|Fresh snow covered the road overnight.|Tuyết mới rơi phủ kín đường sau một đêm.
 rainbow|A rainbow appeared above the waterfall.|Cầu vồng xuất hiện bên trên thác nước.
 lightning|A flash of lightning lit up the room.|Một tia chớp làm sáng cả căn phòng.
-tornado|The tornado tore the roof off a barn.|Lốc xoáy cuốn bay mái một nhà kho nông trại.
+tornado|We hid in the basement during the tornado.|Chúng tôi trú dưới tầng hầm khi lốc xoáy ập đến.
 fog|Thick fog delayed our flight.|Sương mù dày đặc khiến chuyến bay bị hoãn.
 tree|We hung a swing from the old tree.|Chúng tôi treo xích đu lên cây cổ thụ.
 flower|A small flower grew through a crack in the pavement.|Một bông hoa nhỏ mọc qua khe nứt trên vỉa hè.
@@ -849,7 +849,7 @@ distribute copies|Please distribute copies before the workshop starts.|Hãy phá
 answer the phone|Can you answer the phone while I'm out?|Bạn nghe điện thoại giúp khi tôi ra ngoài nhé?
 return a call|I stepped outside to return a call.|Tôi ra ngoài gọi lại cho một người.
 leave a message|Would you like to leave a message for her?|Bạn muốn để lại lời nhắn cho cô ấy không?
-hold the line|Please hold the line while I check.|Xin giữ máy trong lúc tôi kiểm tra.
+hold the line|Could you hold the line while I check your balance?|Anh vui lòng giữ máy để tôi kiểm tra số dư nhé?
 dial a number|Press nine before you dial a number outside the office.|Bấm số chín trước khi gọi ra ngoài văn phòng.
 mute the phone|How do I mute the phone during a call?|Làm sao tắt mic điện thoại khi đang gọi?
 turn up the volume|Could you turn up the volume a little?|Bạn tăng âm lượng lên một chút nhé?
@@ -894,7 +894,7 @@ contact support|If the error persists, please contact support.|Nếu lỗi vẫn
 file a complaint|I'd like to file a complaint about my delivery.|Tôi muốn khiếu nại về việc giao hàng.
 replace a part|We only need to replace a part inside the pump.|Chúng tôi chỉ cần thay một bộ phận trong máy bơm.
 inspect the goods|Please inspect the goods before signing.|Hãy kiểm tra hàng trước khi ký.
-ship it back|Do I have to ship it back myself?|Tôi phải tự gửi trả hàng sao?
+ship it back|If the jacket doesn't fit, you can ship it back for free.|Nếu áo khoác không vừa, bạn có thể gửi trả miễn phí.
 apologize|We apologize for the inconvenience.|Chúng tôi xin lỗi vì sự bất tiện này.
 promote|We use short videos to promote our classes.|Chúng tôi dùng video ngắn để quảng bá lớp học.
 attract customers|Free samples help attract customers.|Hàng mẫu miễn phí giúp thu hút khách hàng.
@@ -927,21 +927,21 @@ tighten screws|Use a screwdriver to tighten screws.|Dùng tua vít để siết 
 install lights|We'll install lights along the path.|Chúng tôi sẽ lắp đèn dọc lối đi.
 hire a contractor|Should we hire a contractor or do it ourselves?|Chúng ta nên thuê nhà thầu hay tự làm?
 repair|Can you repair this printer today?|Hôm nay bạn sửa được máy in này không?
-replace|It's time to replace the battery.|Đến lúc thay pin rồi.
+replace|How often should we replace this filter?|Bao lâu thì chúng ta nên thay bộ lọc này một lần?
 unplug|Please unplug the charger before you leave.|Hãy rút sạc trước khi đi.
 adjust|Turn the dial to adjust the temperature.|Xoay núm để chỉnh nhiệt độ.
 shut down|The computer will shut down automatically.|Máy tính sẽ tự tắt.
 clean the filter|How often should I clean the filter?|Bao lâu tôi nên vệ sinh bộ lọc một lần?
 test the machine|Let's test the machine before we ship it.|Hãy thử máy trước khi giao.
 charge the battery|It takes two hours to charge the battery.|Sạc đầy pin mất hai giờ.
-report a problem|I'd like to report a problem with the elevator.|Tôi muốn báo sự cố thang máy.
+report a problem|Tap here to report a problem with your order.|Nhấn vào đây để báo sự cố với đơn hàng.
 read the manual|I had to read the manual twice.|Tôi phải đọc hướng dẫn hai lần.
 wrap|Could you wrap this as a gift?|Bạn gói món này làm quà giúp tôi nhé?
 protect the goods|Use extra padding to protect the goods.|Thêm lớp đệm để bảo vệ hàng hóa.
 label the box|Please label the box with the order number.|Hãy ghi mã đơn hàng lên thùng.
-weigh the package|We need to weigh the package to calculate postage.|Phải cân bưu kiện mới tính được bưu phí.
+weigh the package|Please weigh the package before printing the label.|Vui lòng cân kiện hàng trước khi in nhãn.
 measure the width|Remember to measure the width of the doorway.|Nhớ đo chiều rộng ô cửa.
-seal the box|Use tape to seal the box securely.|Dùng băng keo dán kín thùng.
+seal the box|Seal the box along all three seams.|Dán kín cả ba đường nối trên hộp.
 check the contents|Please check the contents against the packing list.|Hãy đối chiếu hàng bên trong với phiếu đóng gói.
 load the truck|It took an hour to load the truck.|Mất một giờ mới chất hàng xong lên xe.
 verify the address|Could you verify the address before shipping?|Bạn xác minh địa chỉ trước khi gửi nhé?
@@ -985,7 +985,7 @@ save a copy|Always save a copy before editing.|Luôn lưu một bản trước k
 go online|I can't go online without Wi-Fi.|Không có Wi-Fi tôi không vào mạng được.
 open a folder|Double-click to open a folder.|Nhấp đúp để mở thư mục.
 click|Which button should I click?|Tôi nên nhấp nút nào?
-paste|Copy the address and paste it here.|Sao chép địa chỉ rồi dán vào đây.
+paste|Paste the code into the box below.|Dán mã vào ô bên dưới.
 handle calls|Our team can handle calls in three languages.|Nhóm tôi nhận cuộc gọi bằng ba ngôn ngữ.
 listen carefully|Please listen carefully to the instructions.|Vui lòng nghe kỹ hướng dẫn.
 record details|We record details of every call.|Chúng tôi ghi lại chi tiết từng cuộc gọi.
@@ -1026,3 +1026,197 @@ request more time|Can we request more time to review the contract?|Chúng tôi x
 compromise|Both sides were willing to compromise.|Cả hai bên đều sẵn sàng thỏa hiệp.
 agree|I agree with your suggestion.|Tôi đồng ý với đề xuất của bạn.
 sign the agreement|We'll sign the agreement on Friday.|Thứ Sáu chúng tôi sẽ ký thỏa thuận.
+public health|My sister works in public health in a coastal town.|Chị tôi làm trong ngành y tế công cộng ở một thị trấn ven biển.
+vaccines|The clinic ordered more vaccines for its autumn campaign.|Phòng khám đặt thêm vắc xin cho chiến dịch mùa thu.
+medication|Did you pack your medication in your hand luggage?|Bạn đã để thuốc trong hành lý xách tay chưa?
+diagnosis|We waited a week for a clear diagnosis.|Chúng tôi đợi một tuần mới có chẩn đoán rõ ràng.
+infectious diseases|The museum has an exhibition on the history of infectious diseases.|Bảo tàng có triển lãm về lịch sử các bệnh truyền nhiễm.
+genetics|A lesson on genetics made me curious about our family tree.|Một bài học về di truyền học khiến tôi tò mò về gia phả nhà mình.
+blood pressure|The nurse checked my blood pressure twice.|Y tá đo huyết áp cho tôi hai lần.
+disease|The charity raises money for research into a rare disease.|Tổ chức từ thiện gây quỹ nghiên cứu một căn bệnh hiếm gặp.
+immunity|Our biology class is doing a project on immunity.|Lớp sinh của chúng tôi đang làm một dự án về khả năng miễn dịch.
+emergency care|The new wing of the hospital provides emergency care around the clock.|Khu nhà mới của bệnh viện tiếp nhận cấp cứu suốt ngày đêm.
+eating habits|My eating habits changed when I moved into my own flat.|Thói quen ăn uống của tôi thay đổi từ khi ra ở riêng.
+protein|How much protein is in a serving of this soup?|Một phần súp này có bao nhiêu chất đạm?
+carbohydrates|The label lists carbohydrates in grams.|Nhãn ghi lượng chất bột đường theo gam.
+fat|Dad trimmed the fat off the beef before cooking it.|Bố lọc mỡ khỏi thịt bò trước khi nấu.
+fiber|Beans are a cheap source of fiber.|Đậu là nguồn chất xơ giá rẻ.
+vitamins|The pharmacist showed us a chart of vitamins and minerals.|Dược sĩ cho chúng tôi xem bảng vitamin và khoáng chất.
+salt intake|My uncle is trying to reduce his salt intake.|Chú tôi đang cố giảm lượng muối ăn vào.
+sugar consumption|The survey tracked sugar consumption over ten years.|Cuộc khảo sát theo dõi lượng đường tiêu thụ trong mười năm.
+fast food|We rarely order fast food now that we have a kitchen.|Từ khi có bếp, chúng tôi hiếm khi đặt đồ ăn nhanh.
+hydration|The race organisers set up hydration stations along the route.|Ban tổ chức cuộc đua bố trí các trạm tiếp nước dọc đường chạy.
+heart disease|The form asks about a family history of heart disease.|Biểu mẫu hỏi về tiền sử bệnh tim trong gia đình.
+diabetes|My neighbour runs a support group for people living with diabetes.|Hàng xóm của tôi điều hành nhóm hỗ trợ người mắc bệnh tiểu đường.
+asthma|I told the coach about my asthma before our first practice.|Tôi kể với huấn luyện viên về bệnh hen của mình trước buổi tập đầu tiên.
+arthritis|Grandma finds it hard to open jars because of her arthritis.|Bà khó mở nắp lọ vì bị viêm khớp.
+viruses|Can you tell bacteria and viruses apart in these pictures?|Bạn có phân biệt được vi khuẩn và vi rút trong những hình này không?
+allergies|Our waiter asked if anyone had food allergies.|Nhân viên phục vụ hỏi có ai bị dị ứng thực phẩm không.
+influenza|A local newspaper reported an outbreak of influenza.|Một tờ báo địa phương đưa tin về một đợt bùng phát cúm.
+dementia|The library holds music sessions for families affected by dementia.|Thư viện tổ chức các buổi sinh hoạt âm nhạc cho gia đình có người bị sa sút trí tuệ.
+tooth decay|The dentist pointed out signs of tooth decay on the X-ray.|Nha sĩ chỉ ra dấu hiệu sâu răng trên phim X-quang.
+obesity|The report includes a chapter on childhood obesity.|Báo cáo có một chương về béo phì ở trẻ em.
+anxiety|I felt a wave of anxiety as the phone rang.|Tôi chợt thấy lo lắng khi điện thoại reo.
+depression|The author writes openly about her experience of depression.|Tác giả viết thẳng thắn về trải nghiệm của mình với chứng trầm cảm.
+life satisfaction|Residents rated their life satisfaction on a scale of one to ten.|Cư dân tự đánh giá mức độ hài lòng với cuộc sống theo thang điểm từ một đến mười.
+chronic stress|The union wants to address chronic stress in the workplace.|Công đoàn muốn giải quyết tình trạng căng thẳng kéo dài tại nơi làm việc.
+fear|I finally overcame my fear of flying.|Cuối cùng tôi đã vượt qua nỗi sợ đi máy bay.
+insomnia|During a spell of insomnia I listened to late-night radio.|Trong đợt mất ngủ, tôi thường nghe đài khuya.
+loneliness|I hadn't expected to feel such loneliness in a crowded city.|Tôi không ngờ mình lại thấy cô đơn đến thế giữa thành phố đông đúc.
+anger|She took a moment to let her anger pass before replying.|Cô ấy đợi một lát cho nguôi giận rồi mới trả lời.
+confidence|That first sale gave me the confidence to open a shop.|Lần bán hàng đầu tiên ấy giúp tôi có đủ tự tin để mở cửa hàng.
+perception|Living abroad changed my perception of home.|Sống ở nước ngoài đã thay đổi cách tôi nhìn nhận về quê nhà.
+physical activity|Gardening is my favourite form of physical activity.|Làm vườn là hình thức vận động tôi thích nhất.
+smoking|The sign says smoking is prohibited on the platform.|Biển báo ghi rõ cấm hút thuốc trên sân ga.
+sleep patterns|The twins had very different sleep patterns as babies.|Khi còn bé, cặp song sinh có nếp ngủ rất khác nhau.
+work life balance|Flexible hours helped me find a better work life balance.|Giờ làm linh hoạt giúp tôi cân bằng công việc và cuộc sống tốt hơn.
+diet|Rice and fish are staples of the local diet.|Gạo và cá là thực phẩm chính trong chế độ ăn địa phương.
+fitness|The hotel offers free fitness classes on the roof.|Khách sạn có các lớp thể dục miễn phí trên sân thượng.
+meditation|We ended the session with ten minutes of quiet meditation.|Chúng tôi kết thúc buổi học bằng mười phút thiền tĩnh lặng.
+walking|I wore out my walking shoes on that trip.|Tôi đi mòn cả đôi giày đi bộ trong chuyến đi ấy.
+leisure|What do you do in your leisure time?|Bạn làm gì lúc rảnh rỗi?
+alcohol|Does this dessert contain alcohol?|Món tráng miệng này có cồn không?
+competitive sports|I enjoy swimming but have little interest in competitive sports.|Tôi thích bơi nhưng ít quan tâm đến thể thao thi đấu.
+athletic performance|The team uses video to review athletic performance.|Đội dùng video để đánh giá thành tích thể thao.
+endurance|Finishing that long climb was a real test of endurance.|Leo hết con dốc dài ấy thực sự là một thử thách về sức bền.
+strength|It took all my strength to lift the suitcase.|Tôi phải dùng hết sức mới nhấc được chiếc va li.
+outdoor activities|The camp offers outdoor activities even in winter.|Trại vẫn tổ chức hoạt động ngoài trời vào mùa đông.
+flexibility|The dancer impressed us with her remarkable flexibility.|Nữ vũ công khiến chúng tôi ấn tượng bởi độ dẻo dai tuyệt vời.
+water sports|You can rent equipment for water sports by the pier.|Bạn có thể thuê dụng cụ thể thao dưới nước cạnh cầu tàu.
+mountain biking|We went mountain biking along a forest trail.|Chúng tôi đạp xe địa hình trên một con đường mòn trong rừng.
+team sports|My son prefers team sports to running alone.|Con trai tôi thích thể thao đồng đội hơn chạy một mình.
+coordination|Playing the drums requires excellent hand-eye coordination.|Chơi trống đòi hỏi khả năng phối hợp tay và mắt rất tốt.
+rice|Could I have a little more rice with my curry?|Cho tôi thêm một ít cơm ăn với cà ri được không?
+cheese|Grate the cheese over the hot pasta.|Hãy bào phô mai lên mì còn nóng.
+salad|The salad comes with a lemon dressing.|Món salad được ăn kèm sốt chanh.
+pizza|We shared a pizza on the train home.|Chúng tôi ăn chung một chiếc pizza trên tàu về nhà.
+fries|My fries got cold while I waited for the bus.|Khoai tây chiên của tôi nguội mất trong lúc chờ xe buýt.
+tea|Would you like milk in your tea?|Bạn có muốn thêm sữa vào trà không?
+cookie|There's one cookie left in the jar.|Trong lọ còn một chiếc bánh quy.
+ice cream|The ice cream melted before we got home.|Kem tan trước khi chúng tôi về đến nhà.
+boy|A boy in a red cap waved at me.|Một cậu bé đội mũ đỏ vẫy tay với tôi.
+man|The man behind me let me go first.|Người đàn ông phía sau nhường tôi đi trước.
+bride|The bride carried yellow roses.|Cô dâu cầm một bó hoa hồng vàng.
+window|Could you open the window a little?|Bạn mở hé cửa sổ được không?
+mirror|I checked my hair in the mirror.|Tôi soi gương xem lại tóc.
+soap|There's a bar of soap beside the sink.|Có một bánh xà phòng cạnh bồn rửa.
+toilet|Where's the nearest public toilet?|Nhà vệ sinh công cộng gần nhất ở đâu?
+plate|Please put the empty plate in the sink.|Hãy để đĩa không vào bồn rửa.
+frying pan|We cooked the eggs in a small frying pan.|Chúng tôi chiên trứng trong một chiếc chảo nhỏ.
+pencil|My pencil broke halfway through the test.|Bút chì của tôi gãy giữa lúc làm bài kiểm tra.
+paint|Mind the wet paint on the bench.|Cẩn thận sơn trên ghế còn ướt.
+laptop|I left my laptop charging at the office.|Tôi để máy tính xách tay ở văn phòng để sạc.
+radio|Our song was on the radio this morning.|Bài hát của chúng tôi được phát trên đài sáng nay.
+teacher|Our teacher gave us five minutes to read the story.|Cô giáo cho chúng tôi năm phút đọc câu chuyện.
+farmer|A local farmer sells eggs at the Sunday market.|Một nông dân địa phương bán trứng ở chợ chủ nhật.
+pilot|The pilot pointed out the lake below us.|Phi công chỉ cho chúng tôi hồ nước phía dưới.
+artist|The artist painted the harbour at sunrise.|Họa sĩ vẽ bến cảng lúc bình minh.
+police officer|A police officer helped us find the station.|Một cảnh sát giúp chúng tôi tìm nhà ga.
+guitar|Can I borrow your guitar for the show?|Cho mình mượn đàn ghi-ta để biểu diễn được không?
+trumpet|Can you hear the trumpet in the last verse?|Bạn có nghe tiếng kèn trumpet ở khổ cuối không?
+cash|This shop only takes cash.|Cửa hàng này chỉ nhận tiền mặt.
+gift|I wrapped the gift in yesterday's newspaper.|Tôi gói quà bằng tờ báo hôm qua.
+screwdriver|You'll need a smaller screwdriver for this screw.|Bạn cần tua vít nhỏ hơn cho con vít này.
+magnet|A magnet holds the shopping list on the fridge.|Một cục nam châm giữ tờ danh sách mua sắm trên tủ lạnh.
+croissant|She dipped her croissant in hot chocolate.|Cô ấy nhúng bánh sừng bò vào sô cô la nóng.
+bagel|I'd like a toasted bagel with cream cheese.|Tôi muốn một chiếc bánh mì vòng nướng phết phô mai kem.
+waffle|My waffle stuck to the pan.|Bánh quế của mình bị dính vào chảo.
+cupcake|Each child decorated a cupcake.|Mỗi em bé tự trang trí một chiếc bánh nướng nhỏ.
+popcorn|The whole cinema smelled of popcorn.|Cả rạp phim thơm mùi bỏng ngô.
+hamburger|Can I get a hamburger without onions?|Cho tôi một bánh hamburger không hành được không?
+taco|My taco fell apart as soon as I picked it up.|Bánh taco vừa cầm lên đã vỡ ra.
+pasta|Drain the pasta before adding the sauce.|Hãy để mì ráo nước trước khi thêm sốt.
+dumplings|Grandma showed me how to fold dumplings.|Bà chỉ tôi cách gói bánh há cảo.
+curry|This curry is a little too spicy for me.|Món cà ri này hơi cay quá với tôi.
+student|Every student gets a library card.|Mỗi học sinh đều được cấp thẻ thư viện.
+dentist|I have an appointment with the dentist at two.|Tôi có hẹn với nha sĩ lúc hai giờ.
+explorer|The explorer kept a diary of her journey.|Nhà thám hiểm ghi nhật ký suốt chuyến đi.
+scientist|A scientist from the museum answered our questions.|Một nhà khoa học ở bảo tàng giải đáp thắc mắc của chúng tôi.
+singer|The lead singer lost her voice before the show.|Ca sĩ chính bị mất giọng trước buổi diễn.
+hairdresser|My hairdresser moved to a salon near the park.|Thợ làm tóc của tôi chuyển sang tiệm gần công viên.
+actor|That actor played my favourite character.|Diễn viên đó đóng vai nhân vật tôi yêu thích.
+dancer|The youngest dancer opened the show.|Vũ công nhỏ tuổi nhất mở màn buổi diễn.
+cashier|The cashier gave me the wrong change.|Nhân viên thu ngân trả nhầm tiền thừa cho tôi.
+lifeguard|The lifeguard blew a whistle to clear the pool.|Nhân viên cứu hộ thổi còi yêu cầu mọi người ra khỏi hồ bơi.
+briefcase|The contract is in my briefcase.|Hợp đồng ở trong cặp tài liệu của tôi.
+charger|Does this charger fit your phone?|Bộ sạc này có vừa điện thoại của bạn không?
+couch|Our cat sleeps under the couch.|Mèo nhà tôi ngủ dưới ghế dài.
+toy|The baby dropped a toy on the floor.|Em bé làm rơi đồ chơi xuống sàn.
+hook|Hang your coat on the hook by the door.|Hãy treo áo khoác lên móc cạnh cửa.
+wood|The table is made of recycled wood.|Chiếc bàn được làm từ gỗ tái chế.
+jar|I can't get the lid off this jar.|Tôi không mở được nắp lọ này.
+straw|Can I have a straw for my smoothie?|Cho tôi xin ống hút để uống sinh tố được không?
+calendar|Mark the date on your calendar.|Hãy đánh dấu ngày đó trên lịch.
+fountain pen|My fountain pen ran out of ink.|Bút máy của tôi hết mực.
+card|Pick a card and keep it face down.|Chọn một lá bài và úp nó xuống.
+slide|The children took turns on the slide.|Lũ trẻ thay phiên nhau chơi cầu trượt.
+smartphone|I use my smartphone to pay for the bus.|Tôi dùng điện thoại thông minh để trả tiền xe buýt.
+video camera|Dad borrowed a video camera for the wedding.|Bố mượn máy quay cho đám cưới.
+methodology|Reviewers questioned the methodology behind the survey.|Các nhà phản biện đặt câu hỏi về phương pháp tiến hành khảo sát.
+purpose|What is the main purpose of this experiment?|Mục đích chính của thí nghiệm này là gì?
+final paragraph|The final paragraph returns to the opening question.|Đoạn cuối quay lại câu hỏi mở đầu.
+citation|This figure needs a citation in the caption.|Số liệu này cần được dẫn nguồn trong chú thích.
+total|The total includes the cost of delivery.|Tổng số tiền đã bao gồm phí giao hàng.
+median|A few large salaries raised the average but left the median unchanged.|Một vài mức lương cao kéo số trung bình lên nhưng không làm thay đổi trung vị.
+bar chart|The bar chart compares rents in five cities.|Biểu đồ cột so sánh tiền thuê nhà ở năm thành phố.
+table of contents|Check the table of contents for the chapter on energy.|Xem mục lục để tìm chương về năng lượng.
+proof|We found no proof that the letter was genuine.|Chúng tôi không tìm được bằng chứng cho thấy bức thư là thật.
+reasoning|Could you walk me through your reasoning?|Bạn có thể giải thích từng bước lập luận của mình không?
+effect|The new timetable had little effect on attendance.|Thời khóa biểu mới ít ảnh hưởng đến tỷ lệ đi học.
+benefit|One unexpected benefit was a shorter commute.|Một lợi ích bất ngờ là thời gian đi làm ngắn hơn.
+suggested solution|Our suggested solution would cost less than a new bridge.|Giải pháp chúng tôi đề xuất sẽ ít tốn kém hơn xây cầu mới.
+recommendation|The board accepted the committee's recommendation.|Hội đồng chấp thuận kiến nghị của ủy ban.
+element|Trust is a key element of the partnership.|Niềm tin là yếu tố then chốt của quan hệ hợp tác.
+mechanism|The locking mechanism failed during the first test.|Cơ cấu khóa bị hỏng trong lần thử đầu tiên.
+region|Tea grows well in this mountainous region.|Chè phát triển tốt ở vùng núi này.
+extent|We still don't know the full extent of the damage.|Chúng tôi vẫn chưa biết hết mức độ thiệt hại.
+corn|We grilled the corn in its husk.|Chúng tôi nướng ngô để nguyên vỏ.
+candy|Grandma keeps a jar of candy by the door.|Bà để một lọ kẹo cạnh cửa.
+hamster|Our hamster runs on his wheel all night.|Chú chuột hamster nhà mình chạy trên vòng quay suốt đêm.
+shrimp|Peel the shrimp before you add them to the soup.|Bóc vỏ tôm trước khi cho vào canh nhé.
+mosquito|A mosquito kept buzzing in my ear.|Một con muỗi cứ vo ve bên tai tôi.
+leg|I broke my leg skiing last winter.|Mùa đông năm ngoái tôi bị gãy chân khi trượt tuyết.
+scared|I'm scared of big dogs.|Mình sợ chó to.
+ring|My ring slipped off in the shower.|Nhẫn của tôi bị tuột lúc tắm.
+teapot|There's still some tea in the teapot.|Trong ấm vẫn còn trà.
+ice|No ice in mine, please.|Cho mình một ly không đá nhé.
+keyboard|I spilled coffee on my keyboard.|Tôi làm đổ cà phê lên bàn phím.
+violin|One string on my violin snapped.|Đàn vĩ cầm của tôi bị đứt một dây.
+clap|Clap along if you know the song!|Nếu biết bài này thì vỗ tay theo nhé!
+coin|I found a coin under the sofa.|Tôi tìm thấy một đồng xu dưới ghế sô pha.
+coconut|Can you crack this coconut open?|Bạn bổ giúp mình quả dừa này được không?
+green apple|This green apple is too sour for me.|Quả táo xanh này chua quá với mình.
+butter|Spread some butter on the toast while it's hot.|Phết bơ lên bánh mì nướng khi bánh còn nóng nhé.
+peanuts|Does this sauce contain peanuts?|Nước chấm này có đậu phộng không?
+bubble tea|Let's get bubble tea after class.|Tan học đi uống trà sữa trân châu nhé.
+baby formula|Which aisle has baby formula?|Sữa công thức cho bé ở dãy nào vậy?
+parrot|Our parrot can copy the doorbell.|Con vẹt nhà mình bắt chước được tiếng chuông cửa.
+chick|A tiny chick poked its head out of the shell.|Một chú gà con bé xíu thò đầu ra khỏi vỏ trứng.
+toe|I stubbed my toe on the bed.|Tôi va ngón chân vào giường.
+tissue|Could you pass me a tissue?|Bạn đưa mình một tờ khăn giấy được không?
+service bell|Ring the service bell if the desk is empty.|Nếu không có ai ở quầy thì bấm chuông gọi nhé.
+envelope|Don't seal the envelope yet.|Khoan dán phong bì nhé.
+stand|Stand next to me for the photo.|Đứng cạnh mình để chụp ảnh nhé.
+wink|Dad gave me a wink across the table.|Bố ngồi đối diện nháy mắt với tôi.
+copy|Copy the link before you close the tab.|Sao chép đường dẫn trước khi đóng thẻ nhé.
+barcode|The scanner can't read this barcode.|Máy quét không đọc được mã vạch này.
+coverage|Does my policy include dental coverage?|Bảo hiểm của tôi có chi trả chi phí nha khoa không?
+spare part|We're waiting for a spare part from Japan.|Chúng tôi đang đợi một phụ tùng từ Nhật Bản.
+forklift|You'll need a forklift to unload those pallets.|Bạn sẽ cần xe nâng để dỡ những pa-lét đó.
+scale|Set the empty tray on the scale first.|Đặt khay rỗng lên cân trước.
+toxic waste|The factory paid to have its toxic waste removed.|Nhà máy thuê người xử lý chất thải độc hại.
+bacteria|Some bacteria help us digest food.|Một số vi khuẩn giúp chúng ta tiêu hóa thức ăn.
+groundwater|Local farms rely on groundwater for irrigation.|Các trang trại địa phương dựa vào nước ngầm để tưới tiêu.
+tornadoes|Two tornadoes touched down within an hour.|Hai cơn lốc xoáy chạm đất chỉ trong vòng một giờ.
+mortality|Infant mortality fell as access to clean water improved.|Tỷ lệ tử vong ở trẻ dưới một tuổi giảm khi người dân dễ tiếp cận nước sạch hơn.
+job security|For many workers, job security matters more than a bonus.|Với nhiều lao động, công việc ổn định quan trọng hơn tiền thưởng.
+dropout rates|Dropout rates fell after the school introduced free bus passes.|Tỷ lệ bỏ học giảm sau khi trường cấp vé xe buýt miễn phí.
+accents|Even the twins have different accents.|Ngay cả hai anh em sinh đôi cũng có giọng khác nhau.
+meteors|We counted twelve meteors before dawn.|Chúng tôi đếm được mười hai sao băng trước bình minh.
+fossils|We found fossils in a slab of limestone.|Chúng tôi tìm thấy hóa thạch trong một phiến đá vôi.
+horizontal axis|Each tick on the horizontal axis represents a year.|Mỗi vạch trên trục ngang biểu thị một năm.
+vertical axis|The vertical axis shows rainfall in millimeters.|Trục dọc thể hiện lượng mưa tính bằng milimét.
+patience|Teaching a puppy to sit takes patience.|Dạy chó con ngồi cần sự kiên nhẫn.
+atoms|A water molecule contains three atoms.|Một phân tử nước chứa ba nguyên tử.
+evolution|The exhibit traces the evolution of whales.|Triển lãm mô tả quá trình tiến hóa của cá voi.
+moreover|The flat is small. Moreover, it gets very little sunlight.|Căn hộ nhỏ. Hơn nữa, nó nhận được rất ít ánh nắng.

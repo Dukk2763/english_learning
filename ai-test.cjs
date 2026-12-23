@@ -15,6 +15,11 @@ assert.throws(()=>validate(JSON.stringify({...mock,scores:[99,8,7,6]}),speaking)
 assert.throws(()=>validate(JSON.stringify({...mock,scores:[6]}),essay))
 assert.equal(validate(JSON.stringify(mock),{...essay,text:'Nothing else'}).fixes.length,0)
 assert.equal(validate(JSON.stringify(mock),essay).fixes.length,1)
+const chat={kind:'conversation',part:1,prompt:'At a coffee shop',text:'Can I have tea?',history:[]}
+assert.ok(build(chat).systemInstruction.parts[0].text.includes('Role play'))
+assert.equal(validate(JSON.stringify({reply:'Of course.',feedback:'Good.'}),chat).reply,'Of course.')
+assert.throws(()=>build({...chat,history:['a'.repeat(1600)]}))
+assert.throws(()=>validate('{}',chat))
 process.env.GEMINI_API_KEY='fake-local-test'
 global.fetch=async(url,options)=>{
  assert.equal(url,'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent')

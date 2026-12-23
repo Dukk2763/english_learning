@@ -34,6 +34,7 @@ function checkPlus(value){
  if(a.done)return
  const clean=s=>String(s).toLowerCase().replaceAll('’',"'").replace(/[.,!?“”"]/g,'').trim().replace(/\s+/g,' ')
  const ok=a.correct?a.correct(value):clean(value)===clean(a.target)
+ if(location.pathname.includes('/sentences'))learning.practiceDate=dayKey()
  a.done=true;saveLearning(true)
  el('answerPlus').hidden=true
  el('resultPlus').innerHTML=`<section class="panel ${ok?'good':a.manual?'':'bad'}"><b>${ok?'Chính xác':a.manual?'Bản dịch tham khảo':'Cần xem lại'}</b><p>Bạn viết · ${safe(value)}</p><p>${safe(a.target)}</p>${safe(a.explanation)}</section>`
@@ -870,6 +871,148 @@ const gradedStories=[
   ]
  ]
 ]
+const readingQuestions=[
+ [
+  "What shape is on the cup?",
+  "Which drink does the child have with milk?",
+  "Where do they sit to count buses?",
+  "What helps the child recognise the right cup?",
+  "What does the writer now keep in the cup?"
+ ],
+ [
+  "What new green item does the child have?",
+  "How many books can the child borrow at once?",
+  "Which animals interest the younger brother?",
+  "What falls out near the end of the book?",
+  "Which group used to organise treasure hunts?"
+ ],
+ [
+  "How does the child describe the red train?",
+  "Where is Mum keeping the tickets?",
+  "What instrument does their neighbour have?",
+  "How does the boy react to the stop in the tunnel?",
+  "What can the passengers see when they leave the tunnel?"
+ ],
+ [
+  "Which fruit smells good at the market?",
+  "What does the woman invite the child to do?",
+  "Who is the bag of fruit for?",
+  "Which vehicle do the pears roll under?",
+  "What do they make to serve with ice cream?"
+ ],
+ [
+  "What would Ben like to eat?",
+  "What food arrives with the menu?",
+  "What would help Ben read the small print?",
+  "Which dish reminds Ben of childhood?",
+  "Where did the chef and Ben both grow up?"
+ ],
+ [
+  "What is wrong with the size of the shirt?",
+  "Which colour is available in a smaller size?",
+  "What occasion is the gift for?",
+  "What part of the shirt is next to the hole?",
+  "What design does the writer sew over it?"
+ ],
+ [
+  "What animal is the film about?",
+  "Complete the seating detail. They sit in the last ____.",
+  "What frightens the animal?",
+  "What colour does the screen turn?",
+  "What part of the film does a child invent?"
+ ],
+ [
+  "How does the bakery feel inside?",
+  "When does the uncle work?",
+  "What goes into the round loaf?",
+  "What does the dough stick to?",
+  "What does the first loaf resemble?"
+ ],
+ [
+  "Who will receive the parcel?",
+  "What red item is in the box?",
+  "What does the clerk weigh the parcel on?",
+  "What information does the cousin help correct?",
+  "Where was the photograph taken?"
+ ],
+ [
+  "What does the room have two of?",
+  "What can they see from the balcony?",
+  "What is the white bird waiting for?",
+  "Where do the birds sometimes fly?",
+  "What does the bird catch for its young?"
+ ],
+ [
+  "What colour are the flowers?",
+  "How many roses can the child afford?",
+  "What material protects the flowers?",
+  "What holds the roses while Mum is away?",
+  "What does the neighbour leave as payment?"
+ ],
+ [
+  "What does the writer say about the shoes?",
+  "What time does the class begin?",
+  "What does the gym lend the writer?",
+  "How does the coach suggest slowing down?",
+  "What does the writer use to track improvement?"
+ ],
+ [
+  "What large object is on display?",
+  "Which part of the dinosaur was long?",
+  "What does the guide let them touch?",
+  "How many children fit inside the outline?",
+  "Where does the teacher take the class to measure a step?"
+ ],
+ [
+  "Is the bicycle new or old?",
+  "What landmark is near the repair shop?",
+  "What has punctured the tyre?",
+  "What liquid helps reveal the hole?",
+  "What does the writer buy for future repairs?"
+ ],
+ [
+  "How does the writer describe the pool?",
+  "What yellow item is the friend wearing?",
+  "What do the swimmers hold for support?",
+  "What does the friend lend the writer?",
+  "How does the line of tiles help the writer swim?"
+ ],
+ [
+  "Where does Linh sit?",
+  "What does the teacher draw?",
+  "How does the class learn the room names?",
+  "What must Linh avoid looking at while drawing?",
+  "Which word is paired with above in the final sentence?"
+ ],
+ [
+  "How does the weather feel?",
+  "Which flavour does the narrator prefer?",
+  "What do the children eat with?",
+  "What gets stained by chocolate?",
+  "What does the writer now carry to deal with spills?"
+ ],
+ [
+  "What is wrong with the flight?",
+  "At which gate are they waiting?",
+  "What equipment broadcasts their names?",
+  "Which object did Dad forget?",
+  "Who appears together in the special photograph?"
+ ],
+ [
+  "Which animal is on the cover?",
+  "How many dollars does the child have?",
+  "Where does the bookseller point out a cheaper copy?",
+  "What was used to write the name?",
+  "What does the older sister recommend reading next?"
+ ],
+ [
+  "What is the grass like?",
+  "What stands over the bench?",
+  "What do they put their lunch on?",
+  "Where does the wind blow the hat?",
+  "What helps dry the hat during the picnic?"
+ ]
+]
 function storyPage(i,m,key){
  i%=100
  const [title,place,goal,first,second,reason,benefit]=contexts[i%20]
@@ -880,6 +1023,31 @@ function storyPage(i,m,key){
  ['Could I get '+first+'?','Sorry, '+reason+'.','How about '+second+'?','Good choice!'],
  ['Why did you choose '+second+'?','Well, '+reason+'.','Was that the only reason?','No, '+benefit+'.'],
  ['Did you manage to '+goal+'?','Yes, but I had to change my plans.','What happened?','I wanted '+first+', but '+reason+'.','So what did you choose?','I went with '+second+' instead.']]
+ const sceneNotes=[
+  ['Is there anything to go with my drink?','Try the biscuits by the till.'],
+  ['Do I need my library card?','Yes, or you can show the app on your phone.'],
+  ['Will I have to change on the way?','No, this service goes straight to York.'],
+  ['Can you weigh these for me?','Of course. Would you like a bag?'],
+  ['Could we sit outside?','Certainly. The table by the door is free.'],
+  ['Can I get a gift receipt?','Sure. It will be inside the bag.'],
+  ['Are there two seats together?','Yes, right at the back.'],
+  ['Can you wrap that up for me?','Of course. Mind the hot tray.'],
+  ['Do I need to write my address on the back?','Yes, just below the flap.'],
+  ['Is breakfast included?','Yes, we serve it downstairs from seven.'],
+  ['Could you put a card in with the flowers?','Yes. You can write a message here.'],
+  ['Do I need any equipment?','Just bring a towel and a water bottle.'],
+  ['Can I take photos inside?','Yes, but please turn off the flash.'],
+  ['Does the price include a helmet?','Yes. Try this one for size.'],
+  ['Where can I leave my shoes?','There are lockers by the showers.'],
+  ['Is there a placement test?','Yes, you can take it online.'],
+  ['Could I have a small cup?','Of course. Help yourself to a spoon.'],
+  ['Where can I buy a ticket?','Use the machine by the exit.'],
+  ['Could you take the price tag off?','Sure. Shall I wrap it as well?'],
+  ['Can we stay until sunset?','Yes. The gates close at nine.']
+ ][i%20]
+ if(j===2)conversations[j].push(...sceneNotes)
+ if(j===3)conversations[j].push('What did you ask next?',`I asked, “${sceneNotes[0]}”`)
+ if(j===4)conversations[j].push('Did you have any other questions?',`I asked, “${sceneNotes[0]}” They said, “${sceneNotes[1]}”`)
  const isRead=key==='read'
  const story=gradedStories[i%20]
  const [left,word,right,...other]=story[j]
@@ -895,9 +1063,10 @@ function storyPage(i,m,key){
  const answer=[first,time,second,reason,second][j]
  const opts=j===1?[time,'six','eight']:j===3?[reason,contexts[(i+1)%20][5],'the place is closed']:[first,second,'neither option']
  return `<section class="panel"><small>${['Pre-A1','A1','A1+','A2','B1'][j]} · ${title}${isRead?"":" · "+person}</small>${btn("Chép chính tả từng câu",`lab('${key}',${i},1)`)}
+ ${!isRead?accentMenu()+actions([['Nghe cả đoạn',`speakScene([...document.querySelectorAll('.dialogLine')].map(x=>x.textContent))`]]):''}
  ${isRead?'<details open><summary>Đọc bài rồi thu gọn để tự kiểm tra</summary>':''}
- ${lines.map((s,k)=>`<p lang="en">${isRead?'':k%2?'B · ':'A · '}${s} <button class="link" onclick="loopSpeak(this.parentNode.querySelector('span').textContent)" aria-label="Nghe câu">▶</button><span hidden>${s}</span></p>`).join('')}
- ${isRead?`</details><h3>Điền chi tiết còn thiếu</h3><p lang="en">${left} ___ ${right}</p>${taskPlus(word,'Đối chiếu với câu trong bài “'+left+word+right+'”',[word,...other])}`:`<h3>${j===0&&!isRead?'What does speaker B want?':q}</h3>${taskPlus(answer,'Tìm chi tiết trực tiếp trong bài. '+['want diễn tả điều muốn có.','at + giờ chỉ thời điểm.','instead là thay vào đó.','Phân biệt lý do thay đổi và lợi ích đi kèm.','Lựa chọn cuối khác dự định ban đầu.'][j],opts)}`}</section>`+navPlus(key,i,100)+actions(['Pre-A1','A1','A1+','A2','B1'].map((s,i)=>[s,`lab('${key}',${20*i})`]))
+ ${lines.map((s,k)=>`<p lang="en">${isRead?'':k%2?'B · ':'A · '}${s} <button class="link" onclick="loopSpeak(this.parentNode.querySelector('span').textContent)" aria-label="Nghe câu">▶</button><span hidden class="dialogLine">${s}</span></p>`).join('')}
+ ${isRead?`</details><h3 lang="en">${readingQuestions[i%20][j]}</h3>${taskPlus(word,'Đối chiếu với câu trong bài “'+left+word+right+'”',[word,...other])}`:`<h3>${j===0&&!isRead?'What does speaker B want?':q}</h3>${taskPlus(answer,'Tìm chi tiết trực tiếp trong bài. '+['want diễn tả điều muốn có.','at + giờ chỉ thời điểm.','instead là thay vào đó.','Phân biệt lý do thay đổi và lợi ích đi kèm.','Lựa chọn cuối khác dự định ban đầu.'][j],opts)}`}</section>`+navPlus(key,i,100)+actions(['Pre-A1','A1','A1+','A2','B1'].map((s,i)=>[s,`lab('${key}',${20*i})`]))
 }
 let partRun
 function partGroups(t){
@@ -937,7 +1106,7 @@ function partQuestion(){
   el('resultPlus').innerHTML+='<article>'+safe(b.audio?.replaceAll('|',' '))+'</article><p><b>Bẫy thường gặp</b> · '+tip+'</p>'+btn('Câu tiếp theo','nextPart()')
  }
  return `<section class="panel"><small>Câu ${pos+1} / ${qs.length}</small>${stimulus(b,si)}
- ${b.audio?`<audio controls src="audio/${b.scene?'photo-':''}${b.recording||t+'-'+j}.mp3"></audio>`:''}<p>${safe(q.p)}</p>${task}</section>`
+ ${b.audio?`<audio controls src="audio/${b.scene?'photo-':''}${b.recording||t+'-'+j}.mp3"></audio>${accentMenu()}${link('Nghe theo giọng đã chọn',"speakScene(partRun.qs[partRun.pos].b.audio.split('|'))")}`:''}<p>${safe(q.p)}</p>${task}</section>`
 }
 function nextPart(){partRun.pos=(partRun.pos+1)%partRun.qs.length;el('partBody').innerHTML=partQuestion()}
 function academicPage(n){
@@ -1022,21 +1191,30 @@ store|update|the price tags|store manager|sale|sales assistant
 clinic|confirm|the appointments|clinic director|appointment|nurse
 restaurant|check|the reservations|restaurant owner|reservation|host
 airport|scan|the boarding passes|gate supervisor|departure|gate agent`.split('\n').map(s=>s.split('|'))
+const workplacePrompts=lines(`Before signing the receipt, drivers must ___ each crate for damage.|A notice by the loading bay asks us ___ the marked route.|Call dispatch ___ a seal is broken.|The supplier sent the missing customs forms ___ email.|The night shift needs three additional ___ to handle holiday orders.|The supervisor explained the new stacking limits ___.|Neither the driver nor the loaders ___ hurt when the ramp collapsed yesterday.|The inspector ___ spotted the leak stopped the unloading process.|Leave the pallet on the truck ___ a bay becomes available.|The first container from Busan is due ___ Monday morning.
+Housekeeping must ___ a room for a guest arriving at dawn.|Several guests asked us ___ up on their missing luggage.|Dial zero ___ you need an extra blanket.|Would you prefer to receive your receipt ___ email?|During festival week the hotel takes on three additional ___.|At check-in, the clerk explained the late checkout policy ___.|Neither the bride nor her guests ___ charged for parking yesterday.|Visitors ___ book directly get breakfast at no extra cost.|We can store your bags ___ your train leaves.|The rooftop pool closes for repairs ___ Friday morning.
+Operators must ___ the emergency brake at the start of each shift.|The safety officer asked us ___ the yellow line to the exit.|Press the red button ___ the belt jams.|Head office circulated the recall notice ___ email.|With a second assembly line opening, we need three additional ___.|The engineer explained the cause of the vibration ___.|Neither the motor nor its bearings ___ damaged in yesterday's test.|Anyone ___ enters the cutting room must wear goggles.|Keep the guard in place ___ the blade stops spinning.|A crew will install the replacement motor ___ Tuesday morning.
+Before we reimburse you, we must ___ your receipts.|The auditors asked us ___ the new travel policy.|Attach a bank statement ___ you paid by wire transfer.|I normally submit my mileage log ___ email.|The payroll team added three additional ___ to the benefits plan.|Our accountant explained the discrepancy ___.|Neither the director nor the partners ___ in the office yesterday.|Staff members ___ travel frequently may request a corporate card.|Keep your receipts ___ the refund appears on your statement.|The budget committee meets ___ Wednesday morning.
+Cashiers must ___ the display whenever a price changes.|The floor manager asked us ___ customers' instructions for gift wrapping.|Bring your receipt ___ you plan to exchange a sale item.|Shoppers can now receive discount codes ___ email.|Each outlet will recruit three additional ___ for the holiday rush.|The cashier explained the return policy ___.|Neither the sign nor the banners ___ visible from the road yesterday.|The assistant ___ helped me find a suit also arranged alterations.|Please keep the doors locked ___ the cash drawers are ready.|The winter clearance sale starts ___ Saturday morning.
+Patients must ___ their appointments at least a day in advance.|My dentist asked me ___ a softer brushing technique.|Tell the nurse ___ you feel dizzy after the injection.|You can request a copy of the referral ___ email.|The clinic trained three additional ___ to use the booking system.|The nurse explained the preparation steps ___.|Neither the surgeon nor the interns ___ scheduled to work yesterday.|A patient ___ needs an interpreter should notify reception.|Stay seated ___ the nurse calls your name.|The mobile clinic visits our neighborhood ___ Thursday morning.
+Servers must ___ each order for allergy warnings.|The chef asked us ___ the recipe exactly.|Let us know ___ anyone in your party needs a high chair.|Our fish supplier sends a daily price list ___ email.|The owner brought in three additional ___ for the wedding banquet.|The host explained the seating arrangements ___.|Neither the oven nor the grills ___ working yesterday.|Diners ___ order the tasting menu can watch the chef at work.|Let the bread cool ___ the crust feels firm.|Our first cooking class takes place ___ Sunday morning.
+Gate agents must ___ each boarding pass separately.|An airport official asked us ___ the signs for connecting flights.|See a gate agent ___ your seat number is missing.|Passengers were notified of the gate change ___ email.|The airline assigned three additional ___ to the transfer desk.|The pilot explained the reason for the delay ___.|Neither the captain nor the flight attendants ___ on duty yesterday.|Travelers ___ have already checked in can go straight to security.|Remain behind the line ___ your boarding group is called.|The new nonstop service begins ___ Monday morning.`)
 function businessQuestions(s,n){
- const [place,v,object,manager,event,worker]=businessSets[n]
+ const v=businessSets[n][1]
  const stem=v.endsWith('e')?v.slice(0,-1):v==='scan'?'scann':v
- const rows=[
- [`All employees at the ${place} must ___ ${object} before noon.`,`${v}/${v}s/${stem}ing/${stem}ed`,'Sau must dùng động từ nguyên mẫu.'],
- [`The ${manager} asked us ___ the revised schedule.`,'to follow/followed/follows/following','Ask someone to do something là yêu cầu ai làm gì.'],
- [`Please speak to the ${worker} ___ you need assistance.`,'if/despite/during/unless','If diễn tả điều kiện cần giúp đỡ. Unless đảo nghĩa thành trừ khi.'],
- [`The ${event} was confirmed ___ email.`,'by/from/on/during','By email là qua thư điện tử.'],
- [`The ${place} has hired three additional ___ this month.`,'employees/employ/employed/employing','Sau three additional cần danh từ đếm được số nhiều.'],
- [`The ${manager} explained the changes ___.`,'clearly/clear/clarity/clearing','Trạng từ bổ nghĩa cho động từ explained.'],
- [`Neither the ${manager} nor the assistants ___ available yesterday.`,'were/was/is/has','Với neither…nor, chia theo assistants gần nhất. Yesterday yêu cầu quá khứ.'],
- [`The ${worker} ___ called you is on leave today.`,'who/whose/whom/where','Đại từ quan hệ làm chủ ngữ chỉ người dùng who.'],
- [`Please wait ___ the ${manager} returns.`,'until/during/despite/within','Until đi với mệnh đề để nêu mốc kết thúc việc chờ.'],
- [`The ${place} will reopen ___ Monday morning.`,'on/in/at/for','Dùng on trước buổi gắn với một ngày cụ thể.']]
- rows.forEach(([p,o,e],j)=>{
+ const grammar=[
+ [`${v}/${v}s/${stem}ing/${stem}ed`,'Sau must dùng động từ nguyên mẫu.'],
+ ['to follow/followed/follows/following','Ask someone to do something là yêu cầu ai làm gì.'],
+ ['if/despite/during/unless','If diễn tả điều kiện để thực hiện hành động. Unless đảo nghĩa thành trừ khi.'],
+ ['by/from/on/during','By email là qua thư điện tử.'],
+ ['employees/employ/employed/employing','Sau three additional cần danh từ đếm được số nhiều.'],
+ ['clearly/clear/clarity/clearing','Trạng từ bổ nghĩa cho động từ explained.'],
+ ['were/was/is/has','Với neither…nor, chia theo danh từ số nhiều gần nhất. Yesterday yêu cầu quá khứ.'],
+ ['who/whose/whom/where','Đại từ quan hệ làm chủ ngữ chỉ người dùng who.'],
+ ['until/during/despite/within','Until đi với mệnh đề để nêu mốc kết thúc việc chờ.'],
+ ['on/in/at/for','Dùng on trước buổi gắn với một ngày cụ thể.']]
+ grammar.forEach(([o,e],j)=>{
+  const p=workplacePrompts[n][j]
   const q=Q(p,o,e+' Câu hoàn chỉnh — '+p.replace('___',o.split('/')[0]))
   s.blocks[j]={...s.blocks[j],qs:[q]}
  })

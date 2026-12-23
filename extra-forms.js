@@ -89,15 +89,27 @@ function toeAudio(n,s){
  }
  for(let j=0;j<23;j++){
   const {title,day,later,room,alt,staff,item,reason,action}=facts(n,j)
-  const audio=j<13?`Hi, I just saw the announcement about the ${title}. Are we still using the ${room} on ${day}?|No, ${reason}. We've moved the event to the ${alt} on ${later}.|I'll bring the ${item}. Is there anything else I can do?|Please ${action}. The ${staff} will meet you there at nine.`:
-  `This message is for everyone attending the ${title}. Please ignore the original booking for ${day} in the ${room}. Because ${reason}, we will meet in the ${alt} on ${later}. Remember to bring your ${item}. Our ${staff} will be available to answer questions. Volunteers should ${action} before leaving today. Thank you for your flexibility.`
+  const audio=(j<13?[
+   `Did you print the invitations for the ${title} yet?|Just a proof. Why?|Well, ${reason}. We're switching to ${later} in the ${alt}.|Good thing I asked. I'll have the ${item} with me. Who can help if I get stuck?|Our ${staff}. Oh, and could you ${action} before lunch?`,
+   `I'm outside the ${room}. I thought the ${title} was today.|Didn't you get my message? We had to postpone it because ${reason}. Come back on ${later}.|Same room?|No, the ${alt}. Bring your ${item} and ask the ${staff} if you need a hand.|All right. I'll ${action} as soon as I get back.`,
+   `Before I ${action}, can we double-check the arrangements for the ${title}?|Sure. Cross out ${day} and write ${later}. The ${alt} is booked for us now.|What happened?|Apparently ${reason}. Don't forget your ${item}. The ${staff} can answer any other questions.`,
+   `I've packed the ${item} for the ${title}. Anything else?|Yes, please ${action}. I just got off the phone with the venue. It turns out ${reason}.|Does that affect our booking?|It does. We've got the ${alt} on ${later} instead. The ${staff} will be there to help.`,
+   `Can you put me through to someone about the ${title}?|The ${staff} handles enquiries. Is it about the change of venue?|Yes, I'm still seeing the ${room} on my calendar.|That's out of date. Since ${reason}, we're meeting in the ${alt} on ${later}. Please bring your ${item}.|Thanks. I'll ${action} right away.`,
+   `I can ${action} if you take care of the refreshments.|That would be great. Could you also bring your ${item} to the ${title}?|Of course. Is ${day} still good?|Actually, ${reason}. It's now on ${later} in the ${alt}. Talk to the ${staff} if there's a problem.`
+  ]:[
+   `A quick update for those helping with the ${title}. We've secured the ${alt} for ${later}. The original arrangements fell through because ${reason}. Please bring your ${item} when you arrive. Before then, would someone ${action}? Questions should go to the ${staff}.`,
+   `You've reached the recorded information line for the ${title}. As ${reason}, the date printed on your invitation is no longer valid. Please join us on ${later} in the ${alt} and bring your ${item}. Volunteers, please ${action}. To speak with the ${staff} for assistance, stay on the line.`,
+   `Hello, it's Kim. I'm on my way to the ${alt} to set up for the ${title} on ${later}. Could you ${action} for me? The ${staff} is available if you have any questions. I know it's short notice, but ${reason}. And one last thing. We'll need you to bring your ${item}.`,
+   `The next item on our agenda is the ${title}. Some of you have asked why we can't go ahead on ${day}. Well, ${reason}. We've arranged to use the ${alt} on ${later} instead. Your ${item} will be needed on the day. Please ${action} this afternoon. Our ${staff} can help with any enquiries.`,
+   `Thanks for signing up for the ${title}. When you arrive on ${later}, head straight to the ${alt}. Bring your ${item} with you. The change was necessary because ${reason}. If you need directions, contact our ${staff}. We're also asking volunteers to ${action}.`
+  ])[j<13?(j+n)%6:(j+n)%5]
   const questions=[
    pickPlus('Where will the event take place?',alt,rooms,'Chú ý địa điểm thay thế. Phòng ban đầu là '+room+'.'),
-   pickPlus('Why did the plan change?',reason,reasons,'Nghe lý do ngay trước thông báo thay đổi.'),
+   pickPlus('Why did the plan change?',reason,reasons,'Đối chiếu nguyên nhân với lời giải thích của người nói.'),
    pickPlus('What should be brought to the event?',item,objectsPlus,'Bring chỉ đồ cần mang theo.'),
    pickPlus('On which day will the event take place?',later,weekdays,'Lịch cũ là '+day+', cần chọn lịch mới.'),
-   pickPlus('Who will be there to assist?',staff,staffRoles,'Nghe chức danh được nêu cuối đoạn.'),
-   pickPlus('What action is requested?',action,noticeActions,'Lời yêu cầu nằm cuối đoạn, khác với việc mang '+item+'.')]
+   pickPlus('Who will be there to assist?',staff,staffRoles,'Nghe chức danh người có thể hỗ trợ.'),
+   pickPlus('What action is requested?',action,noticeActions,'Tìm việc cần làm ngoài việc mang '+item+'.')]
   block(s,j<13?3:4,'',audio,[0,1,2].map(k=>questions[k*2+((n+j+k)%2)]))
  }
 }
@@ -121,7 +133,29 @@ function academicAudio(n,s){
    ['Colour of the team folder',color,`Use the ${color} folder for your team. The black one is for the staff.`],
    ['Main source of information',method,`We decided against using newspaper reports. Our main source of information will be ${method}.`]]
   const intro=['Hello, I am calling about joining your project on ','Welcome to this briefing about ','Can we go through our research plan for ','This lecture will examine the design of a field study on '][j]+topic+(j%2?' .':'?')
-  const audio=[intro,...details.map(([label,a,line],i)=>j%2?line:(i?'Could you also confirm the '+label.toLowerCase()+'? |':'Certainly. ')+line)].join('|')
+  const questions=['Which neighbourhood are you covering?','When do we start?','And which day did you settle on for the last meeting?','Where exactly should I go?','Who should I speak to when I arrive?','Did you get enough volunteers?','What do we need to pick up?','How much can each of us spend on materials?','Which folder is ours?','Where will most of the evidence come from?']
+  const context=[
+   'My balcony crop failed last year. I wonder how much difference a few hours of shade can make.',
+   'The beach looks empty from the road. Down on the sand the tracks tell a different story.',
+   'One of the drivers let me ride along after midnight. The last stop was surprisingly busy.',
+   'Borrowing a book used to be the main reason for visiting. Today people come in to study or simply to sit somewhere warm.',
+   'Our kitchen weighs the leftovers every afternoon, but nobody records what was on the menu.',
+   'You can see the difference between the two rows of trees even from the bus.',
+   'I nearly hit a pedestrian on that bend last week. We both had to stop.',
+   'A bill can fall even when a household uses more power. Think about how a change in price might affect the figures.'
+  ][k%8]
+  const lead=k<8?context:[
+   `The field notes on ${topic} have just arrived. Could we go over the arrangements?`,
+   `Before you head out to study ${topic}, let me explain what your first visit will involve.`,
+   `My draft on ${topic} still has a few gaps. Can I check the practical details with you?`,
+   `In today's case study on ${topic}, the most interesting decisions were made before a single observation was recorded.`
+  ][j]
+  const turns=j%2?[intro+' '+lead]:[intro+' '+lead+' '+questions[0]]
+  details.forEach(([label,a,line],i)=>{
+   if(i&&! (j%2))turns.push(questions[i])
+   turns.push(line)
+  })
+  const audio=turns.join('|')
   block(s,j+1,'',audio,details.map(([label,a,line])=>Q(label+' — ____',a,'Dẫn chứng “'+line+'” Điền một từ hoặc số cho mục '+label+'.')))
  }
 }
@@ -241,31 +275,45 @@ const workplaceDocs=[
   "How much is this order worth?~*~Frames requested: none"
  ]
 ]
+const workplaceDetails=lines(`Who is responsible ___ checking the seals on refrigerated trucks?|We need a ___ pallet than this one for the motor.|Please clear aisle six ___ the end of the shift.|Dispatch has ___ printed all 400 labels.|We plan ___ a driver with a forklift license.|Send the damaged cartons back to ___.|The loading bay stayed dry ___ the heavy rain.|Only half the trucks arrived ___ time last week.|For a replacement manifest, ___ the dispatch desk.|Our last shipment left two hours ___.|The warehouse has doubled ___ storage capacity.|The reversing alarm must sound ___ enough to alert pedestrians.|Leave a gap between pallets ___ air can circulate.|The last crate ___ weighed yesterday.|Are you interested in ___ how to drive a forklift?|Attach a short ___ of the damage to your claim.|Bay four has been closed ___ January.|Can a shift leader ___ overtime?|The next truck is due ___ an hour.|Check the collection times on ___ website.
+Reception is responsible ___ arranging airport transfers.|Is the corner suite ___ than the garden suite?|Guests must settle their bills ___ noon on departure day.|Someone has ___ claimed the blue suitcase.|Does the hotel plan ___ a full-time pianist?|A guest mailed the missing room key to ___.|Every room was booked ___ the rail strike.|The shuttle rarely leaves ___ time in winter.|For help with theater tickets, ___ the concierge.|The honeymoon suite was renovated six months ___.|The hotel offers free parking to ___ guests.|A guest in the hallway was talking ___ enough to wake us.|Hang this card outside ___ housekeeping knows you need towels.|A wallet ___ found beside the pool yesterday.|Our receptionists are interested in ___ basic sign language.|Could you give me a ___ of your lost bag?|The spa has been open daily ___ April.|Only the duty manager can ___ a late checkout.|Your taxi will be here ___ an hour.|Photos of each suite appear on ___ website.
+Every operator is responsible ___ cleaning one machine.|The replacement gear is slightly ___ than the original.|Finish the pressure test ___ the end of the day.|The supplier has ___ shipped the missing bolts.|The plant plans ___ six apprentices in June.|The testing laboratory returned the samples to ___.|Production continued ___ a shortage of steel.|Did the spare parts arrive ___ time?|To order protective glasses, ___ the safety office.|This belt was installed just three weeks ___.|Each machine has ___ own serial number.|The siren rang ___ enough to be heard outside.|Mark every batch ___ we can trace faulty parts.|Line three ___ shut down for repairs yesterday.|Two interns expressed interest in ___ to weld.|The manual includes a ___ of each switch.|We have used recycled aluminum ___ 2019.|Can the engineer ___ this design without further testing?|The paint will dry ___ an hour.|Download the latest assembly guide from ___ website.
+Which department is responsible ___ travel expenses?|Our training budget is ___ than last year's.|Submit your mileage claim ___ the end of the month.|The client has ___ paid the deposit.|Do the partners plan ___ another accountant?|Please forward any overdue invoices to ___.|Sales rose ___ a decline in advertising spending.|Paying suppliers ___ time helps maintain good relationships.|For a breakdown of the charges, ___ payroll.|I filed my tax return a week ___.|The firm has moved ___ headquarters downtown.|Please speak ___ enough for colleagues in the back row to hear.|Number the receipts ___ I can match them to the entries.|The final installment ___ transferred yesterday.|Several analysts are interested in ___ to code.|Include a brief ___ of every expense.|Our rent has remained unchanged ___ June.|Who can ___ a loan of this size?|The audit team will arrive ___ an hour.|A copy of the annual report is available on ___ website.
+Cashiers are responsible ___ balancing their drawers.|Do you have a ___ size than this one?|Remove all expired coupons ___ the end of the sale.|The customer has ___ tried on both pairs.|Our busiest branch plans ___ seasonal staff.|Please bring any items without tags to ___.|The store drew a crowd ___ the freezing weather.|The doors opened ___ time even with a power outage.|For assistance with bulky items, ___ a sales associate.|I bought this kettle three days ___.|The shop displays local artwork in ___ front window.|The manager spoke ___ enough to be heard over the music.|Keep the original tag ___ we can verify the price.|The last display model ___ sold yesterday.|New cashiers are interested in ___ how returns work.|Give the security guard a ___ of the missing child.|These jackets have been on sale ___ Saturday.|Can a cashier ___ a cash refund?|The next batch of fresh bread will be ready ___ an hour.|Browse the full range on ___ website.
+The duty nurse is responsible ___ storing patient records.|The new waiting room is considerably ___ than the old one.|Return the signed consent form ___ Friday at noon.|Your doctor has ___ reviewed the results.|The clinic plans ___ an interpreter for evening visits.|Please hand the completed questionnaire to ___.|The clinic opened as usual ___ the snowstorm.|Patients who arrive ___ time rarely have to wait.|To change your appointment, ___ reception.|My last eye exam was two years ___.|The laboratory delivers ___ reports electronically.|The receptionist called my name ___ enough for me to hear outside.|Write down your questions ___ you remember them during the visit.|The ultrasound machine ___ serviced yesterday.|Our volunteers are interested in ___ first aid.|The doctor asked for a ___ of the pain.|Dr. Lee has worked here ___ 2018.|Only a physician can ___ this request.|The dentist will be free ___ an hour.|Directions to the clinic are posted on ___ website.
+The head chef is responsible ___ planning the menu.|Could we move to a ___ table than this one?|Confirm the number of diners ___ noon tomorrow.|The kitchen has ___ run out of salmon.|We plan ___ a pastry chef before December.|The waiter brought the wrong bill to ___.|Every outdoor table was taken ___ the chilly weather.|The wedding cake arrived exactly ___ time.|For parties of ten or more, ___ the events team.|Our guests ordered dessert twenty minutes ___.|The restaurant grows ___ own herbs.|The band played ___ enough to drown out conversation.|Chill the glasses ___ the drinks stay cold longer.|The menu ___ translated into French yesterday.|The apprentices are interested in ___ to bake bread.|Each dish comes with a short ___ of its ingredients.|This family has run the café ___ 1985.|Can the chef ___ a menu change today?|Dinner service begins ___ an hour.|Reserve a table through ___ website.
+The ground crew is responsible ___ loading baggage.|This aircraft has a ___ cargo hold than its predecessor.|Be at the gate ___ 6 p.m. at the latest.|Flight 210 has ___ left the gate.|The airline plans ___ bilingual cabin crew.|Please show your travel documents to ___.|Several flights landed safely ___ the strong winds.|How many flights departed ___ time yesterday?|For help locating a bag, ___ our baggage team.|The last shuttle left five minutes ___.|The airline increased ___ baggage allowance.|The announcement was made ___ enough for passengers outside to hear.|Keep the aisle clear ___ the crew can move freely.|The first flight to Osaka ___ canceled yesterday.|Trainees are interested in ___ how radar works.|Please provide a ___ of your suitcase.|Gate eight has been unused ___ September.|Can the captain ___ a change of route?|Boarding will begin ___ an hour.|Track your flight on ___ website.`)
 function businessReading(n,s){
  const [place,v,object,manager,event,worker]=businessSets[n]
  const tag=venues[n]+' '+cap(place)
  const set=[
- [`The ${manager} is responsible ___ staff training.`,'for/to/at/about','Responsible for + danh từ là chịu trách nhiệm về việc gì.'],
- [`The new ${place} is ___ than the previous one.`,'larger/largest/large/largely','Than yêu cầu so sánh hơn.'],
- [`All ${event} details must be checked ___ the end of the day.`,'by/during/while/within','By the end of là hạn chót. Within cần một khoảng thời gian.'],
- [`The ${worker} has ___ completed the safety course.`,'already/yet/ago/last','Already đứng giữa has và phân từ trong câu khẳng định.'],
- [`${tag} plans ___ two new assistants.`,'to hire/hiring/hired/hires','Plan + to V diễn tả dự định.'],
- [`The ${manager} sent a copy of the report to ___.`,'us/we/our/ourselves','Sau giới từ to cần đại từ tân ngữ. Chủ ngữ không phải we nên không dùng phản thân.'],
- [`The ${place} remained open ___ the storm.`,'despite/although/because/while','Despite đi với danh từ và diễn tả nhượng bộ.'],
- [`All staff at ${tag} are expected to arrive ___ time.`,'on/for/with/under','On time là đúng giờ.'],
- [`If you have questions about the ${event}, ___ the office.`,'contact/contacted/contacts/contacting','Mệnh đề chính là câu mệnh lệnh dùng động từ gốc.'],
- [`The ${worker} submitted the report two days ___.`,'ago/since/last/next','Khoảng thời gian + ago dùng cho mốc quá khứ.'],
- [`${tag} offers training to ___ new employees.`,'its/it/itself/they','Its là tính từ sở hữu đứng trước cụm danh từ.'],
- [`The ${manager} spoke ___ enough for everyone to hear.`,'loudly/loudness/louder/loudest','Cấu trúc trạng từ + enough + to V.'],
- [`The ${place} will close early ___ the team can attend training.`,'so that/owing to/despite/in order to','So that dẫn mệnh đề mục đích có chủ ngữ.'],
- [`The ${event} schedule ___ revised yesterday.`,'was/were/has/is','Schedule số ít, bị động quá khứ vì có yesterday.'],
- [`Our ${worker} is interested in ___ a new language.`,'learning/learn/learned/learns','Sau giới từ in dùng V-ing.'],
- [`The ${manager} requested a ___ of the incident.`,'description/describe/descriptive/descriptively','A đứng trước danh từ đếm được số ít.'],
- [`The ${place} has been open ___ March.`,'since/for/during/until','Since dùng với mốc bắt đầu trong hiện tại hoàn thành.'],
- [`Only the ${manager} can ___ this change.`,'approve/approval/approved/approving','Can đi với động từ nguyên mẫu.'],
- [`A replacement ${worker} will arrive ___ an hour.`,'in/at/during/since','In an hour nghĩa là một giờ nữa.'],
- [`The ${event} details are available on ___ website.`,'our/we/ours/us','Our đứng trước danh từ website.']]
- set.forEach(([p,o,e],j)=>s.blocks[10+j].qs=[Q(p,o,e+' Câu đúng — '+p.replace('___',o.split('/')[0]))])
+ ['for/to/at/about','Responsible for + danh từ là chịu trách nhiệm về việc gì.'],
+ ['larger/largest/large/largely','Than yêu cầu so sánh hơn.'],
+ ['by/during/while/within','By + mốc thời gian nêu hạn chót. Within cần một khoảng thời gian.'],
+ ['already/yet/ago/last','Already đứng giữa has và phân từ trong câu khẳng định.'],
+ ['to hire/hiring/hired/hires','Plan + to V diễn tả dự định.'],
+ ['us/we/our/ourselves','Sau giới từ to cần đại từ tân ngữ. Chủ ngữ không phải we nên không dùng phản thân.'],
+ ['despite/although/because/while','Despite đi với danh từ và diễn tả nhượng bộ.'],
+ ['on/for/with/under','On time là đúng giờ.'],
+ ['contact/contacted/contacts/contacting','Mệnh đề chính là câu mệnh lệnh dùng động từ gốc.'],
+ ['ago/since/last/next','Khoảng thời gian + ago dùng cho mốc quá khứ.'],
+ ['its/it/itself/they','Its là tính từ sở hữu đứng trước cụm danh từ.'],
+ ['loudly/loudness/louder/loudest','Cấu trúc trạng từ + enough + to V.'],
+ ['so that/owing to/despite/in order to','So that dẫn mệnh đề mục đích có chủ ngữ.'],
+ ['was/were/has/is','Chủ ngữ số ít, bị động quá khứ vì có yesterday.'],
+ ['learning/learn/learned/learns','Sau giới từ in dùng V-ing.'],
+ ['description/describe/descriptive/descriptively','Sau mạo từ cần danh từ. Description là phần mô tả.'],
+ ['since/for/during/until','Since dùng với mốc bắt đầu trong hiện tại hoàn thành.'],
+ ['approve/approval/approved/approving','Can đi với động từ nguyên mẫu.'],
+ ['in/at/during/since','In an hour nghĩa là một giờ nữa.'],
+ ['our/we/ours/us','Our đứng trước danh từ website.']]
+ set.forEach(([o,e],j)=>{
+  const p=workplaceDetails[n][j]
+  s.blocks[10+j].qs=[Q(p,o,e+' Câu đúng — '+p.replace('___',o.split('/')[0]))]
+ })
+ // Vary grammar order without consuming the listening generator's random sequence.
+ const prompts=s.blocks.slice(0,30).map(b=>b.qs)
+ prompts.forEach((qs,i)=>{s.blocks[(i*7+n*11)%30].qs=qs})
  const [unit,training,door,request,context]=[
   ['dispatch office','handling fragile goods','loading bay','delivery claim','Two crates arrived with damaged seals.'],
   ['reservations desk','welcoming international guests','hotel lobby','late checkout request','Your return flight leaves after midnight.'],
@@ -501,6 +549,30 @@ const fieldNotes=[
   "A register of spare seats on journeys already being made may help a club keep players who would otherwise disappear from its membership list."
  ]
 ]
+const readingClaims=lines(`The shade cast by the beans grew over the summer.|1|Bóng đổ dài dần khi mùa hè trôi qua.
+Visitors preferred the flattest part of the beach.|0|Bãi đông khách nhất lại dốc nhất.
+Bad weather sometimes led to an earlier finish for night staff.|1|Quản lý cho nhân viên về sớm khi có bão.
+The branch next to the school was busiest before classes began.|2|Đoạn văn chỉ mô tả lượng khách sau giờ học, không so sánh với buổi sáng.
+The earliest football session left children little time for a meal.|1|Các em chỉ còn khoảng mười phút để ăn.
+Water soaked readily into the soil near the crossing.|0|Đất bị nén chặt nên nước chảy thẳng xuống cống.
+Parents paid for weekend cycling lessons.|2|Có nhắc tới cha mẹ đi bộ cùng con nhưng không nêu học phí.
+One household switched from electric heating to gas.|0|Gia đình đó chuyển từ khí đốt sang điện.
+A late discount helped one baker attract regular customers.|1|Việc giảm giá gần giờ đóng cửa tạo ra nhóm khách quen.
+The nursery used the largest tank in the study.|0|Vườn ươm dùng bể nhỏ nhất.
+The shopkeepers paid for the temporary diversion.|2|Có mô tả đường vòng qua các cửa hàng nhưng không nói ai trả tiền.
+In one building, cleaning up took longer than eating.|1|Thời gian rửa bát dài hơn bữa ăn.
+A technical fault caused the silence at the start of a recording.|0|Khoảng lặng được chủ ý dành cho việc quan sát.
+The afternoon shade fell some distance from the play equipment.|1|Bóng râm cách thiết bị vui chơi vài mét.
+The singer used a professional studio to record the difficult sections.|2|Đoạn văn không cho biết nơi thu âm.
+The group meeting near the bakery attracted newcomers despite its long route.|1|Nhóm vẫn có thêm thành viên dù tuyến đường khá dài.
+A garden wall had been removed to make room for a hedge.|0|Bức tường thay thế hàng rào cây, thứ tự ngược lại.
+The flowering period lasted about two weeks.|1|A fortnight tương đương hai tuần.
+The restaurant owned the company running the coastal tours.|2|Việc chia sẻ số khách đặt chỗ không cho biết quyền sở hữu.
+The new building shaded the entire roof.|0|Bóng tòa nhà chỉ phủ một góc mái.
+A ban on calls led some employees to change communication channels.|1|Nhân viên chuyển sang nhắn tin tức thời.
+Each of the neighbouring shops employed a separate driver for these deliveries.|0|Hai cửa hàng dùng chung một tài xế.
+Both partners could look at the picture during the description task.|0|Chỉ một người được xem hình.
+Five players began missing training after a parent's change of employment.|1|Việc đổi công việc xảy ra trước khi năm người cùng vắng buổi tập.`)
 function academicReading(n,s){
  s.blocks.forEach((b,j)=>{
   const k=n*3+j
@@ -514,10 +586,10 @@ function academicReading(n,s){
    `C. In ${month}, researchers selected ${count} ${sites} from a longer list. They matched them in pairs according to size and location. In each pair, one was selected by chance for the new approach, while the other continued as before. The decision was made after the initial observations had been recorded. This was important because knowing which group would receive the intervention might have influenced the way people described the starting conditions. Each pair was given a number rather than a public name.`,
    `D. Much of the evidence came from ${source}. A paper form was also available for anyone who preferred it. At first, the entries relating to ${material} varied so much in detail that comparison was almost impossible. One observer might provide a full paragraph, while another might simply leave an empty space. The project leader introduced a shared checklist. It distinguished between an activity that had not occurred and one that nobody had been available to record. Earlier entries were retained but marked as less reliable.`,
    `E. By the end of the first month, an unexpected pattern had emerged. The field notes indicated that ${finding}. This prompted the team to investigate the influence of ${factor}. Had they relied exclusively on the figures in the original spreadsheet, they might have attributed the entire difference to ${change}. Instead, they went back to the ${role} and asked them to reconstruct a typical day. Their accounts suggested that local conditions could alter the effect of even a carefully planned intervention.`,
-   `F. ${observation} This was one of the accounts that prompted a closer look at differences between individual ${sites}. Once the figures were grouped by location, it became clear why an average for the whole of ${city} could be a poor guide to local experience.`,
+   `F. ${observation}`,
    `G. A public exhibition at the ${place} gave residents an opportunity to inspect the evidence. Visitors could choose a pair of ${sites}, examine the original observations and then compare them with the published summary. Several people questioned why the university had not removed the incomplete entries altogether. The researchers explained that doing so would have given greater weight to the best organised participants. Keeping a record of what was missing made the limits of the study visible to readers who might otherwise have accepted the headline figure without question.`,
    `H. The report concluded that ${change} deserved further investigation, rather than immediate adoption throughout ${city}. It recommended repeating the comparison in a different district and allowing more time to study ${factor}. The council accepted both recommendations. For the ${role}, the most useful outcome was a method they could continue to use without specialist support. For the university, the case illustrated a wider lesson. A practical question can produce a convincing answer only when those gathering the evidence understand why each observation matters.`,
-   `I. ${implication} The next group to take up the question will have access to the original records, including notes from the ${role}. Those notes may prove particularly valuable in identifying what a new comparison should take into account.`
+   `I. ${implication}`
   ]
   if(k%3===1){
    text[2]=`C. A shortlist of ${count} ${sites} was drawn up in ${month}. For every entry on the list the team found another of comparable size in a similar location. Only once these pairs had been formed did anyone toss a coin to decide which member of each pair would try ${change}. The other provided a point of comparison. By then a record of the original conditions was already on file, beyond the reach of anyone tempted to revise an inconvenient figure.`
@@ -525,6 +597,16 @@ function academicReading(n,s){
   }else if(k%3===2){
    text[2]=`C. Selection began in ${month} and ended with ${count} ${sites} on the register. A map and a set of measurements allowed the researchers to form pairs alike in both location and size. The next step was deliberately left to chance. A computer assigned the new approach to one member of each pair and left the other unchanged. The people who had made the initial observations could not have anticipated this allocation, as their work was complete before the computer programme ran.`
    text[3]=`D. In principle, ${source} offered a rich source of evidence. In practice, the level of detail recorded about ${material} depended on who happened to be on duty. Faced with a pile of records in different formats, the project leader drew up a checklist. A blank space would no longer do. Each observer had to state whether an event had failed to occur or whether observation had been impossible. Records collected before this rule came into force carried a warning about their reliability.`
+  }
+  if(k%3===1){
+   text[4]=`E. For a time the team was convinced it had found a straightforward explanation for the differences in ${outcome}. Then a member of the group noticed something in the notes. It appeared that ${finding}. Could ${factor} have influenced the comparison? The ${role} were asked to go back over the sequence of events on the days in question. Their recollections made it difficult to attribute the observed differences entirely to ${change}.`
+   text[6]=`G. One question dominated an exhibition of the findings at the ${place}. Why publish figures from ${sites} where parts of the record were missing? A visitor suggested that a smaller set of perfectly complete observations would be easier to read. An assistant demonstrated the effect on a large sheet of paper. As each incomplete record was crossed out, a handful of particularly well organised contributors came to dominate the picture. What looked like a harmless improvement to presentation had changed the balance of the evidence.`
+   text[7]=`H. In a letter to the mayor of ${city}, the researchers asked for permission to take the study to another district. They also wanted a longer period in which to examine the role of ${factor}. The council accepted both recommendations. A decision on whether to adopt the scheme across the city was postponed until the new observations could be reviewed. Meanwhile the university offered to lend equipment to any of the ${role} who wished to carry on independently.`
+  }
+  if(k%3===2){
+   text[4]=`E. The first sign of a complication came from the ${role} themselves. They had noticed that ${finding}. In the original plan there had been no specific provision for recording ${factor}. It was fortunate that the forms had room for comments. By comparing these comments with changes in ${outcome}, the team was able to identify occasions on which the apparent benefits of ${change} might have had quite a different explanation.`
+   text[6]=`G. At the ${place}, residents attending an exhibition were given two versions of a chart showing ${outcome}. One used every available observation. The other included only ${sites} with a complete set of records. Visually the second chart was more attractive. It was also less representative, since it gave undue prominence to contributors with the most time to devote to paperwork. The research group kept the incomplete records and included a brief account of the gaps beside each chart in the final publication.`
+   text[7]=`H. The council accepted both recommendations put forward by the university. First, the experiment should be repeated outside the original district, where conditions might favour a different approach. Second, the investigators needed more time to isolate the contribution of ${factor}. The decision disappointed some advocates of ${change}, who had hoped for immediate action throughout ${city}. Others welcomed the opportunity to refine the procedure before further resources were committed.`
   }
   b.body=cap(researchThemes[k])+' — evidence from '+city+'\n\n'+text.join('\n\n')
   const fill=(p,a,section)=>Q(p+' (ONE WORD OR A NUMBER)',String(a),'Đoạn '+section+' chứa dữ kiện cần điền. Giữ nguyên cách viết của “'+a+'”.')
@@ -544,6 +626,7 @@ function academicReading(n,s){
    fill('Records about ____ differed considerably in detail.',material,'D'),
    fill('To improve consistency, the leader introduced a shared ____.','checklist','D'),
    fill('The team investigated the influence of ____.',factor,'E')]
+  const [claim,truth,reason]=readingClaims[k]
   const checks=[
    tf('The participants were paid a bonus for favourable results.','False','Đoạn B nói rõ không thưởng tiền cho kết quả tích cực.'),
    tf('The researchers matched the '+sites+' before assigning the intervention.','True','Đoạn C nêu việc ghép cặp theo quy mô và địa điểm trước khi phân nhóm ngẫu nhiên.'),
@@ -553,10 +636,10 @@ function academicReading(n,s){
    tf('The team found that '+finding+'.','True','Đoạn E ghi nhận chính kết quả này.'),
    tf('The project leader was born in '+city+'.','Not Given','Tên thành phố nghiên cứu không cho biết nơi sinh của trưởng nhóm.')]
   const extra=[
-   pickPlus('Which section explains why incomplete records were kept?','G','ABCE'.split(''),'Đoạn G nêu hệ quả thiên lệch nếu bỏ bản ghi thiếu.'),
+   pickPlus('Which section explains why incomplete records were kept?','G','ABCE'.split(''),'Đoạn G giải thích vì sao chỉ giữ hồ sơ đầy đủ sẽ khiến kết quả thiên lệch.'),
    pickPlus('Which factor complicated the interpretation of the results?',factor,['advertising','rent','migration'],'Đoạn E giải thích yếu tố ảnh hưởng ngoài thử nghiệm.'),
    pickPlus('Which heading best fits paragraph C?','Matching and assignment',['A financial dispute','Public access to results','Final recommendations'],'Đoạn C mô tả ghép cặp rồi phân nhóm.'),
    pickPlus('What did the researchers measure?',outcome,['the size of the grant','the cost of training','the number of press reports'],'Đoạn B nêu thước đo đã thống nhất.')]
-  b.qs=[...details.slice(k%3,k%3+2),gap(evidence,term,'B'),details[4+k%2],details[6+k%3],details[9],gap(detail,focus,'F'),...mix(checks).slice(0,j===2?5:4),...mix(extra).slice(0,2)]
+  b.qs=[...details.slice(k%3,k%3+2),gap(evidence,term,'B'),details[4+k%2],details[6+k%3],details[9],gap(detail,focus,'F'),tf(claim,['False','True','Not Given'][truth],'Đoạn F · '+reason+' “'+detail+'”'),...mix(checks).slice(0,j===2?4:3),...mix(extra).slice(0,2)]
  })
 }

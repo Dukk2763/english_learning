@@ -108,5 +108,22 @@ for card in cards:
         if k=='on sale':label='Cụm giới từ'
     if k in ('crunchy','canceled'):label='Tính từ'
     labels[k]=label
-Path('lexicon.js').write_text('const wordData='+json.dumps(dict(labels=labels,awl=awl,phrases={k:[x for x,n in v.most_common(4) if n>=3] for k,v in phrases.items()},lex=lex,examples=examples,pairs=selected,license=wn.read('wordnet/LICENSE').decode()),ensure_ascii=False),'utf8')
+usage={}
+for row in Path('usage.txt').read_text(encoding='utf-8-sig').splitlines():
+    term,line=row.split('|')
+    before,rest=line.split('[')
+    collocation,after=rest.split(']')
+    assert term in collocation.lower()
+    usage[term]=collocation
+    examples[term]=[[before+collocation+after,'','Lingo']]
+for row in Path('review-examples.txt').read_text('utf8').splitlines():
+    term,line=row.split('|')
+    assert term in words and term in line.lower()
+    examples[term]=[[line,'','Lingo']]
+relations={}
+for row in Path('relations.txt').read_text(encoding='utf8').splitlines():
+    term,near,opposite,family,phrase=row.split('|')
+    assert term in words and term not in relations
+    relations[term]=[near,opposite,family,phrase]
+Path('lexicon.js').write_text('const wordData='+json.dumps(dict(relations=relations,usage=usage,labels=labels,awl=awl,phrases={k:[x for x,n in v.most_common(4) if n>=3] for k,v in phrases.items()},lex=lex,examples=examples,pairs=selected,license=wn.read('wordnet/LICENSE').decode()),ensure_ascii=False),'utf8')
 print(len(lex),len(examples))

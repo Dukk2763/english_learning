@@ -28,7 +28,17 @@ with sync_playwright() as pw:
  assert 'Speaking' in p.locator('main').inner_text()
  ev('flashHome(1);beginCards(145);rateCard(true);lookupBox("apple")')
  assert p.locator('#matches').inner_text()
- ev('popup.close();lab("sentences",499,3);checkPlus(currentPlus.target)')
+ p.locator('#quick').click()
+ assert ev('popup.open && getComputedStyle(document.querySelector(".dictHead>div")).display==="flex"')
+ p.mouse.click(2,5)
+ assert not ev('popup.open')
+ ev('lookupBox("candy")')
+ assert ev('el("clearQuery").offsetHeight<=36')
+ p.locator('#clearQuery').click()
+ assert ev('popup.open && !el("quick").value')
+ p.locator('.dictTitle button').click()
+ assert not ev('popup.open')
+ ev('lab("sentences",499,3);checkPlus(currentPlus.target)')
  assert 'Chính xác' in p.locator('#resultPlus').inner_text()
  ev('''()=>{for(let i=0;i<100;i++)for(const k of ['read','dialog']){
  storyPage(i,0,k); if(currentPlus.options.length!==3)throw Error(i)}
@@ -49,7 +59,7 @@ with sync_playwright() as pw:
  }
  }''')
  assert ev('new Set(tests.filter((_,i)=>!isToe(i)).map(t=>t.sections[2].blocks[1].qs[0].p)).size===10')
- assert ev('new Set(tests.slice(4).filter(t=>t.sections.length===2).flatMap(t=>t.sections[1].blocks.slice(0,10).map(b=>b.qs[0].p))).size===80')
+ assert ev('new Set(tests.slice(4).filter(t=>t.sections.length===2).flatMap(t=>t.sections[1].blocks.slice(0,30).map(b=>b.qs[0].p))).size===240')
  for i in (4,5,18,19):
   ev('openExam('+str(i)+',true);beginSection()')
   assert p.locator('#listen').count()

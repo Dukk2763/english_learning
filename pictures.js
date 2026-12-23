@@ -441,12 +441,13 @@ function picControls(id){
 function picCard(w,search=false){
  const {id,en,vi,t,example,ipa}=w
  return `<section class="card picWord"><div style="background:${picTags[id%6]}">${picImg(id,vi)}<button class="remember" aria-pressed="${!!picProgress.known[id]}" onclick="picRemember(${id},this)">${picProgress.known[id]?'✓ Đã nhớ':'Đã thuộc?'}</button></div>
- <section><h3 lang="en">${en}</h3><span class="ipa">/${ipa}/</span><p>${vi}</p>${picControls(id)}
+ <section><h3 lang="en">${en}</h3><span class="ipa">/${ipa}/</span> ${typeof wordTypes==="function"?wordTypes(en):""}<p>${vi}</p>${picControls(id)}
  <button class="picSentence" lang="en" onclick="picListen(${id},'example')">▶ ${example}</button><small>${pictureTranslations[id]}</small>
  <details><summary>Cách phát âm</summary>${picGuide(w)}</details>
  <details ontoggle="if(this.open&&!this.lastElementChild.innerHTML)this.lastElementChild.innerHTML=lexDetails(picWords[${id}].en)"><summary>Ví dụ khác và từ liên quan</summary><div></div></details>
- ${starButton(360+id)} <button class="link" onclick="lookupBox(picWords[${id}].en)">Tra sâu · Báo lỗi</button>
- <small><a href="https://www.pexels.com/photo/${photoSources[id]}/" target="_blank" rel="noopener">Nguồn ảnh · Pexels</a></small>
+ ${starButton(360+id)} <button class="link" onclick="lookupBox(picWords[${id}].en)">Tra sâu</button>
+ <details class="reportCard"><summary>Báo lỗi thẻ</summary><div class="filters"><button onclick="flagPic(${id},0,this)">Ảnh sai nghĩa</button><button onclick="flagPic(${id},1,this)">Bản dịch chưa chuẩn</button></div><small>Lưu trên thiết bị. Xem và xuất trong Cài đặt.</small></details>
+ <small>${pictureArt[id].startsWith('data:')?'Sơ đồ minh họa · Lingo':`<a href="https://www.pexels.com/photo/${typeof displayCredits==='undefined'?photoSources[id]:displayCredits[id]}/" target="_blank" rel="noopener">Ảnh gợi ngữ cảnh · Pexels</a>`}</small>
  ${search?link(picTopics[t].title,'picTopic('+t+')'):''}</section></section>`
 }
 function picRemember(id,b){
@@ -497,9 +498,9 @@ function picQuestion(){
  r.lock=false
  const opts=mix([w,...picDistractors(w,topic)])
  const audio=`<div class="filters"><button class="active" onclick="picListen(${id})">▶ Nghe từ</button><button onclick="picListen(${id},'en',.7)">▶ Nghe chậm</button></div>`
- const clue=[picImg(id)+(w.t>=30?'<p>'+w.vi+'</p>':''),'',picImg(id)+'<h3 lang="en">'+w.example.replace(new RegExp('\\b'+w.en+'\\b','i'),'____')+'</h3><small>Gợi ý · '+w.vi+'</small>',''][m]
+ const clue=[picImg(id)+(w.t>=30||typeof needsReview!=='undefined'&&needsReview.includes(w.id)?'<p>'+w.vi+'</p>':''),'',picImg(id)+'<h3 lang="en">'+w.example.replace(new RegExp('\\b'+w.en+'\\b','i'),'____')+'</h3><small>Gợi ý · '+w.vi+'</small>',''][m]
  const options=m===3?`<form onsubmit="event.preventDefault();picAnswer(el('picTyped').value)"><input id="picTyped" required maxlength="80" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Gõ từ tiếng Anh bạn nghe được…" aria-label="Chính tả"><div class="filters"><button class="active">Kiểm tra</button><button type="button" onclick="picAnswer('')">Chưa nhớ</button></div></form>`:
- '<div class="picOptions">'+opts.map((o,k)=>`<button class="item" data-pic="${o.id}" onclick="picAnswer(${o.id})"><b>${letters[k]}.</b>${m===1?'<span>'+picImg(o.id,o.vi)+(w.t>=30?'<small>'+o.vi+'</small>':'')+'</span>':o.en}</button>`).join('')+'</div>'
+ '<div class="picOptions">'+opts.map((o,k)=>`<button class="item" data-pic="${o.id}" onclick="picAnswer(${o.id})"><b>${letters[k]}.</b>${m===1?'<span>'+picImg(o.id,o.vi)+(w.t>=30||typeof needsReview!=='undefined'&&needsReview.includes(w.id)?'<small>'+o.vi+'</small>':'')+'</span>':o.en}</button>`).join('')+'</div>'
  picShell(r.retry?'/on-loi':'/'+(w.t+1)+'/'+picSkills[m],picModes[m],`<div class="quiz"><small>${topic.title} · Câu ${r.pos+1}/${r.order.length}</small>${track(4*r.pos/r.order.length)}
  <section class="panel picClue">${clue}${m===1||m===3?audio:''}<div id="picChoices">${options}</div></section><div id="picFeedback" role="status"></div></div>`,r.t==null?'picHome()':'picTopic('+r.t+')',r.t==null?'Chủ đề':picTopics[r.t].title)
 }

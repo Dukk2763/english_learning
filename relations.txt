@@ -1,0 +1,133 @@
+accept an offer|take up an offer|turn down an offer|accept, acceptance, acceptable|accept a job offer
+arrive early|get there ahead of time|arrive late|arrive, arrival|arrive early for work
+leave early|head out ahead of time|stay late|leave, leaving|leave early for an appointment
+raise taxes|increase taxes|cut taxes|tax, taxation, taxable|raise taxes on imports
+reduce spending|cut expenditure|increase spending|reduce, reduction, reduced|reduce household spending
+increase sales|boost sales||sell, sale, seller|increase online sales
+cut costs|reduce expenses||cost, costly|cut operating costs
+reduce poverty|alleviate poverty|worsen poverty|poor, poverty|reduce child poverty
+rise steadily|increase at a steady rate|fall steadily|steady, steadily, steadiness|prices rise steadily
+rise sharply|climb steeply|fall sharply|sharp, sharply, sharpness|sales rise sharply
+remain stable|stay steady|fluctuate|stable, stability, stabilise|prices remain stable
+in the past|previously|in the future|past|in the recent past
+in my opinion|in my view||opinion, opinionated|in my personal opinion
+in my view|as I see it||view, viewpoint|in my own view
+in addition|furthermore||add, addition, additional, additionally|in addition to
+in conclusion|to sum up||conclude, conclusion, conclusive|say in conclusion
+look for work|seek employment||work, worker, working|look for part-time work
+apply for a job|submit a job application||apply, application, applicant|apply for a full-time job
+arrange an interview|schedule an interview|cancel an interview|arrange, arrangement|arrange an interview with a candidate
+fill out a form|complete a form||form, formal, formality|fill out an application form
+check references|verify references||refer, reference|check professional references
+hire staff|recruit employees|lay off staff|hire, hiring|hire temporary staff
+train employees|provide staff training||train, trainer, trainee, training|train new employees
+meet the deadline|finish on time|miss the deadline|meet, meeting|meet the original deadline
+extend the deadline|push back the deadline|bring the deadline forward|extend, extension, extended|extend the deadline by a week
+set a deadline|fix a time limit||set, setting|set a realistic deadline
+monitor progress|track progress||monitor, monitoring|monitor student progress
+set goals|establish objectives||goal, goal-oriented|set achievable goals
+achieve goals|meet objectives|fall short of goals|achieve, achievement, achievable|achieve long-term goals
+solve problems|resolve issues|create problems|solve, solution, solvable|solve complex problems
+offer help|provide assistance|refuse to help|help, helpful, helpless|offer practical help
+make an appointment|book an appointment|cancel an appointment|appoint, appointment|make an appointment with a dentist
+cancel a meeting|call off a meeting||cancel, cancellation|cancel a meeting at short notice
+make arrangements|organise plans||arrange, arrangement|make travel arrangements
+send a reminder|remind someone||remind, reminder|send a friendly reminder
+verify the address|confirm the address||verify, verification, verifiable|verify the delivery address
+issue a refund|give a refund|deny a refund|refund, refundable|issue a full refund
+provide details|give information|withhold details|detail, detailed|provide further details
+conduct a survey|carry out a survey||survey, surveyor|conduct an online survey
+carry out research|conduct research||research, researcher|carry out independent research
+raise awareness|increase awareness||aware, awareness, unaware|raise public awareness
+conserve water|save water|waste water|conserve, conservation|conserve water at home
+online learning|e-learning|in-person learning|learn, learning, learner|online learning platform
+paid leave|paid time off|unpaid leave|pay, paid, payment|take paid leave
+net profit|net earnings|net loss|profit, profitable, profitability|report a net profit
+price cut|price reduction|price increase|price, pricing|announce a price cut
+public transport|public transit|private transport|transport, transportation|rely on public transport
+home delivery|delivery to your door|in-store pickup|deliver, delivery|free home delivery
+morning shift|early shift|night shift|shift, shift work|work the morning shift
+data protection|data safeguarding||protect, protection, protective|data protection policy
+physical activity|exercise|physical inactivity|active, actively, activity|regular physical activity
+competitive sports|competitive athletics|recreational sports|compete, competition, competitive, competitor|participate in competitive sports
+outdoor activities|outdoor pursuits|indoor activities|active, activity, actively|enjoy outdoor activities
+team sports||individual sports|team, teamwork|play team sports
+traditional clothing|traditional dress||tradition, traditional, traditionally|wear traditional clothing
+international tourism|cross-border tourism|domestic tourism|tour, tourism, tourist|growth in international tourism
+soil erosion|loss of topsoil||erode, erosion|control soil erosion
+attach a file|enclose a file|remove an attachment|attach, attachment, attached|attach a file to an email
+dress formally|wear formal clothes|dress casually|formal, formally, formality|dress formally for an interview
+discuss salary|talk about pay||discuss, discussion|discuss salary expectations
+advertise a position|post a vacancy||advertise, advertisement, advertising|advertise a position online
+screen applicants|review candidates||apply, applicant, application|screen applicants for a role
+conduct interviews|hold interviews||interview, interviewer, interviewee|conduct interviews in person
+select a candidate|choose an applicant|reject a candidate|select, selection, selective|select a suitable candidate
+send an offer|make an offer|withdraw an offer|offer, offering|send an offer letter
+sign documents||leave documents unsigned|sign, signature, signed|sign documents electronically
+sort files|organise files||sort, sorted, sorting|sort files by date
+shred documents|destroy paperwork|preserve documents|shred, shredder, shredded|shred confidential documents
+keep records|maintain records|discard records|record, recording, recorder|keep accurate records
+distribute copies|hand out copies|collect copies|distribute, distribution, distributor|distribute copies of the agenda
+return a call|call back||call, caller|return a missed call
+mute the phone|turn off the microphone|unmute the phone|mute, muted, unmute|mute the phone during a call
+transfer a call|put a caller through||transfer, transferable|transfer a call to reception
+invite guests|ask people to attend||invite, invitation, invited|invite guests to dinner
+prepare an agenda|draw up an agenda||prepare, preparation, prepared|prepare an agenda for a meeting
+give a presentation|deliver a presentation||present, presentation, presenter|give a short presentation
+raise a question|bring up a question|answer a question|question, questioning|raise a question about costs
+assign tasks|allocate work||assign, assignment|assign tasks to team members
+make a plan|draw up a plan|abandon a plan|plan, planning, planner|make a detailed plan
+keep receipts|save receipts|discard receipts|receive, receipt|keep receipts for expenses
+raise funds|collect donations||fund, funding, fundraiser|raise funds for charity
+return a product|send an item back|keep a product|return, returnable|return a faulty product
+contact support|get in touch with support||support, supportive|contact technical support
+replace a part|fit a new component||replace, replacement, replaceable|replace a damaged part
+inspect the goods|check the merchandise||inspect, inspection, inspector|inspect the goods on arrival
+attract customers|draw in customers|drive customers away|attract, attraction, attractive|attract new customers
+develop products|create products||develop, development, developer|develop new products
+open a branch|set up a branch|close a branch|open, opening|open a branch overseas
+analyze data|examine data||analyze, analysis, analytical|analyze survey data
+enter a market|move into a market|exit a market|enter, entry, entrant|enter a new market
+present ideas|share ideas||present, presentation|present ideas clearly
+read the terms|review the conditions||read, reader, readable|read the terms carefully
+settle a dispute|resolve a disagreement|escalate a dispute|settle, settlement|settle a legal dispute
+comply with the law|obey the law|break the law|comply, compliance, compliant|comply with the law on privacy
+obtain a permit|get permission||permit, permission, permissible|obtain a work permit
+provide proof|supply evidence||prove, proof, proven|provide proof of identity
+remove debris|clear away rubble||remove, removal|remove debris from the road
+hire a contractor|engage a contractor||contract, contractor, contractual|hire a licensed contractor
+test the machine|check the equipment||test, tester, testing|test the machine before use
+report a problem|flag an issue|ignore a problem|report, reporting|report a problem to support
+check the contents|inspect what is inside||contain, contents, container|check the contents of a parcel
+show identification|present ID||identify, identity, identification|show valid identification
+collect luggage|pick up baggage|drop off luggage|collect, collection|collect luggage on arrival
+book in advance|reserve ahead of time|book at the last minute|book, booking|book well in advance
+change a reservation|amend a booking||reserve, reservation|change a hotel reservation
+request a room|ask for a room||request, requested|request a quiet room
+order breakfast|ask for breakfast||order, ordering|order breakfast in bed
+ask for the bill|request the check||ask, asking|ask for the bill politely
+log out|sign out|log in|log, login, logout|log out of your account
+back up files|make backup copies||back up, backup|back up important files
+save a copy|keep a duplicate|delete a copy|save, saved|save a local copy
+go online|connect to the internet|go offline|online, offline|go online to check prices
+open a folder|access a directory|close a folder|open, opening|open a shared folder
+handle calls|deal with calls||handle, handling|handle incoming calls
+resolve a complaint|settle a complaint|ignore a complaint|resolve, resolution|resolve a complaint promptly
+change the date|reschedule|keep the original date|change, changeable|change the date of a meeting
+send an invitation|invite someone||invite, invitation|send a formal invitation
+run tests|conduct tests||test, testing|run diagnostic tests
+make an offer|submit a bid|withdraw an offer|offer, offering|make an offer on a house
+discuss terms|negotiate conditions||discuss, discussion|discuss payment terms
+quote a price|give a price estimate||quote, quotation|quote a price for repairs
+consider alternatives|weigh other options|rule out alternatives|consider, consideration|consider cheaper alternatives
+request more time|ask for an extension||request, requested|request more time to prepare
+rise|increase|fall|rise, rising|a sharp rise in demand
+decrease|decline|increase|decrease, decreasing|decrease gradually
+go up|rise|go down|up, upward, upwards|prices go up
+go down|fall|go up|down, downward, downwards|costs go down
+go up slightly|increase a little|fall slightly|slight, slightly|prices go up slightly
+fall slightly|decrease a little|rise slightly|slight, slightly|sales fall slightly
+reach a peak|hit a high|hit a low|peak, peaked|reach a peak in July
+level off|stabilise|fluctuate|level, levelling|demand begins to level off
+fall gradually|decline steadily|rise gradually|gradual, gradually|temperatures fall gradually
+return to normal|get back to normal||normal, normally, normality|return to normal levels

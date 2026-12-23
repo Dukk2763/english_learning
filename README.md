@@ -8,7 +8,7 @@
 - Học 3.360 thẻ, gồm 360 thẻ gốc và 3.000 thẻ ảnh. Một từ có thể xuất hiện ở cả hai bộ. Chạm từ trong đoạn văn tiếng Anh, bôi đen cụm hoặc chọn Aa. Báo ảnh và bản dịch được lưu trong phần Tùy chỉnh, không tự gửi cho người khác.
 - 100 hội thoại và 100 bài đọc ngắn được tạo theo 20 bối cảnh với 5 biến thể. Mức độ là gợi ý tự học. 500 câu song ngữ có bài luyện hai chiều, xếp câu và nghe chép chính tả. Bộ 44 âm dùng sơ đồ môi minh họa và giọng tổng hợp của trình duyệt. Cần cài giọng Anh trên thiết bị để nghe giọng Anh khi ngoại tuyến.
 - Trong [Tùy chỉnh](http://localhost:4388/hoc/settings), bấm Tải về máy và đợi thông báo hoàn thành trước khi ngắt mạng. Cài ứng dụng qua trình duyệt hỗ trợ PWA. Chấm AI, đồng bộ và nguồn ngoài cần mạng.
-- Tài khoản dùng SQLite trên máy chủ, mật khẩu băm bằng scrypt. Phiên đăng nhập kéo dài tối đa một giờ và kết thúc khi tải lại trang. Đăng xuất giữ tiến độ trên trình duyệt. Chọn Lưu lên máy chủ ở máy thứ nhất, đăng nhập và chọn Khôi phục ở máy thứ hai. Đồng bộ theo bản lưu, không gộp tự động. File `.progress.sqlite` nằm ngoài gói tải. Có thể đặt đường dẫn riêng qua `LINGO_DB`.
+- Tài khoản dùng SQLite trên máy chủ, mật khẩu băm bằng scrypt. Phiên đăng nhập kéo dài tối đa một giờ và kết thúc khi tải lại trang. Đăng xuất giữ tiến độ trên trình duyệt. Chọn Lưu lên máy chủ ở máy thứ nhất, đăng nhập và chọn Khôi phục ở máy thứ hai. Có thể bật đồng bộ mỗi 12 giây trong phiên đăng nhập. Khi cả hai máy có thay đổi, hãy chọn bản cần giữ. Bản tải về tự động chỉ áp dụng trên trang chủ, bảng học tập và cài đặt. File `.progress.sqlite` nằm ngoài gói tải. Có thể đặt đường dẫn riêng qua `LINGO_DB`.
 - Máy chủ chỉ nghe tại 127.0.0.1. Điện thoại và máy tính cần truy cập cùng một máy chủ qua HTTPS để chia sẻ tài khoản. Khi triển khai riêng phải bảo toàn Host qua reverse proxy, bảo vệ máy chủ, sao lưu dữ liệu và giới hạn truy cập API AI.
 
 ## Học từ bằng tranh
@@ -43,3 +43,13 @@ Chạy `node test.cjs` và `node ai-test.cjs`. Để kiểm tra trên giao diệ
 - [Academic Word List của Averil Coxhead](https://www.wgtn.ac.nz/lals/resources/academicwordlist/awl-headwords), [bản văn bản](https://github.com/smnji/grade-level-drift/blob/main/src/evaluators/wordlists/awl.txt). 570 mục chia thành 10 nhóm.
 - Để dựng lại `lexicon.js`, chạy `python build-vocab.py` trước. Đặt `wordnet.zip` thành `.test-tools/wn.zip`, các kho vie-eng, fra-eng và deu-eng thành vie.zip, fra.zip và deu.zip trong cùng thư mục, thêm awl.txt rồi chạy `python build-plus.py`.
 - Kiểm thử bổ sung bằng `node accounts-test.cjs` và `python plus-test.py`. Chạy `python package.py` sau khi thay tài nguyên để cập nhật danh sách ngoại tuyến và gói ZIP.
+
+## Phòng luyện tập
+
+- [/hoc/tests](http://localhost:4388/hoc/tests) chia chương theo thứ tự bài trong từng khóa. Mỗi chương tối đa 6 bài. Đề cuối khóa lấy một câu mỗi bài. Điểm ghi riêng trong tiến độ.
+- [/hoc/shadow](http://localhost:4388/hoc/shadow) cho phép thu âm, phát liên tiếp và so thời lượng cùng khoảng nghỉ. Các giọng Anh, Mỹ, Úc, Canada, Ấn Độ và New Zealand phụ thuộc giọng cài sẵn. Âm lượng không phản ánh độ chính xác phát âm.
+- [/hoc/chat](http://localhost:4388/hoc/chat) dùng Gemini khi người học gửi từng lượt. Chỉ giữ ngữ cảnh sáu tin gần nhất cho yêu cầu tiếp theo. Chuyển bài sẽ xóa hội thoại khỏi giao diện.
+- [/hoc/friends](http://localhost:4388/hoc/friends) cần tài khoản trên cùng máy chủ. Chia sẻ mã nhóm riêng với bạn học. Mỗi ngày nhóm chấm lần nộp đầu tiên của mỗi thành viên theo ngày UTC. Kết quả chỉ để chơi và tự luyện.
+- [/hoc/admin](http://localhost:4388/hoc/admin) chỉ dành cho quản trị viên. Đăng ký trước, chủ máy chủ chạy `node community.cjs ten_tai_khoan` tại thư mục dự án với đúng LINGO_DB, sau đó đăng nhập lại. Có thể đối chiếu ví dụ, thay nghĩa và chọn ảnh có sẵn, khôi phục thẻ gốc, khóa và mở khóa học viên. Bản chỉnh sửa được lưu vào SQLite. Tải lại khi có kết nối để nhận dữ liệu mới.
+- [Mốc chấm IELTS](https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail) và [hướng dẫn TOEIC L&R](https://www.jp.ets.org/pdfs/toeic/toeic-listening-reading-test-examinee-handbook.pdf). Không suy ra điểm chuẩn hóa cho đề chưa được hiệu chuẩn.
+- Kiểm tra tích hợp bằng `python -X utf8 workshop-test.py` trên cơ sở dữ liệu tạm và Chrome. Lệnh này mô phỏng micro và phản hồi AI.

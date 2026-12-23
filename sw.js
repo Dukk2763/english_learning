@@ -1,5 +1,9 @@
-const version='lingo-study-v3'
-const shell=['/','/offline-list.json','/app.webmanifest','/icon.svg','/exam.css',...['data','art','library','bank','ai','exam','learner','basics','picture-art','picture-extra','pictures','app','lexicon','extra-forms','practice-plus','plus'].map(x=>'/'+x+'.js')]
+const version='lingo-shell-v5'
+const media='lingo-study-v3'
+const revisedExamples=new Set([21, 23, 25, 27, 29, 32, 36, 38, 131, 133, 139, 141, 145, 150, 154, 163, 169, 172, 178, 181, 187, 211, 213, 215, 217, 219, 250, 254, 272, 278, 281, 287, 310, 312, 314, 316, 318, 330, 332, 334, 336, 338, 480, 482, 484, 486, 488, 491, 493, 495, 497, 499, 563, 569, 590, 596, 605, 609, 614, 618, 623, 627, 763, 769, 890, 896, 2504, 2509, 2513, 2518, 2522, 2527, 2540, 2545, 2554, 2559, 2563, 2568, 2572, 2577, 2581, 2586, 2590, 2595])
+const refreshed=new Set([...[16, 39, 43, 66, 79, 88, 94, 115, 148, 165, 167, 182, 215, 228, 250, 252, 265, 274, 303, 307, 314, 325, 326, 342, 349, 370, 376, 386, 508, 518, 567, 607, 621, 693, 713, 915, 916, 964, 1011, 1102, 1253, 1331, 1332, 1334, 1342, 1351, 1374, 1398, 1413, 1557, 1598, 1612, 1644, 1719, 1721, 1728, 1754, 1773, 1775, 1805, 1839, 1979, 1987, 2117, 2138, 2174, 2184, 2201, 2256, 2347, 2357, 2396, 2406, 2414, 2495, 2546, 2547, 2604, 2674, 2680, 2833, 2970].map(i=>'/audio/pic-'+i+'-example.mp3'),...[43, 66, 79, 94, 115, 165, 182, 215, 252, 265, 274, 303, 307, 314, 370, 376, 508, 518, 567, 621, 693, 713, 964, 1253, 1331, 1334, 1342, 1398, 1612, 1644, 1719, 1775, 1839, 2406, 2495].map(i=>'/photos/'+(10000+i)+'.jpg')])
+const mediaKey=path=>refreshed.has(path)?path+'?revision=5':revisedExamples.has(Number(/^\/audio\/pic-(\d+)-example\.mp3$/.exec(path)?.[1]))?path+'?revision=4':path.includes('set-')?path+'?revision=3':/^\/audio\/pic-24[0-5]\d-example\.mp3$/.test(path)?path+'?revision=2':path
+const shell=['/','/offline-list.json','/app.webmanifest','/icon.svg','/icon-192.png','/icon-512.png','/exam.css',...['data','art','library','bank','ai','exam','learner','basics','picture-art','picture-extra','pictures','app','lexicon','extra-forms','practice-plus','workshop','plus'].map(x=>'/'+x+'.js')]
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(shell))))
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))
 self.addEventListener('fetch',e=>{
@@ -23,7 +27,7 @@ self.addEventListener('fetch',e=>{
     return res
    }catch{return cached||Response.error()}
   }
-  const hit=await c.match(key)
+  const hit=await (await caches.open(media)).match(mediaKey(key))
   if(!hit)return fetch(r)
   const range=/^bytes=(\d+)-(\d*)$/.exec(r.headers.get('range')||'')
   if(!range)return hit
@@ -36,15 +40,16 @@ self.addEventListener('message',e=>{
  if(e.data!=='pack')return
  const send=(label,done=false)=>e.ports[0].postMessage({label,done})
  e.waitUntil((async()=>{
-  const c=await caches.open(version),urls=await (await c.match('/offline-list.json')).json()
+  const c=await caches.open(version),pack=await caches.open(media),urls=await (await c.match('/offline-list.json')).json()
   for(let i=0;i<urls.length;i+=20){
    const batch=urls.slice(i,i+20)
-   await Promise.all(batch.map(async url=>{if(!await c.match(url))await c.add(url)}))
+   await Promise.all(batch.map(async url=>{const key=mediaKey(url);if(!await pack.match(key))await pack.add(key)}))
    send('Đã tải '+Math.min(i+20,urls.length)+' / '+urls.length)
   }
   for(const key of shell){
    if(!(await c.match(key)))await c.add(key)
   }
+  await c.put('/pack-ready',new Response(String(urls.length)))
   send('Đã lưu đầy đủ để học ngoại tuyến.',true)
  })().catch(()=>send('Tải chưa xong. Kiểm tra bộ nhớ và mạng rồi bấm tải lại.',true)))
 })
