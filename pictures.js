@@ -426,14 +426,17 @@ function picGuide(w){
  const consonant=picConsonants.find(([s])=>w.ipa.includes(s))
  return [vowel,consonant].filter(Boolean).map(([s,h])=>'<p><b>/'+s+'/</b> '+h+'</p>').join('')+(end&&!w.ipa.endsWith('tʃ')?'<p>Cuối từ giữ âm <b>/'+end+'/</b>, không thêm âm “ơ” sau đó.</p>':'')+(w.ipa.includes('ə')&&vowel?.[0]!=='ə'?'<p>Đọc /ə/ ngắn và nhẹ hơn âm tiết chính.</p>':'')
 }
-function picListen(id,field='en',rate=1){
+function picListen(id,field='en',rate=1,accent=learning.accent){
  stopZero()
  const player=zeroAudio=new Audio('audio/pic-'+id+'-'+field+'.mp3')
- player.playbackRate=rate
+ if(accent==='en-GB'){zeroAudio=null;loopSpeak(picWords[id][field],rate,accent);return}
+ player.playbackRate=rate*(learning.speed||1)
+ let repeats=learning.repeat||1
+ player.onended=()=>{if(--repeats>0&&zeroAudio===player)player.play()}
  player.play().catch(()=>{if(zeroAudio===player)speak(picWords[id][field])})
 }
 function picControls(id){
- return `<div class="filters"><button onclick="picListen(${id})">▶ Nghe</button><button onclick="picListen(${id},'en',.7)">▶ Chậm</button></div>`
+ return `<div class="filters"><button onclick="picListen(${id})">▶ Nghe</button><button onclick="picListen(${id},'en',1,'en-GB')">UK</button><button onclick="picListen(${id},'en',1,'en-US')">US</button><button onclick="picListen(${id},'en',.7)">▶ Chậm</button></div>`
 }
 function picCard(w,search=false){
  const {id,en,vi,t,example,ipa}=w
@@ -441,11 +444,17 @@ function picCard(w,search=false){
  <section><h3 lang="en">${en}</h3><span class="ipa">/${ipa}/</span><p>${vi}</p>${picControls(id)}
  <button class="picSentence" lang="en" onclick="picListen(${id},'example')">▶ ${example}</button><small>${pictureTranslations[id]}</small>
  <details><summary>Cách phát âm</summary>${picGuide(w)}</details>
+ <details ontoggle="if(this.open&&!this.lastElementChild.innerHTML)this.lastElementChild.innerHTML=lexDetails(picWords[${id}].en)"><summary>Ví dụ khác và từ liên quan</summary><div></div></details>
+ ${starButton(360+id)} <button class="link" onclick="lookupBox(picWords[${id}].en)">Tra sâu · Báo lỗi</button>
  <small><a href="https://www.pexels.com/photo/${photoSources[id]}/" target="_blank" rel="noopener">Nguồn ảnh · Pexels</a></small>
  ${search?link(picTopics[t].title,'picTopic('+t+')'):''}</section></section>`
 }
 function picRemember(id,b){
  if(picProgress.known[id])delete picProgress.known[id];else picProgress.known[id]=true
+ const k=360+id
+ if(picProgress.known[id])learning.cards[k]={stage:1,day:dayKey(1)}
+ else learning.cards[k]={stage:0,day:dayKey()}
+ saveLearning()
  b.setAttribute('aria-pressed',!!picProgress.known[id]);b.textContent=picProgress.known[id]?'✓ Đã nhớ':'Đã thuộc?'
  picSave()
  if(el('rememberCount'))el('rememberCount').textContent=picCount(picWords[id].t)

@@ -1,0 +1,122 @@
+fill out a form|Every visitor must fill out a form at reception.
+attach a file|Click the paper clip to attach a file.
+arrange an interview|Could we arrange an interview for Tuesday morning?
+dress formally|You don't need to dress formally for a video call with our team.
+accept an offer|Never accept an offer until you've seen the contract.
+discuss salary|Can we discuss salary once we agree on my hours?
+follow up|I'll follow up with the supplier tomorrow.
+advertise a position|Where can we advertise a position for a part-time chef?
+screen applicants|Two nurses help us screen applicants for the training programme.
+check references|We always check references before making a job offer.
+contact candidates|Please contact candidates by email if they live abroad.
+conduct interviews|The panel will conduct interviews in Room 8.
+select a candidate|We need to select a candidate by Friday.
+send an offer|Did HR send an offer to Mai yet?
+hire staff|Small shops often hire staff for the holidays.
+train employees|It takes a month to train employees to use this machine.
+sign documents|Clients can sign documents on their phones.
+sort files|You can sort files by date or size.
+staple pages|Please staple pages two and three together.
+shred documents|We shred documents that contain bank details.
+keep records|Do you keep records of cash sales?
+distribute copies|I'll distribute copies of the agenda as people arrive.
+return a call|I stepped outside to return a call from my dentist.
+dial a number|How do I dial a number outside the hotel?
+mute the phone|Please mute the phone while the baby sleeps.
+transfer a call|Press the green button to transfer a call.
+repeat the number|Could you repeat the number a little more slowly?
+invite guests|We can invite guests once the venue is confirmed.
+prepare an agenda|Who's going to prepare an agenda for Monday?
+give a presentation|I'm nervous about having to give a presentation in English.
+raise a question|I'd like to raise a question about delivery times.
+set goals|We set goals together at the start of each term.
+assign tasks|Can you assign tasks to the new volunteers?
+monitor progress|Doctors monitor progress with weekly blood tests.
+make a plan|Let's make a plan in case the train is late.
+solve problems|We solve problems faster when we share our notes.
+meet the deadline|We worked through lunch to meet the deadline.
+reduce spending|The council voted to reduce spending on advertising.
+keep receipts|I keep receipts in case I need a refund.
+raise funds|Our class sold cakes to raise funds for a library.
+exchange an item|May I exchange an item without its original box?
+return a product|Can I return a product bought online to a local store?
+show a receipt|You'll need to show a receipt at the exit.
+contact support|If the error appears again, contact support.
+replace a part|It's cheaper to replace a part than to buy a new motor.
+inspect the goods|Please inspect the goods before signing for delivery.
+ship it back|If the jacket doesn't fit, ship it back for free.
+attract customers|The bakery offers free samples to attract customers.
+increase sales|Will longer opening hours increase sales?
+develop products|We develop products for people with limited mobility.
+open a branch|The bank plans to open a branch near campus.
+analyze data|Students learn to analyze data from real surveys.
+enter a market|It's risky to enter a market you know little about.
+present ideas|Designers often present ideas with quick sketches.
+extend the deadline|Could you extend the deadline by two days?
+terminate|Either party may terminate the lease with written notice.
+read the terms|Did you read the terms before clicking the box?
+settle a dispute|A mediator helped us settle a dispute over rent.
+comply with the law|The factory upgraded its equipment to comply with the law.
+obtain a permit|Builders must obtain a permit before work begins.
+provide proof|Can you provide proof of your current address?
+renovate|We plan to renovate the kitchen this summer.
+cut wood|Never cut wood on a glass table.
+lay bricks|My uncle taught me to lay bricks in straight rows.
+remove debris|Crews worked all night to remove debris from the road.
+repair the roof|We need to repair the roof before winter.
+tighten screws|Use the smaller tool to tighten screws in the corners.
+install lights|Could we install lights along the garden path?
+hire a contractor|Let's hire a contractor to move the wall.
+clean the filter|Unplug the fan before you clean the filter.
+test the machine|We test the machine with an empty tray first.
+report a problem|Scan this code to report a problem with your seat.
+protect the goods|Foam inserts protect the goods during transport.
+label the box|Please label the box with your room number.
+weigh the package|Could you weigh the package again without the wrapping?
+measure the width|Did you measure the width of the doorway?
+seal the box|Use brown tape to seal the box.
+check the contents|I always check the contents of my suitcase before leaving.
+verify the address|I'll verify the address before sending your card.
+dispatch|We dispatch orders within two working days.
+check a bag|I rarely check a bag on short trips.
+show identification|All visitors must show identification at the gate.
+collect luggage|Where do international passengers collect luggage?
+book in advance|Tickets sell out quickly, so book in advance.
+change a reservation|Can I change a reservation made through an agent?
+request a room|I'd like to request a room away from the lift.
+pick up the key|You can pick up the key at the front desk.
+store luggage|There are lockers where you can store luggage overnight.
+order breakfast|Can I order breakfast the night before?
+order food|Let's order food while we wait for Sam.
+refill the glass|Could you refill the glass by the window?
+take an order|It's my first day and I'm about to take an order.
+ask for the bill|We had to ask for the bill twice.
+thank the staff|Please thank the staff for finding my wallet.
+log out|Remember to log out of the shared computer.
+back up files|We back up files every Friday.
+save a copy|Please save a copy before editing the original.
+go online|I use the library computers to go online.
+open a folder|Use this shortcut to open a folder in a new window.
+handle calls|Two receptionists handle calls during lunch.
+record details|Paramedics record details of each trip.
+offer help|It's kind of you to offer help.
+issue a refund|We can issue a refund to your original card.
+resolve a complaint|A quick phone call may resolve a complaint.
+send a reminder|I'll send a reminder an hour before the class.
+notify staff|Please notify staff if you see a leak.
+change the date|A storm forced us to change the date of the race.
+send an invitation|Should I send an invitation to the whole team?
+cancel a meeting|I had to cancel a meeting when my train broke down.
+set a deadline|Let's set a deadline for the first draft.
+make arrangements|I'll make arrangements for a driver to meet you.
+assemble|It took three hours to assemble the desk.
+check dimensions|Engineers check dimensions against the drawing.
+run tests|The lab will run tests on the water.
+print labels|We print labels in three languages.
+pack products|Workers pack products in reusable crates.
+make an offer|Would you like to make an offer on the house?
+discuss terms|We're ready to discuss terms with the landlord.
+quote a price|Can you quote a price for fifty chairs?
+provide details|Please provide details of any food allergies.
+consider alternatives|If the rent goes up, we'll have to consider alternatives.
+request more time|You can request more time through the student portal.

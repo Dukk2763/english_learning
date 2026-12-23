@@ -34,8 +34,8 @@ function studio(kind='writing',test=2,k=0){
  const si=kind==='writing'?2:3
  const b=tests[test].sections[si].blocks[k],q=b.qs[0]
  visit('/cham-ai/'+kind+'/'+(test-1)+'/'+(k+1),'Chấm AI · IELTS')
- render('<div class="quiz">'+heading('Chấm bài với AI')+`<div class="filters">${['writing','speaking','pronunciation'].map((v,i)=>`<button class="${kind===v?'active':''}" onclick="studio('${v}')">${['IELTS Writing','IELTS Speaking','Phát âm'][i]}</button>`).join('')}</div>
- <div class="filters">${[2,3].map(i=>`<button class="${i===test?'active':''}" onclick="studio('${kind}',${i},0)">Đề ${i-1}</button>`).join('')}${tests[test].sections[si].blocks.map((_,j)=>`<button class="${j===k?'active':''}" onclick="studio('${kind}',${test},${j})">${si===2?'Task':'Part'} ${j+1}</button>`).join('')}</div>
+ render('<div class="quiz">'+heading('Chấm bài với AI')+`<div class="filters">${['writing','speaking','pronunciation'].map((v,i)=>`<button class="${kind===v?'active':''}" onclick="studio('${v}',${test})">${['IELTS Writing','IELTS Speaking','Phát âm'][i]}</button>`).join('')}</div>
+ <div class="filters">${tests.map((_,i)=>i).filter(i=>!isToe(i)).map((i,n)=>`<button class="${i===test?'active':''}" onclick="studio('${kind}',${i},0)">Đề ${n+1}</button>`).join('')}${tests[test].sections[si].blocks.map((_,j)=>`<button class="${j===k?'active':''}" onclick="studio('${kind}',${test},${j})">${si===2?'Task':'Part'} ${j+1}</button>`).join('')}</div>
  <section class="panel"><h3>${si===2?'Writing Task':'Speaking Part'} ${k+1}</h3><p lang="en">${q.p}</p>${stimulus(b,si)}
  ${si===2?`<textarea rows="10" maxlength="16000" lang="en" spellcheck="false" id="essay" placeholder="Type or paste your answer here…" oninput="saveDraft(this,${test},${k})"></textarea><small id="essayCount"></small>`:voiceControls()}
  ${aiAction(kind,k,'studio',test)}</section>${aiNotice()}</div>`)

@@ -1,6 +1,8 @@
 const fs=require('fs'),assert=require('node:assert/strict')
 const elements={},document={querySelector(k){return elements[k]??={value:'',querySelectorAll(){return []},insertAdjacentHTML(){},scrollIntoView(){}}}},localStorage={lingoV1:'{"4":3}'},window={scrollTo(){}}
 eval(['data','art','library','bank','ai','exam','learner','basics','picture-art','picture-extra','pictures','app'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')+`
+const hub=()=>"",dashboard=()=>""
+boot()
 assert.equal(scores[4],3)
 assert.equal(topics.length,45)
 assert.equal(new Set(topics.flatMap(t=>t.words.map(w=>w[0]))).size,360)

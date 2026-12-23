@@ -2,6 +2,15 @@
 
 Ứng dụng học tiếng Anh có giao diện tiếng Việt. Cài Node.js 24, mở terminal trong thư mục dự án và chạy `node server.cjs`. Mở [Lingo](http://localhost:4388) trong Chrome hoặc Edge.
 
+## [Bảng học tập](http://localhost:4388/hoc)
+
+- Chọn lộ trình 30, 60 hoặc 90 ngày. Mục tiêu điểm là định hướng luyện tập. Các bài luyện không dự báo điểm thật.
+- Học 3.360 thẻ, gồm 360 thẻ gốc và 3.000 thẻ ảnh. Một từ có thể xuất hiện ở cả hai bộ. Chạm từ trong đoạn văn tiếng Anh, bôi đen cụm hoặc chọn Aa. Báo ảnh và bản dịch được lưu trong phần Tùy chỉnh, không tự gửi cho người khác.
+- 100 hội thoại và 100 bài đọc ngắn được tạo theo 20 bối cảnh với 5 biến thể. Mức độ là gợi ý tự học. 500 câu song ngữ có bài luyện hai chiều, xếp câu và nghe chép chính tả. Bộ 44 âm dùng sơ đồ môi minh họa và giọng tổng hợp của trình duyệt. Cần cài giọng Anh trên thiết bị để nghe giọng Anh khi ngoại tuyến.
+- Trong [Tùy chỉnh](http://localhost:4388/hoc/settings), bấm Tải về máy và đợi thông báo hoàn thành trước khi ngắt mạng. Cài ứng dụng qua trình duyệt hỗ trợ PWA. Chấm AI, đồng bộ và nguồn ngoài cần mạng.
+- Tài khoản dùng SQLite trên máy chủ, mật khẩu băm bằng scrypt. Phiên đăng nhập kéo dài tối đa một giờ và kết thúc khi tải lại trang. Đăng xuất giữ tiến độ trên trình duyệt. Chọn Lưu lên máy chủ ở máy thứ nhất, đăng nhập và chọn Khôi phục ở máy thứ hai. Đồng bộ theo bản lưu, không gộp tự động. File `.progress.sqlite` nằm ngoài gói tải. Có thể đặt đường dẫn riêng qua `LINGO_DB`.
+- Máy chủ chỉ nghe tại 127.0.0.1. Điện thoại và máy tính cần truy cập cùng một máy chủ qua HTTPS để chia sẻ tài khoản. Khi triển khai riêng phải bảo toàn Host qua reverse proxy, bảo vệ máy chủ, sao lưu dữ liệu và giới hạn truy cập API AI.
+
 ## Học từ bằng tranh
 
 - [Mất gốc và cơ bản](http://localhost:4388/tu-vung-tranh/nen-tang) có 100 chủ đề, mỗi chủ đề 10 từ hoặc cụm từ.
@@ -10,6 +19,8 @@
 - Điểm và từ đã nhớ được lưu trong trình duyệt. Âm thanh tổng hợp dùng giọng Mỹ, có thể có khác biệt với IPA.
 
 ## Thi thử và AI
+
+Mỗi kỳ thi có 10 đề tự luyện. Đề 3–10 có 464 bản ghi giọng tổng hợp và các bài đọc tạo theo cấu trúc chung. Nội dung có thể lặp dạng và chưa được chuẩn hóa theo đề chính thức. Không dùng điểm luyện lại để ước lượng trình độ độc lập. Bài viết band 5–8 là bài minh họa, chưa được giám khảo xác nhận.
 
 Các đề là bài luyện tự biên soạn. AI là tùy chọn, cần khóa Gemini riêng. Dùng Setup-AI.cmd trên Windows hoặc đặt GEMINI_API_KEY trong .env. Không chia sẻ tệp .env. Khi bấm gửi chấm, bài viết hoặc âm thanh sẽ gửi đến Google. Kiểm tra giá và chính sách dữ liệu của Google trước khi dùng.
 
@@ -22,7 +33,13 @@ Các chủ đề mở rộng nằm trong `toeic.txt` và `ielts.txt`. Chạy `py
 Chạy `node test.cjs` và `node ai-test.cjs`. Để kiểm tra trên giao diện, khởi động máy chủ, cài Playwright cho Python và Chrome rồi chạy `python pictures-test.py`. Không cần dựng lại dữ liệu để sử dụng ứng dụng.
 
 - Ảnh từ vựng từ [Pexels](https://www.pexels.com/license/), tra cứu qua [dữ liệu mô tả ảnh](https://huggingface.co/datasets/CaptionEmporium/pexels-568k-internvl2). Mỗi dòng dữ liệu trong `photo-sources.json` lưu mã ảnh, URL và tiêu đề theo thứ tự thẻ. Thẻ có mã i dùng ảnh `photos/{10000+i}.jpg`.
-
-- Ảnh từ vựng từ [Pexels](https://www.pexels.com/license/), tra cứu qua [dữ liệu mô tả ảnh](https://huggingface.co/datasets/CaptionEmporium/pexels-568k-internvl2). Mỗi dòng dữ liệu trong `photo-sources.json` lưu mã ảnh, URL và tiêu đề theo thứ tự thẻ. Thẻ có mã i dùng ảnh `photos/{10000+i}.jpg`.
 - Phiên âm Mỹ mở rộng chuyển đổi từ [CMUdict](https://github.com/cmusphinx/cmudict), xem [giấy phép](CMU-LICENSE.txt). Dấu nhấn và một số âm được điều chỉnh cho mục đích học.
 - Ảnh luyện thi từ Pexels. Liên kết ảnh gốc trong photos.py và trang Thi thử.
+
+## Học liệu bổ sung
+
+- [WordNet 3.0](https://wordnet.princeton.edu/) qua [NLTK Data](https://github.com/nltk/nltk_data). Mục tra cứu có giấy phép Princeton. Nghĩa tiếng Anh và quan hệ từ là gợi ý từ từ điển, có thể khác nghĩa cụ thể của thẻ. Các cụm từ được chọn theo tần suất xuất hiện liền nhau trong ngữ liệu.
+- [Tatoeba](https://tatoeba.org/) qua [ManyThings](https://www.manythings.org/anki/) theo [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/). Tác giả và mã câu hiển thị cùng ví dụ. Một số câu bổ sung chỉ có tiếng Anh. Câu từ cộng đồng có thể có lỗi.
+- [Academic Word List của Averil Coxhead](https://www.wgtn.ac.nz/lals/resources/academicwordlist/awl-headwords), [bản văn bản](https://github.com/smnji/grade-level-drift/blob/main/src/evaluators/wordlists/awl.txt). 570 mục chia thành 10 nhóm.
+- Để dựng lại `lexicon.js`, chạy `python build-vocab.py` trước. Đặt `wordnet.zip` thành `.test-tools/wn.zip`, các kho vie-eng, fra-eng và deu-eng thành vie.zip, fra.zip và deu.zip trong cùng thư mục, thêm awl.txt rồi chạy `python build-plus.py`.
+- Kiểm thử bổ sung bằng `node accounts-test.cjs` và `python plus-test.py`. Chạy `python package.py` sau khi thay tài nguyên để cập nhật danh sách ngoại tuyến và gói ZIP.

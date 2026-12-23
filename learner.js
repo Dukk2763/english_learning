@@ -25,8 +25,8 @@ function daily(){
  return `<section class="panel"><div class="row"><h3>Hôm nay · ${n}/${learning.goal} lượt</h3><label>Mục tiêu <select onchange="learning.goal=+this.value;saveLearning();show(page)">${[5,10,20,30,50].map(g=>'<option '+(g===learning.goal?'selected':'')+'>'+g+'</option>').join('')}</select></label></div>${track(Math.min(4,n*4/learning.goal))}<p>${streak} ngày học liên tiếp · ${deck.filter(due).length} thẻ đến hạn · ${Object.keys(learning.errors).length} câu cần sửa</p><small>Mỗi câu luyện tập, lượt ôn thẻ hoặc đoạn chép đúng được tính một lượt. Thi thử tính riêng.</small></section>`
 }
 function learnHome(){
- const entries=[['Kiểm tra đầu vào','15 câu ngữ pháp · Gợi ý bài cần học','placement()'],['Thẻ ghi nhớ','360 từ · 45 chủ đề · Ôn theo lịch','flashHome()'],['Sổ câu sai','Làm lại từng câu chưa nắm vững','mistakes()'],['Nghe chép chính tả','36 đoạn nghe · Chỉnh tốc độ và luyện nói theo','dictHome()'],['Chấm bài AI','Phát âm · IELTS Writing và Speaking','studio()']]
- panelPage('','Góc tự học',daily()+entries.map(([n,h,f],i)=>`<button class="item" onclick="${f}"><b>0${i+1}</b><span>${n}<small>${h}</small></span>${arrow}</button>`).join(''))
+ const entries=[['Kiểm tra đầu vào','15 câu ngữ pháp · Gợi ý bài cần học','placement()'],['Thẻ ghi nhớ','3.360 thẻ · 345 chủ đề · Ôn theo lịch','flashHome()'],['Sổ câu sai','Làm lại từng câu chưa nắm vững','mistakes()'],['Nghe chép chính tả','36 đoạn nghe · Chỉnh tốc độ và luyện nói theo','dictHome()'],['Chấm bài AI','Phát âm · IELTS Writing và Speaking','studio()']]
+ panelPage('','Góc tự học',hub()+daily()+entries.map(([n,h,f],i)=>`<button class="item" onclick="${f}"><b>0${i+1}</b><span>${n}<small>${h}</small></span>${arrow}</button>`).join(''))
 }
 function starButton(k){
  return `<button class="link" aria-pressed="${!!learning.stars[k]}" onclick="toggleStar(${k},this)">${learning.stars[k]?'★ Đã lưu':'☆ Lưu từ'}</button>`
@@ -35,14 +35,16 @@ function toggleStar(k,node){
  if(learning.stars[k])delete learning.stars[k];else learning.stars[k]=true
  saveLearning();node.outerHTML=starButton(k)
 }
+let flashCourse=0
 function flashHome(c=0){
+ flashCourse=c
  panelPage('/the-tu/'+slugs[c],'Thẻ ghi nhớ',`<p>Lật thẻ để kiểm tra nghĩa. Từ đã nhớ sẽ trở lại sau 1, 3, 7, 14 rồi 30 ngày. Từ chưa nhớ được đưa về cuối lượt ôn.</p>
  <div class="filters"><button onclick="beginCards('due')">Đến hạn · ${deck.filter(due).length}</button><button onclick="beginCards('saved')">★ Đã lưu · ${Object.keys(learning.stars).length}</button><button onclick="beginCards('new')">10 từ mới</button></div><div id="emptyCards" role="status"></div>
- <div class="filters">${names.map((n,i)=>`<button class="${i===c?'active':''}" onclick="flashHome(${i})">${n}</button>`).join('')}</div>`+topics.map((t,k)=>t.course===c?`<button class="item" onclick="beginCards(${k})"><b>✦</b><span>${t.title}<small>${deck.filter(w=>w.t===k&&learning.cards[w.key]?.stage>0).length}/8 từ đã nhớ</small></span>${arrow}</button>`:'').join(''))
+ <div class="filters">${names.map((n,i)=>`<button class="${i===c?'active':''}" onclick="flashHome(${i})">${n}</button>`).join('')}</div>`+flashTopics.map((t,k)=>t.course===c?`<button class="item" onclick="beginCards(${k})"><b>✦</b><span>${t.title}<small>${deck.filter(w=>w.t===k&&learning.cards[w.key]?.stage>0).length}/${t.words.length} từ đã nhớ</small></span>${arrow}</button>`:'').join(''))
 }
 let cardQueue=[],cardCount=0
 function beginCards(mode){
- const words=deck.filter(w=>mode==='due'?due(w):mode==='new'?!learning.cards[w.key]:mode==='saved'?learning.stars[w.key]:w.t===mode)
+ const words=deck.filter(w=>mode==='due'?due(w):mode==='new'?w.topic.course===flashCourse&&!learning.cards[w.key]:mode==='saved'?learning.stars[w.key]:w.t===mode)
  if(!words.length){el('emptyCards').textContent='Chưa có thẻ trong nhóm này. Chọn một chủ đề bên dưới để bắt đầu.';return}
  cardQueue=mix(words).slice(0,mode==='new'?10:words.length);cardCount=cardQueue.length
  flash()
@@ -53,13 +55,18 @@ function flash(){
  const next=Math.min(5,(learning.cards[w.key]?.stage||0)+1)
  panelPage('/the-tu/hoc','Ôn thẻ',`<div class="row"><span>${w.topic.title} · Còn ${cardQueue.length} thẻ</span>${starButton(w.key)}</div>
  <button class="panel flip" onclick="el('meaning').hidden=false;el('reveal').hidden=true"><strong lang="en">${w.en}</strong><small id="reveal">Chạm để lật thẻ</small></button>
- <div class="filters"><button onclick="speak(cardQueue[0].en)">▶ Nghe từ</button><button onclick="speak(cardQueue[0].example)">▶ Nghe ví dụ</button></div>
- <section id="meaning" hidden><h3>${w.vi}</h3><blockquote lang="en">${w.example}</blockquote><a href="https://dictionary.cambridge.org/dictionary/english/${encodeURIComponent(w.en.replaceAll(' ','-'))}" target="_blank" rel="noopener">Tra phát âm Anh và Mỹ trên Cambridge ↗</a><div class="filters"><button onclick="rateCard(false)">Chưa nhớ</button><button class="active" onclick="rateCard(true)">Đã nhớ · ôn sau ${[0,1,3,7,14,30][next]} ngày</button></div></section>${link('Chọn bộ thẻ','flashHome('+w.topic.course+')')}`)
+ <div class="filters"><button onclick="cardAudio(false)">▶ Nghe từ</button><button onclick="cardAudio(true)">▶ Nghe ví dụ</button></div>
+ <section id="meaning" hidden><h3>${w.vi}</h3>${w.photo!=null?picImg(w.photo,w.vi)+w.ipa:""}<blockquote lang="en">${w.example}</blockquote><a href="https://dictionary.cambridge.org/dictionary/english/${encodeURIComponent(w.en.replaceAll(' ','-'))}" target="_blank" rel="noopener">Tra phát âm Anh và Mỹ trên Cambridge ↗</a><div class="filters"><button onclick="rateCard(false)">Chưa nhớ</button><button class="active" onclick="rateCard(true)">Đã nhớ · ôn sau ${[0,1,3,7,14,30][next]} ngày</button></div></section>${link('Chọn bộ thẻ','flashHome('+w.topic.course+')')}`)
 }
 function rateCard(ok){
  const w=cardQueue.shift()
  const stage=ok?Math.min(5,(learning.cards[w.key]?.stage||0)+1):0
  learning.cards[w.key]={stage,day:dayKey([0,1,3,7,14,30][stage])}
+ if(w.photo!=null){
+  if(ok)picProgress.known[w.photo]=true
+  else delete picProgress.known[w.photo]
+  picSave()
+ }
  if(!ok)cardQueue.push(w)
  saveLearning(true);flash()
 }

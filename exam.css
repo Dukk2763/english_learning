@@ -33,3 +33,26 @@ nav{gap:21px}audio{display:block;width:100%;margin:12px 0}input[type=radio],inpu
 .picWord .numericPhoto{width:100%;height:100%}
 .numericPhoto b{position:absolute;padding:4px 8px;color:white;background:#10253fdb;border-radius:7px;font-size:clamp(14px,3vw,26px)}
 .picTopic .numericPhoto b{font-size:14px}
+
+.hub{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;background:linear-gradient(115deg,#e0f7ef,#edf2ff);border-radius:20px;padding:22px;margin:16px auto;gap:12px}
+.hub small{letter-spacing:1.6px;color:#116456;font-weight:700}
+.hub h3{margin:5px 0}
+.tool{padding:7px;color:#07574e;background:#ddf4e6;border-radius:10px;font-weight:bold}
+.lookup{border:0;border-radius:20px;padding:24px;width:min(600px,92vw);max-height:82vh;color:inherit}
+.lookup::backdrop{background:#11283d80}
+.lookup article{padding:15px 0;border-bottom:1px solid #aecbc8}
+.bars{display:flex;justify-content:space-evenly;align-items:flex-end;gap:4px;font-size:13px;text-align:center}
+.bars i{display:block;background:linear-gradient(#47bea3,#007761);border-radius:7px;margin:6px auto;width:min(6vw,36px)}
+.panel select,.quiz select{font:inherit;padding:8px;max-width:100%;border-radius:10px;border:1px solid #bad6d3}
+.hub button,.quiz button,.lookup button{white-space:normal;overflow-wrap:anywhere}
+.quiz input,.lookup input{margin:7px 0}
+.night{background:#0e151b;filter:invert(.91) hue-rotate(180deg);min-height:100%}
+.night img,.night video{filter:invert(1) hue-rotate(180deg)}
+.night .lookup{background:#192b31;color:#e6f4ee}
+.quiz .step{display:inline-block;padding:8px 12px;background:#e1f4ef;color:#14554a;border-radius:9px;margin:3px}
+.quiz article{white-space:pre-wrap;line-height:1.8}
+#meaning img{width:min(100%,280px);height:auto;display:block;border-radius:12px}
+@media(max-width:980px){.bar{flex-wrap:wrap;gap:6px}nav{order:3;width:100%;overflow:auto}.brand{margin-right:auto}.tool{min-width:32px}.quiz .filters button{max-width:100%}}
+.bars{background:repeating-linear-gradient(0deg,#f5faf8,#f5faf8 29px,#e5f1ec 30px);padding:14px 2px;border-radius:14px;color:#14554a}
+.hub h3,.panel h3{line-height:1.35}
+@media(max-width:800px){.bar nav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:thin}.bar nav button{flex:none}}

@@ -2,11 +2,12 @@ const http = require('node:http')
 const fs = require('node:fs')
 const path = require('node:path')
 const grading=require('./grading.cjs')
-const types = {js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',jpg:'image/jpeg',mp3:'audio/mpeg'}
-const publicFile = /^\/(?:pictures\.js|picture-art\.js|picture-extra\.js|basics\.js|ai\.js|learner\.js|app\.js|art\.js|bank\.js|data\.js|library\.js|exam\.(?:js|css)|audio\/[\w-]+\.mp3|photos\/\d+\.jpg)$/
+const types = {json:'application/json',webmanifest:'application/manifest+json',svg:'image/svg+xml',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',jpg:'image/jpeg',mp3:'audio/mpeg'}
+const publicFile = /^\/(?:extra-forms\.js|offline-list\.json|plus\.js|practice-plus\.js|lexicon\.js|sw\.js|icon\.svg|app\.webmanifest|pictures\.js|picture-art\.js|picture-extra\.js|basics\.js|ai\.js|learner\.js|app\.js|art\.js|bank\.js|data\.js|library\.js|exam\.(?:js|css)|audio\/[\w-]+\.mp3|photos\/\d+\.jpg)$/
 http.createServer((req,res)=>{
  const url=req.url.split('?')[0]
  res.setHeader('Cache-Control','no-cache')
+ if(url==='/api/progress')return require('./accounts.cjs').handle(req,res)
  if(url==='/api/grade')return grading.handle(req,res)
  if(!publicFile.test(url)){
   if(url!='/index.html' && !/^\/[a-z0-9/-]*$/i.test(url))return res.writeHead(404).end()
@@ -27,4 +28,4 @@ http.createServer((req,res)=>{
  const stream=fs.createReadStream(file,{start,end})
  res.on('close',()=>stream.destroy())
  stream.on('error',()=>res.destroy()).pipe(res)
-}).listen(4388,'127.0.0.1',()=>console.log('Lingo http://localhost:4388'))
+}).listen(Number(process.env.LINGO_PORT||4388),'127.0.0.1',()=>console.log('Lingo http://localhost:4388'))

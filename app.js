@@ -27,10 +27,10 @@ if(p===5)return practicePage()
 if(p===6)return examHome()
 if(p===4)return vocabulary()
 let total=Object.keys(scores).length,next=groups.flat().find(i=>!done(i))??-1
-if(!p)return render(`<section class="hero">${hero}<div class="copy"><div class="tag"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 19V5Q7 3 12 6Q17 3 22 5V19Q17 17 12 20Q7 17 2 19M12 6V20"/></svg> HỌC TIẾNG ANH MỖI NGÀY</div><h1>Từng bước nhỏ,<br><em>tiến bộ mỗi ngày.</em></h1><p>Từ những câu đầu tiên đến luyện thi TOEIC và IELTS</p>${btn(total?next<0?'Ôn tập ngay':'Tiếp tục học':'Bắt đầu học',total&&next>=0?'intro('+next+')':total?'show(1)':'zeroHome()')}</div></section>${zeroBanner()}${picJump()}<div class="shortcuts"><button onclick="show(7)">Góc tự học · ${deck.filter(due).length} thẻ đến hạn ${arrow}</button><button onclick="placement()">Kiểm tra đầu vào ${arrow}</button><button onclick="show(5)">Lý thuyết và bài tập ${arrow}</button><button onclick="show(6)">Thi thử có tính giờ ${arrow}</button></div>`+heading('Lộ trình học',link('Tất cả khóa học','show(1)'))+cards()+heading('Bài học gợi ý',link('Tra 360 từ','show(4)'))+names.map((_,i)=>item(groups[i].find(k=>!done(k))??groups[i][0])).join(''))
+if(!p)return render(`<section class="hero">${hero}<div class="copy"><div class="tag"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 19V5Q7 3 12 6Q17 3 22 5V19Q17 17 12 20Q7 17 2 19M12 6V20"/></svg> HỌC TIẾNG ANH MỖI NGÀY</div><h1>Từng bước nhỏ,<br><em>tiến bộ mỗi ngày.</em></h1><p>Từ những câu đầu tiên đến luyện thi TOEIC và IELTS</p>${btn(total?next<0?'Ôn tập ngay':'Tiếp tục học':'Bắt đầu học',total&&next>=0?'intro('+next+')':total?'show(1)':'zeroHome()')}</div></section>${hub()}${zeroBanner()}${picJump()}<div class="shortcuts"><button onclick="show(7)">Góc tự học · ${deck.filter(due).length} thẻ đến hạn ${arrow}</button><button onclick="placement()">Kiểm tra đầu vào ${arrow}</button><button onclick="show(5)">Lý thuyết và bài tập ${arrow}</button><button onclick="show(6)">Thi thử có tính giờ ${arrow}</button></div>`+heading('Lộ trình học',link('Tất cả khóa học','show(1)'))+cards()+heading('Bài học gợi ý',link('Tra từ','show(4)'))+names.map((_,i)=>item(groups[i].find(k=>!done(k))??groups[i][0])).join(''))
 if(p===1)return render(heading('Tất cả khóa học')+zeroBanner()+cards()+heading('Kho từ theo chủ đề',link('Tra từ và nghe','show(4)'))+catalogue())
 if(p===2)return render(heading('Thư viện tài liệu')+'<p>Bài luyện trên Lingo được biên soạn riêng, có tham khảo các dạng bài dưới đây. Các liên kết mở tài liệu gốc trong thẻ mới.</p>'+sources.map((s,i)=>`<section class="panel">${source(i)}<p>Bài luyện liên quan</p>${lessons.map((l,j)=>l.src==i&&!l.words?item(j):'').join('')+topics.filter(t=>t.src===i).map(topicRow).join('')}</section>`).join(''))
-render(heading('Tiến độ của tôi')+zeroBanner()+picJump()+daily()+`<div class="panel"><h3>${total}/${lessons.length} phần đã học</h3>${track(4*total/lessons.length)}<p>Tổng số câu đúng theo kết quả tốt nhất từng bài · ${Object.values(scores).reduce((a,b)=>a+b,0)}/${lessons.reduce((a,l)=>a+l.q.length,0)}</p><small>Kết quả được lưu trong trình duyệt này.</small></div>`+names.map((n,i)=>heading(n+' · '+count(i)+'/'+groups[i].length)+list(i)).join(''))}
+render(heading('Tiến độ của tôi')+dashboard()+zeroBanner()+picJump()+daily()+`<div class="panel"><h3>${total}/${lessons.length} phần đã học</h3>${track(4*total/lessons.length)}<p>Tổng số câu đúng theo kết quả tốt nhất từng bài · ${Object.values(scores).reduce((a,b)=>a+b,0)}/${lessons.reduce((a,l)=>a+l.q.length,0)}</p><small>Kết quả được lưu trong trình duyệt này.</small></div>`+names.map((n,i)=>heading(n+' · '+count(i)+'/'+groups[i].length)+list(i)).join(''))}
 function item(i){let l=lessons[i];return `<button class="item" onclick="intro(${i})"><span class="pill" style="background:${colors[l.course][0]}">${String(groups[l.course].indexOf(i)+1).padStart(2,'0')}</span><span>${l.title}<small>${l.type} · ${done(i)?'Tốt nhất '+scores[i]+'/'+l.q.length:l.q.length+' câu hỏi'}</small></span>${arrow}</button>`}
 function list(i){return groups[i].filter(k=>!lessons[k].words).map(item).join('')+heading('15 chủ đề từ vựng',link('Tra từ','vocabulary('+i+')'))+catalogue(i)}
 function course(i){page=1;visit('/khoa-hoc/'+slugs[i],names[i]);render(back('show(1)','Khóa học')+heading(names[i])+(i===0?zeroBanner()+picJump(4):picJump(picFilterForCourse(i)))+track(4*count(i)/groups[i].length)+list(i))}
@@ -39,7 +39,7 @@ let full
 function start(q){full=!q;queue=q||lessons[id].q.map((_,i)=>i)
 if(lessons[id].words)for(let i=queue.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}
 pos=points=0;miss=[];question()}
-function speak(t=lessons[id].q[queue[pos]][0].slice(1)){if(!window.speechSynthesis)return alert('Trình duyệt không hỗ trợ đọc tiếng Anh.');let u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.87;speechSynthesis.cancel();speechSynthesis.speak(u)}
+function speak(t=lessons[id].q[queue[pos]][0].slice(1)){if(!window.speechSynthesis)return alert('Trình duyệt không hỗ trợ đọc tiếng Anh.');if(typeof loopSpeak==='function')return loopSpeak(t);let u=new SpeechSynthesisUtterance(t);u.lang=learning.accent||"en-US";u.rate=learning.speed||.87;speechSynthesis.cancel();speechSynthesis.speak(u)}
 function question(){
 locked=false
 quizPath()
@@ -121,9 +121,10 @@ function route(){
  try{
  const path=location.pathname.replace(/\/+$/,'')||'/'
  const [,root,key,part,group,last]=path.split('/')
+ if(root==='hoc')return lab(key,part,group)
  if(root==='tu-vung-tranh')return picRoute(key,part)
  if(root==='mat-goc')return zeroRoute(key,part)
- if(root==='cham-ai')return studio(key,part==='2'?3:2,Math.max(0,Math.min(key==='writing'?1:2,Math.floor(Number(group)||1)-1)))
+ if(root==='cham-ai')return studio(key,tests[+part+1]&&!isToe(+part+1)?+part+1:2,Math.max(0,Math.min(key==='writing'?1:2,Math.floor(Number(group)||1)-1)))
  if(root==='tu-hoc')return studyRoute(key,part)
  const c=slugs.indexOf(key),i=examSlugs.indexOf(key)
  if(root==='thi-thu'&&i>=0)return part==='ket-qua'?openExam(i,false,group,last):openExam(i,false,part,group)
@@ -152,8 +153,11 @@ function route(){
  show(Math.max(0,paths.indexOf(path)))
  }finally{restoring=false}
 }
+function boot(){
 if(online){
  history.scrollRestoration='manual'
  window.addEventListener('popstate',route)
  route()
 }else show(0)
+
+}

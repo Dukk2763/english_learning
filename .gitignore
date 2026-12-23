@@ -14,3 +14,5 @@ picture-data.json
 preview.png
 audio/0-[0-5].mp3
 audio/1-[0-5].mp3
+
+.progress.sqlite*
