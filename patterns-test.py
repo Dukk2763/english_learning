@@ -8,10 +8,17 @@ with sync_playwright() as pw:
  p.on('pageerror',lambda e:errors.append(str(e)))
  p.goto('http://localhost:4388/hoc/patterns/0/0')
  ev=p.evaluate
- assert ev('patternTopics.length===60 && deck.length===3840')
- duplicates=ev("deck.slice(3360).filter((w,i)=>deck.slice(0,3360+i).some(x=>norm(w.en)===norm(x.en))).map(w=>w.en)")
+ assert ev('patternTopics.length===300 && deck.length===5760')
+ duplicates=ev("()=>{const seen=new Set(deck.slice(0,3360).map(w=>norm(w.en)));return deck.slice(3360).map(w=>norm(w.en)).filter(x=>seen.has(x)||!seen.add(x))}")
  assert not duplicates,duplicates
  ev("""()=>{
+ for(let course=0;course<3;course++){
+  const lessons=patternTopics.filter(t=>t.course===course)
+  if(lessons.length!==100||new Set(lessons.map(t=>t.en)).size!==100)throw Error(course)
+  lab('patterns',lessons[19].i)
+  document.querySelector('.patternNav button').click()
+  if(!location.pathname.endsWith('/'+lessons[20].i+'/0'))throw Error('navigation')
+ }
  for(const topic of patternTopics){
   if(topic.words.length!==8||new Set(topic.words.map(x=>x.vi)).size!==8)throw Error(topic.title)
   for(const w of topic.words)if(!w.en||!w.vi||!norm(w.example).includes(norm(w.en))||!norm(w.translation).includes(norm(w.vi)))throw Error(w.en)
@@ -28,7 +35,7 @@ with sync_playwright() as pw:
  }
  }""")
  p.reload()
- assert ev('Object.keys(learning.patternScores).length===60')
+ assert ev('Object.keys(learning.patternScores).length===300')
  ev("lab('patterns',59,2)")
  p.locator('#patternQuiz input').fill('wrong')
  p.locator('#patternQuiz input').press('Enter')
@@ -36,8 +43,8 @@ with sync_playwright() as pw:
  ev('lookupBox(deck.at(-1).en)')
  assert ev("el('matches').innerText.includes(deck.at(-1).translation)")
  p.locator('.wordActions button[aria-pressed]').first.click()
- assert ev('learning.stars[3839]')
+ assert ev('learning.stars[5759]')
  ev('popup.close();beginCards("saved")')
- assert ev('cardQueue[0].key===3839')
+ assert ev('cardQueue[0].key===5759')
  assert not errors,errors
  print('Patterns OK')
