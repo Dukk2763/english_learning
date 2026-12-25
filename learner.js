@@ -54,7 +54,7 @@ function flash(){
  if(!w)return panelPage('/the-tu/xong','Hoàn thành',`<p>Đã lên lịch ôn cho ${cardCount} từ.</p>${btn('Chọn bộ thẻ','flashHome()')}`)
  const next=Math.min(5,(learning.cards[w.key]?.stage||0)+1)
  panelPage('/the-tu/hoc','Ôn thẻ',`<div class="row"><span>${w.topic.title} · Còn ${cardQueue.length} thẻ</span>${starButton(w.key)}</div>
- <button class="panel flip" onclick="el('meaning').hidden=false;el('reveal').hidden=true"><strong lang="en">${w.en}</strong><small id="reveal">Chạm để lật thẻ</small></button>
+ <button class="panel flip" aria-expanded="false" onclick="const face=el('meaning');face.hidden=!face.hidden;this.setAttribute('aria-expanded',!face.hidden);el('reveal').textContent=face.hidden?'Chạm để lật thẻ':'Chạm để lật lại'"><strong lang="en">${w.en}</strong><small id="reveal">Chạm để lật thẻ</small></button>
  <div class="filters"><button onclick="cardAudio(false)">▶ Nghe từ</button><button onclick="cardAudio(true)">▶ Nghe ví dụ</button></div>
  <section id="meaning" hidden><h3>${w.vi}</h3>${w.photo!=null?picImg(w.photo,w.vi)+w.ipa:""}<blockquote lang="en">${w.example}</blockquote>${w.topic.tip?safe(w.translation):""}<a href="https://dictionary.cambridge.org/dictionary/english/${encodeURIComponent(w.en.replaceAll(' ','-'))}" target="_blank" rel="noopener">Tra phát âm Anh và Mỹ trên Cambridge ↗</a><div class="filters"><button onclick="rateCard(false)">Chưa nhớ</button><button class="active" onclick="rateCard(true)">Đã nhớ · ôn sau ${[0,1,3,7,14,30][next]} ngày</button></div></section>${link('Chọn bộ thẻ','flashHome('+w.topic.course+')')}`)
 }
