@@ -267,3 +267,7 @@ dialog.lookup{--surface:#fffefa;--wash:#eff4ef;width:min(560px,94vw);max-height:
  .patternNav select:nth-child(2){grid-row:2;grid-column:1/-1}
  .patternNav button{white-space:nowrap}
 }
+
+#patternQuiz h3 strong{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+#builtSentence{min-height:54px;padding:10px;border:1px dashed var(--rule);border-radius:10px;align-items:center}
+#patternQuiz .filters button{overflow-wrap:anywhere;max-width:100%}

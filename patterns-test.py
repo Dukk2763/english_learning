@@ -12,6 +12,12 @@ with sync_playwright() as pw:
  duplicates=ev("()=>{const seen=new Set(deck.slice(0,3360).map(w=>norm(w.en)));return deck.slice(3360).map(w=>norm(w.en)).filter(x=>seen.has(x)||!seen.add(x))}")
  assert not duplicates,duplicates
  ev("""()=>{
+ if(patternScenes.length!==300||patternVariants.length!==300)throw Error('missing frames')
+ for(const bank of [patternScenes,patternVariants])bank.forEach(([id,a,b],i)=>{
+  if(+id!==i||a.split('~').length!==2||b.split('~').length!==2)throw Error(i)
+ })
+ if(patternText("I’ll call.")!==patternText("I will call")||patternText("I can")===patternText("I can't"))throw Error('contractions')
+ if(new Set(deck.slice(3360).map(w=>w.example)).size!==2400)throw Error('duplicate example')
  for(let course=0;course<3;course++){
   const lessons=patternTopics.filter(t=>t.course===course)
   if(lessons.length!==100||new Set(lessons.map(t=>t.en)).size!==100)throw Error(course)
@@ -22,18 +28,34 @@ with sync_playwright() as pw:
  for(const topic of patternTopics){
   if(topic.words.length!==8||new Set(topic.words.map(x=>x.vi)).size!==8)throw Error(topic.title)
   for(const w of topic.words)if(!w.en||!w.vi||!norm(w.example).includes(norm(w.en))||!norm(w.translation).includes(norm(w.vi)))throw Error(w.en)
-  for(let mode=0;mode<4;mode++){
+  for(let mode=0;mode<5;mode++){
    lab('patterns',topic.i,mode)
    if(document.documentElement.scrollWidth>innerWidth)throw Error(topic.title)
    if(!mode)continue
    for(const w of patternRun.queue){
-    answerPattern(mode===1?w.en:w.example)
+    if(mode===4){
+     if(patternRun.tiles.join(' ')!==w.example)throw Error(w.example)
+    }
+    if(mode===1){
+     const buttons=[...document.querySelectorAll('#patternQuiz .filters button')]
+     const key=patternRun.index%3===1?w.vi:w.en
+     if(buttons.length!==4||buttons.filter(b=>b.textContent===key).length!==1)throw Error(key)
+     buttons.find(b=>b.textContent===key).click()
+    }else answerPattern(w.example)
     nextPattern()
    }
    if(patternRun.correct!==8)throw Error(topic.title)
   }
  }
  }""")
+ ev('''()=>{
+ lab('patterns',299,4)
+ const r=patternRun
+ moveTile(0,false);moveTile(0,true)
+ for(let i=0;i<r.tiles.length;i++)moveTile(r.bank.indexOf(i),false)
+ document.querySelector('#patternTiles button.active').click()
+ if(r.correct!==1)throw Error('tiles')
+ }''')
  p.reload()
  assert ev('Object.keys(learning.patternScores).length===300')
  ev("lab('patterns',59,2)")

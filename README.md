@@ -5,7 +5,7 @@
 ## [Bảng học tập](http://localhost:4388/hoc)
 
 - Chọn lộ trình 30, 60 hoặc 90 ngày. Mục tiêu điểm là định hướng luyện tập. Các bài luyện không dự báo điểm thật.
-- [Từ vựng và cấu trúc](http://localhost:4388/hoc/patterns/0/0) gồm 300 bài, mỗi khóa 100 bài. Mỗi bài có 8 cụm song ngữ, luyện chọn cụm, viết theo mẫu và nghe chép bằng giọng đọc của thiết bị. Điểm cao nhất của mỗi bài được lưu sau 8 câu.
+- [Từ vựng và cấu trúc](http://localhost:4388/hoc/patterns/0/0) gồm 300 bài, mỗi khóa 100 bài. Mỗi bài có 8 cụm song ngữ, luyện chọn cụm theo ngữ cảnh, nhận diện nghĩa, viết theo mẫu, nghe chép bằng giọng đọc của thiết bị và xếp câu. Điểm cao nhất của mỗi bài được lưu sau 8 câu.
 - Học 5.760 thẻ, gồm 360 thẻ gốc, 3.000 thẻ ảnh và 2.400 thẻ cụm từ. Một từ có thể xuất hiện ở cả hai bộ. Chạm từ trong đoạn văn tiếng Anh, bôi đen cụm hoặc chọn Aa. Báo ảnh và bản dịch được lưu trong phần Tùy chỉnh, không tự gửi cho người khác.
 - 100 hội thoại và 100 bài đọc ngắn được tạo theo 20 bối cảnh với 5 biến thể. Mức độ là gợi ý tự học. 500 câu song ngữ có bài luyện hai chiều, xếp câu và nghe chép chính tả. Bộ 44 âm dùng sơ đồ môi minh họa và giọng tổng hợp của trình duyệt. Cần cài giọng Anh trên thiết bị để nghe giọng Anh khi ngoại tuyến.
 - Trong [Tùy chỉnh](http://localhost:4388/hoc/settings), bấm Tải về máy và đợi thông báo hoàn thành trước khi ngắt mạng. Cài ứng dụng qua trình duyệt hỗ trợ PWA. Chấm AI, đồng bộ và nguồn ngoài cần mạng.
