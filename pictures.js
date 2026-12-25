@@ -438,17 +438,27 @@ function picListen(id,field='en',rate=1,accent=learning.accent){
 function picControls(id){
  return `<div class="filters"><button onclick="picListen(${id})">▶ Nghe</button><button onclick="picListen(${id},'en',1,'en-GB')">UK</button><button onclick="picListen(${id},'en',1,'en-US')">US</button><button onclick="picListen(${id},'en',.7)">▶ Chậm</button></div>`
 }
+function flipPicture(card){
+ const back=card.querySelector('.picAnswer')
+ back.hidden=!back.hidden
+ const button=card.querySelector('.picTurn')
+ button.setAttribute('aria-expanded',String(!back.hidden))
+ button.textContent=back.hidden?'↻ Lật thẻ xem nghĩa':'↻ Trở về mặt trước'
+ card.classList.toggle('turned',!back.hidden)
+}
 function picCard(w,search=false){
  const {id,en,vi,t,example,ipa}=w
- return `<section class="card picWord"><div style="background:${picTags[id%6]}">${picImg(id,vi)}<button class="remember" aria-pressed="${!!picProgress.known[id]}" onclick="picRemember(${id},this)">${picProgress.known[id]?'✓ Đã nhớ':'Đã thuộc?'}</button></div>
- <section><h3 lang="en">${en}</h3><span class="ipa">/${ipa}/</span> ${typeof wordTypes==="function"?wordTypes(en):""}<p>${vi}</p>${picControls(id)}
+ return `<section class="card picWord" onclick="if(!event.target.closest('button,a,details,.picAnswer'))flipPicture(this)"><div style="background:${picTags[id%6]}"><div class="picFaces"><div>${picImg(id,en)}</div><div class="picGloss" aria-hidden="true">${vi}</div></div><button class="remember" aria-pressed="${!!picProgress.known[id]}" onclick="picRemember(${id},this)">${picProgress.known[id]?'✓ Đã nhớ':'Đã thuộc?'}</button></div>
+ <section><h3 lang="en">${en}</h3><span class="ipa">/${ipa}/</span> ${typeof wordTypes==="function"?wordTypes(en):""}${picControls(id)}
+ <button class="picTurn" aria-expanded="false" onclick="flipPicture(this.closest('.picWord'))">↻ Lật thẻ xem nghĩa</button>
+ <div class="picAnswer" hidden><span class="picSr">${vi}</span>
  <button class="picSentence" lang="en" onclick="picListen(${id},'example')">▶ ${example}</button><small>${pictureTranslations[id]}</small>
  <details><summary>Cách phát âm</summary>${picGuide(w)}</details>
  <details ontoggle="if(this.open&&!this.lastElementChild.innerHTML)this.lastElementChild.innerHTML=lexDetails(picWords[${id}].en)"><summary>Ví dụ khác và từ liên quan</summary><div></div></details>
  ${starButton(360+id)} <button class="link" onclick="lookupBox(picWords[${id}].en)">Tra sâu</button>
  <details class="reportCard"><summary>Báo lỗi thẻ</summary><div class="filters"><button onclick="flagPic(${id},0,this)">Ảnh sai nghĩa</button><button onclick="flagPic(${id},1,this)">Bản dịch chưa chuẩn</button></div><small>Lưu trên thiết bị. Xem và xuất trong Cài đặt.</small></details>
  <small>${pictureArt[id].startsWith('data:')?'Sơ đồ minh họa · Lingo':`<a href="https://www.pexels.com/photo/${typeof displayCredits==='undefined'?photoSources[id]:displayCredits[id]}/" target="_blank" rel="noopener">Ảnh gợi ngữ cảnh · Pexels</a>`}</small>
- ${search?link(picTopics[t].title,'picTopic('+t+')'):''}</section></section>`
+ </div>${search?link(picTopics[t].title,'picTopic('+t+')'):''}</section></section>`
 }
 function picRemember(id,b){
  if(picProgress.known[id])delete picProgress.known[id];else picProgress.known[id]=true
