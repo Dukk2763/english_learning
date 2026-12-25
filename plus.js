@@ -258,7 +258,7 @@ Meeting point (ONE WORD)|bridge|Not the car park bác bỏ thông tin trên bả
 Which measurement is planned for the afternoon?|Temperature/Depth/Speed|Temperature readings được hoãn đến chiều.
 Why is pencil preferred?|Water may blur ink/Pens are expensive/Results must be erased|Ink tends to run nghĩa là mực dễ nhòe khi ướt.
 !In a trial of two soil sensors, both devices gave similar readings in dry conditions. After rain, the cheaper sensor consistently recorded higher moisture levels. No independent measurement was taken, so the team could establish a difference but could not say which instrument was closer to the true value.
-Which heading fits best?|A disagreement without a clear winner/Proof that price predicts accuracy/A method for preventing rain damage|Có chênh lệch nhưng thiếu phép đo chuẩn để xác định bên chính xác.
+Which title captures the sensor comparison?|A disagreement without a clear winner/Proof that price predicts accuracy/A method for preventing rain damage|Có chênh lệch nhưng thiếu phép đo chuẩn để xác định bên chính xác.
 The cheaper sensor was more accurate after rain.|Not Given/False/True|Đo ra số cao hơn không chứng minh chính xác hơn hay kém hơn.
 In dry weather, the readings were similar.|True/False/Not Given|Similar readings in dry conditions xác nhận trực tiếp.
 #IELTS 6.0|Thói quen học tập|Nhận biết quan điểm thay đổi và giới hạn của kết quả. Phát triển đoạn văn theo nhận định, bằng chứng và giải thích.|8,7,2,4,5,1,3
@@ -357,6 +357,139 @@ const scoreTopics=[
  [50,53,233,237,241,243,255,262,273],
  [238,240,247,256,257,263,271,281,282]
 ]
+function scoreCases(data,name){
+ return data.split(/\r?\n/).map(row=>{
+  const [text,...items]=row.split('|')
+  const reason=items.pop()
+  const questions=items.map(item=>{
+   const [p,key]=item.split('=')
+   const tf={T:'True',F:'False',N:'Not Given'}[key]
+   const o=tf?['True','False','Not Given']:key.split('/')
+   const a=tf||o[0]
+   const e=reason+(tf?{T:' Nhận định khớp thông tin được nêu.',F:' Nhận định mâu thuẫn với dữ kiện trong bài.',N:' Thiếu dữ kiện để khẳng định hoặc bác bỏ nhận định.'}[key]:'')
+   return {p,o,a,e}
+  })
+  return {name,text,questions}
+ })
+}
+const businessAudio=scoreCases(`Good morning. This is Eva at the front desk. Your taxi is outside the hotel. The driver has a blue cap. Please meet him at the side door.|Who is calling?=A receptionist/A pilot/A driver|What is waiting outside?=A taxi/A bus/A train|Which exit should the guest use?=Side/Rear/Main|Eva nói front desk. Taxi đã đến và side door là cửa bên hông.
+Please put the clean cups on the top shelf. The plates go below them. Leave the glasses on the table for lunch.|Where do cups belong?=Above the plates/On the table/In a box|Which items stay on the table?=Glasses/Cups/Plates|Which meal is coming up?=Lunch/Dinner/Breakfast|Below them nghĩa là đĩa nằm dưới cốc. Leave là giữ nguyên vị trí.
+Sam, it's Jo. I'm at the station. My train leaves at six. Could you feed the cat tonight? The food is in the fridge.|Where is Jo now?=At a station/At home/On a plane|What happens at six?=Departure/Arrival/Dinner|What does Jo need Sam to do?=Feed a pet/Buy a ticket/Call a taxi|Leaves là giờ khởi hành. Could you diễn đạt lời nhờ chăm mèo.
+I ordered two black pens but got three red ones. Keep the extra pen. I'll send the correct pair by bike this afternoon.|What went wrong with the pens?=Wrong colour/No ink/Late delivery|How many black pens are due?=Two/One/Three|How will the correction arrive?=By bicycle/By mail/By car|Three là số bút đỏ giao nhầm. Pair chỉ hai chiếc đúng màu.
+The lift near the bank is out of order. For the cinema upstairs, take the stairs beside the florist. Tickets are still available online.|What is out of service near the bank?=A lift/A ticket machine/A light|Which shop is next to the stairs?=A flower shop/A shoe shop/A bakery|What can cinema customers buy online?=Tickets/Flowers/Drinks|Out of order nghĩa là hỏng. Florist là cửa hàng hoa, beside là bên cạnh.
+My name tag says Lee, but that's my manager. I'm Kim from sales. Can you print another one before the tour starts at noon?|Whose name was printed in error?=Lee/Kim/No name|Which team does Kim belong to?=Sales/Design/Security|What starts at midday?=A tour/A meeting/A shift|But báo hiệu thông tin đính chính. Noon đồng nghĩa với midday.
+For today's tasting, we have a local cheese and two imported ones. Start with the mild local variety. Please save questions for the farmer, who joins us after the break.|How many cheeses are on offer?=Three/Two/Four|Which cheese comes first?=Local/Imported/Strongest|When can guests speak to the farmer?=After the break/Immediately/Tomorrow|Cộng một loại địa phương và hai loại nhập. Save questions nghĩa là để dành câu hỏi.
+The copier is working again, but the colour cartridge won't arrive until Friday. If the client needs those charts today, use the machine in accounting.|What can the repaired copier not yet do?=Print in colour/Copy text/Scan paper and send email|What is expected on Friday?=Ink/A client/Charts|Where can staff print the charts today?=Accounting/Reception/Legal|Máy đã hoạt động nhưng thiếu mực màu. Until Friday giới hạn thời gian chờ.
+I left a scarf on the coach from Oxford. It's green with a white stripe. I was sitting right behind the driver, not at the back as I said earlier.|What is the caller trying to recover?=A scarf/A wallet/A coat|What colour is the stripe?=White/Green/Blue|Where should staff search first?=Near the front/In the luggage hold/At the back|White mô tả sọc. Người gọi sửa lại vị trí, ngay sau tài xế tức gần đầu xe.
+I thought the balcony seats had sold out. They had, but a school just cancelled a block of ten. I can hold four for you until the box office closes at five.|Why are seats available again?=A group withdrew/A new show opened/The hall expanded|How many tickets can this caller reserve?=Four/Ten/Five|What ends at five?=The hold/The show/The school visit|Mười ghế được trả nhưng chỉ giữ bốn ghế cho khách đến khi quầy đóng cửa.
+We've moved the interview online because the applicant is abroad. The link in yesterday's invitation still works. Please send a reminder with the time in Madrid as well as the local time.|Why is the meeting virtual?=The candidate is overseas/The office is closed/The link expired|What can be reused?=An access link/A recording/A résumé|What should the reminder clarify?=Time zones/Travel costs/Room numbers|Abroad chỉ ở nước ngoài. Still works xác nhận đường dẫn cũ, as well as yêu cầu ghi cả hai giờ.
+The bakery can supply the bread by eight, provided someone collects it. Their van is being serviced. I'll open the cafe, so could you go on your way in?|What is under maintenance?=A delivery vehicle/An oven/A cash register|What condition applies to the eight o'clock supply?=Self-collection/Advance payment/A smaller order|Who will unlock the cafe?=The speaker/The baker/The listener|Provided nêu điều kiện tự lấy hàng. Người nói nhận mở quán nên nhờ người nghe đi lấy.
+We nearly dropped the weekend shuttle when ticket sales fell. Then the hospital offered to cover fuel costs, so we'll keep Saturday runs but suspend the quieter Sunday service.|What put the route at risk?=Falling demand/Staff shortages/Roadworks|Which expense will a partner absorb?=Fuel/Wages/Repairs|What survives the timetable change?=Saturday trips/Sunday trips/Both days|Nearly cho biết chưa hủy cả tuyến. Hỗ trợ tiền nhiên liệu chỉ đủ giữ ngày thứ Bảy.
+I wouldn't send the brochure to print just yet. The prices are fine, but that photograph shows last year's packaging. I've asked design for a replacement by lunch.|Which step is postponed because of the packaging image?=Printing/Production of boxes/Pricing approval|Which detail is obsolete?=A product image/A price/A phone number|What is design expected to deliver?=A revised photo/A cost estimate/Printed copies|Wouldn't là lời khuyên hoãn in. Replacement thay cho hình bao bì cũ, không liên quan giá.
+We can waive the booking fee if you move your event to a weekday. Catering is billed separately either way. Would Thursday suit you, or should I leave Saturday in place?|What incentive is offered?=A fee waiver/Free meals/Extra seats|Which charge is unaffected?=Food service/Booking/Neither|What remains undecided?=The event date/The menu price/The venue address|Either way nghĩa là cả hai phương án đều tính ăn uống. Câu hỏi cuối chưa xác nhận đổi ngày.
+I know the rush order looks profitable on paper. Once we factor in overtime, though, we'd barely break even. Could we ask whether the buyer would accept staggered deliveries before we turn it down?|What undermines the margin?=Extra labour costs/Lower prices/Import duties|What does barely break even imply?=Little gain/A substantial loss/Strong returns|Which option should be explored first?=Sending goods in stages/Declining immediately/Paying a penalty|On paper đối lập với chi phí thực. Staggered là chia nhiều đợt để tránh làm thêm.
+The tenant hasn't withdrawn the complaint. She simply agreed to let us inspect the flat before involving the council. Make sure the plumber records the water pressure, not just the visible damage.|What is the status of the complaint?=Still open/Withdrawn/Settled in court|What has been deferred?=Contacting the council/Inspecting the flat/Admitting the plumber|What extra evidence is required?=A pressure reading/A rent receipt/A repair invoice|Simply giới hạn điều đã đồng ý. Before cho biết thứ tự, not just yêu cầu thêm số đo.
+Our supplier says the panels meet the standard cited in the tender. That's reassuring, except the insurer adopted a stricter one in May. I'd get written clearance before authorising installation.|Which requirement is reportedly met?=The tender specification/The new insurance rule/Both standards|Why is compliance uncertain?=A later rule is tougher/The tender was lost/The supplier withdrew|What does the speaker advise obtaining?=Documented approval/A fresh tender/A refund|Tiêu chuẩn dự thầu khác tiêu chuẩn bảo hiểm mới. Written clearance là chấp thuận bằng văn bản.
+We could call the trial a success if renewals were our only measure. Yet most extra renewals came from accounts receiving a credit that expires next quarter. I'd hold off on a permanent rollout until we've seen what those clients do at full price.|What qualifies the apparent gain?=A temporary incentive/A reporting delay/A fall in sales|Which behaviour would be most informative?=Renewing without a credit/Opening an account/Claiming an initial offer|How does the speaker view expansion?=Premature/Unavoidable/Already approved|If giới hạn tiêu chí. Chưa biết khách có gia hạn khi hết ưu đãi nên hold off là hoãn quyết định.
+The museum will lend us the sketches on the understanding that no reproductions appear in the catalogue. That needn't rule out a cover image. The artist's estate controls the portrait we already own, and its licence expressly permits print use.|Which material is excluded from the catalogue?=Copies of borrowed sketches/All portraits/All cover art|Why might a cover still be possible?=Separate rights apply/The museum waived its condition/The loan was cancelled|What use is explicitly authorised?=Printing the portrait/Selling digital sketches/Transferring ownership|Điều kiện chỉ ràng buộc phác thảo mượn. Chân dung có giấy phép in riêng, không suy rộng sang bản số.
+The contractor's estimate assumes uninterrupted access. Operations can offer that only overnight, when a premium applies. Unless we can isolate one production line during the day, treating the estimate as a ceiling would be optimistic.|What assumption underlies the quote?=Continuous access/Daytime closure/Free night work|What makes the guaranteed window costly?=An overnight surcharge/Idle machinery/Material waste|What does optimistic suggest about the figure?=It may be exceeded/It is legally binding/It includes every contingency|Ca đêm đáp ứng điều kiện nhưng phát sinh phụ phí. Unless nêu cách tránh, ceiling là mức trần chưa chắc giữ được.`,'Listening')
+const scoreBusinessTexts=scoreCases(`Returns desk • Appliances opened for inspection may be returned within 14 days. Once connected to a power supply, they qualify for repair only, unless a safety recall applies. Customer email • I unpacked the kettle yesterday but never plugged it in.|Which act normally ends return eligibility?=Connecting the appliance/Opening the carton/Reading the manual|What can the kettle buyer request now?=A return/Repair only/A recall notice only|What overrides the usual restriction?=A safety recall/A missing box/A discount|Opened khác connected. Khách chưa cắm điện nên vẫn trong diện trả hàng. Unless nêu ngoại lệ an toàn.
+Conference brief • Rooms A and B each seat 40. Removing the partition costs $90 and reduces combined capacity by six seats for a central aisle. Registration has closed with 76 delegates. All must attend the opening together.|How many can sit in the combined room?=74/80/76|What accounts for the lost space?=An aisle/A stage/A booth|Why is removing the partition insufficient?=Two more seats are needed/The fee exceeds the budget/Registration is ongoing|Hai phòng có 80 chỗ nhưng trừ 6 còn 74. Lối đi làm thiếu hai chỗ nếu cả 76 người cùng dự.
+Service update • Visitors may park free for 90 minutes with a validated receipt. Each additional half hour or part thereof costs $2. A shopper enters at 10.10 and exits at 12.15 with validation.|What grants the initial exemption?=A validated receipt/A reservation/An annual pass|How many minutes fall outside the allowance?=35/25/45|What parking charge is payable?=$4/$2/$6|Tổng 125 phút trừ 90 còn 35. Part thereof làm tròn lên hai nửa giờ tính phí.
+Memo • Payroll closes at noon on the 24th. Late claims move to the next cycle unless finance caused the delay. Reply • I submitted on the 23rd. Your team misplaced the receipt, which I resent on the 25th at your request.|Who appears responsible for the delay?=Finance/The claimant/The courier|Which date marks the first submission?=The 23rd/The 24th/The 25th|Which outcome does the exception support?=Processing this cycle/Rejecting the claim/Waiting a month|Misplaced nghĩa là làm thất lạc. Mốc gửi lại không thay ngày nộp đầu, lỗi của tài chính thuộc ngoại lệ.
+Rental notice • A deposit of $80 secures a bicycle. Hire costs $12 per hour. On return we subtract the fee from the deposit and release the balance. Receipt • Collected 9 am, returned noon, no damage.|What is the purpose of the $80 payment?=Security/Purchase/Insurance only|What is the hire fee for this trip?=$36/$24/$48|What amount goes back to the rider?=$44/$36/$80|Ba giờ thuê nhân 12 là 36. Balance là số dư 80 trừ 36, không phải tiền thuê.
+Training policy • The company funds one external course per employee per year. Mandatory safety training does not count towards the limit. Alex completed safety training in March and a voluntary language course in May.|What falls outside the annual quota?=Required safety training/Language study/All online courses|When did Alex use the allowance?=May/March/Not yet|Who normally pays for a second optional course this year?=Alex/The employer/The safety trainer|Mandatory là bắt buộc nên tháng Ba được loại trừ. Khóa tự chọn tháng Năm đã dùng hết suất tài trợ.
+Delivery log • Three sealed cases arrived. The packing list showed four, but the supplier confirmed that two smaller cases had been consolidated. A count of individual parts matched the invoice.|What initially suggested a shortage?=The case count/The invoice total/A broken seal|How was the discrepancy explained?=Goods were repacked/A case was stolen/The order was cut|Which check resolved the concern?=Counting the contents/Weighing the truck/Checking prices|Consolidated là gộp hai kiện thành một. Số linh kiện thực tế khớp hóa đơn nên không thiếu hàng.
+Membership email • Your plan renews on 1 July. Changes need five full days to take effect. We received your downgrade request on 29 June and will credit the difference on your August bill.|What did the member request?=A cheaper plan/Cancellation/A longer contract|Why will the July charge remain unchanged?=Insufficient notice/A price freeze/A system error|How will the difference be settled?=A later bill reduction/Cash on delivery/A free year|Ngày 29 tháng Sáu cách kỳ mới chưa đủ năm ngày. Credit ở đây là trừ tiền trên hóa đơn tháng Tám.
+Site rules • Helmets are required beyond the yellow line, even when machinery is idle. Escorted guests may use the glazed walkway without helmets if they stay behind the line.|What does switching off machinery change?=Nothing about helmet rules/All entry restrictions/Walkway access only|Which group has an explicit walkway exemption?=Accompanied visitors/All contractors/Unaccompanied tourists|Where does the exemption stop?=At the yellow boundary/At reception/At the car park|Even when giữ nguyên quy định khi máy dừng. Escorted và stay behind là hai điều kiện đồng thời.
+Vendor quote • The base rate includes translation but excludes layout. A revised quote lists a single higher fee under publication services. The footnote retains all exclusions in the original offer unless individually withdrawn.|What did the initial fee cover?=Translation only/Layout only/Both tasks|Why is the broader label inconclusive?=Earlier exclusions survive/The quote expired/The price fell|What should the buyer seek before commissioning layout?=An explicit inclusion/A new translator/A delivery address|Tên dịch vụ rộng hơn chưa xóa điều khoản cũ. Cần xác nhận riêng phần dàn trang trước khi đặt.
+Quality report • Rejects fell from 60 in April to 48 in May. Output fell from 3,000 to 2,000 units over the same period. The supervisor credits a new inspection policy introduced in mid-May.|Which measure fell by a fifth?=Rejected units/Total output/Rejection rate|What was the May rejection rate?=2.4 percent/2 percent/1.6 percent|What weakens the claim of improvement?=A higher defect proportion/Greater production/No inspection changes|Số loại bỏ giảm 12 trên 60, nhưng tỷ lệ tăng từ 2% lên 48 trên 2.000 tức 2,4%. Không thể quy công từ số tuyệt đối.
+Lease clause • Tenants may sublet with prior written consent. Consent cannot be unreasonably withheld. Correspondence • The landlord acknowledged receipt of the proposal but reserved a decision pending references.|What does the acknowledgement establish?=Receipt only/Permission/Refusal|What is outstanding?=References/Payment of rent/A signed sublease|Which action would be premature?=Handing over possession/Supplying references/Requesting an update|Acknowledged receipt chỉ xác nhận đã nhận. Reserved a decision nghĩa là chưa quyết định nên chưa đủ điều kiện cho thuê lại.
+Press note • The new route will operate daily in July, subject to crew availability. The online calendar displays only weekends while weekday rosters are being finalised. Unlisted dates cannot yet be booked.|What explains the limited calendar?=Pending staff schedules/Low weekday demand/A shorter season|What does daily describe?=An intended frequency/A binding guarantee/Current bookable dates|What can travellers secure at present?=Listed weekend trips/Every July departure/Weekday seats only|Subject to là có điều kiện. Lịch trực chưa chốt nên kế hoạch hằng ngày chưa phải cam kết bán vé.
+Tender scoring • Price carries 40 points, service 60. Firm A earned 38 and 42 respectively. Firm B earned 31 and 51. A minimum service score of 45 applies before totals are compared.|Which bidder leads on price points?=A/B/Neither|What is B's combined score?=82/80/89|What independently disqualifies A?=A service threshold/Its total score/A missing bid|Respectively giữ đúng thứ tự tiêu chí. B có 31 cộng 51. A chỉ đạt 42 dịch vụ, dưới ngưỡng 45 dù điểm giá tốt.
+Hotel audit • Average spending per occupied room rose after complimentary stays were excluded from the calculation. The hotel retained the same tariffs and recorded identical cash receipts in both months.|Which input to the average changed?=Rooms counted/Published prices/Cash collected|Why might the reported average rise?=A smaller denominator/More paid upgrades/A rate increase|What remained flat in absolute terms?=Revenue received/Reported average/Rooms in the calculation|Loại phòng miễn phí làm mẫu số nhỏ hơn trong khi tiền thu giữ nguyên. Chỉ số tăng chưa phản ánh khách chi nhiều hơn.
+Shipping terms • Risk passes when the carrier collects goods. Ownership transfers only upon full payment. Tracking shows collection on Tuesday. A storm damaged the shipment on Wednesday, two days before final payment.|When did risk transfer?=Tuesday/Wednesday/Friday|Who still held title during the storm?=The seller/The buyer/The carrier|Why do the two dates differ?=Separate transfer conditions/A delayed collection/A cancelled invoice|Risk theo lúc nhận vận chuyển, title theo lúc thanh toán đủ. Thứ Tư đã chuyển rủi ro nhưng chưa chuyển quyền sở hữu.
+Staff circular • Remote work is the default on Fridays. Laboratory staff must attend in person whenever samples arrive. This week the Friday consignment was brought forward by one day. No other deliveries are scheduled.|When is the consignment now due?=Thursday/Saturday/Friday|What triggers compulsory attendance?=Sample arrival/A weekly meeting/A remote request|Which arrangement applies on Friday now?=Normal remote policy/Mandatory lab duty/An extra delivery|Brought forward là chuyển sớm hơn. Hàng đến thứ Năm nên thứ Sáu không còn lý do kích hoạt ngoại lệ.
+Warranty reply • We will supply the component at no charge as a gesture of goodwill. Labour remains billable. This concession does not extend the expired warranty or establish a precedent for future claims.|What is being waived?=The part price/Installation cost/All repair costs|Which expense remains with the customer?=Labour/Replacement material/An extended warranty fee|How should the offer be interpreted?=A one-off exception/A renewed guarantee/An admission of liability|Goodwill là thiện chí riêng lần này. Billable vẫn phải trả, no precedent loại trừ việc mặc nhiên áp dụng về sau.
+Board extract • Directors authorised management to negotiate an acquisition up to $4 million, reserving execution to the board. The seller accepted a non-binding outline at $3.8 million. A director subsequently described the purchase as complete.|What authority was delegated?=Negotiation/Signature/Final ratification|Why does the price alone not settle the matter?=Execution was reserved/The ceiling was exceeded/The currency changed|What best describes the director's remark?=It overstates progress/It understates the price/It cancels negotiations|Hạn mức chỉ dành cho thương lượng. Reserved execution và non-binding cùng cho thấy chưa có giao dịch hoàn tất.
+Audit trail • An automated alert records the time an invoice is opened, not when it reaches the server. A supplier cites a Monday alert as proof of timely delivery before Tuesday's cutoff. The recipient says it may have arrived on Sunday.|What event does the alert directly document?=Opening/Transmission/Approval|Which inference does Monday's alert support?=Receipt by Monday/Arrival only on Monday/Approval before Tuesday|How does the Sunday claim relate to the alert?=Compatible but unproven/Directly contradicted/Conclusive proof of delay|Mở thứ Hai đòi hỏi đã nhận chậm nhất hôm đó. Thư có thể đến Chủ nhật, dấu thời gian không xác nhận chính xác lúc đến.
+Performance clause • Service credits apply after more than four hours of unplanned downtime in a month. Planned outages are excluded only if announced 48 hours ahead. A two-hour maintenance window announced one day ahead coincided entirely with a three-hour fault. No other outages occurred.|Why is the maintenance exclusion unavailable?=Notice was too short/The fault was planned/The window was cancelled|How much distinct downtime occurred?=Three hours/Five hours/Two hours|Why is no credit triggered?=The intervals overlap/The maintenance was exempt/The month is incomplete|Báo trước 24 giờ chưa đủ 48. Hai giờ nằm trọn trong ba giờ nên không cộng chồng, tổng chưa vượt bốn.
+Recruitment review • Internal candidates filled 60 percent of vacancies this year, up from 40 percent last year. Vacancies halved. The chief executive cited the figures as evidence that more employees had moved internally than before.|Which metric rose by 20 percentage points?=The internal share/Total vacancies/Internal appointments|If last year had 100 openings, how many were filled internally this year?=30/60/40|What error underlies the executive's claim?=Confusing shares with counts/Ignoring an unchanged workforce/Equating pay with promotion|Năm trước 40 trong 100, năm nay 60% của 50 là 30. Tỷ trọng tăng nhưng số lượng giảm.
+Distribution agreement • Exclusivity covers sales initiated through the distributor's portal within the region. A regional customer requested a quote by telephone, then used the portal solely to pay. The distributor seeks commission on every payment it processes.|Which stage determines exclusivity?=Initiation/Settlement/Dispatch|What role did the portal play here?=Payment only/Generating the lead/Negotiating the price|Which broader right is absent from the clause?=Commission on all processed payments/Exclusivity for qualifying sales/A territorial limit|Initiated chỉ nơi bắt đầu giao dịch. Kênh thanh toán không tự tạo quyền hưởng hoa hồng trên mọi khoản.
+Forecast note • The published range assumes both factories reopen in June. An appendix models a July restart at one site, holding demand constant. Orders have since fallen. Management proposes treating the appendix as the worst possible outcome.|What differs between the two scenarios?=Restart timing/Assumed demand/Number of sites owned|Which development falls outside both assumptions about demand?=Fewer orders/An earlier reopening/Stable sales|Why is the proposed floor questionable?=Joint risks were not modelled/The appendix predicts a boom/Both factories have reopened|Phụ lục chỉ đổi thời điểm, giữ cầu cố định. Rủi ro chậm mở và giảm đơn cùng lúc chưa được mô hình hóa.
+Refund procedure • A customer may choose cash in lieu of store credit where the original method is unavailable. The payment processor is temporarily offline, but queued refunds will settle automatically tomorrow. The manual does not define unavailable.|What normally substitutes for store credit under the exception?=Cash/A new purchase/A discount code|Which fact makes interpretation difficult?=The interruption is temporary/The customer lost a receipt/The payment was anonymous|What needs clarification before promising cash?=Whether delay counts as unavailability/Whether refunds exist/Whether the store accepts orders|In lieu of nghĩa là thay cho. Có thể hoàn ngày mai nên chưa rõ gián đoạn tạm thời có đủ điều kiện ngoại lệ.
+Compliance memo • Branches must archive the signed original or a certified copy. A scan may circulate for internal review pending certification. An auditor found a scan in the review folder but did not inspect the archive.|What may circulate provisionally?=An uncertified scan/Only a signed original/Only a certified copy|What would establish a breach?=Neither permitted record being archived/A scan being reviewed/A copy being certified|What limits the auditor's conclusion?=The archive was not examined/The review folder was empty/The policy prohibits originals|Quy định lưu trữ khác quy định lưu hành. Thấy bản quét ở thư mục duyệt không chứng minh thiếu cả hai loại hồ sơ hợp lệ.
+Procurement appeal • Bids arriving after noon are rejected unless delay is attributable solely to the agency. A network fault at the agency lasted until 12.05. The bidder's own log shows its first submission attempt at 12.02, after an internal approval delay.|Which word sets the burden for the exception?=Solely/After/Until|What does the bidder's log undermine?=Exclusive agency responsibility/The existence of a fault/The published deadline|Why would a working network alone not have ensured timely filing?=The first attempt was already late/The agency closed early/The log omitted all times|Solely yêu cầu nguyên nhân duy nhất. Dù mạng hoạt động, lần gửi đầu 12 giờ 02 vẫn đã trễ do duyệt nội bộ.`,'Reading')
+const academicReadingCases=scoreCases(`Before a glacier survey, volunteers placed numbered stakes in the ice. One disappeared during a storm. Instead of guessing its position, the team used a photograph taken from a fixed platform and aligned the remaining stakes with a ridge in the distance.|What distinguished individual stakes?=Numbers/Colours/Height|Why was the photograph useful?=It preserved spatial relationships/It predicted the storm/It measured temperature|What distant feature acted as a reference?=A ridge/A road/A platform|Numbered là đánh số. Ảnh từ vị trí cố định cho phép đối chiếu cọc còn lại với sống núi ở xa.
+At the community bakery, apprentices practised shaping dough using clay before working with flour. Clay could be reused throughout the week. It did not stretch like real dough, however, so final assessment always involved baking a loaf.|What material reduced waste during practice?=Clay/Flour/Wood|Which property was poorly reproduced?=Elasticity/Weight/Colour|How was competence finally judged?=By making real bread/By drawing a loaf/By reusing materials|Reused giải thích lợi ích, stretch là khả năng co giãn. However chuyển sang hạn chế khiến học viên phải làm bánh thật.
+A coastal radio station asked listeners to report the first swallows of spring. Most calls arrived from the town centre. When an ornithologist visited farms, she found nests already occupied, although few farmers had telephoned.|Which season was being monitored?=Spring/Autumn/Winter|Where were reports concentrated?=In town/On farms/At sea|What did the farm visits reveal?=Birds in rarely reported locations/Empty nests everywhere/A shortage of phones|Phân biệt nguồn cuộc gọi và vị trí có chim. Nests already occupied là bằng chứng chim đã ở nông trại.
+Potters used ash from local trees to glaze bowls. In a kiln, minerals in the ash reacted with the clay. Two bowls coated from the same batch emerged in different colours because one stood close to the flame, where less oxygen was available.|The glaze came from imported timber.=F|What varied within the kiln?=Oxygen supply/Clay supplier/Tree species|The darker bowl was sold first.=N|Local trái với imported. Hai bát chung mẻ nhưng điều kiện nung khác. Không có thông tin về bán hàng.
+A city offered free admission to its galleries on Wednesday evenings. Total weekly attendance barely changed, although the Wednesday figure doubled. Interviews suggested that regular visitors had moved their trips from Saturday to avoid crowds.|Wednesday evening visits increased.=T|What might explain the stable weekly total?=Redistributed visits/Shorter exhibitions/More tourists|The galleries stopped opening on Saturdays.=N|Doubled xác nhận mức tăng trong một khung giờ. Khách chuyển ngày có thể giữ tổng tuần ổn định, không có lịch đóng cửa.
+In an experiment on word recall, one group drew each object while another copied its name. Both groups had exactly thirty seconds per item. The drawing group remembered more objects, even when judges rated the sketches as difficult to recognise.|The artists were given additional time.=F|What was tested after the activity?=Memory for objects/Handwriting speed/Artistic training|A benefit was observed even for unclear sketches.=T|Exactly thirty seconds áp dụng cho cả hai nhóm. Lợi ích về trí nhớ vẫn có khi hình vẽ khó nhận ra.
+New railway platforms were fitted with textured strips. Engineers expected them to assist travellers with limited vision. Interviews also revealed that passengers looking at their phones noticed the change underfoot before they reached the edge.|Who was the intended beneficiary?=People with impaired sight/Phone manufacturers/Railway engineers|What alerted distracted travellers?=A surface change/A loudspeaker/A flashing sign|The strips eliminated every accident.=N|Expected nêu nhóm mục tiêu. Underfoot chỉ cảm giác dưới chân. Không có số liệu tai nạn để kết luận tuyệt đối.
+In a valley without reliable refrigeration, milk was turned into hard cheese soon after collection. Transporting the cheese required fewer journeys because much of the liquid had been removed. The by-product fed pigs on nearby farms.|Which local constraint encouraged processing?=Unreliable cooling/Scarce cattle/Expensive grain|Why were fewer trips necessary?=Less liquid to carry/Shorter roads/Larger vehicles|All material left after processing was discarded.=F|Refrigeration là bảo quản lạnh. Tách chất lỏng giảm khối lượng vận chuyển, phụ phẩm được dùng làm thức ăn.
+Local divers mapped a wreck by photographing overlapping sections. Cloudy water prevented a single photograph of the entire vessel. Software joined matching details from neighbouring images. A scale bar in each frame allowed distances to be calculated.|What prevented a complete single view?=Poor visibility/Lack of software/Excessive speed|Why did adjacent photographs overlap?=To identify matching features/To change water depth/To record tides|Each frame included a size reference.=T|Nước đục hạn chế tầm nhìn. Các điểm trùng giúp ghép ảnh còn thanh tỷ lệ dùng để tính khoảng cách.
+The first printed edition of a travel diary silently replaced regional names with their capital-city equivalents. A later editor restored the original spellings but retained the earlier punctuation. A comparison of editions therefore reveals rather different editorial priorities.|The first editor explicitly marked each substitution.=F|Which feature remained consistent across editions?=Punctuation/Place names/Spelling of regional terms|The later editor had visited the region.=N|Silently là sửa mà không đánh dấu. Retained chỉ dấu câu được giữ lại. Không có tiểu sử biên tập viên.
+A hospital introduced quieter wheels on supply trolleys. Corridor sound levels fell, yet patients reported no improvement in sleep. Interviews identified the irregular timing of deliveries, rather than their average volume, as the main disturbance.|Did measured noise and reported sleep improve together?=No/Yes/Neither was measured|What would best address the interviews?=Consolidating delivery times/Installing louder wheels/Increasing corridor length|Patients were woken at identical intervals.=F|Yet tách kết quả đo và cảm nhận. Irregular timing phủ định khoảng cách đều nhau và gợi ý gom lịch giao.
+An island dictionary records six verbs translated as carry. The choice depends on whether an object rests on the head, shoulder or back, among other distinctions. Early translators collapsed these alternatives into one, making accounts of work less precise.|What information may the original verb encode?=How a load is supported/The worker’s age/The price charged|The early translations increased descriptive precision.=F|All six forms are still used by children.=N|Mỗi động từ gợi tư thế mang đồ. Gộp thành một làm mất chi tiết. Không có bằng chứng về người dùng hiện nay.
+A tunnel diverted stream water around a construction site. Downstream flow returned to its previous volume, but the shaded tunnel kept the water cooler. Insects that depend on accumulated warmth emerged later than in neighbouring streams.|What recovered despite the diversion?=Water volume/Insect timing/Exposure to sunlight|How did shade affect development?=It slowed heat accumulation/It increased flow/It blocked insect movement|The neighbouring streams also passed through tunnels.=N|Lưu lượng phục hồi nhưng nhiệt độ thấp hơn làm côn trùng tích nhiệt chậm. Không mô tả hạ tầng của suối lân cận.
+A publisher trialled larger type in a history textbook. Readers finished individual pages faster but took longer to complete the book because the same material occupied many more pages. Comprehension scores were unchanged.|Which unit gives the opposite impression to total reading time?=Time per page/Number of chapters/Test score|The larger edition contained additional historical material.=F|What remained stable in the trial?=Understanding of content/Book length/Completion time|Same material bác bỏ việc thêm kiến thức. Đổi đơn vị từ trang sang cả sách đảo kết luận về tốc độ, điểm hiểu bài không đổi.
+During a drought, a vineyard irrigated alternate rows, switching sides each week. Roots on the dry side sent chemical signals that reduced water loss through leaves. Roots on the wet side continued to supply water. The method demanded precise control of soil moisture.|Did the same rows remain dry throughout?=No/Yes/All rows stayed wet|What mediated the reduction in water loss?=Signals from dry roots/Removal of leaves/Deeper rainfall|The method cost less to install than conventional irrigation.=N|Switching sides là đổi bên. Rễ khô phát tín hiệu, rễ ướt cấp nước. Yêu cầu kỹ thuật không cho biết chi phí lắp đặt.
+A museum invited residents to identify unnamed people in photographs. Several contributors independently supplied the same surname. Subsequent interviews revealed that all had consulted a single annotated copy circulating in the neighbourhood.|What initially appeared to strengthen the identification?=Agreement among contributors/A dated receipt/A studio stamp|Why does the apparent corroboration weaken?=The information shares one source/The photographs were lost/The surname was misspelled|The common surname has been proved wrong.=N|Nhiều người trả lời nhưng cùng dựa một chú thích. Thiếu độc lập làm giảm sức chứng minh, chưa chứng minh tên sai.
+A school allowed students to choose between a written and an oral examination. Oral candidates achieved higher marks. They also had substantially higher marks in the previous year, when everyone sat the same written paper.|What complicates attributing gains to assessment format?=Prior differences between groups/A shorter academic year/Random allocation|The earlier examination offered both formats.=F|Which design would better isolate the format effect?=Randomly assigning comparable students/Removing written tests/Publishing only top marks|Nhóm tự chọn đã khác từ trước. Năm trước cùng thi viết. Phân ngẫu nhiên giúp giảm thiên lệch do tự chọn.
+The oldest charcoal in a hearth predates the surrounding pottery by centuries. The excavators note that builders reused beams from abandoned houses as fuel. A charcoal date may therefore reflect the growth of a tree rather than the last occasion on which the hearth was lit.|Which event might the date capture most directly?=Wood formation/Pottery firing/House abandonment|What could account for the chronological gap?=Reused timber/Modern plastic/Recent flooding|The pottery was certainly made before the trees grew.=F|Than có niên đại sớm hơn đồ gốm. Gỗ cũ có thể được đốt muộn hơn rất nhiều so với thời điểm hình thành.
+A review of language apps found that users who enabled reminders practised more often. When reminders were assigned by lottery, however, practice frequency barely changed. Highly motivated learners may simply have been more inclined to activate the feature.|What does the lottery comparison call into question?=A strong causal effect/User access to phones/The existence of reminders|Which factor could explain both earlier behaviours?=Motivation/Screen size/Subscription price|The randomised comparison showed a large increase.=F|Quan sát ban đầu có thể bị nhiễu bởi động lực. Khi phân ngẫu nhiên, barely changed trái với mức tăng lớn.
+An apparently anonymous pamphlet contains a phrase otherwise found only in a poet’s letters. Critics attributed the pamphlet to her until a printer’s ledger showed that the same compositor had set both texts and routinely standardised expressions.|What alternative source of similarity emerges?=Editorial habits of a typesetter/A shared birthplace/A common reader|Which record altered the attribution debate?=A commercial ledger/A private diary/A library catalogue|The ledger conclusively identifies the pamphlet’s author.=N|Compositor là thợ sắp chữ. Sổ in nêu một cơ chế tạo giống nhau, chưa xác định ai viết tác phẩm.
+A conservation scheme paid landowners for nesting sites. Recorded nests rose sharply inside the scheme boundary. Tracking showed that many marked adults had moved from neighbouring land, where surveys had ceased when funding was redirected.|Which distinction matters for evaluating recovery?=Relocation versus population growth/Adults versus eggs only/Private versus public payment|Why is a regional estimate difficult?=Monitoring outside stopped/All birds lost their tags/Nests were counted twice by design|Some tracked birds changed location.=T|Chim được đánh dấu đã di chuyển. Ngừng khảo sát vùng lân cận khiến mức tăng trong ranh giới không đủ để suy ra tăng toàn vùng.
+A trial compared handwritten notes with typed notes. Typists recorded more words and recalled more isolated facts immediately. A week later, writers performed better on questions requiring connections across topics. No delayed test of isolated facts was administered.|Which advantage was specifically observed after a delay?=Integrating ideas/Typing speed/Recording more words|The later assessment repeated every original task.=F|Which comparison remains unresolved?=Long-term factual recall/Immediate factual recall/Volume of notes|Hai thời điểm đo các năng lực khác nhau. Không kiểm tra lại dữ kiện rời nên không biết lợi thế đó còn kéo dài không.
+An economic model assumes that commuters select the cheapest route. Its predictions improved when researchers added an arbitrary cost to changing trains. Interviews indicated that the inconvenience varied sharply with platform layout, suggesting that the fitted cost was absorbing several different influences.|What did the added cost approximate?=A transfer burden/A published fare/A fuel tax|Why might the fitted value travel poorly to another city?=Station designs differ/All travellers changed jobs/Tickets became free|The researchers measured an identical inconvenience at every station.=F|Hệ số gộp nhiều ảnh hưởng của việc chuyển tàu. Bố trí sân ga khác nhau làm mức bất tiện thay đổi, khó dùng chung giá trị.
+Two translations use the same number of words for kinship, yet one systematically distinguishes relatives by age and the other by lineage. A catalogue ranking languages by the size of this vocabulary assigns them equal scores.|What is lost by the catalogue’s ranking?=The distinctions encoded/The number of entries/The fact that scores match|Which contrast is explicitly described?=Age versus descent/Speech versus writing/Family versus occupation|The equal scores establish equivalent social categories.=F|Đếm từ giữ được số lượng nhưng bỏ qua tiêu chí phân loại. Lineage là dòng dõi, khác với tuổi tác.
+Archaeologists found imported shells far inland. Their distribution once suggested direct journeys to the coast. Yet the average size declined steadily with distance from the sea, consistent with repeated exchanges in which traders retained the largest specimens. Neither route has been independently documented.|Which mechanism could produce the size gradient?=Selective retention during exchange/Uniform sorting at every destination/Identical shells at origin|What does consistent with imply here?=Compatibility without proof/Definitive exclusion/Direct observation|There are independent records establishing the inland journeys.=F|Giữ vỏ lớn qua từng lần trao đổi giải thích kích thước giảm dần. Phù hợp không đồng nghĩa xác nhận, neither bác bỏ có ghi nhận độc lập.
+A climate reconstruction combines two proxies. One responds to summer warmth, the other to winter rainfall. Agreement in a calibration period coincided with unusually warm summers following wet winters. Outside that interval the seasonal relationship may not have held.|What allowed distinct proxies to track one another?=Temporary seasonal coupling/A shared measuring instrument/Identical physical responses|What assumption is risky beyond calibration?=Stable seasonal relationships/Distinct seasonal sensitivity/The use of two records|The proxies respond to exactly the same environmental variable.=F|Một chỉ dấu phản ánh nhiệt, một phản ánh mưa. Chúng đồng biến trong giai đoạn hiệu chỉnh, chưa chắc ở thời kỳ khác.
+A journal began requiring authors to register predictions before collecting data. The proportion of published studies reporting a positive result declined. Meanwhile, editors began accepting submissions on the strength of their methods alone, before outcomes were known.|Which concurrent reform complicates attribution?=Outcome-blind acceptance/A ban on registration/Reduced sample sizes|What population does the reported proportion describe?=Published studies/Every experiment attempted/Rejected manuscripts alone|The figures isolate the effect of registration alone.=F|Hai thay đổi diễn ra đồng thời, trong đó một thay đổi tiêu chí chọn bài. Tỷ lệ trong tập đã xuất bản không tách được tác động riêng.
+In oral histories of a strike, workers recalled a unanimous vote. Contemporary minutes record three objections, all withdrawn after concessions. The historian argues that the accounts may differ chiefly in the moment each treats as decisive.|How can both records be accurate?=They describe different stages/All objections were invented/The vote never occurred|What preceded the withdrawal of objections?=Concessions/A second strike/An election|The historian treats the minutes as proof of deliberate deception.=F|Phản đối ban đầu có thể rút trước bỏ phiếu cuối. Tác giả giải thích bằng thời điểm chứ không cáo buộc cố ý lừa dối.
+A model correctly predicts which districts will flood but consistently underestimates water depth. Officials defend its use for deciding where to send observers. Engineers object to its use for specifying barrier heights. Neither group disputes the underlying observations.|Why can the two evaluations coexist?=Different decisions require different accuracy/The parties dispute the data/Depth is irrelevant to both|Which output remains useful on the evidence given?=Spatial risk identification/Exact barrier dimensions/Precise flood depth|The engineers reject the observed measurements.=F|Định vị vùng ngập và ước tính độ sâu là hai nhiệm vụ. Mô hình đạt yêu cầu thứ nhất, còn hai bên thống nhất dữ liệu quan sát.
+A historian compares wages expressed in loaves of bread. When millers began using finer flour, the price per loaf rose while weight remained constant. The series treats this as a fall in purchasing power, even though the product itself had changed.|What does a constant loaf weight fail to guarantee?=Constant quality/Stable mass/Identical units of weight|Which interpretation needs qualification?=The size of a real wage decline/The change in flour/The recorded price increase|Households unanimously preferred the finer flour.=N|Đơn vị có cùng khối lượng nhưng chất lượng thay đổi, nên so sức mua chưa hoàn toàn tương đương. Bài không khảo sát sở thích.
+A legal corpus contains far more disputes about water than about grazing. Water agreements had to be filed centrally, whereas grazing arrangements were registered only when one party requested it. The author resists ranking the sources of conflict by document counts.|What is the principal obstacle to ranking disputes?=Unequal recording obligations/Identical registration rules/An absence of water contracts|Which arrangements allowed discretionary registration?=Grazing only/Water only/Both equally|Every grazing agreement had to be registered.=F|Hai loại hồ sơ có xác suất xuất hiện khác nhau. Chỉ thỏa thuận chăn thả đăng ký theo yêu cầu, nên chưa xác lập được tần suất thực.
+A linguist trained a system on transcripts from a single courtroom. Accuracy dropped in another court using the same language. Restoring punctuation conventions from the first court recovered much, though not all, of the loss without altering a single spoken word.|What did the intervention hold constant?=Lexical content/Punctuation/Transcription conventions|Which dependency is exposed?=Sensitivity to editorial conventions/Dependence on a different language/Dependence on voice recordings alone|Punctuation explained the entire performance gap.=F|Chỉ đổi quy ước dấu câu, không đổi từ. Much, though not all giới hạn mức giải thích và để lại phần chênh lệch.
+A philosopher distinguishes a rule that reliably selects good proposals from a rule that participants can verify was applied fairly. A confidential panel may satisfy the first condition while denying applicants the evidence needed to assess the second. The argument makes no claim that secrecy necessarily produces poor choices.|Which properties are treated as separable?=Decision quality and verifiability/Cost and speed/Privacy and anonymity|What might confidentiality prevent?=Independent assessment of fairness/Every sound decision/All applications|The author regards bad outcomes as inevitable under secrecy.=F|Độ tốt của kết quả khác khả năng kiểm chứng thủ tục. May nêu khả năng, câu cuối bác bỏ kết luận tất yếu.`,'Reading')
+function fieldReadings(exams){
+ const prompts=`Small tomatoes were typically grown for ___:salads|The shadow originated from climbing ___:beans|The misleading photographs were taken at ___:noon
+Breeding was assessed only after ___:hatching|The busiest part of the beach was the ___:steepest|The previous reach of the sea is shown by marker ___:posts
+Employees often held monthly ___:passes|Early departure was permitted during ___:storms|The bus sometimes filled before reaching the ___:hospital
+Certain works had to stay inside the ___:building|At the school branch, demand peaked after the last ___:bell|Morning readers gathered near the railway ___:station
+Kitchen staff wanted to omit fruit skins and ___:bones|Some pupils rushed to attend ___:football|A possible alternative to changing dishes is staggered lunch ___:breaks
+Crews pruned trees under power ___:lines|At the crossing water flowed into a ___:drain|For better absorption the ground needs to remain ___:porous
+The infrequent event was a ___:collision|Separation rules were based on users’ ___:speed|A possible meeting space would be located at ___:bends
+Household habits could be obscured by a different ___:tariff|The former heater used ___:gas|Despite a rise in electricity use, total heating demand had ___:fallen
+One trip might include six different ___:stalls|A late discount attracted regulars to a ___:baker|The survey must separate a rescheduled trip from an ___ visit:extra
+Wet weather reduced the need for ___:irrigation|The nursery needed water every day for its ___:seedlings|The proposed sizing criterion is the rhythm of ___:demand
+Some weekend riders drove to work on ___:Monday|The detour passed brightly illuminated ___:shops|A map might miss the point where cyclists ___ a route:abandon
+Only meetings beyond organised ___ counted:activities|Some friendships began at a ___:sink|An alternative to formal introductions involves unfinished ___:tasks
+Unintended viewing time might be caused by a ___:queue|A pause was designed to promote ___:observation|A short initial ___ could signal that the device works:sound
+Some park users were simply taking a ___:shortcut|A low ___ obstructed the parents’ view:hedge|The proposed structure for shade is a ___:canopy
+The final ___ could hide early dropout:concert|The novice rehearsed while travelling on a ___:bus|Between meetings a recognisable ___ may offer support:voice
+Initial attendance might reflect only ___:curiosity|Walkers could meet inside a ___:bakery|Potential members also need directions to the ___:start
+Readings were needed at varying levels of ___:depth|A solid barrier took the place of a ___:hedge|An extended drying time was noticed for the ___:washing
+Rather than identifying insects, researchers logged each ___:landing|The crop was in bloom for a ___:fortnight|Seasonal variation could be displayed in a ___:calendar
+The costlier waste consisted of unused ___:shellfish|The coach operator shared the number of ___:passengers|This allowed the kitchen to adjust its production of ___:bread
+Output readings must cover identical ___:intervals|Only one roof corner lay in the new building’s ___:shadow|The scale of the loss reflected wiring in a single ___:chain
+A writer could filter out noise from a ___:printer|Staff replaced phone calls with instant ___:messages|The policy must address pressure for an immediate ___:reply
+Counting packages could mislead if buyers ___ a purchase:split|Two retailers reduced duplication by sharing a ___:driver|Coordinated deliveries could cut the costs of an idle ___:vehicle
+Class totals hid how unequally speaking chances were ___:distributed|Only one partner had access to a ___:picture|Short answers gave way to requests for ___:clarification
+The real commitment test came before a new ___:season|The change in attendance followed a job switch by the owner of a ___:minibus|Clubs could record journeys with spare ___:seats`.split(/\r?\n/)
+ return exams.slice(2).flat().map((block,i)=>{
+  const parts=block.body.split(/\n+/)
+  const paragraphs=['B','F','I'].map(id=>parts.find(p=>p.startsWith(id+'. ')).slice(3).split('The measure finally chosen')[0].trim())
+  const text=paragraphs.join('\n\n')
+  const questions=prompts[i].split('|').map(item=>{
+   const [p,a]=item.split(':')
+   const sentence=text.split(/(?<=[.!?])\s+/).find(x=>x.toLowerCase().includes(a.toLowerCase()))
+   return {p:p+' (ONE WORD)',a,o:[],e:'Dẫn chứng “'+sentence+'” Câu hoàn chỉnh “'+p.replace('___',a)+'”. Chỉ điền một từ đúng theo đoạn văn.'}
+  })
+  return {name:'Reading',text,questions}
+ })
+}
 function scoreReadings(toe){
  const pool=[]
  const add=(text,qs,tip='')=>{
@@ -372,39 +505,241 @@ function scoreReadings(toe){
   pool.push({name:'Reading',text,questions})
  }
  const short=lessons.filter(l=>l.passage&&(toe?l.course===1:l.course!==1)).sort((a,b)=>a.passage.length-b.passage.length)
+ // Put everyday notices before charts and comparisons in the two introductory bands.
+ if(!toe)short.sort((a,b)=>a.course-b.course||a.passage.length-b.passage.length)
  for(const l of short.slice(0,toe?9:18))add(l.passage,l.q.slice(0,3).map(([p,s,e])=>{
   const o=s.split('/')
   return {p,o,a:o[0],e}
  }),l.tip)
  const exams=tests.filter((_,i)=>isToe(i)===toe).map(t=>t.sections[1].blocks.filter(b=>!toe||b.part===7))
  if(toe){
-  const blocks=exams.flatMap((list,i)=>list.map((b,j)=>({b,i,j})))
-  // Alternate short notices, amended instructions and documents requiring calculation.
-  const selected=blocks.filter(({i,j})=>j>=2&&(i<2||i<4||i===4&&[3,6].includes(j)))
-  selected.sort((x,y)=>x.b.qs.length-y.b.qs.length||x.b.body.length-y.b.body.length)
-  for(const {b,i,j} of selected){
-   const qs=b.qs
-   const ids=qs.length===3?[0,1,2]:qs.length===4?[0,2,3]:i%2?[1,3,4]:[0,2,4]
-   add(b.body,ids.map(k=>qs[k]),j>=10?'Kiểm tra tin nhắn cập nhật trước khi tính số lượng hoặc chi phí cuối cùng.':'Đọc lại dòng chứa điều kiện áp dụng, rồi đối chiếu với yêu cầu của câu hỏi.')
+  const prompts=[
+   ['What is the gym inviting newcomers to try?','What footwear does Eastside require?','When can class members first get changed?'],
+   ['Why is handling the archive restricted?','What proves eligibility for the library visit?','Where does the archive group assemble?'],
+   ['Which document should applicants bring to River Hotel?','When do successful recruits begin work?','What paperwork will be handed out on recruitment day?'],
+   ['What is Fresh Kitchen hosting?','Where will the chef demonstrate the recipes?','What distinguishes the ingredients?'],
+   ['Who may accompany an employee to Elm Bank?','How should employees secure a seminar place?','What planning materials will the bank distribute?'],
+   ['Which event has Hill Cycles confirmed?','Which maintenance skill will be demonstrated?','Where will riders meet the instructor?'],
+   ['How should guests reply to Sky Travel?','Where will travellers hear about the new routes?','What does coastal imply about the destinations?'],
+   ['What kind of meeting is Green Market announcing?','Who is authorised to sell food?','Where will traders gather?'],
+   ['What is West College promoting?','What should visitors do on arrival at the college?','Who answers questions about degrees?'],
+   ['What comes before sailing practice?','What footwear is compulsory at the pier?','Where does the sailing lesson begin?'],
+   ['What must a potential bidder obtain?','Whose work is being auctioned?','What printed information will bidders receive?'],
+   ['Who is the dental session designed for?','Where will patients be seated?','What will patients learn to arrange?'],
+   ['What can visitors do in the orchard?','What protection should farm visitors provide themselves?','What will be supplied for carrying fruit?'],
+   ['What performance is on the academy programme?','Who will perform at the recital?','Where are the musicians appearing?'],
+   ['How must rail visitors prove their identity?','Where is the railway briefing held?','What does the updated timetable represent?'],
+   ['What service is Design Hub offering applicants?','What belongs in the portfolio?','Where will candidates meet reviewers?']
+  ]
+  const copies=`Eastside Gym • Try a dance class this Wednesday at 7 am. We'll unlock the changing rooms twenty minutes before the start. Bring clean trainers to protect the dance floor. Water bottles are on us.
+City Library • Please have your reader card ready at the history desk by 3 pm on Friday. Our archivist will turn the pages for you. Some documents are too fragile for visitors to handle.
+River Hotel • Bring a printed CV to Monday's recruitment day in the ballroom. We'll have application forms ready when the doors open at nine. Successful candidates can expect a September start.
+Fresh Kitchen • Join our chef on the garden terrace at four this Sunday for a cookery demonstration featuring vegetables from nearby farms. Tell us about any allergies and take home a recipe card.
+Elm Bank • Thinking of retiring? Reserve a seat online for Thursday's seminar at 6 pm. Feel free to bring your partner. We'll provide planning worksheets for you both.
+Hill Cycles • Got a flat tyre? Bring your bike round to the rear workshop this Saturday at ten. Our repair clinic starts with a demonstration of how to patch a puncture.
+Sky Travel • Meet us in the departure lounge at five on Tuesday to hear about our two new coastal destinations. Email us to confirm you can make it and we'll put a route map aside for you.
+Green Market • Friday's briefing for vendors starts in the market office at eight. Bring your licence to collect your stall number. We cannot allow unlicensed traders to sell food.
+West College • Open day, Monday. Check in at reception before heading to the science block at ten. Our student ambassadors will be there to answer your questions about degree choices.
+Lake Club • Your sailing lesson starts at the north pier on Thursday at one. Wear flat shoes. We'll supply life jackets and spend the first hour on safety before you take the boat out.
+Union Hall • Local artists have donated paintings for Saturday's charity auction. Pick up a bidding number and a catalogue on your way into the banquet room. The first lot goes on sale at seven.
+Star Dental • New to the practice? On Friday at nine our team will show new patients how to book visits. Take a seat in the waiting area and fill in the health form while you wait.
+Blue Farm • Pack something to protect you from the sun for Sunday's orchard walk. Meet at the farm gate at two. Afterwards you can pick ripe pears to take home in the fruit baskets we provide.
+Sound Academy • On Tuesday evening our final-year music students will give a piano recital in the concert hall. Please silence your phone before the first performance at seven.
+North Rail • New drivers should report to the platform office at eight on Monday with an ID card. Your supervisor will walk you through the revised timetable before issuing uniforms.
+Design Hub • Upload three samples ahead of Wednesday's portfolio review. At four in the meeting room, a senior designer will discuss the strongest piece in your selection and hand you a feedback sheet.`.split(/\r?\n/)
+  const notes=`Try a dance class là buổi học thử. Cần giày sạch để bảo vệ sàn. Phòng thay đồ mở sớm 20 phút so với 7 giờ, tức 6 giờ 40.
+Fragile nghĩa là dễ hỏng nên nhân viên lật trang. Khách xuất trình thẻ bạn đọc ở quầy lịch sử lúc 3 giờ.
+Ứng viên tự mang CV giấy, khách sạn phát mẫu đơn. Monday là ngày tuyển dụng còn September mới là thời điểm nhận việc.
+Chef trình diễn nấu ăn trên sân hiên ngoài vườn. Nearby farms là các trang trại lân cận, tức rau trồng tại địa phương.
+Buổi hưu trí cần đặt chỗ trực tuyến. Partner là người đồng hành được mời và worksheets là tài liệu lập kế hoạch cho cả hai.
+Repair clinic là buổi hướng dẫn sửa xe. Patch a puncture là vá lốp thủng tại xưởng phía sau.
+Email để xác nhận có mặt. Departure lounge là phòng chờ khởi hành, coastal là ven biển.
+Briefing for vendors dành cho người bán. Họ gặp ở văn phòng chợ và phải có giấy phép mới được bán thực phẩm.
+Đây là ngày hội mở cửa. Check in tương ứng với register, student ambassadors là sinh viên đại diện giải đáp về ngành học.
+Giờ đầu ở cầu tàu phía bắc dành cho an toàn. Người học tự mang giày đế bằng, câu lạc bộ cung cấp áo phao.
+Nghệ sĩ địa phương tặng tranh. Người tham gia nhận số đấu giá và danh mục tác phẩm tại lối vào.
+New patients là bệnh nhân mới. Buổi hướng dẫn ở khu chờ giải thích cách đặt lịch khám.
+Sau chuyến đi có thể hái lê. Khách mang đồ chống nắng còn nông trại cấp giỏ đựng trái cây.
+Recital là buổi biểu diễn piano ở phòng hòa nhạc. Final-year chỉ sinh viên sắp tốt nghiệp.
+Nhân viên mới xuất trình thẻ nhận dạng tại văn phòng sân ga. Revised timetable là lịch chạy tàu đã điều chỉnh.
+Portfolio là hồ sơ tác phẩm. Buổi nhận xét tại phòng họp tập trung vào bài tốt nhất trong ba mẫu.`.split(/\r?\n/)
+  const notices=exams.slice(0,2).flatMap(list=>list.slice(2,10))
+  const extras=exams[2].slice(2,13).map(b=>({...b,body:b.body.replace('Harbor Warehouse · ','')}))
+  for(const i of [0,8,1,9,3,11,4,12,5,13,2,10,6,14,7,15]){
+   const b=notices[i]
+   add(copies[i],b.qs.slice(0,3).map((q,k)=>({...q,p:prompts[i][k],e:notes[i]})))
+   if([1,11,5,2,6,15].includes(i)){
+    const next=extras.shift()
+    add(next.body,next.qs.slice(0,3))
+   }
   }
+  for(const b of extras){
+   const ids=b.qs.length===3?[0,1,2]:b.qs.length===4?[0,1,3]:[0,3,4]
+   add(b.body,ids.map(k=>b.qs[k]))
+  }
+  pool.push(...scoreBusinessTexts)
  }else{
-  // Nine sets per level. Move from scanning for facts to evaluating claims and headings.
-  for(let level=0;level<7;level++){
-   for(let k=0;k<9;k++){
-    const part=(Math.floor(level/3)+k)%3
-    const idx=k
-    const b=exams[idx][part]
-    const start=[0,3,6,0,3,6,b.qs.length-3][level]
-    const qs=b.qs.slice(start,start+3)
-    const paragraphs=b.body.split(/\n+/)
-    const excerpt=level===0&&qs.every(q=>!q.o.length)?paragraphs.filter((line,i)=>!i||qs.some(q=>line.toLowerCase().includes(q.a.toLowerCase()))).join('\n\n'):b.body
-    add(excerpt,qs,'Kiểm tra phạm vi của nhận định và tìm cách diễn đạt tương đương trong đoạn liên quan.')
+  const field=fieldReadings(exams)
+  for(let level=0;level<3;level++)pool.push(...field.slice(level*8,level*8+8),academicReadingCases[level])
+  const extended=exams.slice(0,2).flat()
+  for(let i=0;i<30;i++){
+   pool.push(academicReadingCases[i+3])
+   if(i%5===4){
+    const b=extended.shift()
+    add(b.body,i<15?[b.qs[1],b.qs[5],b.qs[8]]:b.qs.slice(-3))
    }
   }
  }
  return pool
 }
-function scoreDrill(topic,slot,level){
+const scoreGrammar=`remember/remembers/remembered~Câu yêu cầu sau please dùng nguyên mẫu.
+we/us/our~Sau Shall cần đại từ chủ ngữ.
+me/my/mine~Would you like + tân ngữ + to V là lời đề nghị làm giúp.
+by noon/on noon/in noon~By đặt hạn chót. Với một thời điểm cụ thể không dùng on noon.
+able/ability/ably~Sau be cần tính từ trong be able to.
+calling/call/called~I'm + V-ing mô tả cuộc gọi đang diễn ra.
+offers/offer/offering~Hotel là chủ ngữ số ít ở hiện tại đơn.
+by email/on email/at email~By chỉ phương tiện gửi thông tin.
+has been/have been/having been~Flight số ít, bị động hoàn thành cần has been + V3.
+must be/must being/must to be~Sau động từ khuyết thiếu must dùng be.
+times out/time out/timing out~Session số ít nên động từ hiện tại thêm s.
+possible/possibly/possibility~It + be + tính từ + to V diễn tả khả năng.
+told me/said me/told I~Tell nhận tân ngữ người, say cần to trước người nghe.
+will take/will taking/will takes~It takes time to V, sau will dùng take.
+ends/end/will ending~Sau until chỉ tương lai dùng hiện tại đơn với trial số ít.
+children/childs/childrens~Children là số nhiều bất quy tắc của child.
+your staff/you staff/yours staff~Trước cụm danh từ cần tính từ sở hữu.
+arrives/arrive/arriving~Mệnh đề if nói khả năng thực dùng hiện tại đơn, shuttle số ít.
+agreed/agree/agreeing~We've là we have, theo sau bằng quá khứ phân từ.
+responsible for/responsible to/responsible of~Responsible for + V-ing chỉ việc chịu trách nhiệm.
+are required/is required/are requiring to~Visitors số nhiều nhận yêu cầu nên dùng bị động với are.
+In order to/In order that/So that~Theo sau là nguyên mẫu, không phải một mệnh đề đủ chủ vị.
+may/may to/may be to~May diễn đạt quyền được phép và đi với V nguyên mẫu.
+delighted/delight/delighting~Delighted mô tả cảm xúc của chủ thể khi thông báo.
+experience in/experience to/experience at to~Experience in + V-ing chỉ kinh nghiệm thực hiện công việc.
+cover/covers/covering~Does đã mang dấu hiệu ngôi thứ ba nên động từ chính giữ nguyên.
+are advised/is advised/are advice~Passengers số nhiều. Advise là động từ, advice là danh từ.
+Due to/Because/Although~Phía sau là cụm danh từ nêu nguyên nhân, không phải mệnh đề.
+on track/in track/at track~On track to V cho biết tiến độ đúng kế hoạch.
+advised us to/advised we to/advised us for~Advise + tân ngữ + to V để khuyên ai làm gì.
+has been invited/has invited to/is invite~Firm nhận lời mời, cần hình thức bị động.
+enables us to/enables we to/enabling us to~Budget số ít cần động từ chia và tân ngữ us.
+in charge of/on charge of/in charge to~In charge of + V-ing diễn đạt phụ trách một việc.
+has been hired/have been hired/has hiring~A contractor số ít được thuê, dùng has been + V3.
+interested in/interesting in/interested to~Người có hứng thú dùng interested in + V-ing.
+rely on/rely of/rely at~Rely on something to do something chỉ sự phụ thuộc.
+reimbursement/reimburse/reimbursable~Claim cần danh từ chỉ khoản hoàn trả.
+appreciate it if/appreciate if it/appreciating it if~Would appreciate it if + mệnh đề là cách nhờ lịch sự.
+are entitled/is entitled/are entitlement~Holders số nhiều, be entitled to chỉ quyền được hưởng.
+looking forward to/looking forward for/looked forward at~To trong look forward to là giới từ đi với V-ing.
+is expected/is expecting to be/has expect~Committee được dự đoán sẽ hành động, dùng be expected to V.
+arranged for/arranged to/arrange for~Have arranged for somebody to do something, for giới thiệu người thực hiện.
+likely/likelihood/liking~Be likely to V chỉ khả năng xảy ra.
+are permitted/are permission/is permitted~Administrators số nhiều, permit chuyển sang bị động.
+due to/due for to/duly to~Be due to + V chỉ lịch dự kiến, khác due to + danh từ chỉ nguyên nhân.
+Instead of raising/Instead of raise/Instead to raise~Instead of là cụm giới từ, theo sau bằng V-ing.
+previous/previously/precede~Cần tính từ bổ nghĩa cho role, previously là trạng từ.
+kindly/kindness/kindly to~Dùng trạng từ để bổ nghĩa cho ask trong lời yêu cầu trang trọng.
+essential/essentially/essence~Sau is dùng tính từ đánh giá trước mệnh đề that.
+is designed/is designing to/has design~Chương trình được thiết kế cho một mục đích, dùng bị động + to V.
+makes it easier/make it easier/makes easier it~Cụm V-ing làm chủ ngữ số ít. Make + it + tính từ + to V.
+been notified of/been notified to/being notify of~Have been notified of + danh từ là nhận thông báo về điều gì.
+discourages staff from/discourages staff to/discourage staff from~Policy số ít. Discourage somebody from doing something.
+were about to/was about to/were about doing~Be about to V diễn tả việc sắp xảy ra thì có sự kiện khác xen vào.
+have my assistant/have my assistant to/having my assistant~Cấu trúc sai khiến chủ động have + người + V nguyên mẫu.
+yet to/yet for/yet that~Have yet to V hàm ý đến nay việc đó vẫn chưa diễn ra.
+is allowed/are allowed/is allowing to~No one mang nghĩa phủ định nhưng chia động từ số ít.
+premature/prematurely/prematurity~It would be + tính từ + to V nhận định hành động là quá sớm.
+had predicted/had predict/having predicted~Dự đoán có trước kết quả thực tế nên dùng had + V3 làm vị ngữ.
+figures point to/figures points to/figures pointing to~Figures là danh từ số nhiều, point to dẫn bằng chứng về xu hướng.
+attributed the dip in bonuses to/attributed the dip in bonuses from/attributed the dip in bonuses of~Attribute an outcome to a cause, to giới thiệu nguyên nhân được quy cho kết quả.
+I was wondering if/I was wondering that/Was I wondering if~Lời nhờ gián tiếp dùng trật tự trần thuật với if.
+no choice but to/no choice than to/no choice except for to~Have no choice but to V chỉ không còn phương án nào khác.
+are full/is full/am full~Hands số nhiều đi với are.
+I'd like/I'd likes/I'd liking~I'd là I would, theo sau bằng like nguyên mẫu.
+within walking distance/within walk distance/within walked distance~Walking distance là khoảng có thể đi bộ được.
+looking for/looking to for/look for~I'm + V-ing chỉ việc đang tìm kiếm.
+forget/forgets/forgot~Sau don't dùng động từ nguyên mẫu.
+going to/go to/going for to~Be going to + V diễn tả dự định.
+you'll see/you'll seeing/you'll saw~Will đi với see nguyên mẫu.
+does it cost/do it cost/does it costs~Chủ ngữ it dùng does và động từ chính cost không thêm s.
+without waking/without wake/without to wake~Sau giới từ without dùng V-ing.
+on rainy Sundays/in rainy Sundays/at rainy Sundays~Dùng on trước ngày trong tuần.
+How about/How many/How does~How about + V-ing là lời đề nghị.
+Have you ever/Has you ever/Do you ever have~Hỏi trải nghiệm bằng have you ever + V3.
+used to/use to/used for to~Thói quen đã kết thúc dùng used to + nguyên mẫu.
+Do you mind/Are you mind/Does you mind~Mind là động từ thường, chủ ngữ you dùng do.
+good at/good on/good to~Good at + V-ing chỉ kỹ năng.
+I was/I were/I did be~Chủ ngữ I dùng was trong quá khứ tiếp diễn.
+I get/I gets/I getting~Sau as soon as chỉ tương lai dùng hiện tại đơn.
+should/should to/should have to be~Sau should trong lời khuyên dùng nguyên mẫu.
+What I like most/What do I like most/Which I likes most~Mệnh đề làm chủ ngữ dùng trật tự trần thuật.
+If I had/If I would have/If I having~Điều kiện giả định hiện tại dùng if + quá khứ đơn.
+get used to/get use to/get used for~Get used to + V-ing diễn tả dần quen với việc gì.
+I'd rather/I'd rather to/I rather would to~Would rather + V nguyên mẫu + than + V.
+interested in/interesting in/interested of~Interested in mô tả sở thích của người nói.
+curious about/curiosity about/curiously about~Sau been dùng tính từ curious, theo sau bằng about.
+turned out to be/turned out being to/turned out be~Turn out to be nêu kết quả thực tế khác kỳ vọng.
+connecting/connects/to connecting~V-ing rút gọn mệnh đề chủ động bổ nghĩa cho tuyến kết nối.
+There used to be/There used to have/There were used to be~There used to be diễn tả sự tồn tại trước đây.
+can help/can helps/can helping~Sau can dùng help nguyên mẫu dù chủ ngữ là cả cụm V-ing.
+is to/are to/is for to~Chủ ngữ chính là One way, cần vị ngữ số ít và nguyên mẫu có to.
+allow employees to/allows employees to/allow employees for~Times số nhiều, allow + người + to V.
+lack access to/lacks access to/lack of access to~Lack làm động từ chính đi thẳng với tân ngữ, không thêm of.
+children's/childrens'/childrens~Children đã là số nhiều, thêm ’s để chỉ sở hữu.
+myself/me self/mine~Chủ thể và người được hình dung là một nên dùng đại từ phản thân.
+talked me into/talked me for/talked I into~Talk somebody into doing something là thuyết phục ai làm gì.
+benefit from/benefits from/benefit of~Sau would dùng nguyên mẫu, benefit from chỉ điều đem lại lợi ích.
+complain about/complaint about/complains about~People số nhiều cần động từ complain, complaint là danh từ.
+shows/show/showing~The chart số ít cần động từ chia ở hiện tại.
+rose by/raised by/rose with by~Rise là nội động từ. By nêu mức chênh lệch, to nêu giá trị cuối.
+accounted for/accounted of/accounted to~Account for dùng để nêu tỷ trọng trong tổng thể.
+than rural ones/as rural ones/than rural one~So sánh hơn dùng than, ones thay cho districts số nhiều.
+tended to have/tended having to/tended have~Tend to V mô tả xu hướng chứ không khẳng định mọi cá nhân.
+was widest/were widest/was most widest~Gap số ít. Widest đã là so sánh nhất nên không thêm most.
+illustrates/illustrate/illustration~The graph là chủ ngữ số ít, cần vị ngữ chia ở hiện tại.
+compares/compare/comparison~Table số ít, compare làm động từ chính.
+had doubled/had double/have doubled~By 2020 đặt mốc quá khứ, dùng had + V3 để nhìn lại thay đổi.
+lead to/leads to/lead for~Sau can dùng nguyên mẫu. Lead to + danh từ nêu kết quả.
+depends partly on/depend partly on/depends partly of~Mệnh đề whether làm chủ ngữ số ít, depend đi với on.
+set out to/set out for to/set up to have~Set out to V chỉ mục tiêu ban đầu của nhóm nghiên cứu.
+By contrast/By contrasting/By contrasts~By contrast là cụm nối hai xu hướng đối lập.
+Following a weak start/Followed a weak start/Following weakly a start~Following làm giới từ chỉ sau một giai đoạn, weak bổ nghĩa cho start.
+fell/fallen/falling~Cần động từ quá khứ làm vị ngữ độc lập. Fall, fell, fallen.
+substantially higher/substantial higher/substantially more higher~Trạng từ bổ nghĩa cho higher, không dùng hai dấu hiệu so sánh hơn.
+focuses on/focus on/focuses at~The report số ít. Focus on dẫn trọng tâm nghiên cứu.
+benefit from/benefits from/benefit for~Students số nhiều dùng benefit from để chỉ nguồn lợi ích.
+may have been affected by/may have affected by/may been affected by~Suy đoán bị động về quá khứ dùng modal + have been + V3.
+give priority to/give priority for/give priority of~Give priority to dùng to như giới từ để dẫn đối tượng được ưu tiên.
+worth considering/worth to consider/worth consider~Be worth theo sau bằng danh từ hoặc V-ing.
+were characterized by/was characterized by/were characterizing by~Six months số nhiều và nhận đặc điểm mô tả qua bị động.
+it is unclear whether/it is unclearly whether/is it unclear whether~Mệnh đề trần thuật với chủ ngữ giả it cần tính từ sau be.
+Despite/Although/Even though~Trước cụm danh từ the rail strike dùng giới từ nhượng bộ.
+reluctant to/reluctance to/reluctantly to~Be reluctant to V diễn tả sự miễn cưỡng.
+increasingly encouraged/increasing encouraged/increase encouraged~Trạng từ increasingly bổ nghĩa cho phân từ trong bị động.
+sheds light on/shed light on/sheds light at~Article số ít, shed light on là làm sáng tỏ.
+little evidence/few evidence/a few evidences~Evidence thường không đếm được, little nhấn bằng chứng ít ỏi.
+argue that/argues that/argument that~Critics là chủ ngữ số nhiều, argue dẫn quan điểm qua that.
+faster than/more faster than/faster as~Faster đã là so sánh hơn và đi với than.
+have made it possible/has made it possible/have made possible it~Tools số nhiều. Make it possible to V dùng it làm tân ngữ giả.
+is needed/are needed/is need~Work chỉ công việc nghiên cứu không đếm được, dùng bị động số ít.
+has been paid to/have been paid to/has paid to~Attention không đếm được. Pay attention to chuyển sang bị động vẫn giữ to.
+remains to be seen/remain to be seen/remains to see it~It remains to be seen whether nêu kết luận còn bỏ ngỏ.
+and income/with income/than income~Between nối hai đối tượng bằng and.
+warn against/warns against/warn to against~Opponents số nhiều, warn against + V-ing chỉ lời cảnh báo.
+must take care/must takes care/must taking care~Động từ khuyết thiếu yêu cầu nguyên mẫu. Take care when chỉ sự thận trọng khi thực hiện.
+were missed/was missed/were missing by~Households số nhiều bị bỏ sót, cần bị động trong mệnh đề nguyên nhân.
+examines whether/examine whether/examining whether~Study số ít. Whether dẫn vấn đề cần kiểm chứng, không mặc định kết quả.
+disagree about/disagrees about/disagreement about~Scientists số nhiều. Disagree about dẫn vấn đề còn tranh luận.
+should not underestimate/should not underestimating/should not underestimates~Phủ định của modal đứng trước nguyên mẫu, nghĩa là không nên đánh giá thấp.
+revolves around/revolve around/revolves of~Debate số ít, revolve around chỉ trọng tâm tranh luận.
+remains controversial/remain controversial/remains controversially~Mệnh đề Whether to V làm chủ ngữ số ít, remain đi với tính từ.
+coincided with/coincided to/coincidence with~Coincide with nói sự trùng thời điểm, không tự chứng minh quan hệ nhân quả.
+attribute shorter response times to/attributes shorter response times to/attribute shorter response times for~Analysts số nhiều. Attribute X to Y là quy kết quả X cho nguyên nhân Y.`.split(/\r?\n/).map(row=>{
+ const [options,why]=row.split('~')
+ return {o:options.split('/'),why}
+})
+function scoreDrill(topic,slot,level,rule){
  const w=topic.words[slot]
  const other=topic.words.filter(v=>v!==w&&v.en!==w.en&&v.vi!==w.vi)
  const choices=key=>[w[key],...other.slice(-3).map(v=>v[key])]
@@ -413,7 +748,10 @@ function scoreDrill(topic,slot,level){
  const listen=slot>=4
  const base={e,words:topic.words,a:w.en,o:[],audio:listen?w.example:null}
  switch(slot){
-  case 0:return {...base,p:gap+' · '+w.translation,o:choices('en')}
+  case 0:{
+   const {o,why}=rule
+   return {a:o[0],o,p:w.example.replace(o[0],'___'),e:why+' '+w.example+' — '+w.translation}
+  }
   case 1:{
    const words=w.example.replace(/[.?!]$/,'').split(' ')
    const start=level<2?2:level<5?1:0
@@ -430,7 +768,7 @@ function scoreDrill(topic,slot,level){
   }
   case 4:return {...base,p:'Nghe và chọn nghĩa của cụm từ còn thiếu · '+gap,a:w.vi,o:choices('vi')}
   case 5:return {...base,p:'Nghe và điền cụm từ · '+gap,o:level<2?choices('en'):[],write:true}
-  case 6:return {...base,p:'Chép lại câu nghe được · '+topic.title+(level<3?' · '+w.translation:''),a:w.example,write:true}
+  case 6:return {...base,p:'Chép lại câu nghe được · '+(level<3?w.translation:topic.title+' · '+w.vi),a:w.example,write:true}
  }
 }
 function scoreListening(toe,level,j){
@@ -438,15 +776,23 @@ function scoreListening(toe,level,j){
  if(j%3!==2||(!toe&&level===0))return
  const group=Math.floor(j/3)
  const exams=tests.filter((_,i)=>isToe(i)===toe)
- if(toe){
-  const blocks=exams[level%2].sections[0].blocks
-  const index=[[31,32,33],[31,32,33],[34,35,36],[37,38,39],[44,45,46],[48,51,53],[50,52,53]][level][group]
-  const b=blocks[index]
-  return {name:'Listening · Part '+b.part,text:b.audio.replaceAll('|',' '),note:b.body,questions:b.qs}
- }
+ if(toe)return businessAudio[level*3+group]
  const b=exams[(level-1)%2].sections[0].blocks[Math.floor((level-1)/2)]
+ const cuts=[
+  ['You’ll be on the water','What equipment'],
+  ["It's dark green",'The driver is in'],
+  ['Our first walk','People sometimes'],
+  ['The room to the left','Moving upstairs'],
+  ['We should show','Good idea. Should'],
+  ['Perhaps using','I was thinking of presenting'],
+  ['Several high-speed','The team then tested'],
+  ['One early warning','We also examine']
+ ][level-1]
+ const raw=b.audio.replaceAll('|',' ')
+ const boundaries=[0,...cuts.map(c=>raw.indexOf(c)),raw.length]
+ const text=raw.slice(boundaries[group],boundaries[group+1]).trim()
  const start=[0,3,7][group]
- return {name:'Listening · Part '+b.part,text:b.audio.replaceAll('|',' '),note:b.body.split('\n')[0],questions:b.qs.slice(start,start+3)}
+ return {name:'Listening · Part '+b.part,text,note:b.body.split('\n')[0],questions:b.qs.slice(start,start+3)}
 }
 for(const toe of [true,false]){
  const readings=scoreReadings(toe)
@@ -455,7 +801,7 @@ for(const toe of [true,false]){
   const level=toe?n:n-7
   const topics=scoreTopics[n].map(i=>patternTopics[i])
   for(let j=0;j<9;j++){
-   const drill=k=>scoreDrill(topics[(j+k)%9],k,level)
+   const drill=k=>scoreDrill(topics[(j+k)%9],k,level,scoreGrammar[n*9+j])
    const questions=[4,5,6].map(drill)
    band.sections.push({name:'Ngữ pháp và cấu trúc',questions:[0,1,2,3].map(drill)},
     scoreListening(toe,level,j)||{name:'Listening',text:questions.map(q=>q.audio).join(' '),questions},readings.shift())
