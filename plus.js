@@ -875,7 +875,7 @@ function scoreQuestion(){
   if(ok)run.hits++
   else run.errors.push(q)
   const last=pos===section.questions.length-1
-  if(last){
+  if(last&&!run.retry){
    const results=learning.bandBest??={}
    const record=results[scoreBands[n].name]??={}
    record[m]=Math.max(record[m]||0,run.hits)
@@ -885,14 +885,21 @@ function scoreQuestion(){
  }
  return `<small>Câu ${pos+1} / ${section.questions.length}</small>${section.note?`<article style="white-space:pre-line">${safe(section.note)}</article>`: ''}${text}<p lang="en">${safe(q.p)}</p>${task}`
 }
+function repeatScoreErrors(){
+ const r=scoreRun
+ scoreRun={...r,retry:true,section:{...r.section,questions:r.errors},pos:0,hits:0,errors:[]}
+ el('bandTask').innerHTML=scoreQuestion()
+ el('bandTask').scrollIntoView({block:'start'})
+}
 function nextScoreQuestion(){
  const run=scoreRun,root=el('bandTask')
  if(!run||!root||!currentPlus.done||run.pos>=run.section.questions.length)return
  const {n,m,section,hits,errors}=run
  if(++run.pos<section.questions.length)root.innerHTML=scoreQuestion()
- else root.innerHTML=`<h3>Đúng ${hits}/${section.questions.length} câu</h3>
+ else root.innerHTML=`<h3>Đúng ${hits}/${section.questions.length} câu</h3>${resultMarks(section.questions,errors)}
  ${m%3===2?'<details><summary>Lời bài nghe</summary><p>'+safe(section.text)+'</p></details>':''}
- ${errors.map(q=>`<p>${safe(q.p)}<br><b>${safe(q.a)}</b> · ${safe(q.e)}</p>`).join('')}`+
+ ${errors.length?btn('Làm lại câu sai','repeatScoreErrors()'):''}
+ ${errors.map(q=>`<p class="bad">✗ ${safe(q.p)}<br><b class="answerRight">${safe(q.a)}</b> · ${safe(q.e)}</p>`).join('')}`+
  actions([['Làm lại',`lab('scores',${n},${m})`],[m<30?(m%3?'Phần tiếp theo':'Bộ tiếp theo'):'Xem tiến độ',`lab('scores',${n},${m===30?0:m+1})`]])
  root.scrollIntoView({block:'start'})
 }

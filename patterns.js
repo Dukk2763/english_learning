@@ -1314,8 +1314,8 @@ function patternTask(w,mode,index){
 function patternQuestion(){
  const {queue,index,mode,topic,correct,missed}=patternRun
  const w=queue[index]
- if(!w)return `<h3>Đúng ${correct}/${queue.length} câu</h3>`+
-  missed.map(x=>`<p>${safe(x.example)}<small>${safe(x.translation)}</small></p>`).join('')+
+ if(!w)return `<h3>Đúng ${correct}/${queue.length} câu</h3>${resultMarks(queue,missed)}`+
+  (missed.length?btn('Làm lại câu sai','retryPatterns()'):'')+missed.map(x=>`<p class="bad">✗ ${safe(x.example)}<small>${safe(x.translation)}</small></p>`).join('')+
   actions([['Xem bài',"lab('patterns',"+topic.i+")"],['Làm lại',"lab('patterns',"+topic.i+","+mode+")"]])
  return `<small>Câu ${index+1} / ${queue.length} · ${correct} đúng</small>
  ${patternTask(w,mode,index)}
@@ -1338,18 +1338,19 @@ function answerPattern(value){
  run.locked=true
  if(right)run.correct++
  else run.missed.push(w)
- if(run.index===7){
+ if(!run.retry&&run.index===run.queue.length-1){
   const scores=learning.patternScores??={}
   scores[run.topic.i]=Math.max(scores[run.topic.i]||0,run.correct)
  }
  saveLearning(true)
  el('patternQuiz').querySelectorAll('button,input').forEach(x=>x.disabled=true)
  const chosen=run.mode===1&&!right?run.topic.words.find(x=>x.en===value):null
+ el('patternResult').className=right?'good':'bad'
  el('patternResult').innerHTML=`<strong>${right?'Chính xác':'Đáp án mẫu'}</strong>
  ${chosen?`<p>Bạn chọn “${safe(chosen.en)}” (${safe(chosen.vi)}).</p><small>${safe(chosen.translation)}</small>`:''}
  ${!right&&run.mode!==1&&value.trim()?`<p>Câu của bạn · ${safe(value)}</p>`:''}
- <p lang="en">${safe(w.example)}</p><small>${safe(w.translation)}</small><p><b>${safe(w.en)}</b> · ${safe(w.vi)}</p><p>${safe(run.topic.tip)}</p>
- <div class="filters"><button onclick="speak(deck[${w.key}].example)">▷ Nghe lại</button><button class="active" onclick="nextPattern()">${run.index===7?'Xem kết quả':'Câu tiếp'} →</button></div>`
+ <p class="answerRight" lang="en">${safe(w.example)}</p><small>${safe(w.translation)}</small><p><b>${safe(w.en)}</b> · ${safe(w.vi)}</p><p>${safe(run.topic.tip)}</p>
+ <div class="filters"><button onclick="speak(deck[${w.key}].example)">▷ Nghe lại</button><button class="active" onclick="nextPattern()">${run.index===run.queue.length-1?'Xem kết quả':'Câu tiếp'} →</button></div>`
  el('patternResult').scrollIntoView({block:'nearest'})
 }
 function nextPattern(){
@@ -1358,4 +1359,11 @@ function nextPattern(){
  patternRun.locked=false
  el('patternQuiz').innerHTML=patternQuestion()
  el('patternQuiz').scrollIntoView({block:'nearest'})
+}
+
+function retryPatterns(){
+ const r=patternRun
+ patternRun={...r,queue:r.missed,types:r.missed.map(w=>r.types?.[r.queue.indexOf(w)]),missed:[],locked:false,index:0,correct:0,retry:true}
+ el('patternQuiz').innerHTML=patternQuestion()
+ el('patternQuiz').scrollIntoView({block:'start'})
 }

@@ -350,3 +350,14 @@ main details.placementResult.missed{border-left:4px solid var(--error-text)}
 main .placementResult.missed summary{color:var(--error-text)!important}
 main .placementResult.missed p b{color:var(--error-text)}
 main .placementResult.missed p .rightChoice,main .placementResult.passed strong{color:var(--accent)}
+
+:root{--right:#11633d;--wrong:#a9232e;--right-bg:#e5f7ec;--wrong-bg:#fff0ee}
+:root.night{--right:#93efbd;--wrong:#ffa6a6;--right-bg:#153d30;--wrong-bg:#49272e}
+html body main :is(.good,.bad){opacity:1;border-inline-start:4px solid currentColor}
+html body main .bad{color:var(--wrong)!important;background:var(--wrong-bg)!important}
+html body main .good{color:var(--right)!important;background:var(--right-bg)!important}
+html body main .answerRight{color:var(--right)!important;background:var(--right-bg);padding:2px 5px;border-radius:4px}
+#patternResult:not(:empty),main p.bad,main p.good{padding:12px}
+
+.resultMarks{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.resultMarks span{padding:5px 9px;border-radius:5px;font-size:14px;font-weight:600}

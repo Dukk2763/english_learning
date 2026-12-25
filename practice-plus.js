@@ -37,8 +37,9 @@ function checkPlus(value){
  if(routePath().includes('/sentences'))learning.practiceDate=dayKey()
  a.done=true;saveLearning(true)
  el('answerPlus').hidden=true
- el('resultPlus').innerHTML=`<section class="panel ${ok?'good':a.manual?'':'bad'}"><b>${ok?'Chính xác':a.manual?'Bản dịch tham khảo':'Cần xem lại'}</b><p>Bạn viết · ${safe(value)}</p><p>${safe(a.target)}</p>${safe(a.explanation)}</section>`
+ el('resultPlus').innerHTML=`<section class="panel ${ok?'good':a.manual?'':'bad'}"><b>${ok?'Chính xác':a.manual?'Bản dịch tham khảo':'Cần xem lại'}</b><p>Bạn viết · ${safe(value)}</p><p class="${a.manual?'':'answerRight'}">${safe(a.target)}</p>${safe(a.explanation)}</section>`
  if(a.log)a.log(ok)
+ else if(!ok)el('resultPlus').innerHTML+=btn(a.manual?'Thử dịch lại':'Làm lại câu sai','repeatSingle()')
 }
 function sentencePage(i,m){
  m%=4
@@ -1087,28 +1088,32 @@ function partPage(t,m){
  if(!qs.length)return nav+'<p>Đề này không có dạng câu đã chọn.</p>'+btn('Luyện với đề 3',`lab('parts',5,${idx})`)
  const key=t+'-'+idx
  const r=learning.parts?.[key]||{n:0,ok:0}
- partRun={qs,pos:r.n%qs.length,t,key,si}
+ const offset=r.n%qs.length
+ partRun={qs:qs.slice(offset).concat(qs.slice(0,offset)),pos:0,miss:[],t,key,si}
  return nav+heading(groups[idx])+`<p>${qs.length} câu · Đã đúng ${r.ok}/${r.n} lượt</p><div id="partBody">${partQuestion()}</div>`
 }
 function partQuestion(){
- const {qs,pos,t,key,si}=partRun
- const {q,b,j}=qs[pos]
+ const {qs,pos,key}=partRun
+ const {q,b,j,t=partRun.t,si=partRun.si}=qs[pos]
  const answer=b.hidden?letters[q.o.indexOf(q.a)]:q.a
  const task=taskPlus(answer,q.e,b.hidden?q.o.map((_,i)=>letters[i]):q.o)
  const traps=['Đối chiếu người, động tác và vị trí. Đừng chọn chỉ vì nghe đúng tên đồ vật.','Nghe từ hỏi và mục đích. Một câu trả lời gián tiếp vẫn có thể đúng.','Đánh dấu người nói và thông tin được sửa lại.','Phân biệt thông báo hiện tại với việc sắp làm.','Xác định từ loại còn thiếu trước khi dịch.','Đọc câu trước và sau để nhận ra từ nối và đại từ.','Tìm câu chứng minh, kiểm tra ngày giờ và đối tượng.']
- const tip=isToe(t)?traps[b.part-1]:si===0?'Nghe cả đoạn sửa thông tin, kiểm tra chính tả và số ít hoặc nhiều.':readingType(q)>=4?'Đọc toàn đoạn và loại phương án chỉ lặp từ khóa nhưng sai ý chính.':q.o.length?'False cần bằng chứng trái ngược. Thiếu bằng chứng thì chọn Not Given.':'Chép đúng từ trong bài và kiểm tra giới hạn từ.'
+ const tip=partRun.placement?'Đọc lại cấu trúc và đối chiếu với lời giải.':isToe(t)?traps[b.part-1]:si===0?'Nghe cả đoạn sửa thông tin, kiểm tra chính tả và số ít hoặc nhiều.':readingType(q)>=4?'Đọc toàn đoạn và loại phương án chỉ lặp từ khóa nhưng sai ý chính.':q.o.length?'False cần bằng chứng trái ngược. Thiếu bằng chứng thì chọn Not Given.':'Chép đúng từ trong bài và kiểm tra giới hạn từ.'
  currentPlus.correct=v=>b.hidden?v===answer:correct(q,v)
  currentPlus.log=ok=>{
+  if(!ok)partRun.miss.push(qs[pos])
+  if(!partRun.retry){
   learning.parts??={}
   const log=learning.parts[key]??={ok:0,n:0}
   log.n++;if(ok)log.ok++
   saveLearning()
-  el('resultPlus').innerHTML+='<article>'+safe(b.audio?.replaceAll('|',' '))+'</article><p><b>Bẫy thường gặp</b> · '+tip+'</p>'+btn('Câu tiếp theo','nextPart()')
+  }
+  el('resultPlus').innerHTML+='<article>'+safe(b.audio?.replaceAll('|',' '))+'</article><p><b>Bẫy thường gặp</b> · '+tip+'</p>'+btn(pos+1===qs.length?'Xem kết quả':'Câu tiếp theo','nextPart()')
  }
  return `<section class="panel"><small>Câu ${pos+1} / ${qs.length}</small>${stimulus(b,si)}
  ${b.audio?`<audio controls src="audio/${b.scene?'photo-':''}${b.recording||t+'-'+j}.mp3"></audio>${accentMenu()}${link('Nghe theo giọng đã chọn',"speakScene(partRun.qs[partRun.pos].b.audio.split('|'))")}`:''}<p>${safe(q.p)}</p>${task}</section>`
 }
-function nextPart(){partRun.pos=(partRun.pos+1)%partRun.qs.length;el('partBody').innerHTML=partQuestion()}
+
 function academicPage(n){
  n%=10
  const list=picWords.filter(w=>w.t>=250&&w.t<274)
@@ -1221,3 +1226,38 @@ function businessQuestions(s,n){
 }
 
 buildForms()
+
+function repeatSingle(){
+ const box=el('answerPlus')
+ currentPlus.done=false
+ box.hidden=false
+ el('resultPlus').replaceChildren()
+ if(el('typedPlus')){
+  el('typedPlus').value=''
+  el('typedPlus').focus()
+  if(routePath().includes('/sentences'))box.parentElement.querySelectorAll('.filters button').forEach(b=>b.disabled=false)
+ }
+}
+function beginRemediation(items,backAction){
+ if(!items.length)return
+ partRun={qs:items,pos:0,miss:[],retry:true,backAction,placement:backAction==='placement()'}
+ render('<h3>Ôn câu sai</h3><small>Lượt ôn không thay đổi điểm gốc.</small><div id="partBody">'+partQuestion()+'</div>'+link('Quay lại kết quả',backAction))
+}
+function repeatParts(){
+ const r=partRun
+ partRun={...r,qs:r.miss,pos:0,miss:[],retry:true}
+ showPartStep()
+}
+function showPartStep(){
+ const root=el('partBody')
+ root.innerHTML=partQuestion()
+ root.scrollIntoView({block:'start'})
+}
+function nextPart(){
+ const r=partRun
+ if(++r.pos<r.qs.length)return showPartStep()
+ const root=el('partBody')
+ root.innerHTML='<h3>Đúng '+(r.qs.length-r.miss.length)+'/'+r.qs.length+' câu</h3>'+resultMarks(r.qs,r.miss)+
+ (r.miss.length?btn('Làm lại câu sai ('+r.miss.length+')','repeatParts()'):'<p class="answerRight">✓ Không còn câu sai.</p>')
+ root.scrollIntoView({block:'start'})
+}
