@@ -969,7 +969,7 @@ function scorePage(n,m){
   <h3>Luyện thêm theo mục tiêu</h3>`+
  actions([...new Set(band.route)].filter(j=>band.toe||j!==3).map(j=>[partGroups(t)[j],`lab('parts',${t},${j})`]))+
  (band.toe?'':actions([['Writing Task '+(writing+1),`studio('writing',${t},${writing})`],['Speaking Part '+(speaking+1),`studio('speaking',${t},${speaking})`]]))+
- link('Lập lịch học theo mục tiêu',"lab('plan');el('goalPlus').value=scoreBands["+n+"].name")
+ link('Lập lịch học theo mục tiêu',"lab('plan');el('planSettings').open=true;el('goalPlus').value=scoreBands["+n+"].name")
 }
 function scoreQuestion(){
  const {section,pos,n,m}=scoreRun,q=section.questions[pos]
@@ -1126,8 +1126,8 @@ function plan(n){
  const alternatives=unique.slice(limit)
  const saved=Object.values(learning.otherPlans||{}).filter(p=>p&&targets.includes(p.target))
  return `${saved.length?'<small>Tiếp tục lộ trình khác</small>'+actions(saved.map(p=>[p.target+' · '+Object.keys(p.checked||{}).length+'/'+p.length+' ngày',`activatePlan(learning.otherPlans[${planCourse(p.target)}])`])):''}
- <section class="panel"><div class="filters">${[['goalPlus',targets,a.target],['levelPlus',['Mới bắt đầu','Đã có nền','Nâng cao'],a.level],['minutesPlus',[10,20,40,60],a.minutes],['lengthPlus',[30,60,90],a.length]].map(([id,v,x],j)=>'<label>'+['Mục tiêu','Trình độ','Phút/ngày','Số ngày'][j]+' '+selectPlus(id,v,x)+'</label>').join('')}</div>
- ${btn('Bắt đầu từ hôm nay','startPlan()')}<small>Điểm đích là mục tiêu cá nhân. Đề thi thử cần buổi riêng.</small></section>
+ <details class="panel" id="planSettings" ${learning.plan?'':'open'}><summary>${learning.plan?safe(a.target)+' · '+a.minutes+' phút/ngày · Chỉnh lịch':'Thiết lập lộ trình'}</summary><div class="filters">${[['goalPlus',targets,a.target],['levelPlus',['Mới bắt đầu','Đã có nền','Nâng cao'],a.level],['minutesPlus',[10,20,40,60],a.minutes],['lengthPlus',[30,60,90],a.length]].map(([id,v,x],j)=>'<label>'+['Mục tiêu','Trình độ','Phút/ngày','Số ngày'][j]+' '+selectPlus(id,v,x)+'</label>').join('')}</div>
+ ${btn(learning.plan?'Lưu lịch học':'Bắt đầu từ hôm nay','startPlan()')}<small>Đổi thời lượng hoặc trình độ vẫn giữ ngày bắt đầu. Đề thi thử cần buổi riêng.</small>${learning.plan?link('Bắt đầu lại từ hôm nay','startPlan(true)'):''}</details>
  <details><summary>Lịch học · ${Object.keys(a.checked||{}).length} ngày đã hoàn thành</summary>
  ${actions(Array.from({length:+a.length},(_,i)=>[(a.checked?.[i+1]?'✓ ':'')+(i+1),`goPlanDay(${i+1})`]))}</details>
  <h3 id="dayTitle">Ngày ${day}/${a.length} · ${focus}</h3><small>Đã hoàn thành ${completed}/${a.length} ngày${a.checked?.[day]?' · ✓ Đã học ngày này':''}</small>${track(4*completed/a.length)}
@@ -1154,10 +1154,18 @@ function toggleDay(day){
  saveLearning()
  goPlanDay(day)
 }
-function startPlan(){
+function startPlan(restart=false){
  const next={target:el('goalPlus').value,level:el('levelPlus').value,minutes:+el('minutesPlus').value,length:+el('lengthPlus').value,start:dayKey()}
  const current=learning.plan
  const previous=current&&planCourse(current.target)===planCourse(next.target)?current:learning.otherPlans?.[planCourse(next.target)]
+ if(!restart&&previous?.target===next.target){
+  if(Object.keys(previous.checked||{}).some(d=>Number(d)>next.length)){
+   alert('Có ngày đã hoàn thành nằm ngoài lịch mới. Hãy chọn thời gian dài hơn hoặc bắt đầu lại.')
+   return
+  }
+  activatePlan({...previous,...next,start:previous.start})
+  return
+ }
  if(previous&&Object.keys(previous.checked||{}).length&&!confirm('Bắt đầu lại sẽ thay lịch và các ngày đã đánh dấu của khóa này. Tiếp tục?'))return
  activatePlan(next)
 }
@@ -1177,7 +1185,11 @@ function lookupBox(s=''){
  popup.setAttribute('aria-labelledby','lookupTitle')
  popup.innerHTML=`<header class="dictHead"><div class="dictTitle"><h3 id="lookupTitle">Từ điển Anh – Việt</h3><button aria-label="Đóng" onclick="popup.close()"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5L19 19M19 5L5 19"/></svg></button></div>
  <div class="dictSearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="quick" aria-label="Tìm từ" oninput="findPlus(this.value)" placeholder="Nhập từ hoặc cụm từ" autocomplete="off"><button id="clearQuery" aria-label="Xóa từ tìm kiếm" onclick="el('quick').value='';findPlus('');el('quick').focus()">Xóa</button></div></header><div id="matches"></div>`
- el('quick').value=s;popup.showModal();findPlus(s);el('quick').focus();el('quick').select()
+ el('quick').value=s
+ popup.querySelector('.dictTitle button').autofocus=!!s
+ popup.showModal()
+ findPlus(s)
+ if(!s)el('quick').focus()
 }
 function entryHTML(w){
  const id=w.photo
@@ -1197,10 +1209,20 @@ function findPlus(s){
  el("clearQuery").hidden=!s
  root.scrollTop=0
  if(!q){root.textContent='Bôi đen một cụm từ hoặc nhấp đúp vào từ trong bài để tra nhanh.';return}
- const rank=w=>(norm(w.en)===q?0:norm(w.vi)===q?2:4)+(w.photo==null?1:0)
- const hits=deck.filter(w=>norm(w.en).includes(q)||norm(w.vi).includes(q)).sort((a,b)=>rank(a)-rank(b)).slice(0,8)
+ const rank=w=>{
+  const en=norm(w.en),vi=norm(w.vi)
+  return (en===q?0:vi===q?2:en.startsWith(q)||vi.startsWith(q)?4:6)+(w.photo==null?1:0)
+ }
+ const seen=new Set()
+ const hits=deck.filter(w=>norm(w.en).includes(q)||norm(w.vi).includes(q)).sort((a,b)=>rank(a)-rank(b)).filter(w=>{
+  const key=[w.en,w.vi].join('|').toLowerCase()
+  if(seen.has(key))return false
+  seen.add(key)
+  return true
+ }).slice(0,8)
  const related=Object.hasOwn(wordData.lex,q)||wordData.awl.includes(q)
- const head=related&&!hits.some(w=>norm(w.en)===q)?'<h3>'+safe(q)+'</h3>'+link('Nghe từ',"loopSpeak(el('quick').value)")+lexDetails(q,true):hits.length?entryHTML(hits.shift()):'Chưa có trong kho ngoại tuyến.'
+ const exact=hits.some(w=>norm(w.en)===q||norm(w.vi)===q)
+ const head=related&&!hits.some(w=>norm(w.en)===q)?'<h3>'+safe(q)+'</h3>'+link('Nghe từ',"loopSpeak(el('quick').value)")+lexDetails(q,true):exact?entryHTML(hits.shift()):hits.length?'<p>Không có kết quả khớp chính xác. Các từ có chứa “'+safe(s)+'”</p>':'Chưa có trong kho ngoại tuyến.'
  root.innerHTML=head+hits.map(w=>`<details><summary>${safe(w.en)} · ${safe(w.vi)}</summary>${entryHTML(w)}</details>`).join('')+`<a class="dictSource" href="https://dictionary.cambridge.org/dictionary/english/${encodeURIComponent(s.trim().replaceAll(' ','-'))}" target="_blank" rel="noopener">Tra trên Cambridge ↗</a>`
 }
 
