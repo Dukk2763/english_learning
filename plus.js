@@ -118,11 +118,11 @@ function skillRows(course){
  }
  return rows.sort((a,b)=>Number(b.weak)-Number(a.weak)||Number(!!b.pending)-Number(!!a.pending)||(a.rate??1)-(b.rate??1)||b.pending-a.pending)
 }
-function skillPlan(c,row){
+function skillTasks(c,row,day=0){
  const {key}=row.questions[0],parts=key.split(':'),[i,m,j]=parts.slice(1).map(Number)
  const source=parts[0]
  const same=lessons.flatMap((l,n)=>l.course===c&&describeError(n+'-0').skill===row.skill?[n]:[])
- let id=same.find(n=>!done(n))??same[0]
+ let id=day?same[(day-1)%same.length]:same.find(n=>!done(n))??same[0]
  if(key.includes('-'))id=Number(key.split('-')[0])
  if(source==='entry')id=study[diagnostic[i].index].id
  if(row.skill==='Ngữ pháp'&&(source==='band'||source==='exam'||source==='grammar')){
@@ -158,7 +158,10 @@ function skillPlan(c,row){
  }else if(['read','dialog','sentences','grammar'].includes(source)){
   practice=['Luyện · '+safe(row.questions[0].title),`lab('${source}',${i},${m})`]
  }
- const links=[lesson,practice]
+ return [lesson,practice]
+}
+function skillPlan(c,row){
+ const links=skillTasks(c,row)
  if(row.pending)links.push(['Ôn '+row.pending+' câu sai',`mistakes(${c},'${row.skill}')`])
  return actions(links)
 }
@@ -1023,6 +1026,67 @@ function nextScoreQuestion(){
 function selectPlus(id,values,val){
  return `<select id="${id}">${values.map(x=>`<option ${x==val?'selected':''}>${x}</option>`).join('')}</select>`
 }
+// Store references, never rendered HTML or actions, for completed days.
+let displayedPlanDay
+function dayPriority(day,rows){
+ const needs=rows.filter(r=>r.weak||r.pending)
+ if(!needs.length)return null
+ // Reserve every third day for the next skills without losing the main focus.
+ const row=needs[needs.length>1&&day%3===0?1+(day/3-1)%(needs.length-1):0]
+ const pool=row.questions.filter(q=>row.pending?q.pending:q.wrong)
+ const q=pool[(day-1)%Math.min(pool.length,5)]
+ return {key:q.key,attempts:row.attempts,misses:row.misses,pending:row.pending}
+}
+function dailyFocus(a,c,day,band){
+ const finished=!!a.checked?.[day]
+ const rows=skillRows(c)
+ const ref=finished?a.focusDays?.[day]:dayPriority(day,rows)
+ displayedPlanDay={a,day,ref}
+ const stats=link('Xem thống kê '+names[c],`lab('insights',${c})`)
+ const standard=finished?'Đã hoàn thành theo lịch cơ bản.':!rows.length?'Chưa có kết quả. Hãy làm bài theo lịch để nhận gợi ý cho khóa này.':
+  rows.every(r=>r.attempts<5)?'Đang thu thập kết quả. Lịch hôm nay vẫn theo mục tiêu đã chọn.':'Không có kỹ năng cần ưu tiên. Tiếp tục theo lịch để duy trì kết quả.'
+ const fallback={tasks:[],note:`<p>${standard}</p>${stats}`}
+ if(!ref||!/^([a-z]+(:\d+)+|\d+-\d+)$/.test(ref.key))return fallback
+ let q
+ try{q=describeError(ref.key)}catch{return fallback}
+ if(q.course!==c)return fallback
+ const {attempts,misses,pending}=ref
+ if(![attempts,misses,pending].every(Number.isSafeInteger))return fallback
+ const skill=q.skill
+ const tasks=skillTasks(c,{skill,questions:[q]},day)
+ const index=['Ngữ pháp','Nghe','Đọc hiểu'].indexOf(skill)
+ if(band&&index>=0&&(!ref.key.startsWith('exam:')||day%2===0)){
+  // Practise the selected target even if the mistake came from another score band.
+  const n=scoreBands.indexOf(band)
+  const choices=band.sections.map((s,i)=>i+1).filter(m=>(m-1)%3===index)
+  const best=learning.bandBest?.[band.name]||{}
+  const cycle=choices.slice((day-1)%10).concat(choices.slice(0,(day-1)%10))
+  const m=finished?ref.part:cycle.find(m=>best[m]==null)??cycle.slice().sort((x,y)=>best[x]-best[y])[0]
+  if(choices.includes(m)){
+   ref.part=m
+   tasks[1]=[band.name+' · '+skill+' · Bộ '+Math.ceil(m/3),`lab('scores',${n},${m})`]
+  }
+ }
+ if(pending)tasks.push([(finished?'Sổ câu sai · ':'Sửa '+pending+' câu · ')+skill,`mistakes(${c},'${skill}')`])
+ const result=attempts?`${attempts-misses}/${attempts} lượt đúng (${Math.round(100*(attempts-misses)/attempts)}%)`:'Chưa có lượt mới'
+ const reason=attempts>=5&&(1-misses/attempts)<.7?'Tỷ lệ đúng dưới 70%.':'Còn lỗi cần sửa.'
+ return {tasks,note:`<section class="panel" id="dailyFocus"><small>${finished?'Đã học':'Ưu tiên hôm nay'} · ${names[c]}</small>
+ <h3>${skill}</h3><p>${result} · ${pending} câu chưa sửa${finished?' khi hoàn thành':''}</p>
+ <small>${reason} Gợi ý dựa trên ${safe(q.title)}.</small>${stats}</section>`}
+}
+function planCourse(target){
+ const b=scoreBands[targets.indexOf(target)-2]
+ return !b?0:b.toe?1:2
+}
+function activatePlan(next){
+ const saved=learning.otherPlans??={}
+ const current=learning.plan
+ if(current&&planCourse(current.target)!==planCourse(next.target))saved[planCourse(current.target)]=current
+ delete saved[planCourse(next.target)]
+ learning.plan=next
+ saveLearning()
+ lab('plan')
+}
 function plan(n){
  const placed=learning.placement.length===15?diagnostic.filter((q,i)=>q.a===learning.placement[i]).length:0
  const a=learning.plan||{target:targets[placed>=6?1:0],minutes:20,length:30,start:dayKey(),level:placed>=12?'Nâng cao':placed>=6?'Đã có nền':'Mới bắt đầu'}
@@ -1038,34 +1102,58 @@ function plan(n){
   const part=(day-1)%band.sections.length
   tasks.push([band.name+' · Bộ '+(1+Math.floor(part/3))+' · '+band.sections[part].name,`lab('scores',${idx-2},${part+1})`])
  }
- if(c&&(level>0||stage>=.34)){
+ if(c){
   const forms=tests.map((_,i)=>i).filter(i=>isToe(i)===(c===1))
   const j=band.route[(day-1)%7],t=forms[(Math.floor((day-1)/7)+(j>=4&&c===2?2:0))%10]
   tasks[1]=[tests[t].name+' · '+partGroups(t)[j],`lab('parts',${t},${j})`]
  }else if(!idx&&day<=14)tasks.push(['Khẩu hình và âm mẫu',`lab('ipa',${(day-1)*3})`])
- if(+a.minutes>=20)tasks.push([day%2?'Đọc hiểu':'Hội thoại',`lab("${day%2?'read':'dialog'}",${(day-1+level*25)%100})`])
- if(+a.minutes>=40)tasks.push(['Chính tả','lab("sentences",'+(day*3)+',2)'])
+ if(c){
+  const topicId=(c===1?20:40)+(day-1)%20
+  if(+a.minutes>=20)tasks.push(['Cấu trúc · '+safe(patternTopics[topicId].title),`lab('patterns',${topicId},1)`])
+  const clipsForCourse=clips.map((x,i)=>i).filter(i=>clips[i].l.course===c)
+  if(+a.minutes>=40&&clipsForCourse.length)tasks.push(['Chép chính tả · '+names[c],`dictate(${clipsForCourse[(day-1)%clipsForCourse.length]})`])
+ }else if(+a.minutes>=20)tasks.push([day%2?'Đọc hiểu':'Hội thoại',`lab("${day%2?'read':'dialog'}",${(day-1+level*25)%100})`])
+ if(!c&&+a.minutes>=40)tasks.push(['Chính tả','lab("sentences",'+(day*3)+',2)'])
  if(+a.minutes>=60)tasks.push([c===2?'Viết và nói':c===1?'Luyện câu TOEIC':'Ngữ pháp từng bước',c===2?"lab('writing')":c===1?"lab('parts',1,4)":"lab('grammar',"+day+")"])
- if(day%7===0||stage>.75)tasks.push([c?'Thi thử':'Làm lại câu sai',c?'examHome()':'mistakes()'])
- return `<section class="panel"><div class="filters">${[['goalPlus',targets,a.target],['levelPlus',['Mới bắt đầu','Đã có nền','Nâng cao'],a.level],['minutesPlus',[10,20,40,60],a.minutes],['lengthPlus',[30,60,90],a.length]].map(([id,v,x],j)=>'<label>'+['Mục tiêu','Trình độ','Phút/ngày','Số ngày'][j]+' '+selectPlus(id,v,x)+'</label>').join('')}</div>
+ if(day%7===0||stage>.75)tasks.push([c?'Thi thử':'Làm lại câu sai',c?'examHome()':'mistakes(0)'])
+ const tailored=dailyFocus(a,c,day,band)
+ const ordered=tailored.tasks.length?[...tailored.tasks,...(band?[tasks[2],tasks[0],tasks[1],...tasks.slice(3)]:tasks)]:tasks
+ const unique=ordered.filter(([,fn],i)=>ordered.findIndex(([,f])=>f===fn)===i)
+ const limit=+a.minutes>=60?6:+a.minutes>=40?5:+a.minutes>=20?4:band?3:2
+ const taskButton=([t,f],i)=>`<button class="item" onclick="${f.replaceAll('"','&quot;')}"><span>${i+1}. ${t}</span>${arrow}</button>`
+ const alternatives=unique.slice(limit)
+ const saved=Object.values(learning.otherPlans||{}).filter(p=>p&&targets.includes(p.target))
+ return `${saved.length?'<small>Tiếp tục lộ trình khác</small>'+actions(saved.map(p=>[p.target+' · '+Object.keys(p.checked||{}).length+'/'+p.length+' ngày',`activatePlan(learning.otherPlans[${planCourse(p.target)}])`])):''}
+ <section class="panel"><div class="filters">${[['goalPlus',targets,a.target],['levelPlus',['Mới bắt đầu','Đã có nền','Nâng cao'],a.level],['minutesPlus',[10,20,40,60],a.minutes],['lengthPlus',[30,60,90],a.length]].map(([id,v,x],j)=>'<label>'+['Mục tiêu','Trình độ','Phút/ngày','Số ngày'][j]+' '+selectPlus(id,v,x)+'</label>').join('')}</div>
  ${btn('Bắt đầu từ hôm nay','startPlan()')}<small>Điểm đích là mục tiêu cá nhân. Đề thi thử cần buổi riêng.</small></section>
  <details><summary>Lịch học · ${Object.keys(a.checked||{}).length} ngày đã hoàn thành</summary>
  ${actions(Array.from({length:+a.length},(_,i)=>[(a.checked?.[i+1]?'✓ ':'')+(i+1),`lab('plan',${i+1})`]))}</details>
  <h3>Ngày ${day}/${a.length} · ${focus}</h3>${track(4*day/a.length)}
- ${tasks.map(([t,f],i)=>`<button class="item" onclick="${f.replaceAll('"','&quot;')}"><span>${i+1}. ${t}</span>${arrow}</button>`).join('')}
+ ${tailored.note}
+ <div id="dailyTasks">${unique.slice(0,limit).map(taskButton).join('')}</div>
+ ${alternatives.length?'<details><summary>Luyện thêm · '+alternatives.length+' hoạt động</summary>'+alternatives.map(taskButton).join('')+'</details>':''}
  ${learning.plan?btn(a.checked?.[day]?'Bỏ đánh dấu hoàn thành':'Hoàn thành ngày '+day,`toggleDay(${day})`):''}
  ${actions([['Ngày trước',"lab('plan',"+Math.max(1,day-1)+")"],['Hôm nay',"lab('plan')"],['Ngày sau',"lab('plan',"+(day+1)+")"]])}`
 }
 function toggleDay(day){
  const checked=learning.plan.checked??={}
- if(checked[day])delete checked[day]
- else checked[day]=true
+ const snapshots=learning.plan.focusDays??={}
+ if(checked[day]){
+  delete checked[day]
+  delete snapshots[day]
+ }else{
+  checked[day]=true
+  if(displayedPlanDay?.a===learning.plan&&displayedPlanDay.day===day&&displayedPlanDay.ref)snapshots[day]={...displayedPlanDay.ref}
+ }
  saveLearning()
  lab('plan',day)
 }
 function startPlan(){
- learning.plan={target:el('goalPlus').value,level:el('levelPlus').value,minutes:+el('minutesPlus').value,length:+el('lengthPlus').value,start:dayKey()}
- saveLearning();lab('plan')
+ const next={target:el('goalPlus').value,level:el('levelPlus').value,minutes:+el('minutesPlus').value,length:+el('lengthPlus').value,start:dayKey()}
+ const current=learning.plan
+ const previous=current&&planCourse(current.target)===planCourse(next.target)?current:learning.otherPlans?.[planCourse(next.target)]
+ if(previous&&Object.keys(previous.checked||{}).length&&!confirm('Bắt đầu lại sẽ thay lịch và các ngày đã đánh dấu của khóa này. Tiếp tục?'))return
+ activatePlan(next)
 }
 const popup=document.createElement('dialog')
 popup.className='lookup';document.body.append(popup)
