@@ -18,12 +18,21 @@ document.addEventListener('keydown',event=>{
   menuToggle.focus()
  }
 })
+function stopPlayback(except){
+ window.speechSynthesis?.cancel()
+ stopZero()
+ document.querySelectorAll('audio').forEach(audio=>{
+  if(audio!==except&&!audio.paused)audio.pause()
+ })
+}
+document.addEventListener('play',event=>{
+ if(event.target instanceof HTMLAudioElement&&!event.target.paused)stopPlayback(event.target)
+},true)
 function render(html){
 setMobileMenu(false)
-stopZero()
+stopPlayback()
 releaseVoice()
 haltExam()
-window.speechSynthesis?.cancel()
 nav.innerHTML=labels.map((n,i)=>`<button class="${page===i?'on':''}" onclick="show(${i})">${n}</button>`).join('')
 main.innerHTML=html
 window.scrollTo(0,0)}

@@ -1356,6 +1356,7 @@ function answerPattern(value){
 }
 function nextPattern(){
  if(!patternRun?.locked)return
+ stopPlayback()
  patternRun.index++
  patternRun.locked=false
  el('patternQuiz').innerHTML=patternQuestion()

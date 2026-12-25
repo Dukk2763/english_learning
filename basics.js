@@ -260,7 +260,7 @@ function zeroBanner(){
 let zeroAudio
 function stopZero(){if(zeroAudio){zeroAudio.pause();zeroAudio=null}}
 function zeroPlay(n,speed=1){
- stopZero()
+ stopPlayback()
  const player=zeroAudio=new Audio('audio/basic-'+n+'.mp3')
  player.playbackRate=speed
  player.play().catch(()=>{if(zeroAudio===player)speak(zeroSound[n])})

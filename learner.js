@@ -150,6 +150,7 @@ function describeError(key){
  }
  }
 }
+function bookState(){return {course:bookCourse,skill:bookSkill,pageNo:bookPage}}
 function mistakes(course=-1,skill='',pageNo=0){
  const rows=[]
  for(const key of Object.keys(learning.errors)){
@@ -157,7 +158,10 @@ function mistakes(course=-1,skill='',pageNo=0){
  }
  const byCourse=rows.filter(r=>course<0||course===r.course)
  const skills=[...new Set(byCourse.map(r=>r.skill))]
- if(!skills.includes(skill))skill=''
+ if(!skills.includes(skill)){
+  if(['Nghe','Đọc hiểu','Ngữ pháp','Từ vựng','Viết','Phát âm','Giao tiếp'].includes(skill))skills.push(skill)
+  else skill=''
+ }
  const list=byCourse.filter(r=>!skill||skill===r.skill)
  bookKeys=list.map(r=>r.key)
  bookCourse=course;bookSkill=skill
@@ -170,6 +174,7 @@ function mistakes(course=-1,skill='',pageNo=0){
  ${list.length?btn('Ôn '+list.length+' câu','openError(0)'):'<p>Không còn câu sai trong nhóm này.</p>'}
  ${list.slice(start,start+30).map((r,j)=>`<button class="item" onclick="openError(${start+j})"><span><small>${names[r.course]} · ${r.skill} · Sai ${learning.errors[r.key].times} lần</small><b>${safe(r.title)}</b><small>${safe(r.prompt.slice(0,120))}</small></span>${arrow}</button>`).join('')}
  <div class="filters">${bookPage?link('Trang trước','bookList(-1)'):''}${list.length>start+30?link('Trang sau','bookList(1)'):''}</div>`+btn('Luyện thêm','show(5)'))
+ if(online)history.replaceState(bookState(),'')
 }
 function bookList(delta=0){mistakes(bookCourse,bookSkill,bookPage+delta)}
 function openError(index,frequent=false){
@@ -206,7 +211,7 @@ function openError(index,frequent=false){
  default:retryError(...key.split('-').map(Number))
  }
  if(frequent)visit('/hoc/insights/'+bookCourse+'/0','Thống kê kỹ năng')
- else visit('/tu-hoc/cau-sai','Sổ câu sai')
+ else visit('/tu-hoc/cau-sai','Sổ câu sai',bookState())
  }finally{restoring=wasRestoring}
  const returnTo=frequent?`lab('insights',${bookCourse})`:'bookList()'
  main.insertAdjacentHTML('afterbegin',`<div id="bookBar" class="filters"><button onclick="${returnTo}">← ${frequent?'Thống kê':'Sổ câu sai'}</button><small role="status" id="bookStatus">${index+1}/${bookKeys.length} · ${r.skill}</small><button class="active" id="bookNext" onclick="${frequent?returnTo:'openError('+(index+1)+')'}">${index+1===bookKeys.length?'Kết thúc':'Câu kế tiếp →'}</button></div>`)
@@ -289,7 +294,10 @@ function compareClip(i,reveal=false){
 function studyRoute(key,part){
  const c=Math.max(0,slugs.indexOf(part))
  if(key==='dau-vao')return placement()
- if(key==='cau-sai')return mistakes()
+ if(key==='cau-sai'){
+  const state=history.state||{}
+  return mistakes([-1,0,1,2].includes(state.course)?state.course:-1,state.skill,Number.isInteger(state.pageNo)?state.pageNo:0)
+ }
  if(key==='the-tu')return part==='hoc'&&cardQueue.length?flash():flashHome(c)
  if(key==='chep-chinh-ta')return clips[Number(part)-1]?dictate(Number(part)-1):dictHome(c)
  learnHome()
