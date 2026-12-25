@@ -18,6 +18,13 @@ with sync_playwright() as pw:
  })
  if(patternText("I’ll call.")!==patternText("I will call")||patternText("I can")===patternText("I can't"))throw Error('contractions')
  if(new Set(deck.slice(3360).map(w=>w.example)).size!==2400)throw Error('duplicate example')
+ if(patternContexts.length!==300)throw Error('missing contexts')
+ const frames=new Set()
+ patternContexts.forEach(([id,...parts],i)=>{
+  if(+id!==i||parts.length!==8||parts.some(f=>f.split('~').length!==2))throw Error(i)
+  for(let j=0;j<8;j+=2)frames.add(parts[j])
+ })
+ if(frames.size!==1200)throw Error('repeated context')
  for(let course=0;course<3;course++){
   const lessons=patternTopics.filter(t=>t.course===course)
   if(lessons.length!==100||new Set(lessons.map(t=>t.en)).size!==100)throw Error(course)
@@ -32,13 +39,19 @@ with sync_playwright() as pw:
    lab('patterns',topic.i,mode)
    if(document.documentElement.scrollWidth>innerWidth)throw Error(topic.title)
    if(!mode)continue
+   if(!patternRun.types.every(type=>patternRun.types.filter(t=>t===type).length===2))throw Error('unbalanced')
    for(const w of patternRun.queue){
+    if(w.frame===topic.en||w.example.includes('~')||w.translation.includes('~'))throw Error(w.example)
+    if(document.documentElement.scrollWidth>innerWidth)throw Error(w.example)
     if(mode===4){
      if(patternRun.tiles.join(' ')!==w.example)throw Error(w.example)
     }
     if(mode===1){
      const buttons=[...document.querySelectorAll('#patternQuiz .filters button')]
-     const key=patternRun.index%3===1?w.vi:w.en
+     const type=patternRun.types[patternRun.index]
+     const key=type===3?w.translation:type===1?w.vi:w.en
+     if(new Set(buttons.map(b=>b.textContent)).size!==4)throw Error('ambiguous options')
+     if(type===1&&document.querySelector('#patternQuiz h3').textContent!==w.example)throw Error('mark')
      if(buttons.length!==4||buttons.filter(b=>b.textContent===key).length!==1)throw Error(key)
      buttons.find(b=>b.textContent===key).click()
     }else answerPattern(w.example)
