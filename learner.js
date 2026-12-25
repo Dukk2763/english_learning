@@ -105,7 +105,14 @@ function placement(){
  if(n===diagnostic.length){
  const wrong=diagnostic.filter((q,k)=>learning.placement[k]!==q.a)
  const targets=wrong.length?wrong.slice(0,3).map(q=>q.index):[25,27,29]
- panelPage('/dau-vao','Kết quả đầu vào',`<section class="panel"><h3>${n-wrong.length}/15 câu đúng</h3><p>Gợi ý dựa trên ngữ pháp, không quy đổi sang CEFR, TOEIC hoặc IELTS.</p>${names.map((x,i)=>x+' · '+diagnostic.slice(i*5,i*5+5).filter((q,k)=>q.a===learning.placement[i*5+k]).length+'/5').join('<br>')}</section><h3>Bài nên học tiếp</h3>${targets.map(i=>item(study[i].id)).join('')}<h3>Xem lại đáp án</h3>${diagnostic.map((q,k)=>`<details class="panel"><summary>${q.a===learning.placement[k]?'✓':'✗'} ${q.p}</summary><p>Bạn chọn ${learning.placement[k]} · Đáp án <b>${q.a}</b></p>${q.e}</details>`).join('')}${btn('Kiểm tra lại','resetPlacement()')}`)
+ panelPage('/dau-vao','Kết quả đầu vào',`<section class="panel"><h3>${n-wrong.length}/15 câu đúng</h3><p>Gợi ý dựa trên ngữ pháp, không quy đổi sang CEFR, TOEIC hoặc IELTS.</p>${names.map((x,i)=>x+' · '+diagnostic.slice(i*5,i*5+5).filter((q,k)=>q.a===learning.placement[i*5+k]).length+'/5').join('<br>')}</section><h3>Bài nên học tiếp</h3>${targets.map(i=>item(study[i].id)).join('')}<h3>Xem lại đáp án</h3>${diagnostic.map((q,k)=>{
+  const selected=learning.placement[k],ok=q.a===selected
+  return `<details class="panel placementResult ${ok?'passed':'missed'}">
+   <summary><strong>Câu ${k+1} · ${ok?'✓ Đúng':'✗ Sai'}</strong> ${q.p}</summary>
+   <p>Bạn chọn <b>${selected}</b></p>
+   ${ok?'':`<p>Đáp án đúng <b class="rightChoice">${q.a}</b></p>`}
+   ${q.e}</details>`
+ }).join('')}${btn('Kiểm tra lại','resetPlacement()')}`)
  return
  }
  const q=diagnostic[n]

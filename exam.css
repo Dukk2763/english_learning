@@ -343,3 +343,10 @@ html main button.item.placementOption{
 }
 html main button.item.placementOption:active{border-color:var(--accent)}
 html main button.item.placementOption:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+.placementResult{--error-text:#af252b;overflow-wrap:anywhere}
+.night .placementResult{--error-text:#ff9d9d}
+main details.placementResult.missed{border-left:4px solid var(--error-text)}
+main .placementResult.missed summary{color:var(--error-text)!important}
+main .placementResult.missed p b{color:var(--error-text)}
+main .placementResult.missed p .rightChoice,main .placementResult.passed strong{color:var(--accent)}
