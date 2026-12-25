@@ -11,19 +11,25 @@ with sync_playwright() as pw:
     p.goto(base+'hoc/scores/0/0')
     p.evaluate("""()=>{
       if(scoreBands.length!==16)throw Error('bands')
-      const prompts=new Set()
+      const prompts=new Set(), passages=new Set()
+      const norm=x=>x.trim().toLowerCase().replace(/ +/g,' ')
       for(const [n,band] of scoreBands.entries()){
         lab('scores',n)
         if(!main.innerText.includes(band.name))throw Error(band.name)
         if(band.sections.length!==30)throw Error('sets')
         for(const [j,section] of band.sections.entries()){
           lab('scores',n,j+1)
+          if(j%3){
+            if(!section.text||passages.has(norm(section.text)))throw Error('duplicate passage '+band.name)
+            passages.add(norm(section.text))
+          }
           if(section.questions.length!==(j%3?3:4))throw Error(section.name)
           for(const q of section.questions){
-            if(currentPlus.target!==q.a||!q.e||prompts.has((q.audio||section.text||"")+q.p))throw Error(q.p)
+            if(currentPlus.target!==q.a||!q.e||prompts.has(norm(q.p)))throw Error(q.p)
             if(q.o.length&&(!currentPlus.options.includes(q.a)||new Set(q.o).size!==q.o.length))throw Error(q.a)
-            if(j<3&&!q.o.length&&q.a!=="2020"&&!section.text.toLowerCase().includes(q.a.toLowerCase()))throw Error(q.a)
-            prompts.add((q.audio||section.text||"")+q.p)
+            if(!q.write&&!q.o.length&&q.a!=="2020"&&!section.text.toLowerCase().includes(q.a.toLowerCase()))throw Error(q.a)
+            prompts.add(norm(q.p))
+            if(q.e.includes('undefined')||q.o.some(v=>v!==q.a&&currentPlus.correct(v)))throw Error('key '+q.p)
             checkPlus(q.a)
             if(!currentPlus.done||!document.querySelector('#resultPlus .good'))throw Error(q.p)
             if(document.documentElement.scrollWidth>innerWidth)throw Error(q.p)
@@ -42,5 +48,13 @@ with sync_playwright() as pw:
     p.evaluate("lab('scores',10)")
     p.get_by_text('Lập lịch học theo mục tiêu').click()
     assert p.locator('#goalPlus').input_value()=='IELTS 5.5'
+    p.goto(base+'tai-lieu')
+    assert p.locator('#reference article').count()==36
+    p.locator('#reference input').fill('qua khu don')
+    assert p.locator('#reference article:visible').count()>0
+    p.evaluate('intro(4)')
+    p.get_by_text('Làm bài',exact=True).first.click()
+    p.get_by_text('Về bài học',exact=False).first.click()
+    assert p.evaluate('id===4') and p.get_by_text('Làm bài',exact=True).count()==1
     assert not errors,errors
     print('Scores OK',base)
