@@ -226,7 +226,7 @@ The garden has wooden seats.|Not Given/True/False|Không có chi tiết về lo�
 The course begins ___ September.|in/on/at/for|Dùng in trước tháng không kèm ngày.
 We stayed indoors ___ it was raining.|because/despite/because of/during|Sau chỗ trống là mệnh đề có chủ ngữ và động từ.
 I enjoy ___ with other students.|working/to work/work/worked|Enjoy đi với động từ thêm ing.
-Each student needs ___ apron.|an/a/some/many|Apron bắt đầu bằng nguyên âm và là danh từ số ít.
+Each student needs ___ apron.|an/a/some/many|Apron chữ đầu từng từ là nguyên âm và là danh từ số ít.
 !Your pottery class will meet on Saturday rather than Sunday. The usual studio is being painted, so come to the hall behind the museum. The course fee includes clay, but please bring a towel.
 New class day (ONE WORD)|Saturday|Rather than Sunday loại ngày cũ.
 Why has the class moved?|The studio is being painted/The museum has closed/The class has grown|Lý do đứng trước so.
@@ -338,6 +338,130 @@ Most petitions received a favourable reply.|Not Given/True/False|Không biết t
  }
  return {name,title,tip,route:route.split(',').map(Number),sections,toe:name.startsWith('TOEIC')}
 })
+// Topics are ordered by communicative demand, independently of flashcard order.
+const scoreTopics=[
+ [20,21,26,140,144,176,192,210,217],
+ [22,37,31,155,165,174,193,196,215],
+ [23,24,29,35,143,149,161,195,216],
+ [27,30,39,148,159,162,164,194,199],
+ [25,28,32,36,152,167,180,197,206],
+ [33,34,141,145,158,168,177,201,207],
+ [146,153,166,182,185,186,187,189,213],
+ [0,1,3,7,9,11,13,16,19],
+ [4,5,6,8,10,14,17,18,15],
+ [56,57,58,59,284,285,288,292,293],
+ [43,44,47,48,264,286,287,295,297],
+ [40,41,42,220,221,222,225,228,229],
+ [45,46,51,223,226,232,234,235,248],
+ [49,52,54,224,230,231,236,244,258],
+ [50,53,233,237,241,243,255,262,273],
+ [238,240,247,256,257,263,271,281,282]
+]
+function scoreReadings(toe){
+ const pool=[]
+ const add=(text,qs,tip='')=>{
+  const questions=qs.map(q=>{
+   const ans=q.a.toLowerCase()
+   const evidence=text.split(/(?<=[.!?])\s+|\n+/).find(s=>s.length<260&&s.toLowerCase().includes(ans))
+   const guide=ans==='not given'?'Cần có đủ thông tin để xác nhận hoặc bác bỏ toàn bộ nhận định. Không tự suy thêm dữ kiện.':
+    ans==='false'?'Tìm chi tiết trái với nhận định, đặc biệt là thời điểm, đối tượng hoặc mức độ.':
+    ans==='true'?'Đối chiếu cả chủ thể và hành động dù cách diễn đạt trong bài có thể khác.':
+    evidence&&!q.e.includes(evidence)?'Đối chiếu câu “'+evidence+'”':tip
+   return {...q,e:[q.e,guide].filter(Boolean).join(' ')}
+  })
+  pool.push({name:'Reading',text,questions})
+ }
+ const short=lessons.filter(l=>l.passage&&(toe?l.course===1:l.course!==1)).sort((a,b)=>a.passage.length-b.passage.length)
+ for(const l of short.slice(0,toe?9:18))add(l.passage,l.q.slice(0,3).map(([p,s,e])=>{
+  const o=s.split('/')
+  return {p,o,a:o[0],e}
+ }),l.tip)
+ const exams=tests.filter((_,i)=>isToe(i)===toe).map(t=>t.sections[1].blocks.filter(b=>!toe||b.part===7))
+ if(toe){
+  const blocks=exams.flatMap((list,i)=>list.map((b,j)=>({b,i,j})))
+  // Alternate short notices, amended instructions and documents requiring calculation.
+  const selected=blocks.filter(({i,j})=>j>=2&&(i<2||i<4||i===4&&[3,6].includes(j)))
+  selected.sort((x,y)=>x.b.qs.length-y.b.qs.length||x.b.body.length-y.b.body.length)
+  for(const {b,i,j} of selected){
+   const qs=b.qs
+   const ids=qs.length===3?[0,1,2]:qs.length===4?[0,2,3]:i%2?[1,3,4]:[0,2,4]
+   add(b.body,ids.map(k=>qs[k]),j>=10?'Kiểm tra tin nhắn cập nhật trước khi tính số lượng hoặc chi phí cuối cùng.':'Đọc lại dòng chứa điều kiện áp dụng, rồi đối chiếu với yêu cầu của câu hỏi.')
+  }
+ }else{
+  // Nine sets per level. Move from scanning for facts to evaluating claims and headings.
+  for(let level=0;level<7;level++){
+   for(let k=0;k<9;k++){
+    const part=(Math.floor(level/3)+k)%3
+    const idx=k
+    const b=exams[idx][part]
+    const start=[0,3,6,0,3,6,b.qs.length-3][level]
+    const qs=b.qs.slice(start,start+3)
+    const paragraphs=b.body.split(/\n+/)
+    const excerpt=level===0&&qs.every(q=>!q.o.length)?paragraphs.filter((line,i)=>!i||qs.some(q=>line.toLowerCase().includes(q.a.toLowerCase()))).join('\n\n'):b.body
+    add(excerpt,qs,'Kiểm tra phạm vi của nhận định và tìm cách diễn đạt tương đương trong đoạn liên quan.')
+   }
+  }
+ }
+ return pool
+}
+function scoreDrill(topic,slot,level){
+ const w=topic.words[slot]
+ const other=topic.words.filter(v=>v!==w&&v.en!==w.en&&v.vi!==w.vi)
+ const choices=key=>[w[key],...other.slice(-3).map(v=>v[key])]
+ const e=w.example+' — '+w.translation+'\n'+w.en+' = '+w.vi+'. '+topic.tip
+ const gap=w.frame.replace('~','___')
+ const listen=slot>=4
+ const base={e,words:topic.words,a:w.en,o:[],audio:listen?w.example:null}
+ switch(slot){
+  case 0:return {...base,p:gap+' · '+w.translation,o:choices('en')}
+  case 1:{
+   const words=w.example.replace(/[.?!]$/,'').split(' ')
+   const start=level<2?2:level<5?1:0
+   const fixed=words.splice(0,Math.min(start,words.length-2))
+   const puzzle=words.filter((_,i)=>i%2).reverse().concat(words.filter((_,i)=>!(i%2)))
+   return {...base,p:'Sắp xếp và viết cả câu theo nghĩa “'+w.translation+'” '+(fixed.length?'Bắt đầu bằng “'+fixed.join(' ')+'”. ':'')+puzzle.join(' / '),a:w.example,write:true}
+  }
+  case 2:return {...base,p:w.translation+' · Chọn câu diễn đạt đúng ý.',a:w.example,o:choices('example')}
+  case 3:{
+   const tokens=w.en.split(' ')
+   const count=level<2?1:level<5?2:tokens.length
+   const a=tokens.splice(-count).join(' ')
+   return {...base,p:w.frame.replace('~',[...tokens,'___'].join(' '))+' · '+w.translation+' ('+a.split(' ').length+' từ, chữ đầu từng từ là '+a.split(' ').map(x=>x[0]).join(' · ')+')',a,write:true}
+  }
+  case 4:return {...base,p:'Nghe và chọn nghĩa của cụm từ còn thiếu · '+gap,a:w.vi,o:choices('vi')}
+  case 5:return {...base,p:'Nghe và điền cụm từ · '+gap,o:level<2?choices('en'):[],write:true}
+  case 6:return {...base,p:'Chép lại câu nghe được · '+topic.title+(level<3?' · '+w.translation:''),a:w.example,write:true}
+ }
+}
+function scoreListening(toe,level,j){
+ // Alternate short dictations with a complete conversation or talk.
+ if(j%3!==2||(!toe&&level===0))return
+ const group=Math.floor(j/3)
+ const exams=tests.filter((_,i)=>isToe(i)===toe)
+ if(toe){
+  const blocks=exams[level%2].sections[0].blocks
+  const index=[[31,32,33],[31,32,33],[34,35,36],[37,38,39],[44,45,46],[48,51,53],[50,52,53]][level][group]
+  const b=blocks[index]
+  return {name:'Listening · Part '+b.part,text:b.audio.replaceAll('|',' '),note:b.body,questions:b.qs}
+ }
+ const b=exams[(level-1)%2].sections[0].blocks[Math.floor((level-1)/2)]
+ const start=[0,3,7][group]
+ return {name:'Listening · Part '+b.part,text:b.audio.replaceAll('|',' '),note:b.body.split('\n')[0],questions:b.qs.slice(start,start+3)}
+}
+for(const toe of [true,false]){
+ const readings=scoreReadings(toe)
+ scoreBands.forEach((band,n)=>{
+  if(band.toe!==toe)return
+  const level=toe?n:n-7
+  const topics=scoreTopics[n].map(i=>patternTopics[i])
+  for(let j=0;j<9;j++){
+   const drill=k=>scoreDrill(topics[(j+k)%9],k,level)
+   const questions=[4,5,6].map(drill)
+   band.sections.push({name:'Ngữ pháp và cấu trúc',questions:[0,1,2,3].map(drill)},
+    scoreListening(toe,level,j)||{name:'Listening',text:questions.map(q=>q.audio).join(' '),questions},readings.shift())
+  }
+ })
+}
 const targets=['Mất gốc → A1','Cơ bản → B1',...scoreBands.map(b=>b.name)]
 function preferredBand(course){
  const idx=scoreBands.findIndex(b=>b.name===learning.plan?.target)
@@ -351,10 +475,11 @@ function scorePage(n,m){
  const open=(i,part=0)=>`lab('scores',${i},${part})`
  if(section){
   scoreRun={n,m,section,pos:0,hits:0,errors:[]}
-  return link('← '+band.name+' · '+band.title,open(n))+`<h3>${section.name}</h3><section class="panel" id="bandTask">${scoreQuestion()}</section>`
+  return link('← '+band.name+' · '+band.title,open(n))+`<h3>Bộ ${Math.ceil(m/3)} · ${section.name}</h3><section class="panel" id="bandTask">${scoreQuestion()}</section>`
  }
  scoreRun=null
  const record=learning.bandBest?.[band.name]||{}
+ const nextPart=band.sections.findIndex((_,j)=>record[j+1]==null)
  const progress=band.sections.reduce((a,_,j)=>a+(record[j+1]||0),0)
  const tabs=(items)=>'<div class="filters">'+items.map(([i,label,active])=>`<button aria-pressed="${active}" class="${active?'active':''}" onclick="${open(i)}">${label}</button>`).join('')+'</div>'
  const forms=tests.map((_,i)=>i).filter(i=>isToe(i)===band.toe).slice(2)
@@ -363,19 +488,42 @@ function scorePage(n,m){
  return tabs([[preferredBand(1),'TOEIC',band.toe],[preferredBand(2),'IELTS',!band.toe]])+
  tabs(scoreBands.flatMap((b,i)=>band.toe===b.toe?[[i,b.name.split(' ')[1],i===n]]:[]))+
  `<h3>${band.name} · ${band.title}</h3><p>${band.tip}</p>
- <b>Tổng điểm tốt nhất từng phần · ${progress}/10</b>${track(progress*0.4)}
+ <b>Tổng điểm tốt nhất từng phần · ${progress}/100</b>${track(progress*0.04)}
  <small>Mốc do Lingo gợi ý theo độ khó. Kết quả luyện tập không quy đổi thành điểm thi chính thức.</small>
- ${band.sections.map((part,j)=>`<button class="item" onclick="${open(n,j+1)}"><span>${part.name}<small>${part.questions.length} câu · ${record[j+1]==null?'Chưa làm':'Tốt nhất '+record[j+1]+'/'+part.questions.length}</small></span>${arrow}</button>`).join('')}
- <h3>Luyện thêm theo mục tiêu</h3>`+
+ ${Array.from({length:10},(_,i)=>{
+  const start=i*3
+  const parts=band.sections.slice(start,start+3)
+  const finished=parts.filter((_,k)=>record[start+k+1]!=null).length
+  const points=parts.reduce((sum,_,k)=>sum+(record[start+k+1]||0),0)
+  return `<details ${i===Math.floor(Math.max(0,nextPart)/3)?'open':''}><summary>Bộ ${i+1} · 10 câu · ${finished?finished+'/3 phần · '+points+'/10 điểm':'Chưa làm'}</summary>
+  ${parts.map((part,k)=>{
+   const id=start+k+1
+   return `<button class="item" onclick="${open(n,id)}"><span>${part.name}<small>${part.questions.length} câu · ${record[id]==null?'Chưa làm':'Tốt nhất '+record[id]+'/'+part.questions.length}</small></span>${arrow}</button>`
+  }).join('')}</details>`
+ }).join('')}
+  <h3>Luyện thêm theo mục tiêu</h3>`+
  actions([...new Set(band.route)].filter(j=>band.toe||j!==3).map(j=>[partGroups(t)[j],`lab('parts',${t},${j})`]))+
  (band.toe?'':actions([['Writing Task '+(writing+1),`studio('writing',${t},${writing})`],['Speaking Part '+(speaking+1),`studio('speaking',${t},${speaking})`]]))+
  link('Lập lịch học theo mục tiêu',"lab('plan');el('goalPlus').value=scoreBands["+n+"].name")
 }
 function scoreQuestion(){
  const {section,pos,n,m}=scoreRun,q=section.questions[pos]
- const text=m===2?link('▷ Nghe đoạn tiếng Anh','loopSpeak(scoreRun.section.text)'):m===3?`<article lang="en">${safe(section.text)}</article>`:''
- const task=taskPlus(q.a,q.e,q.o)
- currentPlus.correct=v=>correct(q,v)
+ const text=m%3===2?link('▷ Nghe tiếng Anh','loopSpeak(scoreRun.section.questions[scoreRun.pos].audio||scoreRun.section.text)'):m%3===0?`<article style="white-space:pre-line" lang="en">${safe(section.text)}</article>`:''
+ const clue=m<=3&&section.text?section.text.split(/(?<=[.!?])\s+/).find(line=>line.toLowerCase().includes(q.a.toLowerCase())):null
+ const task=taskPlus(q.a,q.e+(clue?' Đối chiếu “'+clue+'”':''),q.o)
+ currentPlus.correct=v=>{
+  const ok=q.write?patternText(v)===patternText(q.a):correct(q,v)
+  if(!ok&&q.words){
+   const chosen=q.words.find(x=>[x.en,x.vi,x.example].includes(v))
+   if(chosen)currentPlus.explanation+=' Phương án bạn chọn dùng “'+chosen.en+'” với nghĩa “'+chosen.vi+'”.'
+   else if(q.write){
+    const actual=patternText(v).split(' '),expected=patternText(q.a).split(' ')
+    const i=expected.findIndex((word,j)=>word!==actual[j])
+    currentPlus.explanation+=i<0?' Kiểm tra phần thừa ở cuối câu.':' So với đáp án mẫu, vị trí khác đầu tiên là từ thứ '+(i+1)+'. Cần “'+expected[i]+'”'+(actual[i]?' thay cho “'+actual[i]+'”.':'.')
+   }
+  }
+  return ok
+ }
  currentPlus.log=ok=>{
   const run=scoreRun
   if(ok)run.hits++
@@ -389,7 +537,7 @@ function scoreQuestion(){
   }
   el('resultPlus').innerHTML+=btn(last?'Xem kết quả':'Câu tiếp theo','nextScoreQuestion()')
  }
- return `<small>Câu ${pos+1} / ${section.questions.length}</small>${text}<p lang="en">${safe(q.p)}</p>${task}`
+ return `<small>Câu ${pos+1} / ${section.questions.length}</small>${section.note?`<article style="white-space:pre-line">${safe(section.note)}</article>`: ''}${text}<p lang="en">${safe(q.p)}</p>${task}`
 }
 function nextScoreQuestion(){
  const run=scoreRun,root=el('bandTask')
@@ -397,9 +545,9 @@ function nextScoreQuestion(){
  const {n,m,section,hits,errors}=run
  if(++run.pos<section.questions.length)root.innerHTML=scoreQuestion()
  else root.innerHTML=`<h3>Đúng ${hits}/${section.questions.length} câu</h3>
- ${m===2?'<details><summary>Lời bài nghe</summary><p>'+safe(section.text)+'</p></details>':''}
+ ${m%3===2?'<details><summary>Lời bài nghe</summary><p>'+safe(section.text)+'</p></details>':''}
  ${errors.map(q=>`<p>${safe(q.p)}<br><b>${safe(q.a)}</b> · ${safe(q.e)}</p>`).join('')}`+
- actions([['Làm lại',`lab('scores',${n},${m})`],[m<3?'Phần tiếp theo':'Xem tiến độ',`lab('scores',${n},${m===3?0:m+1})`]])
+ actions([['Làm lại',`lab('scores',${n},${m})`],[m<30?(m%3?'Phần tiếp theo':'Bộ tiếp theo'):'Xem tiến độ',`lab('scores',${n},${m===30?0:m+1})`]])
  root.scrollIntoView({block:'start'})
 }
 function selectPlus(id,values,val){
@@ -416,7 +564,10 @@ function plan(n){
  const level=['Mới bắt đầu','Đã có nền','Nâng cao'].indexOf(a.level)
  const unit=Math.min(41,Math.floor(stage*42)+Math.max(0,level)*7)
  const tasks=[['Ôn '+picTopics[topic].title,'beginCards('+(45+topic)+')'],[zeroLabel(unit),'zeroOpen('+unit+')']]
- if(band)tasks.push([band.name+' · '+band.sections[(day-1)%3].name,`lab('scores',${idx-2},${(day-1)%3+1})`])
+ if(band){
+  const part=(day-1)%band.sections.length
+  tasks.push([band.name+' · Bộ '+(1+Math.floor(part/3))+' · '+band.sections[part].name,`lab('scores',${idx-2},${part+1})`])
+ }
  if(c&&(level>0||stage>=.34)){
   const forms=tests.map((_,i)=>i).filter(i=>isToe(i)===(c===1))
   const j=band.route[(day-1)%7],t=forms[(Math.floor((day-1)/7)+(j>=4&&c===2?2:0))%10]
