@@ -58,7 +58,7 @@ Chạy `node test.cjs` và `node ai-test.cjs`. Để kiểm tra trên giao diệ
 ## Luyện theo mốc điểm
 
 - [Học online](https://dukk2763.github.io/english_learning/) · [TOEIC](https://dukk2763.github.io/english_learning/#/hoc/scores/0/0) · [IELTS](https://dukk2763.github.io/english_learning/#/hoc/scores/7/0).
-- 7 mục tiêu TOEIC từ 350 đến 900+ và 9 mục tiêu IELTS từ 4.0 đến 8.0. Mỗi mục tiêu có 4 câu ngữ pháp, 3 câu nghe bằng giọng đọc trên thiết bị và 3 câu đọc. Mức độ gợi ý phục vụ tự học. Kết quả không phải điểm thi quy đổi.
+- 7 mục tiêu TOEIC từ 350 đến 900+ và 9 mục tiêu IELTS từ 4.0 đến 8.0. Mỗi mục tiêu có 10 bộ gồm tổng cộng 40 câu ngữ pháp và cấu trúc, 30 câu nghe bằng giọng đọc trên thiết bị và 30 câu đọc. Bộ 2–10 khai thác ví dụ song ngữ và văn bản từ kho bài học và đề thi. Mức độ gợi ý phục vụ tự học. Kết quả không phải điểm thi quy đổi.
 - Mục Luyện thêm dẫn vào kho đề hiện có. Với IELTS, các nút Viết và Nói mở bài tự luyện theo kỹ năng. Điểm tốt nhất từng phần được lưu trên trình duyệt.
 - Chạy kiểm thử bằng `python -X utf8 scores-test.py` khi máy chủ cục bộ đang chạy.
 

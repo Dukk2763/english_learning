@@ -15,21 +15,24 @@ with sync_playwright() as pw:
       for(const [n,band] of scoreBands.entries()){
         lab('scores',n)
         if(!main.innerText.includes(band.name))throw Error(band.name)
+        if(band.sections.length!==30)throw Error('sets')
         for(const [j,section] of band.sections.entries()){
           lab('scores',n,j+1)
-          if(section.questions.length!==(j?3:4))throw Error(section.name)
+          if(section.questions.length!==(j%3?3:4))throw Error(section.name)
           for(const q of section.questions){
-            if(currentPlus.target!==q.a||!q.e||prompts.has(q.p))throw Error(q.p)
+            if(currentPlus.target!==q.a||!q.e||prompts.has((q.audio||section.text||"")+q.p))throw Error(q.p)
             if(q.o.length&&(!currentPlus.options.includes(q.a)||new Set(q.o).size!==q.o.length))throw Error(q.a)
-            if(!q.o.length&&q.a!=="2020"&&!section.text.toLowerCase().includes(q.a.toLowerCase()))throw Error(q.a)
-            prompts.add(q.p)
+            if(j<3&&!q.o.length&&q.a!=="2020"&&!section.text.toLowerCase().includes(q.a.toLowerCase()))throw Error(q.a)
+            prompts.add((q.audio||section.text||"")+q.p)
             checkPlus(q.a)
+            if(!currentPlus.done||!document.querySelector('#resultPlus .good'))throw Error(q.p)
             if(document.documentElement.scrollWidth>innerWidth)throw Error(q.p)
             nextScoreQuestion()
           }
           if(learning.bandBest[band.name][j+1]!==section.questions.length)throw Error('grading')
         }
       }
+      if(prompts.size!==1600)throw Error('count')
       lab('scores',15,1)
       for(let i=0;i<4;i++){checkPlus('wrong');nextScoreQuestion()}
       if(scoreRun.hits||learning.bandBest['IELTS 8.0'][1]!==4)throw Error('best')
