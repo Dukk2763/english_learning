@@ -90,7 +90,7 @@ function accentMenu(){
 }
 function speakScene(lines){
  if(!window.speechSynthesis)return alert('Cần trình duyệt hỗ trợ đọc văn bản.')
- speechSynthesis.cancel()
+ stopPlayback()
  const locale=el('voiceRegion').value
  const voices=speechSynthesis.getVoices().filter(v=>v.lang.replace('_','-').toLowerCase()===locale.toLowerCase())
  el('regionNote').textContent=voices.length?voices.slice(0,2).map(v=>v.name).join(' · '):'Không tìm thấy giọng '+locale+' trên máy. Trình duyệt sẽ chọn giọng thay thế.'

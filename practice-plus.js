@@ -1256,6 +1256,7 @@ function showPartStep(){
  root.scrollIntoView({block:'start'})
 }
 function nextPart(){
+ stopPlayback()
  const r=partRun
  if(++r.pos<r.qs.length)return showPartStep()
  const root=el('partBody')

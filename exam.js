@@ -89,11 +89,18 @@ function setAnswer(k,v){
  if(Date.now()>=session.end)return tick()
  session.answers[session.si][k]=v;saveAttempt()
  if(el('wc'+k))el('wc'+k).textContent=wordCount(v)+' từ'
- updateMap()
+ if(el('map')){
+  el('map').children[k]?.classList.toggle('filled',!!v.trim())
+  el('count').textContent=Object.values(session.answers[session.si]).filter(t=>t.trim()).length+'/'+current().n
+ }
 }
 function jump(j,k){
  if(j!==session.bi){session.bi=j;saveAttempt();paper()}
- if(k!=null)el('q'+k)?.scrollIntoView({block:'center'})
+ if(k!=null){
+  const sheet=el('map')?.closest('details')
+  if(sheet)sheet.open=false
+  el('q'+k)?.scrollIntoView({block:'center'})
+ }
 }
 function flag(k){
  let key=session.si+'-'+k;session.flags[key]=!session.flags[key];saveAttempt();el('flag'+k).textContent=session.flags[key]?'★ Đã đánh dấu':'☆ Đánh dấu';updateMap()
@@ -114,6 +121,7 @@ function stimulus(b,si){
  return b.body?'<article>'+escapeText(b.body)+'</article>':''
 }
 function playNext(player){
+ clearTimeout(autoTimer)
  if(!el('auto')?.checked)return
  autoTimer=setTimeout(()=>{
  if(!el('auto')?.checked||!player.ended||session.bi+1>=current().blocks.length)return
@@ -128,10 +136,10 @@ function paper(){
  <small id="saving">${storageFailed?'Không lưu được trên máy':tests[examId].name+' · Đồng hồ vẫn chạy khi rời trang'}</small>
  ${si!==3?'<details class="panel"><summary>Phiếu trả lời · <span id="count"></span></summary><div id="map"></div></details>':'<h3 id="phase"></h3>'}
  <div class="${(b.body||b.audio)&&si!==2?'split':''}"><div class="reading">${stimulus(b,si)}
- ${b.audio?`<div class="panel"><audio controls id="listen" preload="metadata" src="audio/${b.scene?'photo-':''}${b.recording||examId+'-'+j}.mp3" onended="playNext(this)"></audio>${j<s.blocks.length-1?`<label><input id="auto" type="checkbox" ${session.auto?'checked':''} onchange="session.auto=this.checked;saveAttempt()"> Tự chuyển nhóm sau ${!isToe(examId)?30:j<31?5:16} giây</label>`:''}</div>`:''}</div>
+ ${b.audio?`<div class="panel"><audio controls id="listen" preload="metadata" src="audio/${b.scene?'photo-':''}${b.recording||examId+'-'+j}.mp3" onplay="clearTimeout(autoTimer)" onended="playNext(this)"></audio>${j<s.blocks.length-1?`<label><input id="auto" type="checkbox" ${session.auto?'checked':''} onchange="clearTimeout(autoTimer);session.auto=this.checked;saveAttempt()"> Tự chuyển nhóm sau ${!isToe(examId)?30:j<31?5:16} giây</label>`:''}</div>`:''}</div>
  <div class="answers">${b.qs.map((q,n)=>{
  const k=b.start+n,v=a[k]||''
- return `<section class="panel" id="q${k}"><div class="row"><b>${si<2?(ok?'✓ Đúng · ':'✗ Sai · '):''}${si<2?'Câu '+qNumber(k):si===2?'Task '+(k+1)+' · ít nhất '+q.min+' từ':'Speaking · Part '+(k+1)}</b>${si<2?`<button class="link" id="flag${k}" onclick="flag(${k})">${session.flags[si+'-'+k]?'★ Đã đánh dấu':'☆ Đánh dấu'}</button>`:''}</div>
+ return `<section class="panel" id="q${k}"><div class="row"><b>${si<2?'Câu '+qNumber(k):si===2?'Task '+(k+1)+' · ít nhất '+q.min+' từ':'Speaking · Part '+(k+1)}</b>${si<2?`<button class="link" id="flag${k}" onclick="flag(${k})">${session.flags[si+'-'+k]?'★ Đã đánh dấu':'☆ Đánh dấu'}</button>`:''}</div>
  <p lang="en">${q.p}</p>${si===3?voiceControls():''}${si>=2?`<textarea rows="${si===2?15:5}" aria-label="Bài làm" placeholder="${si===2?'Write your answer here…':'Ghi chú riêng…'}" oninput="setAnswer(${k},this.value)" spellcheck="false">${escapeText(v)}</textarea><small id="wc${k}">${wordCount(v)} từ</small>`:q.o.length?q.o.map((opt,x)=>`<label class="choice"><input type="radio" name="r${k}" ${v===opt?'checked':''} onchange="setAnswer(${k},current().blocks[session.bi].qs[${n}].o[${x}])"> ${letters[x]}. ${b.hidden?'':opt}</label>`).join(''):`<input aria-label="Câu ${k+1}" autocomplete="off" spellcheck="false" value="${escapeText(v)}" oninput="setAnswer(${k},this.value)">`}</section>`
  }).join('')}</div></div>
  ${si===3?'':`<div class="row">${j?link('Quay lại','jump('+(j-1)+')'):'<span></span>'}<small>Nhóm ${j+1}/${s.blocks.length}</small>${j+1<s.blocks.length?btn('Tiếp theo','jump('+(j+1)+')'):btn('Nộp '+s.name,'finishSection()')}</div>`}`)

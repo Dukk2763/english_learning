@@ -7,7 +7,7 @@ with sync_playwright() as pw:
  errors=[]
  p.on("pageerror",lambda e:errors.append(str(e)))
  p.set_default_timeout(4000)
- p.goto("http://localhost:4388/")
+ p.goto(sys.argv[1] if len(sys.argv)>1 else "http://localhost:4388/")
  ev=p.evaluate
  for width,height in [(320,640),(375,812),(390,844),(430,932),(740,360),(768,1024),(844,390),(1280,800)]:
   p.set_viewport_size(dict(width=width,height=height))

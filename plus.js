@@ -1014,6 +1014,7 @@ function repeatScoreErrors(){
 function nextScoreQuestion(){
  const run=scoreRun,root=el('bandTask')
  if(!run||!root||!currentPlus.done||run.pos>=run.section.questions.length)return
+ stopPlayback()
  const {n,m,section,hits,errors}=run
  if(++run.pos<section.questions.length)root.innerHTML=scoreQuestion()
  else root.innerHTML=`<h3>Đúng ${hits}/${section.questions.length} câu</h3>${resultMarks(section.questions,errors)}
@@ -1092,6 +1093,7 @@ function plan(n){
  const a=learning.plan||{target:targets[placed>=6?1:0],minutes:20,length:30,start:dayKey(),level:placed>=12?'Nâng cao':placed>=6?'Đã có nền':'Mới bắt đầu'}
  const idx=Math.max(0,targets.indexOf(a.target)),band=scoreBands[idx-2],c=!band?0:band.toe?1:2
  const day=Math.min(+a.length,n||Math.max(1,1+Math.round((Date.parse(dayKey())-Date.parse(a.start))/86400000)))
+ const completed=Object.values(a.checked||{}).filter(Boolean).length
  const stage=(day-1)/a.length
  const focus=stage<.34?'Xây nền':stage<.75?'Luyện theo kỹ năng':'Đánh giá và ôn lỗi'
  const topic=picTopics.map((_,i)=>i).filter(t=>picIn(t,[4,2,3][c]))[(day-1+idx*7)%100]
@@ -1127,13 +1129,17 @@ function plan(n){
  <section class="panel"><div class="filters">${[['goalPlus',targets,a.target],['levelPlus',['Mới bắt đầu','Đã có nền','Nâng cao'],a.level],['minutesPlus',[10,20,40,60],a.minutes],['lengthPlus',[30,60,90],a.length]].map(([id,v,x],j)=>'<label>'+['Mục tiêu','Trình độ','Phút/ngày','Số ngày'][j]+' '+selectPlus(id,v,x)+'</label>').join('')}</div>
  ${btn('Bắt đầu từ hôm nay','startPlan()')}<small>Điểm đích là mục tiêu cá nhân. Đề thi thử cần buổi riêng.</small></section>
  <details><summary>Lịch học · ${Object.keys(a.checked||{}).length} ngày đã hoàn thành</summary>
- ${actions(Array.from({length:+a.length},(_,i)=>[(a.checked?.[i+1]?'✓ ':'')+(i+1),`lab('plan',${i+1})`]))}</details>
- <h3>Ngày ${day}/${a.length} · ${focus}</h3>${track(4*day/a.length)}
+ ${actions(Array.from({length:+a.length},(_,i)=>[(a.checked?.[i+1]?'✓ ':'')+(i+1),`goPlanDay(${i+1})`]))}</details>
+ <h3 id="dayTitle">Ngày ${day}/${a.length} · ${focus}</h3><small>Đã hoàn thành ${completed}/${a.length} ngày${a.checked?.[day]?' · ✓ Đã học ngày này':''}</small>${track(4*completed/a.length)}
  ${tailored.note}
  <div id="dailyTasks">${unique.slice(0,limit).map(taskButton).join('')}</div>
  ${alternatives.length?'<details><summary>Luyện thêm · '+alternatives.length+' hoạt động</summary>'+alternatives.map(taskButton).join('')+'</details>':''}
  ${learning.plan?btn(a.checked?.[day]?'Bỏ đánh dấu hoàn thành':'Hoàn thành ngày '+day,`toggleDay(${day})`):''}
- ${actions([['Ngày trước',"lab('plan',"+Math.max(1,day-1)+")"],['Hôm nay',"lab('plan')"],['Ngày sau',"lab('plan',"+(day+1)+")"]])}`
+ ${actions([...(day>1?[['Ngày trước','goPlanDay('+(day-1)+')']]:[]),['Hôm nay','goPlanDay(0)'],...(day<a.length?[['Ngày sau','goPlanDay('+(day+1)+')']]:[])])}`
+}
+function goPlanDay(day){
+ lab('plan',day)
+ el('dayTitle').scrollIntoView({block:'start'})
 }
 function toggleDay(day){
  const checked=learning.plan.checked??={}
@@ -1146,7 +1152,7 @@ function toggleDay(day){
   if(displayedPlanDay?.a===learning.plan&&displayedPlanDay.day===day&&displayedPlanDay.ref)snapshots[day]={...displayedPlanDay.ref}
  }
  saveLearning()
- lab('plan',day)
+ goPlanDay(day)
 }
 function startPlan(){
  const next={target:el('goalPlus').value,level:el('levelPlus').value,minutes:+el('minutesPlus').value,length:+el('lengthPlus').value,start:dayKey()}
@@ -1279,7 +1285,7 @@ function setNight(){document.documentElement.classList.toggle('night');learning.
 function setVoice(){Object.assign(learning,{accent:el('accent').value,speed:+el('speed').value,repeat:+el('repeat').value});saveLearning();loopSpeak('Good morning. How are you today?')}
 function loopSpeak(text,rate=1,accent=learning.accent){
  if(!window.speechSynthesis)return alert('Thiết bị không có giọng đọc.')
- speechSynthesis.cancel()
+ stopPlayback()
  for(let i=0;i<(learning.repeat||1);i++){
   const u=new SpeechSynthesisUtterance(text);u.lang=accent||'en-US';u.rate=(learning.speed||1)*rate;speechSynthesis.speak(u)
  }
