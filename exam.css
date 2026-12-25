@@ -364,3 +364,27 @@ html body main .answerRight{color:var(--right)!important;background:var(--right-
 
 #bookBar{position:sticky;top:0;z-index:4;padding:10px 0;background:var(--paper);border-bottom:1px solid var(--rule);justify-content:space-between}
 #bookBar button{min-height:44px}
+
+html:has(dialog.lookup[open]){overflow:hidden}
+dialog.lookup,#matches{overscroll-behavior:contain}
+#picMore[hidden]{display:none}
+#picMore{min-height:48px;width:100%;justify-content:center}
+#picTotal{display:block;margin:12px 0}
+@media(max-width:900px){
+ .lookup #quick{font-size:16px;min-height:44px}
+ .lookup .dictTitle button,.lookup #clearQuery,.lookup .wordActions button{min-width:44px;min-height:44px}
+ main .filters button,main .link,main summary{min-height:44px}
+ main summary{padding-block:10px}
+}
+
+#planSettings .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+#planSettings label{display:grid;gap:5px;min-width:0}
+#planSettings select{width:100%;min-width:0}
+#planSettings small{display:block;margin-top:10px}
+@media(max-height:450px){
+ .lookup .dictHead,.night .lookup .dictHead{display:flex;align-items:center;gap:10px;padding:8px 12px}
+ .lookup .dictTitle{order:2;margin:0}
+ .lookup .dictTitle h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .lookup .dictSearch{flex:1;min-width:0;margin:0}
+ #matches{padding:10px 14px}
+}

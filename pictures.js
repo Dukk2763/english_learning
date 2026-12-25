@@ -380,25 +380,58 @@ function picMatches(w,s){
  const short=s.replace(/^(qua|trai|con|cai|chiec|mau|a|an|the) /,'')
  return [norm(w.en),norm(w.vi)].some(x=>x.includes(s)||x===short)
 }
-function picHome(filter=-1,query=''){
+function picHome(filter=-1,query='',limit=24,anchor=-1){
  const errors=picErrors().length
  picShell(filter<0?'':'/'+picPaths[filter],'Từ vựng bằng hình ảnh',`<p>Học từng nhóm 10 từ. Nghe từ, đọc ví dụ rồi thử bốn dạng bài tập trong mỗi chủ đề.</p>
  <div class="filters">${['Tất cả',...picLevels,'Mất gốc + Cơ bản'].map((v,j)=>`<button class="${j-1===filter?'active':''}" onclick="picHome(${j-1},el(&quot;picSearch&quot;).value)">${v}</button>`).join('')}<button onclick="picReview()" ${errors?'':'disabled'}>Ôn câu sai · ${errors}</button></div>
  <input id="picSearch" type="search" placeholder="Tìm chủ đề, từ tiếng Anh hoặc nghĩa tiếng Việt…" aria-label="Tìm từ bằng hình" oninput="picSearchFor(this.value,${filter})">
  <section id="picResults"></section>`)
- el('picSearch').value=query;picSearchFor(query,filter)
+ el('picSearch').value=query;picSearchFor(query,filter,limit)
+ if(Number.isInteger(anchor)&&anchor>=0)el('picResults').querySelector('.picGrid').children[anchor]?.scrollIntoView({block:'center'})
 }
-function picSearchFor(query,f){
+let picResultsList=[],picShown=0
+function picSearchFor(query,f,limit=24){
  const s=norm(query)
- const matches=picTopics.flatMap((t,i)=>{
-  if(!picIn(i,f))return []
-  const words=t.words.filter(w=>norm(t.title).includes(s)||picMatches(w,s))
-  if(!words.length)return []
-  if(s&&!norm(t.title).includes(s))return words.map(w=>picCard(w,true))
+ picResultsList=[]
+ for(const [i,t] of picTopics.entries()){
+  if(!picIn(i,f))continue
+  const title=norm(t.title)
+  if(!s||title.includes(s))picResultsList.push({topic:i,rank:title===s?1:3})
+  if(!s)continue
+  for(const word of t.words){
+   if(!picMatches(word,s))continue
+   const en=norm(word.en),vi=norm(word.vi)
+   const rank=en===s||vi===s?0:en.startsWith(s)||vi.startsWith(s)?2:4
+   if(!title.includes(s)||rank===0)picResultsList.push({word,rank})
+  }
+ }
+ picResultsList.sort((a,b)=>a.rank-b.rank)
+ picShown=0
+ el('picResults').innerHTML='<small id="picTotal" role="status"></small><div class="picGrid"></div><button class="link" id="picMore" onclick="morePictures()">Xem thêm</button>'
+ morePictures(limit)
+}
+function openPicResult(t,button){
+ const card=button.closest('.picWord,.picTopic')
+ if(online&&card)history.replaceState({...history.state,anchor:Array.from(card.parentElement.children).indexOf(card)},'')
+ picTopic(t)
+}
+function morePictures(limit=24){
+ const next=picResultsList.slice(picShown,picShown+limit)
+ const html=next.map(({word,topic:i})=>{
+  if(word)return picCard(word,true)
+  const t=picTopics[i]
   const score=picModes.filter((_,m)=>picProgress.best[i+'-'+m]>=8).length
-  return [`<button class="card picTopic" onclick="picTopic(${i})"><div style="background:${picTags[i%6]}">${words.slice(0,3).map(w=>picImg(w.id)).join('')}</div><section><small>${picLevels[picLevel(i)]} · Chủ đề ${picNumber(i)}</small><h3>${t.title}</h3><small>${picCount(i)}/10 đã nhớ · ${score}/4 bài đạt</small></section></button>`]
- })
- el('picResults').innerHTML='<div class="picGrid">'+(matches.join('')||'<p>Chưa tìm thấy. Thử từ ngắn hơn hoặc chọn Tất cả.</p>')+'</div>'
+  return `<button class="card picTopic" onclick="openPicResult(${i},this)"><div style="background:${picTags[i%6]}">${t.words.slice(0,3).map(w=>picImg(w.id)).join('')}</div><section><small>${picLevels[picLevel(i)]} · Chủ đề ${picNumber(i)}</small><h3>${t.title}</h3><small>${picCount(i)}/10 đã nhớ · ${score}/4 bài đạt</small></section></button>`
+
+ }).join('')
+ el('picResults').querySelector('.picGrid').insertAdjacentHTML('beforeend',html)
+ picShown+=next.length
+ const count=picResultsList.length
+ el('picTotal').textContent=count?'Đang hiển thị '+picShown+'/'+count+' kết quả':'Chưa tìm thấy. Thử từ ngắn hơn hoặc chọn Tất cả.'
+ const more=el('picMore')
+ more.hidden=picShown>=count
+ more.textContent='Xem thêm '+Math.min(24,count-picShown)+' kết quả'
+ if(online)history.replaceState({picQuery:el('picSearch').value,limit:Math.max(picShown,24)},'')
 }
 const picVowels=[
  ['aɪ','Mở miệng rộng rồi lướt nhanh về âm /ɪ/, như trong eye.'],
@@ -458,7 +491,7 @@ function picCard(w,search=false){
  ${starButton(360+id)} <button class="link" onclick="lookupBox(picWords[${id}].en)">Tra sâu</button>
  <details class="reportCard"><summary>Báo lỗi thẻ</summary><div class="filters"><button onclick="flagPic(${id},0,this)">Ảnh sai nghĩa</button><button onclick="flagPic(${id},1,this)">Bản dịch chưa chuẩn</button></div><small>Lưu trên thiết bị. Xem và xuất trong Cài đặt.</small></details>
  <small>${pictureArt[id].startsWith('data:')?'Sơ đồ minh họa · Lingo':`<a href="https://www.pexels.com/photo/${typeof displayCredits==='undefined'?photoSources[id]:displayCredits[id]}/" target="_blank" rel="noopener">Ảnh gợi ngữ cảnh · Pexels</a>`}</small>
- </div>${search?link(picTopics[t].title,'picTopic('+t+')'):''}</section></section>`
+ </div>${search?link(picTopics[t].title,'openPicResult('+t+',this)'):''}</section></section>`
 }
 function picRemember(id,b){
  if(picProgress.known[id])delete picProgress.known[id];else picProgress.known[id]=true
@@ -551,7 +584,7 @@ function picRepeat(){
  picQuestion()
 }
 function picRoute(key,part){
- if(picPaths.includes(key))return picHome(picPaths.indexOf(key))
+ if(!key||picPaths.includes(key))return picHome(picPaths.indexOf(key),history.state?.picQuery||'',history.state?.limit||24,history.state?.anchor)
  if(key==='on-loi')return picReview()
  const t=Number(key)-1,m=picSkills.indexOf(part)
  if(!Number.isInteger(t)||!picTopics[t])return picHome()

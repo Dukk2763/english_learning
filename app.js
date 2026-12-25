@@ -102,15 +102,16 @@ return `<div class="word">${starButton(wordKeys.get(t.first)+j)}<button onclick=
 }
 function wordList(t){return '<details><summary>Học 8 từ và nghe phát âm</summary>'+t.words.map((_,j)=>word(t,j)).join('')+'</details>'}
 let filter=-1
-function vocabulary(c=-1){
+function vocabulary(c=-1,query=''){
 page=4;filter=c
 render(heading('Kho từ vựng',link('Ôn thẻ','flashHome()'))+picJump()+`<input id="search" type="search" placeholder="Tìm từ, nghĩa hoặc chủ đề…" aria-label="Tra từ" oninput="lookup()"><div class="filters">${['Tất cả',...names].map((n,i)=>`<button onclick="lookup(${i-1})">${n}</button>`).join('')}</div><div id="results"></div>`)
+el('search').value=query
 lookup()
 }
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d').trim()}
 function lookup(c=filter){
 filter=c
-visit('/tu-vung'+(c<0?'':'/'+slugs[c]),'Từ vựng')
+visit('/tu-vung'+(c<0?'':'/'+slugs[c]),'Từ vựng',{query:el('search').value})
 main.querySelectorAll('.filters button').forEach((b,i)=>b.classList.toggle('active',i===c+1))
 const query=norm(document.querySelector('#search').value)
 let n=0,html=''
@@ -145,6 +146,7 @@ function quizPath(choice=null,result=false){
  visit(lessonPath()+(result?'/ket-qua':'/cau/'+(pos+1)),lessons[id].title,{id,page,pos,queue,points,miss,full,choice,result})
 }
 function route(){
+ if(popup.open)popup.close()
  restoring=true
  try{
  const path=routePath().replace(/\/+$/,'')||'/'
@@ -157,7 +159,7 @@ function route(){
  const c=slugs.indexOf(key),i=examSlugs.indexOf(key)
  if(root==='thi-thu'&&i>=0)return part==='ket-qua'?openExam(i,false,group,last):openExam(i,false,part,group)
  if(root==='khoa-hoc'&&c>=0)return course(c)
- if(root==='tu-vung')return vocabulary(c)
+ if(root==='tu-vung')return vocabulary(c,history.state?.query||'')
  if(root==='luyen-tap')return practicePage(Math.max(0,c),types[skills.indexOf(part)]||types[0])
  if(root==='bai-hoc'&&lessons[Number(key)-1]){
   id=Number(key)-1
