@@ -109,7 +109,7 @@ function placement(){
  return
  }
  const q=diagnostic[n]
- panelPage('/dau-vao','Kiểm tra đầu vào',`<p>15 câu từ cơ bản đến nâng cao. Hoàn thành để nhận gợi ý bài học.</p>${track(n*4/15)}<small>Câu ${n+1}/15</small><h3>${q.p}</h3>${q.o.map((o,i)=>`<button class="item" onclick="placeAnswer(${n},${i})">${letters[i]}. ${o}</button>`).join('')}`)
+ panelPage('/dau-vao','Kiểm tra đầu vào',`<p>15 câu từ cơ bản đến nâng cao. Hoàn thành để nhận gợi ý bài học.</p>${track(n*4/15)}<small>Câu ${n+1}/15</small><h3>${q.p}</h3>${q.o.map((o,i)=>`<button class="item placementOption" onclick="placeAnswer(${n},${i})">${letters[i]}. ${o}</button>`).join('')}`)
 }
 function placeAnswer(n,i){
  if(learning.placement.length!==n)return
