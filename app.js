@@ -2,7 +2,24 @@ const main=document.querySelector('main'),nav=document.querySelector('nav'),name
 const arrow='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12H20M13 5L20 12 13 19"/></svg>'
 let scores={},page=0,id,pos,points,queue,miss,locked
 try{scores=JSON.parse(localStorage.lingoV1||'{}')}catch{}
+const menuToggle=document.getElementById('mobileMenu')
+function setMobileMenu(open){
+ menuToggle.setAttribute('aria-expanded',String(open))
+ menuToggle.setAttribute('aria-label',open?'Đóng menu':'Mở menu')
+ menuToggle.querySelector('path').setAttribute('d',open?'M5 5L19 19M19 5L5 19':'M3 6h18M3 12h18M3 18h18')
+}
+menuToggle.addEventListener('click',()=>setMobileMenu(menuToggle.getAttribute('aria-expanded')!=='true'))
+document.addEventListener('click',event=>{
+ if(menuToggle.getAttribute('aria-expanded')==='true'&&!menuToggle.contains(event.target)&&!nav.contains(event.target))setMobileMenu(false)
+})
+document.addEventListener('keydown',event=>{
+ if(event.key==='Escape'&&menuToggle.getAttribute('aria-expanded')==='true'){
+  setMobileMenu(false)
+  menuToggle.focus()
+ }
+})
 function render(html){
+setMobileMenu(false)
 stopZero()
 releaseVoice()
 haltExam()

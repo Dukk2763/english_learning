@@ -1239,11 +1239,12 @@ function patternPage(n,m){
  const pos=lessons.indexOf(topic)
  const group=x=>x.i<60?'Nền tảng':x.title
  const groups=[...new Set(lessons.map(group))]
- const header=tabs(names,course,j=>j*20)+`<div class="patternNav">
+ const header=`<div class="patternCourse">${tabs(names,course,j=>j*20)}</div><div class="patternNav">
  <select aria-label="Chọn chủ đề" onchange="lab('patterns',+this.value)">${groups.map(g=>`<option value="${lessons.find(x=>group(x)===g).i}" ${group(topic)===g?'selected':''}>${safe(g)}</option>`).join('')}</select>
  <select aria-label="Chọn bài" onchange="lab('patterns',+this.value)">${lessons.map((x,j)=>group(x)===group(topic)?`<option value="${x.i}" ${x===topic?'selected':''}>${j+1}. ${safe(x.i<60?x.title:x.en.replace('~','___'))} · ${best(x.i)}/8</option>`:'').join('')}</select>
  <button onclick="lab('patterns',${lessons[(pos+1)%lessons.length].i})">Bài sau →</button></div>`
- const nav=tabs(patternModes,mode,j=>i+','+j)
+ const nav=`<div class="patternModes">${tabs(patternModes,mode,j=>i+','+j)}
+ <select aria-label="Chế độ luyện tập" onchange="lab('patterns',${i},+this.value)">${patternModes.map((label,j)=>`<option value="${j}" ${j===mode?'selected':''}>${label}</option>`).join('')}</select></div>`
  if(mode){
   patternRun={topic,mode,queue:mix([...words]),types:mix([0,1,2,3,0,1,2,3]),index:0,correct:0,missed:[],locked:false}
   return header+nav+'<section id="patternQuiz" class="panel">'+patternQuestion()+'</section>'
