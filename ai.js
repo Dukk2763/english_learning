@@ -9,6 +9,7 @@ const aiSetup=`<details class="panel"><summary>Thiết lập AI trên máy</summ
 <p><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Tạo khóa Gemini API ↗</a> · <a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener">Xem chi phí ↗</a></p>
 <button class="link" onclick="checkAI()">Kiểm tra kết nối với máy chủ Lingo</button></details>`
 function aiNotice(){
+ if(staticSite)return '<p>Bản GitHub Pages hỗ trợ tự luyện. Chấm AI cần máy chủ Lingo.</p>'
  return `<aside class="panel"><b id="aiState">Gemini 3.1 Flash-Lite · Kiểm tra cấu hình trước khi chấm</b><p>Khi bấm “Gửi chấm”, đề và bài viết hoặc bản ghi sẽ được gửi tới Google Gemini qua máy chủ Lingo. Dùng dự án Free Tier chưa bật thanh toán để tránh chi phí. Google có thể dùng dữ liệu miễn phí để cải thiện sản phẩm. Tránh gửi thông tin riêng tư. Điểm AI chỉ dùng để luyện tập.</p>${aiSetup}</aside>`
 }
 async function checkAI(){
@@ -21,6 +22,7 @@ async function checkAI(){
  }catch{node.textContent='Hãy mở web bằng http://localhost:4388 để chấm AI.'}
 }
 function aiAction(kind,k=0,source='studio',test=2){
+ if(staticSite)return ''
  const name=kind==='writing'?'Writing Task '+(k+1):kind==='speaking'?'Speaking Part '+(k+1):'phát âm'
  return `<button class="primary" data-test="${test}" onclick="sendGrade(this,'${kind}',${k},'${source}')">Gửi chấm ${name}</button><div class="aiOutput" role="status"></div>`
 }
@@ -34,7 +36,7 @@ function studio(kind='writing',test=2,k=0){
  const si=kind==='writing'?2:3
  const b=tests[test].sections[si].blocks[k],q=b.qs[0]
  visit('/cham-ai/'+kind+'/'+(test-1)+'/'+(k+1),'Chấm AI · IELTS')
- render('<div class="quiz">'+heading('Chấm bài với AI')+`<div class="filters">${['writing','speaking','pronunciation'].map((v,i)=>`<button class="${kind===v?'active':''}" onclick="studio('${v}',${test})">${['IELTS Writing','IELTS Speaking','Phát âm'][i]}</button>`).join('')}</div>
+ render('<div class="quiz">'+heading(staticSite?'Luyện viết và nói':'Chấm bài với AI')+`<div class="filters">${['writing','speaking','pronunciation'].map((v,i)=>`<button class="${kind===v?'active':''}" onclick="studio('${v}',${test})">${['IELTS Writing','IELTS Speaking','Phát âm'][i]}</button>`).join('')}</div>
  <div class="filters">${tests.map((_,i)=>i).filter(i=>!isToe(i)).map((i,n)=>`<button class="${i===test?'active':''}" onclick="studio('${kind}',${i},0)">Đề ${n+1}</button>`).join('')}${tests[test].sections[si].blocks.map((_,j)=>`<button class="${j===k?'active':''}" onclick="studio('${kind}',${test},${j})">${si===2?'Task':'Part'} ${j+1}</button>`).join('')}</div>
  <section class="panel"><h3>${si===2?'Writing Task':'Speaking Part'} ${k+1}</h3><p lang="en">${q.p}</p>${stimulus(b,si)}
  ${si===2?`<textarea rows="10" maxlength="16000" lang="en" spellcheck="false" id="essay" placeholder="Type or paste your answer here…" oninput="saveDraft(this,${test},${k})"></textarea><small id="essayCount"></small>`:voiceControls()}

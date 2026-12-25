@@ -168,6 +168,7 @@ function applyArt(){
  for(const id of [2540,2541,2542,2546,2547,2548,2549,...Array.from({length:20},(_,i)=>2800+i)])pictureArt[id]=chartImage(id)
 }
 function voiceChat(i){
+ if(staticSite)return '<p>Hội thoại AI cần máy chủ Lingo. Bạn có thể luyện hội thoại mẫu trên trang này.</p>'+link('Hội thoại mẫu',"lab('dialog')")
  i%=contexts.length
  return `<section class="panel"><h3>${safe(contexts[i][0])}</h3>
  <p>Đóng vai khách muốn ${safe(contexts[i][2])}. Bạn có thể nói hoặc nhập câu. Chỉ khi bấm gửi, tin nhắn của buổi này hoặc âm thanh đã ghi mới được gửi đến Google Gemini.</p>
@@ -205,12 +206,14 @@ async function chatTurn(i,voice){
 
 
 async function schoolAPI(action,extra={},user=account){
+ if(staticSite)throw Error('Tính năng này cần máy chủ Lingo.')
  const res=await fetch('/api/progress',{method:'POST',headers:{'Content-Type':'application/json',Authorization:user?.token||''},body:JSON.stringify({action,...extra})})
  const r=await res.json()
  if(!res.ok)throw Error(r.error||({401:'Phiên đã hết. Hãy đăng nhập lại.',409:'Đã có phiên bản khác. Chọn bản muốn giữ trong Cài đặt.'})[res.status]||'Không hoàn thành được yêu cầu.')
  return r
 }
 function socialPage(){
+ if(staticSite)return '<p>Thử thách nhóm cần máy chủ Lingo.</p>'
  const n=learning.days[dayKey()]||0
  const mission=[['Học 5 lượt',n,5,'flashHome()'],['Luyện một câu',learning.practiceDate===dayKey()?1:0,1,"lab('sentences')"],['Thử thách cùng bạn',learning.roundDate===dayKey()?1:0,1,"el('rooms').scrollIntoView()"]]
  if(account)queueMicrotask(()=>roomList())
@@ -264,7 +267,7 @@ async function loadMaterials(){
  try{
   const cache=localStorage.getItem('lingoMaterials')
   if(cache)setMaterials(JSON.parse(cache))
-  if(!online)return
+  if(!online||staticSite)return
   const {edits}=await schoolAPI('materials')
   const next=JSON.stringify(edits)
   if(next===cache)return

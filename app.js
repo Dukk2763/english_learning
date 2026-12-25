@@ -124,11 +124,13 @@ const examSlugs=['toeic-1','toeic-2','ielts-1','ielts-2']
 const examPath=()=>'/thi-thu/'+examSlugs[examId]
 const lessonPath=()=>'/bai-hoc/'+(id+1)
 const online=typeof location!=='undefined' && /^https?:$/.test(location.protocol)
+const staticSite=online&&document.documentElement.hasAttribute('data-static')
+const routePath=()=>staticSite?location.hash.slice(1)||'/':location.pathname
 let restoring=false
 function visit(path,title,state={}){
  if(!online)return
  document.title=title+' · Lingo'
- history[restoring||location.pathname===path?'replaceState':'pushState'](state,'',path)
+ history[restoring||routePath()===path?'replaceState':'pushState'](state,'',staticSite?'#'+path:path)
 }
 function quizPath(choice=null,result=false){
  visit(lessonPath()+(result?'/ket-qua':'/cau/'+(pos+1)),lessons[id].title,{id,page,pos,queue,points,miss,full,choice,result})
@@ -136,7 +138,7 @@ function quizPath(choice=null,result=false){
 function route(){
  restoring=true
  try{
- const path=location.pathname.replace(/\/+$/,'')||'/'
+ const path=routePath().replace(/\/+$/,'')||'/'
  const [,root,key,part,group,last]=path.split('/')
  if(root==='hoc')return lab(key,part,group)
  if(root==='tu-vung-tranh')return picRoute(key,part)

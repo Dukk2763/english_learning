@@ -34,7 +34,7 @@ function checkPlus(value){
  if(a.done)return
  const clean=s=>String(s).toLowerCase().replaceAll('’',"'").replace(/[.,!?“”"]/g,'').trim().replace(/\s+/g,' ')
  const ok=a.correct?a.correct(value):clean(value)===clean(a.target)
- if(location.pathname.includes('/sentences'))learning.practiceDate=dayKey()
+ if(routePath().includes('/sentences'))learning.practiceDate=dayKey()
  a.done=true;saveLearning(true)
  el('answerPlus').hidden=true
  el('resultPlus').innerHTML=`<section class="panel ${ok?'good':a.manual?'':'bad'}"><b>${ok?'Chính xác':a.manual?'Bản dịch tham khảo':'Cần xem lại'}</b><p>Bạn viết · ${safe(value)}</p><p>${safe(a.target)}</p>${safe(a.explanation)}</section>`

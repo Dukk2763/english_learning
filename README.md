@@ -54,3 +54,15 @@ Chạy `node test.cjs` và `node ai-test.cjs`. Để kiểm tra trên giao diệ
 - [/hoc/admin](http://localhost:4388/hoc/admin) chỉ dành cho quản trị viên. Đăng ký trước, chủ máy chủ chạy `node community.cjs ten_tai_khoan` tại thư mục dự án với đúng LINGO_DB, sau đó đăng nhập lại. Có thể đối chiếu ví dụ, thay nghĩa và chọn ảnh có sẵn, khôi phục thẻ gốc, khóa và mở khóa học viên. Bản chỉnh sửa được lưu vào SQLite. Tải lại khi có kết nối để nhận dữ liệu mới.
 - [Mốc chấm IELTS](https://ielts.org/take-a-test/your-results/ielts-scoring-in-detail) và [hướng dẫn TOEIC L&R](https://www.jp.ets.org/pdfs/toeic/toeic-listening-reading-test-examinee-handbook.pdf). Không suy ra điểm chuẩn hóa cho đề chưa được hiệu chuẩn.
 - Kiểm tra tích hợp bằng `python -X utf8 workshop-test.py` trên cơ sở dữ liệu tạm và Chrome. Lệnh này mô phỏng micro và phản hồi AI.
+
+## Luyện theo mốc điểm
+
+- [Học online](https://dukk2763.github.io/english_learning/) · [TOEIC](https://dukk2763.github.io/english_learning/#/hoc/scores/0/0) · [IELTS](https://dukk2763.github.io/english_learning/#/hoc/scores/7/0).
+- 7 mục tiêu TOEIC từ 350 đến 900+ và 9 mục tiêu IELTS từ 4.0 đến 8.0. Mỗi mục tiêu có 4 câu ngữ pháp, 3 câu nghe bằng giọng đọc trên thiết bị và 3 câu đọc. Mức độ gợi ý phục vụ tự học. Kết quả không phải điểm thi quy đổi.
+- Mục Luyện thêm dẫn vào kho đề hiện có. Với IELTS, các nút Viết và Nói mở bài tự luyện theo kỹ năng. Điểm tốt nhất từng phần được lưu trên trình duyệt.
+- Chạy kiểm thử bằng `python -X utf8 scores-test.py` khi máy chủ cục bộ đang chạy.
+
+## GitHub Pages
+
+Trang công khai dùng nhánh gh-pages với đường dẫn dạng #/hoc. Không có máy chủ Node.js trên Pages, do đó tài khoản, đồng bộ, nhóm và chấm AI chỉ dùng trên bản có máy chủ. Dữ liệu học trên localhost và trang công khai được lưu riêng.
+Để cập nhật từ dev đã commit, tạo worktree bằng `git worktree add .test-tools/pages/english_learning gh-pages` nếu chưa có. Nếu media thay đổi, đồng bộ bằng `git -C .test-tools/pages/english_learning restore --source=dev --staged --worktree -- audio photos`. Chạy `python -X utf8 build-pages.py`, kiểm tra các tệp thay đổi trong worktree rồi commit và đẩy nhánh gh-pages. Chỉ đưa tệp công khai vào worktree này.
