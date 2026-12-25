@@ -65,6 +65,8 @@ function submitCheck(){
  let score=0
  state.items.forEach((q,i)=>{
   const ok=q.options[choices[i]?.value]===q.answer
+  const index=lessons[q.id].q.findIndex(row=>row[0]===q.p&&row[1].split('/')[0]===q.answer)
+  if(index>=0)recordError(q.id+'-'+index,ok)
   if(ok)score++
   else state.miss.push(q)
   document.querySelectorAll('input[name=check'+i+']').forEach((input,k)=>{
@@ -353,6 +355,7 @@ function restoreProgress(data){
   for(const k of Object.keys(obj))delete obj[k]
   Object.assign(obj,defaults[i],parsed[i])
  })
+ migrateErrors()
  document.documentElement.classList.toggle('night',!!learning.night)
  themeState()
 }

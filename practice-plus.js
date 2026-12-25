@@ -34,7 +34,8 @@ function checkPlus(value){
  if(a.done)return
  const clean=s=>String(s).toLowerCase().replaceAll('’',"'").replace(/[.,!?“”"]/g,'').trim().replace(/\s+/g,' ')
  const ok=a.correct?a.correct(value):clean(value)===clean(a.target)
- if(routePath().includes('/sentences'))learning.practiceDate=dayKey()
+ if(currentPlus.errorKey?.startsWith('sentences:'))learning.practiceDate=dayKey()
+ if(!a.manual)recordError(a.errorKey,ok)
  a.done=true;saveLearning(true)
  el('answerPlus').hidden=true
  el('resultPlus').innerHTML=`<section class="panel ${ok?'good':a.manual?'':'bad'}"><b>${ok?'Chính xác':a.manual?'Bản dịch tham khảo':'Cần xem lại'}</b><p>Bạn viết · ${safe(value)}</p><p class="${a.manual?'':'answerRight'}">${safe(a.target)}</p>${safe(a.explanation)}</section>`
@@ -54,10 +55,10 @@ function sentencePage(i,m){
 const ipaRows=`iː see sea 0|ɪ sit ship 0|e bed ten 0|æ cat bag 1|ɑː car park 1|ɒ hot dog 2|ɔː door four 2|ʊ book good 2|uː food blue 2|ʌ cup sun 1|ɜː bird nurse 3|ə about ago 3|eɪ day rain 4|aɪ my time 4|ɔɪ boy toy 4|aʊ now house 4|əʊ go home 4|ɪə here near 4|eə hair chair 4|ʊə tour pure 4|p pen park 5|b bed big 5|t tea top 6|d day dog 6|k key cat 7|ɡ go game 7|f fish food 8|v van voice 8|θ thin think 9|ð this those 9|s sun sit 10|z zoo zero 10|ʃ shoe shop 11|ʒ vision measure 11|h hat head 12|tʃ chair cheese 11|dʒ job juice 11|m man moon 5|n no nine 6|ŋ sing ring 7|l leg light 6|r red right 13|j yes yellow 0|w we water 2`.split('|').map(x=>x.split(' '))
 const mouthTips=['Môi hơi giãn, nâng phần trước lưỡi.','Hạ hàm, mở miệng và thả lỏng.','Tròn môi, đưa môi ra trước.','Thả lỏng môi, đặt lưỡi giữa miệng.','Lướt liên tục từ âm đầu sang âm sau trong một nhịp.','Khép hai môi rồi mở ra.','Đầu lưỡi chạm lợi sau răng trên.','Nâng phần sau lưỡi chạm ngạc mềm.','Răng trên chạm nhẹ môi dưới, thổi hơi.','Đưa đầu lưỡi hơi ra giữa hai hàm răng và thổi nhẹ.','Lưỡi gần lợi, cho hơi qua khe hẹp.','Môi hơi chu, lưỡi lùi về sau lợi.','Thở hơi ra nhẹ như hà hơi lên kính.','Nâng đầu lưỡi, không chạm ngạc.']
 const contrasts='sheep ship|sit seat|bed bad|pan pen|cart cat|cot caught|port pot|pull pool|fool full|cup cap|bird bed|balloon moon|late let|rice race|toy tie|town tone|coat caught|ear air|hair here|poor paw|pin bin|bat pat|ten den|day they|coat goat|gold cold|fan van|vine fine|thin tin|then den|sip zip|buzz bus|ship sip|pleasure pressure|heat eat|cheap sheep|jeep cheap|mat gnat|night light|sing sin|light right|road load|yet wet|west vest'.split('|').map(x=>x.split(' '))
-function ipaPage(i){
+function ipaPage(i,variant=0){
  i%=44
  const [sound,a,b,k]=ipaRows[i],pair=contrasts[i]
- const choice=pair[Math.floor(Math.random()*2)]
+ const choice=pair[variant-1]||pair[Math.floor(Math.random()*2)]
  const h=i===20||i===21||i===37?1:[9,13,19,25,14,7,8,9,9,10,11,10,13,8][k]
  const hint=i>=37&&i<40?'Khí thoát qua mũi.':i>=20?([20,22,24,26,28,30,32,34,35].includes(i)?'Không rung dây thanh.':'Có rung dây thanh.'):'Dấu ː chỉ âm dài.'
  const html=`<section class="panel"><h2>/${sound}/ · ${a}, ${b}</h2><svg width="146" height="82" viewBox="0 0 146 82" role="img" aria-label="Sơ đồ độ mở môi"><ellipse cx="73" cy="41" rx="${k==2?26:59}" ry="${+h+8}" fill="#bf6171"/><ellipse cx="73" cy="41" rx="${k==2?17:50}" ry="${h}" fill="#562733"/>
@@ -1099,6 +1100,7 @@ function partQuestion(){
  const task=taskPlus(answer,q.e,b.hidden?q.o.map((_,i)=>letters[i]):q.o)
  const traps=['Đối chiếu người, động tác và vị trí. Đừng chọn chỉ vì nghe đúng tên đồ vật.','Nghe từ hỏi và mục đích. Một câu trả lời gián tiếp vẫn có thể đúng.','Đánh dấu người nói và thông tin được sửa lại.','Phân biệt thông báo hiện tại với việc sắp làm.','Xác định từ loại còn thiếu trước khi dịch.','Đọc câu trước và sau để nhận ra từ nối và đại từ.','Tìm câu chứng minh, kiểm tra ngày giờ và đối tượng.']
  const tip=partRun.placement?'Đọc lại cấu trúc và đối chiếu với lời giải.':isToe(t)?traps[b.part-1]:si===0?'Nghe cả đoạn sửa thông tin, kiểm tra chính tả và số ít hoặc nhiều.':readingType(q)>=4?'Đọc toàn đoạn và loại phương án chỉ lặp từ khóa nhưng sai ý chính.':q.o.length?'False cần bằng chứng trái ngược. Thiếu bằng chứng thì chọn Not Given.':'Chép đúng từ trong bài và kiểm tra giới hạn từ.'
+ currentPlus.errorKey=partRun.placement?'entry:'+diagnostic.indexOf(q):['exam',t,si,j,b.qs.indexOf(q)].join(':')
  currentPlus.correct=v=>b.hidden?v===answer:correct(q,v)
  currentPlus.log=ok=>{
   if(!ok)partRun.miss.push(qs[pos])
@@ -1235,7 +1237,7 @@ function repeatSingle(){
  if(el('typedPlus')){
   el('typedPlus').value=''
   el('typedPlus').focus()
-  if(routePath().includes('/sentences'))box.parentElement.querySelectorAll('.filters button').forEach(b=>b.disabled=false)
+  if(currentPlus.errorKey?.startsWith('sentences:'))box.parentElement.querySelectorAll('.filters button').forEach(b=>b.disabled=false)
  }
 }
 function beginRemediation(items,backAction){

@@ -373,6 +373,7 @@ function zeroCheck(k){
  r.locked=true
  const guess=r.mode==='sort'?r.picked.map(i=>r.options[i]).join(' '):r.options[k]
  const ok=guess===r.answer
+ recordError(r.tab==null?'zero:'+r.i+':'+r.q:['drill',r.tab,r.q,r.sound].join(':'),ok)
  if(!ok)r.miss.push(r.q)
  if(r.tab==null){
   const key=r.i+'-'+r.q

@@ -62,6 +62,7 @@ function finishSection(timeout=false){
  if(!session.end)return
  const s=current(),n=Object.values(session.answers[session.si]).filter(x=>x.trim()).length
  if(!timeout&&!confirm('Nộp '+s.name+'? '+(session.si===3?'Bạn sẽ kết thúc phần nói.':'Đã trả lời '+n+'/'+s.n+'. Không thể sửa sau khi nộp.')))return
+ if(session.si<2){recordExam(examId,session.si,session.answers[session.si]);saveLearning()}
  haltExam();session.end=0;session.si++;session.bi=0
  if(session.si===tests[examId].sections.length){
   session.done=true
