@@ -361,3 +361,6 @@ html body main .answerRight{color:var(--right)!important;background:var(--right-
 
 .resultMarks{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
 .resultMarks span{padding:5px 9px;border-radius:5px;font-size:14px;font-weight:600}
+
+#bookBar{position:sticky;top:0;z-index:4;padding:10px 0;background:var(--paper);border-bottom:1px solid var(--rule);justify-content:space-between}
+#bookBar button{min-height:44px}

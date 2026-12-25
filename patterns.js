@@ -1336,6 +1336,7 @@ function answerPattern(value){
  if(!w)return
  const right=patternText(value)===patternText(run.mode===1?w.en:w.example)
  run.locked=true
+ recordError(['pattern',w.key,run.mode,run.mode===1?run.types[run.index]:0].join(':'),right)
  if(right)run.correct++
  else run.missed.push(w)
  if(!run.retry&&run.index===run.queue.length-1){

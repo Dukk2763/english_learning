@@ -73,16 +73,136 @@ function rateCard(ok){
 function logAnswer(n){
  if(restoring)return
  const key=id+'-'+queue[pos]
- if(n)learning.errors[key]={id,q:queue[pos],times:(learning.errors[key]?.times||0)+1}
- else delete learning.errors[key]
+ recordError(key,n===0)
  saveLearning(true)
 }
-function mistakes(){
- const items=Object.values(learning.errors)
- panelPage('/cau-sai','Sổ câu sai',`<p>${items.length?items.length+' câu cần ôn. Trả lời đúng sẽ tự xóa câu khỏi sổ.':'Chưa có câu sai từ các bài luyện mới. Kết quả thi thử xem riêng trong phòng thi.'}</p>`+items.map(r=>{
- const l=lessons[r.id],p=l.q[r.q][0]
- return `<button class="item" onclick="retryError(${r.id},${r.q})"><b>↻</b><span>${p.startsWith('~')?'Nghe · '+l.title:p}<small>${names[l.course]} · ${l.title} · Sai ${r.times} lần</small></span>${arrow}</button>`
- }).join('')+btn('Luyện thêm','show(5)'))
+// Keep question references only. Rebuild the original prompt and media on demand.
+function recordError(key,ok){
+ if(!key)return
+ if(ok)delete learning.errors[key]
+ else learning.errors[key]={times:(learning.errors[key]?.times||0)+1}
+ const status=el('bookStatus')
+ if(status&&bookKeys[bookIndex]===key){
+  status.textContent=ok?'✓ Đã xóa khỏi sổ':'Câu này vẫn còn trong sổ'
+  queueMicrotask(()=>{
+   if(!status.isConnected)return
+   const next=main.querySelector('button[onclick="advance()"],button[onclick="picNext()"],button[onclick="zeroAdvance()"],button[onclick="nextScoreQuestion()"],button[onclick="nextPattern()"],button[onclick="nextPart()"]')
+   if(next){
+    next.textContent=bookIndex+1<bookKeys.length?'Ôn câu tiếp theo →':'Về sổ câu sai'
+    next.onclick=()=>openError(bookIndex+1)
+   }
+  })
+ }
+}
+function recordExam(t,si,answers){
+ tests[t].sections[si].blocks.forEach((b,j)=>b.qs.forEach((q,k)=>{
+  recordError(['exam',t,si,j,k].join(':'),correct(q,answers[b.start+k]))
+ }))
+}
+function migrateErrors(){
+ if(learning.bookVersion)return
+ for(const key of Object.keys(picProgress.errors))recordError('pic:'+key.replace('-',':'),false)
+ for(const key of Object.keys(zeroProgress.errors))recordError('zero:'+key.replace('-',':'),false)
+ learning.placement.forEach((answer,i)=>{if(diagnostic[i])recordError('entry:'+i,answer===diagnostic[i].a)})
+ tests.forEach((t,i)=>{
+  const attempt=readAttempt(i)
+  if(attempt)for(let si=0;si<2;si++){
+   if((attempt.done||attempt.si>si)&&attempt.answers?.[si])recordExam(i,si,attempt.answers[si])
+  }
+ })
+ learning.bookVersion=1
+ saveLearning()
+}
+let bookKeys=[],bookIndex=0,bookCourse=-1,bookSkill='',bookPage=0
+function describeError(key){
+ const parts=key.split(':')
+ const [i,m,j,k]=parts.slice(1).map(Number)
+ const info=(course,skill,title,prompt='')=>({key,course,skill,title,prompt})
+ const listen='Nghe',read='Đọc hiểu',grammar='Ngữ pháp',words='Từ vựng',write='Viết',sound='Phát âm'
+ switch(parts[0]){
+ case 'exam':{
+  const t=tests[i],b=t.sections[m].blocks[j]
+  return info(isToe(i)?1:2,m?(isToe(i)&&b.part===5?grammar:read):listen,t.name+' · Part '+b.part+' · Câu '+(b.start+k+1+(m&&isToe(i)?100:0)),b.qs[k].p)
+ }
+ case 'entry':return info(Math.floor(i/5),grammar,'Kiểm tra đầu vào · Câu '+(i+1),diagnostic[i].p)
+ case 'pic':return info(Math.max(0,picLevel(picWords[i].t)-1),m%2?listen:words,picTopics[picWords[i].t].title,picModes[m]+' · Thẻ '+(i+1))
+ case 'zero':return info(0,i>=36?read:m<4?listen:m<8?grammar:write,zeroLabel(i),'Câu '+(m+1))
+ case 'drill':return info(0,sound,['Bảng chữ cái','Số đếm','Phân biệt âm'][i],'Mục '+(m+1))
+ case 'pattern':return info(deck[i].topic.course,m===3||(m===1&&j>=2)?listen:m===1?grammar:write,deck[i].topic.title,patternModes[m]+' · Thẻ '+(i+1))
+ case 'band':{
+  const b=scoreBands[i],s=b.sections[m-1]
+  return info(b.toe?1:2,[read,grammar,listen][m%3],b.name+' · Bộ '+Math.ceil(m/3)+' · Câu '+(j+1),s.questions[j].p)
+ }
+ case 'clip':return info(clips[i].l.course,listen,clips[i].l.title,'Chép chính tả · Đoạn '+(clips[i].k+1))
+ case 'ipa':return info(0,sound,'IPA · /'+ipaRows[i][0]+'/','Nghe và phân biệt âm')
+ case 'grammar':return info(0,grammar,'Sửa câu sai',grammarSteps[i][1])
+ case 'sentences':return info(0,m===2?listen:write,'Mẫu câu '+(i+1),m===2?'Chép chính tả':'Xếp câu')
+ case 'dialog':case 'read':return info(0,m||parts[0]==='dialog'?listen:read,(parts[0]==='dialog'?'Hội thoại ':'Bài đọc ')+(i+1),m?'Chép chính tả · Câu '+m:contexts[i%20][0])
+ default:{
+  const [id,q]=key.split('-').map(Number),l=lessons[id],p=l.q[q][0]
+  const audio=l.sound||p.startsWith('~')||/nghe/i.test(l.type)
+  return info(l.course,audio?listen:l.passage||/Reading|Đọc|Part 7/i.test(l.type)?read:/Writing/.test(l.type)?write:l.type==='Giao tiếp'?l.type:l.words||/từ vựng/i.test(l.type)?words:grammar,l.title,audio?'Nghe · Câu '+(q+1):p)
+ }
+ }
+}
+function mistakes(course=-1,skill='',pageNo=0){
+ const rows=[]
+ for(const key of Object.keys(learning.errors)){
+  try{rows.push(describeError(key))}catch{continue}
+ }
+ const byCourse=rows.filter(r=>course<0||course===r.course)
+ const skills=[...new Set(byCourse.map(r=>r.skill))]
+ if(!skills.includes(skill))skill=''
+ const list=byCourse.filter(r=>!skill||skill===r.skill)
+ bookKeys=list.map(r=>r.key)
+ bookCourse=course;bookSkill=skill
+ bookPage=Math.max(0,Math.min(pageNo,Math.ceil(list.length/30)-1))
+ const start=bookPage*30
+ const filter=(label,active,action)=>`<button class="${active?'active':''}" aria-pressed="${active}" onclick="${action}">${safe(label)}</button>`
+ panelPage('/cau-sai','Sổ câu sai',`<p>${rows.length} câu cần ôn · Làm đúng để tự xóa khỏi sổ. Điểm ban đầu được giữ nguyên.</p>
+ <div class="filters">${['Tất cả',...names].map((name,i)=>filter(name+' ('+(i?rows.filter(r=>r.course===i-1).length:rows.length)+')',course===i-1,'mistakes('+(i-1)+')')).join('')}</div>
+ <div class="filters">${['',...skills].map(s=>filter(s?s+' ('+byCourse.filter(r=>r.skill===s).length+')':'Mọi kỹ năng',skill===s,`mistakes(${course},'${s}')`)).join('')}</div>
+ ${list.length?btn('Ôn '+list.length+' câu','openError(0)'):'<p>Không còn câu sai trong nhóm này.</p>'}
+ ${list.slice(start,start+30).map((r,j)=>`<button class="item" onclick="openError(${start+j})"><span><small>${names[r.course]} · ${r.skill} · Sai ${learning.errors[r.key].times} lần</small><b>${safe(r.title)}</b><small>${safe(r.prompt.slice(0,120))}</small></span>${arrow}</button>`).join('')}
+ <div class="filters">${bookPage?link('Trang trước','bookList(-1)'):''}${list.length>start+30?link('Trang sau','bookList(1)'):''}</div>`+btn('Luyện thêm','show(5)'))
+}
+function bookList(delta=0){mistakes(bookCourse,bookSkill,bookPage+delta)}
+function openError(index){
+ while(index<bookKeys.length&&!learning.errors[bookKeys[index]])index++
+ if(index>=bookKeys.length)return bookList()
+ bookIndex=index
+ const key=bookKeys[index],parts=key.split(':'),kind=parts[0]
+ const [i,m,j,k]=parts.slice(1).map(Number)
+ const r=describeError(key)
+ const single=(name,body)=>panelPage('/cau-sai',name,body)
+ const wasRestoring=restoring
+ restoring=true
+ try{
+ switch(kind){
+ case 'entry':beginRemediation([{q:diagnostic[i],b:{},si:1}],'placement()');break
+ case 'exam':{
+  const b=tests[i].sections[m].blocks[j]
+  beginRemediation([{q:b.qs[k],b,t:i,si:m,j}],'bookList()')
+  break
+ }
+ case 'pic':picRun={t:picWords[i].t,order:[[i,m]],pos:0,retry:true,wrong:[]};picQuestion();break
+ case 'zero':zeroStart(i,[m]);break
+ case 'drill':zeroRun={tab:i,order:[m],sounds:{[m]:j},pos:0,miss:[],size:1,retry:true};zeroQuestion();break
+ case 'pattern':
+  patternRun={topic:deck[i].topic,mode:m,queue:[deck[i]],types:[j],index:0,correct:0,missed:[],locked:false,retry:true}
+  single(r.title,'<section id="patternQuiz">'+patternQuestion()+'</section>');break
+ case 'band':{
+  const s=scoreBands[i].sections[m-1]
+  scoreRun={n:i,m,section:{...s,questions:[s.questions[j]]},pos:0,hits:0,errors:[],retry:true}
+  single(r.title,'<section class="panel" id="bandTask">'+scoreQuestion()+'</section>');break
+ }
+ case 'clip':dictate(i);break
+ case 'grammar':case 'sentences':case 'dialog':case 'read':case 'ipa':lab(kind,i,m);break
+ default:retryError(...key.split('-').map(Number))
+ }
+ visit('/tu-hoc/cau-sai','Sổ câu sai')
+ }finally{restoring=wasRestoring}
+ main.insertAdjacentHTML('afterbegin',`<div id="bookBar" class="filters"><button onclick="bookList()">← Sổ câu sai</button><small role="status" id="bookStatus">${index+1}/${bookKeys.length} · ${r.skill}</small><button class="active" onclick="openError(${index+1})">${index+1===bookKeys.length?'Kết thúc':'Câu kế tiếp →'}</button></div>`)
 }
 function retryError(i,k){page=7;id=i;start([k])}
 const diagnostic=lines(`0|My neighbour ___ English every morning.|studies/study/studying|Neighbour là chủ ngữ số ít, study đổi y thành ies.
@@ -124,6 +244,7 @@ function retryPlacement(){
 }
 function placeAnswer(n,i){
  if(learning.placement.length!==n)return
+ recordError('entry:'+n,diagnostic[n].o[i]===diagnostic[n].a)
  learning.placement.push(diagnostic[n].o[i]);saveLearning(true);placement()
 }
 function resetPlacement(){learning.placement=[];saveLearning();placement()}
@@ -155,7 +276,7 @@ function compareClip(i,reveal=false){
   else if(c&&(!r||dp[r][c-1]>=dp[r-1][c]))html.unshift('<del>'+b[--c]+'</del>')
   else html.unshift('<mark>'+a[--r]+'</mark>')
  }
- if(ok&&!reveal&&!learning.dict[i]){learning.dict[i]=true;saveLearning(true)}
+ if(!reveal){recordError('clip:'+i,ok);if(ok)learning.dict[i]=true;saveLearning(true)}
  result.innerHTML=`<section class="panel ${reveal?'':ok?'good':'bad'}"><b>${reveal?'Lời thoại':ok?'Chính xác!':hits+'/'+a.length+' từ đúng thứ tự · '+(b.length-hits)+' từ thừa'}</b>${!ok&&!reveal?'<p>'+html.join(' ')+'</p><small>Vàng là từ thiếu. Gạch ngang là từ thừa.</small>':'<blockquote>'+escapeText(src)+'</blockquote>'}<p>Nghe lại ở tốc độ 0.8, sau đó đọc đuổi theo ở tốc độ 1.</p>${!ok&&!reveal?btn('Làm lại câu sai','dictate('+i+')'):''}</section>`
 }
 function studyRoute(key,part){

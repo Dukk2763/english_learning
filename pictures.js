@@ -521,6 +521,7 @@ function picAnswer(value){
  const [id,m]=r.order[r.pos],w=picWords[id],key=id+'-'+m
  const clean=s=>s.trim().toLowerCase().replace(/\s+/g,' ')
  const ok=m===3?clean(value)===clean(w.en):value===id
+ recordError('pic:'+id+':'+m,ok)
  if(ok)delete picProgress.errors[key]
  else{picProgress.errors[key]=true;r.wrong.push(r.order[r.pos])}
  picSave();saveLearning(true)

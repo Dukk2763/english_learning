@@ -111,6 +111,10 @@ function lab(k='',n=k==='scores'?preferredBand():0,m=0){
  visit('/hoc'+(item?'/'+k+'/'+n+'/'+m:''),title)
  const body=item?({scores:scorePage,patterns:patternPage,shadow,chat:voiceChat,tests:checkpoints,friends:socialPage,admin:manageSchool,plan,settings,ipa:ipaPage,grammar:grammarPage,dialog:storyPage,read:storyPage,sentences:sentencePage,parts:partPage,writing:writingPage,awl:academicPage})[k](n,m,k):
  todayPanel()+dashboard()+'<h3>Chọn nội dung học</h3><div class="studyGrid">'+menu.filter(([key])=>!(staticSite&&['admin','friends','chat'].includes(key))&&(key!=='admin'||account?.role==='admin')).map(([key,t,d])=>`<button class="item" onclick="lab('${key}')"><span>${t}<small>${d}</small></span>${arrow}</button>`).join('')+'</div>'+actions([['Ôn thẻ','flashHome()'],['Lỗi sai','mistakes()'],['Kiểm tra đầu vào','placement()']])
+ if(['read','dialog','grammar','sentences','ipa'].includes(k)&&currentPlus){
+  const count={read:100,dialog:100,grammar:grammarSteps.length,sentences:500,ipa:44}[k]
+  currentPlus.errorKey=[k,n%count,k==='ipa'?contrasts[n%44].indexOf(currentPlus.target)+1:k==='grammar'?0:m].join(':')
+ }
  render('<div class="quiz">'+back(item?'lab()':'show(0)',item?'Bảng học tập':'Trang chủ')+heading(title)+body+'</div>')
  if(k==='settings'&&window.caches){
   const status=el('downloadState')
@@ -857,6 +861,7 @@ function scoreQuestion(){
  const text=m%3===2?link('▷ Nghe tiếng Anh','loopSpeak(scoreRun.section.questions[scoreRun.pos].audio||scoreRun.section.text)'):m%3===0?`<article style="white-space:pre-line" lang="en">${safe(section.text)}</article>`:''
  const clue=m<=3&&section.text?section.text.split(/(?<=[.!?])\s+/).find(line=>line.toLowerCase().includes(q.a.toLowerCase())):null
  const task=taskPlus(q.a,q.e+(clue?' Đối chiếu “'+clue+'”':''),q.o)
+ currentPlus.errorKey=['band',n,m,scoreBands[n].sections[m-1].questions.indexOf(q)].join(':')
  currentPlus.correct=v=>{
   const ok=q.write?patternText(v)===patternText(q.a):correct(q,v)
   if(!ok&&q.words){
@@ -1133,4 +1138,5 @@ async function offlinePack(b){
 if('serviceWorker' in navigator&&online)navigator.serviceWorker.register(new URL('sw.js',document.baseURI)).catch(()=>{})
 applyArt()
 loadMaterials()
+migrateErrors()
 boot()
