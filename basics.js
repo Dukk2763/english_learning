@@ -320,7 +320,8 @@ function zeroQuestion(){
  if(tab!=null){
   title='Nghe và chọn';task='Bạn nghe thấy từ hoặc chữ nào?'
   if(tab===2){
-   sound=199+2*q+(Math.random()<.5?0:1)
+   r.sounds??={}
+   sound=r.sounds[q]??=199+2*q+(Math.random()<.5?0:1)
    options=pairs[q].slice(0,2);why=pairs[q][4]
   }else{
    const start=tab===0?144:170
@@ -379,8 +380,14 @@ function zeroCheck(k){
   zeroSave()
  }
  saveLearning(true)
- el('zeroChoices').querySelectorAll('button').forEach(b=>b.disabled=true)
- el('zeroResult').innerHTML=`<section class="panel ${ok?'good':'bad'}"><h3>${ok?'Đúng rồi!':'Đáp án · '+r.answer}</h3><p>${r.why}</p>${r.listen}${btn(r.pos+1<r.order.length?'Câu tiếp theo':'Xem kết quả','zeroAdvance()')}</section>`
+ el('zeroChoices').querySelectorAll('button').forEach((b,i)=>{
+  b.disabled=true
+  if(r.mode!=='sort'){
+   if(r.options[i]===r.answer)b.classList.add('good')
+   else if(i===k)b.classList.add('bad')
+  }
+ })
+ el('zeroResult').innerHTML=`<section class="panel ${ok?'good':'bad'}"><h3>${ok?'Đúng rồi!':'✗ Sai · <span class="answerRight">Đáp án '+r.answer+'</span>'}</h3><p>${r.why}</p>${r.listen}${btn(r.pos+1<r.order.length?'Câu tiếp theo':'Xem kết quả','zeroAdvance()')}</section>`
  el('zeroResult').scrollIntoView({block:'nearest'})
 }
 function zeroAdvance(){
@@ -390,11 +397,11 @@ function zeroAdvance(){
  if(tab==null&&!r.retry)zeroProgress.best[i]=Math.max(n,zeroProgress.best[i]||0)
  const next=i===41?42:i>=36?(i-35)*6:i%6===5?36+Math.floor(i/6):i+1
  zeroPage(tab==null?'/bai-'+(i+1)+'/ket-qua':'/luyen-am-'+tab,'Kết quả · '+n+'/'+order.length,
- tab!=null?btn('Luyện thêm','zeroDrill('+tab+')')+back('zeroTools('+tab+')','Về bảng âm'):
+ resultMarks(order,miss)+(tab!=null?(miss.length?btn('Làm lại câu sai','retryZeroMisses()'):'')+btn('Luyện thêm','zeroDrill('+tab+')')+back('zeroTools('+tab+')','Về bảng âm'):
  `<p>${zeroLabel(i)}</p><p>${r.retry?'Lượt sửa lỗi không thay điểm toàn bài.':zeroPassed(i)?'Bạn đã đạt mục tiêu bài này.':'Hãy xem lại mẫu rồi làm lại bài để đạt mục tiêu.'}</p><div class="filters">
- ${miss.length?`<button onclick="zeroRetry(${i})">Ôn ${miss.length} câu sai</button>`:''}
+ ${miss.length?`<button onclick="retryZeroMisses()">Làm lại câu sai (${miss.length})</button>`:''}
  <button onclick="zeroOpen(${i})">${i>=36?'Đọc lại':'Xem bài học'}</button><button onclick="zeroStart(${i})">Làm lại toàn bài</button></div>
- ${zeroPassed(i)?btn(next===42?'Học tiếp khóa cơ bản':'Bài tiếp theo',i===41?'course(0)':'zeroOpen('+next+')'):''}`)
+ ${zeroPassed(i)?btn(next===42?'Học tiếp khóa cơ bản':'Bài tiếp theo',i===41?'course(0)':'zeroOpen('+next+')'):''}`))
  zeroSave()
 }
 function zeroRoute(key,part){
@@ -456,4 +463,10 @@ function zeroWrite(i,reveal=false){
  let k=expected.findIndex((word,n)=>word!==tokens[n])
  const feedback=same?'Đúng theo mẫu!':reveal?'Câu mẫu':k<0?'Bạn đã viết đủ câu mẫu. Hãy kiểm tra từ dư ở cuối.':'So với mẫu, hãy kiểm tra từ thứ '+(k+1)+' (‘'+target.split(' ')[k].replace(/[.,!?]/g,'')+'’).'
  el('zeroHint').innerHTML='<b>'+feedback+'</b><p>'+data.at(-1)+'</p>'+(same||reveal?'<blockquote>'+target+'</blockquote>':'<small>Bài này đối chiếu với một câu mẫu. Cách diễn đạt khác vẫn có thể đúng.</small>')
+}
+
+function retryZeroMisses(){
+ const order=zeroRun.miss
+ zeroRun={...zeroRun,order,miss:[],size:order.length,pos:0,retry:true}
+ zeroQuestion()
 }

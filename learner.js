@@ -105,7 +105,7 @@ function placement(){
  if(n===diagnostic.length){
  const wrong=diagnostic.filter((q,k)=>learning.placement[k]!==q.a)
  const targets=wrong.length?wrong.slice(0,3).map(q=>q.index):[25,27,29]
- panelPage('/dau-vao','Kết quả đầu vào',`<section class="panel"><h3>${n-wrong.length}/15 câu đúng</h3><p>Gợi ý dựa trên ngữ pháp, không quy đổi sang CEFR, TOEIC hoặc IELTS.</p>${names.map((x,i)=>x+' · '+diagnostic.slice(i*5,i*5+5).filter((q,k)=>q.a===learning.placement[i*5+k]).length+'/5').join('<br>')}</section><h3>Bài nên học tiếp</h3>${targets.map(i=>item(study[i].id)).join('')}<h3>Xem lại đáp án</h3>${diagnostic.map((q,k)=>{
+ panelPage('/dau-vao','Kết quả đầu vào',`<section class="panel"><h3>${n-wrong.length}/15 câu đúng</h3><p>Gợi ý dựa trên ngữ pháp, không quy đổi sang CEFR, TOEIC hoặc IELTS.</p>${names.map((x,i)=>x+' · '+diagnostic.slice(i*5,i*5+5).filter((q,k)=>q.a===learning.placement[i*5+k]).length+'/5').join('<br>')}</section>${wrong.length?btn('Làm lại câu sai ('+wrong.length+')','retryPlacement()'):''}<h3>Bài nên học tiếp</h3>${targets.map(i=>item(study[i].id)).join('')}<h3>Xem lại đáp án</h3>${diagnostic.map((q,k)=>{
   const selected=learning.placement[k],ok=q.a===selected
   return `<details class="panel placementResult ${ok?'passed':'missed'}">
    <summary><strong>Câu ${k+1} · ${ok?'✓ Đúng':'✗ Sai'}</strong> ${q.p}</summary>
@@ -117,6 +117,10 @@ function placement(){
  }
  const q=diagnostic[n]
  panelPage('/dau-vao','Kiểm tra đầu vào',`<p>15 câu từ cơ bản đến nâng cao. Hoàn thành để nhận gợi ý bài học.</p>${track(n*4/15)}<small>Câu ${n+1}/15</small><h3>${q.p}</h3>${q.o.map((o,i)=>`<button class="item placementOption" onclick="placeAnswer(${n},${i})">${letters[i]}. ${o}</button>`).join('')}`)
+}
+function retryPlacement(){
+ const items=diagnostic.filter((q,k)=>learning.placement[k]!==q.a).map(q=>({q,b:{},si:1}))
+ beginRemediation(items,'placement()')
 }
 function placeAnswer(n,i){
  if(learning.placement.length!==n)return
@@ -147,12 +151,12 @@ function compareClip(i,reveal=false){
  let r=a.length,c=b.length,html=[]
  const hits=dp[r][c],ok=hits===r&&hits===c
  while(r||c){
-  if(r&&c&&a[r-1]===b[c-1]){html.unshift(a[--r]);c--}
+  if(r&&c&&a[r-1]===b[c-1]){html.unshift('<span class="answerRight">'+a[--r]+'</span>');c--}
   else if(c&&(!r||dp[r][c-1]>=dp[r-1][c]))html.unshift('<del>'+b[--c]+'</del>')
   else html.unshift('<mark>'+a[--r]+'</mark>')
  }
  if(ok&&!reveal&&!learning.dict[i]){learning.dict[i]=true;saveLearning(true)}
- result.innerHTML=`<section class="panel"><b>${reveal?'Lời thoại':ok?'Chính xác!':hits+'/'+a.length+' từ đúng thứ tự · '+(b.length-hits)+' từ thừa'}</b>${!ok&&!reveal?'<p>'+html.join(' ')+'</p><small>Vàng là từ thiếu. Gạch ngang là từ thừa.</small>':'<blockquote>'+escapeText(src)+'</blockquote>'}<p>Nghe lại ở tốc độ 0.8, sau đó đọc đuổi theo ở tốc độ 1.</p></section>`
+ result.innerHTML=`<section class="panel ${reveal?'':ok?'good':'bad'}"><b>${reveal?'Lời thoại':ok?'Chính xác!':hits+'/'+a.length+' từ đúng thứ tự · '+(b.length-hits)+' từ thừa'}</b>${!ok&&!reveal?'<p>'+html.join(' ')+'</p><small>Vàng là từ thiếu. Gạch ngang là từ thừa.</small>':'<blockquote>'+escapeText(src)+'</blockquote>'}<p>Nghe lại ở tốc độ 0.8, sau đó đọc đuổi theo ở tốc độ 1.</p>${!ok&&!reveal?btn('Làm lại câu sai','dictate('+i+')'):''}</section>`
 }
 function studyRoute(key,part){
  const c=Math.max(0,slugs.indexOf(part))

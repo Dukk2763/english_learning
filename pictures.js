@@ -522,14 +522,14 @@ function picAnswer(value){
  const clean=s=>s.trim().toLowerCase().replace(/\s+/g,' ')
  const ok=m===3?clean(value)===clean(w.en):value===id
  if(ok)delete picProgress.errors[key]
- else{picProgress.errors[key]=true;r.wrong.push([id,m])}
+ else{picProgress.errors[key]=true;r.wrong.push(r.order[r.pos])}
  picSave();saveLearning(true)
  el('picChoices').querySelectorAll('button,input').forEach(b=>{
   b.disabled=true
   if(b.dataset.pic===String(id))b.classList.add('good')
   else if(b.dataset.pic===String(value))b.classList.add('bad')
  })
- el('picFeedback').innerHTML=`<section class="panel ${ok?'good':'bad'}"><b>${ok?'Chính xác!':'Đáp án đúng'}</b><h3>${w.en} · ${w.vi}</h3><span class="ipa">/${w.ipa}/</span>
+ el('picFeedback').innerHTML=`<section class="panel ${ok?'good':'bad'}"><b>${ok?'Chính xác!':'✗ Sai · Đáp án đúng'}</b><h3 class="answerRight">${w.en} · ${w.vi}</h3><span class="ipa">/${w.ipa}/</span>
  ${!ok&&m!==3?'<p>Bạn chọn '+picWords[value].en+' nghĩa là '+picWords[value].vi+'.</p>':''}
  ${picControls(id)}<p>${w.example}<br>${pictureTranslations[id]}</p>${ok?'':picGuide(w)}
  ${btn(r.pos+1===r.order.length?'Xem kết quả':'Câu tiếp theo','picNext()')}</section>`
@@ -540,8 +540,8 @@ function picNext(){
  if(++r.pos<r.order.length)return picQuestion()
  const score=r.order.length-r.wrong.length,key=r.t+'-'+r.m
  if(!r.retry){picProgress.best[key]=Math.max(score,picProgress.best[key]||0);picSave()}
- picShell(r.retry?'/on-loi':'/'+(r.t+1),'Bạn đúng '+score+'/'+r.order.length+' câu',`<p>${r.retry?'Lượt ôn lỗi không thay đổi điểm bài chính.':score>=8?'Đã đạt mục tiêu của bài.':'Ôn từ còn nhầm rồi làm lại để đạt 8/10.'}</p>
- ${r.wrong.length?btn('Ôn ngay câu sai','picRepeat()'):''}
+ picShell(r.retry?'/on-loi':'/'+(r.t+1),'Bạn đúng '+score+'/'+r.order.length+' câu',`${resultMarks(r.order,r.wrong)}<p>${r.retry?'Lượt ôn lỗi không thay đổi điểm bài chính.':score>=8?'Đã đạt mục tiêu của bài.':'Ôn từ còn nhầm rồi làm lại để đạt 8/10.'}</p>
+ ${r.wrong.length?btn('Làm lại câu sai','picRepeat()'):''}
  <div class="filters">${!r.retry?`<button onclick="picStart(${r.t},${r.m})">Làm lại bài</button><button onclick="picStart(${r.t},${(r.m+1)%4})">${picModes[(r.m+1)%4]}</button>`:''}</div>
  <div class="picGrid">${r.wrong.map(([id])=>picCard(picWords[id])).join('')}</div>`,r.t==null?'picHome()':'picTopic('+r.t+')','Về chủ đề')
 }

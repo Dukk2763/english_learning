@@ -45,7 +45,10 @@ function checkpoints(c){
 function startCheck(c,j){
  const sets=testSets(c),ids=sets[j]
  const items=ids.flatMap(id=>mix([...lessons[id].q]).slice(0,j===sets.length-1?1:3).map(([p,opts,why])=>({id,p,options:mix(opts.split('/')),answer:opts.split('/')[0],why})))
- checkpoint={key:c+'-'+j,items,done:false}
+ showCheckItems(c+'-'+j,items,false)
+}
+function showCheckItems(key,items,retry){
+ checkpoint={key,items,done:false,miss:[],retry}
  const root=el('checkpoint')
  root.innerHTML=items.map(({id,p,options},i)=>{
   const lesson=lessons[id]
@@ -63,14 +66,20 @@ function submitCheck(){
  state.items.forEach((q,i)=>{
   const ok=q.options[choices[i]?.value]===q.answer
   if(ok)score++
-  el('why'+i).innerHTML=`<p class="${ok?'good':'bad'}">${ok?'Đúng':choices[i]?'Sai':'Bỏ trống'} · ${safe(q.answer)}</p><p>${safe(q.why)}</p>`+link('Ôn lại bài',`intro(${q.id})`)
+  else state.miss.push(q)
+  document.querySelectorAll('input[name=check'+i+']').forEach((input,k)=>{
+   if(q.options[k]===q.answer)input.parentElement.classList.add('good')
+   else if(input.checked)input.parentElement.classList.add('bad')
+  })
+  el('why'+i).innerHTML=`<p class="${ok?'good':'bad'}">${ok?'Đúng':choices[i]?'Sai':'Bỏ trống'} · <b class="answerRight">${safe(q.answer)}</b></p><p>${safe(q.why)}</p>`+link('Ôn lại bài',`intro(${q.id})`)
  })
  learning.checks??={}
- const grade=learning.checks[state.key]=score+'/'+state.items.length
+ const grade=score+'/'+state.items.length
+ if(!state.retry)learning.checks[state.key]=grade
  saveLearning(true)
  const root=el('checkpoint')
  root.querySelectorAll('input,.primary').forEach(x=>x.disabled=true)
- root.insertAdjacentHTML('afterbegin','<h3>Kết quả · '+grade+'</h3>')
+ root.insertAdjacentHTML('afterbegin','<h3>Kết quả · '+grade+'</h3>'+(state.miss.length?btn('Làm lại câu sai','showCheckItems(checkpoint.key,checkpoint.miss,true)'):''))
  root.scrollIntoView()
 }
 
