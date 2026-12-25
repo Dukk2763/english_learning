@@ -5,7 +5,8 @@
 ## [Bảng học tập](http://localhost:4388/hoc)
 
 - Chọn lộ trình 30, 60 hoặc 90 ngày. Mục tiêu điểm là định hướng luyện tập. Các bài luyện không dự báo điểm thật.
-- Học 3.360 thẻ, gồm 360 thẻ gốc và 3.000 thẻ ảnh. Một từ có thể xuất hiện ở cả hai bộ. Chạm từ trong đoạn văn tiếng Anh, bôi đen cụm hoặc chọn Aa. Báo ảnh và bản dịch được lưu trong phần Tùy chỉnh, không tự gửi cho người khác.
+- [Từ vựng và cấu trúc](http://localhost:4388/hoc/patterns/0/0) gồm 60 bài, mỗi khóa 20 bài. Mỗi bài có 8 cụm song ngữ, luyện chọn cụm, viết theo mẫu và nghe chép bằng giọng đọc của thiết bị. Điểm cao nhất của mỗi bài được lưu sau 8 câu.
+- Học 3.840 thẻ, gồm 360 thẻ gốc, 3.000 thẻ ảnh và 480 thẻ cụm từ. Một từ có thể xuất hiện ở cả hai bộ. Chạm từ trong đoạn văn tiếng Anh, bôi đen cụm hoặc chọn Aa. Báo ảnh và bản dịch được lưu trong phần Tùy chỉnh, không tự gửi cho người khác.
 - 100 hội thoại và 100 bài đọc ngắn được tạo theo 20 bối cảnh với 5 biến thể. Mức độ là gợi ý tự học. 500 câu song ngữ có bài luyện hai chiều, xếp câu và nghe chép chính tả. Bộ 44 âm dùng sơ đồ môi minh họa và giọng tổng hợp của trình duyệt. Cần cài giọng Anh trên thiết bị để nghe giọng Anh khi ngoại tuyến.
 - Trong [Tùy chỉnh](http://localhost:4388/hoc/settings), bấm Tải về máy và đợi thông báo hoàn thành trước khi ngắt mạng. Cài ứng dụng qua trình duyệt hỗ trợ PWA. Chấm AI, đồng bộ và nguồn ngoài cần mạng.
 - Tài khoản dùng SQLite trên máy chủ, mật khẩu băm bằng scrypt. Phiên đăng nhập kéo dài tối đa một giờ và kết thúc khi tải lại trang. Đăng xuất giữ tiến độ trên trình duyệt. Chọn Lưu lên máy chủ ở máy thứ nhất, đăng nhập và chọn Khôi phục ở máy thứ hai. Có thể bật đồng bộ mỗi 12 giây trong phiên đăng nhập. Khi cả hai máy có thay đổi, hãy chọn bản cần giữ. Bản tải về tự động chỉ áp dụng trên trang chủ, bảng học tập và cài đặt. File `.progress.sqlite` nằm ngoài gói tải. Có thể đặt đường dẫn riêng qua `LINGO_DB`.

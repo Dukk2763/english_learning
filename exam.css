@@ -247,3 +247,16 @@ dialog.lookup{--surface:#fffefa;--wash:#eff4ef;width:min(560px,94vw);max-height:
 .lookup #clearQuery{flex:none;white-space:nowrap;padding:6px 9px;font:500 14px "Segoe UI",sans-serif;color:var(--accent)}
 .lookup #clearQuery[hidden]{display:none}
 .lookup #clearQuery:hover{text-decoration:underline}
+
+.patternNav{display:flex;align-items:center;gap:16px}
+.patternNav select{flex:1;min-width:0;padding:11px;border:1px solid var(--rule);background:transparent;color:var(--ink);font:inherit;border-radius:8px}
+.patternNav option{color:#172e29;background:white}
+.patternNav button,.patternLine button.link{color:var(--accent)}
+.patternRule,.patternLine{padding:20px 0;border-bottom:1px solid var(--rule)}
+.patternRule h2{font:600 clamp(23px,4vw,34px)/1.2 var(--serif);margin:9px 0}
+.patternLine .picSentence{display:block;text-align:left;margin:12px 0 3px;color:var(--ink);line-height:1.5}
+.patternLine .row button:first-child{text-align:left;font-size:17px}
+.patternLine .row button:last-child{flex:none}
+.patternLine>div:last-child,.patternLine small{color:var(--muted)}
+#patternQuiz button:disabled{opacity:.65}
+#patternQuiz input{margin-top:16px}

@@ -4,6 +4,7 @@ for(const w of picWords)deck.push({...w,key:360+w.id,t:45+w.t,topic:flashTopics[
 for(const w of picWords){
  if(picProgress.known[w.id]&&!learning.cards[360+w.id])learning.cards[360+w.id]={stage:1,day:dayKey()}
 }
+const patternTopics=addPatternCards()
 const cardAudio=example=>{
  const w=cardQueue[0]
  if(w.photo!=null&&learning.accent!=='en-GB')picListen(w.photo,example?'example':'en')
@@ -21,7 +22,7 @@ function frontPage(total,next){
  const note=lesson?lesson.type+' · '+lesson.q.length+' câu hỏi':z<36?zeroUnits[z].rule:z<42?'Đọc đoạn văn ngắn và trả lời câu hỏi.':'Bạn đã hoàn thành 42 bài nền tảng. Chọn bài tiếp theo trong khóa cơ bản.'
  const open=lesson?'intro('+next+')':'zeroOpen('+z+')'
  const tracks=[['Tiếng Anh từ số 0','Pre-A1','zeroHome()',zeroCount(),42],...names.map((n,i)=>[n,['A1 – A2','Listening & Reading','Academic'][i],'course('+i+')',count(i),groups[i].length])]
- const links=[['Từ vựng bằng hình ảnh','picHome()','3.000 từ'],['Phát âm IPA',"lab('ipa')",'44 âm'],['Mẫu câu thông dụng',"lab('sentences')",'500 câu'],['Ôn thẻ từ','flashHome()',deck.filter(due).length+' đến hạn'],['Thi thử có tính giờ','examHome()','20 đề'],['Lịch học',"lab('plan')",'30 – 90 ngày']]
+ const links=[['Từ vựng và cấu trúc',"lab('patterns')",'60 bài'],['Từ vựng bằng hình ảnh','picHome()','3.000 từ'],['Phát âm IPA',"lab('ipa')",'44 âm'],['Mẫu câu thông dụng',"lab('sentences')",'500 câu'],['Ôn thẻ từ','flashHome()',deck.filter(due).length+' đến hạn'],['Thi thử có tính giờ','examHome()','20 đề'],['Lịch học',"lab('plan')",'30 – 90 ngày']]
  return `<div class="front">
  <section class="opening zeroBanner">
  <div class="lessonLead"><div class="chapter">${courseName} <span>/</span> ${lesson?'Bài '+(groups[lesson.course].indexOf(next)+1):z<42?'Bài '+(z+1)+' trong 42':'A1'}</div>
@@ -85,6 +86,7 @@ function dashboard(){
  ${(learning.history||[]).length?'<h3>Lịch sử thi</h3>'+learning.history.map(h=>'<p>'+safe(h)+'</p>').join(''):''}</section>`
 }
 const menu=[
+ ['patterns','Từ vựng và cấu trúc','480 cụm từ · 60 cấu trúc · luyện đặt câu'],
  ['shadow','Shadowing','Ghi âm và so sánh nhịp với 36 đoạn mẫu'],
  ['chat','Hội thoại với AI','Luyện nói hoặc viết theo 20 tình huống'],
  ['tests','Kiểm tra cuối chương và cuối khóa','Làm bài tổng hợp rồi xem lời giải'],
@@ -106,7 +108,7 @@ function lab(k='',n=0,m=0){
  const title=item?.[1]||'Bảng học tập'
  n=Math.max(0,Math.min(499,Math.floor(+n)||0));m=Math.max(0,Math.min(99,Math.floor(+m)||0))
  visit('/hoc'+(item?'/'+k+'/'+n+'/'+m:''),title)
- const body=item?({shadow,chat:voiceChat,tests:checkpoints,friends:socialPage,admin:manageSchool,plan,settings,ipa:ipaPage,grammar:grammarPage,dialog:storyPage,read:storyPage,sentences:sentencePage,parts:partPage,writing:writingPage,awl:academicPage})[k](n,m,k):
+ const body=item?({patterns:patternPage,shadow,chat:voiceChat,tests:checkpoints,friends:socialPage,admin:manageSchool,plan,settings,ipa:ipaPage,grammar:grammarPage,dialog:storyPage,read:storyPage,sentences:sentencePage,parts:partPage,writing:writingPage,awl:academicPage})[k](n,m,k):
  todayPanel()+dashboard()+'<h3>Chọn nội dung học</h3><div class="studyGrid">'+menu.filter(([key])=>key!=='admin'||account?.role==='admin').map(([key,t,d])=>`<button class="item" onclick="lab('${key}')"><span>${t}<small>${d}</small></span>${arrow}</button>`).join('')+'</div>'+actions([['Ôn thẻ','flashHome()'],['Lỗi sai','mistakes()'],['Kiểm tra đầu vào','placement()']])
  render('<div class="quiz">'+back(item?'lab()':'show(0)',item?'Bảng học tập':'Trang chủ')+heading(title)+body+'</div>')
  if(k==='settings'&&window.caches){
@@ -186,8 +188,8 @@ function entryHTML(w){
  <div class="phonetic">${w.ipa?'/'+safe(w.ipa)+'/':''} ${type}</div><strong>${safe(w.vi)}</strong></div>
  ${id==null?'':`<img src="${pictureArt[id]}" alt="${safe(w.vi)}">`}</div>
  <div class="wordActions"><button onclick="${sound}">${audio} Nghe</button>${starButton(w.key)}</div>
- <div class="sentenceBlock"><button lang="en" onclick="${id==null?`speak(deck[${w.key}].example)`:`picListen(${id},'example')`}">${safe(w.example)} ${audio}</button>${id!=null?`<p>${safe(pictureTranslations[id])}</p>`:''}</div>
- ${lexDetails(w.en,true)}
+ <div class="sentenceBlock"><button lang="en" onclick="${id==null?`speak(deck[${w.key}].example)`:`picListen(${id},'example')`}">${safe(w.example)} ${audio}</button>${id!=null?`<p>${safe(pictureTranslations[id])}</p>`:w.translation?`<p>${safe(w.translation)}</p>`:''}</div>
+ ${w.topic.tip?safe(w.topic.tip):lexDetails(w.en,true)}
  ${id!=null?`<details><summary>Báo lỗi thẻ</summary>${actions([['Ảnh sai nghĩa','flagPic('+id+',0,this)'],['Dịch chưa chuẩn','flagPic('+id+',1,this)']])}</details>`:''}</section>`
 }
 function findPlus(s){
