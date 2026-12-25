@@ -335,3 +335,11 @@ dialog.lookup{--surface:#fffefa;--wash:#eff4ef;width:min(560px,94vw);max-height:
 .picWord .picSr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .picWord .picAnswer[hidden]{display:none}
 @media(prefers-reduced-motion:no-preference){.picWord .picFaces{transition:transform .38s ease}}
+
+/* A stationary pointer can hover the next answer after automatic navigation. */
+html main button.item.placementOption{
+ color:var(--ink);background:var(--paper);border:1px solid var(--rule);
+ box-shadow:none;transform:none;transition:none;-webkit-tap-highlight-color:transparent
+}
+html main button.item.placementOption:active{border-color:var(--accent)}
+html main button.item.placementOption:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
