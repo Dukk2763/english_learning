@@ -79,6 +79,11 @@ function logAnswer(n){
 // Keep question references only. Rebuild the original prompt and media on demand.
 function recordError(key,ok){
  if(!key)return
+ if(learning.skillStats){
+  const stats=learning.skillStats[key]??=[0,0,0]
+  stats[0]++
+  if(!ok)stats[1]++
+ }
  if(ok)delete learning.errors[key]
  else learning.errors[key]={times:(learning.errors[key]?.times||0)+1}
  const status=el('bookStatus')
@@ -88,8 +93,8 @@ function recordError(key,ok){
    if(!status.isConnected)return
    const next=main.querySelector('button[onclick="advance()"],button[onclick="picNext()"],button[onclick="zeroAdvance()"],button[onclick="nextScoreQuestion()"],button[onclick="nextPattern()"],button[onclick="nextPart()"]')
    if(next){
-    next.textContent=bookIndex+1<bookKeys.length?'Ôn câu tiếp theo →':'Về sổ câu sai'
-    next.onclick=()=>openError(bookIndex+1)
+    next.textContent=bookIndex+1<bookKeys.length?'Ôn câu tiếp theo →':'Kết thúc lượt ôn'
+    next.onclick=()=>el('bookNext').click()
    }
   })
  }
@@ -159,7 +164,7 @@ function mistakes(course=-1,skill='',pageNo=0){
  bookPage=Math.max(0,Math.min(pageNo,Math.ceil(list.length/30)-1))
  const start=bookPage*30
  const filter=(label,active,action)=>`<button class="${active?'active':''}" aria-pressed="${active}" onclick="${action}">${safe(label)}</button>`
- panelPage('/cau-sai','Sổ câu sai',`<p>${rows.length} câu cần ôn · Làm đúng để tự xóa khỏi sổ. Điểm ban đầu được giữ nguyên.</p>
+ panelPage('/cau-sai','Sổ câu sai',link('Thống kê và gợi ý ôn tập',`lab('insights',${Math.max(0,course)})`)+`<p>${rows.length} câu cần ôn · Làm đúng để tự xóa khỏi sổ. Điểm ban đầu được giữ nguyên.</p>
  <div class="filters">${['Tất cả',...names].map((name,i)=>filter(name+' ('+(i?rows.filter(r=>r.course===i-1).length:rows.length)+')',course===i-1,'mistakes('+(i-1)+')')).join('')}</div>
  <div class="filters">${['',...skills].map(s=>filter(s?s+' ('+byCourse.filter(r=>r.skill===s).length+')':'Mọi kỹ năng',skill===s,`mistakes(${course},'${s}')`)).join('')}</div>
  ${list.length?btn('Ôn '+list.length+' câu','openError(0)'):'<p>Không còn câu sai trong nhóm này.</p>'}
@@ -167,8 +172,8 @@ function mistakes(course=-1,skill='',pageNo=0){
  <div class="filters">${bookPage?link('Trang trước','bookList(-1)'):''}${list.length>start+30?link('Trang sau','bookList(1)'):''}</div>`+btn('Luyện thêm','show(5)'))
 }
 function bookList(delta=0){mistakes(bookCourse,bookSkill,bookPage+delta)}
-function openError(index){
- while(index<bookKeys.length&&!learning.errors[bookKeys[index]])index++
+function openError(index,frequent=false){
+ while(!frequent&&index<bookKeys.length&&!learning.errors[bookKeys[index]])index++
  if(index>=bookKeys.length)return bookList()
  bookIndex=index
  const key=bookKeys[index],parts=key.split(':'),kind=parts[0]
@@ -200,9 +205,11 @@ function openError(index){
  case 'grammar':case 'sentences':case 'dialog':case 'read':case 'ipa':lab(kind,i,m);break
  default:retryError(...key.split('-').map(Number))
  }
- visit('/tu-hoc/cau-sai','Sổ câu sai')
+ if(frequent)visit('/hoc/insights/'+bookCourse+'/0','Thống kê kỹ năng')
+ else visit('/tu-hoc/cau-sai','Sổ câu sai')
  }finally{restoring=wasRestoring}
- main.insertAdjacentHTML('afterbegin',`<div id="bookBar" class="filters"><button onclick="bookList()">← Sổ câu sai</button><small role="status" id="bookStatus">${index+1}/${bookKeys.length} · ${r.skill}</small><button class="active" onclick="openError(${index+1})">${index+1===bookKeys.length?'Kết thúc':'Câu kế tiếp →'}</button></div>`)
+ const returnTo=frequent?`lab('insights',${bookCourse})`:'bookList()'
+ main.insertAdjacentHTML('afterbegin',`<div id="bookBar" class="filters"><button onclick="${returnTo}">← ${frequent?'Thống kê':'Sổ câu sai'}</button><small role="status" id="bookStatus">${index+1}/${bookKeys.length} · ${r.skill}</small><button class="active" id="bookNext" onclick="${frequent?returnTo:'openError('+(index+1)+')'}">${index+1===bookKeys.length?'Kết thúc':'Câu kế tiếp →'}</button></div>`)
 }
 function retryError(i,k){page=7;id=i;start([k])}
 const diagnostic=lines(`0|My neighbour ___ English every morning.|studies/study/studying|Neighbour là chủ ngữ số ít, study đổi y thành ies.

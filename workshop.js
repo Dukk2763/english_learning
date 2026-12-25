@@ -356,6 +356,7 @@ function restoreProgress(data){
   Object.assign(obj,defaults[i],parsed[i])
  })
  migrateErrors()
+ initSkillStats()
  document.documentElement.classList.toggle('night',!!learning.night)
  themeState()
 }

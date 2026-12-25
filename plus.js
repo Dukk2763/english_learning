@@ -80,12 +80,124 @@ function dashboard(){
  <div class="bars">${week.map((d,i)=>`<div>${counts[i]}<i style="height:${4+80*counts[i]/Math.max(1,...counts)}px"></i>${d.slice(8)}/${d.slice(5,7)}</div>`).join('')}</div>
  <div class="medals">${[1,50,250,1000].map((n,i)=>`<div class="${total>=n?'earned':''}"><b>${total>=n?'✓':'○'} ${['Khởi động','Chăm chỉ','Bền bỉ','Vượt mốc'][i]}</b><small>${Math.min(total,n)} / ${n} lượt</small></div>`).join('')}</div>
  <small>Mỗi lượt học được ghi nhận cộng 10 XP. Huy hiệu tính theo tổng lượt.</small>
+ ${skillOverview()}
  ${examWeakness()}
  ${Object.keys(learning.parts||{}).length?'<h3>Độ chính xác từng phần</h3>'+Object.entries(learning.parts).map(([id,stat])=>{const [t,j]=id.split('-').map(Number);return '<p>'+tests[t].name+' · '+partGroups(t)[j]+' · '+stat.ok+'/'+stat.n+'</p>'+track(stat.ok*4/stat.n)}).join(''):''}
  ${weak.length?'<h3>Chủ đề cần ôn</h3>'+actions(weak.slice(0,4).map(([i,n])=>[picTopics[i].title+' · '+n,'picReview('+i+')'])):''}
  ${(learning.history||[]).length?'<h3>Lịch sử thi</h3>'+learning.history.map(h=>'<p>'+safe(h)+'</p>').join(''):''}</section>`
 }
+// [attempts, incorrect attempts, earlier mistakes without a reliable attempt count].
+function initSkillStats(){
+ if(learning.skillStats)return
+ learning.skillStats={}
+ for(const [key,error] of Object.entries(learning.errors)){
+  learning.skillStats[key]=[0,0,Number(error.times)||1]
+ }
+ saveLearning()
+}
+function skillRows(course){
+ const grouped=new Map()
+ for(const [key,values] of Object.entries(learning.skillStats||{})){
+  if(!/^[a-z0-9:-]+$/.test(key)||!Array.isArray(values)||!values.every(Number.isSafeInteger))continue
+  const [attempts,misses,prior]=values
+  let q
+  try{q=describeError(key)}catch{continue}
+  if(q.course!==course)continue
+  if(!grouped.has(q.skill))grouped.set(q.skill,{skill:q.skill,attempts:0,misses:0,pending:0,questions:[]})
+  const row=grouped.get(q.skill),pending=!!learning.errors[key]
+  row.attempts+=attempts
+  row.misses+=misses
+  if(pending)row.pending++
+  row.questions.push({...q,attempts,wrong:misses+prior,pending})
+ }
+ const rows=[...grouped.values()]
+ for(const r of rows){
+  r.rate=r.attempts?1-r.misses/r.attempts:null
+  r.weak=r.attempts>=5&&r.rate<0.7
+  r.questions.sort((a,b)=>Number(b.pending)-Number(a.pending)||b.wrong-a.wrong)
+ }
+ return rows.sort((a,b)=>Number(b.weak)-Number(a.weak)||Number(!!b.pending)-Number(!!a.pending)||(a.rate??1)-(b.rate??1)||b.pending-a.pending)
+}
+function skillPlan(c,row){
+ const {key}=row.questions[0],parts=key.split(':'),[i,m,j]=parts.slice(1).map(Number)
+ const source=parts[0]
+ const same=lessons.flatMap((l,n)=>l.course===c&&describeError(n+'-0').skill===row.skill?[n]:[])
+ let id=same.find(n=>!done(n))??same[0]
+ if(key.includes('-'))id=Number(key.split('-')[0])
+ if(source==='entry')id=study[diagnostic[i].index].id
+ if(row.skill==='Ngữ pháp'&&(source==='band'||source==='exam'||source==='grammar')){
+  const explanation=source==='band'?scoreBands[i].sections[m-1].questions[j].e:source==='exam'?tests[i].sections[m].blocks[j].qs[+parts[4]].e:grammarSteps[i][3]
+  const match=study.slice(0,30).find(l=>l.course===c&&explanation.toLowerCase().includes(l.title.toLowerCase()))
+  if(match)id=match.id
+ }
+ let lesson=id==null?['Xem lý thuyết','show(2)']:['Học · '+safe(lessons[id].title),'intro('+id+')']
+ let practice=id==null?['Luyện cấu trúc',`lab('patterns',${c*20},2)`]:['Luyện bài này',`intro(${id});start()`]
+ if(source==='exam'){
+  const block=tests[i].sections[m].blocks[j]
+  const part=isToe(i)?block.part-1:m?readingType(block.qs[+parts[4]]):5+block.part
+  practice=['Luyện · '+safe(partGroups(i)[part]),`lab('parts',${i},${part})`]
+ }else if(source==='band'){
+  practice=['Luyện '+scoreBands[i].name+' · Bộ '+Math.ceil(m/3),`lab('scores',${i},${m})`]
+ }else if(source==='pic'){
+  const topic=picWords[i].t
+  lesson=['Học · '+safe(picTopics[topic].title),`picTopic(${topic})`]
+  practice=[picModes[m],`picStart(${topic},${m})`]
+ }else if(source==='pattern'){
+  const topic=deck[i].topic
+  lesson=['Học · '+safe(topic.title),`lab('patterns',${topic.i})`]
+  practice=[patternModes[m],`lab('patterns',${topic.i},${m})`]
+ }else if(source==='zero'){
+  lesson=['Học · '+safe(zeroLabel(i)),`zeroOpen(${i})`]
+  practice=['Luyện bài này',`zeroStart(${i})`]
+ }else if(source==='drill'||source==='ipa'){
+  lesson=source==='ipa'?['Xem khẩu hình',`lab('ipa',${i})`]:['Học âm',`zeroTools(${i})`]
+  practice=['Luyện nghe âm',`zeroDrill(${source==='ipa'?2:i})`]
+ }else if(source==='clip'){
+  lesson=['Học · '+safe(clips[i].l.title),`intro(${clips[i].l.id})`]
+  practice=['Chép chính tả',`dictate(${i})`]
+ }else if(['read','dialog','sentences','grammar'].includes(source)){
+  practice=['Luyện · '+safe(row.questions[0].title),`lab('${source}',${i},${m})`]
+ }
+ const links=[lesson,practice]
+ if(row.pending)links.push(['Ôn '+row.pending+' câu sai',`mistakes(${c},'${row.skill}')`])
+ return actions(links)
+}
+function skillOverview(){
+ return '<h3>Kỹ năng cần ôn</h3>'+names.map((name,c)=>{
+  const rows=skillRows(c)
+  const top=rows.find(r=>r.weak||r.pending)
+  const detail=top?top.skill+' · '+(top.attempts?Math.round(top.rate*100)+'% đúng · ':'')+top.pending+' câu chưa sửa':rows.length?'Xem thống kê và gợi ý luyện tập':'Bắt đầu đánh giá kỹ năng'
+  return `<button class="item" onclick="lab('insights',${c})"><span><b>${name}</b><small>${detail}</small></span>${arrow}</button>`
+ }).join('')
+}
+function insightPage(c=0){
+ if(!names[c])c=0
+ const rows=skillRows(c)
+ const repeated=rows.flatMap(r=>r.questions).filter(q=>q.wrong>=2).sort((a,b)=>b.wrong-a.wrong||Number(b.pending)-Number(a.pending))
+ const tabs='<div class="filters">'+names.map((name,i)=>`<button class="${i===c?'active':''}" aria-pressed="${i===c}" onclick="lab('insights',${i})">${name}</button>`).join('')+'</div>'
+ if(!rows.length)return tabs+'<p>Chưa có kết quả cho khóa này. Làm một bài để nhận gợi ý theo kỹ năng.</p>'+btn('Chọn bài tập','course('+c+')')
+ const priority=rows.find(r=>r.weak||r.pending)
+ return tabs+`<section class="panel"><h3>${priority?'Ưu tiên ôn · '+priority.skill:'Tiếp tục luyện tập'}</h3>
+ <p>${priority?priority.pending+' câu chưa sửa · '+safe(priority.questions[0].title):'Bạn đã sửa hết các lỗi đang lưu của khóa này.'}</p>
+ ${skillPlan(c,priority||rows[0])}</section>
+ <h3>Độ chính xác theo kỹ năng</h3>
+ <small>Tính cả lượt ôn. Dưới 70% đúng sau ít nhất 5 lượt được gợi ý ôn thêm. Lỗi cũ chỉ biết số lần sai được tính vào danh sách bên dưới, không tính vào tỷ lệ.</small>
+ ${rows.map(r=>`<details class="panel"><summary>${r.skill} · ${r.attempts?(r.attempts-r.misses)+'/'+r.attempts+' đúng · '+Math.round(r.rate*100)+'%':'Chưa có lượt mới'} · ${r.weak?'Cần ôn thêm':r.attempts<5?'Ít dữ liệu':'Đạt từ 70%'}</summary>
+ ${track(4*(r.rate||0))}<p>${r.misses} lượt sai · ${r.pending} câu chưa sửa</p>${skillPlan(c,r)}</details>`).join('')}
+ <h3>Câu hay sai · ${repeated.length}</h3>
+ ${repeated.length?'<small>Từng sai từ hai lần, xếp theo số lần sai. Chọn câu để luyện lại.</small>':'<p>Chưa có câu nào sai từ hai lần.</p>'}
+ ${repeated.map(q=>`<button class="item" onclick="practiceFrequent('${q.key}',${c})"><span><b>${q.skill} · Sai ${q.wrong} lần</b> · ${q.pending?'Cần sửa':'✓ Đã sửa'}<small>${safe(q.title)} · ${safe(q.prompt.slice(0,135))}</small></span>${arrow}</button>`).join('')}`
+}
+function practiceFrequent(key,c){
+ bookKeys=[key]
+ bookCourse=c
+ bookSkill=''
+ bookPage=0
+ openError(0,true)
+}
+
 const menu=[
+ ['insights','Thống kê kỹ năng','Câu hay sai và gợi ý ôn theo khóa'],
  ['scores','Luyện theo mốc điểm','TOEIC 350–900+ · IELTS 4.0–8.0'],
  ['patterns','Từ vựng và cấu trúc','2.400 cụm từ · 300 cấu trúc · luyện đặt câu'],
  ['shadow','Shadowing','Ghi âm và so sánh nhịp với 36 đoạn mẫu'],
@@ -109,7 +221,7 @@ function lab(k='',n=k==='scores'?preferredBand():0,m=0){
  const title=item?.[1]||'Bảng học tập'
  n=Math.max(0,Math.min(499,Math.floor(+n)||0));m=Math.max(0,Math.min(99,Math.floor(+m)||0))
  visit('/hoc'+(item?'/'+k+'/'+n+'/'+m:''),title)
- const body=item?({scores:scorePage,patterns:patternPage,shadow,chat:voiceChat,tests:checkpoints,friends:socialPage,admin:manageSchool,plan,settings,ipa:ipaPage,grammar:grammarPage,dialog:storyPage,read:storyPage,sentences:sentencePage,parts:partPage,writing:writingPage,awl:academicPage})[k](n,m,k):
+ const body=item?({insights:insightPage,scores:scorePage,patterns:patternPage,shadow,chat:voiceChat,tests:checkpoints,friends:socialPage,admin:manageSchool,plan,settings,ipa:ipaPage,grammar:grammarPage,dialog:storyPage,read:storyPage,sentences:sentencePage,parts:partPage,writing:writingPage,awl:academicPage})[k](n,m,k):
  todayPanel()+dashboard()+'<h3>Chọn nội dung học</h3><div class="studyGrid">'+menu.filter(([key])=>!(staticSite&&['admin','friends','chat'].includes(key))&&(key!=='admin'||account?.role==='admin')).map(([key,t,d])=>`<button class="item" onclick="lab('${key}')"><span>${t}<small>${d}</small></span>${arrow}</button>`).join('')+'</div>'+actions([['Ôn thẻ','flashHome()'],['Lỗi sai','mistakes()'],['Kiểm tra đầu vào','placement()']])
  if(['read','dialog','grammar','sentences','ipa'].includes(k)&&currentPlus){
   const count={read:100,dialog:100,grammar:grammarSteps.length,sentences:500,ipa:44}[k]
@@ -1139,4 +1251,5 @@ if('serviceWorker' in navigator&&online)navigator.serviceWorker.register(new URL
 applyArt()
 loadMaterials()
 migrateErrors()
+initSkillStats()
 boot()
