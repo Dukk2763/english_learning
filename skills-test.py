@@ -22,27 +22,49 @@ with sync_playwright() as pw:
     ev("popup.close()")
     print(ev("""()=>{
       const check=(v,m)=>{if(!v)throw Error(m)}
-      check(shortTexts.length===24&&writingPrompts.length===36,'count')
-      for(let g=100;g<148;g++){
+      check(shortTexts.length===24&&writingPrompts.length===300,'count')
+      const unique=new Set(), questions=new Set()
+      for(let c=0;c<3;c++)for(let k=0;k<3;k++){
+       const rows=skillLibraryRows(c,k)
+       check(rows.length===100,'count '+c+k)
+       for(let pg=0;pg<10;pg++){
+        skillsHome(c,k,pg)
+        check(main.querySelectorAll('button.item').length===10,'pagination')
+        check(document.documentElement.scrollWidth<=innerWidth,'list width')
+       }
+       for(const row of rows){
+        const key=k===2?row.task:row.course===1&&k===1?row.cards.map(q=>q.p).join(' '):row.text
+        check(!unique.has(key),'duplicate '+key.slice(0,40))
+        unique.add(key)
+        if(k===2)continue
+        let g=row.id
         usageQuiz(g)
         const t=quizGroup(g)
-        check(t.cards.length===3&&el('passageText'),'passage')
+        check(t.cards.length&&el('passageText'),'passage')
         check(document.documentElement.scrollWidth<=innerWidth,'wide '+g)
         for(const q of t.cards){
           const key=currentPlus.errorKey
-          check(currentPlus.options.length===3,'options')
-          checkPlus(q.i?q.a:q.o[1])
+          check(q.note&&q.a&&(!q.o.length||currentPlus.options.includes(q.a)),'options')
+          questions.add(q.p+t.text)
+          checkPlus(q.i?q.a:'__wrong__')
           if(!q.i)check(describeError(key).skill===t.skill,'skill')
           nextUsage()
         }
         usageQuiz(g,usageRun.errors)
         checkPlus(currentPlus.target);nextUsage()
+        check(!learning.errors['usage:'+g+':0'],'retry')
+       }
       }
-      for(let i=0;i<36;i++){
+      check(new Set(writingPrompts.map(t=>t.sample)).size===300,'samples')
+      const tables=writingPrompts.filter(x=>x.table)
+      check(new Set(tables.map(x=>JSON.stringify(x.table.slice(1).map(r=>r.slice(1))))).size===tables.length,'duplicate data')
+      for(let i=0;i<300;i++){
         writeTask(i)
+        check(wordCount(writingPrompts[i].sample)>=writingPrompts[i].goal,'short '+i)
+        el('modelAnswer').open=true
         check(document.documentElement.scrollWidth<=innerWidth,'writing '+i)
       }
-      return '48 modes, 36 prompts'
+      return [unique.size,questions.size]
     }"""))
     p.fill('#essayText','The first draft.')
     p.reload(timeout=90000)
