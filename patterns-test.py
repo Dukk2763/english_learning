@@ -8,7 +8,7 @@ with sync_playwright() as pw:
  p.on('pageerror',lambda e:errors.append(str(e)))
  p.goto('http://localhost:4388/hoc/patterns/0/0')
  ev=p.evaluate
- assert ev('patternTopics.length===348 && deck.length===6516')
+ assert ev('patternTopics.length===600 && deck.length===8532')
  duplicates=ev("()=>{const seen=new Set(deck.slice(0,3360).map(w=>norm(w.en)));return deck.slice(3360).map(w=>norm(w.en)).filter(x=>seen.has(x)||!seen.add(x))}")
  assert not duplicates,duplicates
  ev("""()=>{
@@ -17,7 +17,7 @@ with sync_playwright() as pw:
   if(+id!==i||a.split('~').length!==2||b.split('~').length!==2)throw Error(i)
  })
  if(patternText("I’ll call.")!==patternText("I will call")||patternText("I can")===patternText("I can't"))throw Error('contractions')
- if(new Set(patternTopics.flatMap(t=>t.words.map(w=>w.example))).size!==2784)throw Error('duplicate example')
+ if(new Set(patternTopics.flatMap(t=>t.words.map(w=>w.example))).size!==4800)throw Error('duplicate example')
  if(patternContexts.length!==300)throw Error('missing contexts')
  const frames=new Set()
  patternContexts.forEach(([id,...parts],i)=>{
@@ -27,20 +27,31 @@ with sync_playwright() as pw:
  if(frames.size!==1200)throw Error('repeated context')
  for(let course=0;course<3;course++){
   const lessons=patternTopics.filter(t=>t.course===course)
-  if(lessons.length!==116||new Set(lessons.map(t=>t.en)).size!==116)throw Error(course)
+  if(lessons.length!==200||new Set(lessons.map(t=>t.en)).size!==200)throw Error(course)
   lab('patterns',lessons[19].i)
   document.querySelector('.patternNav button:last-child').click()
   if(!location.pathname.endsWith('/'+lessons[20].i+'/0'))throw Error('navigation')
   document.querySelector('.lessonSteps button').click()
   if(!location.pathname.endsWith('/'+lessons[19].i+'/0'))throw Error('previous lesson')
  }
- for(const topic of patternTopics){
+ }""")
+ # Yield between batches so Chrome can release detached quiz elements.
+ for start in range(0,600,10):
+  ev("""start=>{
+ const save=saveLearning,scroll=Element.prototype.scrollIntoView,visitPage=visit
+ // Avoid 19,200 storage writes and browser history throttling in the scoring sweep.
+ saveLearning=()=>{}
+ Element.prototype.scrollIntoView=()=>{}
+ visit=()=>{}
+ try{
+ for(const topic of patternTopics.slice(start,start+10)){
   if(topic.words.length!==8||new Set(topic.words.map(x=>x.vi)).size!==8)throw Error(topic.title)
   for(const w of topic.words)if(!w.en||!w.vi||!norm(w.example).includes(norm(w.en))||!norm(w.translation).includes(norm(w.vi)))throw Error(w.en)
   for(let mode=0;mode<5;mode++){
    lab('patterns',topic.i,mode)
    if(document.documentElement.scrollWidth>innerWidth)throw Error(topic.title)
    if(!mode)continue
+   if(patternRun.topic.i!==topic.i)throw Error('Wrong lesson '+topic.i)
    if(!patternRun.types.every(type=>patternRun.types.filter(t=>t===type).length===2))throw Error('unbalanced')
    for(const w of patternRun.queue){
     if(w.frame===topic.en||w.example.includes('~')||w.translation.includes('~'))throw Error(w.example)
@@ -62,7 +73,13 @@ with sync_playwright() as pw:
    if(patternRun.correct!==8)throw Error(topic.title)
   }
  }
- }""")
+ }finally{
+  visit=visitPage
+  Element.prototype.scrollIntoView=scroll
+  saveLearning=save
+  saveLearning()
+ }
+ }""",start)
  ev('''()=>{
  lab('patterns',299,4)
  const r=patternRun
@@ -71,8 +88,10 @@ with sync_playwright() as pw:
  document.querySelector('#patternTiles button.active').click()
  if(r.correct!==1)throw Error('tiles')
  }''')
+ ev("lab('patterns',599,4)")
  p.reload()
- assert ev('Object.keys(learning.patternScores).length===348')
+ assert ev('patternRun.topic.i===599 && patternRun.mode===4')
+ assert ev('Object.keys(learning.patternScores).length===600')
  ev("lab('patterns',59,2)")
  p.locator('#patternQuiz input').fill('   ')
  p.locator('#patternQuiz input').press('Enter')
@@ -83,8 +102,8 @@ with sync_playwright() as pw:
  ev('lookupBox(deck.at(-1).en)')
  assert ev("el('matches').innerText.includes(deck.at(-1).translation)")
  p.locator('.wordActions button[aria-pressed]').first.click()
- assert ev('learning.stars[6515]')
+ assert ev('learning.stars[8531]')
  ev('popup.close();beginCards("saved")')
- assert ev('cardQueue[0].key===6515')
+ assert ev('cardQueue[0].key===8531')
  assert not errors,errors
  print('Patterns OK')

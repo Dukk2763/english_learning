@@ -543,6 +543,7 @@ Who may request money back?|Vendors unavailable on the new date|Every shopper|On
  }
 }
 addContextLessons()
+addSituationLessons()
 function fieldHome(g){
  const index=toeicFields.findIndex(t=>t.field===g)
  const cards=toeicFields.map((t,i)=>`<details class="panel" id="field${i}" ${index===i?'open':''}>
@@ -776,7 +777,8 @@ function lab(k='',n=k==='scores'?preferredBand():0,m=0){
  page=7
  const item=menu.find(x=>x[0]===k)
  const title=item?.[1]||'Bảng học tập'
- n=Math.max(0,Math.min(499,Math.floor(+n)||0));m=Math.max(0,Math.min(99,Math.floor(+m)||0))
+ const lastLesson=k==='patterns'?patternTopics.length-1:499
+ n=Math.max(0,Math.min(lastLesson,Math.floor(+n)||0));m=Math.max(0,Math.min(99,Math.floor(+m)||0))
  visit('/hoc'+(item?'/'+k+'/'+n+'/'+m:''),title)
  const body=item?({insights:insightPage,scores:scorePage,patterns:patternPage,shadow,chat:voiceChat,tests:checkpoints,friends:socialPage,admin:manageSchool,plan,settings,ipa:ipaPage,grammar:grammarPage,dialog:storyPage,read:storyPage,sentences:sentencePage,parts:partPage,writing:writingPage,awl:academicPage})[k](n,m,k):
  todayPanel()+dashboard()+'<h3>Chọn nội dung học</h3><div class="studyGrid">'+menu.filter(([key])=>!(staticSite&&['admin','friends','chat'].includes(key))&&(key!=='admin'||account?.role==='admin')).map(([key,t,d])=>`<button class="item" onclick="lab('${key}')"><span>${t}<small>${d}</small></span>${arrow}</button>`).join('')+'</div>'+actions([['Ôn thẻ','flashHome()'],['Lỗi sai','mistakes()'],['Kiểm tra đầu vào','placement()']])

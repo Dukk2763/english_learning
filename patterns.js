@@ -1274,6 +1274,329 @@ function addContextLessons(){
   flashTopics.push(topic)
  }
 }
+// A set practises six constructions in the same situation. Keep this order for saved IDs.
+function addSituationLessons(){
+ const bank=lines(`0|Chuyển nhà|the bookcase/tủ sách/in the hallway/ở hành lang|the bedside table/tủ đầu giường/by the stairs/cạnh cầu thang|the rocking chair/ghế bập bênh/in the nursery/trong phòng em bé|the coffee table/bàn trà/in the lounge/trong phòng khách|the shoe rack/kệ giày/by the door/cạnh cửa|the floor lamp/đèn đứng/next to the sofa/cạnh ghế dài|the coat stand/cây treo áo/in the corner/ở góc phòng|the desk chair/ghế bàn làm việc/in the study/trong phòng làm việc
+Can you give me a hand with ~?|Bạn giúp mình ~ nhé?|moving|di chuyển|Give someone a hand with + V-ing để nhờ giúp một việc.
+!There's barely enough room to ~ in the van.|Trong xe tải chỉ vừa đủ chỗ để ~.|fit|đặt vừa|Barely enough nhấn mạnh vừa đủ, gần như không còn chỗ.
+Would it be easier to ~ first?|Liệu ~ trước có dễ hơn không?|take apart|tháo rời|Would it be easier to dùng để đề xuất cách làm khác.
+I never got round to ~.|Mình mãi vẫn chưa thu xếp được thời gian để ~.|selling|bán|To trong get round to là giới từ, theo sau là V-ing.
+All we have to do now is ~.|Giờ mình chỉ còn phải ~.|wrap|bọc|Sau all we have to do is dùng động từ nguyên mẫu không to.
+Who was supposed to ~ yesterday?|Hôm qua ai có nhiệm vụ ~ vậy?|collect|đến lấy|Was supposed to nói về nhiệm vụ đã được giao.
+0|Quầy bánh|a sesame bagel/bánh vòng rắc mè/with cream cheese/kèm phô mai kem|a cinnamon roll/bánh cuộn quế/with extra icing/phủ thêm đường|a blueberry muffin/bánh muffin việt quất/with lemon zest/thêm vỏ chanh bào|a cheese scone/bánh nướng phô mai/with chives/thêm hẹ tây|a custard tart/bánh tart trứng/with nutmeg/thêm nhục đậu khấu|a chocolate éclair/bánh su kem sô cô la/with vanilla cream/nhân kem vani|a rye loaf/ổ bánh mì lúa mạch đen/with sunflower seeds/thêm hạt hướng dương|a cherry pie/bánh anh đào/with a lattice crust/với vỏ bánh đan lưới
+I was hoping I could ~.|Mình đang mong được ~.|try|ăn thử|Dùng quá khứ tiếp diễn để lời đề nghị nhẹ nhàng hơn.
+How much would it cost to ~?|Muốn ~ thì hết bao nhiêu?|order|đặt|How much đi với cost để hỏi số tiền.
+I ended up ~ instead.|Cuối cùng mình lại ~.|choosing|chọn|End up + V-ing nêu kết quả khác với dự định.
+Is there any chance you could ~ for me?|Liệu bạn có thể ~ cho mình không?|put aside|để riêng|Dùng could sau any chance để nhờ lịch sự.
+I'd never thought of ~ at home.|Mình chưa từng nghĩ đến chuyện ~ ở nhà.|baking|nướng|Think of + V-ing. Had never thought diễn tả điều chưa từng nghĩ tới trước đó.
+Why don't we ~ on the way back?|Hay mình ~ trên đường về nhé?|pick up|ghé mua|Why don't we + động từ nguyên mẫu là lời rủ.
+0|Đồ cắm trại|a sleeping mat/tấm lót ngủ/for cold weather/dùng khi trời lạnh|a head torch/đèn đội đầu/with spare batteries/kèm pin dự phòng|a camping stove/bếp dã ngoại/with two burners/loại hai bếp|a folding stool/ghế đẩu gấp/with a backrest/có tựa lưng|a water filter/bộ lọc nước/for the hike/cho chuyến đi bộ|a mosquito net/màn chống muỗi/for the tent/cho lều|a windbreak/tấm chắn gió/for the beach/dùng ở bãi biển|a first-aid kit/bộ sơ cứu/for the whole group/cho cả nhóm
+Do we really need to ~?|Mình có thực sự cần ~ không?|pack|xếp vào hành lý|Really đứng trước need để hỏi lại xem có cần thiết không.
+!I'm thinking of ~ for the trip.|Mình đang tính ~ cho chuyến đi.|borrowing|mượn|Think of + V-ing diễn tả dự tính.
+!It's worth ~ of your own.|Bạn nên ~ riêng.|buying|mua|Worth đi với V-ing, không dùng to buy.
+We managed without ~ last time.|Lần trước bọn mình vẫn xoay xở được mà không ~.|bringing|mang theo|Without + V-ing cho biết vẫn xoay xở được dù thiếu một việc.
+I'd feel safer if we could ~.|Mình sẽ yên tâm hơn nếu có thể ~.|take along|đem theo|Would ở mệnh đề chính đi với if + could để nêu giả định.
+There's no point in ~ for just one night.|Chỉ dùng một đêm thì chẳng đáng ~.|paying for|bỏ tiền mua|No point in + V-ing chỉ việc không đáng làm.
+0|Việc vặt trong phố|the post office/bưu điện/near the station/gần nhà ga|the dry cleaner's/tiệm giặt khô/on Mill Road/trên đường Mill|the chemist's/hiệu thuốc/opposite the bank/đối diện ngân hàng|the corner shop/cửa hàng đầu phố/by the school/cạnh trường|the launderette/tiệm giặt tự phục vụ/next to the gym/cạnh phòng tập|the newsagent's/quầy báo/on Queen Street/trên phố Queen|the florist's/tiệm hoa/in the arcade/trong khu mua sắm|the hardware shop/cửa hàng kim khí/near the canal/gần con kênh
+I'm just about to ~.|Mình sắp ~ đây.|pop into|ghé|Be about to diễn tả việc sắp xảy ra ngay.
+How long does it take to ~ from here?|Từ đây ~ mất bao lâu?|walk to|đi bộ đến|Dùng it làm chủ ngữ khi hỏi thời gian đi lại.
+Would you rather ~ now or later?|Bạn muốn ~ bây giờ hay lát nữa?|stop by|ghé qua|Would rather + động từ nguyên mẫu để hỏi lựa chọn.
+I happened to ~ on my way home.|Mình tình cờ ~ trên đường về nhà.|pass|đi ngang qua|Happen to + động từ chỉ việc xảy ra tình cờ.
+Can you tell me where to ~?|Bạn chỉ mình chỗ ~ được không?|park near|đỗ xe gần|Where to + động từ thay cho một câu hỏi gián tiếp về địa điểm.
+Let's make sure we ~ before closing time.|Mình nhớ ~ trước giờ đóng cửa nhé.|get to|đến|Sau make sure dùng mệnh đề có chủ ngữ và động từ.
+0|Nhạc cụ|the cello/đàn cello/in a quartet/trong tứ tấu|the clarinet/kèn clarinet/in a band/trong ban nhạc|the ukulele/đàn ukulele/at the club/ở câu lạc bộ|the flute/sáo ngang/at school/tại trường|the banjo/đàn banjo/on stage/trên sân khấu|the saxophone/kèn saxophone/in a jazz band/trong ban nhạc jazz|the accordion/đàn accordion/at home/ở nhà|the violin/đàn vĩ cầm/in the orchestra/trong dàn nhạc
+How did you get into ~?|Bạn bắt đầu thích ~ từ khi nào vậy?|playing|chơi|Get into + V-ing hỏi cơ duyên bắt đầu sở thích.
+!I'm not very good at ~ yet.|Mình vẫn chưa giỏi ~.|tuning|chỉnh âm cho|Good at + V-ing nói về kỹ năng.
+!My aunt taught me how to ~.|Dì dạy mình cách ~.|hold|cầm|Teach someone how to + động từ chỉ cách làm.
+What made you decide to ~?|Điều gì khiến bạn quyết định ~?|take up|bắt đầu học|Make someone do dùng động từ không to, còn decide to do cần to.
+!I've always wanted to ~ live.|Mình vẫn luôn muốn ~ trực tiếp.|hear|nghe tiếng|Have always wanted nói về mong muốn từ trước đến nay.
+!It takes patience to ~.|Phải kiên nhẫn mới ~ được.|master|chơi thành thạo|It takes + danh từ + to do nêu điều cần có.
+0|Trồng rau|cherry tomatoes/cà chua bi/and herbs/và rau thơm|runner beans/đậu leo/and peas/và đậu Hà Lan|spring onions/hành lá/and leeks/và tỏi tây|sweet peppers/ớt chuông/and aubergines/và cà tím|baby carrots/cà rốt nhỏ/and beetroot/và củ dền|radishes/củ cải đỏ/and turnips/và củ cải tròn|courgettes/bí ngòi/and squash/và bí|sugar snap peas/đậu Hà Lan ăn cả vỏ/and asparagus/và măng tây
+Is it too late to ~ this season?|Mùa này giờ mới ~ thì muộn quá chưa?|plant|trồng|Too late to hỏi liệu đã qua thời điểm thích hợp chưa.
+We've had trouble ~ in this soil.|Bọn mình gặp khó khăn khi ~ trên đất này.|growing|trồng|Have trouble + V-ing diễn tả khó khăn.
+How often am I meant to ~?|Bao lâu mình nên ~ một lần?|water|tưới|How often hỏi tần suất. Be meant to chỉ điều nên làm.
+The trick is to ~ early in the morning.|Bí quyết là ~ vào sáng sớm.|harvest|thu hoạch|The trick is to giới thiệu mẹo thực hiện.
+You can save money by ~ in bulk.|Bạn có thể tiết kiệm bằng cách ~ số lượng lớn.|buying|mua|By + V-ing nêu cách tiết kiệm.
+Have you ever tried ~ with garlic?|Bạn đã thử ~ với tỏi bao giờ chưa?|roasting|nướng|Try + V-ing là thử một cách làm để xem kết quả.
+0|Sửa xe đạp|the rear tyre/lốp sau/on my bike/trên xe mình|the front brake/phanh trước/on your bike/trên xe bạn|the chain guard/hộp chắn xích/on this old bike/trên chiếc xe cũ này|the kickstand/chân chống/on the rental bike/trên xe thuê|the saddle/yên xe/on the mountain bike/trên xe đạp địa hình|the front wheel/bánh trước/on Dad's bike/trên xe của bố|the rear light/đèn sau/on the tandem/trên xe đạp đôi|the handlebar grip/tay nắm ghi đông/on the left/bên trái
+I'd better ~ before we set off.|Mình nên ~ trước khi khởi hành.|check|kiểm tra|Had better + động từ nguyên mẫu cho lời khuyên cấp thiết.
+Do you know anyone who can ~?|Bạn biết ai có thể ~ không?|fix|sửa|Who can bổ nghĩa cho anyone, sau can dùng nguyên mẫu.
+There's no need to ~ yet.|Vẫn chưa cần ~.|replace|thay|No need to cho biết việc chưa cần thiết.
+I had a hard time ~.|Mình gặp khó khăn khi ~.|removing|tháo|Have a hard time + V-ing nói về việc khó làm.
+!It took me ages to ~ properly.|Mình mất rất lâu mới ~ đúng cách.|install|lắp|It took me ages nhấn mạnh thời gian kéo dài.
+Make sure you ~ after a muddy ride.|Nhớ ~ sau khi đạp xe qua đường bùn.|clean|làm sạch|Make sure + mệnh đề là lời nhắc phải làm.
+0|Thú cưng|the tabby cat/mèo mướp/we adopted last winter/nhà mình nhận nuôi mùa đông trước|the rescue dog/chú chó được cứu hộ/from the shelter/ở trạm cứu hộ|the guinea pig/chuột lang/in the kitchen/trong bếp|the lop-eared rabbit/thỏ tai cụp/with the white paws/có bàn chân trắng|the hamster/chuột hamster/in the blue cage/trong lồng xanh|the parakeet/vẹt đuôi dài/with the yellow head/đầu vàng|the tortoise/rùa cạn/in the garden/trong vườn|the chinchilla/chuột sóc Nam Mỹ/in the spare room/trong phòng trống
+Isn't it your turn to ~?|Đến lượt bạn ~ rồi mà, đúng không?|feed|cho # ăn|Câu hỏi phủ định nhắc người nghe về phần việc của họ.
+I can't wait to ~ again.|Mình nóng lòng muốn ~ lần nữa.|see|gặp|Can't wait to diễn tả háo hức.
+Are you sure you remembered to ~?|Bạn chắc là đã nhớ ~ chứ?|fill the water bowl for|đổ đầy bát nước cho|Remember to do là nhớ thực hiện nhiệm vụ.
+I was in the middle of ~ when you called.|Lúc bạn gọi mình đang ~ dở.|taking photos of|chụp ảnh|In the middle of + V-ing nói về việc đang dở.
+Would you be able to ~ over the weekend?|Cuối tuần bạn có thể ~ không?|look after|trông nom|Would you be able to dùng để nhờ ai đó.
+!We ought to ~ to the vet.|Mình nên ~ đến bác sĩ thú y.|take|đưa|Ought to + động từ diễn tả điều nên làm.
+0|Đi biển|the beach umbrella/ô che nắng/with red stripes/có sọc đỏ|the bodyboard/ván lướt sóng nằm/with the blue fins/có vây xanh|the inflatable ring/phao tròn/with handles/có tay cầm|the deckchair/ghế xếp/with the torn seat/bị rách mặt ghế|the beach ball/bóng đi biển/with the star pattern/in hình sao|the cool box/thùng giữ lạnh/with the green lid/có nắp xanh|the snorkel/ống thở/with the orange tip/có đầu màu cam|the paddle/mái chèo/with the rubber grip/có tay cầm cao su
+Where did you last ~?|Lần cuối bạn ~ là ở đâu?|see|nhìn thấy|Last đứng trước động từ chính khi hỏi lần gần nhất.
+We came back for the sole purpose of ~.|Bọn mình quay lại chỉ để ~.|retrieving|lấy lại|Purpose of + V-ing nêu mục đích.
+I could have sworn I saw you ~.|Mình cứ đinh ninh đã thấy bạn ~.|carry|mang|See someone do diễn tả chứng kiến cả hành động.
+You might want to ~ before it gets dark.|Có lẽ bạn nên ~ trước khi trời tối.|put away|cất|Might want to là lời gợi ý nhẹ nhàng.
+Be careful not to ~.|Cẩn thận đừng ~.|damage|làm hỏng|Not to đứng trước động từ để nhắc tránh làm gì.
+Whose idea was it to ~?|Ai nghĩ ra chuyện ~ vậy?|rent|thuê|Whose hỏi ý tưởng thuộc về ai.
+0|Ngày sinh nhật|a puppet show/buổi múa rối/for the twins/cho hai bé sinh đôi|a treasure hunt/trò tìm kho báu/in the garden/trong vườn|a sleepover/buổi ngủ lại nhà bạn/at our place/ở nhà mình|a costume party/tiệc hóa trang/for the whole class/cho cả lớp|a magic show/buổi biểu diễn ảo thuật/in the village hall/ở nhà văn hóa|a dance contest/cuộc thi nhảy/at school/ở trường|a karaoke night/đêm karaoke/for the neighbours/cho hàng xóm|a garden party/bữa tiệc ngoài vườn/with live music/có nhạc sống
+What do you say to ~?|Bạn thấy sao nếu mình ~?|organising|tổ chức|To trong what do you say to là giới từ.
+!We were going to ~, but our plans changed.|Bọn mình đã định ~ nhưng kế hoạch thay đổi.|host|tổ chức|Was going to diễn tả dự định đã thay đổi.
+I'd love to help you ~.|Mình rất muốn giúp bạn ~.|plan|lên kế hoạch cho|Help someone + động từ nguyên mẫu không bắt buộc có to.
+There's still time to ~.|Vẫn còn thời gian để ~.|arrange|sắp xếp|Still time to cho biết vẫn còn kịp.
+The kids insisted on ~.|Bọn trẻ cứ nhất quyết đòi ~.|having|được tham gia|Insist on + V-ing chỉ sự kiên quyết.
+I didn't realise how much work went into ~.|Mình không ngờ lại tốn nhiều công đến thế để ~.|putting together|chuẩn bị|Go into + V-ing ở đây chỉ công sức bỏ ra.
+0|Học bơi|the deep end/đầu sâu của bể/of the outdoor pool/của hồ bơi ngoài trời|the shallow end/đầu nông của bể/of the training pool/của bể tập|the diving board/ván nhảy/on the left/bên trái|the pool steps/bậc thang xuống bể/by the exit/cạnh lối ra|the starting block/bục xuất phát/in lane three/ở làn ba|the lane rope/dây phân làn/on the right/bên phải|the far wall/thành bể phía xa/of the pool/của bể bơi|the lifeguard's chair/ghế cứu hộ/under the umbrella/dưới ô
+The coach asked us to ~.|Huấn luyện viên bảo bọn mình ~.|wait by|đợi cạnh|Ask someone to do là yêu cầu ai làm gì.
+We weren't allowed to ~.|Bọn mình không được phép ~.|go near|lại gần|Be allowed to ở phủ định diễn tả điều bị cấm.
+Please remind Ben to ~.|Nhớ nhắc Ben ~ nhé.|stay away from|tránh xa|Remind someone to do là nhắc ai thực hiện việc.
+I could just about ~ through my goggles.|Qua kính bơi mình chỉ vừa đủ ~.|make out|nhìn ra|Just about ở đây nghĩa là chỉ vừa đủ khả năng.
+We took turns ~.|Bọn mình thay phiên nhau ~.|standing near|đứng gần|Take turns + V-ing là luân phiên làm việc.
+You're not meant to ~.|Bạn không được ~ đâu.|run past|chạy ngang qua|Not meant to nói về quy định cần tuân thủ.
+0|Điện thoại cá nhân|my lock screen/màn hình khóa/on my new phone/trên điện thoại mới|my profile photo/ảnh đại diện/on the school app/trên ứng dụng của trường|my home screen/màn hình chính/on this tablet/trên máy tính bảng này|my alarm tone/âm báo thức/on my watch/trên đồng hồ|my ringtone/nhạc chuông/for work calls/cho cuộc gọi công việc|my display name/tên hiển thị/in the group chat/trong nhóm trò chuyện|my voicemail greeting/lời chào hộp thư thoại/on my work phone/trên điện thoại công ty|my email signature/chữ ký email/on my laptop/trên máy tính xách tay
+I can't figure out how to ~.|Mình chưa tìm ra cách ~.|change|đổi|How to sau figure out chỉ cách giải quyết.
+I wish I knew how to ~.|Ước gì mình biết cách ~.|customise|tùy chỉnh|Wish + quá khứ đơn nói về mong muốn trái hiện tại.
+There's an option to ~.|Có tùy chọn để ~.|reset|đặt lại|An option to do là một lựa chọn có sẵn.
+I got tired of ~ every week.|Mình phát chán việc ~ mỗi tuần.|updating|cập nhật|Get tired of + V-ing diễn tả sự chán ngán.
+The app won't let me ~.|Ứng dụng không cho mình ~.|edit|chỉnh sửa|Let + tân ngữ + nguyên mẫu không to.
+!I'd prefer to ~ as it is.|Mình muốn ~ như hiện tại hơn.|keep|giữ|Prefer to do thể hiện lựa chọn mong muốn.
+0|Thư viện thiếu nhi|a picture book/sách tranh/about whales/về cá voi|a graphic novel/truyện tranh dài/about space travel/về du hành vũ trụ|a folk tale/truyện dân gian/from Japan/của Nhật Bản|a bedtime story/truyện kể trước giờ ngủ/about pirates/về cướp biển|a fairy tale/truyện cổ tích/about a dragon/về rồng|a comic strip/truyện tranh ngắn/about school life/về đời học sinh|a mystery story/truyện bí ẩn/set in Paris/lấy bối cảnh Paris|a short fable/truyện ngụ ngôn ngắn/about a fox/về một con cáo
+What about ~ together?|Hay là mình cùng ~ nhé?|reading|đọc|What about + V-ing dùng để rủ cùng làm.
+My daughter keeps asking me to ~.|Con gái cứ nhờ mình ~.|find|tìm|Keep + V-ing là lặp đi lặp lại hành động.
+We spent all afternoon ~.|Bọn mình dành cả buổi chiều để ~.|illustrating|vẽ minh họa cho|Spend time + V-ing chỉ cách sử dụng thời gian.
+I'd like you to ~ for tomorrow.|Mình muốn bạn ~ cho ngày mai.|choose|chọn|Would like someone to do là lời đề nghị.
+Do you feel up to ~ to the class?|Bạn có đủ sức ~ cho cả lớp nghe không?|reading from|đọc một đoạn trong|Feel up to + V-ing hỏi về sức lực hoặc tinh thần.
+!We had so much fun ~.|Bọn mình đã rất vui khi ~.|making up|sáng tác|Have fun + V-ing diễn tả niềm vui khi làm việc gì.
+0|Kỷ vật gia đình|Grandma's locket/mặt dây chuyền của bà/with the tiny pearls/đính ngọc trai nhỏ|Dad's pocket watch/đồng hồ quả quýt của bố/with the silver chain/có dây bạc|Mum's wedding dress/váy cưới của mẹ/with the lace sleeves/có tay áo ren|our old photo album/album ảnh cũ nhà mình/with the red cover/bìa đỏ|my first school bag/cặp sách đầu tiên của mình/with the broken strap/bị đứt quai|Grandpa's fountain pen/bút máy của ông/with the gold nib/có ngòi vàng|my baby blanket/chăn hồi bé của mình/with the blue trim/viền xanh|our family recipe book/sổ công thức gia đình/with the handwritten notes/có ghi chú viết tay
+I still remember ~ for the first time.|Mình vẫn nhớ lần đầu ~.|seeing|thấy|Remember doing là nhớ lại việc đã xảy ra.
+I wouldn't dream of ~.|Mình chẳng bao giờ nghĩ tới việc ~.|giving away|đem cho|Dream of + V-ing sau phủ định nhấn mạnh không hề có ý định.
+It feels strange to ~ again.|Thật lạ khi lại ~.|hold|cầm trên tay|It feels + tính từ + to do diễn tả cảm giác.
+I was lucky enough to ~ in the attic.|Mình may mắn ~ trên gác mái.|come across|tình cờ bắt gặp|Tính từ đứng trước enough, sau đó dùng to do.
+The last thing I want is to ~.|Điều mình ít muốn nhất là ~.|lose|đánh mất|The last thing I want chỉ điều rất muốn tránh.
+I'm glad we decided to ~.|Mình mừng là cả nhà đã quyết định ~.|hold on to|giữ lại|Glad có thể đi với mệnh đề lược bỏ that.
+1|Thủ tục xuất khẩu|the packing list/phiếu đóng gói/for the shipment to Osaka/cho lô hàng đi Osaka|the customs declaration/tờ khai hải quan/for the spare parts/cho số linh kiện|the export permit/giấy phép xuất khẩu/for the new model/cho mẫu mới|the certificate of origin/giấy chứng nhận xuất xứ/for this consignment/cho lô hàng này|the cargo manifest/bản lược khai hàng hóa/for flight 208/cho chuyến bay 208|the bill of lading/vận đơn đường biển/for the first container/cho công-te-nơ đầu tiên|the pre-shipment report/báo cáo trước khi xuất hàng/for batch B/cho lô B|the commercial invoice/hóa đơn thương mại/for the equipment/cho thiết bị
+It is the shipper's responsibility to ~.|Người gửi hàng có trách nhiệm ~.|prepare|chuẩn bị|It is someone's responsibility to xác định trách nhiệm.
+The agent has been instructed to ~.|Đại lý đã được chỉ thị ~.|verify|xác minh|Have been instructed là hiện tại hoàn thành bị động.
+Please refrain from ~ until the goods clear customs.|Vui lòng chưa ~ cho đến khi hàng thông quan.|discarding|hủy bỏ|Refrain from + V-ing là yêu cầu tránh làm gì.
+Failure to ~ may delay shipment.|Việc không ~ có thể khiến lô hàng bị chậm.|submit|nộp|Failure to + động từ làm chủ ngữ chỉ việc không thực hiện.
+Our forwarder needs a day to ~.|Đơn vị giao nhận cần một ngày để ~.|obtain|xin cấp|Need + khoảng thời gian + to do cho biết thời gian cần thiết.
+Kindly confirm that you can ~ by noon.|Vui lòng xác nhận quý vị có thể ~ trước trưa.|forward|chuyển tiếp|Kindly confirm that mở đầu yêu cầu xác nhận.
+1|Bảo hiểm doanh nghiệp|flood damage/thiệt hại do ngập lụt/at the warehouse/tại kho|equipment theft/mất cắp thiết bị/on site/tại công trường|accidental breakage/hư hỏng do vô ý/during transit/khi vận chuyển|water damage/thiệt hại do nước/in the basement/trong tầng hầm|storm damage/thiệt hại do bão/at the marina/ở bến du thuyền|cargo loss/thất thoát hàng hóa/at sea/trên biển|vandalism/hành vi phá hoại/in the car park/trong bãi xe|fire damage/thiệt hại do cháy/at the factory/tại nhà máy
+Our policy extends to ~.|Hợp đồng của chúng tôi còn bao gồm việc ~.|covering|chi trả cho|Extend to + V-ing diễn tả phạm vi bổ sung.
+What is the procedure for ~?|Quy trình ~ như thế nào?|reporting|trình báo|Procedure for + V-ing hỏi về quy trình.
+The broker advised us against ~.|Môi giới khuyên chúng tôi không nên ~.|excluding|loại trừ|Advise someone against + V-ing khuyên không nên làm.
+A separate rider is required to ~.|Cần có điều khoản bổ sung riêng để ~.|insure against|bảo hiểm cho rủi ro|Is required to ở đây nêu mục đích của điều khoản cần có.
+We are in the process of ~.|Chúng tôi đang tiến hành ~.|documenting|lập hồ sơ về|In the process of + V-ing chỉ việc đang triển khai.
+Staff must take reasonable steps to ~.|Nhân viên phải có biện pháp hợp lý để ~.|prevent|ngăn ngừa|Take steps to chỉ hành động có chủ đích.
+1|Sắp lịch công tác|the site visit/chuyến khảo sát thực địa/in Hanoi/tại Hà Nội|the client dinner/bữa tối với khách hàng/in Seoul/tại Seoul|the plant tour/chuyến tham quan nhà máy/in Leeds/tại Leeds|the press briefing/buổi cung cấp thông tin cho báo chí/in Berlin/tại Berlin|the trade reception/buổi tiếp tân thương mại/in Sydney/tại Sydney|the supplier meeting/cuộc gặp nhà cung cấp/in Taipei/tại Đài Bắc|the product demonstration/buổi trình diễn sản phẩm/in Bristol/tại Bristol|the networking lunch/bữa trưa giao lưu/in Lisbon/tại Lisbon
+Would it be convenient for you to ~?|Anh chị có tiện ~ không?|attend|tham dự|Convenient for someone to hỏi sự thuận tiện.
+We have no choice but to ~.|Chúng tôi không còn cách nào khác ngoài việc ~.|postpone|hoãn|No choice but to chỉ lựa chọn bắt buộc.
+Please let us know if you intend to ~.|Vui lòng cho biết anh chị có định ~ không.|skip|bỏ qua|Intend to diễn tả dự định, if ở đây nghĩa là liệu.
+I took the liberty of ~.|Tôi đã mạn phép ~.|rescheduling|đổi lịch|Take the liberty of + V-ing là cách xin phép sau khi đã làm.
+Are we still on track to ~ this month?|Chúng ta vẫn kịp ~ trong tháng này chứ?|hold|tổ chức|On track to chỉ tiến độ đạt mục tiêu.
+It falls to our branch to ~.|Chi nhánh chúng tôi có nhiệm vụ ~.|coordinate|điều phối|It falls to someone to do phân công trách nhiệm.
+1|Cơ sở dữ liệu|the mailing list/danh sách gửi thư/for the newsletter/cho bản tin|the client directory/danh bạ khách hàng/for the east coast/của khu vực bờ đông|the parts catalogue/danh mục linh kiện/for older models/cho các mẫu cũ|the booking history/lịch sử đặt chỗ/for this account/của tài khoản này|the vendor database/cơ sở dữ liệu nhà cung cấp/for overseas suppliers/dành cho nhà cung cấp nước ngoài|the staff directory/danh bạ nhân viên/for the Paris office/của văn phòng Paris|the inventory file/tệp tồn kho/for the main depot/của kho chính|the audit log/nhật ký kiểm toán/for this quarter/của quý này
+Only administrators are authorised to ~.|Chỉ quản trị viên mới được phép ~.|export|xuất|Only giới hạn nhóm người có quyền thực hiện.
+The upgrade will enable us to ~ automatically.|Bản nâng cấp sẽ cho phép chúng tôi tự động ~.|back up|sao lưu|Enable someone to do chỉ khả năng có được nhờ thay đổi.
+We encountered an error while ~.|Chúng tôi gặp lỗi trong khi ~.|importing|nhập|While + V-ing rút gọn mệnh đề cùng chủ ngữ.
+Under the new rules, we are obliged to ~.|Theo quy định mới, chúng tôi có nghĩa vụ ~.|encrypt|mã hóa|Be obliged to diễn tả nghĩa vụ.
+The team succeeded in ~ overnight.|Nhóm đã thành công trong việc ~ chỉ sau một đêm.|restoring|khôi phục|Succeed in + V-ing nói về kết quả đạt được.
+There is no charge for ~.|Không mất phí khi ~.|accessing|truy cập|No charge for + V-ing thông báo miễn phí.
+1|Tuyển nhân sự thời vụ|a kitchen porter/phụ bếp/for the evening shift/cho ca tối|a warehouse picker/nhân viên soạn hàng/for the new depot/cho kho mới|a bilingual receptionist/lễ tân song ngữ/for our head office/cho trụ sở chính|a delivery rider/nhân viên giao hàng bằng xe máy/for the city centre/cho khu trung tâm|a night auditor/nhân viên kiểm toán đêm/for a boutique hotel/cho khách sạn nhỏ cao cấp|a sales assistant/nhân viên bán hàng/for the shoe department/cho quầy giày dép|a relief driver/tài xế thay ca/for the holiday period/cho kỳ nghỉ|a temporary cashier/thu ngân thời vụ/for the weekend/cho cuối tuần
+The agency specialises in ~.|Công ty môi giới chuyên ~.|placing|bố trí việc làm cho|Specialise in + V-ing chỉ lĩnh vực chuyên môn.
+We are looking into the possibility of ~.|Chúng tôi đang xem xét khả năng ~.|hiring|thuê|Possibility of + V-ing nói về phương án đang cân nhắc.
+Do you have any experience of ~?|Bạn từng có kinh nghiệm ~ chưa?|supervising|giám sát|Experience of + V-ing chỉ kinh nghiệm thực tế.
+The manager has set aside time to ~.|Quản lý đã dành thời gian để ~.|interview|phỏng vấn|Set aside time to là dành thời gian cho một việc.
+We would appreciate your assistance in ~.|Chúng tôi rất mong bạn hỗ trợ ~.|training|đào tạo|Assistance in + V-ing dùng trong lời nhờ trang trọng.
+It may be necessary to ~ at short notice.|Có thể chúng ta sẽ phải ~ gấp.|find|tìm|May be necessary to nêu khả năng cần hành động.
+1|Thuê địa điểm|the conference suite/khu phòng hội nghị/on level three/tại tầng ba|the exhibition hall/sảnh triển lãm/near the station/gần nhà ga|the banquet room/phòng tiệc/on the top floor/trên tầng cao nhất|the lecture theatre/giảng đường/in the west wing/tại cánh phía tây|the main auditorium/khán phòng chính/at the arts centre/tại trung tâm nghệ thuật|the screening room/phòng chiếu phim/at the venue/tại địa điểm tổ chức|the outdoor pavilion/nhà trưng bày ngoài trời/by the lake/bên hồ|the rehearsal studio/phòng tập/behind the theatre/sau nhà hát
+A deposit is payable upon ~.|Cần trả tiền cọc khi ~.|booking|đặt|Upon + V-ing diễn tả ngay khi làm gì.
+Who will be in charge of ~?|Ai sẽ phụ trách ~?|decorating|trang trí|In charge of + V-ing hỏi người chịu trách nhiệm.
+We have arranged for a crew to ~.|Chúng tôi đã bố trí một đội để ~.|clean|dọn vệ sinh|Arrange for someone to do chỉ việc bố trí nhân sự.
+The organisers are entitled to ~ free of charge.|Ban tổ chức có quyền ~ miễn phí.|use|sử dụng|Be entitled to chỉ quyền được hưởng.
+Please allow us an hour to ~.|Xin cho chúng tôi một giờ để ~.|set up|chuẩn bị|Allow someone time to do là cho ai thời gian làm việc.
+Visitors are kindly requested to ~ by six.|Kính đề nghị khách ~ trước sáu giờ.|vacate|rời khỏi|Be requested to là cách yêu cầu trang trọng ở thể bị động.
+1|Chăm sóc đối tác|your distributor/nhà phân phối của bạn/in Canada/tại Canada|the franchise owner/chủ cơ sở nhượng quyền/in Lyon/tại Lyon|our local representative/đại diện địa phương của chúng tôi/in Singapore/tại Singapore|the account manager/quản lý tài khoản khách hàng/at the bank/tại ngân hàng|the purchasing director/giám đốc thu mua/in Tokyo/tại Tokyo|the regional coordinator/điều phối viên khu vực/in Spain/tại Tây Ban Nha|the project sponsor/nhà tài trợ dự án/in Melbourne/tại Melbourne|the lead consultant/tư vấn viên chính/in our London office/tại văn phòng London
+Please do not hesitate to ~.|Xin đừng ngần ngại ~.|contact|liên hệ với|Do not hesitate to khuyến khích người nhận chủ động liên hệ.
+I would welcome the opportunity to ~.|Tôi rất mong có cơ hội ~.|meet|gặp|Opportunity to do chỉ cơ hội mong muốn.
+We will make every effort to ~ in advance.|Chúng tôi sẽ cố gắng hết sức để ~ trước.|notify|thông báo cho|Make every effort to nhấn mạnh cam kết.
+There seems to have been a misunderstanding about who should ~.|Có vẻ đã có hiểu lầm về việc ai nên ~.|brief|báo cáo tóm tắt cho|Who should mở đầu câu hỏi gián tiếp sau about.
+I am writing to ask whether I may ~.|Tôi viết thư để hỏi liệu tôi có thể ~ không.|call|gọi cho|Whether I may dùng để xin phép qua thư.
+The next step is to ~ on pricing.|Bước tiếp theo là ~ về giá cả.|consult|tham khảo ý kiến|The next step is to giới thiệu việc tiếp theo.
+1|Kiểm kê tài sản|the barcode scanners/máy quét mã vạch/from the depot/từ kho hàng|the handheld radios/bộ đàm cầm tay/from security/của bộ phận an ninh|the spare monitors/màn hình dự phòng/from the lab/từ phòng thí nghiệm|the payment terminals/thiết bị thanh toán/from the café/từ quán cà phê|the label printers/máy in nhãn/from dispatch/từ bộ phận giao hàng|the rental tablets/máy tính bảng cho thuê/from the conference/từ hội nghị|the digital scales/cân điện tử/from the bakery/từ tiệm bánh|the wireless headsets/tai nghe không dây/from the call centre/từ tổng đài
+We have been asked to ~ individually.|Chúng tôi được yêu cầu ~ từng chiếc.|tag|gắn nhãn cho|Ask ở thể bị động dùng be asked to do.
+It is standard practice to ~ before dispatch.|Thông lệ là ~ trước khi xuất hàng.|test|chạy thử|Standard practice chỉ thông lệ trong công việc.
+The technician is available to ~ this afternoon.|Chiều nay kỹ thuật viên có thể ~.|inspect|kiểm tra|Available to do nói về lịch trống của nhân viên.
+There has been a request to ~.|Đã có đề nghị ~.|relocate|di chuyển|Request to do nêu nội dung đề nghị.
+The warehouse is running out of space to ~.|Nhà kho sắp hết chỗ để ~.|store|cất giữ|Run out of space to diễn tả sắp hết chỗ.
+The supplier has agreed to ~ at no extra cost.|Nhà cung cấp đã đồng ý ~ mà không thu thêm phí.|replace|thay thế|Agree to do chỉ cam kết. At no extra cost nghĩa là miễn phụ phí.
+1|Ấn phẩm quảng cáo|the event brochure/tờ giới thiệu sự kiện/for the autumn fair/cho hội chợ mùa thu|the price sheet/bảng giá/for dealers/dành cho đại lý|the product leaflet/tờ rơi sản phẩm/for the launch/cho đợt ra mắt|the seasonal catalogue/danh mục sản phẩm theo mùa/for overseas buyers/cho khách hàng nước ngoài|the restaurant menu/thực đơn nhà hàng/for the terrace/dành cho khu sân thượng|the sales flyer/tờ quảng cáo bán hàng/for the new store/cho cửa hàng mới|the visitor guide/cẩm nang khách tham quan/for the museum/của bảo tàng|the membership booklet/sổ tay hội viên/for the club/của câu lạc bộ
+Would you be so kind as to ~?|Phiền anh chị vui lòng ~ được không?|proofread|đọc soát|So kind as to dùng để nhờ rất lịch sự.
+We are awaiting permission to ~.|Chúng tôi đang chờ được phép ~.|distribute|phân phát|Await là ngoại động từ, không thêm for trước permission.
+There is little merit in ~ from scratch.|Ít có lợi ích khi ~ từ đầu.|redesigning|thiết kế lại|Little merit in + V-ing cho biết lợi ích hạn chế.
+We've been quoted $200 to ~.|Chúng tôi nhận báo giá 200 đô để ~.|reprint|in lại|Be quoted + số tiền cho biết mức giá được báo.
+It is up to the editor to ~.|Biên tập viên là người có quyền quyết định ~.|approve|phê duyệt|Up to someone to do chỉ quyền quyết định.
+A freelancer has been commissioned to ~ into French.|Một cộng tác viên đã được thuê để ~ sang tiếng Pháp.|translate|dịch|Commission someone to do là thuê thực hiện công việc chuyên môn.
+1|Quản lý chi phí|courier fees/phí chuyển phát/for express deliveries/cho chuyển phát nhanh|bank charges/phí ngân hàng/for international transfers/cho chuyển tiền quốc tế|overtime costs/chi phí làm thêm giờ/in production/ở bộ phận sản xuất|fleet fuel expenses/chi phí nhiên liệu của đội xe/for local deliveries/cho giao hàng nội thành|storage fees/phí lưu kho/for frozen goods/cho hàng đông lạnh|equipment upkeep costs/chi phí bảo dưỡng thiết bị/for rental units/cho thiết bị cho thuê|advertising expenses/chi phí quảng cáo/for print campaigns/cho quảng cáo báo in|utility bills/hóa đơn điện nước/for shared offices/cho các văn phòng dùng chung
+Our priority is to ~ without cutting jobs.|Ưu tiên của chúng tôi là ~ mà không cắt giảm nhân sự.|reduce|giảm|Priority is to nêu việc được ưu tiên.
+Has any provision been made for ~ next year?|Đã có kế hoạch nào để ~ năm tới chưa?|covering|trang trải|Provision for + V-ing chỉ sự chuẩn bị về nguồn lực.
+The dashboard makes it easier to ~.|Bảng theo dõi giúp việc ~ dễ dàng hơn.|track|theo dõi|Make it easier to diễn tả tác dụng hỗ trợ.
+We would be grateful if you could ~ separately.|Mong anh chị có thể ~ riêng.|list|liệt kê|Would be grateful if đi với could trong thư lịch sự.
+Managers are held accountable for ~.|Quản lý phải chịu trách nhiệm về việc ~.|controlling|kiểm soát|Hold someone accountable for + V-ing quy trách nhiệm.
+The estimate is based on ~ across branches.|Dự toán dựa trên việc ~ giữa các chi nhánh.|comparing|so sánh|Be based on + V-ing giải thích phương pháp tính.
+1|Bố trí nhân sự|the weekend rota/lịch trực cuối tuần/for the support team/cho đội hỗ trợ|the cleaning schedule/lịch vệ sinh/for the canteen/cho nhà ăn|the training calendar/lịch đào tạo/for new hires/cho nhân viên mới|the shift roster/bảng phân ca/for the kitchen/cho nhà bếp|the leave schedule/lịch nghỉ phép/for the sales team/cho nhóm bán hàng|the on-call rota/lịch trực sẵn sàng/for the clinic/cho phòng khám|the delivery timetable/lịch giao hàng/for wholesale orders/cho đơn bán buôn|the interview schedule/lịch phỏng vấn/for shortlisted candidates/cho ứng viên lọt vào vòng trong
+Could you see to it that we ~ today?|Bạn có thể đảm bảo hôm nay chúng ta ~ không?|finalise|chốt|See to it that + mệnh đề nghĩa là bảo đảm một việc.
+It is advisable to ~ well in advance.|Nên ~ từ sớm.|draw up|lập|Advisable to đưa ra khuyến nghị.
+I have taken steps to ~ accordingly.|Tôi đã thực hiện các bước để ~ cho phù hợp.|amend|sửa đổi|Take steps to nói về biện pháp đã thực hiện.
+No one is permitted to ~ without approval.|Không ai được ~ khi chưa được phê duyệt.|alter|tự ý thay đổi|Permitted to chỉ quyền hạn, without approval nêu điều kiện.
+Make a point of ~ every morning.|Hãy tạo thói quen ~ mỗi sáng.|checking|kiểm tra|Make a point of + V-ing nhấn mạnh việc làm có chủ ý.
+Is there a deadline for ~?|Có hạn chót cho việc ~ không?|circulating|gửi tới mọi người|Deadline for + V-ing hỏi hạn hoàn thành.
+1|Hợp tác thương mại|a licensing agreement/thỏa thuận cấp phép/with a publisher/với nhà xuất bản|a distribution deal/thỏa thuận phân phối/with a retailer/với nhà bán lẻ|a supply contract/hợp đồng cung ứng/with a local farm/với trang trại địa phương|a commercial lease/hợp đồng thuê mặt bằng/for a shop unit/cho một gian hàng|a sponsorship deal/thỏa thuận tài trợ/with a sports brand/với thương hiệu thể thao|a maintenance agreement/hợp đồng bảo trì/for the lifts/cho thang máy|a franchise agreement/hợp đồng nhượng quyền/with a hotel chain/với chuỗi khách sạn|a service contract/hợp đồng dịch vụ/for the printers/cho máy in
+We are close to ~.|Chúng tôi sắp hoàn tất việc ~.|securing|giành được|Close to + V-ing nói về một kết quả sắp đạt.
+The parties have expressed an interest in ~.|Các bên đã bày tỏ mong muốn ~.|negotiating|đàm phán|Interest in + V-ing thể hiện mong muốn của các bên.
+Our lawyer pointed out the risks of ~ too early.|Luật sư đã chỉ ra rủi ro khi ~ quá sớm.|signing|ký|Risk of + V-ing nêu việc có rủi ro.
+How do we go about ~?|Chúng ta phải làm thế nào để ~?|renewing|gia hạn|Go about + V-ing hỏi cách bắt đầu xử lý.
+The board voted in favour of ~.|Hội đồng đã bỏ phiếu ủng hộ việc ~.|extending|kéo dài thời hạn|In favour of + V-ing cho biết sự ủng hộ.
+There are strict conditions for ~.|Có những điều kiện nghiêm ngặt để ~.|terminating|chấm dứt|Conditions for + V-ing nêu điều kiện cần đáp ứng.
+1|Điều phối kho hàng|the spare parts/linh kiện dự phòng/from the workshop/từ xưởng|the sample cartons/thùng hàng mẫu/from the trade fair/từ hội chợ|the returned goods/hàng bị trả lại/from our outlets/từ các cửa hàng|the display units/sản phẩm trưng bày/from the showroom/từ phòng trưng bày|the empty crates/thùng rỗng/from the market/từ chợ|the fragile items/hàng dễ vỡ/from the last shipment/từ lô hàng vừa rồi|the sealed boxes/hộp niêm phong/from the archive/từ kho lưu trữ|the surplus stock/hàng dư/from the old store/từ cửa hàng cũ
+!The driver is under orders to ~ here.|Tài xế được lệnh ~ tại đây.|unload|dỡ|Under orders to cho biết có chỉ thị bắt buộc.
+We need someone familiar with ~.|Chúng tôi cần người quen với việc ~.|handling|xử lý|Familiar with + V-ing chỉ sự quen việc.
+The supervisor objected to ~ outside.|Giám sát viên phản đối việc ~ ngoài trời.|leaving|để|Object to + V-ing diễn tả phản đối.
+There is a designated area for ~.|Có khu vực riêng để ~.|sorting|phân loại|Area for + V-ing chỉ công dụng của một khu vực.
+The team is one person short of being able to ~ safely.|Đội còn thiếu một người mới có thể ~ an toàn.|move|di chuyển|Short of chỉ số lượng còn thiếu, sau of dùng V-ing.
+The carrier accepts no liability for delays in ~.|Đơn vị vận chuyển không chịu trách nhiệm nếu chậm ~.|collecting|đến lấy|Delay in + V-ing chỉ sự chậm trễ khi làm việc.
+1|Đào tạo nội bộ|a safety drill/buổi diễn tập an toàn/at the factory/tại nhà máy|a mock interview/buổi phỏng vấn thử/in English/bằng tiếng Anh|a team briefing/buổi phổ biến công việc nhóm/on customer care/về chăm sóc khách hàng|a training session/buổi đào tạo/on payroll software/về phần mềm tính lương|a workshop on ethics/hội thảo về đạo đức/in the boardroom/tại phòng họp lãnh đạo|a coaching session/buổi huấn luyện/on public speaking/về nói trước công chúng|a feedback session/buổi góp ý/with the trainees/với học viên|a leadership seminar/hội thảo về lãnh đạo/at head office/tại trụ sở
+New recruits are encouraged to ~.|Nhân viên mới được khuyến khích ~.|take part in|tham gia|Be encouraged to là được khuyến khích.
+Every supervisor is given a chance to ~.|Mỗi giám sát viên đều có cơ hội ~.|lead|chủ trì|Chance to + động từ chỉ cơ hội.
+We can accommodate requests to ~ after lunch.|Chúng tôi có thể đáp ứng yêu cầu ~ sau bữa trưa.|schedule|xếp lịch cho|Request to do nêu yêu cầu cần đáp ứng.
+The trainer is responsible for ~.|Giảng viên chịu trách nhiệm ~.|conducting|tiến hành|Responsible for + V-ing nêu nhiệm vụ.
+Please bear in mind that you may need to ~.|Xin lưu ý rằng bạn có thể cần ~.|observe|quan sát|Bear in mind that là lưu ý điều gì.
+!It would be helpful if you could ~ for the new team.|Sẽ rất hữu ích nếu bạn có thể ~ cho nhóm mới.|organise|tổ chức|It would be helpful if đi với could để nhờ hỗ trợ.
+2|Địa lý ven biển|coastal erosion/xói mòn bờ biển/along the coast/dọc bờ biển|saltwater intrusion/xâm nhập mặn/in river deltas/ở vùng châu thổ|shoreline retreat/sự lùi đường bờ/near harbours/gần các cảng|sediment loss/thất thoát trầm tích/after storms/sau bão|coastal flooding/ngập lụt ven biển/in low-lying towns/ở vùng đô thị trũng|wetland degradation/suy thoái đất ngập nước/in estuaries/ở cửa sông|beach erosion/xói lở bãi biển/near sea walls/gần đê biển|habitat loss/mất môi trường sống/on small islands/trên các đảo nhỏ
+One way of gauging the impact is to ~.|Một cách đánh giá tác động là ~.|measure|đo mức độ|One way of + V-ing giới thiệu phương pháp đánh giá.
+Little is known about the mechanisms responsible for ~.|Hiểu biết về cơ chế dẫn đến việc ~ còn hạn chế.|accelerating|đẩy nhanh|Little is known about diễn tả khoảng trống nghiên cứu.
+Satellite imagery lends itself to ~.|Ảnh vệ tinh rất phù hợp để ~.|monitoring|theo dõi|Lend itself to + V-ing chỉ sự phù hợp của một công cụ.
+Any attempt to ~ must take local tides into account.|Mọi nỗ lực ~ đều phải tính đến thủy triều địa phương.|model|mô hình hóa|Attempt to + động từ làm chủ ngữ, must nêu điều kiện bắt buộc.
+The extent to which engineering can ~ remains uncertain.|Vẫn chưa rõ các giải pháp kỹ thuật có thể ~ đến đâu.|mitigate|giảm thiểu|The extent to which mở đầu mệnh đề danh từ chỉ mức độ.
+The long-term benefits of ~ are often overlooked.|Lợi ích lâu dài của việc ~ thường bị bỏ qua.|preventing|ngăn ngừa|Benefit of + V-ing chỉ lợi ích của biện pháp.
+2|Tiếp cận tri thức|historical manuscripts/bản thảo lịch sử/from medieval Europe/từ châu Âu thời trung cổ|oral histories/tư liệu lịch sử truyền miệng/from former miners/của các cựu thợ mỏ|archaeological records/hồ sơ khảo cổ/from the excavation/từ cuộc khai quật|rare photographs/ảnh quý hiếm/of the old town/về khu phố cổ|local newspapers/báo địa phương/from the 1920s/từ thập niên 1920|private letters/thư cá nhân/from the war years/từ thời chiến|field notes/ghi chép thực địa/from early expeditions/từ các chuyến thám hiểm đầu tiên|court records/hồ sơ tòa án/from colonial times/từ thời thuộc địa
+The project sets out to ~.|Dự án hướng tới mục tiêu ~.|preserve|bảo tồn|Set out to giới thiệu mục tiêu ban đầu.
+There is considerable scope for ~.|Vẫn còn nhiều cơ hội để ~.|digitising|số hóa|Scope for + V-ing nói về dư địa phát triển.
+A major obstacle to ~ is the lack of funding.|Một trở ngại lớn đối với việc ~ là thiếu kinh phí.|cataloguing|biên mục|To trong obstacle to là giới từ nên dùng V-ing.
+Researchers are increasingly reliant on volunteers to ~.|Giới nghiên cứu ngày càng phụ thuộc vào tình nguyện viên để ~.|locate|tìm kiếm|Reliant on someone to chỉ sự phụ thuộc vào người thực hiện.
+Ethical questions arise when researchers attempt to ~ online.|Các vấn đề đạo đức nảy sinh khi các nhà nghiên cứu tìm cách ~ trên mạng.|publish|công bố|When + mệnh đề chỉ tình huống phát sinh vấn đề đạo đức.
+A distinction must be drawn between collecting and ~.|Cần phân biệt giữa thu thập và ~.|interpreting|diễn giải|Between nối hai thành phần song song có cùng dạng V-ing.
+2|Đo lường nhận thức|spatial awareness/nhận thức không gian/in young children/ở trẻ nhỏ|working memory/trí nhớ làm việc/in older adults/ở người cao tuổi|sustained attention/khả năng duy trì chú ý/in adolescents/ở thanh thiếu niên|verbal fluency/độ lưu loát khi nói/in bilingual speakers/ở người nói hai ngôn ngữ|pattern recognition/khả năng nhận diện quy luật/in infants/ở trẻ sơ sinh|mental flexibility/sự linh hoạt trong tư duy/in adults/ở người trưởng thành|sentence comprehension/khả năng hiểu câu/in schoolchildren/ở học sinh|visual recall/khả năng nhớ lại hình ảnh/in musicians/ở nhạc công
+The experiment was designed specifically to ~.|Thí nghiệm được thiết kế riêng để ~.|test|kiểm tra|Be designed to mô tả mục đích thí nghiệm.
+It is notoriously difficult to ~ in isolation.|Việc ~ một cách riêng biệt vốn rất khó.|assess|đánh giá|Notoriously difficult nhấn mạnh khó khăn được biết đến rộng rãi.
+Sleep may play a role in ~.|Giấc ngủ có thể góp phần ~.|enhancing|cải thiện|Play a role in + V-ing nói về đóng góp có thể có.
+There is insufficient evidence to suggest that games ~.|Chưa đủ bằng chứng để cho rằng trò chơi ~.|improve|nâng cao|Insufficient evidence to suggest that diễn đạt giới hạn bằng chứng.
+The authors caution against ~ on the basis of a single score.|Các tác giả cảnh báo không nên ~ chỉ dựa vào một điểm số.|judging|nhận định về|Caution against + V-ing cảnh báo về cách làm thiếu thận trọng.
+The results raise the possibility that stress may ~.|Kết quả gợi ra khả năng căng thẳng có thể ~.|impair|làm suy giảm|May sau that đánh dấu một khả năng chưa chắc chắn.
+2|Chính sách nhà ở|housing affordability/khả năng chi trả tiền nhà/for young families/cho các gia đình trẻ|tenant security/mức độ ổn định chỗ ở của người thuê/in urban areas/ở đô thị|building safety/an toàn công trình/in high-rise flats/ở chung cư cao tầng|rental transparency/tính minh bạch trong cho thuê/in major cities/tại các thành phố lớn|thermal comfort/mức độ tiện nghi nhiệt/in older homes/trong nhà cũ|neighbourhood quality/chất lượng khu dân cư/in the suburbs/ở ngoại ô|residential mobility/khả năng thay đổi nơi ở/among renters/ở người thuê nhà|housing accessibility/khả năng tiếp cận nhà ở/for wheelchair users/cho người dùng xe lăn
+An important consideration is how best to ~.|Một vấn đề quan trọng là làm thế nào để ~ hiệu quả nhất.|improve|cải thiện|How best to diễn tả việc tìm cách tối ưu.
+Critics argue that the reforms could ~.|Giới phê bình cho rằng cải cách có thể ~.|undermine|làm suy yếu|Argue that dẫn quan điểm, could diễn đạt hệ quả có thể có.
+The policy places particular emphasis on ~.|Chính sách đặc biệt chú trọng việc ~.|promoting|thúc đẩy|Place emphasis on + V-ing nêu trọng tâm chính sách.
+Local authorities differ in how they ~.|Các địa phương khác nhau về cách ~.|define|định nghĩa|How they + động từ dùng trật tự câu kể trong câu gián tiếp.
+The debate has shifted towards ways of ~.|Tranh luận đã chuyển sang các cách ~.|evaluating|đánh giá|Shift towards + danh từ diễn tả thay đổi trọng tâm.
+It is open to question whether subsidies alone can ~.|Vẫn còn tranh cãi liệu chỉ trợ cấp có thể ~ hay không.|guarantee|bảo đảm|Open to question whether nêu nghi vấn còn tranh luận.
+2|Thị trường lao động|wage inequality/bất bình đẳng tiền lương/in manufacturing/trong sản xuất|youth unemployment/thất nghiệp ở thanh niên/in rural districts/tại các huyện nông thôn|labour shortages/tình trạng thiếu lao động/in agriculture/trong nông nghiệp|job insecurity/tình trạng việc làm bấp bênh/among graduates/ở người mới tốt nghiệp|workplace discrimination/phân biệt đối xử nơi làm việc/in recruitment/trong tuyển dụng|occupational segregation/phân tách nghề nghiệp/by gender/theo giới|underemployment/tình trạng thiếu việc làm/among migrants/ở người di cư|employee burnout/tình trạng kiệt sức ở nhân viên/in hospitals/trong bệnh viện
+It is tempting to ~ solely to technological change.|Người ta dễ ~ hoàn toàn cho thay đổi công nghệ.|attribute|quy|Attribute A to B quy hiện tượng A cho nguyên nhân B.
+Training alone is unlikely to ~.|Chỉ đào tạo thì khó có thể ~.|eliminate|xóa bỏ|Unlikely to nói về xác suất thấp.
+To what extent can regulation ~?|Quy định pháp luật có thể ~ đến mức nào?|reduce|giảm|To what extent hỏi mức độ thay vì chỉ hỏi có hay không.
+The findings shed light on the factors that ~.|Các phát hiện làm sáng tỏ những yếu tố ~.|exacerbate|làm trầm trọng thêm|That bổ nghĩa cho factors nên động từ theo chủ ngữ số nhiều.
+A more nuanced approach is needed to ~.|Cần cách tiếp cận tinh tế hơn để ~.|understand|hiểu|Needed to giải thích mục đích của phương pháp.
+The cost of failing to ~ is rarely quantified.|Chi phí do không ~ hiếm khi được lượng hóa.|address|giải quyết|Failing to làm bổ ngữ cho giới từ of.
+2|Bảo vệ ngôn ngữ|regional dialects/phương ngữ vùng miền/in northern Italy/ở miền bắc nước Ý|indigenous languages/ngôn ngữ bản địa/in Australia/tại Úc|minority languages/ngôn ngữ thiểu số/in border regions/ở vùng biên giới|local idioms/thành ngữ địa phương/in spoken English/trong tiếng Anh nói|traditional place names/địa danh truyền thống/in Wales/tại xứ Wales|oral traditions/truyền thống truyền miệng/in island communities/trong cộng đồng đảo|heritage languages/ngôn ngữ di sản/among migrants/trong cộng đồng di cư|local storytelling traditions/truyền thống kể chuyện địa phương/in rural villages/tại các làng quê
+Schools are uniquely placed to ~.|Trường học có lợi thế đặc biệt để ~.|safeguard|gìn giữ|Well placed hoặc uniquely placed đi với to để chỉ lợi thế.
+There has been renewed interest in ~.|Gần đây người ta lại quan tâm đến việc ~.|documenting|ghi lại|Renewed interest in + V-ing diễn tả sự quan tâm trở lại.
+Much can be gained from ~ across generations.|Có thể rút ra nhiều điều từ việc ~ qua các thế hệ.|comparing|so sánh|Much can be gained from nêu giá trị tiềm năng của phương pháp.
+The question is not whether but how to ~.|Vấn đề không phải có nên làm hay không mà là làm thế nào để ~.|preserve|bảo tồn|Not whether but how to chuyển trọng tâm từ quyết định sang cách làm.
+The archive provides a means of ~ systematically.|Kho tư liệu cung cấp phương tiện để ~ một cách hệ thống.|studying|nghiên cứu|Means of + V-ing chỉ công cụ hay phương thức.
+Efforts to ~ depend heavily on community support.|Nỗ lực ~ phụ thuộc nhiều vào sự ủng hộ của cộng đồng.|revitalise|hồi sinh|Efforts là chủ ngữ số nhiều nên dùng depend.
+2|Kinh tế tuần hoàn|discarded textiles/vải bị thải bỏ/from factories/từ nhà máy|used batteries/pin đã qua sử dụng/from electric vehicles/từ xe điện|scrap metal/kim loại phế liệu/from shipyards/từ xưởng đóng tàu|plastic packaging/bao bì nhựa/from supermarkets/từ siêu thị|construction waste/phế thải xây dựng/from demolition sites/từ công trường phá dỡ|electronic waste/rác thải điện tử/from offices/từ văn phòng|broken glass/thủy tinh vỡ/from restaurants/từ nhà hàng|waste paper/giấy phế liệu/from schools/từ trường học
+The economic case for ~ rests on transport costs.|Tính hợp lý về kinh tế của việc ~ phụ thuộc vào chi phí vận chuyển.|recycling|tái chế|Rest on chỉ cơ sở quyết định tính khả thi.
+The scheme gives households an incentive to ~.|Chương trình tạo động lực để hộ gia đình ~.|sort|phân loại|Give someone an incentive to là tạo động lực.
+A key issue is who should pay to ~.|Vấn đề chính là ai phải trả chi phí để ~.|collect|thu gom|Who should trong câu hỏi gián tiếp giữ nguyên trật tự.
+What sets this facility apart is its ability to ~ locally.|Điểm nổi bật của cơ sở này là khả năng ~ tại địa phương.|process|xử lý|What sets something apart làm chủ ngữ chỉ nét khác biệt.
+The law imposes limits on ~ abroad.|Luật đặt ra giới hạn đối với việc ~ ra nước ngoài.|shipping|vận chuyển|Impose limits on + V-ing chỉ hoạt động bị giới hạn.
+!Municipalities face mounting pressure to ~ from landfill.|Các đô thị chịu sức ép ngày càng lớn phải ~ khỏi các bãi chôn lấp.|divert|chuyển hướng|Pressure to chỉ sức ép buộc phải hành động.
+2|Khí hậu và năng lượng|carbon emissions/khí thải carbon/from industry/từ công nghiệp|peak demand/nhu cầu giờ cao điểm/on weekdays/vào ngày thường|household electricity use/lượng điện tiêu thụ của hộ gia đình/in cities/tại đô thị|industrial energy use/mức sử dụng năng lượng trong công nghiệp/in steel production/trong sản xuất thép|heating costs/chi phí sưởi ấm/for tenants/cho người thuê nhà|transport emissions/khí thải giao thông/from freight/từ vận tải hàng hóa|fuel consumption/mức tiêu thụ nhiên liệu/in aviation/trong hàng không|electricity imports/lượng điện nhập khẩu/from neighbouring countries/từ các nước láng giềng
+The model assumes that prices directly ~.|Mô hình giả định rằng giá cả trực tiếp ~.|influence|ảnh hưởng đến|Assume that giới thiệu giả định của mô hình.
+The aim is to ~ without sacrificing reliability.|Mục tiêu là ~ mà vẫn giữ độ tin cậy.|cut|cắt giảm|Without + V-ing diễn tả điều cần tránh khi đạt mục tiêu.
+One limitation lies in the difficulty of ~ accurately.|Một hạn chế nằm ở chỗ rất khó ~ chính xác.|forecasting|dự báo|Difficulty of + V-ing xác định khâu khó thực hiện.
+!The report makes no attempt to ~ across regions.|Báo cáo không tìm cách ~ giữa các vùng.|compare|so sánh|Make no attempt to chỉ rõ giới hạn phạm vi báo cáo.
+There is a growing consensus that incentives can ~.|Ngày càng có sự đồng thuận rằng các biện pháp khuyến khích có thể ~.|lower|hạ thấp|Consensus that giới thiệu quan điểm nhận được đồng thuận.
+An unintended effect may be to ~ in winter.|Một tác động ngoài dự tính có thể là ~ vào mùa đông.|increase|làm tăng|May be to nêu một hệ quả ngoài dự báo.
+2|Kỹ năng nghiên cứu|survey responses/câu trả lời khảo sát/from parents/của phụ huynh|interview transcripts/bản chép phỏng vấn/from fieldwork/từ nghiên cứu thực địa|clinical observations/ghi nhận lâm sàng/from rural clinics/tại phòng khám nông thôn|census records/hồ sơ điều tra dân số/from coastal towns/của thị trấn ven biển|laboratory results/kết quả phòng thí nghiệm/from the pilot study/từ nghiên cứu thí điểm|attendance records/hồ sơ chuyên cần/from secondary schools/từ các trường trung học|patient records/hồ sơ bệnh nhân/from private hospitals/từ bệnh viện tư|test scores/điểm kiểm tra/from the final exam/từ kỳ thi cuối khóa
+Before drawing conclusions, it is essential to ~.|Trước khi kết luận, điều thiết yếu là ~.|examine|xem xét|Before + V-ing nêu việc cần cân nhắc trước khi kết luận.
+Consent was obtained prior to ~.|Nhóm nghiên cứu đã xin phép trước khi ~.|sharing|chia sẻ|Prior to + V-ing xác định thứ tự thực hiện.
+!The method relies on ~ from multiple sources.|Phương pháp này dựa vào việc ~ từ nhiều nguồn.|combining|kết hợp|Rely on + V-ing giới thiệu cơ chế của phương pháp.
+Particular care must be taken when ~.|Cần đặc biệt cẩn trọng khi ~.|interpreting|diễn giải|Care must be taken là lời lưu ý khách quan ở thể bị động.
+The researchers went to great lengths to ~.|Các nhà nghiên cứu đã nỗ lực rất nhiều để ~.|anonymise|ẩn danh hóa|Go to great lengths to nhấn mạnh nỗ lực đáng kể.
+It is common practice to ~ for future reference.|Thông thường người ta ~ để tham khảo về sau.|archive|lưu trữ|Common practice to mô tả thông lệ.
+2|Hệ thống lương thực|post-harvest waste/lãng phí sau thu hoạch/on small farms/tại trang trại nhỏ|crop losses/thiệt hại mùa màng/on wheat farms/tại trang trại lúa mì|water scarcity/khan hiếm nước/in arid regions/ở vùng khô hạn|soil degradation/suy thoái đất/on hillsides/trên sườn đồi|rural poverty/nghèo đói ở nông thôn/among farmers/ở nông dân|food insecurity/bất an lương thực/in cities/tại thành phố|supply disruptions/gián đoạn nguồn cung/in coastal towns/ở thị trấn ven biển|price volatility/biến động giá/in grain markets/trên thị trường ngũ cốc
+No single measure is sufficient to ~.|Không biện pháp đơn lẻ nào đủ để ~.|tackle|giải quyết|No single + danh từ số ít nhấn mạnh cần phối hợp giải pháp.
+The extent of the problem depends on how we ~.|Quy mô vấn đề phụ thuộc vào cách chúng ta ~.|quantify|định lượng|How we + động từ nêu cách xác định quy mô.
+Some interventions run the risk of ~.|Một số biện pháp can thiệp có nguy cơ ~.|worsening|làm trầm trọng hơn|Run the risk of + V-ing nêu tác dụng ngược có thể xảy ra.
+!Policy makers tend to ~ in remote areas.|Các nhà hoạch định chính sách có xu hướng ~ tại vùng xa.|underestimate|đánh giá thấp|Tend to mô tả xu hướng mà không khái quát tuyệt đối.
+Further work is required to ~ over time.|Cần nghiên cứu thêm để ~ theo thời gian.|track|theo dõi|Further work is required to đề xuất hướng nghiên cứu tiếp.
+What matters most is whether the programme can ~.|Điều quan trọng nhất là liệu chương trình có thể ~ hay không.|alleviate|giảm bớt|Whether mở đầu mệnh đề diễn tả điều cần kiểm chứng.
+2|Du lịch bền vững|visitor numbers/lượng khách tham quan/at historic sites/tại di tích|tourist spending/chi tiêu của du khách/on local crafts/cho hàng thủ công địa phương|hotel occupancy/công suất phòng khách sạn/in seaside towns/ở thị trấn ven biển|seasonal employment/việc làm theo mùa/in ski resorts/tại khu trượt tuyết|tourism revenue/doanh thu du lịch/on small islands/trên các đảo nhỏ|passenger traffic/lưu lượng hành khách/at local airports/tại sân bay địa phương|museum attendance/lượng khách đến bảo tàng/among residents/ở cư dân|demand for accommodation/nhu cầu lưu trú/in mountain villages/tại làng miền núi
+The campaign is widely believed to ~.|Nhiều người cho rằng chiến dịch này ~.|boost|thúc đẩy|Be widely believed to tường thuật nhận định phổ biến.
+It is unclear how far publicity can ~.|Chưa rõ hoạt động quảng bá có thể ~ đến mức nào.|affect|tác động đến|How far trong ngữ cảnh này hỏi mức độ tác động.
+The survey offers a useful way to ~.|Khảo sát đưa ra một cách hữu ích để ~.|estimate|ước tính|A way to + động từ nêu công dụng của công cụ.
+The figures make it possible to ~ by season.|Số liệu cho phép ~ theo mùa.|compare|so sánh|Make it possible to diễn tả điều kiện giúp thực hiện.
+There is a tendency to ~ during festivals.|Người ta thường ~ trong mùa lễ hội.|overstate|phóng đại|A tendency to chỉ xu hướng thường gặp.
+The challenge lies in ~ outside the peak season.|Thách thức nằm ở việc ~ ngoài mùa cao điểm.|sustaining|duy trì|Challenge lies in + V-ing xác định khó khăn chính.
+2|Quy hoạch giao thông|bus routes/tuyến xe buýt/in the suburbs/ở ngoại ô|cycle networks/mạng lưới đường xe đạp/around schools/quanh trường học|rail links/kết nối đường sắt/between cities/giữa các thành phố|pedestrian crossings/điểm qua đường cho người đi bộ/near hospitals/gần bệnh viện|tram lines/tuyến tàu điện/along major roads/dọc trục đường lớn|commuter services/dịch vụ đi lại cho người đi làm/at weekends/vào cuối tuần|ferry services/dịch vụ phà/to nearby islands/đến các đảo lân cận|airport connections/tuyến kết nối sân bay/from rural towns/từ thị trấn vùng nông thôn
+Residents stand to benefit from ~.|Cư dân có thể hưởng lợi từ việc ~.|improving|cải thiện|Stand to benefit from nêu lợi ích có thể nhận được.
+!The proposal calls for ~ in underserved areas.|Đề xuất kêu gọi ~ tại các khu vực thiếu dịch vụ.|adding|bổ sung|Call for + V-ing nêu hành động được đề xuất.
+Planning decisions should be informed by the cost of ~.|Khi quy hoạch, cần cân nhắc chi phí ~.|maintaining|duy trì|Be informed by chỉ căn cứ cần xét khi quyết định.
+There is a trade-off between speed and cost when ~.|Có sự đánh đổi giữa tốc độ và chi phí khi ~.|designing|thiết kế|Trade-off between A and B diễn tả sự đánh đổi.
+The authorities have come under criticism for ~.|Giới chức bị chỉ trích vì ~.|neglecting|bỏ bê|Come under criticism for + V-ing chỉ nguyên nhân bị phê bình.
+The committee sees little justification for ~ at present.|Ủy ban cho rằng hiện có ít lý do chính đáng để ~.|removing|loại bỏ|Little justification for diễn tả việc thiếu căn cứ.
+2|Giáo dục số|interactive quizzes/bài trắc nghiệm tương tác/for beginners/cho người mới học|video lectures/bài giảng video/on economics/về kinh tế học|digital textbooks/sách giáo khoa điện tử/for primary schools/cho trường tiểu học|online simulations/mô phỏng trực tuyến/of ecosystems/về hệ sinh thái|audio lessons/bài học âm thanh/for language learners/cho người học ngoại ngữ|virtual experiments/thí nghiệm ảo/in physics/trong môn vật lý|practice tests/đề luyện tập/for older students/cho học sinh lớn tuổi|revision materials/tài liệu ôn tập/for final exams/cho kỳ thi cuối khóa
+Teachers vary considerably in their willingness to ~.|Mức độ sẵn lòng ~ khác nhau đáng kể giữa các giáo viên.|use|sử dụng|Vary in + danh từ xác định khía cạnh có sự khác biệt.
+Students benefit most when given time to ~.|Người học hưởng lợi nhiều nhất khi có thời gian ~.|explore|khám phá|When given rút gọn mệnh đề bị động cùng chủ ngữ.
+A particular strength of the platform is the ease of ~.|Một thế mạnh của nền tảng là việc ~ rất dễ dàng.|creating|tạo|Ease of + V-ing nêu tính thuận tiện khi thao tác.
+Less attention has been paid to the costs involved in ~.|Chi phí liên quan đến việc ~ ít được chú ý hơn.|updating|cập nhật|Less attention has been paid to diễn tả khía cạnh ít được xét.
+The initiative is intended to help teachers ~ to local needs.|Sáng kiến giúp giáo viên ~ theo nhu cầu địa phương.|adapt|điều chỉnh|Adapt A to B là điều chỉnh A cho phù hợp với B.
+The review highlights the importance of ~ before use.|Bản đánh giá nhấn mạnh tầm quan trọng của việc ~ trước khi sử dụng.|evaluating|đánh giá|Importance of + V-ing nhấn mạnh bước cần thực hiện.
+2|Thảo luận khoa học|the initial assumption/giả định ban đầu/about demand/về nhu cầu|the central claim/luận điểm chính/of the paper/của bài nghiên cứu|the prevailing theory/lý thuyết chủ đạo/of language acquisition/về tiếp thu ngôn ngữ|the original hypothesis/giả thuyết ban đầu/about migration/về di cư|the proposed explanation/lời giải thích được đề xuất/for the decline/cho sự suy giảm|the standard interpretation/cách diễn giải thông thường/of the results/về kết quả|the author's conclusion/kết luận của tác giả/about inequality/về bất bình đẳng|the underlying premise/tiền đề nền tảng/of the model/của mô hình
+These findings appear to ~.|Những phát hiện này có vẻ ~.|contradict|mâu thuẫn với|Appear to giúp tránh khẳng định quá mức.
+The data can be taken to ~.|Có thể coi dữ liệu này là căn cứ để ~.|support|ủng hộ|Can be taken to chỉ một cách diễn giải dữ liệu.
+There are grounds for ~.|Có cơ sở để ~.|questioning|đặt nghi vấn về|Grounds for + V-ing chỉ căn cứ hợp lý.
+Such a discrepancy warrants a closer look at the evidence used to ~.|Chênh lệch như vậy đòi hỏi xem xét kỹ bằng chứng dùng để ~.|justify|biện minh cho|Warrant + danh từ cho biết điều gì đáng được xem xét.
+One should be wary of ~ at face value.|Cần thận trọng với việc ~ mà không xem xét kỹ.|accepting|chấp nhận|Wary of + V-ing diễn tả sự thận trọng.
+The results prompted the authors to ~.|Kết quả khiến các tác giả phải ~.|reconsider|xem xét lại|Prompt someone to do nêu tác động khiến người khác hành động.`)
+ const expand=(text,slot)=>text.replace('~',slot).replace(/^./,c=>c.toUpperCase())
+ for(let start=0;start<bank.length;start+=7){
+  const [course,title,...objects]=bank[start]
+  for(let row=1;row<=6;row++){
+   // ! keeps objects short when an extra qualifier would conflict with the sentence ending.
+   const [pattern,vn,verb,meaning,note]=bank[start+row]
+   const base=pattern.replace(/^!/, '')
+   const translate=n=>meaning.includes('#')?meaning.replace('#',n):meaning+' '+n
+   const en=expand(base,verb+' ~')
+   const vi=expand(vn,translate('~'))
+   const topic={course:+course,title,en,vi,tip:note,words:[],i:patternTopics.length,t:flashTopics.length}
+   for(const [slot,item] of objects.entries()){
+    const [noun,vnoun,extra,detail]=item.split('/')
+    const phrase=verb+' '+noun, gloss=translate(vnoun)
+    // Alternate short examples and examples with contextual detail.
+    const extended=!pattern.startsWith('!')&&(slot+row)%2===0
+    const frame=extended?base.replace('~','~ '+extra):base
+    const translation=expand(vn,extended?gloss+' '+detail:gloss)
+    const word={key:deck.length,t:topic.t,topic,en:phrase,vi:gloss,frame,example:expand(frame,phrase),translation}
+    deck.push(word)
+    topic.words.push(word)
+   }
+   patternTopics.push(topic)
+   flashTopics.push(topic)
+  }
+ }
+}
 function addPatternCards(){
  const sentence=(frame,value)=>frame.replace('~',value).replace(/^./,c=>c.toUpperCase())
  return patternRows.map(([title,en,vi,tip,...pairs],i)=>{
