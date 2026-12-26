@@ -164,7 +164,7 @@ function lookup(c=filter,pg=0){
   const practice=i<topics.length?modes.map((m,k)=>`<button onclick="intro(${t.first+k})">${m}</button>`).join(''):i<345?`<button onclick="picTopic(${i-45})">Xem thẻ hình</button>`:t.i!=null?`<button onclick="lab('patterns',${t.i},1)">Luyện cấu trúc</button>`:t.field?`<button onclick="fieldHome(${t.field})">Luyện 10 câu</button>`:i>=645?`<button onclick="schoolPaper(${i-644},true)">Luyện 10 câu</button>`:''
   return `<details class="panel" ${query&&rank<=1?'open':''}><summary>${safe(t.title)}<small>${names[t.course]} · ${matches.length} mục</small></summary>${t.tip?'<p>'+safe(t.tip)+'</p>':''}${matches.map(({w})=>vocabularyRow(w)).join('')}<div class="filters"><button onclick="beginCards(${i})">Ôn thẻ</button>${practice}</div></details>`
  }).join('')
- const nav=pages===1?'':`<div class="filters"><button ${pg===0?'disabled':''} onclick="wordPage(${pg-1})">←</button><select aria-label="Trang chủ đề" onchange="wordPage(+this.value)">${Array.from({length:pages},(_,n)=>'<option value="'+n+'" '+(pg===n?'selected':'')+'>Trang '+(n+1)+' / '+pages+'</option>').join('')}</select><button ${pg===pages-1?'disabled':''} onclick="wordPage(${pg+1})">→</button></div>`
+ const nav=pages===1?'':`<div class="filters"><button aria-label="Trang chủ đề trước" ${pg===0?'disabled':''} onclick="wordPage(${pg-1})">←</button><select aria-label="Trang chủ đề" onchange="wordPage(+this.value)">${Array.from({length:pages},(_,n)=>'<option value="'+n+'" '+(pg===n?'selected':'')+'>Trang '+(n+1)+' / '+pages+'</option>').join('')}</select><button aria-label="Trang chủ đề tiếp theo" ${pg===pages-1?'disabled':''} onclick="wordPage(${pg+1})">→</button></div>`
  el('results').innerHTML=pictures+'<b>'+unique.size.toLocaleString('vi-VN')+' từ và cụm từ</b> · '+groups.length+' chủ đề'+(query?'':`<div class="filters"><button onclick="el('search').value='Cụm mới';lookup()">Cụm mới theo chủ đề</button></div>`)+nav+(html||link('Tra từ điển Anh – Việt',"lookupBox(el('search').value)"))+nav
 }
 function wordPage(pg){
@@ -203,7 +203,7 @@ function route(){
  if(root==='tu-vung-tranh')return picRoute(key,part)
  if(root==='mat-goc')return zeroRoute(key,part)
  if(root==='cham-ai')return studio(key,tests[+part+1]&&!isToe(+part+1)?+part+1:2,Math.max(0,Math.min(key==='writing'?1:2,Math.floor(Number(group)||1)-1)))
- if(root==='tu-hoc')return studyRoute(key,part)
+ if(root==='tu-hoc')return studyRoute(key,part,group)
  const c=slugs.indexOf(key),i=examSlugs.indexOf(key)
  if(root==='thi-thu'&&i>=0)return part==='ket-qua'?openExam(i,false,group,last):openExam(i,false,part,group)
  if(root==='khoa-hoc'&&c>=0)return course(c)

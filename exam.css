@@ -681,3 +681,16 @@ main :is(.filters,.row,.picGrid,.picOptions,.deskGroups)>*{min-width:0}
  main:has(#essayText)>.panel{max-width:900px;margin-inline:auto}
  main:has(#essayText)>.stepLinks{max-width:900px;margin-inline:auto}
 }
+
+.stepLinks.dictPager:not([hidden]){
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(88px,1.1fr) minmax(0,1fr);
+ gap:6px;align-items:stretch
+}
+.stepLinks.dictPager :is(button,select){min-width:0;width:100%;padding-inline:5px}
+.stepLinks.dictPager button:disabled{opacity:.52;cursor:default;background:transparent;color:inherit;border-color:var(--rule,#81999155)}
+#transcription{width:100%;min-height:112px;resize:vertical;scroll-margin-block:15vh}
+@media(max-width:740px){
+ .stepLinks.dictPager button{font-size:0.9em}
+ .quiz:has(#transcription) .filters button{flex:1 1 105px;justify-content:center}
+ .quiz:has(#transcription) .row{flex-wrap:wrap}
+}
