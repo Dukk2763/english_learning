@@ -151,6 +151,31 @@ with sync_playwright() as pw:
  assert p.locator('.sheetRow .right').count()==50
  assert p.locator('#item0 .wrong').count()==1
  p.locator('#resetSheet').tap()
+ print(ev(r"""()=>{
+let counts=[0,0,0,0,0], hints=[];const root=document.createElement('div')
+for(const deck of [originalPapers,thptPractice])for(const [year,{items}] of Object.entries(deck)){
+ let n=0
+ for(const [i,[q,a,,body]] of items.entries()){
+ if(body){
+ root.innerHTML=schoolReading(body,items,i)
+ n=root.querySelectorAll('.readLabel').length
+ if(n)counts[0]++
+ if(body.includes('[I]'))hints.push([year,n,root.querySelector('.readHint')?.innerText?.slice(0,62),root.querySelectorAll('.insertSlot').length])
+ }
+ for(const m of q.matchAll(/paragraph ([1-9])/ig))if(+m[1]>n)throw Error(year+' '+i)
+ }}
+for(const t of tests)for(const b of t.sections[1].blocks)if(b.body){
+ counts[1]++
+ root.innerHTML=stimulus(b,1)
+ if(root.querySelector('.readHint'))counts[2]++
+ if(root.querySelector('.readLabel'))counts[3]++
+ for(const q of b.qs)for(const m of q.p.matchAll(/paragraph ([A-Z])/g))if(!root.textContent.includes('Đoạn '+m[1]))throw Error(q.p)
+}
+for(const b of [...extraReading,...academicBank[1]])if(readingMarkup(b.text).includes('readHint'))counts[4]++
+if(hints.length!==4||hints.some(([year,n,hint,k])=>k!==4||n!==(year==='2025'?3:4)||!hint.includes(year==='2025'?'câu 27':'câu 20')))throw Error(JSON.stringify(hints))
+if(counts.join()!=='24,220,40,30,10')throw Error(counts)
+return counts
+ }"""))
  print(ev("""()=>{
   let total=0, passages=0
   for(const [year,{key,items}] of Object.entries(originalPapers)){
