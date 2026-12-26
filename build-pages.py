@@ -47,5 +47,6 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),handler) as server:
     try:
         for test in ('desk-test.py','study-test.py','section-test.py','upgrade-test.py'):
             subprocess.run([sys.executable,'-X','utf8',test,url],check=True)
+        subprocess.run([sys.executable,'-X','utf8','audio-test.py',url+'#/tai-lieu'],check=True)
     finally:
         server.shutdown()

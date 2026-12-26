@@ -559,8 +559,8 @@ function fieldHome(g){
 }
 const cardAudio=example=>{
  const w=cardQueue[0]
- if(w.photo!=null&&learning.accent!=='en-GB')picListen(w.photo,example?'example':'en')
- else speak(example?w.example:w.en)
+ if(w.photo!=null)picListen(w.photo,example?'example':'en')
+ else playExample(example?w.example:w.en)
 }
 const safe=escapeText
 const actions=(list)=>'<div class="filters">'+list.map(([t,fn])=>`<button onclick="${fn}">${t}</button>`).join('')+'</div>'
@@ -2196,12 +2196,84 @@ function themeState(){
 }
 function setNight(){document.documentElement.classList.toggle('night');learning.night=document.documentElement.classList.contains('night');themeState();saveLearning()}
 function setVoice(){Object.assign(learning,{accent:el('accent').value,speed:+el('speed').value,repeat:+el('repeat').value});saveLearning();loopSpeak('Good morning. How are you today?')}
-function loopSpeak(text,rate=1,accent=learning.accent){
- if(!window.speechSynthesis)return alert('Thiết bị không có giọng đọc.')
- stopPlayback()
- for(let i=0;i<(learning.repeat||1);i++){
-  const u=new SpeechSynthesisUtterance(text);u.lang=accent||'en-US';u.rate=(learning.speed||1)*rate;speechSynthesis.speak(u)
+var lingoPlaybackSession,voiceIndex
+function clearVoiceState(){
+ if(!lingoPlaybackSession)return
+ clearTimeout(lingoPlaybackSession.timeout)
+ lingoPlaybackSession.badge.remove()
+ lingoPlaybackSession=null
+}
+function spokenPath(text){
+ let hash=2166136261
+ for(const ch of text.trim())hash=Math.imul(hash^ch.charCodeAt(0),16777619)
+ return 'audio/say-'+(hash>>>0).toString(16).padStart(8,'0')+'.mp3'
+}
+function playExample(text){loopSpeak(text,1,learning.accent,spokenPath(text))}
+function recordedVoice(text){
+ if(!voiceIndex){
+  voiceIndex=new Map()
+  for(const w of deck)for(const field of ['en','example']){
+   const value=w[field]?.trim()
+   if(value)voiceIndex.set(value,w.photo!=null?'audio/pic-'+w.photo+'-'+field+'.mp3':spokenPath(value))
+  }
+  for(const c of clips)if(c.text)voiceIndex.set(c.text.trim(),c.path)
  }
+ return voiceIndex.get(text.trim())
+}
+function loopSpeak(text,rate=1,accent=learning.accent,src=recordedVoice(text)){
+ stopPlayback()
+ const badge=document.createElement('div')
+ badge.setAttribute('role','status')
+ badge.style.cssText='position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#183e39;color:white;border-radius:12px;padding:10px 16px;max-width:90vw;width:max-content;z-index:99999;pointer-events:none;font-size:15px'
+ ;(document.querySelector('dialog[open]')||document.body).append(badge)
+ const session=lingoPlaybackSession={badge}
+ const current=()=>lingoPlaybackSession===session
+ const status=(msg,ms)=>{
+  if(!current())return
+  clearTimeout(session.timeout)
+  badge.textContent=msg
+  if(ms)session.timeout=setTimeout(()=>{if(current())clearVoiceState()},ms)
+ }
+ const speed=rate*(learning.speed||1),uk=accent==='en-GB'
+ let left=learning.repeat||1
+ const again=play=>{if(current()){if(--left>0)play();else status(badge.textContent,900)}}
+ const failed=()=>status('Không phát được âm thanh. Kiểm tra mạng và giọng tiếng Anh của thiết bị.',5500)
+ function file(fallback=false){
+  const audio=zeroAudio=new Audio(src)
+  audio.playbackRate=speed
+  audio.onplaying=()=>status(fallback?'Thiếu giọng UK · Đang phát bản Mỹ (US)':'Đang phát · Anh–Mỹ (US)')
+  const play=()=>audio.play().catch(()=>{if(current())fallback?failed():tts(false)})
+  audio.onended=()=>again(play)
+  play()
+ }
+ function tts(canRetry){
+  const synth=window.speechSynthesis
+  const retry=()=>{if(current())canRetry&&src?file(true):failed()}
+  if(!synth||!window.SpeechSynthesisUtterance)return retry()
+  const voices=synth.getVoices(),lang=accent||'en-US'
+  const voice=voices.find(v=>v.lang.replace('_','-').toLowerCase()===lang.toLowerCase())
+  if(uk&&!voice&&src)return retry()
+  function play(){
+   const u=session.utterance=new SpeechSynthesisUtterance(text)
+   u.lang=lang;u.rate=speed
+   if(voice)u.voice=voice
+   const watchdog=setTimeout(()=>{
+    if(!current()||session.utterance!==u)return
+    u.onerror=u.onend=null
+    synth.cancel()
+    retry()
+   },5000)
+   u.onstart=()=>{clearTimeout(watchdog);status('Đang đọc · '+(voice?voice.name:lang))}
+   u.onend=()=>{clearTimeout(watchdog);again(play)}
+   u.onerror=()=>{clearTimeout(watchdog);retry()}
+   if(synth.paused)synth.resume()
+   synth.speak(u)
+  }
+  play()
+ }
+ status('Đang tải âm thanh…')
+ if(src&&!uk)file()
+ else tts(true)
 }
 document.documentElement.classList.toggle('night',!!learning.night);themeState()
 let account=null

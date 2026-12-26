@@ -6,6 +6,7 @@ files += ['audio/'+f+'.mp3' for f in json.loads(Path('jobs.json').read_text('utf
 files += ['photos/'+str(i)+'.jpg' for i in range(12)]
 files += sorted(p.as_posix() for p in Path('audio').glob('p-*-*.mp3'))
 files += ['audio/basic-'+str(i)+'.mp3' for i in range(219)]
+files += sorted(p.as_posix() for p in Path('audio').glob('say-*.mp3'))
 files += [f'audio/pic-{i}-{field}.mp3' for i in range(3000) for field in ('en','example')]
 files += [f'photos/{10000+i}.jpg' for i in range(3000)]
 files.append('photo-sources.json')

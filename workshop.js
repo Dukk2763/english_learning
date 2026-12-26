@@ -100,6 +100,9 @@ function speakScene(lines){
   u.lang=locale
   if(voices.length)u.voice=voices[i%Math.min(2,voices.length)]
   u.rate=learning.speed||1
+  u.onerror=e=>{
+   if(el('regionNote')&&!['canceled','interrupted'].includes(e.error))el('regionNote').textContent='Không phát được giọng đọc. Hãy thử đổi giọng hoặc kiểm tra cài đặt tiếng Anh.'
+  }
   speechSynthesis.speak(u)
  })
 }

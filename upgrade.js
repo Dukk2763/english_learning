@@ -70,7 +70,7 @@ const upgrade={
   if(q&&!/[<>]/.test(q)){this.d.queries=[...new Set([q,...this.d.queries||[]])].slice(0,6);desk.save()}
  },
  panel(){
-  el('learnTools').innerHTML='<div class="filters">'+[['Lộ trình kỹ năng','course'],['Đọc TXT / PDF','reader'],['Phòng nghe','audio'],['Lịch ôn FSRS','memory'],['Nhật ký học','history'],['Đã lưu','saved']].map(([t,f])=>'<button onclick="upgrade.'+f+'()">'+t+'</button>').join('')+'</div>'
+  el('learnTools').innerHTML='<div class="filters">'+[['Lộ trình kỹ năng','course'],['Đọc TXT / PDF','reader'],['Phòng nghe','audio'],['Kiểm tra 15 phút mỗi ngày','daily'],['Lịch ôn FSRS','memory'],['Nhật ký học','history'],['Đã lưu','saved']].map(([t,f])=>'<button onclick="upgrade.'+f+'()">'+t+'</button>').join('')+'</div>'
  },
  memory(){
   const all=Object.entries(learning.cards).filter(([k,c])=>c.fs&&deck[k])
@@ -235,19 +235,70 @@ const upgrade={
   }).join('')+'<div class="filters">'+(j?'<button onclick="upgrade.part('+(j-15)+')">Trước</button>':'')+(j+15<lines.length?'<button onclick="upgrade.part('+(j+15)+')">Tiếp</button>':'')+'</div>'
   el('readOut').scrollIntoView()
  },
+ dailyRows(date){
+  const rows=(desk.bank??=desk.makeBank()).filter(r=>r[4])
+  const offset=Date.parse(date)/86400000*20
+  // Walk the entire reviewed pool before repeating a question.
+  let step=37
+  if(rows.length%step===0)step=1
+  return Array.from({length:20},(_,i)=>rows[((offset+i)*step)%rows.length])
+ },
+ daily(){
+  const date=dayKey(),key='daily-'+date
+  const draft=this.d.quizzes?.[key]
+  if(draft)return studyHub.resume(Object.keys(this.d.quizzes).indexOf(key))
+  const done=this.d.dailyScore?.date===date?this.d.dailyScore:null
+  desk.modal('Kiểm tra hằng ngày · '+date,
+   '<p>20 câu điền từ theo ngữ cảnh · 15 phút. Đề đổi lúc 0 giờ theo giờ trên thiết bị.</p>'+
+   (done?'<p>Điểm lần đầu hôm nay <b>'+done.score+'/20</b>. Làm lại sẽ giữ nguyên điểm lần đầu.</p>':'')+
+   '<p>Đồng hồ vẫn chạy khi đóng bài. Mở lại để tiếp tục.</p><button id="dailyStart">'+(done?'Làm lại đề hôm nay':'Bắt đầu')+'</button>')
+  el('dailyStart').onclick=()=>{
+   if(date!==dayKey())return this.daily()
+   const qs=this.dailyRows(date).map(([a,vi,s,,r,course])=>({
+    p:r.p,a,o:desk.shuffle([a,...r.opts]),e:s+' · '+a+' — '+vi+'. '+r.why,
+    course,skill:'Từ vựng',reviewed:true,body:'Chọn phương án phù hợp nhất'
+   }))
+   desk.quiz(qs,900,'Kiểm tra 15 phút · '+date,'',{key})
+  }
+ },
+ labFeedback(text,answer,vi){
+  const input=el('labBlank'),out=el('labResult')
+  const raw=input.value.trim(),given=raw.toLowerCase(),target=answer.toLowerCase()
+  if(!raw){out.textContent='Hãy nghe và nhập một từ trước khi kiểm tra.';input.focus();return}
+  const ok=given===target
+  const pos=text.indexOf(answer)
+  const left=text.slice(0,pos),right=text.slice(pos+answer.length)
+  let reason='Bạn đã điền đúng từ trong bản ghi âm. Không phân biệt chữ hoa và chữ thường.'
+  if(!ok){
+   let i=0
+   while(i<target.length&&given[i]===target[i])i++
+   reason=given.includes(' ')?'Chỗ trống chỉ cần một từ.':
+    i===target.length?'Bạn viết thừa phần “'+raw.slice(i)+'” ở cuối từ.':
+    i===given.length?'Bạn còn thiếu phần “'+answer.slice(i)+'” ở cuối từ.':
+    'Từ bạn nhập khác lời thoại từ ký tự thứ '+(i+1)+'. Ở đây cần “'+answer[i]+'”, bạn viết “'+raw[i]+'”.'
+  }
+  const gloss=picWords.find(w=>w.en.toLowerCase()===target&&w.example===text)?.vi
+  out.innerHTML='<strong style="color:'+(ok?'var(--accent)':'#d44949')+'">'+(ok?'Đúng':'Chưa đúng')+' · '+safe(answer)+'</strong><br>'+safe(reason)+
+   '<br>'+safe(left)+'<mark>'+safe(answer)+'</mark>'+safe(right)+
+   (gloss?'<br>'+safe(answer+' — '+gloss):'')+(vi?'<br>'+safe(vi):'')
+ },
  audio(i=0){
   const c=clips[i],id=c.path.match(/pic-(\d+)-example/)?.[1]
   const vi=pictureTranslations[id]||wordData.pairs.find(x=>norm(x[0])===norm(c.text))?.[1]
-  const answer=c.text.match(/[a-zA-Z]{4,}/g)?.sort((a,b)=>b.length-a.length)[0]
+  const answer=c.text.match(/\b[a-zA-Z]{4,}\b/g)?.sort((a,b)=>b.length-a.length)[0]
   desk.modal('Phòng nghe · '+(i+1)+' / '+clips.length,'<div class="filters"><button onclick="upgrade.move(-1)">Trước</button><button onclick="upgrade.move(1)">Tiếp</button><button onclick="upgrade.move(200-upgrade.index)">Câu có bản dịch</button></div>'+
    '<audio id="sampleLab" controls></audio><canvas width="640" height="80" id="waveLab" aria-label="Dạng sóng âm thanh"></canvas><div class="filters"><button id="setA">Đặt A</button><button id="setB">Lặp đến B</button><button id="stopAB">Bỏ lặp</button><select aria-label="Tốc độ" onchange="el(\'sampleLab\').playbackRate=Number(this.value)"><option>1</option><option>0.75</option><option>0.5</option><option>1.25</option></select></div><div id="transLab">'+
-   (answer?'<p>'+safe(c.text.replace(answer,' ____ '))+'</p><input id="labBlank" placeholder="Điền từ còn thiếu"><button class="link" id="labCheck">Kiểm tra</button><p role="status" id="labResult"></p>':'')+
+   (answer?'<p>'+safe(c.text.replace(answer,' ____ '))+'</p><input id="labBlank" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Điền từ còn thiếu" placeholder="Điền từ còn thiếu"><button class="link" id="labCheck">Kiểm tra</button><p role="status" id="labResult"></p>':'')+
    '<details><summary>Lời thoại</summary>'+safe(c.text)+'<p>'+safe(vi||'')+'</p></details></div><label>Hoặc nghe tệp riêng dưới 20 MB<input type="file" accept="audio/*" id="ownSound"></label><div id="subLab"></div>'+voiceControls())
   this.index=i
   const a=el('sampleLab'),canvas=el('waveLab')
   const resetSubs=this.subtitles(a)
   let start=0,end=0,local
-  if(answer)el('labCheck').onclick=()=>el('labResult').textContent=norm(el('labBlank').value)===norm(answer)?'Đúng':'Đáp án · '+answer
+  if(answer){
+   el('labCheck').onclick=()=>this.labFeedback(c.text,answer,vi)
+   el('labBlank').oninput=()=>el('labResult').replaceChildren()
+   el('labBlank').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();el('labCheck').click()}}
+  }
   el('setA').onclick=()=>{start=a.currentTime;end=0;el('setA').textContent='A · '+start.toFixed(1)}
   el('setB').onclick=()=>{if(a.currentTime>start){end=a.currentTime;a.currentTime=start;a.play().catch(()=>{})}}
   el('stopAB').onclick=()=>{start=end=0;el('setA').textContent='Đặt A'}

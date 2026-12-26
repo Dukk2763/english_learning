@@ -1,0 +1,41 @@
+"""Test actual media playback with browser voices disabled, including mobile taps."""
+import json,sys
+from pathlib import Path
+sys.path.insert(0,'.test-tools')
+from playwright.sync_api import sync_playwright
+
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(channel='chrome')
+    page=browser.new_page(viewport={'width':360,'height':720},has_touch=True,service_workers='block')
+    page.add_init_script("Object.defineProperty(window,'speechSynthesis',{value:undefined})")
+    errors=[]
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    page.goto(sys.argv[1],timeout=90000)
+    page.set_default_timeout(6000)
+    ev=page.evaluate
+    paths=ev("""()=>{
+      const refs=[...document.querySelectorAll('#reference article p[lang=en]')]
+      if(refs.length!==216)throw Error('reference list')
+      return [...new Set([...refs.map(x=>spokenPath(x.textContent)),...deck.flatMap(w=>['en','example'].map(f=>w.photo!=null?'audio/pic-'+w.photo+'-'+f+'.mp3':spokenPath(w[f]))),...clips.map(c=>c.path)])]
+    }""")
+    files=set(json.loads(Path('offline-list.json').read_text('utf8')))
+    missing=[path for path in paths if not path or '/'+path not in files or not Path(path).is_file()]
+    assert not missing,missing[:5]
+    def play(selector,pattern):
+        ev('stopPlayback()')
+        page.locator(selector).first.tap()
+        page.wait_for_function("zeroAudio && zeroAudio.currentTime>0 && zeroAudio.duration>0")
+        assert pattern in ev('zeroAudio.src')
+    ev("el('ref-0-0').closest('details').open=true")
+    play('#ref-0-0 button','say-')
+    ev('cardQueue=[deck[0]];cardCount=1;flash()')
+    play('[onclick="cardAudio(false)"]','say-')
+    play('[onclick="cardAudio(true)"]','say-')
+    ev('render(picControls(0))')
+    play('button:has-text("UK · Anh")','pic-0-en')
+    assert 'Thiếu giọng UK' in ev('lingoPlaybackSession.badge.textContent')
+    play('button:has-text("US · Mỹ")','pic-0-en')
+    play('button:has-text("Chậm")','pic-0-en')
+    assert ev('zeroAudio.playbackRate<1')
+    assert not errors,errors
+    print('Verified paths',len(paths),'and mobile playback')

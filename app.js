@@ -19,6 +19,7 @@ document.addEventListener('keydown',event=>{
  }
 })
 function stopPlayback(except){
+ if(typeof clearVoiceState==='function')clearVoiceState()
  window.speechSynthesis?.cancel()
  stopZero()
  document.querySelectorAll('audio').forEach(audio=>{
@@ -72,7 +73,7 @@ let full
 function start(q){full=!q;queue=q||lessons[id].q.map((_,i)=>i)
 if(lessons[id].words)for(let i=queue.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}
 pos=points=0;miss=[];question()}
-function speak(t=lessons[id].q[queue[pos]][0].slice(1)){if(!window.speechSynthesis)return alert('Trình duyệt không hỗ trợ đọc tiếng Anh.');if(typeof loopSpeak==='function')return loopSpeak(t);let u=new SpeechSynthesisUtterance(t);u.lang=learning.accent||"en-US";u.rate=learning.speed||.87;speechSynthesis.cancel();speechSynthesis.speak(u)}
+function speak(t=lessons[id].q[queue[pos]][0].slice(1)){if(typeof loopSpeak==='function')return loopSpeak(t);if(!window.speechSynthesis)return alert('Trình duyệt không hỗ trợ đọc tiếng Anh.');let u=new SpeechSynthesisUtterance(t);u.lang=learning.accent||"en-US";u.rate=learning.speed||.87;speechSynthesis.cancel();speechSynthesis.speak(u)}
 function question(){
 locked=false
 quizPath()
@@ -446,7 +447,7 @@ take for granted|coi là điều hiển nhiên|I took clean water for [granted/g
 function usageArticle(title,form,use,example,note,id){
  return `<article id="ref-${id}"><h4>${safe(title)}</h4><b>${safe(form)}</b>${use?'<p>'+safe(use)+'</p>':''}
  <p lang="en"><i>${safe(example)}</i></p><small>${safe(note)}</small>
- <div class="filters"><button onclick="loopSpeak(this.closest('article').querySelector('i').textContent)">▷ Nghe ví dụ</button><button onclick="focusReference()">Tìm mục khác ↑</button></div></article>`
+ <div class="filters"><button onclick="playExample(this.closest('article').querySelector('[lang=en]').textContent)">▷ Nghe ví dụ</button><button onclick="focusReference()">Tìm mục khác ↑</button></div></article>`
 }
 function focusReference(){
  const field=el('refQuery')
