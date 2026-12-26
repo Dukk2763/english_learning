@@ -162,9 +162,9 @@ function academicAudio(n,s){
 const workplaceDocs=[
  [
   "Building access",
-  "The lock on the @ has been replaced. Your old key will still open the front gate. Please collect a replacement from the # by % and return the old one in the envelope provided.",
+  "The lock on the @ has been replaced. Your old key will still open the front gate. Please collect a replacement key from the # by % and return the old one in the envelope provided.",
   "What has changed?~A lock on the premises~The front gate~Office hours~A postal address~Chìa cũ vẫn mở cổng chính, chỉ khóa khu vực bên trong đã đổi.",
-  "Who hands out the new keys?~#~collect a replacement from"
+  "Who hands out the new keys?~#~collect a replacement key from"
  ],
  [
   "Travel desk",
@@ -337,7 +337,23 @@ function businessReading(n,s){
  })
  s.blocks.slice(34).forEach((block,j)=>{
   const index=j<2?(j+n)%2:j<9?2+(j-2+n)%7:j===9?9:10+(j-10+n)%5
-  const [heading,body,...questions]=workplaceDocs[index]
+  let [heading,body,...questions]=workplaceDocs[index]
+  if(index<2){
+   const messages=[
+    ['Please keep your old key for the front gate. We fitted a new lock at the entrance to the @ this morning. Anyone who uses that entrance should collect a replacement key from the # by %.','The airline has confirmed your flight for %. A window seat was unavailable when I booked, so I put your name on the waiting list. After the trip, please send your boarding pass to the #.'],
+    ['Have you had trouble getting into the @? The trouble is with the lock, which was replaced overnight. Your key still works at the front gate. You can collect a replacement key from the # on %.','Your flight for % is confirmed, and the ticket is attached. I have asked the airline to move you to a window seat if one becomes available. Once you are back, send your boarding pass to the # for reimbursement.'],
+    ['A locksmith installed a new lock on the door to the @ during the shutdown. Before your shift on %, collect a replacement key from the #. Keep the original key for the front gate.','I booked your flight for % as agreed. All the window seats were taken, but the airline will let us know if someone cancels. Please send your boarding pass to the # on your return.'],
+    ['One item from the security meeting concerns staff who use the @. Its entrance has a new lock. Please collect a replacement key from the # by % and retain your old key for the front gate.','Your reservation is confirmed for %. The airline cannot yet guarantee a window seat. Remember to send your boarding pass to the # after you get back so we can close the expense claim.'],
+    ['The front gate still takes the same key. Only the lock at the entrance to the @ has been changed. If you need access, collect a replacement key from the # before the store opens on %.','I checked with the carrier this morning. You are on the % flight, but your request for a window seat is still pending. When you return, send your boarding pass to the #.'],
+    ['Following a report of a missing key, we replaced the lock at the entrance to the @. Staff can collect a replacement key from the # starting %. There is no change to the front gate.','Your % flight to the medical conference is confirmed. The airline will try to find you a window seat at check-in. Please send your boarding pass to the # after the conference.'],
+    ['The new lock at the entrance to the @ is now in use. If you are working there on %, collect a replacement key from the # before service begins. Your old key still opens the front gate.','Your flight for % is confirmed. The ticket is in your inbox. I will check again tomorrow about a window seat, as none were available today. After travelling, send your boarding pass to the #.'],
+    ['Security has replaced the lock at the entrance to the @. Your existing key is still needed at the front gate. From % onwards, collect a replacement key from the # for the inner entrance.','Good news about your booking. Your flight on % is confirmed. The airline has waitlisted you for a window seat. For the expense report, send your boarding pass to the # when you return.']
+   ]
+   body=messages[n][index]
+   const prompts=index?['Which request is on the waiting list?','What depends on availability?','What might a cancellation make possible?','What has the airline yet to guarantee?','Which part of the booking is pending?','What might be arranged at check-in?','What will the writer check again tomorrow?','What has the airline waitlisted the traveler for?']:['What was installed this morning?','What was replaced overnight?','What did the locksmith install?','What change concerns employees using the entrance?','Which item has been changed?','What was replaced after the incident?','What is now in use?','What did security replace?']
+   questions[0]=questions[0].replace(/^[^~]+/,prompts[n])
+  }
+
   const room=rooms[(n+index*3)%rooms.length],staff=staffRoles[(n*3+j)%staffRoles.length],day=weekdays[(n+j)%7]
   const price=24+index+3*n,discount=3+n,count=2+n
   const values={'@':room,'#':staff,'%':day}
@@ -579,9 +595,29 @@ function academicReading(n,s){
   const [issue,role,sites,material,change,outcome,factor,finding,place]=studiesPlus[k]
   const city=venues[k],yr=1997+k,count=20+2*k,period=6+n,team=venues[(k+4)%26]
   const source=['diaries','photographs','interviews'][j],month='March April May June July August September October'.split(' ')[n]
+  const enquiry=[
+   'In YEAR the CITY council put TOPIC on its agenda. Several members called for a larger budget.',
+   'A debate over TOPIC reached the council chamber in CITY in YEAR. At first, councillors saw a shortage of funds as the chief obstacle.',
+   'Money dominated the discussion when CITY councillors met in YEAR to consider TOPIC.',
+   'At a YEAR meeting in CITY, councillors argued that progress on TOPIC would require a substantial increase in spending.',
+   'In CITY, TOPIC attracted the attention of the local council in YEAR. Its initial proposal was simply to spend more.',
+   'The minutes of a council meeting held in CITY in YEAR record a request for additional funding for TOPIC.',
+   'When TOPIC came up for discussion in YEAR, members of the CITY council were inclined to increase the budget.',
+   'A call for more investment in TOPIC prompted a council debate in CITY in YEAR.'
+  ][n].replace('YEAR',yr).replace('CITY',city).replace('TOPIC',researchThemes[k])
+  const yearPrompt=[
+   'The council considered SUBJECT in ____.',
+   'The local debate about SUBJECT reached the council chamber in ____.',
+   'The meeting about the cost of SUBJECT took place in ____.',
+   'Councillors argued for higher spending on SUBJECT in ____.',
+   'The council took an interest in SUBJECT in ____.',
+   'The minutes recording the request for funds for SUBJECT date from ____.',
+   'An increase in the budget for SUBJECT was considered in ____.',
+   'The debate about investment in SUBJECT was held in ____.'
+  ][n].replace('SUBJECT',researchThemes[k])
   const [opening,measure,term,observation,implication]=fieldNotes[k]
   const text=[
-   `A. ${opening} ${issue} When the council in ${city} discussed ${researchThemes[k]} in ${yr}, the first response was to ask for more money. A small team from ${team} University proposed a different starting point. Before deciding what to buy, it would investigate whether ${change} made a measurable difference. The council agreed to fund a pilot project for ${period} months. Local ${role} were invited to an introductory meeting at the ${place}. Their practical knowledge would prove as valuable as the equipment supplied by the university.`,
+   `A. ${opening} ${issue} ${enquiry} A small team from ${team} University proposed a different starting point. Before deciding what to buy, it would investigate whether ${change} made a measurable difference. The council agreed to fund a pilot project for ${period} months. Local ${role} were invited to an introductory meeting at the ${place}. Their practical knowledge would prove as valuable as the equipment supplied by the university.`,
    `B. ${measure} The measure finally chosen was ${outcome}. To put the numbers in context, the ${role} could attach a short account of anything unusual they had noticed. No financial rewards were offered for positive results.`,
    `C. In ${month}, researchers selected ${count} ${sites} from a longer list. They matched them in pairs according to size and location. In each pair, one was selected by chance for the new approach, while the other continued as before. The decision was made after the initial observations had been recorded. This was important because knowing which group would receive the intervention might have influenced the way people described the starting conditions. Each pair was given a number rather than a public name.`,
    `D. Much of the evidence came from ${source}. A paper form was also available for anyone who preferred it. At first, the entries relating to ${material} varied so much in detail that comparison was almost impossible. One observer might provide a full paragraph, while another might simply leave an empty space. The project leader introduced a shared checklist. It distinguished between an activity that had not occurred and one that nobody had been available to record. Earlier entries were retained but marked as less reliable.`,
@@ -616,7 +652,7 @@ function academicReading(n,s){
   const detail=observation.split(/(?<=\.) /)[0]
   const focus=detail.toLowerCase().match(/[a-z]{5,}/g).sort((a,b)=>b.length-a.length)[0]
   const details=[
-   fill('The council discussed the issue in ____.',yr,'A'),
+   fill(yearPrompt,yr,'A'),
    fill('The team came from ____ University.',team,'A'),
    fill('The pilot was funded for ____ months.',period,'A'),
    fill('The opening meeting was held at the ____.',place,'A'),

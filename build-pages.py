@@ -6,10 +6,10 @@ from pathlib import Path
 site = Path('.test-tools/pages/english_learning')
 if not (site / '.git').is_file():
     raise SystemExit('Prepare the gh-pages worktree first (see README.md).')
-files = ['exam.css', 'icon.svg', 'icon-192.png', 'icon-512.png', 'offline-list.json', 'CMU-LICENSE.txt']
+files = ['word-groups.json', 'exam.css', 'icon.svg', 'icon-192.png', 'icon-512.png', 'offline-list.json', 'CMU-LICENSE.txt']
 files += [name + '.js' for name in (
     'data art library academic skills-bank bank ai original-papers reading-sources thpt exam learner basics picture-art picture-extra pictures app '
-    'lexicon extra-forms practice-plus workshop patterns plus sw'
+    'lexicon extra-forms practice-plus workshop patterns desk plus sw'
 ).split()]
 shutil.copytree('dictionary', site/'dictionary', dirs_exist_ok=True)
 for file in files:

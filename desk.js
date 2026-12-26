@@ -1,0 +1,1261 @@
+// Personal study tools. No account credentials are written to the backup.
+const desk={
+ get data(){return learning.workspace??={}},
+ save(){saveLearning()},
+ dialog:null, hits:[], timer:null,
+ modal(title,html){
+  const d=this.dialog??=document.body.appendChild(document.createElement('dialog'))
+  d.className='studyDrawer'
+  d.innerHTML='<div class="drawerTitle"><h3>'+safe(title)+'</h3><button aria-label="Đóng" onclick="desk.dialog.close()">×</button></div>'+html
+  d.onclick=e=>{if(e.target===d){const b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()}}
+  if(!d.open)d.showModal()
+  d.onclose=()=>{if(!d.open)clearInterval(this.timer)}
+  d.scrollTop=0
+ },
+ init(){
+  for(let i=0;clips.length<200&&i<164;i++){
+   const w=picWords[Math.floor(i*1000/164)]
+   clips.push({l:{title:picTopics[w.t].title+' · '+w.en,course:0},text:w.example,path:'audio/pic-'+w.id+'-example.mp3',k:0})
+  }
+  document.addEventListener('play',e=>this.loop(e.target),true)
+  const bar=document.querySelector('.bar')
+  const search=document.createElement('button')
+  search.className='tool deskSearch'
+  search.setAttribute('aria-label','Tìm toàn bộ học liệu')
+  search.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>'
+  search.onclick=()=>this.search()
+  bar.insertBefore(search,bar.querySelector('.tool'))
+  const dock=document.createElement('div')
+  dock.id='studyDock'
+  dock.setAttribute('role','navigation')
+  dock.setAttribute('aria-label','Lối tắt học tập')
+  dock.innerHTML=['Trang chủ','Học tập','Luyện thi','Ôn tập','Cá nhân'].map((x,i)=>'<button onclick="'+['show(0)','show(1)','show(6)','mistakes()','desk.home()'][i]+'"><svg viewBox="0 0 24 24"><path d="'+['M3 10L12 3 21 10V21H15V14H9V21H3Z','M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20','M5 4H19V21H5ZM9 9H15M9 13H15M9 17H12','M3 11A9 9 0 1 1 5 18M3 4V11H10M12 7V12L15 14','M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7M4 21Q4 14 12 14T20 21Z'][i]+'"/></svg>'+x+'</button>').join('')
+  document.body.appendChild(dock)
+  document.addEventListener('keydown',e=>{
+   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!document.querySelector('dialog[open]')){e.preventDefault();this.search()}
+   if(e.key==='Escape')document.body.classList.remove('readingFocus')
+  })
+  addEventListener('scroll',()=>{clearTimeout(this.scroller);const path=routePath();this.scroller=setTimeout(()=>{if(path===routePath())this.rememberY(path)},150)},{passive:true})
+  addEventListener('pagehide',()=>this.rememberY(routePath()))
+  this.font(this.data.size||100)
+  const seen=new Set(wordData.pairs.map(x=>norm(x[0])))
+  for(const [en,vi,at] of Object.values(wordData.examples).flat()){
+   if(wordData.pairs.length>=2000)break
+   if(en&&vi&&at&&en.length<120&&en.split(' ').length>=3&&!seen.has(norm(en))){wordData.pairs.push([en,vi,at]);seen.add(norm(en))}
+  }
+  for(const w of picWords){
+   if(wordData.pairs.length>=2000)break
+   if(pictureTranslations[w.id]&&!seen.has(norm(w.example))){
+    wordData.pairs.push([w.example,pictureTranslations[w.id],'Lingo · '+w.en]);seen.add(norm(w.example))
+   }
+  }
+ },
+ rememberY(path){try{sessionStorage.setItem('lingoY'+path,String(scrollY))}catch{}},
+ font(n){this.data.size=Math.min(130,Math.max(90,Number(n)||100));document.documentElement.style.setProperty('--studySize',this.data.size+'%')},
+ remember(path,title,state){
+  if(!restoring&&routePath()!==path)this.rememberY(routePath())
+  if(!/^\/(bai-hoc|hoc\/|mat-goc\/|tu-vung-tranh\/|thi-thu\/|thi-thpt\/|chep-chinh-ta\/|tu-hoc\/|luyen-tap\/|goc-hoc\/)/.test(path)||path.startsWith('/hoc/settings'))return
+  const label=title+(path.startsWith('/hoc/patterns/')?' · '+(patternTopics[+path.split('/')[3]]?.title||''):'')+(path.startsWith('/bai-hoc/')&&state.queue&&!state.result?' · Câu '+(state.pos+1):'')
+  const family=path.split('/cau/')[0]
+  const rec={path,label,state:path.startsWith('/bai-hoc/')?JSON.parse(JSON.stringify(state)):{}}
+  const list=this.data.recent||[]
+  if(list[0]?.path===path&&list[0].label===label&&!state.queue)return
+  this.data.recent=[rec,...list.filter(r=>r.path.split('/cau/')[0]!==family)].slice(0,12)
+  this.save()
+ },
+ open(r){
+  if(!r||!/^\/[a-z0-9-]+(?:\/[a-z0-9-]+)*$/i.test(r.path))return
+  this.rememberY(routePath())
+  history.pushState(r.state||{},'',staticSite?'#'+r.path:r.path)
+  route()
+ },
+ recent(){
+  const r=this.data.recent?.[0]
+  return r?'<button class="item continueStudy" onclick="desk.open(desk.data.recent[0])"><span><small>Tiếp tục học</small>'+safe(r.label)+'</span>'+arrow+'</button>':''
+ },
+ after(){
+  if(!el('studyDock'))return
+  clearInterval(this.timer)
+  document.body.classList.remove('readingFocus')
+  this.dialog?.close()
+  const path=routePath()
+  const exam=!!main.querySelector('.timerbar')
+  const compact=exam||!!main.querySelector('#patternQuiz,#feedback,#picChoices,#typedPlus,#tileBank')
+  document.body.classList.toggle('studyCompact',compact)
+  const active=path==='/'?0:page===6?2:path.includes('loi-sai')||path.includes('cau-sai')?3:page===1?1:4
+  Array.from(el('studyDock').children).forEach((b,i)=>b.setAttribute('aria-current',active===i?'page':'false'))
+  if(path==='/')main.insertAdjacentHTML('afterbegin',this.recent()+link('Không gian cá nhân · Học và ôn tập','desk.home()'))
+  if(path==='/khoa-hoc'||path==='/tien-do')main.insertAdjacentHTML('afterbegin',this.recent()+link('Không gian cá nhân · Tìm kiếm, trò chơi và sao lưu','desk.home()'))
+  if(path!=='/'&&!exam&&path!=='/goc-hoc'){
+   const tools=document.createElement('div')
+   tools.className='studyTools'
+   tools.innerHTML='<button onclick="desk.search()">Tìm bài</button><button onclick="desk.notes()">Ghim · Ghi chú</button><button onclick="document.body.classList.toggle(\'readingFocus\')">Tập trung</button>'
+   main.prepend(tools)
+  }
+  if(restoring&&!compact)try{const y=Number(sessionStorage.getItem('lingoY'+path));if(y>0)requestAnimationFrame(()=>{if(routePath()===path)scrollTo(0,y)})}catch{}
+ },
+ notes(){
+  const p=routePath(),d=this.data
+  const pins=d.pins??={}
+  const notes=d.notes??={}
+  this.modal('Ghi chú bài học','<p>'+safe(document.title)+'</p><textarea id="studyNote" rows="5" maxlength="3000" placeholder="Ghi lại điểm cần nhớ…">'+safe(notes[p]||'')+'</textarea><label><input type="checkbox" id="studyPin" '+(pins[p]?'checked':'')+'> Ghim bài này</label><div class="filters"><button id="studyKeep">Lưu</button><button id="studyIssue">Báo lỗi câu hỏi</button></div><small>Phản hồi lưu trên máy và có trong bản sao lưu.</small>')
+  el('studyKeep').onclick=()=>{
+   if(el('studyPin').checked)pins[p]={path:p,label:document.title,state:history.state?.queue?history.state:{}};else delete pins[p]
+   if(el('studyNote').value.trim())notes[p]=el('studyNote').value.trim();else delete notes[p]
+   this.save();this.dialog.close()
+  }
+  el('studyIssue').onclick=()=>{
+   const msg=el('studyNote').value.trim()
+   if(!msg){el('studyNote').placeholder='Hãy mô tả lỗi trước khi lưu';el('studyNote').focus();return}
+   ;(d.issues??=[]).push({date:dayKey(),path:p,note:msg,question:main.querySelector('#patternQuiz h3,main h3')?.innerText||document.title})
+   this.save();this.dialog.close()
+  }
+ },
+ search(){
+  this.modal('Tìm học liệu','<input type="search" id="studyQuery" placeholder="Tên bài, cụm từ, nghĩa, kỹ năng…" aria-label="Từ khóa"><div class="filters"><select id="studyCourse" aria-label="Khóa học"><option value="-1">Tất cả khóa</option>'+names.map((n,i)=>'<option value="'+i+'">'+n+'</option>').join('')+'</select><select id="studyStatus" aria-label="Tiến độ"><option value="">Mọi trạng thái</option><option>Chưa học</option><option>Đang học</option><option>Đã làm</option></select></div><div id="studyResults"></div>')
+  const rows=[]
+  const add=(title,kind,c,run,status='',text='')=>rows.push({title,kind,c,run,status,text:norm(title+' '+kind+' '+(names[c]||'')+' '+text)})
+  lessons.forEach((l,i)=>add(l.title,l.type,l.course,()=>intro(i),done(i)?'Đã làm':this.data.recent?.some(r=>r.path.startsWith('/bai-hoc/'+(i+1)+'/'))?'Đang học':'Chưa học',l.tip))
+  patternTopics.forEach(t=>add(t.en.replace('~','___'),'Cấu trúc · '+t.title,t.course,()=>lab('patterns',t.i),Object.hasOwn(learning.patternScores||{},t.i)?'Đã làm':this.data.recent?.some(r=>r.path.startsWith('/hoc/patterns/'+t.i+'/'))?'Đang học':'Chưa học',t.words.map(w=>w.example+' '+w.translation).join(' ')))
+  for(let i=0;i<42;i++)add(zeroLabel(i),'Mất gốc',0,()=>zeroOpen(i),zeroPassed(i)?'Đã làm':zeroProgress.best[i]!=null?'Đang học':'Chưa học')
+  this.frames.forEach((g,i)=>g.rows.forEach(r=>add([r.head,g.form,g.tail].join(" "),"Mẫu kết hợp · "+r.vi,-1,()=>this.framesPage(i))))
+  tests.forEach((t,i)=>{const a=readAttempt(i);add(t.name,'Thi thử',isToe(i)?1:2,()=>openExam(i),a?.done?'Đã làm':a?'Đang học':'Chưa học')})
+  schoolPapers.forEach(p=>add('THPT '+p.year,'Đề gốc',-1,()=>schoolPaper(p.year,false,true)))
+  for(let c=0;c<3;c++)for(let k=0;k<3;k++)skillLibraryRows(c,k).forEach(t=>add(t.name,['Listening','Reading','Writing'][k],c,()=>k===2?writeTask(t.id):usageQuiz(t.id),'',t.text||t.prompt||''))
+  menu.filter(x=>!['admin','friends','chat'].includes(x[0])).forEach(([k,t,s])=>add(t,'Tự học',-1,()=>lab(k),'',s))
+  deck.forEach(w=>add(w.en,'Từ vựng · '+w.vi,w.topic.course,()=>lookupBox(w.en),learning.cards[w.key]?'Đã làm':'Chưa học'))
+  const draw=(limit=25)=>{
+   const q=norm(el('studyQuery').value),c=+el('studyCourse').value,s=el('studyStatus').value
+   this.hits=rows.filter(x=>(c===-1||x.c===c)&&(!s||x.status===s)&&x.text.includes(q)).sort((a,b)=>rank(a)-rank(b))
+   function rank(x){const t=norm(x.title);return t===q?0:t.startsWith(q)?1:t.includes(q)?2:3}
+   el('studyResults').innerHTML='<small>'+this.hits.length+' kết quả</small>'+this.hits.slice(0,limit).map((r,i)=>'<button class="item" onclick="desk.dialog.close();desk.hits['+i+'].run()"><span>'+safe(r.title)+'<small>'+safe([r.kind,names[r.c],r.status].filter(Boolean).join(' · '))+'</small></span></button>').join('')+(limit<this.hits.length?'<button class="link" id="studyMore">Xem thêm</button>':'')
+   if(el('studyMore'))el('studyMore').onclick=()=>draw(limit+25)
+  }
+  for(const node of this.dialog.querySelectorAll('input,select'))node.oninput=()=>draw()
+  draw();el('studyQuery').focus()
+ },
+
+ keys(){return Object.keys(localStorage).filter(k=>synced.includes(k)||/^lingo(?:\.exam\.\d+\.\d+|:\/(?:thi-thpt\/\d{4}(?:\/goc|:practice1)|de-cum-tu\/\d+))$/.test(k))},
+ backup(){
+  this.save()
+  const records=Object.fromEntries(this.keys().map(k=>[k,JSON.parse(localStorage[k])]))
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'lingo-1',records})],{type:'application/json'}))
+  a.download='lingo-'+dayKey()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+ },
+ async restore(f){
+  if(!f)return
+  try{
+   if(f.size>12000000)throw Error()
+   const {format,records}=JSON.parse(await f.text(),(k,v)=>{
+    if(['__proto__','prototype','constructor'].includes(k)||typeof v==='string'&&/<[a-z!/]/i.test(v))throw Error()
+    return v
+   })
+   if(format!=='lingo-1'||!records?.lingoPractice1?.cards)throw Error()
+   const profile=records.lingoPractice1
+   for(const k of ['stars','cards','errors','dict','days'])if(!profile[k]||typeof profile[k]!=='object'||Array.isArray(profile[k]))throw Error()
+   for(const arr of [profile.placement,profile.history,profile.workspace?.recent])if(arr!=null&&!Array.isArray(arr))throw Error()
+   if(profile.workspace&&typeof profile.workspace!=='object')throw Error()
+   const pairs=Object.entries(records)
+   for(const [k,v] of pairs){
+    if(!synced.includes(k)&&!/^lingo(?:\.exam\.\d+\.\d+|:\/(?:thi-thpt\/\d{4}(?:\/goc|:practice1)|de-cum-tu\/\d+))$/.test(k))throw Error()
+    if(!v||typeof v!=='object')throw Error()
+   }
+   if(!confirm('Khôi phục '+pairs.length+' mục? Tiến độ hiện tại trên trình duyệt này sẽ bị thay thế. Chỉ dùng tệp do bạn tự xuất.'))return
+   const old=this.keys().map(k=>[k,localStorage[k]])
+   try{
+    old.forEach(([k])=>localStorage.removeItem(k))
+    for(const [k,v] of pairs)localStorage.setItem(k,JSON.stringify(v))
+   }catch(e){this.keys().forEach(k=>localStorage.removeItem(k));old.forEach(([k,v])=>localStorage.setItem(k,v));throw e}
+   location.reload()
+  }catch{alert('Không thể khôi phục. Kiểm tra định dạng tệp và dung lượng trình duyệt.')}
+ },
+ home(k='',i=0){
+  if(k==='conversation')return this.conversation(Math.min(199,Math.max(0,Math.floor(i))))
+  if(k==='speaking')return this.speaking(i)
+  if(k==='essay')return this.essay(i)
+  if(k==='frames')return this.framesPage(i)
+  if(k==='basic')return this.foundation(Math.min(77,Math.max(0,Math.floor(i))))
+  if(k==='reader')return this.reader(Math.floor(i))
+  page=7;visit('/goc-hoc','Không gian cá nhân')
+  const d=this.data
+  const days=Object.entries(learning.days)
+  const due=deck.filter(w=>learning.cards[w.key]?.day<=dayKey())
+  const list=rows=>rows.map((r,i)=>'<button class="item" onclick="desk.open(desk.items['+(this.items.push(r)-1)+'])"><span>'+safe(r.label)+'<small>'+safe(d.notes?.[r.path]||'')+'</small></span></button>').join('')||'<p>Chưa có bài.</p>'
+  this.items=[]
+  const remaining=Math.round((Date.parse(d.date)-Date.parse(dayKey()))/86400000)
+  render('<h2>Không gian cá nhân</h2>'+this.hub()+
+   '<section class="panel"><h3>Mục tiêu '+(remaining>=0?'· Còn '+remaining+' ngày':'')+'</h3><label>Ngày thi <input type="date" value="'+safe(d.date||'')+'" onchange="desk.data.date=this.value;desk.save();desk.home()"></label><div class="testgrid">'+[7,30,365].map(n=>{
+    const a=days.filter(([day])=>day>=dayKey(1-n)&&day<=dayKey())
+    return '<p><b>'+n+' ngày qua</b><br>'+a.length+' ngày học · '+a.reduce((s,x)=>s+Number(x[1]),0)+' lượt</p>'
+   }).join('')+'</div><p>'+due.length+' thẻ đến hạn · '+due.filter(w=>learning.cards[w.key].day<dayKey(-3)).length+' thẻ trễ hơn 3 ngày</p>'+link('Ôn thẻ đến hạn','desk.play(0,true)')+'</section>'+
+   '<div class="testgrid"><section><h3>Đã ghim và ghi chú</h3>'+list(Object.values({...Object.fromEntries(Object.keys(d.notes||{}).map(path=>[path,{path,label:path}])),...d.pins}))+'</section><section><h3>Học gần đây</h3>'+list(d.recent||[])+'</section></div>'+
+   '<details><summary>Tốc độ đọc</summary>'+(d.speeds||[]).map(x=>'<p>'+safe(x.date)+' · '+Number(x.speed)+' từ/phút</p>').join('')+'</details><details><summary>Lịch sử thi</summary>'+(learning.history||[]).map(x=>'<p>'+safe(x)+'</p>').join('')+'</details>'+
+   '<section class="panel"><h3>Hiển thị và dữ liệu</h3><label>Cỡ chữ <input type="range" min="90" max="130" step="5" value="'+d.size+'" oninput="desk.font(this.value)" onchange="desk.save()"></label><button class="link" onclick="desk.storage()">Quản lý lưu trữ ngoại tuyến</button><p>Tệp chứa dữ liệu học cá nhân, gồm cả bài viết. Hãy giữ riêng tư.</p><div class="filters"><button onclick="desk.backup()">Tải bản sao JSON</button><label>Khôi phục <input type="file" accept=".json" onchange="desk.restore(this.files[0]);this.value=\'\'"></label></div></section>')
+ },
+ reader(i){
+  i=Math.max(0,Math.min(Math.floor((wordData.pairs.length-1)/10),i))
+  page=7;visit('/goc-hoc/reader/'+i,'Đọc song ngữ · Bộ '+(i+1))
+  const a=wordData.pairs.slice(i*10,i*10+10)
+  render(link('Không gian cá nhân','desk.home()')+'<h2>Đọc và nhại giọng · Bộ '+(i+1)+'</h2><p>Chạm vào từ để tra nghĩa. Nghe từng câu rồi đọc theo.</p><div class="filters"><button onclick="desk.measure(this)">Đo tốc độ đọc</button><button onclick="desk.readLine(0,true)">Nghe cả bộ</button><button onclick="desk.currentVoice=null;window.speechSynthesis?.cancel();document.querySelectorAll(\'.playing\').forEach(x=>x.classList.remove(\'playing\'))">Dừng</button><button onclick="el(\'parallelText\').classList.toggle(\'hideVi\')">Ẩn / hiện nghĩa</button><select aria-label="Giọng đọc" id="studyAccent"><option>en-US</option><option>en-GB</option><option>en-AU</option><option>en-CA</option></select></div><div id="parallelText">'+a.map(([en,vi,at],j)=>'<section class="panel"><button class="link" onclick="desk.readLine('+j+')">▶ Câu '+(j+1)+'</button><p lang="en">'+safe(en).replace(/[a-z]+/gi,w=>'<button onclick="lookupBox(this.textContent)">'+w+'</button>')+'</p><p lang="vi">'+safe(vi)+'</p><small>'+safe(at)+'</small></section>').join('')+'</div><div class="filters">'+(i?'<button onclick="desk.reader('+(i-1)+')">Trước</button>':'')+(i*10+10<wordData.pairs.length?'<button onclick="desk.reader('+(i+1)+')">Tiếp</button>':'')+'</div>')
+ },
+ readLine(j,all=false){
+  const root=el('parallelText'),s=root?.children[j]
+  if(!s)return
+  if(!window.speechSynthesis)return alert('Trình duyệt chưa hỗ trợ đọc văn bản.')
+  speechSynthesis.cancel()
+  root.querySelector('.playing')?.classList.remove('playing');s.classList.add('playing')
+  s.scrollIntoView({block:'center',behavior:'smooth'})
+  const u=new SpeechSynthesisUtterance(s.querySelector('p').textContent)
+  u.lang=el('studyAccent').value;u.rate=.9
+  u.onend=()=>{s.classList.remove('playing');if(this.currentVoice===u&&all&&root.isConnected)this.readLine(j+1,true)}
+  this.currentVoice=u;speechSynthesis.speak(u)
+ },
+
+ shuffle(a){a=a.slice();for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},
+ play(mode=0,due=false){
+  const rows=this.shuffle(deck.filter(w=>!due||learning.cards[w.key]?.day<=dayKey()))
+  if(!rows.length)return this.modal('Ôn tập','Chưa có thẻ đến hạn.')
+  const qs=rows.slice(0,10).map(w=>({p:w.vi,a:w.en,o:mode===1?[]:this.shuffle([...new Set(rows.filter(x=>x.vi!==w.vi&&x.en!==w.en).map(x=>x.en))].slice(0,3).concat(w.en)),e:w.example,w}))
+  this.quiz(qs,mode===2?60:0,due?'Ôn lại thẻ':'Ôn từ nhanh',due?'':'<div class="filters"><button onclick="desk.play()">Chọn từ</button><button onclick="desk.play(1)">Tự viết</button><button onclick="desk.play(2)">60 giây</button></div>')
+ },
+ drills(){
+  this.modal('Luyện thi nhanh','<h3>TOEIC</h3><div class="filters"><button onclick="desk.workBank()">5.000 câu luyện dạng Part 5</button><button onclick="desk.workBank(true)">Cụm từ và giới từ</button>'+[15,30].map(n=>'<button onclick="desk.toe('+n+')">Part 5 · '+n+' phút</button>').join('')+'</div><button class="link" onclick="desk.part7()">Part 7 · 15 phút</button><h3>IELTS</h3><div class="filters"><button onclick="desk.mapTest()">Listening · Sơ đồ</button><button onclick="desk.chart()">Writing · Biểu đồ</button><button onclick="desk.truth()">Reading · True / False / Not Given</button></div><div class="filters"><button onclick="desk.speaking()">Speaking · Part 2</button><button onclick="desk.essay()">Writing · Task 2</button></div>')
+ },
+ prep(){
+  clearInterval(this.timer)
+  const end=Date.now()+180000
+  const tick=()=>{
+   const n=Math.ceil((end-Date.now())/1000)
+   if(!el('prepTime')||n<=0)clearInterval(this.timer)
+   if(el('prepTime'))el('prepTime').textContent=n>120?'Chuẩn bị · '+(n-120)+'s':n>0?'Nói · '+n+'s':'Hết giờ'
+  }
+  this.timer=setInterval(tick,500);tick()
+ },
+ toe(n){
+  const pool=tests.flatMap((t,i)=>isToe(i)?t.sections[1].blocks.filter(b=>+b.part===5).flatMap(b=>b.qs):[])
+  const wrong=this.data.retry||{}
+  this.quiz(this.shuffle([...new Map(pool.map(q=>[q.p,q])).values()]).sort((a,b)=>(wrong[b.p]||0)-(wrong[a.p]||0)).slice(0,n*2),n*60,'TOEIC · Part 5')
+ },
+ quiz(qs,seconds,title,menu=''){
+  clearInterval(this.timer)
+  const start=Date.now(),log=[]
+  const finish=()=>{
+   clearInterval(this.timer)
+   const score=log.filter(x=>x.ok).length
+   const summary=title+' · '+score+'/'+qs.length+' · '+Math.round((Date.now()-start)/1000)+'s'
+   learning.history=[dayKey()+' · '+summary,...(learning.history||[])].slice(0,50)
+   saveLearning(true)
+   this.modal(title,'<h3>'+safe(summary)+'</h3>'+menu+log.map(x=>'<p>'+safe(x.q.p)+' · '+x.time+'s<br>'+safe(x.choice)+' '+(x.ok?'✓':'✗ → '+safe(x.q.a))+'</p>').join(''))
+   if(log.some(x=>!x.ok)){
+    const b=document.createElement('button');b.className='link';b.textContent='Làm lại câu sai';b.onclick=()=>this.quiz(log.filter(x=>!x.ok).map(x=>x.q),0,title);this.dialog.append(b)
+   }
+  }
+  const next=()=>{
+   const q=qs[log.length]
+   if(!q)return finish()
+   const t=Date.now()
+   this.modal(title,menu+'<small>Câu '+(log.length+1)+' / '+qs.length+' · <span id="quickClock"></span></small>'+(q.body?'<article style="white-space:pre-line">'+safe(q.body)+'</article>':'')+'<h3>'+safe(q.p)+'</h3><form id="quickForm">'+(q.o.length?q.o.map((v,i)=>'<button type="button" class="item">'+safe(v)+'</button>').join(''):'<input required autocomplete="off" id="quickAnswer"><button>Kiểm tra</button>')+'</form><div id="quickResult"></div>')
+   if(q.listen){
+    const b=document.createElement('button')
+    b.className='link';b.textContent='▶ Nghe';b.onclick=()=>speak(q.listen)
+    el('quickForm').before(b)
+   }
+   const form=el('quickForm')
+   const check=choice=>{
+    const ok=norm(choice)===norm(q.a)||!!q.accept?.some(x=>norm(x)===norm(choice))
+    const saved=this.data.quickErrors??={}
+    const mark=JSON.stringify([q.p,q.a,q.body])
+    if(ok)delete saved[mark];else{const {w,...item}=q;saved[mark]={item,count:(saved[mark]?.count||0)+1}}
+    log.push({q,ok,choice,time:Math.ceil((Date.now()-t)/1000)})
+    const retry=this.data.retry??={}
+    if(title.includes('Part 5')){if(ok)delete retry[q.p];else retry[q.p]=(retry[q.p]||0)+1}
+    if(q.w){
+     const stage=ok?Math.min(5,1+(learning.cards[q.w.key]?.stage||0)):0
+     learning.cards[q.w.key]={stage,day:dayKey([0,1,3,7,14,30][stage])}
+    }
+    this.save()
+    form.hidden=true
+    el('quickResult').innerHTML='<b style="color:'+(ok?'var(--accent)':'#d44949')+'">'+(ok?'Đúng':'Sai · '+safe(choice))+' → '+safe(q.a)+'</b><p>'+safe(q.e)+'</p><button class="link">Tiếp tục →</button>'
+    el('quickResult').querySelector('button').onclick=next
+   }
+   form.onsubmit=e=>{e.preventDefault();check(el('quickAnswer').value)}
+   if(q.o.length)Array.from(form.children).forEach((b,i)=>b.onclick=()=>check(q.o[i]))
+  }
+  next()
+  if(qs.length)this.timer=setInterval(()=>{
+   if(!this.dialog.open||!el('quickClock'))return clearInterval(this.timer)
+   const n=Math.floor((Date.now()-start)/1000)
+   el('quickClock').textContent=(seconds?seconds-n:n)+'s'
+   if(seconds&&n>=seconds)finish()
+  },300)
+ }
+}
+
+Object.assign(desk,{
+ examTab(i){
+  main.querySelectorAll('[data-paper]').forEach(s=>s.hidden=!!i&&+s.dataset.paper!==i)
+  Array.from(el('examTabs').children).forEach((b,k)=>b.classList.toggle('active',k===i))
+  el('examGroup').textContent=['TOEIC và IELTS','TOEIC','IELTS',''][i]
+ },
+ loop(a){
+  if(!(a instanceof HTMLAudioElement)||!main.contains(a)||a.dataset.loopReady||main.querySelector('.timerbar'))return
+  a.dataset.loopReady='1'
+  const row=document.createElement('div');row.className='filters'
+  row.innerHTML='<button type="button">Đặt A</button><button type="button">Lặp đến B</button><button type="button">Hủy lặp</button>'
+  a.after(row)
+  const [x,y,z]=row.children
+  let start=0,end=0
+  x.onclick=()=>{z.click();start=a.currentTime;x.textContent='A · '+start.toFixed(1)+'s'}
+  y.onclick=()=>{if(a.currentTime<=start+.25){y.textContent='B phải sau A';return}end=a.currentTime;y.textContent='B · '+end.toFixed(1)+'s';a.currentTime=start;a.play()}
+  z.onclick=()=>{start=end=0;x.textContent='Đặt A';y.textContent='Lặp đến B'}
+  a.addEventListener('timeupdate',()=>{if(end&&a.currentTime>=end)a.currentTime=start})
+ },
+ foundation(i=-1){
+  if(i<0)return this.modal('Nền tảng · 78 bộ luyện thêm','<p>Học qua ảnh, nghe ví dụ và tự dịch theo chủ đề.</p>'+picTopics.slice(0,78).map((t,k)=>'<button class="item" onclick="desk.foundation('+k+')">'+(43+k)+'. '+safe(t.title)+'</button>').join(''))
+  if(!picTopics[i])return
+  const t=picTopics[i]
+  page=7;visit('/goc-hoc/basic/'+i,t.title)
+  render(link('Chọn chủ đề','desk.foundation()')+'<h2>'+safe(t.title)+'</h2><p>Đọc câu và xác định ai làm gì. Mở phần dịch để tự kiểm tra.</p><div class="testgrid">'+t.words.map(w=>'<section class="panel">'+picImg(w.id,w.vi)+'<h3>'+safe(w.en)+'</h3><p>'+safe(w.example)+'</p><audio controls preload="none" src="audio/pic-'+w.id+'-example.mp3"></audio><details><summary>Xem nghĩa</summary>'+safe(w.vi)+' · '+safe(pictureTranslations[w.id])+'</details></section>').join('')+'</div>'+link('Kiểm tra cuối bài','desk.basicQuiz('+i+')')+(i<77?link('Bài tiếp theo','desk.foundation('+(i+1)+')'):''))
+ },
+ basicQuiz(i){
+  const a=picTopics[i].words
+  this.quiz(this.shuffle(a).map(w=>({p:w.vi,a:w.en,o:this.shuffle([w.en,...this.shuffle(a.filter(x=>x!==w)).slice(0,3).map(x=>x.en)]),e:w.example+' · '+pictureTranslations[w.id]})),0,picTopics[i].title)
+ },
+ async extra(letter='a'){
+  const letters='abcdefghijklmnopqrstuvwxyz'
+  this.modal('Từ vựng mở rộng','<div class="filters">'+[...letters].map(x=>'<button class="'+(x===letter?'active':'')+'" onclick="desk.extra(\''+x+'\')">'+x.toUpperCase()+'</button>').join('')+'</div><small>Chọn lọc từ Skypedia · CC BY-SA 4.0 · <a href="dictionary/ATTRIBUTION.txt" target="_blank">Nguồn và giấy phép</a></small><div id="extraRows">Đang tải…</div>')
+  const dest=el('extraRows')
+  try{
+   const res=await fetch('dictionary/'+letter+'.json')
+   if(!res.ok)throw Error()
+   const seen=new Set(deck.map(w=>norm(w.en)))
+   const a=[]
+   for(const [en,ipa,defs] of Object.values(await res.json())){
+    if(!/^[a-z]+( [a-z]+)?$/.test(en)||seen.has(norm(en)))continue
+    const re=new RegExp('\\b'+en+'\\b','ig')
+    const pair=defs.find(([v,s])=>v&&s&&v.length<65&&s.length>35&&s.length<170&&!/số nhiều|quá khứ|dạng .* của/i.test(v)&&!/\b(the word|the lesson|the term|the plural|example sentence|the meaning of)\b/i.test(s)&&s.match(re)?.length===1)
+    if(!pair)continue
+    const [vi,s]=pair
+    a.push({en,ipa,vi,s,p:s.replace(re,'___')});seen.add(norm(en))
+   }
+   if(!dest.isConnected)return
+   this.extraWords=a
+   const draw=(i=0)=>{
+    dest.innerHTML='<p>'+a.length+' mục ngoài bộ thẻ chính · '+(i+1)+'–'+Math.min(i+20,a.length)+'</p><div class="filters"><button onclick="desk.gaps()">Điền từ theo ngữ cảnh</button><button onclick="desk.gaps(true)">Dịch không gợi ý</button></div>'+a.slice(i,i+20).map((w,j)=>'<section class="panel"><button class="link" onclick="speak(desk.extraWords['+(i+j)+'].en)">▶ '+safe(w.en)+'</button> '+safe(w.ipa)+'<p>'+safe(w.vi)+'</p>'+safe(w.s)+'<br><button class="link" onclick="desk.collect('+(i+j)+',this)">'+(this.data.words?.[w.en]?'Bỏ lưu':'Lưu từ')+'</button></section>').join('')+'<div class="filters"><button id="prevExtra">Trước</button><button id="nextExtra">Tiếp</button></div>'
+    el('prevExtra').disabled=!i;el('nextExtra').disabled=i+20>=a.length
+    el('prevExtra').onclick=()=>draw(i-20);el('nextExtra').onclick=()=>draw(i+20)
+    this.dialog.scrollTop=0
+   }
+   draw()
+  }catch{dest.textContent='Chưa tải được bộ từ. Kiểm tra kết nối hoặc gói ngoại tuyến.'}
+ },
+ collect(j,b){
+  const w=this.extraWords[j],words=this.data.words??={}
+  if(words[w.en]){delete words[w.en];b.textContent='Lưu từ'}else{words[w.en]=w;b.textContent='Bỏ lưu'}
+  this.save()
+ },
+ gaps(write=false,words=this.extraWords){
+  if(!words.length)return this.modal('Bộ từ cá nhân','Chọn Lưu từ trong kho mở rộng để bắt đầu.')
+  this.quiz(this.shuffle(words).slice(0,10).map(w=>({p:write?w.vi:w.p,a:w.en,o:write?[]:this.shuffle([w.en,...this.shuffle(words.filter(x=>x!==w)).slice(0,3).map(x=>x.en)]),e:w.s+' · '+w.vi})),0,'Từ vựng theo ngữ cảnh')
+ }
+})
+
+Object.assign(desk,{
+ part7(){
+  const pool=tests.flatMap((t,i)=>isToe(i)?t.sections[1].blocks.filter(b=>+b.part===7&&b.body):[])
+  const blocks=this.shuffle([...new Map(pool.map(b=>[b.body,b])).values()]).slice(0,4)
+  this.quiz(blocks.flatMap(b=>b.qs.map(q=>({...q,body:b.body}))),900,'TOEIC · Part 7')
+ },
+ mapTest(){
+  const body='North ↑\nA   |   B   |   C\nWest entrance → Main corridor → Exit\nD   |   E   |   F'
+  this.quiz([
+   {p:'Where is the ticket desk?',listen:'Enter from the west and take the second door on your left. You can pick up your tickets there.',a:'B',e:'Đi từ phía tây sang đông, bên trái là phía bắc. Cửa thứ hai là B.'},
+   {p:'Where is the cloakroom?',listen:'The cloakroom used to be opposite the ticket desk. It is now the last room on your right as you walk from the west entrance to the exit.',a:'F',e:'Used to be nói về chỗ cũ. Phòng cuối bên phải theo hướng đi là F.'},
+   {p:'Write the surname of the guide.',listen:'Your guide today is Jo Leigh. That is L, E, I, G, H.',a:'Leigh',e:'Surname là họ. Leigh được đánh vần sau tên Jo.',o:[]}
+  ].map(q=>({body,o:[...'ABCDEF'],...q})),0,'IELTS · Luyện nghe chỉ đường')
+ },
+ truth(){
+  const body='At the start of May, Brook Library began opening on Sundays for a three-month trial. Visitors can borrow books on Sundays, but the study rooms remain locked. The library will publish attendance figures in August before deciding whether to continue the trial.'
+  this.quiz([
+   ['Readers can take books home on Sundays.','True','Borrow books tương ứng với take books home.'],
+   ['Study rooms are available every Sunday.','False','Remain locked trái trực tiếp với available.'],
+   ['Most Sunday visitors are students.','Not Given','Bài không cho biết thành phần khách đến. Việc nhắc đến phòng học không chứng minh đa số là sinh viên.'],
+   ['A permanent Sunday service has already been approved.','False','Before deciding cho biết quyết định vẫn chưa được đưa ra.']
+  ].map(([p,a,e])=>({p,a,e,body,o:['True','False','Not Given']})),0,'IELTS · Đối chiếu thông tin')
+ },
+ chart(){
+  this.modal('IELTS Academic · Task 1','<p>The chart shows the percentage of commuters cycling to work in three cities in 2010 and 2020. Summarise the main features and make relevant comparisons. Write at least 150 words.</p><figure style="margin:0">'+[['York',12,18],['Leeds',6,14],['Derby',10,9]].map(([city,a,b])=>'<b>'+city+'</b>'+[a,b].map((v,i)=>'<div>'+(2010+10*i)+' <span style="display:inline-block;color:white;background:'+(i?'#146052':'#355582')+';width:'+v*4+'%">'+v+'%</span></div>').join('')).join('')+'<figcaption>Dữ liệu mô phỏng · Đơn vị %</figcaption></figure><textarea rows="8" id="chartDraft" placeholder="Your report…">'+safe(this.data.chart||'')+'</textarea><small id="chartCount"></small><details><summary>Gợi ý đối chiếu</summary><p>York dẫn đầu cả hai năm. Leeds tăng mạnh nhất, thêm 8 điểm phần trăm và vượt Derby. Derby là nơi duy nhất giảm.</p><p>Overall, cycling became more popular in York and Leeds, whereas Derby saw a slight decline. Although York retained the highest share, Leeds recorded the largest gain.</p></details>')
+  const t=el('chartDraft')
+  const count=()=>el('chartCount').textContent=(t.value.match(/\S+/g)||[]).length+' / 150 từ'
+  t.oninput=()=>{this.data.chart=t.value;this.save();count()};count()
+ },
+ async storage(){
+  if(!window.caches)return this.modal('Ngoại tuyến','Trình duyệt chưa hỗ trợ bộ nhớ đệm.')
+  const names=await caches.keys(),name='lingo-study-v3'+(staticSite?location.pathname.replace(/\/(index.html)?$/,''):'')
+  const count=names.includes(name)?(await (await caches.open(name)).keys()).length:0
+  this.modal('Ngoại tuyến','<p>'+count+' tệp phương tiện đã lưu. Xóa gói sẽ cần mạng để tải lại âm thanh và hình ảnh. Tiến độ học vẫn được giữ.</p><button id="dropPack" class="link">Xóa gói phương tiện</button>')
+  el('dropPack').onclick=async()=>{
+   if(!confirm('Xóa các tệp phương tiện đã tải?'))return
+   await caches.delete(name)
+   for(const n of names.filter(x=>x==='lingo-shell-v46'+name.slice('lingo-study-v3'.length)))await (await caches.open(n)).delete(name.slice('lingo-study-v3'.length)+'/pack-ready')
+   this.storage()
+  }
+ }
+})
+
+// CMUdict, see CMU-LICENSE.txt. One consonant or one vowel differs per pair.
+desk.sounds=[["fare","fear"],["kitchen","kitten"],["seal","sell"],["call","tall"],["door","four"],["heat","hurt"],["cat","hat"],["bitter","butter"],["coal","cool"],["mop","shop"],["hand","sand"],["chair","hair"],["seal","seat"],["deer","door"],["port","sort"],["term","worm"],["six","socks"],["stairs","stars"],["gift","lift"],["back","badge"],["arm","art"],["chair","chess"],["cold","hold"],["paint","paste"],["pear","share"],["piece","purse"],["hope","rope"],["bowl","coal"],["boat","goat"],["class","close"],["park","shark"],["crop","drop"],["nine","sign"],["peel","pool"],["bat","cat"],["find","wind"],["paste","waste"],["leisure","measure"],["heat","hot"],["play","prey"],["fan","fat"],["school","skill"],["later","waiter"],["house","mouse"],["mean","moon"],["boy","toy"],["clerk","clock"],["car","cause"],["aisle","oil"],["gallery","salary"],["map","wrap"],["cheap","cheese"],["blue","glue"],["dish","fish"],["lane","rain"],["scale","skate"],["funny","honey"],["seal","seed"],["slice","slide"],["talk","tall"],["mix","six"],["pink","wink"],["coat","kite"],["hair","head"],["cheap","chop"],["cool","pool"],["heat","seat"],["pallet","pilot"],["nest","test"],["tire","tower"],["knife","wife"],["rise","rose"],["safe","sale"],["router","ruler"],["badge","bag"],["bag","batch"],["note","vote"],["peel","poll"],["nurse","purse"],["bake","book"],["click","clock"],["total","turtle"],["bone","phone"],["labour","neighbor"],["tie","toe"],["bear","chair"],["white","wife"],["pass","piece"],["peach","piece"],["cap","cup"],["pie","sigh"],["pack","pass"],["kite","write"],["boat","note"],["agent","urgent"],["brown","crown"],["horse","source"],["link","wink"],["man","math"],["no","toe"],["show","toe"],["bone","loan"],["ship","shop"],["buy","shy"],["invent","invest"],["weak","work"],["lane","learn"],["boat","bowl"],["rope","rose"],["pool","tool"],["night","right"],["brain","train"],["race","rate"],["soar","song"],["map","math"],["call","wall"],["disc","dusk"],["graph","grass"],["call","cool"],["read","road"],["camel","castle"],["rat","right"],["major","pager"],["mass","mouse"],["bat","boot"],["sweep","sweet"],["tea","toy"],["chart","heart"],["mouse","mouth"],["bee","key"],["church","search"],["bed","bird"],["peak","week"],["cat","coat"],["dark","shark"],["fox","socks"],["purple","purpose"],["right","ripe"],["cap","wrap"],["coat","note"],["guest","rest"],["grade","great"],["law","saw"],["ride","road"],["laugh","leaf"],["sing","sit"],["cut","kite"],["serve","surge"],["fear","four"],["chop","shop"],["fat","rat"],["box","socks"],["quick","quiz"],["cart","heart"],["tall","wall"],["bee","fee"],["wash","watch"],["seat","seed"],["page","wage"],["bench","wrench"],["bee","buy"],["card","cart"],["bake","cake"],["sales","whales"],["bear","hair"],["dawn","dog"],["wall","wool"],["can","cash"],["fare","share"],["carry","curry"],["pen","ten"],["full","wool"],["use","yes"],["gate","rate"],["feather","weather"],["mass","math"],["hand","land"],["calm","cause"],["map","mop"],["ferry","vary"],["grade","grape"],["pull","push"],["sick","sing"],["bake","lake"],["bat","batch"],["left","theft"],["bear","bell"],["nest","rest"],["search","surge"],["laugh","loaf"],["beach","teach"],["learn","turn"],["employee","employer"],["heating","meeting"],["peace","peach"],["run","son"],["rain","rate"],["bunch","lunch"],["road","rose"],["back","bag"],["wave","whale"],["bone","bowl"],["curtain","kitten"],["brain","brown"],["knife","nine"],["father","feather"],["ride","ripe"],["scale","snail"],["leather","letter"],["paint","point"],["card","guard"],["pear","pet"],["route","write"],["leaf","loaf"],["donate","donut"],["daughter","water"],["pail","whale"],["peach","teach"],["lesson","listen"],["sigh","tie"],["wait","white"],["walk","week"],["lease","leave"],["router","tutor"],["lotion","motion"],["face","race"],["share","shell"],["menu","venue"],["four","pour"],["can","fan"],["boot","route"],["mask","task"],["night","site"],["rat","route"],["labor","neighbor"],["tie","toy"],["rope","soap"],["anchor","anger"],["mass","pass"],["grade","trade"],["news","nose"],["pail","peel"],["sand","sound"],["class","glass"],["near","year"],["left","lift"],["wait","wave"],["pager","paper"],["gray","prey"],["tennis","terrace"],["pail","pull"],["bell","sell"],["pause","pour"],["beef","leaf"],["trade","train"],["ring","sing"],["pie","shy"],["brave","break"],["cake","cook"],["earth","herb"],["bench","bunch"],["aisle","owl"],["coast","host"],["patience","patient"],["guest","test"],["lease","peace"],["goal","goat"],["small","smile"],["cart","cost"],["sneaker","speaker"],["site","white"],["head","red"],["grape","great"],["pack","peak"],["door","soar"],["bar","car"],["ear","eat"],["rent","rest"],["account","amount"],["pour","soar"],["slow","snow"],["break","brick"],["buy","hi"],["honey","sunny"],["claim","climb"],["radio","ratio"],["later","litter"],["hi","shy"],["bed","red"],["cable","table"],["talk","walk"],["buyer","fire"],["hurt","shirt"],["walk","work"],["coal","poll"],["peace","purse"],["deer","year"],["dawn","down"],["judge","jug"],["stress","stretch"],["pen","pet"],["sick","sit"],["calm","car"],["cow","key"],["light","write"],["hard","heart"],["dry","fry"],["race","rain"],["brick","bridge"],["tea","two"],["cry","dry"],["sleep","sweep"],["bride","bright"],["back","pack"],["mail","whale"],["box","fox"],["sale","sell"],["draw","dry"],["leather","weather"],["sad","seed"],["file","five"],["rise","size"],["deer","near"],["cook","hook"],["man","mean"],["search","serve"],["bill","hill"],["grading","grazing"],["can","man"],["lake","lock"],["scale","skill"],["cook","look"],["cherry","vary"],["hi","pie"],["big","pig"],["later","letter"],["click","quick"],["sample","simple"],["girl","goal"],["chop","mop"],["eat","eight"],["shower","tower"],["change","range"],["pet","wet"],["bell","boil"],["cotton","kitten"],["sign","son"],["coffee","copy"],["news","noon"],["medal","metal"],["learn","loan"],["loaf","loan"],["add","app"],["dawn","yawn"],["desk","dusk"],["rice","ripe"],["warming","warning"],["team","term"],["head","read"],["dark","park"],["batch","beach"],["plane","plate"],["soda","sofa"],["cells","sales"],["saw","sigh"],["clerk","click"],["fire","tire"],["mail","sale"],["snack","snake"],["key","tea"],["track","tram"],["lake","look"],["branch","brand"],["check","chick"],["guard","hard"],["ten","turn"],["chef","shell"],["chess","yes"],["rice","rise"],["cheap","sheep"],["file","full"],["red","ride"],["nine","noon"],["sort","source"],["bread","thread"],["bread","bride"],["track","truck"],["check","chess"],["skate","skirt"],["lemon","lesson"],["leisure","letter"],["collect","connect"],["field","sealed"],["sand","send"],["hug","jug"],["leave","love"],["shower","sour"],["sign","size"],["save","serve"],["gift","shift"],["knife","night"],["book","look"],["cable","label"],["cancel","candle"],["moon","noon"],["medal","model"],["freight","fruit"],["window","windy"],["no","show"],["suite","sweep"],["dinner","winner"],["fat","hat"],["cherry","ferry"],["save","wave"],["lock","rock"],["aisle","ice"],["cotton","curtain"],["hat","hot"],["lift","shift"],["week","work"],["clap","class"],["friend","trend"],["brain","brave"],["goal","poll"],["bitter","litter"],["cry","fry"],["pig","pin"],["peak","weak"],["site","size"],["debt","wet"],["locker","soccer"],["one","run"],["glass","grass"],["big","bill"],["gate","wait"],["pull","wool"],["funny","sunny"],["one","sun"],["run","sun"],["hope","soap"],["waiter","water"],["leather","leisure"],["app","up"],["bed","read"],["cap","cash"],["card","hard"],["term","turn"],["rent","wrench"],["bill","boil"],["sheep","ship"],["chick","sick"],["autumn","item"],["gate","goat"],["lease","loss"],["tariff","terrace"],["disc","risk"],["star","stock"],["finding","funding"],["new","no"],["cup","cut"],["safe","save"],["news","shoes"],["send","sound"],["ocean","open"],["buyer","tire"],["find","kind"],["pen","pin"],["juice","use"],["eyes","ice"],["fear","fish"],["mean","meat"],["router","writer"],["mail","mall"],["candle","handle"],["guest","nest"],["aim","eight"],["kind","wind"],["book","hook"],["fare","pear"],["hot","hurt"],["bar","jar"],["thread","threat"],["star","store"],["patient","payment"],["oil","owl"],["three","tree"],["climb","crime"],["freight","great"],["soap","soup"],["heading","wedding"],["dice","rice"],["fly","fry"],["coast","cost"],["tent","test"],["foot","full"],["define","design"],["launch","lunch"],["teach","team"],["salt","sort"],["beach","beef"]]
+
+Object.assign(desk,{
+ retry(){
+  const a=this.shuffle(Object.values(this.data.quickErrors||{})).sort((a,b)=>b.count-a.count)
+  if(!a.length)return this.modal('Ôn lỗi luyện nhanh','Bạn chưa có câu cần ôn.')
+  this.quiz(a.slice(0,10).map(x=>x.item),0,'Ôn lỗi luyện nhanh')
+ },
+ soundMenu(){
+  this.modal('500 cặp từ khác một âm','<p>Chọn một bộ, nhấn Nghe rồi chọn từ vừa nghe. Cặp âm Mỹ theo <a href="CMU-LICENSE.txt" target="_blank">CMUdict</a>. Giọng đọc phụ thuộc thiết bị.</p><div class="filters">'+Array.from({length:50},(_,i)=>'<button onclick="desk.soundsQuiz('+i+')">'+(10*i+1)+'–'+(10*i+10)+'</button>').join('')+'</div>')
+ },
+ soundsQuiz(i){
+  this.quiz(this.shuffle(this.sounds.slice(i*10,i*10+10)).map(pair=>{
+   const a=this.shuffle(pair)[0]
+   return {a,listen:a,p:'Bạn nghe thấy từ nào?',o:this.shuffle(pair),e:pair.map(x=>x+' · '+deck.find(w=>w.en.toLowerCase()===x).vi).join(' / ')}
+  }),0,'Phân biệt âm')
+ },
+ readShelf(c=0){
+  const rows=skillLibraryRows(c,1)
+  this.modal('Đọc theo trình độ','<div class="filters">'+names.map((x,i)=>'<button onclick="desk.readShelf('+i+')" class="'+(c===i?'active':'')+'">'+x+'</button>').join('')+'</div><p>'+rows.length+' bài luyện đọc trong thư viện kỹ năng</p>'+rows.map(t=>'<button class="item" onclick="usageQuiz('+t.id+')">'+safe(t.name)+'</button>').join(''))
+ },
+ grammar(){
+  const rows=[
+   ['She ___ two cats.','has','have','She là chủ ngữ số ít. Has là động từ, two cats là tân ngữ.'],
+   ['We ___ ready to leave.','are','is','We đi với are. Ready là tính từ, không cần thêm do.'],
+   ['___ your sister live nearby?','Does','Do','Your sister là ngôi ba số ít. Dùng does và giữ live ở dạng nguyên mẫu.'],
+   ['___ those your keys?','Are','Do','Động từ be nối those với your keys, không dùng trợ động từ do.'],
+   ['I need ___ hour to finish this.','an','a','H trong hour không được phát âm. Từ bắt đầu bằng nguyên âm khi đọc.'],
+   ['A dog ran past us. ___ dog was soaking wet.','The','A','Con chó đã xuất hiện ở câu trước, người đọc xác định được đối tượng.'],
+   ['This is ___ useful tip.','a','an','Useful bắt đầu bằng âm /j/ như trong yes.'],
+   ['Would you mind ___ the window?','opening','to open','Mind đi với V-ing. Đây là cách nhờ ai làm gì một cách lịch sự.'],
+   ['We agreed ___ the bill.','to split','splitting','Agree to do something nghĩa là đồng ý làm gì.'],
+   ['I look forward to ___ you.','seeing','see','To trong look forward to là giới từ. Sau giới từ dùng danh từ hoặc V-ing.'],
+   ['I used to ___ here after school.','swim','swimming','Used to + động từ nguyên mẫu nói về thói quen trong quá khứ.'],
+   ['I am used to ___ early.','getting up','get up','Be used to + V-ing diễn tả việc đã quen làm gì.']
+  ]
+  this.quiz(this.shuffle(rows).map(([p,a,b,e])=>({p,a,o:this.shuffle([a,b]),e})),0,'Ngữ pháp nền tảng')
+ }
+})
+
+Object.assign(desk,{
+ async workBank(preps=false){
+  const title=preps?'Cụm từ và giới từ':'Luyện điền từ dạng Part 5'
+  this.modal(title,'<p id="workLoading">Đang mở ngân hàng câu…</p>')
+  const n=el('workLoading')
+  try{
+   if(!this.bank){
+    this.bank=this.makeBank()
+   }
+   if(!n.isConnected||!this.dialog.open)return
+   const rows=preps?this.bank.filter(x=>x[3]):this.bank
+   this.workRows=rows
+   this.modal(title,'<p>'+rows.length.toLocaleString('vi-VN')+' câu · 20 câu mỗi bộ. Chọn từ để khôi phục câu gốc. Hệ thống tạo lựa chọn tự động nên có thể có cách diễn đạt khác.</p><small>Bài bổ trợ từ ví dụ của ba khóa, ưu tiên TOEIC. Không phải đề thi chính thức.</small><div class="filters"><button onclick="desk.workSet(-1,'+preps+')">Trộn · 10 phút</button></div><div class="filters">'+Array.from({length:Math.ceil(rows.length/20)},(_,i)=>'<button onclick="desk.workSet('+i+','+preps+')">Bộ '+(i+1)+'</button>').join('')+'</div>')
+  }catch{n.textContent='Chưa mở được ngân hàng câu. Kiểm tra mạng và thử lại.'}
+ },
+ workSet(i,preps){
+  const rows=this.workRows
+  const choices=preps?['at','in','on','of','to','by','for','with','from','over','about','against','out','up','through','as','into']:this.bank.map(r=>r[0])
+  const set=i<0?this.shuffle(rows).slice(0,20):rows.slice(i*20,i*20+20)
+  this.quiz(set.map(([word,vi,s,prep])=>{
+   const [head,particle]=prep.split(' ')
+   const a=preps?particle:word
+   const p=preps?s.replace(new RegExp('\\b'+prep+'\\b'),head+' ___'):s.replace(new RegExp('\\b'+word+'\\b'),'___')
+   const tokens=new Set(s.toLowerCase().split(/\W+/))
+   const dist=[...new Set(this.shuffle(choices).filter(w=>w!==a&&!tokens.has(w)&&!s.toLowerCase().includes(w)))]
+   if(!preps){
+    const len=a.split(' ').length
+    const close=dist.filter(x=>x.split(' ').length===len)
+    if(close.length>=3)dist.splice(0,dist.length,...close)
+   }
+   return {p,a,o:this.shuffle([a,...dist.slice(0,3)]),e:s+' · '+word+' — '+vi,body:preps?'Khôi phục câu gốc · '+head+' …':'Gợi ý nghĩa · '+vi}
+  }),i<0?600:0,(preps?'Giới từ':'Luyện dạng Part 5')+(i<0?' · Trộn':' · Bộ '+(i+1)))
+ }
+})
+
+Object.assign(desk,{
+ conversations(){
+  if(this.scenes)return this.scenes
+  const groups=tests.flatMap((t,i)=>isToe(i)?t.sections[0].blocks.map(b=>({b,name:t.name})):[])
+  const mini=new Map()
+  for(const {b,name} of groups)if(+b.part===2){
+   const first=b.audio.split('|')[0]
+   if(first&&!mini.has(first)&&b.qs[0].a.length>1)mini.set(first,{lines:[first,b.qs[0].a],b,name})
+  }
+  this.scenes=[...[...mini.values()].slice(0,70),...groups.filter(x=>+x.b.part===3).map(x=>({...x,lines:x.b.audio.split('|')}))]
+  return this.scenes
+ },
+ conversation(i=-1){
+  const scenes=this.conversations()
+  if(i===-1)return this.modal('Nghe và đóng vai','<p>70 cặp hỏi đáp và 130 hội thoại trích từ đề TOEIC. Luyện ở đây sẽ tiết lộ nội dung đề.</p>'+scenes.map((s,j)=>'<button class="item" onclick="desk.conversation('+j+')"><span>'+(j+1)+'. '+safe(s.lines[0])+'<small>'+safe(s.name)+' · Part '+s.b.part+'</small></span></button>').join(''))
+  const s=scenes[i]
+  page=7;visit('/goc-hoc/conversation/'+i,'Hội thoại · '+(i+1))
+  render(link('Chọn cuộc hội thoại','desk.conversation()')+'<h2>Đóng vai · '+(i+1)+' / '+scenes.length+'</h2><p>'+safe(s.name)+' · Part '+s.b.part+' · Đọc vai B rồi mở lời thoại để đối chiếu.</p><div class="filters"><button onclick="speakScene(desk.scenes['+i+'].lines)">Nghe toàn bộ</button><button onclick="desk.sceneTest('+i+')">Kiểm tra</button></div>'+s.lines.map((x,j)=>'<section class="panel"><button class="link" onclick="speak(desk.scenes['+i+'].lines['+j+'])">▶ Lượt '+(j+1)+'</button>'+(j%2?'<details><summary>Hiện lời đáp</summary>'+safe(x)+'</details>':'<p>'+safe(x)+'</p>')+'</section>').join('')+(i+1<scenes.length?link('Tiếp theo','desk.conversation('+(i+1)+')'):''))
+ },
+ sceneTest(i){
+  const s=this.scenes[i]
+  this.quiz(s.b.qs.map(q=>({...q,listen:(+s.b.part===2?s.lines[0]:s.lines.join(' '))})),0,'Hội thoại '+(i+1))
+ },
+ measure(b){
+  const words=Array.from(el('parallelText').querySelectorAll('[lang=en]')).reduce((n,p)=>n+p.textContent.split(/\s+/).length,0)
+  if(!this.started||this.started.button!==b){
+   this.started={time:Date.now(),button:b}
+   el('parallelText').classList.add('hideVi')
+   b.textContent='Đọc xong · Xem tốc độ';return
+  }
+  const sec=(Date.now()-this.started.time)/1000
+  if(sec<3){b.textContent='Đọc xong bấm lại để tính';return}
+  const speed=Math.round(words*60/sec)
+  const speeds=this.data.speeds??=[]
+  speeds.unshift({date:dayKey(),speed,path:routePath()});speeds.splice(60);this.save()
+  this.started=null
+  b.textContent=speed+' từ/phút · Đo lại'
+ }
+})
+
+Object.assign(desk,{
+ hub(){
+  const groups=[
+   ['Học nền tảng',[['Kiểm tra Pre-A1 đến C2','stages()'],['78 bài theo ảnh','foundation()'],['Ngữ pháp dễ nhầm','grammar()'],['Ngày giờ, giá tiền, địa chỉ','numbers()'],['500 cặp âm','soundMenu()'],['Nối âm và trọng âm','stress()']]],
+   ['Từ và cụm từ',[['Cụm động từ và thành ngữ','wordGroups()'],['400 mẫu kết hợp','framesPage()'],['Kho từ mở rộng','extra()'],['Cụm từ và giới từ','workBank(true)'],['Họ từ, đồng nghĩa và trái nghĩa','relations()'],['Tra cụm từ','catalogue()'],['Họ từ mở rộng','wordGroups(2)'],['Ghép cụm từ','halves()'],['Sửa lỗi và viết lại câu','transform()'],['500 cặp dễ nhầm','confuse()'],['Ghép từ với nghĩa','match()'],['Trò chơi từ vựng','play()']]],
+   ['Luyện kỹ năng',[['Đọc song ngữ','reader(0)'],['Hội thoại theo vai','conversation()'],['Thư viện đọc','readShelf()'],['Luyện thi nhanh','drills()']]]
+  ]
+  return '<div class="filters"><button onclick="desk.search()">Tìm học liệu</button><button onclick="desk.gaps(true,Object.values(desk.data.words||{}))">Ôn bộ từ cá nhân</button><button onclick="desk.retry()">Ôn lỗi luyện nhanh</button></div><div class="deskGroups">'+groups.map(([title,items])=>'<section><h3>'+title+'</h3>'+items.map(([name,run])=>'<button class="item" onclick="desk.'+run+'">'+name+arrow+'</button>').join('')+'</section>').join('')+'</div>'
+ },
+ relations(k){
+  if(!k)return this.modal('Quan hệ giữa các từ','<p>Đọc định nghĩa trước khi chọn. Cùng một từ có thể mang nhiều nghĩa khác nhau.</p><div class="filters"><button onclick="desk.relations(2)">Đồng nghĩa</button><button onclick="desk.relations(3)">Trái nghĩa</button><button onclick="desk.relations(4)">Họ từ</button></div>')
+  const pool=Object.entries(wordData.lex).flatMap(([en,defs])=>defs.filter(d=>d[k].some(x=>x.toLowerCase()!==en)).map(d=>({en,d})))
+  const used=new Set(),qs=[]
+  for(const {en,d} of this.shuffle(pool)){
+   if(used.has(en))continue
+   used.add(en)
+   const a=d[k].find(x=>x.toLowerCase()!==en)
+   const excluded=new Set(wordData.lex[en].flatMap(x=>x.slice(2).flat()).concat(en))
+   const distract=[...new Set(this.shuffle(pool).filter(x=>x.d[0]===d[0]&&!excluded.has(x.en)).map(x=>x.en))].slice(0,3)
+   qs.push({a,p:en+' ('+d[0]+')',body:d[1],o:this.shuffle([a,...distract]),e:en+' · '+d[1]+' → '+[...new Set(d[k])].join(', ')})
+   if(qs.length===10)break
+  }
+  this.quiz(qs,0,['','','Đồng nghĩa','Trái nghĩa','Cùng họ từ'][k])
+ },
+ halves(){
+  const pool=deck.filter(w=>/^[a-z]+ [a-z]+( [a-z]+)?$/.test(w.en)&&w.example.toLowerCase().includes(w.en))
+  this.quiz(this.shuffle(pool).slice(0,10).map(w=>{
+   const [head,...rest]=w.en.split(' '),a=rest.join(' ')
+   const o=this.shuffle(pool).map(x=>x.en.split(' ').slice(1).join(' ')).filter(y=>y!==a)
+   return {p:head+' ___',body:w.vi,a,o:this.shuffle([a,...[...new Set(o)].slice(0,3)]),e:w.example}
+  }),0,'Ghép cụm từ')
+ },
+ numbers(){
+  const rows=[
+   ['Ngày hẹn','The dentist can see you on the third of July.','3 July','7 March','13 July','July là tháng 7. Third là ngày thứ ba.'],
+   ['Giờ tàu chạy','The train leaves at a quarter to eight.','7:45','8:15','8:45','A quarter to là còn 15 phút nữa tới giờ được nhắc.'],
+   ['Số tiền cần trả','The scarf was fifty pounds, but now it is only fifteen.','£15','£50','£55','Now chỉ giá hiện tại. Fifteen kết thúc bằng âm /n/.'],
+   ['Số điện thoại','Call oh, seven, double two, five, nine, zero.','0722590','0725590','0722599','Oh là 0, double two là hai số 2.'],
+   ['Địa chỉ','The shop is at fourteen Park Lane, just across from number forty.','14 Park Lane','40 Park Lane','4 Park Lane','Across from là đối diện. Forty là số nhà đối diện.'],
+   ['Mã bưu chính','Our new postcode is B, S, one, four, two, Q, T.','BS14 2QT','BS40 2QT','BS14 2GT','One four là 14. Q đọc /kjuː/.']
+  ]
+  this.quiz(rows.map(([p,listen,a,b,c,e])=>({p,listen,a,o:this.shuffle([a,b,c]),e:listen+' · '+e})),0,'Nghe thông tin cụ thể')
+ },
+ stress(){
+  const lines=[
+   ['Pick it up.','pick‿it‿up','Nối phụ âm cuối /k/ và /t/ với nguyên âm đầu từ sau.'],
+   ['Can I have a look?','can‿I · have‿a LOOK','Have nối với a. Nhấn LOOK khi hỏi xin xem.'],
+   ['I ordered a black coffee.','a BLACK COFfee','Coffee nhấn âm đầu. A thường đọc nhẹ /ə/.'],
+   ['We need a record of every call.','a REcord','Record là danh từ, nhấn âm đầu.'],
+   ['Please record your message.','reCORD','Record là động từ, nhấn âm sau.']
+  ]
+  this.modal('Nối âm và trọng âm',lines.map(([s,t,e])=>'<section class="panel"><button class="link" onclick="speak(this.textContent)">'+s+'</button><h3>'+t+'</h3><p>'+e+'</p></section>').join(''))
+ }
+})
+
+desk.makeBank=function(){
+ const work=/\b(?:bank|company|employee|manager|executive|reception|contract|factory|office|manufacturing|product|project|industry|meeting|conference|warehouse|business|customer|client|service|market|sales|profit|stock|investment|management|director|retail|store|restaurant|hotel|flight|station|ticket|airport|delivery|order|shipment|supplier|report|staff|salary|worker|department|payment|invoice|company|schedule|training|commercial|trade|budget|finance|travel|passenger|reservation|firm|equipment|interview|marketing|team|workplace|policy|insurance|shipping|board|account|advertising|branch|purchase|price|cost|production|maintenance|contractor|employer|construction|repair|facilities|manufacture|profit|tax|promotion|revenue|discount|survey|financial|loan|store|workshop|job|recruitment|hours|employment|administration|transport|goods|cash|shop|engineer|package|brand|mail|email|software|data|presentation|pay|career|sale|export|import|cost|building|design|order|business|quality|technology|computer|museum|transportation|event|visitor|tour|ticket|health|doctor|hospital|clinic|patient|library|application|organization|research|delivery|construction|security|agreement|support|telephone|apartment|rent|lease|parking|city|public|vehicle|professional|insurance|safety|engineer|system|machine|work)s?\b/i
+ const rows=[],seen=new Set(),frames=new Set()
+ const rank=w=>w.topic.course===1?0:work.test(w.example)?1:2
+ for(const w of [...deck].sort((x,y)=>rank(x)-rank(y))){
+  const {en,vi,example:s}=w
+  if(!vi||s.length<24||en.length<3||!/^[a-z]+( [a-z]+)*$/.test(en)||!/^([A-Z])/.test(s)||/[<>_]/.test(s)||seen.has(s.toLowerCase()))continue
+  if(s.match(new RegExp('\\b'+en+'\\b','g'))?.length!==1)continue
+  const prep=Array.from(s.matchAll(/\b([A-Za-z]{3,}) (at|in|to|on|of|for|about|with|by|from|over|into|against|through|as|out|up|after|before|during|under|without|between)\b/g))
+   .find(m=>!frames.has(m[0].toLowerCase())&&!/^(she|his|her|has|are|were|have|had|was|the|you|they|this|that|how|what|there|their|and|our|not|will|who|would|could|them|him|your|its|but|some|any|those|these|which|when|where|why|from|with|into|over|out|all|just|here|only|then|now)$/i.test(m[1]))
+  if(prep)frames.add(prep[0].toLowerCase())
+  seen.add(s.toLowerCase())
+  rows.push([en,vi,s,prep?.[0]||''])
+  if(rows.length===5000)break
+ }
+ return rows
+}
+
+Object.assign(desk,{
+ stages(i){
+  const levels=['Pre-A1','A1','A2','B1','B2','C1','C2']
+  const groups=[
+   ['Chào hỏi và thông tin cá nhân',[
+    ['Hello! My ___ is Mai.','name','age','home','My name is … dùng để giới thiệu tên.'],
+    ['How old are you?','I’m nine.','I’m Mai.','I’m here.','How old hỏi tuổi.'],
+    ['I ___ from Hanoi.','am','is','are','I đi với am.']]],
+   ['Sinh hoạt thường ngày',[
+    ['What time ___ the shop open?','does','didn’t','do','The shop là số ít. Dùng does để hỏi giờ cửa hàng bắt đầu mở cửa.'],
+    ['There ___ two cups on the table.','are','is','has','Two cups là cụm danh từ số nhiều.'],
+    ['We have lunch ___ noon.','at','on','in','Dùng at với noon.']]],
+   ['Kể chuyện và so sánh',[
+    ['I ___ my keys on the bus yesterday.','left','leave','have left','Yesterday là thời gian đã kết thúc. Leave chuyển thành left.'],
+    ['This route is ___ than the old one.','safer','safest','as safe','Than báo hiệu so sánh hơn.'],
+    ['I was cooking when the lights ___ out.','went','go','have gone','Hành động go out xảy ra đột ngột giữa lúc đang nấu ăn.']]],
+   ['Giả định và trải nghiệm',[
+    ['If I had a car, I ___ you home now.','would drive','drove','will drive','Điều kiện loại hai nói về giả định trái hiện tại.'],
+    ['I have lived here ___ I was six.','since','for','during','Since đi với mốc bắt đầu, ở đây là một mệnh đề.'],
+    ['Do you know where ___?','the station is','is the station','does the station','Câu hỏi gián tiếp giữ trật tự chủ ngữ trước động từ.']]],
+   ['Diễn đạt lại và suy luận',[
+    ['They left at six, so they ___ by now.','should have arrived','should arrive yesterday','must arriving','Should have + phân từ diễn tả kỳ vọng về việc đã xảy ra.'],
+    ['I wish I ___ that email last night.','had not sent','do not send','would not send','Nuối tiếc hành động trong quá khứ dùng quá khứ hoàn thành.'],
+    ['The building, ___ roof collapsed, is empty.','whose','which','that','Whose thể hiện quan hệ sở hữu với roof.']]],
+   ['Đảo ngữ và sắc thái',[
+    ['Not until the last page ___ the narrator’s identity.','did I discover','I discovered','had I discover','Đưa Not until lên đầu câu làm đảo trợ động từ ở mệnh đề chính.'],
+    ['Her objection was dismissed on the ___ that it lacked evidence.','grounds','terms','limits','On the grounds that nêu căn cứ của một quyết định.'],
+    ['Had the warning arrived sooner, we ___ the loss.','might have avoided','will avoid','may avoiding','Had + chủ ngữ + phân từ thay cho If trong điều kiện quá khứ.']]],
+   ['Lập luận và thành ngữ',[
+    ['Far from ___ the dispute, the announcement reignited it.','settling','settle','having settle','From là giới từ nên theo sau bằng V-ing. Far from nhấn mạnh kết quả ngược kỳ vọng.'],
+    ['The distinction is by no ___ merely academic.','means','ways','odds','By no means phủ định mạnh ý cho rằng khác biệt chỉ có giá trị lý thuyết.'],
+    ['His account is at ___ with the records.','odds','ease','stake','At odds with nghĩa là mâu thuẫn với. At stake nói về điều đang bị đe dọa.']]]
+  ]
+  if(i==null)return this.modal('Kiểm tra theo chặng','<p>Chọn chặng để thử hoặc bỏ qua. Mỗi chặng có ba câu định hướng, không dùng để chứng nhận trình độ CEFR.</p>'+groups.map(([name],k)=>'<button class="item" onclick="desk.stages('+k+')">'+levels[k]+' · '+name+'</button>').join(''))
+  this.quiz(groups[i][1].map(([p,a,b,c,e])=>({p,a,o:this.shuffle([a,b,c]),e})),0,'Chặng '+levels[i],'<button class="link" onclick="desk.stages()">Đổi chặng</button>')
+ }
+})
+
+// Complement patterns are studied separately from the sentence frame course.
+desk.frames=[]
+for(const line of `Động từ đi với to + V|to|V
+agree=đồng ý
+afford=có đủ khả năng
+aim=đặt mục tiêu
+appear=có vẻ
+arrange=thu xếp
+ask=xin phép
+attempt=cố gắng
+choose=lựa chọn
+claim=tuyên bố
+decide=quyết định
+demand=kiên quyết yêu cầu
+deserve=xứng đáng
+expect=mong đợi
+fail=không làm được
+hesitate=do dự
+hope=hy vọng
+learn=học cách
+manage=xoay xở được
+offer=đề nghị làm giúp
+pretend=giả vờ
+Động từ chỉ ý định hoặc kết quả|to|V
+plan=lên kế hoạch
+prepare=chuẩn bị
+promise=hứa
+refuse=từ chối
+seem=dường như
+tend=có xu hướng
+threaten=dọa
+volunteer=tình nguyện
+want=muốn
+wish=mong muốn
+struggle=chật vật
+resolve=quyết tâm
+proceed=tiếp tục chuyển sang làm
+undertake=cam kết thực hiện
+seek=tìm cách
+happen=tình cờ
+wait=chờ
+rush=vội vàng
+long=khao khát
+neglect=sơ suất quên làm
+Động từ theo sau bằng danh động từ|V-ing|
+avoid=tránh
+admit=thừa nhận đã làm
+consider=cân nhắc
+delay=trì hoãn
+deny=phủ nhận đã làm
+dislike=không thích
+enjoy=thích
+finish=làm xong
+imagine=tưởng tượng
+keep=tiếp tục
+mention=đề cập đến
+mind=thấy phiền
+miss=nhớ cảm giác
+postpone=hoãn
+practise=luyện tập
+quit=ngừng hẳn
+recommend=khuyến nghị
+risk=liều làm
+suggest=đề xuất
+resist=cưỡng lại ý muốn
+Động từ tác động đến người khác|to|V
+advise sb=khuyên ai
+allow sb=cho phép ai
+ask sb=nhờ ai
+cause sb=khiến ai
+challenge sb=thách ai
+convince sb=thuyết phục ai
+encourage sb=khuyến khích ai
+enable sb=tạo điều kiện cho ai
+expect sb=mong ai
+force sb=ép ai
+hire sb=thuê ai
+instruct sb=hướng dẫn ai
+invite sb=mời ai
+order sb=ra lệnh cho ai
+persuade sb=thuyết phục được ai
+remind sb=nhắc ai
+require sb=yêu cầu ai
+teach sb=dạy ai
+tell sb=bảo ai
+urge sb=thúc giục ai
+Tính từ theo sau bằng động từ nguyên mẫu|to|V
+be able=có thể
+be afraid=sợ không dám
+be anxious=nóng lòng
+be bound=chắc chắn sẽ
+be careful=cẩn thận
+be certain=chắc chắn sẽ
+be delighted=rất vui khi
+be determined=quyết tâm
+be eager=háo hức
+be free=được tự do
+be glad=vui khi
+be happy=sẵn lòng
+be likely=có khả năng sẽ
+be lucky=may mắn được
+be prepared=sẵn sàng
+be proud=tự hào khi
+be ready=sẵn sàng
+be reluctant=miễn cưỡng
+be surprised=ngạc nhiên khi
+be willing=sẵn lòng
+Giới từ to trước danh động từ|to|V-ing
+look forward=mong chờ
+be used=đã quen với
+get used=dần quen với
+be accustomed=quen với
+object=phản đối
+admit=thừa nhận đã làm
+confess=thú nhận
+be committed=cam kết
+be dedicated=tận tâm
+be opposed=phản đối
+be open=sẵn lòng cân nhắc
+get around=cuối cùng cũng có thời gian làm
+resort=đành phải dùng đến
+contribute=góp phần
+devote time=dành thời gian
+pay attention=chú ý
+adapt=thích nghi
+adjust=điều chỉnh để thích ứng
+come close=suýt
+stick=kiên trì với việc
+Tính từ chỉ cảm xúc và khả năng|of|N / V-ing
+be afraid=sợ
+be ashamed=xấu hổ vì
+be aware=nhận thức được
+be capable=có khả năng
+be certain=tin chắc về
+be conscious=ý thức được
+be fond=thích
+be frightened=hoảng sợ
+be guilty=có lỗi vì
+be incapable=không có khả năng
+be proud=tự hào về
+be scared=sợ
+be sick=chán ngấy
+be sure=chắc chắn về
+be tired=mệt mỏi vì
+be wary=cảnh giác với
+be suspicious=nghi ngờ
+be jealous=ghen tị về
+be terrified=rất sợ
+be mindful=lưu tâm đến
+Cụm động từ với for|for|N
+account=giải thích nguyên nhân của
+allow=tính đến
+apologize=xin lỗi về
+apply=nộp đơn xin
+ask=yêu cầu
+call=kêu gọi
+care=chăm sóc
+campaign=vận động ủng hộ
+compensate=bù đắp cho
+compete=cạnh tranh để giành
+hope=hy vọng có được
+look=tìm kiếm
+pay=trả tiền cho
+prepare=chuẩn bị cho
+qualify=đủ điều kiện nhận
+search=tìm kiếm
+stand=viết tắt của
+vote=bỏ phiếu cho
+wait=chờ
+work=làm việc cho
+Động từ đi với on|on|N
+agree=thống nhất về
+base sth=dựa điều gì vào
+bet=đặt cược vào
+blame sth=đổ lỗi việc gì cho
+build=phát triển dựa trên
+comment=bình luận về
+concentrate=tập trung vào
+count=trông cậy vào
+decide=quyết định chọn
+depend=phụ thuộc vào
+elaborate=trình bày kỹ hơn về
+focus=tập trung vào
+insist=khăng khăng đòi
+operate=phẫu thuật cho
+rely=dựa vào
+report=đưa tin về
+spend money=chi tiền cho
+touch=đề cập sơ qua
+vote=biểu quyết về
+work=làm hoặc cải thiện
+Động từ đi với in|in|N
+believe=tin vào
+engage=tham gia
+excel=nổi trội trong
+invest=đầu tư vào
+major=học chuyên ngành
+participate=tham gia
+result=dẫn đến kết quả
+specialize=chuyên về
+succeed=thành công trong
+take part=tham gia
+be involved=có liên quan đến
+be interested=quan tâm đến
+be fluent=thông thạo
+be experienced=có kinh nghiệm về
+be rich=giàu
+be skilled=thành thạo
+be confident=tự tin vào
+have faith=có niềm tin vào
+show interest=thể hiện sự quan tâm đến
+play a role=đóng vai trò trong
+Động từ đi với from|from|N
+benefit=hưởng lợi từ
+borrow sth=mượn thứ gì từ
+come=đến từ
+differ=khác với
+escape=thoát khỏi
+graduate=tốt nghiệp từ
+hear=nhận được tin từ
+inherit sth=thừa hưởng thứ gì từ
+learn=học hỏi từ
+originate=bắt nguồn từ
+protect sb=bảo vệ ai khỏi
+recover=hồi phục sau
+resign=từ chức ở
+result=bắt nguồn từ
+retire=nghỉ việc ở
+suffer=chịu đựng
+withdraw=rút khỏi
+derive sth=thu được thứ gì từ
+separate A=tách A khỏi
+hide sth=giấu điều gì khỏi
+Động từ đi với with|with|N
+agree=đồng tình với
+argue=tranh luận với
+assist sb=hỗ trợ ai về
+begin=bắt đầu bằng
+collaborate=hợp tác với
+communicate=giao tiếp với
+comply=tuân thủ
+cope=đối phó với
+deal=xử lý
+disagree=bất đồng với
+discuss sth=thảo luận việc gì với
+end=kết thúc bằng
+equip sb=trang bị cho ai
+experiment=thử nghiệm với
+help sb=giúp ai về
+interfere=cản trở
+negotiate=đàm phán với
+provide sb=cung cấp cho ai
+replace A=thay A bằng
+share sth=chia sẻ thứ gì với
+Động từ và tính từ với at|at|N
+aim=nhắm vào
+arrive=đến một địa điểm cụ thể
+glance=liếc nhìn
+laugh=cười nhạo
+look=nhìn vào
+point=chỉ vào
+shout=quát
+smile=mỉm cười với
+stare=nhìn chằm chằm
+throw sth=ném thứ gì vào
+wave=vẫy tay với
+be good=giỏi
+be bad=kém
+be brilliant=rất giỏi
+be surprised=ngạc nhiên về
+be shocked=bàng hoàng vì
+be amazed=kinh ngạc trước
+be delighted=vui mừng trước
+be skilled=thành thạo
+be terrible=rất kém
+Trao đổi thông tin và cảm xúc|about|N
+argue=tranh cãi về
+ask=hỏi về
+boast=khoe khoang về
+care=quan tâm đến
+complain=phàn nàn về
+dream=mơ về
+forget=quên mất
+hear=nghe kể về
+joke=nói đùa về
+know=biết về
+learn=tìm hiểu về
+read=đọc về
+talk=nói chuyện về
+think=suy nghĩ về
+warn sb=cảnh báo ai về
+worry=lo lắng về
+be curious=tò mò về
+be excited=háo hức về
+be nervous=hồi hộp về
+be serious=nghiêm túc về
+Động từ hướng đến đối tượng|to|N
+add sth=thêm thứ gì vào
+appeal=hấp dẫn đối với
+belong=thuộc về
+compare A=ví A với
+connect A=kết nối A với
+explain sth=giải thích điều gì cho
+happen=xảy đến với
+introduce sb=giới thiệu ai với
+lead=dẫn đến
+listen=lắng nghe
+look up=ngưỡng mộ
+object=phản đối
+react=phản ứng với
+refer=đề cập đến
+relate=có liên quan đến
+reply=trả lời
+respond=phản hồi
+return=trở về
+speak=nói chuyện với
+subscribe=đăng ký theo dõi
+Danh từ đi với of|of|N
+a lack=sự thiếu hụt
+a range=một loạt
+a variety=nhiều loại
+a shortage=tình trạng thiếu
+a series=một chuỗi
+a means=một phương tiện
+the cause=nguyên nhân của
+the cost=chi phí của
+the effect=tác động của
+the importance=tầm quan trọng của
+the purpose=mục đích của
+the risk=nguy cơ
+the value=giá trị của
+the impact=ảnh hưởng của
+the number=số lượng
+the quality=chất lượng của
+the rate=tỷ lệ
+the role=vai trò của
+the source=nguồn gốc của
+evidence=bằng chứng về
+Danh từ và tính từ với for|for|N
+a reason=một lý do cho
+a need=nhu cầu về
+a demand=nhu cầu đối với
+a preference=sự ưa thích đối với
+a request=một yêu cầu về
+a substitute=thứ thay thế cho
+an opportunity=một cơ hội cho
+respect=sự tôn trọng dành cho
+responsibility=trách nhiệm đối với
+support=sự ủng hộ dành cho
+be eligible=đủ điều kiện nhận
+be famous=nổi tiếng vì
+be grateful=biết ơn vì
+be known=được biết đến vì
+be late=đến muộn
+be prepared=đã chuẩn bị cho
+be ready=sẵn sàng cho
+be responsible=chịu trách nhiệm về
+be suitable=phù hợp với
+be useful=hữu ích cho
+Danh từ và tính từ với to|to|N
+a solution=một giải pháp cho
+an answer=một câu trả lời cho
+an alternative=một lựa chọn thay thế cho
+an approach=một cách tiếp cận
+a threat=mối đe dọa đối với
+a barrier=rào cản đối với
+a key=chìa khóa dẫn đến
+a response=một phản hồi đối với
+access=quyền tiếp cận
+damage=thiệt hại đối với
+be allergic=dị ứng với
+be close=gần
+be equal=ngang bằng với
+be familiar=quen thuộc đối với
+be harmful=có hại cho
+be linked=có liên hệ với
+be married=kết hôn với
+be relevant=có liên quan đến
+be similar=tương tự
+be subject=chịu sự chi phối của
+Cụm động từ với up|up|N
+bring=nêu vấn đề
+build=tích lũy
+call=gọi điện cho
+clean=dọn sạch
+cut=cắt nhỏ
+draw=soạn thảo
+give=từ bỏ
+hang=treo lên
+look=tra cứu
+make=bịa ra
+pick=đón hoặc nhặt
+put=dựng lên
+save=tích cóp
+set=thành lập
+speed=đẩy nhanh
+sum=tóm tắt
+take=bắt đầu một sở thích
+tidy=dọn gọn
+turn=tăng âm lượng
+wrap=kết thúc
+Cụm động từ với out|out|N
+carry=tiến hành
+check=xem thử
+cross=gạch bỏ
+cut=cắt rời
+figure=tìm ra cách giải
+fill=điền vào biểu mẫu
+find=phát hiện
+give=phân phát
+hand=phát tận tay
+leave=bỏ sót
+map=lập kế hoạch chi tiết
+pick=chọn ra
+point=chỉ ra
+print=in ra
+put=dập tắt
+rule=loại trừ
+send=gửi đi
+sort=giải quyết
+take=lấy ra
+work=giải ra`.split('\n')){
+ if(line.includes('|')){
+  const [title,form,tail]=line.split('|')
+  desk.frames.push({title,form,tail,rows:[]})
+ }else{
+  const [head,vi]=line.split('=')
+  desk.frames.at(-1).rows.push({head,vi})
+ }
+}
+Object.assign(desk,{
+ framesPage(i=-1){
+  if(!this.frames[i])return this.modal('400 mẫu kết hợp','<p>Mỗi nhóm có 20 mẫu. Một từ có thể đi với nhiều giới từ tùy nghĩa.</p>'+this.frames.map((x,k)=>'<button class="item" onclick="desk.framesPage('+k+')">'+(k+1)+'. '+x.title+'</button>').join('')+'<button class="link" onclick="desk.frameQuiz()">Luyện ngẫu nhiên</button>')
+  const t=this.frames[i]
+  page=7;visit('/goc-hoc/frames/'+i,t.title)
+  render(link('Tất cả nhóm','desk.framesPage()')+'<h2>'+t.title+'</h2><p>V là động từ nguyên mẫu, V-ing là dạng thêm -ing, N là danh từ hoặc cụm danh từ, sb là người, sth là vật hoặc sự việc.</p>'+(i>=18?'<p>Với các cụm có thể tách, đại từ tân ngữ thường đứng giữa động từ và tiểu từ, như <b>pick it up</b>.</p>':'')+'<div class="filters"><button onclick="desk.frameQuiz('+i+')">Nhớ lại cụm từ</button><button onclick="desk.frameQuiz()">Trộn 20 nhóm</button></div>'+t.rows.map(r=>'<details class="panel"><summary>'+r.head+' '+t.form+' '+t.tail+'</summary><p>'+r.vi+'</p></details>').join('')+(i<19?link('Nhóm tiếp theo','desk.framesPage('+(i+1)+')'):''))
+ },
+ frameQuiz(i=-1){
+  const rows=this.frames.flatMap((g,k)=>i<0||i===k?g.rows.map(r=>({...r,...{tail:g.tail,form:g.form}})):[])
+  const qs=this.shuffle(rows).slice(0,20).map(r=>{
+   const hint=r.head+' ___ '+r.tail
+   const a=i<0?r.form:r.head
+   const alternatives=new Set(rows.filter(x=>x.head===r.head).map(x=>x.form))
+   const o=i<0?this.shuffle([a,...this.shuffle(['to','on','at','about','of','with','from','up','for','in','out','V-ing'].filter(x=>!alternatives.has(x))).slice(0,3)]):[]
+   return {p:i<0?hint:'___ '+r.form+' '+r.tail,a,body:r.vi+(i<0?'':' · Bắt đầu bằng '+a.slice(0,Math.min(3,a.length-1))+'…'),o,e:r.head+' '+r.form+' '+r.tail+' · '+r.vi}
+  })
+  this.quiz(qs,0,'Mẫu kết hợp')
+ }
+})
+
+Object.assign(desk,{
+ speaking(i=0){
+  const topics=[
+   'Describe a place in your town that has changed. Say where it is, what it looked like before, what changed and how you feel about it.',
+   'Describe a skill you learned outside school. Say who taught you, how you practised, what was difficult and how you use it now.',
+   'Describe a journey that took longer than expected. Explain where you went, who was with you, what caused the delay and how you spent the extra time.',
+   'Describe a time someone gave you useful advice. Say who the person was, what they told you, what you did next and why it helped.',
+   'Describe an object you have kept for a long time. Say what it is, where you got it, where you keep it and why you still have it.'
+  ]
+  if(!topics[i])i=0
+  page=7;visit('/goc-hoc/speaking/'+i,'Speaking Part 2 · '+(i+1))
+  render(link('Không gian cá nhân','desk.home()')+'<h2>IELTS Speaking · Part 2</h2><div class="filters">'+topics.map((_,j)=>'<button class="'+(i===j?'active':'')+'" onclick="desk.speaking('+j+')">Thẻ '+(j+1)+'</button>').join('')+'</div><section class="panel"><h3>'+topics[i]+'</h3><textarea placeholder="Ghi từ khóa, sự kiện và cảm xúc"></textarea><button class="link" onclick="desk.prep()">Chuẩn bị 1 phút, nói 2 phút</button><h3 id="prepTime"></h3>'+voiceControls()+'<p>Đồng hồ độc lập với ghi âm. Bấm dừng ghi trước khi đổi thẻ.</p></section>')
+ },
+ essay(i=0){
+  const tasks=[
+   ['Opinion','Cities should charge drivers to enter busy areas at peak times. To what extent do you agree or disagree?','Nêu mức độ đồng ý, giải thích cơ chế giảm ùn tắc và xem xét trường hợp người đi làm không có xe buýt.'],
+   ['Discussion','Some people believe children should learn to cook at school. Others think this is a responsibility for parents. Discuss both views and give your own opinion.','Phân tích lợi thế của trường và gia đình. Nêu rõ hai bên có thể phối hợp như thế nào.'],
+   ['Advantages and disadvantages','Many public services now require people to make appointments online. Do the advantages of this development outweigh the disadvantages?','Cân nhắc thời gian tiết kiệm được với nguy cơ loại trừ người cần hỗ trợ. Giải thích yếu tố nào quan trọng hơn.'],
+   ['Problems and solutions','Many towns are losing independent shops. What problems does this cause, and what measures could local authorities take?','Ghép từng vấn đề với một giải pháp thuộc thẩm quyền địa phương.'],
+   ['Two questions','An increasing number of adults are learning to play a musical instrument. Why might this be happening? What benefits can this bring to individuals?','Tách nguyên nhân người lớn bắt đầu học khỏi lợi ích sau khi học. Dành dung lượng cho cả hai câu hỏi.']
+  ]
+  if(!tasks[i])i=0
+  page=7;visit('/goc-hoc/essay/'+i,'Writing Task 2 · '+tasks[i][0])
+  const drafts=this.data.essays??={}
+  const samples=[
+   ['I think charging drivers is good. There are too many cars and traffic is bad. If people pay money, there will be fewer cars.','Lập trường rõ, nhưng câu hai chỉ lặp lại vấn đề. Chưa giải thích người lái xe sẽ thay đổi hành vi thế nào.'],
+   ['A fee could reduce traffic because some commuters would take the bus instead. However, it could be unfair to people who have no other way to reach work.','Có quan hệ nguyên nhân và kết quả. Cần ví dụ và cách giải quyết ngoại lệ.'],
+   ['A rush-hour charge could persuade office workers to switch to rail, freeing road space for people who cannot travel by train. A nurse finishing a night shift, for instance, may have no bus home. I would therefore exempt workers whose shifts fall outside public transport hours.','Ví dụ cụ thể dẫn tới đề xuất miễn phí hợp lý. Có thể phân tích sâu hơn điều kiện để chính sách hiệu quả.'],
+   ['A congestion charge changes behaviour only when drivers have a credible alternative. On a route served by frequent trains, a modest fee may be enough to shift hundreds of commuters off the road. On an estate where the first bus arrives after the factory gates close, the same fee simply cuts workers’ pay. I would introduce the charge corridor by corridor, once reliable services were in place.','Đối chiếu hai tình huống cùng một mức phí, chỉ ra điều kiện quyết định và chuyển lập luận thành khuyến nghị cụ thể.']
+  ]
+  render(link('Không gian cá nhân','desk.home()')+'<h2>IELTS Writing · Task 2</h2><div class="filters">'+tasks.map(([x],j)=>'<button class="'+(i===j?'active':'')+'" onclick="desk.essay('+j+')">'+x+'</button>').join('')+'</div><section class="panel"><h3>'+tasks[i][1]+'</h3><p>Write at least 250 words. · 40 phút</p><textarea rows="12" id="essayDraft" placeholder="Write your essay…">'+safe(drafts[i]||'')+'</textarea><p id="essayCount"></p><details><summary>Gợi ý lập dàn ý</summary>'+tasks[i][2]+'</details></section>'+(i===0?'<h3>Cùng một ý, bốn cách triển khai</h3><p>Đoạn minh họa theo mức điểm tham khảo. Điểm thực tế phụ thuộc toàn bài và cả bốn tiêu chí.</p>'+samples.map(([text,note],j)=>'<details class="panel"><summary>Band '+(5+j)+' · Minh họa</summary><p lang="en">'+text+'</p>'+note+'</details>').join(''):''))
+  const t=el('essayDraft')
+  const draw=()=>el('essayCount').textContent=(t.value.match(/\S+/g)||[]).length+' / 250 từ · Tự lưu trên máy'
+  draw();t.oninput=()=>{drafts[i]=t.value;this.save();draw()}
+ },
+ transform(){
+  const rows=[
+   ['She suggested to take the bus.','taking','to take','Suggest + V-ing. She suggested taking the bus.'],
+   ['We discussed about the plan.','discussed','discussed about','Discuss nhận tân ngữ trực tiếp. We discussed the plan.'],
+   ['He has worked here since five years.','for','since','For đi với khoảng thời gian. He has worked here for five years.'],
+   ['I am looking forward to meet you.','meeting','meet','To là giới từ. I am looking forward to meeting you.'],
+   ['My brother is good in maths.','at','in','Good at + môn học. My brother is good at maths.'],
+   ['They made me to wait.','wait','to wait','Make + người + động từ nguyên mẫu không to. They made me wait.']
+  ]
+  const qs=rows.map(([p,a,x,e])=>({p,body:'Thay “'+x+'” bằng từ phù hợp.',o:[],a,e}))
+  for(const [p,a,e] of [
+   ['It started raining two hours ago. → It has ___ for two hours.','been raining','Hiện tại hoàn thành tiếp diễn nhấn mạnh quá trình vẫn tiếp tục.'],
+   ['The box is too heavy for me to lift. → The box is not light ___ for me to lift.','enough','Too + tính từ đổi thành not + tính từ trái nghĩa + enough.'],
+   ['Someone repaired the roof yesterday. → The roof ___ yesterday.','was repaired','Bị động quá khứ đơn dùng was/were + phân từ.'],
+   ['I last saw Kim in June. → I haven’t seen Kim ___ June.','since','Since nối với mốc thời gian.'],
+   ['Although it was cold, we went out. → In ___ of the cold, we went out.','spite','In spite of + cụm danh từ diễn tả sự nhượng bộ.']
+  ])qs.push({p,a,e,o:[],body:'Giữ nguyên nghĩa và điền phần còn thiếu.'})
+  this.quiz(qs,0,'Sửa lỗi và viết lại câu')
+ }
+})
+
+Object.assign(desk,{
+ catalogue(families=false){
+  const rows=families?Object.entries(wordData.lex).flatMap(([en,defs])=>{
+   const related=[...new Set(defs.flatMap(x=>x[4]).filter(x=>x!==en))]
+   return related.length?[{en,vi:related.join(' · '),example:defs[0][1]}]:[]
+  }):[...new Map(deck.filter(w=>w.en.includes(' ')&&w.en.split(' ').length<=3).map(w=>[norm(w.en),w])).values()]
+  rows.sort((a,b)=>a.en.localeCompare(b.en))
+  this.modal(families?'Họ từ':'Cụm từ theo ngữ cảnh','<input type="search" id="catalogueQuery" aria-label="Lọc danh sách" placeholder="Lọc từ hoặc nghĩa…"><div id="catalogueResult"></div>')
+  const draw=(limit=20)=>{
+   const q=norm(el('catalogueQuery').value)
+   const list=rows.filter(w=>norm(w.en+' '+w.vi).includes(q))
+   el('catalogueResult').innerHTML='<small>'+list.length+' mục · '+(families?'Các dạng có liên hệ về từ nguyên hoặc cấu tạo. Định nghĩa bên dưới là một nghĩa của từ chính.':'Cụm 2–3 từ từ các thẻ của ba khóa.')+'</small>'+list.slice(0,limit).map((w,i)=>'<section class="panel"><button class="link" onclick="speak(this.textContent)">'+safe(w.en)+'</button> · '+safe(w.vi)+'<p>'+safe(w.example)+'</p>'+(families?'':starButton(w.key))+'</section>').join('')+(limit<list.length?'<button class="link" id="catalogueMore">Xem thêm</button>':'')
+   if(el('catalogueMore'))el('catalogueMore').onclick=()=>draw(limit+25)
+  }
+  el('catalogueQuery').oninput=()=>draw();draw()
+ }
+})
+
+Object.assign(desk,{
+ async wordGroups(k=0){
+  const tabs=['Cụm động từ','Thành ngữ và cụm cố định','Họ từ']
+  this.modal(tabs[k],'<p id="loadingWords">Đang mở dữ liệu…</p>')
+  const node=el('loadingWords')
+  try{
+   if(!this.lexGroups){
+    const r=await fetch('word-groups.json')
+    if(!r.ok)throw Error()
+    this.lexGroups=await r.json()
+   }
+   if(!node.isConnected||!this.dialog.open)return
+   const {verbs,expressions,related,license}=this.lexGroups
+   const a=k===0?verbs:k===1?expressions:Object.entries(related).map(([w,forms])=>[w,forms.join(' · '),''])
+   this.modal(tabs[k],'<div class="filters">'+tabs.map((x,i)=>'<button class="'+(i===k?'active':'')+'" onclick="desk.wordGroups('+i+')">'+x+'</button>').join('')+'</div><details><summary>Princeton WordNet · Nguồn và giấy phép</summary><p style="white-space:pre-wrap">'+safe(license)+'</p></details><p>'+(k===2?'Các dạng từ có quan hệ cấu tạo. Chạm vào từ để tra nghĩa.':'Mỗi cụm hiển thị một nghĩa tiếng Anh. Chạm để tra thêm nghĩa tiếng Việt nếu có.')+'</p><input id="groupQuery" type="search" placeholder="Lọc từ và nghĩa…" aria-label="Tìm trong nhóm"><div id="groupList"></div>')
+   const draw=(limit=20)=>{
+    const q=norm(el('groupQuery').value)
+    this.activeGroup=a.filter(x=>norm(x.join(' ')).includes(q))
+    this.isFamily=k===2
+    el('groupList').innerHTML='<small>'+this.activeGroup.length+' mục</small> '+(this.activeGroup.length>=4?'<button class="link" onclick="desk.groupQuiz()">Luyện 10 câu</button>':'')+this.activeGroup.slice(0,limit).map(([x,v,s],i)=>'<section class="panel"><button class="link" onclick="desk.dialog.close();lookupBox(this.textContent)">'+safe(x)+'</button> <button class="link" onclick="speak(desk.activeGroup['+i+'][0])">▶ Nghe</button><p>'+safe(v)+'</p>'+(s?'<small>'+safe(s)+'</small>':'')+'</section>').join('')+(this.activeGroup.length>limit?'<button id="moreGroups" class="link">Xem thêm</button>':'')
+    if(el('moreGroups'))el('moreGroups').onclick=()=>draw(limit+20)
+   }
+   el('groupQuery').oninput=()=>draw()
+   draw()
+  }catch{node.textContent='Chưa mở được WordNet. Kiểm tra kết nối hoặc gói ngoại tuyến.'}
+ },
+ groupQuiz(){
+  const pool=this.activeGroup
+  this.quiz(this.shuffle(pool).slice(0,10).map(([a,p,s])=>{
+   const other=this.shuffle(pool).filter(([x,v])=>v!==p&&!p.includes(x)&&!v.includes(a)).slice(0,3)
+   return {a,p,o:other.length===3?this.shuffle([a,...other.map(r=>r[0])]):[],e:s||p}
+  }),0,this.isFamily?'Nhận biết họ từ':'Chọn cụm từ theo định nghĩa')
+ }
+})
+
+Object.assign(desk,{
+ spellPairs(){
+  if(this.confusions)return this.confusions
+  const masks=new Map(),pairs=[],usage=new Map()
+  const words=[...new Map(deck.filter(w=>/^[a-z]{3,}$/.test(w.en)&&new RegExp('\\b'+w.en+'\\b','i').test(w.example)).map(w=>[w.en,w])).values()]
+  for(const w of words)for(let i=0;i<w.en.length;i++){
+   const mask=w.en.slice(0,i)+'*'+w.en.slice(i+1)
+   if(!masks.has(mask))masks.set(mask,[])
+   const prev=masks.get(mask)
+   for(const v of prev)if(v.vi!==w.vi)pairs.push([v,w])
+   prev.push(w)
+  }
+  const byWord=new Map(words.map(w=>[w.en,w]))
+  for(const w of words){
+   for(const short of new Set(Array.from(w.en,(_,j)=>w.en.slice(0,j)+w.en.slice(j+1)))){
+    const v=byWord.get(short)
+    if(v&&w.vi!==v.vi&&short+'s'!==w.en)pairs.push([v,w])
+   }
+  }
+  const unique=new Set(pairs.map(p=>p.map(w=>w.en).sort().join(':')))
+  for(const [a,b] of this.sounds){
+   const v=byWord.get(a),w=byWord.get(b)
+   if(v&&w&&v.vi!==w.vi&&!unique.has([a,b].sort().join(':')))pairs.push([v,w])
+  }
+  const result=[]
+  for(const [v,w] of pairs.sort((a,b)=>b[0].en.length-a[0].en.length)){
+   if((usage.get(w)||0)>=3||(usage.get(v)||0)>=3)continue
+   usage.set(v,(usage.get(v)||0)+1);usage.set(w,(usage.get(w)||0)+1)
+   result.push([v,w])
+   if(result.length===500)break
+  }
+  return this.confusions=result
+ },
+ confuse(i=-1){
+  const all=this.spellPairs()
+  if(i<0)return this.modal('Từ dễ nhầm khi viết','<p>'+all.length+' cặp khác một chữ cái hoặc một âm. Đọc nghĩa và chọn từ phù hợp.</p><div class="filters">'+Array.from({length:Math.ceil(all.length/10)},(_,j)=>'<button onclick="desk.confuse('+j+')">'+(10*j+1)+'–'+(j*10+10)+'</button>').join('')+'</div>')
+  this.quiz(this.shuffle(all.slice(i*10,i*10+10)).map(pair=>{
+   const w=this.shuffle(pair)[0]
+   return {a:w.en,o:this.shuffle(pair.map(x=>x.en)),body:w.vi,p:w.example.replace(new RegExp('\\b'+w.en+'\\b','ig'),'___'),e:pair.map(x=>x.en+' · '+x.vi).join(' / ')+' — '+w.example,w}
+  }),0,'Phân biệt chính tả')
+ },
+ match(){
+  const a=[],picked=new Set()
+  for(const w of this.shuffle(deck)){
+   if(picked.has(w.en)||picked.has(w.vi))continue
+   picked.add(w.en);picked.add(w.vi);a.push(w)
+   if(a.length===5)break
+  }
+  this.modal('Ghép từ với nghĩa','<p id="matchCount" role="status">Chọn một từ và một nghĩa.</p><div id="matchWords" class="matchWords">'+[a,this.shuffle(a)].map((list,j)=>'<div>'+list.map(w=>'<button class="item" data-side="'+j+'" data-match="'+w.key+'">'+safe(j?w.vi:w.en)+'</button>').join('')+'</div>').join('')+'</div>')
+  let first=null,score=0,tries=0
+  const start=Date.now()
+  for(const b of el('matchWords').querySelectorAll('button'))b.onclick=()=>{
+   first?.removeAttribute('aria-pressed')
+   if(!first||first.dataset.side===b.dataset.side){first=b;b.setAttribute('aria-pressed','true');return}
+   tries++
+   if(first.dataset.match===b.dataset.match){
+    b.disabled=first.disabled=true;score++
+    el('matchCount').textContent='Đúng · '+score+'/5'
+   }else el('matchCount').textContent='Chưa khớp, thử lại · '+score+'/5'
+   first=null
+   if(score===5){
+    const msg='Ghép 5 cặp · '+tries+' lượt · '+Math.ceil((Date.now()-start)/1000)+'s'
+    learning.history=[dayKey()+' · '+msg,...(learning.history||[])].slice(0,50)
+    saveLearning(true)
+    this.modal('Hoàn thành','<p>'+msg+'</p><button class="link" onclick="desk.match()">Chơi tiếp</button>')
+   }
+  }
+ }
+})

@@ -63,6 +63,7 @@ with sync_playwright() as pw:
  visit=()=>{}
  Element.prototype.scrollIntoView=()=>{}
  for(let t=0;t<300;t++){
+ if(t%5===0)await new Promise(resolve=>setTimeout(resolve,5))
  if(new Set(picTopics[t].words.map(w=>pictureArt[w.id])).size!==10)throw Error('duplicate images '+t)
  for(let m=0;m<4;m++){
  picStart(t,m)

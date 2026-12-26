@@ -66,3 +66,15 @@ Chạy `node test.cjs` và `node ai-test.cjs`. Để kiểm tra trên giao diệ
 
 Trang công khai dùng nhánh gh-pages với đường dẫn dạng #/hoc. Không có máy chủ Node.js trên Pages, do đó tài khoản, đồng bộ, nhóm và chấm AI chỉ dùng trên bản có máy chủ. Dữ liệu học trên localhost và trang công khai được lưu riêng.
 Để cập nhật từ dev đã commit, tạo worktree bằng `git worktree add .test-tools/pages/english_learning gh-pages` nếu chưa có. Nếu media thay đổi, đồng bộ bằng `git -C .test-tools/pages/english_learning restore --source=dev --staged --worktree -- audio photos`. Chạy `python -X utf8 build-pages.py`, kiểm tra các tệp thay đổi trong worktree rồi commit và đẩy nhánh gh-pages. Chỉ đưa tệp công khai vào worktree này.
+
+## Không gian cá nhân
+
+Từ trang chủ chọn **Không gian cá nhân** hoặc **Cá nhân** ở thanh dưới điện thoại. Dùng Ctrl+K hoặc Command+K để tìm bài. Trang Node dùng `/goc-hoc`, bản tĩnh dùng `#/goc-hoc`.
+
+- Bộ 2.000 câu lấy các cặp song ngữ đã có, giữ thông tin nguồn từng câu. Trình đọc chia 10 câu mỗi bộ. Bộ 200 đoạn nghe tái sử dụng 164 câu thu sẵn của thẻ ảnh.
+- 78 chủ đề ảnh là phần thực hành bổ sung cho 42 bài nền tảng. Hội thoại theo vai trích từ đề TOEIC, có thể tiết lộ nội dung thi. Thư viện đọc dẫn tới các bài kỹ năng hiện có.
+- 400 mẫu kết hợp ngắn nằm riêng với 600 bài cấu trúc. 5.000 câu luyện điền từ được tạo từ ví dụ thẻ, ưu tiên TOEIC. Câu điền giới từ là một tập con. Phương án được tạo tự động, nên cần đối chiếu lại khi có nhiều đáp án tự nhiên.
+- Dữ liệu `word-groups.json` đi kèm giấy phép Princeton WordNet. Tạo lại bằng `python -X utf8 build-word-groups.py` với WordNet 3.0 ở `.test-tools/wn.zip` và thư mục dictionary. Dữ liệu âm lấy từ CMUdict, xem CMU-LICENSE.txt. Kho từ mở rộng đọc từng tệp dictionary theo chữ cái, xem dictionary/ATTRIBUTION.txt.
+- Xuất JSON trước khi chuyển trình duyệt. Chỉ nhập bản sao của mình. Khôi phục sẽ thay toàn bộ tiến độ Lingo cục bộ thuộc phạm vi bản sao, gồm các đề, bài viết và ghi chú. Không sao lưu bản ghi mic tạm, mật khẩu hay khóa API. Thiết bị và địa chỉ web khác nhau lưu riêng. Báo lỗi từ Ghi chú chỉ lưu cục bộ.
+- Trình đọc, bài nghe mới dùng giọng tổng hợp của thiết bị khi không có bản thu. Bộ nhớ đệm cơ bản lưu giao diện và WordNet. Tải gói phương tiện riêng để dùng ảnh và âm thanh ngoại tuyến.
+- Kiểm thử bằng `python -X utf8 desk-test.py http://localhost:4411/` hoặc truyền URL gốc của bản tĩnh. Kiểm thử dùng hồ sơ Chrome tạm, bao gồm thao tác khôi phục JSON.

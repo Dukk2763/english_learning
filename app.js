@@ -35,7 +35,7 @@ releaseVoice()
 haltExam()
 nav.innerHTML=labels.map((n,i)=>`<button class="${page===i?'on':''}" onclick="show(${i})">${n}</button>`).join('')
 main.innerHTML=html
-window.scrollTo(0,0)}
+window.scrollTo(0,0);if(typeof desk!=='undefined')desk.after()}
 const heading=(t,b='')=>`<div class="row"><h2>${t}</h2>${b}</div>`
 const btn=(t,fn)=>`<button class="primary" onclick="${fn}">${t} ${arrow}</button>`
 const link=(t,fn)=>`<button class="link" onclick="${fn}">${t} ${arrow}</button>`
@@ -182,6 +182,7 @@ const routePath=()=>staticSite?location.hash.slice(1)||'/':location.pathname
 let restoring=false
 function visit(path,title,state={}){
  if(!online)return
+ if(typeof desk!=='undefined')desk.remember(path,title,state)
  document.title=title+' · Lingo'
  history[restoring||routePath()===path?'replaceState':'pushState'](state,'',staticSite?'#'+path:path)
 }
@@ -194,6 +195,7 @@ function route(){
  try{
  const path=routePath().replace(/\/+$/,'')||'/'
  const [,root,key,part,group,last]=path.split('/')
+ if(root==='goc-hoc')return desk.home(key,+part||0)
  if(root==='thi-thpt')return schoolPaper(+key,false,part==='goc')
  if(root==='de-cum-tu')return schoolPaper(+key,true)
  if(root==='hoc')return lab(key,part,group)

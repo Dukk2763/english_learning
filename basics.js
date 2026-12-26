@@ -271,7 +271,7 @@ function zeroPage(path,title,html){
 }
 function zeroHome(){
  const next=zeroNext()
- zeroPage('','Tiếng Anh từ số 0',`<p>6 chặng · 36 bài hướng dẫn · 36 bài tự viết · 6 bài đọc cuối chặng</p>${track(zeroCount()*4/42)}
+ zeroPage('','Tiếng Anh từ số 0',link('78 chủ đề thực hành qua ảnh và âm thanh','desk.foundation()')+`<p>6 chặng · 36 bài hướng dẫn · 36 bài tự viết · 6 bài đọc cuối chặng</p>${track(zeroCount()*4/42)}
  <section class="zeroBanner"><div><small>ĐÃ ĐẠT ${zeroCount()}/42</small><h3>${next<42?zeroLabel(next):'Hoàn thành lộ trình'}</h3></div>${btn(next===42?'Học A1':'Vào học','zeroOpen(zeroNext())')}</section>
  <p>Mỗi ngày học một bài. Nghe và nói theo bốn câu, kiểm tra nghĩa rồi tự ghép lại. Đạt 10/12 câu mỗi bài và 3/4 câu đọc để chuyển tiếp. Bạn có thể mở bất kỳ bài nào.</p>
  ${picJump(4)}<div class="filters"><button onclick="zeroTools(0)">Aa · Bảng chữ cái</button><button onclick="zeroTools(1)">123 · Số đếm</button><button onclick="zeroTools(2)">▶ Phân biệt âm</button><button onclick="zeroMistakes()">Ôn lỗi · ${Object.keys(zeroProgress.errors).length}</button></div>
