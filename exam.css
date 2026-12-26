@@ -514,7 +514,7 @@ mark.readProof{background:#ffe384;color:#282008;border-bottom:2px solid #b57600;
 .studyDrawer::backdrop{background:#07182499}
 .studyDrawer input,.studyDrawer textarea,.studyDrawer select,main input[type=file]{max-width:100%;min-width:0}
 .drawerTitle{margin-bottom:16px}.drawerTitle button{font-size:26px;width:44px}
-.readingFocus header,.readingFocus #studyDock{display:none!important}
+.readingFocus header{display:none!important}
 .readingFocus main{max-width:780px}
 #parallelText.hideVi [lang=vi]{display:none}
 #parallelText .playing{outline:2px solid #239b88;background:#239b8812}
@@ -525,7 +525,7 @@ main,.studyDrawer{font-size:var(--studySize,100%);overflow-wrap:anywhere}
 #studyResults small,.continueStudy small{display:block}
 @media(max-width:740px){
  body:has(#studyDock):not(.studyCompact){padding-bottom:calc(82px + env(safe-area-inset-bottom))}
- body:not(.studyCompact) #studyDock{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;bottom:0;left:0;right:0;z-index:12;background:var(--paper,#fff);border-top:1px solid #7895;padding:4px 0 calc(4px + env(safe-area-inset-bottom))}
+ body:not(.studyCompact) #studyDock{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:fixed;bottom:0;left:0;right:0;z-index:12;background:var(--paper,#fff);border-top:1px solid #7895;padding:4px 0 calc(4px + env(safe-area-inset-bottom))}
  #studyDock button{display:grid;justify-items:center;gap:3px;font:600 12px/1.4 system-ui;color:inherit;padding:6px 0}
  #studyDock button[aria-current=page]{color:var(--accent,#008476);background:#239b8815;border-radius:12px}
  #studyDock svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.7}
@@ -535,3 +535,29 @@ main,.studyDrawer{font-size:var(--studySize,100%);overflow-wrap:anywhere}
 
 .deskGroups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:20px;margin:24px 0}.deskGroups .item{margin:0;border:0;border-bottom:1px solid #82969245;border-radius:0;background:transparent;padding:12px 0}.deskGroups h3{font-size:1.1em}.deskGroups svg{flex:none}
 .matchWords{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.matchWords button{width:100%;min-height:56px}.matchWords [aria-pressed=true]{outline:2px solid #17957d}.matchWords button:disabled{opacity:.46;text-decoration:line-through}
+
+#studyDock svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#studyDock button:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+#studyDock button:hover{background:#239b881a}
+@media(max-width:740px){
+ html:has(#studyDock){scroll-padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+ #studyDock button{min-width:0;white-space:nowrap;font-size:clamp(10px,2.95vw,12px)}
+ body.studyCompact:has(#studyDock),body.readingFocus:has(#studyDock){padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+ body:is(.studyCompact,.readingFocus) #studyDock{display:flex;position:fixed;inset:auto 0 0;z-index:12;padding:0 0 env(safe-area-inset-bottom);background:var(--paper,#fff);border-top:1px solid #7895}
+ body:is(.studyCompact,.readingFocus) #studyDock button:not(:first-child):not(#studyTop){display:none}
+ body:is(.studyCompact,.readingFocus) #studyDock button{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;min-height:46px;font-size:13px}
+ body:has(:is(input,textarea,[contenteditable]):focus) #studyDock{display:none}
+}
+@media(min-width:741px){
+ #studyDock.scrolled{display:grid;position:fixed;bottom:24px;right:16px;z-index:12;background:var(--paper,#fff);border:1px solid #82969255;box-shadow:0 4px 18px #12293318;border-radius:14px;overflow:hidden}
+ #studyDock button{display:none}
+ #studyDock button:first-child,#studyDock #studyTop{display:grid;justify-items:center;gap:4px;min-width:68px;min-height:58px;padding:9px 5px;color:inherit;font-size:12px}
+ #studyDock #studyTop{border-top:1px solid #82969255}
+ #studyDock button:first-child[aria-current=page]{display:none}
+ body:has(#studyDock){padding-bottom:64px}
+}
+@media(min-width:741px) and (max-width:1320px){
+ #studyDock.scrolled{display:flex;bottom:0;right:0;left:0;justify-content:center;border-radius:0}
+ #studyDock button:first-child,#studyDock #studyTop{display:flex;align-items:center;justify-content:center;gap:8px;min-width:150px;min-height:44px;border:0}
+ html:has(#studyDock){scroll-padding-bottom:54px}
+}
