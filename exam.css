@@ -481,3 +481,9 @@ dialog.lookup,#matches{overscroll-behavior:contain}
 .sheetText{white-space:pre-line}
 
 .examProof{margin-top:.65rem;padding-inline-start:.8rem;border-inline-start:3px solid currentColor;white-space:pre-line;overflow-wrap:anywhere}
+
+.readHint,.readLine,.readLabel{display:block}
+.readHint{font-size:.92rem;line-height:1.5;border-bottom:1px solid #82999366;padding-bottom:.75rem;margin-bottom:.85rem}
+.readLine+.readLine{margin-top:1.05em}
+.readLabel{font-size:.86rem;line-height:1.55;margin-bottom:.23rem;color:inherit}
+.insertSlot{display:inline-block;line-height:1.35;padding:0 .3em;border:1px solid currentColor;border-radius:.3em;white-space:nowrap}

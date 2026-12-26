@@ -162,10 +162,41 @@ function updateMap(){
  return `<button class="${a[k]?.trim()?'filled':''} ${session.bi===j?'selected':''}" onclick="jump(${j},${k})">${session.flags[session.si+'-'+k]?'★':''}${qNumber(k)}</button>`
  }).join('')).join('')
 }
+// Keep section labels, numbered blanks and possible sentence positions distinct.
+function readingMarkup(text){
+ const lines=text.split('\n').filter(s=>s.trim())
+ if(/(?:\[\d+\]|_{2,}\s*\(\d+\))/.test(text)&&!/^\[1\] /.test(text)){
+  return '<span class="readHint" lang="vi">Số trong ngoặc chỉ chỗ cần điền, không phải số đoạn.</span>'+
+   escapeText(text).replace(/\[\d+\]|_{2,}\s*\(\d+\)/g,'<strong>$&</strong>')
+ }
+ if(lines.some(s=>s.startsWith('A. '))&&lines.some(s=>s.startsWith('B. '))){
+  return lines.map(s=>'<span class="readLine">'+escapeText(s).replace(/^([A-Z])\. /,'<b class="readLabel" lang="vi">Đoạn $1</b>')+'</span>').join('')
+ }
+ return escapeText(text)
+}
+function schoolReading(text,items,start){
+ const lines=text.split('\n').filter(s=>s.trim())
+ if(text.includes('___')||lines.length===1)return readingMarkup(text)
+ let hint='',number=0
+ if(text.includes('[I]')){
+  let end=start+1
+  while(end<items.length&&!items[end][3])end++
+  const index=items.slice(start,end).findIndex(row=>['[I]','[II]','[III]','[IV]'].every(tag=>row[1].includes(tag)))
+  const target=index<0?'bài chèn câu':'câu '+(start+index+1)
+  hint='<span class="readHint" lang="vi">[I] – [IV] là bốn vị trí chèn câu ở '+target+'. “Paragraph 1” là Đoạn 1, không phải [I].</span>'
+ }
+ return hint+lines.map(line=>{
+  if(/^\((?:Source|Adapted)/i.test(line))return '<small class="readLine">'+examText(line)+'</small>'
+  const label=line.match(/^\[(\d+)\] /)
+  const content=examText(line.slice(label?label[0].length:0)).replace(/\[I{1,3}\]|\[IV\]/g,'<strong class="insertSlot">$&</strong>')
+  number++
+  return '<span class="readLine"><b lang="vi" class="readLabel">Đoạn '+(label?label[1]:number)+'</b>'+content+'</span>'
+ }).join('')
+}
 function stimulus(b,si){
  if(b.scene)return '<img class="photo" alt="TOEIC Part 1" src="'+b.scene+'">'
  if(si===2&&b.body)return '<table>'+b.body.split('\n').map(row=>'<tr>'+row.split('|').map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table>'
- return b.body?'<article>'+escapeText(b.body)+'</article>':''
+ return b.body?'<article>'+(si===1?readingMarkup(b.body):escapeText(b.body))+'</article>':''
 }
 function playNext(player){
  clearTimeout(autoTimer)
@@ -348,7 +379,7 @@ function schoolPaper(id,vocab=false,original=false){
   if(original?detail&&!detail.includes('blank')&&!text:q.startsWith('^')||q.startsWith('>')||q.startsWith('!'))passage=-1
   const evidence=done&&original?paperEvidence(q,choices[letters.indexOf(correct)],passage<0?'':originalPapers[id].items[passage][3],i+1):''
   const prompt=original?(detail?'<span class="examCue">'+escapeText(detail)+'</span> ':'')+examText(q):w?escapeText(q):schoolPrompt(q,i)
-  return `${text?`<article lang="en" class="sheetText" id="text${i}">${examText(text)}</article>`:''}
+  return `${text?`<article lang="en" class="sheetText" id="text${i}">${schoolReading(text,(original?originalPapers:thptPractice)[id].items,i)}</article>`:''}
   <div id="item${i}" class="sheetRow long" role="group" aria-label="Câu ${i+1}">
   ${passage>=0&&passage!==i?`<button class="link textJump" onclick="el('text${passage}').scrollIntoView()">↑ Đoạn văn</button>`:''}
   <b lang="en">${i+1}. ${prompt}</b>
