@@ -465,7 +465,7 @@ Object.assign(desk,{
   el('dropPack').onclick=async()=>{
    if(!confirm('Xóa các tệp phương tiện đã tải?'))return
    await caches.delete(name)
-   for(const n of names.filter(x=>x==='lingo-shell-v50'+name.slice('lingo-study-v3'.length)))await (await caches.open(n)).delete(name.slice('lingo-study-v3'.length)+'/pack-ready')
+   for(const n of names.filter(x=>x==='lingo-shell-v51'+name.slice('lingo-study-v3'.length)))await (await caches.open(n)).delete(name.slice('lingo-study-v3'.length)+'/pack-ready')
    this.storage()
   }
  }
@@ -524,19 +524,20 @@ Object.assign(desk,{
    if(!n.isConnected||!this.dialog.open)return
    const rows=preps?this.bank.filter(x=>x[3]):this.bank
    this.workRows=rows
-   this.modal(title,'<p>'+rows.length.toLocaleString('vi-VN')+' câu · 20 câu mỗi bộ. Chọn từ để khôi phục câu gốc. Hệ thống tạo lựa chọn tự động nên có thể có cách diễn đạt khác.</p><small>Bài bổ trợ từ ví dụ của ba khóa, ưu tiên TOEIC. Không phải đề thi chính thức.</small><div class="filters"><button onclick="desk.workSet(-1,'+preps+')">Trộn · 10 phút</button></div><div class="filters">'+Array.from({length:Math.ceil(rows.length/20)},(_,i)=>'<button onclick="desk.workSet('+i+','+preps+')">Bộ '+(i+1)+'</button>').join('')+'</div>')
+   this.modal(title,'<p>'+rows.length.toLocaleString('vi-VN')+' câu · 20 câu mỗi bộ. Chọn từ để khôi phục câu gốc. '+(preps?'Câu giới từ dùng lựa chọn tự động.':'Bộ 1–15 được biên tập từng câu, có lời giải riêng. Các bộ sau dùng lựa chọn tự động.')+' Có thể có cách diễn đạt khác.</p><small>Bài bổ trợ từ ví dụ của ba khóa, ưu tiên TOEIC. Không phải đề thi chính thức.</small><div class="filters"><button onclick="desk.workSet(-1,'+preps+')">Trộn · 10 phút</button></div><div class="filters">'+Array.from({length:Math.ceil(rows.length/20)},(_,i)=>'<button onclick="desk.workSet('+i+','+preps+')">Bộ '+(i+1)+'</button>').join('')+'</div>')
   }catch{n.textContent='Chưa mở được ngân hàng câu. Kiểm tra mạng và thử lại.'}
  },
  workSet(i,preps){
   const rows=this.workRows
   const choices=preps?['at','in','on','of','to','by','for','with','from','over','about','against','out','up','through','as','into']:this.bank.map(r=>r[0])
   const set=i<0?this.shuffle(rows).slice(0,20):rows.slice(i*20,i*20+20)
-  this.quiz(set.map(([word,vi,s,prep])=>{
+  this.quiz(set.map(([word,vi,s,prep,review,course])=>{
    const [head,particle]=prep.split(' ')
    const a=preps?particle:word
    const p=preps?s.replace(new RegExp('\\b'+prep+'\\b'),head+' ___'):s.replace(new RegExp('\\b'+word+'\\b'),'___')
+   if(review&&!preps)return {p:review.p,a,o:this.shuffle([a,...review.opts]),e:s+' · '+review.why,course,skill:'Từ vựng',body:'Chọn phương án phù hợp nhất',reviewed:true}
    const dist=studyHub.distractors(a,s,vi,choices,preps)
-   return {p,a,o:this.shuffle([a,...dist.slice(0,3)]),e:s+' · '+word+' — '+vi,guide:true,preps,course:deck.find(w=>w.en===word)?.topic.course,skill:preps?'Ngữ pháp':'Từ vựng',body:preps?'Khôi phục câu gốc · '+head+' …':'Gợi ý nghĩa · '+vi}
+   return {p,a,o:this.shuffle([a,...dist.slice(0,3)]),e:s+' · '+word+' — '+vi,guide:true,preps,course,skill:preps?'Ngữ pháp':'Từ vựng',body:preps?'Khôi phục câu gốc · '+head+' …':'Gợi ý nghĩa · '+vi}
   }),i<0?600:0,(preps?'Giới từ':'Luyện dạng Part 5')+(i<0?' · Trộn':' · Bộ '+(i+1)))
  }
 })
@@ -654,20 +655,29 @@ Object.assign(desk,{
 
 desk.makeBank=function(){
  const work=/\b(?:bank|company|employee|manager|executive|reception|contract|factory|office|manufacturing|product|project|industry|meeting|conference|warehouse|business|customer|client|service|market|sales|profit|stock|investment|management|director|retail|store|restaurant|hotel|flight|station|ticket|airport|delivery|order|shipment|supplier|report|staff|salary|worker|department|payment|invoice|company|schedule|training|commercial|trade|budget|finance|travel|passenger|reservation|firm|equipment|interview|marketing|team|workplace|policy|insurance|shipping|board|account|advertising|branch|purchase|price|cost|production|maintenance|contractor|employer|construction|repair|facilities|manufacture|profit|tax|promotion|revenue|discount|survey|financial|loan|store|workshop|job|recruitment|hours|employment|administration|transport|goods|cash|shop|engineer|package|brand|mail|email|software|data|presentation|pay|career|sale|export|import|cost|building|design|order|business|quality|technology|computer|museum|transportation|event|visitor|tour|ticket|health|doctor|hospital|clinic|patient|library|application|organization|research|delivery|construction|security|agreement|support|telephone|apartment|rent|lease|parking|city|public|vehicle|professional|insurance|safety|engineer|system|machine|work)s?\b/i
- const rows=[],seen=new Set(),frames=new Set()
+ const rows=[],seen=new Set(),frames=new Set(),prompts=new Set()
  const rank=w=>w.topic.course===1?0:work.test(w.example)?1:2
  for(const w of [...deck].sort((x,y)=>rank(x)-rank(y))){
-  const {en,vi,example:s}=w
+  let {en,vi,example:s}=w
   if(!vi||s.length<24||en.length<3||!/^[a-z]+( [a-z]+)*$/.test(en)||!/^([A-Z])/.test(s)||/[<>_]/.test(s)||seen.has(s.toLowerCase()))continue
   if(s.match(new RegExp('\\b'+en+'\\b','g'))?.length!==1)continue
+  const review=upgrade.edits.get(s)
+  seen.add(s.toLowerCase())
+  if(review&&review.w===en){
+   s=review.p.replace('___',en)
+   vi=review.vi
+  }
+  const prompt=s.replace(new RegExp('\\b'+en+'\\b'),'___').toLowerCase().replace(/\s+/g,' ')
+  if(prompts.has(prompt))continue
+  prompts.add(prompt)
   const prep=Array.from(s.matchAll(/\b([A-Za-z]{3,}) (at|in|to|on|of|for|about|with|by|from|over|into|against|through|as|out|up|after|before|during|under|without|between)\b/g))
    .find(m=>!frames.has(m[0].toLowerCase())&&!/^(she|his|her|has|are|were|have|had|was|the|you|they|this|that|how|what|there|their|and|our|not|will|who|would|could|them|him|your|its|but|some|any|those|these|which|when|where|why|from|with|into|over|out|all|just|here|only|then|now)$/i.test(m[1]))
   if(prep)frames.add(prep[0].toLowerCase())
   seen.add(s.toLowerCase())
-  rows.push([en,vi,s,prep?.[0]||''])
+  rows.push([en,vi,s,prep?.[0]||'',review?.w===en?review:null,w.topic.course])
   if(rows.length===5000)break
  }
- return rows
+ return rows.sort((a,b)=>Number(!!b[4])-Number(!!a[4]))
 }
 
 Object.assign(desk,{
