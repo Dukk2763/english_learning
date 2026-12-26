@@ -37,5 +37,16 @@ with sync_playwright() as pw:
     play('button:has-text("US · Mỹ")','pic-0-en')
     play('button:has-text("Chậm")','pic-0-en')
     assert ev('zeroAudio.playbackRate<1')
+    for mode in range(4):
+        ev(f'picStart(109,{mode});picRun.pos=9;picNext()')
+        page.locator('button[onclick="picStart(120,'+str(mode)+')"]').tap()
+        assert ev(f'picRun.t===120 && picRun.m==={mode} && picRun.pos===0')
+    ev('picStart(0,1);picRun.wrong=[picRun.order[0]];picRepeat();picNext()')
+    page.locator('button[onclick="picStart(1,1)"]').tap()
+    assert ev('picRun.t===1 && picRun.m===1')
+    ev('picStart(209,1);picRun.pos=9;picNext()')
+    assert not page.get_by_text('Chủ đề tiếp theo',exact=False).count()
+    page.get_by_text('Chọn chủ đề khác',exact=True).tap()
+    assert ev("!!el('picResults')")
     assert not errors,errors
     print('Verified paths',len(paths),'and mobile playback')

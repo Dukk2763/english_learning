@@ -46,16 +46,30 @@ let cardQueue=[],cardCount=0
 function beginCards(mode){
  const words=deck.filter(w=>mode==='due'?due(w):mode==='new'?w.topic.course===flashCourse&&!learning.cards[w.key]:mode==='saved'?learning.stars[w.key]:w.t===mode)
  if(!words.length){el('emptyCards').textContent='Chưa có thẻ trong nhóm này. Chọn một chủ đề bên dưới để bắt đầu.';return}
+ flash.topic=Number.isInteger(mode)?mode:null
  cardQueue=mix(words).slice(0,mode==='new'?10:words.length);cardCount=cardQueue.length
+ flash()
+}
+function deferCard(){
+ if(cardQueue.length<2)return
+ cardQueue.push(cardQueue.shift())
  flash()
 }
 function flash(){
  const w=cardQueue[0]
- if(!w)return panelPage('/the-tu/xong','Hoàn thành',`<p>Đã lên lịch ôn cho ${cardCount} từ.</p>${btn('Chọn bộ thẻ','flashHome()')}`)
+ if(!w){
+  const last=flash.last,course=last?.topic.course??flashCourse
+  const next=flash.topic!=null?flashTopics.findIndex((t,i)=>i>flash.topic&&t.course===course):-1
+  return panelPage('/the-tu/xong','Hoàn thành',`<p>Đã lên lịch ôn cho ${cardCount} từ.</p><div class="stepLinks">
+   ${flash.topic!=null?'<button onclick="beginCards('+flash.topic+')">Ôn lại bộ này</button>':''}
+   <button onclick="flashHome(${course})">Chọn bộ thẻ</button>
+   ${next>=0?'<button onclick="beginCards('+next+')">Bộ tiếp theo →</button>':''}</div>`)
+ }
+ flash.last=w
  const next=Math.min(5,(learning.cards[w.key]?.stage||0)+1)
  panelPage('/the-tu/hoc','Ôn thẻ',`<div class="row"><span>${w.topic.title} · Còn ${cardQueue.length} thẻ</span>${starButton(w.key)}</div>
  <button class="panel flip" aria-expanded="false" onclick="const face=el('meaning');face.hidden=!face.hidden;this.setAttribute('aria-expanded',!face.hidden);el('reveal').textContent=face.hidden?'Chạm để lật thẻ':'Chạm để lật lại'"><strong lang="en">${w.en}</strong><small id="reveal">Chạm để lật thẻ</small></button>
- <div class="filters"><button onclick="cardAudio(false)">▶ Nghe từ</button><button onclick="cardAudio(true)">▶ Nghe ví dụ</button></div>
+ <div class="filters"><button onclick="cardAudio(false)">▶ Nghe từ</button><button onclick="cardAudio(true)">▶ Nghe ví dụ</button>${cardQueue.length>1?'<button onclick="deferCard()">Để ôn sau →</button>':''}</div>
  <section id="meaning" hidden><h3>${w.vi}</h3>${w.photo!=null?picImg(w.photo,w.vi)+w.ipa:""}<blockquote lang="en">${w.example}</blockquote>${w.topic.tip?safe(w.translation):""}<a href="https://dictionary.cambridge.org/dictionary/english/${encodeURIComponent(w.en.replaceAll(' ','-'))}" target="_blank" rel="noopener">Tra phát âm Anh và Mỹ trên Cambridge ↗</a><div class="filters"><button onclick="rateCard(false)">Chưa nhớ</button><button onclick="rateCard(true,0)">Khó</button><button onclick="rateCard(true,2)">Dễ</button><button class="active" onclick="rateCard(true)">Đã nhớ · FSRS</button></div></section>${link('Chọn bộ thẻ','flashHome('+w.topic.course+')')}`)
 }
 function rateCard(ok,step=1){

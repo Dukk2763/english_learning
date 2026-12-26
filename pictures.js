@@ -498,13 +498,17 @@ function picRemember(id,b){
  if(el('rememberCount'))el('rememberCount').textContent=picCount(picWords[id].t)
 }
 function picTopic(t){
+ const prev=picCourses[picLevel(t)][picNumber(t)-2]
  const next=picNextTopic(t),topic=picTopics[t],errors=picErrors(t).length
  picShell('/'+(t+1),topic.title,`<p>${picLevels[picLevel(t)]} · <span id="rememberCount">${picCount(t)}</span>/10 từ đã nhớ · Mỗi bài đạt khi đúng từ 8/10.</p>
  <div class="filters">${picModes.map((name,m)=>`<button onclick="picStart(${t},${m})">${name} ${picProgress.best[t+'-'+m]!=null?'· '+picProgress.best[t+'-'+m]+'/10':''}</button>`).join('')}${errors?`<button onclick="picReview(${t})">Ôn lỗi · ${errors}</button>`:''}</div>
  <details class="panel"><summary>Cách đọc IPA giọng Mỹ</summary><p>Hai dấu / / bao quanh cách đọc. Dấu ˈ đứng trước âm tiết nhấn chính, ˌ trước âm tiết nhấn phụ. Trong /bəˈnænə/, nhấn phần /næ/ và đọc hai âm /ə/ thật nhẹ. Ký hiệu /r/ ở đây chỉ âm r kiểu Mỹ. Mở “Cách phát âm” trên từng thẻ, nghe chậm rồi nhắc lại ở tốc độ thường.</p>${link('Thử phân biệt 10 cặp âm','zeroTools(2)')}</details>
  <div class="picGrid">${topic.words.map(w=>picCard(w)).join('')}</div>
  <div class="filters">${picModes.map((name,m)=>`<button onclick="picStart(${t},${m})">${name}</button>`).join('')}</div>
- ${next!=null?link('Chủ đề tiếp theo · '+picTopics[next].title,'picTopic('+next+')'):''}`,'picHome('+picLevel(t)+')','Chủ đề '+picLevels[picLevel(t)])
+ <div class="stepLinks">
+ ${prev!=null?'<button onclick="picTopic('+prev+')">← Chủ đề trước</button>':''}
+ <button onclick="picHome(${picLevel(t)})">Chọn chủ đề</button>
+ ${next!=null?'<button onclick="picTopic('+next+')">Chủ đề tiếp theo · '+safe(picTopics[next].title)+' →</button>':''}</div>`,'picHome('+picLevel(t)+')','Chủ đề '+picLevels[picLevel(t)])
 }
 let picRun
 function picStart(t,m){
@@ -566,15 +570,21 @@ function picAnswer(value){
 function picNext(){
  const r=picRun
  if(++r.pos<r.order.length)return picQuestion()
+ const next=r.t==null?null:picNextTopic(r.t)
+ const browse=r.t==null?'picHome()':'picHome('+picLevel(r.t)+')'
  const score=r.order.length-r.wrong.length,key=r.t+'-'+r.m
  if(!r.retry){picProgress.best[key]=Math.max(score,picProgress.best[key]||0);picSave()}
  picShell(r.retry?'/on-loi':'/'+(r.t+1),'Bạn đúng '+score+'/'+r.order.length+' câu',`${resultMarks(r.order,r.wrong)}<p>${r.retry?'Lượt ôn lỗi không thay đổi điểm bài chính.':score>=8?'Đã đạt mục tiêu của bài.':'Ôn từ còn nhầm rồi làm lại để đạt 8/10.'}</p>
+ <div class="filters">
+ ${next!=null?btn('Chủ đề tiếp theo · '+safe(picTopics[next].title),r.m==null?'picTopic('+next+')':'picStart('+next+','+r.m+')'):''}
+ <button onclick="${browse}">Chọn chủ đề khác</button>
+ </div>
  ${r.wrong.length?btn('Làm lại câu sai','picRepeat()'):''}
  <div class="filters">${!r.retry?`<button onclick="picStart(${r.t},${r.m})">Làm lại bài</button><button onclick="picStart(${r.t},${(r.m+1)%4})">${picModes[(r.m+1)%4]}</button>`:''}</div>
  <div class="picGrid">${r.wrong.map(([id])=>picCard(picWords[id])).join('')}</div>`,r.t==null?'picHome()':'picTopic('+r.t+')','Về chủ đề')
 }
 function picRepeat(){
- picRun={t:picRun.t,order:mix(picRun.wrong),retry:true,wrong:[],pos:0}
+ picRun={t:picRun.t,m:picRun.m,order:mix(picRun.wrong),retry:true,wrong:[],pos:0}
  picQuestion()
 }
 function picRoute(key,part){
