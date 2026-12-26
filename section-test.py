@@ -103,3 +103,14 @@ with sync_playwright() as pw:
  assert ev("flashTopics.slice(645).length===30 && flashTopics.slice(645).every(t=>new Set(t.words.map(w=>w.vi)).size===10)")
  assert not errors,errors
  print('THPT and phrase tests OK')
+ ev('openExam(0,true);beginSection();jump(1)')
+ assert p.locator('.spokenOption:visible').count()==4
+ p.locator('#audioOnly').tap()
+ assert p.locator('.spokenOption:visible').count()==0
+ p.locator('#audioOnly').tap()
+ p.locator('.spokenOption').nth(1).tap()
+ ev('jump(6)')
+ assert ev('session.answers[0][1]===tests[0].sections[0].blocks[1].qs[0].o[1]')
+ assert p.locator('.spokenOption:visible').count()==3
+ assert not errors,errors
+ print('Listening choices OK')

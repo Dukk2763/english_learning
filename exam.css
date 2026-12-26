@@ -471,3 +471,7 @@ dialog.lookup,#matches{overscroll-behavior:contain}
 .timerbar #submitSheet{padding:5px;font-size:14px}
 .sheetText{padding:12px}
 }
+
+.audioMode{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:10px;cursor:pointer}
+.audioMode input{width:18px;height:18px;flex-shrink:0}
+.answers:has(#audioOnly:checked) .spokenOption{display:none}
