@@ -488,6 +488,7 @@ dialog.lookup,#matches{overscroll-behavior:contain}
 .readLabel{font-size:.86rem;line-height:1.55;margin-bottom:.23rem;color:inherit}
 .insertSlot{display:inline-block;line-height:1.35;padding:0 .3em;border:1px solid currentColor;border-radius:.3em;white-space:nowrap}
 
+.contextOnly{display:block;margin-top:.7em;line-height:1.55}
 button.proofLink,button.proofBack{display:block;max-width:100%;white-space:normal;font:inherit;font-weight:600;line-height:1.45;text-align:left;border:1px solid currentColor;border-radius:9px;padding:.55em .85em;margin:.75em 0;color:inherit;background:transparent;min-height:44px}
 button.proofBack{display:inline-block;font-size:.87rem;margin:.2em .4em}
 button.proofLink:hover,button.proofBack:hover{background:#40947b25}

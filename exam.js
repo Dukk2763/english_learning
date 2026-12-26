@@ -208,7 +208,21 @@ const schoolAnchors={
  2506:'soil conditions',2512:'the moment they change',2513:'camera traps',2519:'huge capital',2521:'airline websites',2524:'exposing this deception',2525:'expanding drilling',2526:'public anxiety',2528:'pressure on high',
  2618:'even when they',2621:'decisions that appear',2623:'return exceeds',2624:'return exceeds',2625:'counting too little',2626:'what must be relinquished',2633:'what has changed',2635:'less in the technology',2638:'bone of contention',2639:'continuous filtering',2640:'misleading'
 }
+const reviewedSources=new Map()
+for(const [start,p,...prefixes] of readingSources){
+ if(!reviewedSources.has(p))reviewedSources.set(p,new Map())
+ reviewedSources.get(p).set(start,prefixes)
+}
+function reviewedEvidence(lines,p){
+ const prefixes=reviewedSources.get(p)?.get(lines[0]?.body.slice(0,38))
+ if(!prefixes)return
+ // Reject stale or ambiguous anchors after text edits.
+ const matches=prefixes.map(prefix=>lines.filter(line=>line.body.startsWith(prefix)))
+ if(matches.every(group=>group.length===1))return matches.flat()
+}
 function evidenceMatch(lines,{p='',a='',note='',e=note,gap=0,anchor=''}){
+ const reviewed=reviewedEvidence(lines,p)
+ if(reviewed)return {line:reviewed[0],related:reviewed.slice(1),reviewed:true,score:Infinity}
  const norm=s=>' '+String(s).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()+' '
  if(!anchor&&/^Giá thành viên/.test(e))anchor='members receive'
  const term=p.match(/^The (?:word|phrase) ["“]?(.+?)["”]? in paragraph/i)?.[1]
@@ -240,7 +254,7 @@ function evidenceMatch(lines,{p='',a='',note='',e=note,gap=0,anchor=''}){
  return ranked[0]
 }
 function readingRecap(parent,text,questions,article=null){
- if(!text||!questions.length||text.startsWith('Choose the best word or phrase for each sentence.'))return
+ if(!text||!questions.length||text.startsWith("Chọn cụm từ phù hợp với ngữ cảnh từng câu.")||text.startsWith('Choose the best word or phrase for each sentence.'))return
  const box=document.createElement('details')
  box.className='panel'
  box.innerHTML='<summary>Xem lại dẫn chứng · '+questions.length+' câu</summary>'
@@ -291,18 +305,26 @@ function jumpEvidence(root,index,button){
  first.tabIndex=-1;first.focus({preventScroll:true});first.scrollIntoView({block:'center'})
 }
 function addProof(root,holder,q){
- if(!root?.textContent||!holder||holder.querySelector('.proofLink')||root.textContent.startsWith('Choose the best word or phrase for each sentence.'))return
+ if(!root?.textContent||root.textContent.startsWith('Chọn cụm từ phù hợp với ngữ cảnh từng câu.')||!holder||holder.querySelector('.proofLink')||root.textContent.startsWith('Choose the best word or phrase for each sentence.'))return
  const lines=evidenceLines(root)
  const result=evidenceMatch(lines,q)
  if(!result)return
  const {line,score}=result,index=lines.indexOf(line)
- const related=/^Giá thành viên/.test(q.e)?lines.filter(x=>x!==line&&(/\$\d/.test(x.body)||/member rate/i.test(x.body))):q.extra?[lines.find(x=>x.body.includes(q.extra))].filter(Boolean):[]
+ const related=result.reviewed?result.related:/^Giá thành viên/.test(q.e)?lines.filter(x=>x!==line&&(/\$\d/.test(x.body)||/member rate/i.test(x.body))):q.extra?[lines.find(x=>x.body.includes(q.extra))].filter(Boolean):[]
  const absent=/^not given$/i.test(q.a)||/not (?:mentioned|stated)/i.test(q.p)
- const indirect=score<9||/^Giá thành viên/.test(q.e)||/^(True|False)$/i.test(q.a)||/mainly|summary|summari[sz]|infer|best title|title for|impli|conclusion|purpose|suggests|best serves/i.test(q.p)
+ const indirect=related.length>0||score<9||/^Giá thành viên/.test(q.e)||/^(True|False)$/i.test(q.a)||/mainly|summary|summari[sz]|infer|best title|title for|impli|imply|likely|probably|assumption|main idea|conclusion|purpose|suggests|best serves/i.test(q.p)
  const button=document.createElement('button')
  button.type='button';button.className='proofLink'
  button.textContent=(absent?'Đối chiếu ngữ cảnh':indirect?'Gợi ý đối chiếu':'Xem dẫn chứng')+' · '+line.label+' · Câu '+line.number
  button.onclick=()=>jumpEvidence(root,index,button)
+ if(absent){
+  const explanation=document.createElement('small')
+  explanation.className='contextOnly'
+  explanation.textContent=/^not given$/i.test(q.a)
+   ?'Not Given · Bài không cung cấp đủ thông tin để xác nhận hoặc bác bỏ nhận định. Phần tô sáng chỉ là ngữ cảnh liên quan.'
+   :'Câu hỏi tìm thông tin không được nêu. Hãy đối chiếu các chi tiết có trong bài để loại trừ.'
+  holder.append(explanation)
+ }
  holder.append(button)
  for(const other of related){
   const more=button.cloneNode(false)

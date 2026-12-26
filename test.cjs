@@ -1,6 +1,6 @@
 const fs=require('fs'),assert=require('node:assert/strict')
 const NodeFilter={SHOW_TEXT:4},elements={},document={createElement(){return {append(){},querySelector(){return null},querySelectorAll(){return []}}},createTreeWalker(){return {nextNode(){return null}}},querySelectorAll(){return []},addEventListener(){},getElementById(id){return this.querySelector("#"+id)},querySelector(k){return elements[k]??={value:'',append(){},addEventListener(){},setAttribute(k,v){this[k]=v},querySelector(){return document.querySelector('path')},querySelectorAll(){return []},insertAdjacentHTML(){},scrollIntoView(){}}}},localStorage={lingoV1:'{"4":3}'},window={scrollTo(){}}
-eval(['data','art','library','bank','ai','original-papers','thpt','exam','learner','basics','picture-art','picture-extra','pictures','academic','skills-bank','app'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')+`
+eval(['data','art','library','bank','ai','original-papers','reading-sources','thpt','exam','learner','basics','picture-art','picture-extra','pictures','academic','skills-bank','app'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')+`
 const flashTopics=topics,safe=escapeText,frontPage=()=>"",hub=()=>"",dashboard=()=>""
 boot()
 assert.equal(scores[4],3)
@@ -37,7 +37,7 @@ for(let c=0;c<3;c++){
 }
 show(0);show(3);assert.ok(main.innerHTML.includes('1428/1428'))
 `)
-eval(['data','art','library','bank','ai','original-papers','thpt','exam','learner','basics','picture-art','picture-extra','pictures','academic','skills-bank','app'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')+`
+eval(['data','art','library','bank','ai','original-papers','reading-sources','thpt','exam','learner','basics','picture-art','picture-extra','pictures','academic','skills-bank','app'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')+`
 const files=JSON.parse(fs.readFileSync('jobs.json','utf8'))
 assert.equal(lessonsNotes.length,30)
 for(let [filename,segments] of Object.entries(files)){
