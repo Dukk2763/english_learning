@@ -373,7 +373,8 @@ function picJump(f=-1){
  return `<button class="picJump" onclick="picHome(${f})"><span>${[0,10,20].map(i=>picImg(cards[i].id)).join('')}</span><span>${heading}<small>${sample} chủ đề · ${cards.length} thẻ IPA · ${cards.filter(w=>picProgress.known[w.id]).length} từ đã nhớ</small></span>${arrow}</button>`
 }
 function picShell(path,title,html,prev='zeroHome()',label='Lộ trình mất gốc'){
- page=4;visit('/tu-vung-tranh'+path,title)
+ const from=history.state?.pictureList
+ page=4;visit('/tu-vung-tranh'+path,title,from?{pictureList:from}:{})
  render('<div class="picturePage">'+back(prev,label)+heading(title)+'<div role="status" id="picWarn"></div>'+html+picCredit+'</div>')
 }
 function picMatches(w,s){
@@ -410,10 +411,17 @@ function picSearchFor(query,f,limit=24){
  el('picResults').innerHTML='<small id="picTotal" role="status"></small><div class="picGrid"></div><button class="link" id="picMore" onclick="morePictures()">Xem thêm</button>'
  morePictures(limit)
 }
+function returnPicList(t){
+ const list=history.state?.pictureList
+ if(list)return picHome(list.filter,list.picQuery,list.limit,list.anchor)
+ picHome(picLevel(t))
+}
 function openPicResult(t,button){
  const card=button.closest('.picWord,.picTopic')
  if(online&&card)history.replaceState({...history.state,anchor:Array.from(card.parentElement.children).indexOf(card)},'')
+ const list=history.state
  picTopic(t)
+ if(online&&list)history.replaceState({pictureList:list},'')
 }
 function morePictures(limit=24){
  const next=picResultsList.slice(picShown,picShown+limit)
@@ -429,9 +437,16 @@ function morePictures(limit=24){
  const count=picResultsList.length
  el('picTotal').textContent=count?'Đang hiển thị '+picShown+'/'+count+' kết quả':'Chưa tìm thấy. Thử từ ngắn hơn hoặc chọn Tất cả.'
  const more=el('picMore')
+ if(!count){
+  const reset=document.createElement('button')
+  reset.className='link'
+  reset.textContent='Xóa tìm kiếm và xem tất cả chủ đề'
+  reset.onclick=()=>{picHome();el('picSearch').focus()}
+  more.before(reset)
+ }
  more.hidden=picShown>=count
  more.textContent='Xem thêm '+Math.min(24,count-picShown)+' kết quả'
- if(online)history.replaceState({picQuery:el('picSearch').value,limit:Math.max(picShown,24)},'')
+ if(online)history.replaceState({picQuery:el('picSearch').value,filter:picPaths.indexOf(routePath().split('/')[2]),limit:Math.max(picShown,24)},'')
 }
 const picVowels=[
  ['aɪ','Mở miệng rộng rồi lướt nhanh về âm /ɪ/, như trong eye.'],
@@ -507,8 +522,8 @@ function picTopic(t){
  <div class="filters">${picModes.map((name,m)=>`<button onclick="picStart(${t},${m})">${name}</button>`).join('')}</div>
  <div class="stepLinks">
  ${prev!=null?'<button onclick="picTopic('+prev+')">← Chủ đề trước</button>':''}
- <button onclick="picHome(${picLevel(t)})">Chọn chủ đề</button>
- ${next!=null?'<button onclick="picTopic('+next+')">Chủ đề tiếp theo · '+safe(picTopics[next].title)+' →</button>':''}</div>`,'picHome('+picLevel(t)+')','Chủ đề '+picLevels[picLevel(t)])
+ <button onclick="returnPicList(${t})">Chọn chủ đề</button>
+ ${next!=null?'<button onclick="picTopic('+next+')">Chủ đề tiếp theo · '+safe(picTopics[next].title)+' →</button>':''}</div>`,'returnPicList('+t+')','Danh sách chủ đề')
 }
 let picRun
 function picStart(t,m){
@@ -571,7 +586,7 @@ function picNext(){
  const r=picRun
  if(++r.pos<r.order.length)return picQuestion()
  const next=r.t==null?null:picNextTopic(r.t)
- const browse=r.t==null?'picHome()':'picHome('+picLevel(r.t)+')'
+ const browse=r.t==null?'picHome()':'returnPicList('+r.t+')'
  const score=r.order.length-r.wrong.length,key=r.t+'-'+r.m
  if(!r.retry){picProgress.best[key]=Math.max(score,picProgress.best[key]||0);picSave()}
  picShell(r.retry?'/on-loi':'/'+(r.t+1),'Bạn đúng '+score+'/'+r.order.length+' câu',`${resultMarks(r.order,r.wrong)}<p>${r.retry?'Lượt ôn lỗi không thay đổi điểm bài chính.':score>=8?'Đã đạt mục tiêu của bài.':'Ôn từ còn nhầm rồi làm lại để đạt 8/10.'}</p>

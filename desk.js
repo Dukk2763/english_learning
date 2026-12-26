@@ -108,7 +108,7 @@ const desk={
   document.body.classList.toggle('studyCompact',compact)
   studyHub.page(path,exam)
   if(el("learnTools"))upgrade.panel()
-  const active=path==='/'?0:page===6?2:path.includes('loi-sai')||path.includes('cau-sai')?3:page===1?1:4
+  const active=path==='/'?0:page===6?2:path.includes('loi-sai')||path.includes('cau-sai')||path.includes('/the-tu/')?3:path.startsWith('/goc-hoc')?4:[1,2,4,5,7].includes(page)?1:-1
   Array.from(el('studyDock').children).slice(0,5).forEach((b,i)=>b.setAttribute('aria-current',active===i?'page':'false'))
   if(path==='/')main.insertAdjacentHTML('afterbegin',this.recent()+link('Không gian cá nhân · Học và ôn tập','desk.home()'))
   if(path==='/khoa-hoc'||path==='/tien-do')main.insertAdjacentHTML('afterbegin',this.recent()+link('Không gian cá nhân · Tìm kiếm, trò chơi và sao lưu','desk.home()'))
@@ -474,7 +474,7 @@ Object.assign(desk,{
   el('dropPack').onclick=async()=>{
    if(!confirm('Xóa các tệp phương tiện đã tải?'))return
    await caches.delete(name)
-   for(const n of names.filter(x=>x==='lingo-shell-v57'+name.slice('lingo-study-v3'.length)))await (await caches.open(n)).delete(name.slice('lingo-study-v3'.length)+'/pack-ready')
+   for(const n of names.filter(x=>x==='lingo-shell-v58'+name.slice('lingo-study-v3'.length)))await (await caches.open(n)).delete(name.slice('lingo-study-v3'.length)+'/pack-ready')
    this.storage()
   }
  }

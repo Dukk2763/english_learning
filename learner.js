@@ -37,9 +37,10 @@ function toggleStar(k,node){
 }
 let flashCourse=0
 function flashHome(c=0){
+ if(!cardQueue.length)restoreCards()
  flashCourse=c
  panelPage('/the-tu/'+slugs[c],'Thẻ ghi nhớ',`<p>Lật thẻ để kiểm tra nghĩa. FSRS hẹn ngày ôn dựa trên mức độ ghi nhớ của từng thẻ. Từ chưa nhớ được đưa về cuối lượt ôn.</p>
- <div class="filters"><button onclick="beginCards('due')">Đến hạn · ${deck.filter(due).length}</button><button onclick="beginCards('saved')">★ Đã lưu · ${Object.keys(learning.stars).length}</button><button onclick="beginCards('new')">10 từ mới</button></div><div id="emptyCards" role="status"></div>
+ <div class="filters">${cardQueue.length&&cardQueue[0].topic.course===c?'<button class="active" onclick="flash()">Tiếp tục ôn · '+cardQueue.length+' thẻ</button>':''}<button onclick="beginCards('due')">Đến hạn · ${deck.filter(due).length}</button><button onclick="beginCards('saved')">★ Đã lưu · ${Object.keys(learning.stars).length}</button><button onclick="beginCards('new')">10 từ mới</button></div><div id="emptyCards" role="status"></div>
  <div class="filters">${names.map((n,i)=>`<button class="${i===c?'active':''}" onclick="flashHome(${i})">${n}</button>`).join('')}</div>`+flashTopics.map((t,k)=>t.course===c?`<button class="item" onclick="beginCards(${k})"><b>✦</b><span>${t.title}${t.i>=60?" · "+safe(t.en.replace("~","___")):""}<small>${deck.filter(w=>w.t===k&&learning.cards[w.key]?.stage>0).length}/${t.words.length} từ đã nhớ</small></span>${arrow}</button>`:'').join(''))
 }
 let cardQueue=[],cardCount=0
@@ -55,7 +56,24 @@ function deferCard(){
  cardQueue.push(cardQueue.shift())
  flash()
 }
+function restoreCards(){
+ let state
+ try{state=JSON.parse(sessionStorage.getItem('lingo:flash'))}catch{}
+ if(!Array.isArray(state?.keys)||!state.keys.length)return false
+ const byKey=new Map(deck.map(w=>[w.key,w]))
+ const queue=state.keys.map(key=>byKey.get(key))
+ if(queue.some(w=>!w))return false
+ cardQueue=queue
+ cardCount=Number.isSafeInteger(state.count)?state.count:queue.length
+ flash.topic=Number.isInteger(state.topic)?state.topic:null
+ flashCourse=queue[0].topic.course
+ return true
+}
 function flash(){
+ try{
+  if(cardQueue.length)sessionStorage.setItem('lingo:flash',JSON.stringify({keys:cardQueue.map(w=>w.key),count:cardCount,topic:flash.topic}))
+  else sessionStorage.removeItem('lingo:flash')
+ }catch{}
  const w=cardQueue[0]
  if(!w){
   const last=flash.last,course=last?.topic.course??flashCourse
@@ -284,16 +302,38 @@ function placeAnswer(n,i){
  learning.placement.push(diagnostic[n].o[i]);saveLearning(true);placement()
 }
 function resetPlacement(){learning.placement=[];saveLearning();placement()}
-function dictHome(c=0){
- panelPage('/chep-chinh-ta/'+slugs[c],'Nghe chép chính tả',`<p>Nghe từng lượt lời, viết lại rồi kiểm tra. Bỏ qua dấu câu và chữ hoa.</p><div class="filters">${names.map((n,i)=>`<button class="${i===c?'active':''}" onclick="dictHome(${i})">${n}</button>`).join('')}</div>`+clips.map(({l,k},i)=>l.course===c?`<button class="item" onclick="dictate(${i})"><b>${learning.dict[i]?'✓':'▶'}</b><span>${l.title}<small>Đoạn ${k+1} · ${names[c]}</small></span>${arrow}</button>`:'').join(''))
+function dictIds(c){
+ return clips.flatMap(({l},i)=>l.course===c?[i]:[])
+}
+function dictDraft(i,value){
+ const key='lingo:dict:'+clips[i].path
+ try{
+  if(value===undefined)return sessionStorage.getItem(key)||''
+  if(value)sessionStorage.setItem(key,value)
+  else sessionStorage.removeItem(key)
+ }catch{return ''}
+}
+function dictHome(c=0,pg=0){
+ const ids=dictIds(c),pages=Math.ceil(ids.length/20)
+ if(!Number.isInteger(pg)||pg<0||pg>=pages)pg=0
+ const start=pg*20
+ const steps='<div class="stepLinks dictPager"><button '+(!pg?'disabled':'')+' onclick="dictHome('+c+','+(pg-1)+')">← Trước</button>'+
+  '<select aria-label="Chọn nhóm đoạn" onchange="dictHome('+c+',+this.value)">'+Array.from({length:pages},(_,n)=>'<option value="'+n+'" '+(n===pg?'selected':'')+'>'+(20*n+1)+'–'+Math.min(ids.length,20*n+20)+'</option>').join('')+'</select>'+
+  '<button '+(pg+1>=pages?'disabled':'')+' onclick="dictHome('+c+','+(pg+1)+')">Tiếp →</button></div>'
+ const rows=ids.slice(start,start+20).map((i,n)=>'<button class="item" onclick="dictate('+i+')"><b>'+(learning.dict[i]?'✓':'▶')+'</b><span>'+safe(clips[i].l.title)+'<small>Đoạn '+(start+n+1)+(dictDraft(i)?' · Có bản nháp':'')+'</small></span>'+arrow+'</button>').join('')
+ panelPage('/chep-chinh-ta/'+slugs[c]+(pg?'/'+(pg+1):''),'Nghe chép chính tả',`<p>Nghe từng lượt lời, viết lại rồi kiểm tra. Bỏ qua dấu câu và chữ hoa.</p><div class="filters">${names.map((n,i)=>`<button class="${i===c?'active':''}" onclick="dictHome(${i})">${n}</button>`).join('')}</div>`+steps+rows+steps)
 }
 function dictate(i){
- const clip=clips[i]
- panelPage('/chep-chinh-ta/'+(i+1),clip.l.title,`<div class="row">${link('Danh sách đoạn','dictHome('+clip.l.course+')')}<small>Đoạn ${clip.k+1}/2</small></div>
+ const clip=clips[i],c=clip.l.course,ids=dictIds(c),pos=ids.indexOf(i)
+ const list='dictHome('+c+','+Math.floor(pos/20)+')'
+ const steps='<div class="stepLinks">'+(pos?'<button onclick="dictate('+ids[pos-1]+')">← Đoạn trước</button>':'')+
+  '<button onclick="'+list+'">Danh sách đoạn</button>'+
+  (pos+1<ids.length?'<button onclick="dictate('+ids[pos+1]+')">Đoạn tiếp theo →</button>':'')+'</div>'
+ panelPage('/chep-chinh-ta/'+(i+1),clip.l.title,`<div class="row">${link('Danh sách đoạn',list)}<small>${names[c]} · Đoạn ${pos+1}/${ids.length}</small></div>
  <audio controls id="clip" src="${clip.path}"></audio>
  <div class="row"><label>Tốc độ <select onchange="el('clip').playbackRate=+this.value"><option>0.6</option><option>0.8</option><option selected>1</option><option>1.2</option></select></label><label><input type="checkbox" onchange="el('clip').loop=this.checked"> Lặp lại</label></div>
- <textarea id="transcription" lang="en" spellcheck="false" aria-label="Bản chép" rows="5" placeholder="Gõ nội dung bạn nghe được…" oninput="el('comparison').innerHTML=''"></textarea>
- <div class="filters"><button class="active" onclick="compareClip(${i})">Kiểm tra</button><button onclick="compareClip(${i},true)">Xem lời thoại</button></div><div id="comparison" aria-live="polite"></div><section class="panel"><h3>Luyện nói theo</h3><p id="voiceInfo" role="status">Chỉ ghi khi bạn bấm nút và cho phép dùng mic. Bản ghi nằm trong bộ nhớ trình duyệt, tự xóa khi chuyển bài.</p><button class="link" id="voiceButton" onclick="recordVoice()">● Ghi âm giọng của tôi</button><div id="myVoice"></div>${aiAction('pronunciation',i,'clip')}</section>${aiNotice()}${i+1<clips.length?link('Đoạn tiếp theo','dictate('+(i+1)+')'):link('Hoàn thành','dictHome(2)')}`)
+ <textarea id="transcription" lang="en" spellcheck="false" aria-label="Bản chép" rows="5" placeholder="Gõ nội dung bạn nghe được…" oninput="dictDraft(${i},this.value);el('comparison').innerHTML=''">${escapeText(dictDraft(i))}</textarea>
+ <div class="filters"><button class="active" onclick="compareClip(${i})">Kiểm tra</button><button onclick="compareClip(${i},true)">Xem lời thoại</button><button onclick="el('clip').currentTime=0;el('clip').play().catch(()=>el('clip').focus())">Nghe lại</button></div><div id="comparison" aria-live="polite"></div><section class="panel"><h3>Luyện nói theo</h3><p id="voiceInfo" role="status">Chỉ ghi khi bạn bấm nút và cho phép dùng mic. Bản ghi nằm trong bộ nhớ trình duyệt, tự xóa khi chuyển bài.</p><button class="link" id="voiceButton" onclick="recordVoice()">● Ghi âm giọng của tôi</button><div id="myVoice"></div>${aiAction('pronunciation',i,'clip')}</section>${aiNotice()}${steps}`)
  checkAI()
 }
 const tokensOf=s=>s.toLowerCase().replace(/[’']/g,'').match(/[a-z0-9]+/g)||[]
@@ -312,10 +352,10 @@ function compareClip(i,reveal=false){
   else if(c&&(!r||dp[r][c-1]>=dp[r-1][c]))html.unshift('<del>'+b[--c]+'</del>')
   else html.unshift('<mark>'+a[--r]+'</mark>')
  }
- if(!reveal){recordError('clip:'+i,ok);if(ok)learning.dict[i]=true;saveLearning(true)}
- result.innerHTML=`<section class="panel ${reveal?'':ok?'good':'bad'}"><b>${reveal?'Lời thoại':ok?'Chính xác!':hits+'/'+a.length+' từ đúng thứ tự · '+(b.length-hits)+' từ thừa'}</b>${!ok&&!reveal?'<p>'+html.join(' ')+'</p><small>Vàng là từ thiếu. Gạch ngang là từ thừa.</small>':'<blockquote>'+escapeText(src)+'</blockquote>'}<p>Nghe lại ở tốc độ 0.8, sau đó đọc đuổi theo ở tốc độ 1.</p>${!ok&&!reveal?btn('Làm lại câu sai','dictate('+i+')'):''}</section>`
+ if(!reveal){recordError('clip:'+i,ok);if(ok){learning.dict[i]=true;dictDraft(i,'')}saveLearning(true)}
+ result.innerHTML=`<section class="panel ${reveal?'':ok?'good':'bad'}"><b>${reveal?'Lời thoại':ok?'Chính xác!':hits+'/'+a.length+' từ đúng thứ tự · '+(b.length-hits)+' từ thừa'}</b>${!ok&&!reveal?'<p>'+html.join(' ')+'</p><small>Vàng là từ thiếu. Gạch ngang là từ thừa.</small>':'<blockquote>'+escapeText(src)+'</blockquote>'}<p>Nghe lại ở tốc độ 0.8, sau đó đọc đuổi theo ở tốc độ 1.</p>${!ok&&!reveal?btn('Làm lại câu sai','dictDraft('+i+',&quot;&quot;);dictate('+i+')'):''}</section>`
 }
-function studyRoute(key,part){
+function studyRoute(key,part,group){
  const c=Math.max(0,slugs.indexOf(part))
  if(key==='ky-nang')return skillsHome(...String(part).split('-').map(Number))
  if(key==='viet-bai')return writeTask(Number(part))
@@ -326,8 +366,8 @@ function studyRoute(key,part){
   const state=history.state||{}
   return mistakes([-1,0,1,2].includes(state.course)?state.course:-1,state.skill,Number.isInteger(state.pageNo)?state.pageNo:0)
  }
- if(key==='the-tu')return part==='hoc'&&cardQueue.length?flash():flashHome(c)
- if(key==='chep-chinh-ta')return clips[Number(part)-1]?dictate(Number(part)-1):dictHome(c)
+ if(key==='the-tu')return part==='hoc'&&(cardQueue.length||restoreCards())?flash():flashHome(c)
+ if(key==='chep-chinh-ta')return clips[Number(part)-1]?dictate(Number(part)-1):dictHome(c,Number(group)-1)
  learnHome()
 }
 let voiceSession=null
