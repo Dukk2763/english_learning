@@ -30,6 +30,27 @@ const desk={
   dock.setAttribute('role','navigation')
   dock.setAttribute('aria-label','Lối tắt học tập')
   dock.innerHTML=['Trang chủ','Học tập','Luyện thi','Ôn tập','Cá nhân'].map((x,i)=>'<button onclick="'+['show(0)','show(1)','show(6)','mistakes()','desk.home()'][i]+'"><svg viewBox="0 0 24 24"><path d="'+['M3 10L12 3 21 10V21H15V14H9V21H3Z','M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20','M5 4H19V21H5ZM9 9H15M9 13H15M9 17H12','M3 11A9 9 0 1 1 5 18M3 4V11H10M12 7V12L15 14','M16 7A4 4 0 1 1 8 7A4 4 0 1 1 16 7M4 21Q4 14 12 14T20 21Z'][i]+'"/></svg>'+x+'</button>').join('')
+  const topButton=document.createElement('button')
+  topButton.id='studyTop'
+  topButton.title='Lên đầu trang'
+  topButton.setAttribute('aria-label','Lên đầu trang')
+  topButton.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14M12 21V8m-6 6 6-6 6 6"/></svg>Đầu trang'
+  topButton.onclick=()=>{
+   main.tabIndex=-1
+   main.focus({preventScroll:true})
+   window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+  }
+  dock.appendChild(topButton)
+  const home=dock.firstElementChild
+  home.title='Về trang chủ'
+  home.onclick=()=>{
+   if(main.querySelector('.timerbar')&&!confirm('Đồng hồ vẫn chạy khi rời bài thi. Về trang chủ?'))return
+   show(0)
+  }
+  document.querySelector('.brand').title='Về trang chủ'
+  const updateTop=()=>dock.classList.toggle('scrolled',scrollY>160)
+  addEventListener('scroll',updateTop,{passive:true})
+  updateTop()
   document.body.appendChild(dock)
   document.addEventListener('keydown',e=>{
    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!document.querySelector('dialog[open]')){e.preventDefault();this.search()}
@@ -83,7 +104,7 @@ const desk={
   const compact=exam||!!main.querySelector('#patternQuiz,#feedback,#picChoices,#typedPlus,#tileBank')
   document.body.classList.toggle('studyCompact',compact)
   const active=path==='/'?0:page===6?2:path.includes('loi-sai')||path.includes('cau-sai')?3:page===1?1:4
-  Array.from(el('studyDock').children).forEach((b,i)=>b.setAttribute('aria-current',active===i?'page':'false'))
+  Array.from(el('studyDock').children).slice(0,5).forEach((b,i)=>b.setAttribute('aria-current',active===i?'page':'false'))
   if(path==='/')main.insertAdjacentHTML('afterbegin',this.recent()+link('Không gian cá nhân · Học và ôn tập','desk.home()'))
   if(path==='/khoa-hoc'||path==='/tien-do')main.insertAdjacentHTML('afterbegin',this.recent()+link('Không gian cá nhân · Tìm kiếm, trò chơi và sao lưu','desk.home()'))
   if(path!=='/'&&!exam&&path!=='/goc-hoc'){
@@ -398,7 +419,7 @@ Object.assign(desk,{
   el('dropPack').onclick=async()=>{
    if(!confirm('Xóa các tệp phương tiện đã tải?'))return
    await caches.delete(name)
-   for(const n of names.filter(x=>x==='lingo-shell-v46'+name.slice('lingo-study-v3'.length)))await (await caches.open(n)).delete(name.slice('lingo-study-v3'.length)+'/pack-ready')
+   for(const n of names.filter(x=>x==='lingo-shell-v47'+name.slice('lingo-study-v3'.length)))await (await caches.open(n)).delete(name.slice('lingo-study-v3'.length)+'/pack-ready')
    this.storage()
   }
  }
