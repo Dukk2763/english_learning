@@ -27,7 +27,7 @@ const isToe=i=>tests[i].sections.length===2
 function examHome(){
  page=6
  visit('/thi-thu','Phòng thi thử')
- render(heading('Phòng thi thử')+(typeof desk==='undefined'?'':link('Luyện nhanh TOEIC và IELTS','desk.drills()'))+link('Luyện theo mốc điểm TOEIC và IELTS',"lab('scores')")+`<p>Mỗi kỳ thi có 10 đề tự luyện. Đề 3–10 dùng giọng tổng hợp và có một số dạng câu, cấu trúc bài đọc lặp lại. · Bạn có thể làm các kỹ năng theo thứ tự tùy chọn. Đổi kỹ năng trong đề sẽ tạm dừng phần cũ. Chuyển tab trình duyệt vẫn tính giờ. Mỗi kỹ năng bắt đầu khi bạn bấm vào thi. Bài làm gần nhất lưu trong trình duyệt này.</p>
+ render(heading('Phòng thi thử')+(typeof desk==='undefined'?'':link('Luyện nhanh TOEIC và IELTS','desk.drills()'))+link('Luyện theo mốc điểm TOEIC và IELTS',"lab('scores')")+`<p>Mỗi kỳ thi có 10 đề tự luyện và 10 bộ phối lại. Bộ 11–20 dùng lại câu hỏi, bài đọc và âm thanh của đề 1–10. Nguồn được ghi ở mỗi nhóm câu. Đề 3–10 dùng giọng tổng hợp và có một số dạng câu, cấu trúc bài đọc lặp lại. · Bạn có thể làm các kỹ năng theo thứ tự tùy chọn. Đổi kỹ năng trong đề sẽ tạm dừng phần cũ. Chuyển tab trình duyệt vẫn tính giờ. Mỗi kỹ năng bắt đầu khi bạn bấm vào thi. Bài làm gần nhất lưu trong trình duyệt này.</p>
  <div class="filters" id="examTabs">${['Tất cả','TOEIC','IELTS','THPT'].map((x,i)=>'<button class="'+(i?'':'active')+'" onclick="desk.examTab('+i+')">'+x+'</button>').join('')}</div><section data-paper="3"><h3>Tiếng Anh THPT theo năm</h3>
  <div class="filters">${schoolPapers.map(p=>`<button onclick="schoolPaper(${p.year},false,true)">${p.year}</button>`).join('')}</div>
  <details><summary>30 đề cụm từ · 5 phút mỗi đề</summary><div class="filters">${typeof flashTopics==='undefined'?'':flashTopics.slice(645,675).map((t,i)=>`<button onclick="schoolPaper(${i+1},true)">${i+1}. ${t.title.slice(10)}</button>`).join('')}</div></details>
@@ -35,7 +35,7 @@ function examHome(){
  <div class="testgrid">${tests.map((t,i)=>{
  const a=readAttempt(i)
  return `<section data-paper="${isToe(i)?1:2}" class="panel"><small>${isToe(i)?'200 câu · 120 phút':'80 câu + 2 bài viết + 3 phần nói · 163 phút'}</small><h3>${t.name}</h3><p>${t.sections.map(s=>s.name+' '+s.min+'′').join(' · ')}</p>${a?'<b>'+ (a.done?'Đã nộp · '+summary(i,a):'Đang làm · '+t.sections[a.si].name)+'</b>':''}${btn(a?a.done?'Xem lời giải':'Tiếp tục':'Xem hướng dẫn','openExam('+i+')')}</section>`
- }).join('')}</div><section class="panel"><h3>Cách chấm</h3><p>Nghe và đọc chấm theo số câu đúng. TOEIC không quy đổi sang thang 990. IELTS Writing và Speaking có thể tự đánh giá hoặc chọn chấm AI sau khi nộp. Không cấp điểm thi chính thức.</p><p>Đề mô phỏng dùng giọng tổng hợp, ảnh chụp Pexels ở TOEIC Part 1 và cho phép phát lại. Một số dạng bài lặp lại theo mẫu. Có thể ghi âm từng phần Speaking và gửi AI chấm sau khi nộp.</p>${[12,13,14].map(source).join('<br>')}<details><summary>Nguồn ảnh TOEIC · Pexels</summary>${photoLinks.map((u,i)=>'<a target="_blank" rel="noopener" href="'+u+'">Ảnh '+(i+1)+'</a>').join(' · ')}</details></section>`)
+ }).join('')}</div><section class="panel"><h3>Cách chấm</h3><p>Nghe và đọc chấm theo số câu đúng. TOEIC có chỉ số luyện tập tham khảo trên thang 990. IELTS Writing và Speaking có thể tự đánh giá hoặc chọn chấm AI sau khi nộp. Không cấp điểm thi chính thức.</p><p>Đề mô phỏng dùng giọng tổng hợp, ảnh chụp Pexels ở TOEIC Part 1 và cho phép phát lại. Một số dạng bài lặp lại theo mẫu. Có thể ghi âm từng phần Speaking và gửi AI chấm sau khi nộp.</p>${[12,13,14].map(source).join('<br>')}<details><summary>Nguồn ảnh TOEIC · Pexels</summary>${photoLinks.map((u,i)=>'<a target="_blank" rel="noopener" href="'+u+'">Ảnh '+(i+1)+'</a>').join(' · ')}</details></section>`)
 }
 function openExam(i,fresh=false,part,group){
  page=6;examId=i;session=fresh?null:readAttempt(i)
@@ -107,12 +107,14 @@ function finishSection(timeout=false){
  if(!timeout&&!confirm('Nộp '+s.name+'? '+(session.si===3?'Bạn sẽ kết thúc phần nói.':'Đã trả lời '+n+'/'+s.n+'. Không thể sửa sau khi nộp.')))return
  if(session.si<2){recordExam(examId,session.si,session.answers[session.si]);saveLearning()}
  haltExam();session.end=0;session.bi=0;session.lastQuestion=null
+ if(timeout)(session.timedOut??={})[session.si]=true
  session.submitted[session.si]=true
  const sections=tests[examId].sections
  const next=sections.map((_,j)=>(session.si+j+1)%sections.length).find(i=>!session.submitted[i])
  session.si=next??sections.length
  if(next==null){
   session.done=true
+  if(typeof studyHub!=='undefined')studyHub.result(examId,session)
   learning.history=[dayKey()+' · '+tests[examId].name+' · '+summary(examId,session),...(learning.history||[])].slice(0,50)
   saveLearning()
  }
@@ -393,6 +395,7 @@ function paper(){
  visit(examPath()+'/'+s.name.toLowerCase()+'/'+(j+1),tests[examId].name+' · '+s.name+' · '+(j+1))
  render(`<section class="timerbar"><b>${s.name} · ${si===2?'Task':'Part'} ${b.part}</b><strong id="clock">…</strong><button class="link" onclick="finishSection()">Nộp phần này</button></section>
  ${sectionMenu(true)}<small id="saving">${storageFailed?'Không lưu được trên máy':tests[examId].name+' · Đồng hồ vẫn chạy khi rời trang'}</small>
+ ${b.origin?'<small>Nguồn · '+escapeText(b.origin)+'</small>':''}
  ${si!==3?'<details class="panel"><summary>Phiếu trả lời · <span id="count"></span></summary><div id="map"></div></details>':'<h3 id="phase"></h3>'}
  <div class="${(b.body||b.audio)&&si!==2?'split':''}">
  ${(b.body||b.audio)&&si<2&&b.qs.length>1?`<div class="examJump"><button onclick="examAnchor('reading')">${b.audio?'Bài nghe':'Đoạn đọc'} ↑</button><button onclick="examAnchor('answers')">Câu hỏi ↓</button></div>`:''}
@@ -455,7 +458,7 @@ function review(si,wrongOnly=false){
  if(wrongOnly&&ok)return ''
  return `<div data-proof-block="${j}" data-proof-q="${n}" class="review ${si>=2?'':ok?'good':'bad'}"><b>${si<2?(ok?'✓ Đúng · ':'✗ Sai · '):''}${si<2?'Câu '+(k+1+(isToe(examId)&&si===1?100:0)):si===2?'Task '+(k+1):'Part '+(k+1)} · ${q.p}</b><p>${si<2?'Bạn chọn':si===2?'Bài viết ('+wordCount(v)+' từ)':'Ghi chú'} — ${escapeText(v)||'Để trống'}</p>${si<2?'<b class="answerRight">Đáp án · '+(q.o.length?letters[q.o.indexOf(q.a)]+'. ':'')+q.a+'</b>':''}<p>${q.e}</p></div>`
  }).join('')
- return qs?`<details class="panel"><summary>${si===2?'Task':'Part'} ${b.part} ${si<2?' · Câu '+(b.start+1+(isToe(examId)&&si===1?100:0))+'–'+(b.start+b.qs.length+(isToe(examId)&&si===1?100:0))+' · Đúng '+b.qs.filter((q,n)=>correct(q,a[b.start+n])).length+'/'+b.qs.length:''}</summary>${si<2?resultMarks(b.qs,b.qs.filter((q,n)=>!correct(q,a[b.start+n])),b.start+(isToe(examId)&&si===1?100:0)):''}${stimulus(b,si)}${b.audio?'<audio controls preload="none" src="audio/'+(b.scene?'photo-':'')+(b.recording||examId+'-'+j)+'.mp3"></audio><article>'+b.audio.replaceAll('|','\n')+'</article>':''}${qs}</details>`:''
+ return qs?`<details class="panel"><summary>${si===2?'Task':'Part'} ${b.part} ${si<2?' · Câu '+(b.start+1+(isToe(examId)&&si===1?100:0))+'–'+(b.start+b.qs.length+(isToe(examId)&&si===1?100:0))+' · Đúng '+b.qs.filter((q,n)=>correct(q,a[b.start+n])).length+'/'+b.qs.length:''}</summary>${b.origin?'<p>Nguồn · '+escapeText(b.origin)+'</p>':''}${si<2?resultMarks(b.qs,b.qs.filter((q,n)=>!correct(q,a[b.start+n])),b.start+(isToe(examId)&&si===1?100:0)):''}${stimulus(b,si)}${b.audio?'<audio controls preload="none" src="audio/'+(b.scene?'photo-':'')+(b.recording||examId+'-'+j)+'.mp3"></audio><article>'+b.audio.replaceAll('|','\n')+'</article>':''}${qs}</details>`:''
  }).join('')
  visit(examPath()+'/ket-qua/'+s.name.toLowerCase()+(wrongOnly?'/cau-sai':''),'Kết quả · '+tests[examId].name)
  el('review').innerHTML='<h3>'+s.name+'</h3>'+(si<2?`<button class="link" onclick="review(${si},${!wrongOnly})">${wrongOnly?'Hiện tất cả':'Chỉ xem câu sai và bỏ trống'}</button>`:'')+(si<2&&out&&examMisses(si).length?btn('Làm lại câu sai phần này','retryExamMisses('+si+')'):'')+(out||'<p>Không có câu sai.</p>')

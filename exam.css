@@ -599,3 +599,17 @@ main:has(.deskGroups)>h2{padding-top:16px}
  #studyDock button:first-child,#studyDock #studyTop{display:flex;align-items:center;justify-content:center;gap:8px;min-width:150px;min-height:44px;border:0}
  html:has(#studyDock){scroll-padding-bottom:54px}
 }
+
+.studyToday{margin:16px 0}.studyToday .filters{margin:12px 0}
+.breadcrumbs{font-size:.86em;color:var(--muted);padding:8px 0;overflow-wrap:anywhere}
+.breadcrumbs button{color:var(--accent);min-height:38px}
+.studioForm{display:grid;gap:12px;margin:16px 0}
+.studioForm label{display:grid;gap:4px}
+.studioForm :is(select,input){width:100%;min-height:44px}
+#readBar{position:fixed;top:0;left:0;width:100%;height:4px;z-index:15;accent-color:#219675}
+#textActions{position:fixed;bottom:calc(88px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--paper);padding:8px;box-shadow:0 2px 18px #0003;border-radius:12px;z-index:18;max-width:96vw;width:max-content}
+main :is(article,blockquote,#parallelText p){line-height:var(--readingSpace,1.7)}
+main[data-tone="1"] :is(article,blockquote,#parallelText .panel){background:#fff1cd;color:#3a2d17}
+main[data-tone="2"] :is(article,blockquote,#parallelText .panel){background:#e2f3ec;color:#132f26}
+.userMark{background:#ffe17b;color:#231b05}
+#quickForm[hidden]{display:none!important}

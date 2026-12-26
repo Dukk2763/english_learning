@@ -41,7 +41,13 @@ function check(text,qs,html=readingMarkup(text)){
   }
  }
 }
-tests.forEach((t,i)=>t.sections[1].blocks.forEach((b,j)=>{if(b.body)check(b.body,b.qs.map((q,n)=>({...q,gap:n+1}))) }))
+let remixed=0
+tests.forEach((t,i)=>t.sections[1].blocks.forEach((b,j)=>{
+ if(!b.body)return
+ const before=ng
+ check(b.body,b.qs.map((q,n)=>({...q,gap:n+1})))
+ if(t.remix)remixed+=ng-before
+}))
 readingSet.forEach((g,i)=>{if(!g.text.startsWith('Choose the best word'))check(g.text,g.cards)})
 lessons.forEach((l,i)=>{if(l.passage)check(l.passage,l.q.map(([p,o,e])=>({p,a:o.split('/')[0],e})))})
 scoreBands.forEach((b,i)=>b.sections.forEach((s,j)=>{if(j%3===2)check(s.text,s.questions,escapeText(s.text))}))
@@ -50,15 +56,15 @@ for(let [n,bank] of [originalPapers,thptPractice].entries())for(let [y,{items,ke
 
 const errors=readingSources.filter(v=>!seen.has(JSON.stringify(v.slice(0,2))))
 if(errors.length)throw Error(errors.length+' stale references '+JSON.stringify(errors.slice(0,2)))
-return [seen.size,ng]""")
- assert sources[1]==59,sources
+return [seen.size,ng-remixed,remixed]""")
+ assert sources[1:]==[59,34],sources
  print('Source anchors and Not Given:',sources)
  for original in (True,False):
   stats=run("""let out=[];for(let year=2017;year<=2026;year++){schoolPaper(year,false,ORIGINAL);el('startSheet').click();el('submitSheet').click();let links=[...main.querySelectorAll('.proofLink')];out.push([year,main.querySelectorAll('.sheetNote:has(.proofLink)').length]);for(const b of links){b.click();let mark=main.querySelector('mark.readProof');if(!mark)throw Error(year);main.querySelector('.proofBack').click()}}return out""".replace('ORIGINAL',str(original).lower()))
   assert [n for _,n in stats]==[20,20,18,17,17,17,17,17,35,35],stats
  print('THPT and skills OK')
  counts=run("""let stats=[],bad=[];for(let t=0;t<tests.length;t++){examId=t;session={answers:[{},{}],submitted:[true,true]};main.innerHTML='<div id="review"></div>';review(1);let links=[...main.querySelectorAll('.proofLink')];stats.push(main.querySelectorAll('.review:has(.proofLink)').length);for(let b of links){if(!b.textContent.includes('Đoạn'))throw Error(t);let det=b.closest('details');det.open=true;b.click();if(!det.querySelector('mark.readProof'))throw Error(t+' mark');det.querySelector('.proofBack').click();det.open=false}}return stats""")
- assert sum(counts)==1100,counts
+ assert len(counts)==40 and sum(counts[:20])==1100 and sum(counts[20:])==1100,counts
  print('TOEIC and IELTS OK')
  run('localStorage.clear()')
  page.goto(sys.argv[1],timeout=90000)

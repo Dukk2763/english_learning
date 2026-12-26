@@ -1,0 +1,57 @@
+import sys,zipfile,io
+from pathlib import Path
+sys.path.insert(0,'.test-tools')
+from playwright.sync_api import sync_playwright
+with sync_playwright() as pw:
+ b=pw.chromium.launch(channel='chrome')
+ p=b.new_page(service_workers='block',viewport={'width':320,'height':700})
+ p.set_default_timeout(6000)
+ errors=[]
+ p.on('pageerror',lambda e:errors.append(str(e)))
+ p.on('requestfailed',lambda r:errors.append(r.url+' '+str(r.failure)))
+ p.goto(sys.argv[1],timeout=60000)
+ ev=p.evaluate
+ assert ev('tests.length===40 && examSlugs.length===40'),(errors,ev('[tests.length,examSlugs.length]'))
+ files=ev("""()=>tests.slice(20).flatMap(t=>t.sections.flatMap((s,si)=>s.blocks.map((b,j)=>{
+ if(!b.origin||b.originId>=20)throw Error('Missing source')
+ const source=tests[b.originId].sections[si].blocks[j]
+ if(source.body!==b.body||source.qs!==b.qs||source.audio!==b.audio)throw Error('Source changed')
+ return b.audio?'audio/'+(b.scene?'photo-':'')+b.recording+'.mp3':''
+ })))""")
+ assert all(Path(x).is_file() for x in files if x)
+ assert ev("studyHub.readings.length===12 && new Set(patternTopics.flatMap(t=>[t.words[0].frame,t.words[1].frame])).size===1200")
+ assert ev("desk.bank=desk.makeBank();desk.bank.length===5000")
+ ev("""()=>{const original=desk.quiz;let count=0;desk.quiz=(qs)=>{for(const q of qs){
+ if(q.o.length!==4||new Set(q.o).size!==4||!q.p.includes('___')||!q.o.includes(q.a))throw Error(q.p)
+ count++}}
+ for(const prep of [false,true]){
+ desk.workRows=desk.bank.filter(q=>!prep||q[3])
+ for(let j=0;j<Math.ceil(desk.workRows.length/20);j++)desk.workSet(j,prep)
+ }
+ if(count<7000)throw Error(count)
+ desk.quiz=original}""")
+ ev('desk.home();studyHub.school()')
+ assert ev("studyHub.schoolSets.flat().length===480 && studyHub.schoolSets.flat().every(q=>q.o.includes(q.a))")
+ ev("desk.dialog.close();studyHub.custom();el('practiceType').selectedIndex=3;studyHub.generate()")
+ p.locator('#quickForm button').first.click()
+ ev('desk.dialog.close()')
+ p.reload(timeout=60000)
+ ev('studyHub.resume(0)')
+ assert '2 / 10' in p.locator('.studyDrawer').inner_text()
+ ev("desk.dialog.close();desk.truth();el('quickForm').children[1].click();desk.dialog.close();mistakes()")
+ ev("openError(bookKeys.findIndex(k=>k.startsWith('quick:')&&describeError(k).prompt.includes('Readers can')))")
+ p.locator('#quickForm button').first.click()
+ assert ev("!Object.keys(learning.errors).some(k=>describeError(k).prompt.includes('Readers can'))")
+ ev("desk.dialog.close();studyHub.notes()")
+ buf=io.BytesIO()
+ with zipfile.ZipFile(buf,'w',zipfile.ZIP_DEFLATED) as z:
+  z.writestr('xl/worksheets/sheet1.xml','<worksheet><sheetData><row><c r="A1" t="inlineStr"><is><t>station</t></is></c><c r="B1" t="inlineStr"><is><t>nhà ga</t></is></c></row></sheetData></worksheet>')
+ p.locator('.studyDrawer input[type=file]').set_input_files({'name':'words.xlsx','mimeType':'application/octet-stream','buffer':buf.getvalue()})
+ p.wait_for_function("desk.data.words?.station?.vi==='nhà ga'")
+ ev("desk.dialog.close()")
+ for cmd in ['studyHub.language(1)','studyHub.reading(11)','studyHub.syntax(599)','studyHub.frames()','studyHub.daily(2)','studyHub.stats()','studyHub.options()','studyHub.checkReading(0)','studyHub.build(2)','studyHub.custom()']:
+  ev(cmd)
+  assert ev('document.documentElement.scrollWidth<=innerWidth'),cmd
+ assert not errors,errors
+ print('OK study tools, answer keys, 40 papers, quick review, XLSX, mobile and recovery')
+ b.close()

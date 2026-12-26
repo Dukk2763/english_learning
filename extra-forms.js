@@ -645,7 +645,13 @@ function academicReading(n,s){
    text[7]=`H. The council accepted both recommendations put forward by the university. First, the experiment should be repeated outside the original district, where conditions might favour a different approach. Second, the investigators needed more time to isolate the contribution of ${factor}. The decision disappointed some advocates of ${change}, who had hoped for immediate action throughout ${city}. Others welcomed the opportunity to refine the procedure before further resources were committed.`
   }
   b.body=cap(researchThemes[k])+' — evidence from '+city+'\n\n'+text.join('\n\n')
-  const fill=(p,a,section)=>Q(p+' (ONE WORD OR A NUMBER)',String(a),'Đoạn '+section+' chứa dữ kiện cần điền. Giữ nguyên cách viết của “'+a+'”.')
+  const fill=(p,a,section)=>{
+   const lines=text[section.charCodeAt(0)-65].slice(3).split(/(?<=[.!?])\s+/)
+   const hit=lines.find(line=>(' '+line.toLowerCase().replace(/[^a-z0-9]+/g,' ')+' ').includes(' '+String(a).toLowerCase()+' '))
+   const proof=hit?' · “'+hit+'”':''
+   return Q(p+' (ONE WORD OR A NUMBER)',String(a),'Đoạn '+section+proof+' · Điền “'+a+'”. '+(typeof a==='number'?'Chỉ ghi con số, không lặp đơn vị đã có trong câu.':'Chép đúng từ trong bài và giữ nguyên dạng số ít hoặc số nhiều.'))
+  }
+  const variant=(v)=>v[n%v.length]
   const tf=(p,a,e)=>({...Q(p,'True/False/Not Given',e),a})
   const gap=(sentence,w,part)=>Q(sentence.replace(new RegExp('\\b'+w+'\\b','i'),'____')+' (ONE WORD)',w,'Đoạn '+part+' · “'+sentence+'”')
   const evidence=measure.split(/(?<=\.) /).find(v=>v.toLowerCase().split(/[^a-z]+/).includes(term))
@@ -653,10 +659,10 @@ function academicReading(n,s){
   const focus=detail.toLowerCase().match(/[a-z]{5,}/g).sort((a,b)=>b.length-a.length)[0]
   const details=[
    fill(yearPrompt,yr,'A'),
-   fill('The team came from ____ University.',team,'A'),
-   fill('The pilot was funded for ____ months.',period,'A'),
-   fill('The opening meeting was held at the ____.',place,'A'),
-   fill('Selection took place in ____.',month,'C'),
+   fill(variant(['The researchers represented ____ University.','Which university proposed the study? ____ University','The proposal came from a group at ____ University.','The pilot involved a team based at ____ University.','The research team was affiliated with ____ University.','A team at ____ University suggested testing the change.','The academics worked at ____ University.','Which institution suggested a different approach? ____ University']),team,'A'),
+   fill(variant(['The council agreed to cover costs for ____ months.','Funding for the trial would last ____ months.','The pilot had financial support for ____ months.','How long did the council agree to fund the trial? ____ months','The council promised funding for a period of ____ months.','The council backed a trial lasting ____ months.','The duration of the funded pilot was ____ months.','For how many months was funding agreed? ____']),period,'A'),
+   fill(variant(['The introductory meeting took place at the ____.','Where were local participants first invited to meet? The ____.','The venue chosen for the initial briefing was the ____.','Local participants were asked to attend a meeting at the ____.']),place,'A'),
+   fill(['In which month did the researchers select the sites? ____','The shortlist was drawn up in ____.','The selection process began in ____.'][j],month,'C'),
    fill('How many '+sites+' were selected?',count,'C'),
    fill('A major source of evidence was ____.',source,'D'),
    fill('Records about ____ differed considerably in detail.',material,'D'),

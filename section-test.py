@@ -169,11 +169,11 @@ for(const t of tests)for(const b of t.sections[1].blocks)if(b.body){
  root.innerHTML=stimulus(b,1)
  if(root.querySelector('.readHint'))counts[2]++
  if(root.querySelector('.readLabel'))counts[3]++
- for(const q of b.qs)for(const m of q.p.matchAll(/paragraph ([A-Z])/g))if(!root.textContent.includes('Đoạn '+m[1]))throw Error(q.p)
+ for(const q of b.qs)for(const m of q.p.matchAll(/paragraph ([A-Z])\b/g))if(!root.textContent.includes('Đoạn '+m[1]))throw Error(q.p)
 }
 for(const b of [...extraReading,...academicBank[1]])if(readingMarkup(b.text).includes('readHint'))counts[4]++
 if(hints.length!==4||hints.some(([year,n,hint,k])=>k!==4||n!==(year==='2025'?3:4)||!hint.includes(year==='2025'?'câu 27':'câu 20')))throw Error(JSON.stringify(hints))
-if(counts.join()!=='24,220,40,30,10')throw Error(counts)
+if(counts.join()!=='24,440,80,60,10')throw Error(counts)
 return counts
  }"""))
  print(ev("""()=>{

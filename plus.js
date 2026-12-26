@@ -758,7 +758,7 @@ const menu=[
  ['insights','Thống kê kỹ năng','Câu hay sai và gợi ý ôn theo khóa'],
  ['scores','Luyện theo mốc điểm','TOEIC 350–900+ · IELTS 4.0–8.0'],
  ['patterns','Từ vựng và cấu trúc',(patternTopics.length*8).toLocaleString('vi-VN')+' cụm từ · '+patternTopics.length+' cấu trúc · luyện đặt câu'],
- ['shadow','Shadowing','Ghi âm và so sánh nhịp với 200 đoạn mẫu'],
+ ['shadow','Shadowing','Ghi âm và so sánh nhịp với 500 đoạn mẫu'],
  ['chat','Hội thoại với AI','Luyện nói hoặc viết theo 20 tình huống'],
  ['tests','Kiểm tra cuối chương và cuối khóa','Làm bài tổng hợp rồi xem lời giải'],
  ['friends','Thử thách cùng bạn','Nhiệm vụ ngày và bảng xếp hạng nhóm'],
@@ -768,7 +768,7 @@ const menu=[
  ['grammar','Ghép câu từng bước','Sơ đồ · tìm lỗi sai · tự sửa'],
  ['dialog','100 hội thoại','Nghe từng lượt và luyện phản xạ'],
  ['read','100 bài đọc','Pre-A1 đến B1 · kiểm tra đọc hiểu'],
- ['sentences','2.000 mẫu câu','Dịch hai chiều · chép chính tả · xếp câu'],
+ ['sentences','5.000 mẫu câu','Dịch hai chiều · chép chính tả · xếp câu'],
  ['parts','Luyện từng phần thi','TOEIC 1–7 · IELTS theo dạng câu · phân tích lỗi'],
  ['writing','IELTS Writing và Speaking','Bài mẫu · phân tích · chủ đề nói'],
  ['awl','Từ học thuật','Tra cứu từ học thuật trong ngữ cảnh'],
@@ -2259,5 +2259,6 @@ applyArt()
 loadMaterials()
 migrateErrors()
 initSkillStats()
+studyHub.mixForms()
 desk.init()
 boot()

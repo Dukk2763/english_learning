@@ -78,3 +78,11 @@ Từ trang chủ chọn **Không gian cá nhân** hoặc **Cá nhân** ở thanh
 - Xuất JSON trước khi chuyển trình duyệt. Chỉ nhập bản sao của mình. Khôi phục sẽ thay toàn bộ tiến độ Lingo cục bộ thuộc phạm vi bản sao, gồm các đề, bài viết và ghi chú. Không sao lưu bản ghi mic tạm, mật khẩu hay khóa API. Thiết bị và địa chỉ web khác nhau lưu riêng. Báo lỗi từ Ghi chú chỉ lưu cục bộ.
 - Trình đọc, bài nghe mới dùng giọng tổng hợp của thiết bị khi không có bản thu. Bộ nhớ đệm cơ bản lưu giao diện và WordNet. Tải gói phương tiện riêng để dùng ảnh và âm thanh ngoại tuyến.
 - Kiểm thử bằng `python -X utf8 desk-test.py http://localhost:4411/` hoặc truyền URL gốc của bản tĩnh. Kiểm thử dùng hồ sơ Chrome tạm, bao gồm thao tác khôi phục JSON.
+
+## Luyện tập và kiểm tra bản xuất bản
+
+- Trang chủ và Không gian cá nhân có Tạo đề, Thử thách hôm nay, Sổ tay, Tiến bộ và Tuỳ chỉnh. Trình duyệt lưu tối đa sáu bài luyện nhanh gần đây theo tiêu đề. Mở bộ mới cùng tên sẽ thay bản đang dở. Thời gian đếm ngược vẫn chạy khi đóng hộp thoại.
+- Đề 11–20 mỗi kỳ thi phối lại các nhóm của đề 1–10. Mỗi nhóm giữ nguyên câu, nguồn âm thanh, vị trí và đáp án. Không dùng kết quả các đề phối lại như một lần thi độc lập để đánh giá năng lực. Chỉ số TOEIC nội suy 5–495 mỗi phần là quy ước luyện tập. Điểm IELTS tham khảo được hiển thị theo các mốc Nghe và Đọc.
+- 5.000 cặp song ngữ dùng câu của Lingo và Tatoeba, có ghi nguồn từng câu. Có 500 đoạn nghe, 1.000 cặp âm CMUdict và 3.000 thẻ ảnh. 600 bài vận dụng và 600 mẫu mở rộng tái sử dụng ngữ cảnh đã có. Mức A1–C2 của 12 bài song ngữ do người biên soạn ước lượng.
+- Sổ tay nhập TXT, CSV, TSV, XLSX dưới 500 KB. Với XLSX dùng sheet1.xml, dữ liệu văn bản ở cột A và B, bỏ qua công thức. Để lưu PDF, chọn in trong trình duyệt. Dịch nguyên câu hoạt động với các cặp có sẵn. Nhắc học cần trang đang mở, có tương tác và quyền thông báo. Thống kê thời gian là ước lượng.
+- Chạy python -X utf8 build-pages.py trong dev sau khi chuẩn bị worktree gh-pages. Cần Node, Chrome, Python và Playwright. Bản dựng chạy desk-test.py, study-test.py và section-test.py trên máy chủ thử nghiệm cục bộ trước khi phát hành. Không đẩy nếu có lỗi. Dùng thêm evidence-test.py, plus-test.py, retry-test.py để kiểm tra chấm điểm và dẫn chứng.

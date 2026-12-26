@@ -48,10 +48,10 @@ with sync_playwright() as pw:
  for(const [si,s] of t.sections.entries()){
  let count=0; a.answers[si]={}
  for(const b of s.blocks){
- if(i>=4&&si===1&&!isToe(i))for(const q of b.qs)if(!q.o.length&&!b.body.toLowerCase().includes(q.a.toLowerCase()))throw Error(q.p)
+ if((b.originId??i)>=4&&si===1&&!isToe(i))for(const q of b.qs)if(!q.o.length&&!b.body.toLowerCase().includes(q.a.toLowerCase()))throw Error(q.p)
  if(b.start!==count)throw Error('index')
  if(b.audio&&b.recording){
- if(b.recording!=='set-'+i+'-'+s.blocks.indexOf(b))throw Error('audio')}
+ const src=b.originId??i; if(b.recording!==(src>=4?'set-':'')+src+'-'+s.blocks.indexOf(b))throw Error('audio '+i)}
  b.qs.forEach(q=>{if(si<2&&q.o.length&&(!q.o.includes(q.a)||new Set(q.o).size!==q.o.length))throw Error([i,q.p,q.o]);a.answers[si][count++]=q.a})
  }
  if(count!==s.n||si<2&&mark(i,a,si)!==count)throw Error('score')
@@ -59,8 +59,8 @@ with sync_playwright() as pw:
  }
  }''')
  assert ev('new Set(tests.filter((_,i)=>!isToe(i)).map(t=>t.sections[2].blocks[1].qs[0].p)).size===10')
- assert ev('new Set(tests.slice(4).filter(t=>t.sections.length===2).flatMap(t=>t.sections[1].blocks.slice(0,30).map(b=>b.qs[0].p))).size===240')
- for i in (4,5,18,19):
+ assert ev('new Set(tests.slice(4,20).filter(t=>t.sections.length===2).flatMap(t=>t.sections[1].blocks.slice(0,30).map(b=>b.qs[0].p))).size===240')
+ for i in (4,5,18,19,20,21,38,39):
   ev('openExam('+str(i)+',true);beginSection()')
   assert p.locator('#listen').count()
   ev('haltExam()')
