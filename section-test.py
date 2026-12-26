@@ -1,0 +1,89 @@
+import sys
+sys.path.insert(0,'.test-tools')
+from playwright.sync_api import sync_playwright
+with sync_playwright() as pw:
+ b=pw.chromium.launch(channel='chrome')
+ p=b.new_page(viewport=dict(width=320,height=650),has_touch=True,is_mobile=True,service_workers='block')
+ errors=[]
+ p.on('pageerror',lambda e:errors.append(str(e)))
+ p.on('dialog',lambda d:d.accept())
+ p.set_default_timeout(12000)
+ url=sys.argv[1]
+ p.route('**/academic.js',lambda r:r.abort(),times=1)
+ p.route('**/skills-bank.js',lambda r:r.abort(),times=1)
+ p.goto(url,timeout=90000)
+ ev=p.evaluate
+ for c in range(3):
+  ev('c=>practicePage(c)',c)
+  p.locator('.practiceLink').tap()
+  p.get_by_text('Writing · 100',exact=True).wait_for()
+  assert ev('location.href.includes("ky-nang/"+'+str(c)+')')
+  p.get_by_text('Writing · 100',exact=True).tap()
+  assert p.locator('main button.item').count()==10
+ ev('vocabulary()')
+ print(ev("el('results').innerText.split('\\n')[0]"))
+ p.locator('#search').fill('flag down a taxi')
+ assert p.locator('#results details').count()>=1
+ ev('openExam(2,true)')
+ def select(i):
+  if p.locator('.switchPanel').count():p.locator('.switchPanel summary').tap()
+  p.locator('[data-section="'+str(i)+'"]').tap()
+ def start():
+  p.locator('button[onclick="beginSection()"]').tap()
+ select(1);start()
+ ev("jump(1);setAnswer(current().blocks[1].start,'apple');flag(current().blocks[1].start);session.end-=85000;saveAttempt()")
+ select(2)
+ time=ev('session.paused[1].ms')
+ start()
+ p.locator('textarea').fill('A test draft.')
+ p.reload(timeout=90000)
+ assert p.locator('textarea').input_value()=='A test draft.'
+ select(1);start()
+ assert ev("session.bi===1&&session.answers[1][current().blocks[1].start]==='apple'&&session.flags['1-'+current().blocks[1].start]")
+ assert abs(ev('session.end-Date.now()')-time)<5000
+ select(2);start()
+ assert p.locator('textarea').input_value()=='A test draft.'
+ ev('finishSection()')
+ assert ev('!session.done&&session.submitted[2]&&session.si===3')
+ select(0);start()
+ ev('finishSection()')
+ assert ev('session.si===1&&!session.done')
+ start();ev('finishSection()')
+ assert ev('session.si===3&&!session.done')
+ start();ev('finishSection()')
+ assert ev('session.done')
+ print(ev("""()=>{
+  for(const [i,t] of tests.entries()){
+   openExam(i,true)
+   switchSection(1);beginSection();setAnswer(0,'test')
+   switchSection(0);beginSection()
+   session.end=Date.now()-1;tick()
+   if(session.si!==1||!session.submitted[0])throw Error('time '+i)
+   beginSection()
+   if(session.answers[1][0]!=='test')throw Error('lost '+i)
+   if(document.documentElement.scrollWidth>innerWidth)throw Error('wide '+i)
+   haltExam()
+  }
+  return tests.length
+ }"""))
+ assert not errors,errors
+ print('Navigation, recovery and timed exams OK')
+ for path,count in [('thi-thpt/2026',40),('thi-thpt/2023',50),('thi-thpt/2019',50),('de-cum-tu/1',10)]:
+  p.goto(url.split('#')[0]+'#/'+path)
+  p.locator('#startSheet').tap()
+  assert p.locator('.sheetRow').count()==count
+  p.locator('.sheetRow button').first.tap()
+  assert p.locator('.chosen').count()==1
+  p.reload()
+  p.locator('.chosen').wait_for()
+  assert ev('document.documentElement.scrollWidth<=innerWidth'),path
+  p.locator('#submitSheet').tap()
+  if path.endswith('2019'):
+   p.locator('#manualKey').fill('A'*50)
+   p.locator('#markSheet').tap()
+  assert p.locator('.right').count()==count
+  p.locator('#resetSheet').tap()
+ assert ev("Object.values(schoolKeys).every(k=>k.length===50||k.length===40)")
+ assert ev("flashTopics.slice(645).length===30 && flashTopics.slice(645).every(t=>new Set(t.words.map(w=>w.vi)).size===10)")
+ assert not errors,errors
+ print('THPT and phrase tests OK')

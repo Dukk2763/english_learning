@@ -5,6 +5,346 @@ for(const w of picWords){
  if(picProgress.known[w.id]&&!learning.cards[360+w.id])learning.cards[360+w.id]={stage:1,day:dayKey()}
 }
 const patternTopics=addPatternCards()
+// Append after patterns to preserve existing spaced repetition and bookmark IDs.
+for(const block of `0|Đi lại trong thành phố
+miss my stop|đi quá trạm|I was reading and nearly missed my stop.
+get off at the next stop|xuống ở trạm kế tiếp|We need to get off at the next stop.
+flag down a taxi|vẫy taxi|Can you flag down a taxi while I get the bags?
+take the scenic route|đi đường có cảnh đẹp|Let's take the scenic route past the lake.
+change buses|đổi xe buýt|You'll have to change buses at the hospital.
+give someone a lift|cho ai đi nhờ xe|Could you give me a lift to the station?
+cross at the lights|sang đường ở chỗ có đèn tín hiệu|It's easier to cross at the lights.
+get stuck in traffic|bị kẹt xe|We got stuck in traffic on the way back.
+a return fare|giá vé khứ hồi|Is that a return fare or just one way?
+within walking distance|trong khoảng cách đi bộ được|The beach is within walking distance of our hotel.
+#0|Trò chuyện với bạn bè
+catch up with someone|hỏi thăm sau thời gian xa cách|I caught up with Linh over coffee.
+drop me a line|nhắn cho mình vài dòng|Drop me a line when you get to London.
+make it up to someone|bù đắp cho ai|I'm sorry I missed dinner. Let me make it up to you.
+give me a minute|cho mình một phút|Give me a minute to find my keys.
+count me in|cho mình tham gia với|A picnic on Sunday? Count me in!
+it's up to you|tùy bạn quyết định|I like both films, so it's up to you.
+that sounds like fun|nghe vui đấy|A night at the fair? That sounds like fun.
+take your time|cứ thong thả|Take your time. The train isn't due for an hour.
+keep in touch|giữ liên lạc|We still keep in touch by email.
+feel free to ask|cứ tự nhiên hỏi|If the map is confusing, feel free to ask.
+#0|Nấu ăn tại nhà
+bring to the boil|đun đến khi sôi|Bring the soup to the boil, then turn down the heat.
+a pinch of salt|một nhúm muối|Add a pinch of salt to the flour.
+set aside|để riêng|Set aside a few berries for the top.
+stir occasionally|thỉnh thoảng khuấy|Cover the pot and stir occasionally.
+slice thinly|thái mỏng|Slice the cucumber thinly for the salad.
+let it cool|để nguội|Let it cool before you cut it.
+rinse thoroughly|rửa kỹ|Rinse the rice thoroughly in cold water.
+peel the potatoes|gọt vỏ khoai tây|Will you peel the potatoes while I chop the onions?
+drain the pasta|chắt nước mì Ý|Save a cup of water before you drain the pasta.
+heat up leftovers|hâm lại thức ăn thừa|I'll heat up leftovers when I get home.
+#0|Tình huống ở cửa hàng
+try it on|mặc thử|Can I try it on before I decide?
+in a different colour|với màu khác|Do you have this in a different colour?
+keep the change|khỏi thối tiền|Here's ten dollars. Keep the change.
+ring up a purchase|tính tiền món hàng|Could you ring up these purchases separately?
+pay in cash|trả bằng tiền mặt|Can I pay in cash at this counter?
+out of my price range|ngoài khả năng chi trả|That camera is out of my price range.
+shop around|khảo giá nhiều nơi|It pays to shop around for a new fridge.
+a good deal|món hời|We got a good deal on a second-hand sofa.
+a store credit voucher|phiếu mua hàng thay tiền hoàn|I chose a store credit voucher instead of cash.
+a bag for life|túi mua sắm tái sử dụng|I keep a bag for life in my backpack.
+#1|TOEIC · Hợp đồng và đấu thầu
+submit a bid|nộp hồ sơ dự thầu|Three local firms submitted bids for the project.
+binding agreement|thỏa thuận có tính ràng buộc|Both sides have signed a binding agreement.
+notice period|thời hạn báo trước|The lease specifies a notice period of thirty days.
+breach of contract|vi phạm hợp đồng|Late delivery could constitute a breach of contract.
+subject to approval|chờ phê duyệt|The proposed budget is subject to approval.
+renewal clause|điều khoản gia hạn|Please check the renewal clause on page five.
+winning bidder|bên trúng thầu|The winning bidder will manage both sites.
+scope of work|phạm vi công việc|Installation is outside the agreed scope of work.
+contract terms|điều khoản hợp đồng|Our lawyer reviewed the contract terms yesterday.
+written consent|sự đồng ý bằng văn bản|Tenants need written consent to alter the premises.
+#1|TOEIC · Giao nhận và kho hàng
+delivery confirmation email|thư xác nhận giao hàng|Your delivery confirmation email includes a photo of the parcel.
+partial shipment|lô hàng giao một phần|We'll accept a partial shipment if the rest arrives by Friday.
+freight charges|cước vận chuyển hàng hóa|The quote excludes freight charges.
+customs clearance|thông quan|The equipment is awaiting customs clearance.
+warehouse capacity|sức chứa của kho|New shelves have doubled our warehouse capacity.
+dispatch date|ngày gửi hàng|Please confirm the dispatch date for order 51.
+incoming stock|hàng mới nhập|Staff check incoming stock against the packing list.
+inventory count|đợt kiểm kê|The shop will close early for an inventory count.
+loading bay|khu bốc dỡ hàng|A van is blocking the loading bay.
+back order|đơn chờ hàng về|The blue model is on back order until June.
+#1|TOEIC · Nhân sự và quyền lợi
+probationary period|thời gian thử việc|Her probationary period ends next week.
+performance appraisal|đánh giá hiệu quả công việc|Bring your project notes to the performance appraisal.
+flexible hours|giờ làm linh hoạt|The company offers flexible hours to parents.
+annual leave entitlement|số ngày nghỉ phép năm được hưởng|Your annual leave entitlement increases after five years.
+staff turnover|tỷ lệ thay đổi nhân sự|Staff turnover has fallen since the pay review.
+job opening|vị trí đang tuyển|There is a job opening at our Bristol office.
+internal applicant|ứng viên nội bộ|An internal applicant was selected for the role.
+reference check|xác minh thông tin qua người tham chiếu|The offer depends on a satisfactory reference check.
+relocation package|gói hỗ trợ chuyển nơi làm việc|The relocation package covers temporary housing.
+training allowance|khoản hỗ trợ đào tạo|I used my training allowance for a bookkeeping course.
+#1|TOEIC · Thư tín công việc
+confirm safe receipt|xác nhận đã nhận đầy đủ|Please confirm safe receipt of both signed copies.
+for your reference|để bạn tham khảo|I've attached last year's figures for your reference.
+at your earliest convenience|sớm nhất khi thuận tiện|Please return the form at your earliest convenience.
+copy someone in|gửi kèm thư cho ai|Could you copy me in on the reply?
+follow up on|theo dõi tiếp việc|I'm writing to follow up on our conversation.
+in response to|để phản hồi|I am writing in response to your advertisement.
+a tentative date|ngày dự kiến|We've set a tentative date for the opening.
+pending confirmation|đang chờ xác nhận|The room is on hold pending confirmation.
+a revised estimate|bản dự toán đã điều chỉnh|The builder sent a revised estimate this morning.
+please find attached|xin xem tệp đính kèm|Please find attached the agenda for Friday's meeting.
+#2|IELTS · Đánh giá bằng chứng
+anecdotal evidence|bằng chứng từ trải nghiệm cá nhân|Most of the support for this claim is anecdotal evidence.
+non-response bias|sai lệch do không phản hồi|A low survey response rate may lead to non-response bias.
+a representative sample|mẫu có tính đại diện|The study used a representative sample of households.
+a control group|nhóm đối chứng|The researchers compared the results with those of a control group.
+a confounding factor|yếu tố gây nhiễu|Age may be a confounding factor in this comparison.
+a plausible explanation|lời giải thích hợp lý|Lower fares offer a plausible explanation for the increase.
+empirical findings|kết quả nghiên cứu thực nghiệm|The empirical findings challenge this assumption.
+a tentative conclusion|kết luận sơ bộ|We can draw only a tentative conclusion from these figures.
+replicate a study|lặp lại nghiên cứu để kiểm chứng|Another team tried to replicate the study in rural schools.
+a margin of error|biên độ sai số|The poll has a margin of error of three percentage points.
+#2|IELTS · Mô tả biểu đồ
+reach a plateau|đạt trạng thái chững lại|Sales reached a plateau in May.
+peak at|đạt đỉnh ở mức|Passenger numbers peaked at two million in July.
+a modest rise|mức tăng nhẹ|The final quarter saw a modest rise in output.
+remain broadly stable|nhìn chung giữ ổn định|Prices remained broadly stable throughout the decade.
+a sustained decrease|mức giảm kéo dài|The figures show a sustained decrease in fuel use.
+narrow considerably|thu hẹp đáng kể|The gap narrowed considerably over the next five years.
+slightly under a third|chưa tới một phần ba|Slightly under a third of residents chose the train.
+roughly double|xấp xỉ gấp đôi|The northern figure was roughly double that of the south.
+percentage point|điểm phần trăm|The rate rose by one percentage point, from 6% to 7%.
+fluctuate between|dao động trong khoảng|The share fluctuated between 20% and 25%.
+#2|IELTS · Đô thị và nhà ở
+urban encroachment|sự lấn chiếm của đô thị|Urban encroachment threatens the wetlands.
+subsidised rental housing|nhà thuê được trợ giá|The council plans to provide subsidised rental housing.
+high-density housing|nhà ở mật độ cao|High-density housing can support frequent bus services.
+a mixed-use development|dự án kết hợp nhiều chức năng|The old port is becoming a mixed-use development.
+pedestrian access|lối tiếp cận cho người đi bộ|The design improves pedestrian access to the station.
+public amenities|tiện ích công cộng|The neighbourhood lacks basic public amenities.
+peak-hour gridlock|tắc nghẽn nghiêm trọng giờ cao điểm|The new rail line could ease peak-hour gridlock.
+housing demand|nhu cầu nhà ở|Housing demand is rising near the university.
+a commuter belt|vành đai dân cư đi làm ở trung tâm|The village now lies within London's commuter belt.
+rental affordability|khả năng chi trả tiền thuê nhà|The report compares rental affordability across cities.
+#2|IELTS · Giáo dục và cơ hội
+educational attainment|trình độ học vấn đạt được|Educational attainment varies across age groups.
+equal access to education|cơ hội tiếp cận giáo dục bình đẳng|Free transport can promote equal access to education.
+workplace mentoring|hướng dẫn tại nơi làm việc|Workplace mentoring helps apprentices develop confidence.
+school readiness|mức độ sẵn sàng đi học|The survey examines school readiness among five-year-olds.
+a skills gap|khoảng cách kỹ năng|Local employers report a skills gap in engineering.
+fee waiver|miễn lệ phí|Applicants on low incomes may qualify for a fee waiver.
+peer support|sự hỗ trợ từ bạn đồng trang lứa|Peer support helps new students settle in.
+a learning outcome|kết quả học tập cần đạt|Each activity is linked to a learning outcome.
+evaluate competing claims|đánh giá các luận điểm đối lập|Students learn to evaluate competing claims about climate policy.
+lifelong learning|học tập suốt đời|Public libraries play a part in lifelong learning.
+#0|Gọi điện
+put someone on hold|để người gọi chờ|She put me on hold while she checked my booking.
+get cut off|bị ngắt kết nối|We got cut off halfway through the call.
+speak up a little|nói to hơn một chút|Could you speak up a little? It's noisy here.
+a missed call|cuộc gọi nhỡ|There's a missed call from your mum.
+leave a voicemail|để lại lời nhắn thoại|I left a voicemail with my new number.
+a poor signal|tín hiệu yếu|We get a poor signal in the basement.
+call someone back|gọi lại cho ai|Can I call you back after lunch?
+dial the wrong number|quay nhầm số|I think you've dialled the wrong number.
+put the phone on speaker|bật loa ngoài điện thoại|Put the phone on speaker so Dad can hear.
+the line is busy|đường dây đang bận|I've tried twice, but the line is busy.
+#0|Tìm chỗ ở
+a spare bedroom|phòng ngủ còn trống|Our flat has a spare bedroom for guests.
+rent a flat|thuê căn hộ|We rent a flat near the station.
+split the rent|chia nhau tiền thuê|The three of us split the rent equally.
+move in together|dọn đến sống chung|We decided to move in together last spring.
+a fully furnished room|phòng có đủ nội thất|I'm looking for a fully furnished room downtown.
+bills included|đã bao gồm các hóa đơn|It's £600 a month, bills included.
+a quiet neighbourhood|khu dân cư yên tĩnh|They live in a quiet neighbourhood near the river.
+pay a deposit|đặt tiền cọc|Do we need to pay a deposit today?
+give notice|báo trước khi rời đi|We have to give notice a month before we leave.
+hand over the keys|bàn giao chìa khóa|The landlord will hand over the keys on Monday.
+#0|Thời tiết và trang phục
+a light drizzle|mưa phùn nhẹ|A light drizzle began as we left the station.
+clear up later|trời quang hơn về sau|The weather should clear up later.
+a chilly breeze|làn gió se lạnh|A chilly breeze came through the open door.
+wrap up warm|mặc thật ấm|Wrap up warm for the walk home.
+get soaked|bị ướt sũng|We got soaked waiting for a taxi.
+a spare pair of socks|một đôi tất dự phòng|Pack a spare pair of socks for the hike.
+try a size up|thử cỡ lớn hơn một nấc|These boots feel tight. Can I try a size up?
+roll up your sleeves|xắn tay áo|Roll up your sleeves before you wash the dishes.
+zip up your jacket|kéo khóa áo khoác|Zip up your jacket before we go outside.
+dry out|khô hẳn|Leave your shoes by the door to dry out.
+#0|Hỏi thăm sức khỏe
+a sore throat|đau họng|I woke up with a sore throat.
+a runny nose|sổ mũi|My little boy has a runny nose today.
+feel dizzy|cảm thấy chóng mặt|I feel dizzy when I stand up too quickly.
+lose my voice|bị mất tiếng|I lost my voice after the concert.
+a blocked nose|nghẹt mũi|It's hard to sleep with a blocked nose.
+take a sick day|nghỉ ốm một ngày|I took a sick day on Monday.
+feel worn out|cảm thấy kiệt sức|I feel worn out after that long journey.
+a routine check-up|buổi khám định kỳ|I'm here for a routine check-up.
+go outside for some air|ra ngoài hít thở|Let's go outside for some air.
+back on my feet|khỏe lại sau khi ốm|It took a week to get back on my feet.
+#0|Ngày đầu đi học
+hand in homework|nộp bài tập về nhà|We hand in homework every Friday.
+borrow a pencil|mượn bút chì|May I borrow a pencil for the test?
+sit in the front row|ngồi hàng đầu|I sit in the front row so I can see the board.
+pair up with someone|ghép cặp với ai|Pair up with someone you haven't worked with before.
+take turns reading|thay nhau đọc|We take turns reading the story aloud.
+look up a word|tra một từ|Can I look up a word in your dictionary?
+ask for clarification|yêu cầu giải thích rõ hơn|I asked for clarification about the final question.
+catch up on homework|làm bù bài tập|I spent Sunday catching up on homework.
+a school assembly|buổi tập trung toàn trường|We sang at the school assembly this morning.
+pack a lunch|chuẩn bị đồ ăn trưa mang theo|I'll pack a lunch for the trip.
+#0|Giải trí cuối tuần
+go for a stroll|đi dạo thong thả|We went for a stroll after dinner.
+browse the stalls|xem qua các quầy hàng|We browsed the stalls at the weekend market.
+have a lie-in|ngủ nướng|I like to have a lie-in on Sundays.
+meet halfway|gặp nhau ở giữa đường|Let's meet halfway between our houses.
+a day trip|chuyến đi trong ngày|We took a day trip to the coast.
+watch the sunset|ngắm hoàng hôn|You can watch the sunset from this hill.
+secure a booking|giữ chỗ thành công|You need a deposit to secure a booking.
+a sold-out show|buổi diễn cháy vé|My sister found a ticket to the sold-out show.
+stay up late|thức khuya|We stayed up late playing cards.
+sleep over|ngủ lại nhà người khác|Can I sleep over at Sam's tonight?
+#1|TOEIC · Hội nghị
+a keynote address|bài phát biểu chính|The chair will deliver a keynote address at ten.
+a panel discussion|buổi tọa đàm|A panel discussion will follow the film.
+a breakout session|phiên thảo luận nhóm nhỏ|Choose one breakout session when you register.
+name badge holder|bao đựng thẻ tên|Please return your name badge holder at the exit.
+an early registration fee|phí đăng ký sớm|An early registration fee applies until May.
+a seating chart|sơ đồ chỗ ngồi|The seating chart is posted beside the door.
+simultaneous interpretation|phiên dịch đồng thời|The organisers provide simultaneous interpretation in Spanish.
+a live demonstration|buổi trình diễn trực tiếp|We watched a live demonstration of the new scanner.
+a networking reception|tiệc giao lưu nghề nghiệp|The networking reception starts at six.
+conference proceedings|kỷ yếu hội nghị|The paper appears in the conference proceedings.
+#1|TOEIC · Chăm sóc khách hàng
+a replacement unit|thiết bị thay thế|We can send a replacement unit tomorrow.
+a courtesy call|cuộc gọi hỏi thăm khách hàng|I received a courtesy call after the installation.
+a recurring issue|vấn đề tái diễn|The support team identified a recurring issue.
+escalate a complaint|chuyển khiếu nại lên cấp trên|I had to escalate the complaint to a supervisor.
+a goodwill gesture|hành động thể hiện thiện chí|As a goodwill gesture, the hotel waived the charge.
+a processing fee|phí xử lý|The bank charges a small processing fee.
+a prepaid return label|nhãn gửi trả đã thanh toán cước|A prepaid return label is inside the box.
+a service interruption|gián đoạn dịch vụ|We apologise for the brief service interruption.
+a follow-up appointment|cuộc hẹn tiếp theo|Let's arrange a follow-up appointment for next month.
+a satisfaction survey|khảo sát mức độ hài lòng|Please complete a satisfaction survey after your visit.
+#1|TOEIC · Công tác
+a connecting flight|chuyến bay nối chuyến|My connecting flight leaves from Gate 9.
+a boarding announcement|thông báo lên máy bay|I missed the boarding announcement in the lounge.
+a baggage allowance|hạn mức hành lý|Your fare includes a baggage allowance of 20 kilos.
+a travel voucher|phiếu thanh toán dịch vụ du lịch|The airline offered me a travel voucher.
+a corporate rate|mức giá dành cho doanh nghiệp|The hotel offers a corporate rate for our staff.
+an itemised receipt|biên lai kê từng khoản|Ask the restaurant for an itemised receipt.
+a business itinerary|lịch trình công tác|I added the factory tour to my business itinerary.
+a mileage claim|yêu cầu thanh toán theo quãng đường|Submit a mileage claim if you drove your own car.
+an overnight stay|lần lưu trú qua đêm|The visit requires an overnight stay in Leeds.
+a shuttle service|dịch vụ xe đưa đón|A shuttle service links both terminals.
+#1|TOEIC · Thanh toán và kế toán
+a recurring payment|khoản thanh toán định kỳ|You can cancel a recurring payment in the app.
+an overdue invoice|hóa đơn quá hạn|The accountant called about an overdue invoice.
+a bank transfer|chuyển khoản ngân hàng|We paid the supplier by bank transfer.
+a duplicate charge|khoản bị tính hai lần|I noticed a duplicate charge on my statement.
+a quarterly forecast|dự báo theo quý|The finance team revised its quarterly forecast.
+operating costs|chi phí vận hành|Higher fuel prices increased operating costs.
+a spending cap|hạn mức chi tiêu|The department introduced a spending cap on travel.
+a purchase requisition|phiếu đề nghị mua hàng|We need a purchase requisition for new desks.
+an audit trail|lịch sử giao dịch phục vụ kiểm toán|The software keeps an audit trail of every change.
+a tax deduction|khoản khấu trừ thuế|The accountant explained the tax deduction.
+#1|TOEIC · Bảo trì
+routine servicing|bảo dưỡng định kỳ|The lift is closed for routine servicing.
+a faulty sensor|cảm biến bị lỗi|A faulty sensor triggered the alarm.
+a spare component|linh kiện dự phòng|The engineer keeps a spare component in the van.
+an equipment failure|sự cố thiết bị|An equipment failure interrupted the broadcast.
+a maintenance log|nhật ký bảo trì|Record the repair in the maintenance log.
+a safety inspection|đợt kiểm tra an toàn|The site passed a safety inspection last week.
+a temporary shutdown|tạm ngừng hoạt động|The repair requires a temporary shutdown.
+replace a worn seal|thay gioăng bị mòn|A plumber came to replace a worn seal.
+a repair estimate|báo giá sửa chữa|Could you send a repair estimate by noon?
+resume operations|hoạt động trở lại|We expect to resume operations on Friday.
+#1|TOEIC · Kinh doanh bán lẻ
+an introductory price|giá ưu đãi ra mắt|The app is available at an introductory price.
+a clearance sale|đợt bán xả hàng|We bought these chairs at a clearance sale.
+a bulk purchase|giao dịch mua số lượng lớn|A bulk purchase could lower the unit price.
+a loyalty scheme|chương trình khách hàng thân thiết|The café launched a loyalty scheme in July.
+a product range|dòng sản phẩm|The store expanded its product range last year.
+a display window|cửa kính trưng bày|A new sign hangs in the display window.
+a price match|chính sách bán bằng giá đối thủ|Do you offer a price match on laptops?
+retail outlets|điểm bán lẻ|The company operates six retail outlets.
+seasonal demand|nhu cầu theo mùa|We hired extra staff to meet seasonal demand.
+a sales receipt|biên lai bán hàng|Keep the sales receipt in case you need an exchange.
+#2|IELTS · Khí hậu
+greenhouse gas emissions|phát thải khí nhà kính|Transport accounts for a share of greenhouse gas emissions.
+a prolonged drought|hạn hán kéo dài|A prolonged drought affected grain production.
+coastal erosion|xói lở bờ biển|The report maps coastal erosion over fifty years.
+extreme weather events|các hiện tượng thời tiết cực đoan|The study examined three extreme weather events.
+climate adaptation|thích ứng với biến đổi khí hậu|The city set aside funds for climate adaptation.
+flood defences|công trình phòng chống lũ|The council plans to upgrade flood defences.
+a heatwave|đợt nắng nóng|The city opened cooling centres during a heatwave.
+rising sea levels|mực nước biển dâng|Rising sea levels threaten low-lying settlements.
+drought-resistant crops|cây trồng chịu hạn|Farmers are testing drought-resistant crops.
+climate resilience|khả năng chống chịu biến đổi khí hậu|Better drainage can improve climate resilience.
+#2|IELTS · Công nghệ số
+the digital divide|khoảng cách số|Public libraries can help narrow the digital divide.
+data retention|việc lưu giữ dữ liệu|The policy sets limits on data retention.
+algorithmic bias|thiên lệch thuật toán|The study explores algorithmic bias in hiring.
+online information literacy|kỹ năng đánh giá thông tin trên mạng|The library offers classes in online information literacy.
+automated decision-making|ra quyết định tự động|The agency reviewed its use of automated decision-making.
+daily device usage|thời lượng dùng thiết bị hằng ngày|Parents tracked daily device usage for a week.
+remote collaboration|cộng tác từ xa|Shared documents make remote collaboration easier.
+a reliable connection|kết nối ổn định|Online classes require a reliable connection.
+a privacy safeguard|biện pháp bảo vệ quyền riêng tư|The app includes a privacy safeguard for young users.
+an emerging technology|công nghệ mới nổi|The report examines the risks of an emerging technology.
+#2|IELTS · Kinh tế và việc làm
+income inequality|bất bình đẳng thu nhập|The study tracks income inequality over three decades.
+a living wage|mức lương đủ sống|The campaign calls for a living wage.
+labour productivity|năng suất lao động|The chart compares labour productivity across sectors.
+long-term employment security|sự ổn định việc làm lâu dài|The contract offers long-term employment security.
+disposable income|thu nhập khả dụng|Rent absorbs half of her disposable income.
+economic downturn|giai đoạn suy thoái kinh tế|Several firms closed during the economic downturn.
+labour force participation|sự tham gia lực lượng lao động|The paper examines labour force participation among graduates.
+a skills shortage|tình trạng thiếu nhân lực có kỹ năng|The region faces a skills shortage in construction.
+career progression|sự thăng tiến nghề nghiệp|Employees want clearer paths for career progression.
+employment prospects|triển vọng việc làm|Work placements can improve employment prospects.
+#2|IELTS · Lập luận
+challenge an assumption|chất vấn một giả định|The findings challenge an assumption about student motivation.
+address a counterargument|phản hồi một ý kiến phản biện|The final paragraph addresses a counterargument about cost.
+draw a parallel|chỉ ra điểm tương đồng|The author draws a parallel between cities and ecosystems.
+a qualified endorsement|sự ủng hộ có điều kiện|The committee gave the plan a qualified endorsement.
+a compelling case for|lập luận thuyết phục ủng hộ|The report makes a compelling case for better buses.
+weigh the benefits|cân nhắc lợi ích|We must weigh the benefits against the possible costs.
+a common misconception|quan niệm sai lầm phổ biến|It is a common misconception that all deserts are hot.
+a practical alternative|phương án thay thế khả thi|Shared transport offers a practical alternative to driving.
+an unintended consequence|hệ quả ngoài dự tính|Longer queues were an unintended consequence of the change.
+a matter of debate|vấn đề còn tranh luận|The best approach remains a matter of debate.
+#2|IELTS · Đa dạng sinh học
+native species|loài bản địa|The project protects native species along the river.
+an invasive species|loài xâm lấn|An invasive species can disrupt a local food web.
+wildlife corridors|hành lang di chuyển của động vật|Wildlife corridors connect isolated forest patches.
+habitat fragmentation|sự chia cắt sinh cảnh|Road construction contributes to habitat fragmentation.
+ecological balance|cân bằng sinh thái|The loss of predators can alter the ecological balance.
+a breeding ground|nơi sinh sản|The marsh is a breeding ground for waterbirds.
+species richness|độ phong phú về số loài|Researchers measured species richness in each plot.
+a protected area|khu bảo tồn|Fishing is restricted within the protected area.
+rehabilitate damaged wetlands|phục hồi vùng đất ngập nước bị hư hại|Volunteers helped rehabilitate damaged wetlands.
+a decline in biodiversity|suy giảm đa dạng sinh học|The survey documented a decline in biodiversity.
+#2|IELTS · Xã hội và dân số
+an ageing population|dân số già hóa|An ageing population changes demand for public services.
+life expectancy at birth|tuổi thọ kỳ vọng khi sinh|The graph shows life expectancy at birth.
+a declining birth rate|tỷ suất sinh giảm|Schools face smaller classes because of a declining birth rate.
+densely settled districts|các quận đông dân cư|Buses run frequently in densely settled districts.
+intergenerational mobility|sự dịch chuyển vị thế xã hội giữa các thế hệ|Education can influence intergenerational mobility.
+social cohesion|sự gắn kết xã hội|Community projects may strengthen social cohesion.
+a sense of belonging|cảm giác thuộc về cộng đồng|Team activities can foster a sense of belonging.
+civic engagement|sự tham gia vào đời sống công dân|The survey measures civic engagement among young adults.
+household composition|cơ cấu hộ gia đình|Household composition affects demand for housing.
+rural depopulation|sự suy giảm dân số nông thôn|The region has experienced rural depopulation since 1990.`.split(/\r?\n#/)){
+ const [header,...rows]=block.split(/\r?\n/),[course,title]=header.split('|')
+ const t=flashTopics.length,topic={course:+course,title:'Cụm mới · '+title,words:[],t}
+ flashTopics.push(topic)
+ for(const line of rows){
+  const [en,vi,example]=line.split('|')
+  const w={en,vi,example,key:deck.length,t,topic}
+  deck.push(w);topic.words.push(w)
+ }
+}
 const cardAudio=example=>{
  const w=cardQueue[0]
  if(w.photo!=null&&learning.accent!=='en-GB')picListen(w.photo,example?'example':'en')

@@ -430,3 +430,19 @@ dialog.lookup,#matches{overscroll-behavior:contain}
 #essayText{display:block;width:100%;max-width:100%;margin:16px 0;font-size:16px;line-height:1.6;max-height:52dvh}
 #passageText article{max-height:42dvh;overflow:auto}
 #passageText summary,#essayText~details summary{padding:12px 0}
+
+.studyNav .practiceLink{display:flex;width:100%;align-items:center;justify-content:space-between;min-height:48px;padding:10px 14px;background:var(--accent);border-radius:8px;color:var(--paper);font-weight:600;text-decoration:none}
+
+.sectionChoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));gap:8px;margin:12px 0}
+.sectionChoices button{display:block;border:1px solid var(--rule);padding:10px 12px;border-radius:8px;text-align:left;color:var(--accent);min-height:52px}
+.sectionChoices button:disabled{color:var(--ink);background:#8881;cursor:default}
+.sectionChoices small{display:block;font-size:13px}
+.switchPanel{margin:6px 0 10px}
+.switchPanel summary{color:var(--accent);padding:12px 0;cursor:pointer;font-weight:600}
+.sheetRow{display:grid;grid-template-columns:2em repeat(4,minmax(0,1fr));gap:6px;padding:10px 0;border-bottom:1px solid #81999955;align-items:center}
+.sheetRow.long{grid-template-columns:1fr}
+.sheetRow small{grid-column:1/-1}
+.sheetRow button{padding:8px 3px;min-height:44px;opacity:1}
+.sheetRow button.chosen{background:#2257ac;color:white}
+.sheetRow button.right{background:#076449;color:white}
+.sheetRow button.wrong{background:#b32835;color:white}

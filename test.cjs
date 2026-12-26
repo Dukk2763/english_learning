@@ -1,7 +1,7 @@
 const fs=require('fs'),assert=require('node:assert/strict')
 const elements={},document={querySelectorAll(){return []},addEventListener(){},getElementById(id){return this.querySelector("#"+id)},querySelector(k){return elements[k]??={value:'',addEventListener(){},setAttribute(k,v){this[k]=v},querySelector(){return document.querySelector('path')},querySelectorAll(){return []},insertAdjacentHTML(){},scrollIntoView(){}}}},localStorage={lingoV1:'{"4":3}'},window={scrollTo(){}}
 eval(['data','art','library','bank','ai','exam','learner','basics','picture-art','picture-extra','pictures','academic','skills-bank','app'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')+`
-const safe=escapeText,frontPage=()=>"",hub=()=>"",dashboard=()=>""
+const flashTopics=topics,safe=escapeText,frontPage=()=>"",hub=()=>"",dashboard=()=>""
 boot()
 assert.equal(scores[4],3)
 assert.equal(topics.length,45)

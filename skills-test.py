@@ -33,7 +33,7 @@ with sync_playwright() as pw:
         check(document.documentElement.scrollWidth<=innerWidth,'list width')
        }
        for(const row of rows){
-        const key=k===2?row.task:row.course===1&&k===1?row.cards.map(q=>q.p).join(' '):row.text
+        const key=k===2?row.task:row.course===1&&k===1&&row.cards.length===3?row.cards.map(q=>q.p).join(' '):row.text
         check(!unique.has(key),'duplicate '+key.slice(0,40))
         unique.add(key)
         if(k===2)continue

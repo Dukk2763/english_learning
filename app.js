@@ -109,31 +109,58 @@ return `<div class="word">${starButton(wordKeys.get(t.first)+j)}<button onclick=
 }
 function wordList(t){return '<details><summary>Học 8 từ và nghe phát âm</summary>'+t.words.map((_,j)=>word(t,j)).join('')+'</details>'}
 let filter=-1
-function vocabulary(c=-1,query=''){
+function vocabulary(c=-1,query='',pg=0){
 page=4;filter=c
 render(heading('Kho từ vựng',link('Ôn thẻ','flashHome()'))+picJump()+`<input id="search" type="search" placeholder="Tìm từ, nghĩa hoặc chủ đề…" aria-label="Tra từ" oninput="lookup()"><div class="filters">${['Tất cả',...names].map((n,i)=>`<button onclick="lookup(${i-1})">${n}</button>`).join('')}</div><div id="results"></div>`)
 el('search').value=query
-lookup()
+lookup(c,pg)
 }
 function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d').trim()}
-function lookup(c=filter){
-filter=c
-visit('/tu-vung'+(c<0?'':'/'+slugs[c]),'Từ vựng',{query:el('search').value})
-main.querySelectorAll('.filters button').forEach((b,i)=>b.classList.toggle('active',i===c+1))
-const query=norm(document.querySelector('#search').value)
-let n=0,html=''
-for(const t of topics){
- if(c!==-1&&c!==t.course)continue
- const matches=t.words.map(([en,vi],j)=>[en,vi,t.title].some(s=>norm(s).includes(query))?j:-1).filter(j=>j>=0)
- if(!matches.length)continue
- n+=matches.length
- html+=`<details class="panel" ${query?'open':''}><summary>${t.title}<small>${names[t.course]} · ${matches.length} từ</small></summary><p>${t.tip}</p>${matches.map(j=>word(t,j)).join('')}<div class="filters">${modes.map((m,k)=>`<button onclick="intro(${t.first+k})">${m}</button>`).join('')}</div></details>`
+let wordIndex
+function vocabularyIndex(){
+ if(wordIndex)return wordIndex
+ const groupsByTopic=flashTopics.map((t,i)=>({t,i,words:[]}))
+ for(const w of deck){
+  const group=groupsByTopic[w.t]
+  group.words.push({w,en:norm(w.en),vi:norm(w.vi)})
+ }
+ wordIndex=groupsByTopic.map(g=>({...g,title:norm(g.t.title)}))
+ return wordIndex
 }
-const pictureCount=query?picWords.filter(w=>picIn(w.t,picFilterForCourse(c))&&picMatches(w,query)).length:0
-const pictures=pictureCount?'<button class="item" onclick="picHome(picFilterForCourse(filter),el(&quot;search&quot;).value)">'+pictureCount+' thẻ hình có IPA và âm thanh '+arrow+'</button>':''
-document.querySelector('#results').innerHTML=pictures+'<b>'+n+' từ và cụm từ</b>'+html
+function vocabularyRow(w){
+ const audio=w.photo!=null?'picListen('+w.photo+')':'speak(deck['+w.key+'].en)'
+ return `<div class="word">${starButton(w.key)}<button onclick="${audio}">▷ ${safe(w.en)}</button> ${safe(w.vi)}<p lang="en">${safe(w.example)}</p></div>`
 }
-
+function lookup(c=filter,pg=0){
+ filter=c
+ const input=el('search'),query=norm(input.value)
+ main.querySelectorAll('#search + .filters button').forEach((b,i)=>b.classList.toggle('active',i===c+1))
+ const groups=[],unique=new Set()
+ for(const {t,i,words,title} of vocabularyIndex()){
+  if(c!==-1&&t.course!==c)continue
+  const matches=!query||title.includes(query)?words:words.filter(v=>v.en.includes(query)||v.vi.includes(query))
+  if(!matches.length)continue
+  matches.forEach(v=>unique.add(v.en))
+  const rank=!query?0:matches.some(v=>v.en===query)?0:matches.some(v=>v.vi===query)?1:matches.some(v=>v.en.startsWith(query))?2:3
+  groups.push({t,i,matches,rank})
+ }
+ groups.sort((a,b)=>a.rank-b.rank)
+ const pages=Math.max(1,Math.ceil(groups.length/12))
+ pg=Math.min(pages-1,Math.max(0,pg))
+ visit('/tu-vung'+(c<0?'':'/'+slugs[c]),'Từ vựng',{query:input.value,pg})
+ const pictureCount=query?picWords.filter(w=>picIn(w.t,picFilterForCourse(c))&&picMatches(w,query)).length:0
+ const pictures=pictureCount?'<button class="item" onclick="picHome(picFilterForCourse(filter),el(&quot;search&quot;).value)">'+pictureCount+' thẻ hình có IPA và âm thanh '+arrow+'</button>':''
+ const html=groups.slice(pg*12,pg*12+12).map(({t,i,matches,rank})=>{
+  const practice=i<topics.length?modes.map((m,k)=>`<button onclick="intro(${t.first+k})">${m}</button>`).join(''):i<345?`<button onclick="picTopic(${i-45})">Xem thẻ hình</button>`:t.i!=null?`<button onclick="lab('patterns',${t.i},1)">Luyện cấu trúc</button>`:i>=645?`<button onclick="schoolPaper(${i-644},true)">Luyện 10 câu</button>`:''
+  return `<details class="panel" ${query&&rank<=1?'open':''}><summary>${safe(t.title)}<small>${names[t.course]} · ${matches.length} mục</small></summary>${t.tip?'<p>'+safe(t.tip)+'</p>':''}${matches.map(({w})=>vocabularyRow(w)).join('')}<div class="filters"><button onclick="beginCards(${i})">Ôn thẻ</button>${practice}</div></details>`
+ }).join('')
+ const nav=pages===1?'':`<div class="filters"><button ${pg===0?'disabled':''} onclick="wordPage(${pg-1})">←</button><select aria-label="Trang chủ đề" onchange="wordPage(+this.value)">${Array.from({length:pages},(_,n)=>'<option value="'+n+'" '+(pg===n?'selected':'')+'>Trang '+(n+1)+' / '+pages+'</option>').join('')}</select><button ${pg===pages-1?'disabled':''} onclick="wordPage(${pg+1})">→</button></div>`
+ el('results').innerHTML=pictures+'<b>'+unique.size.toLocaleString('vi-VN')+' từ và cụm từ</b> · '+groups.length+' chủ đề'+(query?'':`<div class="filters"><button onclick="el('search').value='Cụm mới';lookup()">Cụm mới theo chủ đề</button></div>`)+nav+(html||link('Tra từ điển Anh – Việt',"lookupBox(el('search').value)"))+nav
+}
+function wordPage(pg){
+ lookup(filter,pg)
+ el('results').scrollIntoView({block:'start'})
+}
 const paths=['/','/khoa-hoc','/tai-lieu','/tien-do','/tu-vung','/luyen-tap','/thi-thu']
 const slugs=['co-ban','toeic','ielts']
 const skills=['ngu-phap','nghe','doc-hieu'],types=['Ngữ pháp','Nghe','Đọc hiểu']
@@ -158,6 +185,8 @@ function route(){
  try{
  const path=routePath().replace(/\/+$/,'')||'/'
  const [,root,key,part,group,last]=path.split('/')
+ if(root==='thi-thpt')return schoolPaper(+key)
+ if(root==='de-cum-tu')return schoolPaper(+key,true)
  if(root==='hoc')return lab(key,part,group)
  if(root==='tu-vung-tranh')return picRoute(key,part)
  if(root==='mat-goc')return zeroRoute(key,part)
@@ -166,7 +195,7 @@ function route(){
  const c=slugs.indexOf(key),i=examSlugs.indexOf(key)
  if(root==='thi-thu'&&i>=0)return part==='ket-qua'?openExam(i,false,group,last):openExam(i,false,part,group)
  if(root==='khoa-hoc'&&c>=0)return course(c)
- if(root==='tu-vung')return vocabulary(c,history.state?.query||'')
+ if(root==='tu-vung')return vocabulary(c,history.state?.query||'',history.state?.pg||0)
  if(root==='luyen-tap')return practicePage(Math.max(0,c),types[skills.indexOf(part)]||types[0])
  if(root==='bai-hoc'&&lessons[Number(key)-1]){
   id=Number(key)-1
@@ -416,6 +445,7 @@ function focusReference(){
 }
 let usageRun
 function usageQuiz(g,ids){
+ if(g>=100&&!listeningSet.length)return recoverSkills(()=>usageQuiz(g,ids))
  const group=quizGroup(g)
  if(!group)return show(2)
  usageRun={g,queue:ids||group.cards.map(q=>q.i),pos:0,errors:[]}
@@ -793,10 +823,16 @@ function chartTask(subject,i){
  const text=[intro,overview,...body]
  if(text.join(' ').split(/\s+/).length<150)text[3]+=' '+(mode===1?detail:mode===2?extremes:snapshot(1,i+4))
  if(text.join(' ').split(/\s+/).length<150)text[2]+=' '+snapshot(2,i+2)
- const model=text.join('\n\n')
+ const model=(typeof revisedReports!=='undefined'&&revisedReports[i])||text.join('\n\n')
  return {course:2,name:title,goal:150,mode,kind:'Academic Task 1 · '+kind,task:task.replace('table',desc),table:[['Region',...years],...city.map(name=>[name,...rows.find(r=>r.name===name).v.map(v=>v+'%')])],hint:'Tổng quan so sánh '+a.name+' đầu kỳ với '+x.name+' cuối kỳ. Khoảng cách cao nhất và thấp nhất chuyển từ '+gap+' sang '+end+' điểm phần trăm. Không suy đoán nguyên nhân.',sample:model}
 }
 // IDs 0–35 and 100–147 are permanent: drafts and the mistake book depend on them.
+const listeningSet=[],readingSet=[]
+function hasSkillFiles(){
+ return typeof writingModels!=='undefined'&&typeof academicBank!=='undefined'
+}
+function initSkillFiles(){
+ if(listeningSet.length)return
 writingPrompts.forEach((t,i)=>{t.sample=writingModels[i]})
 function miniHint(sample){
  const cues=[['Could','Dùng Could để nhờ giúp đỡ một cách lịch sự.'],['Would you','Would you mở đầu lời mời hoặc câu hỏi về lựa chọn.'],['because','Because nối ý chính với lý do.'],['Please','Please làm lời yêu cầu nhẹ nhàng hơn.'],['Let’s','Let’s dùng để đề nghị cùng làm một việc.'],['I’ll','I’ll diễn tả ý định hoặc lời hứa.'],['How','How mở đầu câu hỏi về cách thức, giá hoặc trải nghiệm.'],['but','But nối hai ý tương phản.'],['before','Before giúp sắp xếp hai hành động theo thời gian.'],['after','After chỉ một mốc thời gian hoặc hành động xảy ra trước.']]
@@ -815,8 +851,40 @@ for(const [name,request,reply,who,role,directions] of businessMail){
  writingPrompts.push({name,course:1,kind:'Respond to a written request · 10 phút',task,goal:25,hint:'Bạn đại diện cho bộ phận '+role+'. Kiểm tra đủ hai yêu cầu trong thư, rồi nêu rõ bước tiếp theo cho '+first+'.',sample})
 }
 writingPrompts.push(...chartSubjects.map(chartTask))
-const listeningSet=[...extraListening,...academicBank[0]]
-const readingSet=[...extraReading,...academicBank[1]]
+listeningSet.push(...extraListening,...academicBank[0])
+readingSet.push(...extraReading,...academicBank[1])
+}
+if(hasSkillFiles())initSkillFiles()
+let skillRequest
+function recoverSkills(action){
+ const placeholder='<section id="recoverSkills" class="panel" role="status">Đang tải kho bài tập…</section>'
+ render(placeholder)
+ const node=el('recoverSkills')
+ if(!skillRequest){
+  const files=[]
+  if(typeof writingModels==='undefined')files.push('skills-bank.js')
+  if(typeof academicBank==='undefined')files.push('academic.js')
+  skillRequest=Promise.allSettled(files.map(src=>new Promise((ok,fail)=>{
+   const script=document.createElement('script')
+   script.onload=ok
+   script.onerror=fail
+   script.src=new URL(src,document.baseURI)
+   document.head.append(script)
+  }))).then(()=>{
+   if(!hasSkillFiles())throw Error('Missing skill data')
+   initSkillFiles()
+  }).finally(()=>{skillRequest=null})
+ }
+ skillRequest.then(()=>{if(node.isConnected)action()},()=>{
+  if(!node.isConnected)return
+  node.textContent='Chưa tải được kho bài. Kiểm tra kết nối rồi thử lại. '
+  const retry=document.createElement('button')
+  retry.className='primary'
+  retry.textContent='Thử lại'
+  retry.onclick=action
+  node.append(retry)
+ })
+}
 function quizGroup(g){
  if(g<100)return usageGroups[g]
  const listen=g>=1000?g<2000:g%2===0
@@ -833,6 +901,7 @@ function backToSet(c,k,id){
  skillsHome(c,k,Math.max(0,Math.floor(index/10)))
 }
 function skillsHome(c=0,k=0,pg=0){
+ if(!listeningSet.length)return recoverSkills(()=>skillsHome(c,k,pg))
  if(![0,1,2].includes(c))c=0
  if(![0,1,2].includes(k))k=0
  if(!Number.isInteger(pg)||pg<0||pg>9)pg=0
@@ -875,6 +944,7 @@ function taskVisual(t){
  return '<small>Số liệu mô phỏng · 20 phút</small>'+(t.mode?plotData(t)+'<details><summary>Bảng số liệu</summary>':'')+'<div style="overflow:auto"><table>'+t.table.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></div>'+(t.mode?'</details>':'')
 }
 function writeTask(i){
+ if(!listeningSet.length)return recoverSkills(()=>writeTask(i))
  const t=writingPrompts[i]
  if(!t)return skillsHome()
  const draft=learning.drafts?.[i]||''
