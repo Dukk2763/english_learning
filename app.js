@@ -289,7 +289,111 @@ moreover|hơn nữa|The new plan cuts costs. [Moreover/Instead/In contrast], it 
 for instance|chẳng hạn|Some animals navigate by sound. Bats, [for instance/as a result/in contrast], use echoes.|Dơi là ví dụ cụ thể của nhận định chung. Cụm chen giữa được ngăn bằng hai dấu phẩy.
 so that|để cho|I wrote the address down [so that/in order to/despite] my parents could find the house.|Sau so that là chủ ngữ và động từ. In order to cần nguyên mẫu, thường cùng chủ thể với hành động chính.
 as long as|miễn là|You can borrow my laptop [as long as/in spite of/because of] you return it tonight.|Ở đây as long as nêu điều kiện cho phép mượn, không chỉ độ dài thời gian.
-in other words|nói cách khác|The service is complimentary. [In other words/On the contrary/For this reason alone], you don't have to pay.|Câu sau diễn đạt lại cùng một thông tin bằng từ dễ hiểu hơn, không đối lập với câu trước.`.split(/\r?\n#/).map((block,g)=>{
+in other words|nói cách khác|The service is complimentary. [In other words/On the contrary/For this reason alone], you don't have to pay.|Câu sau diễn đạt lại cùng một thông tin bằng từ dễ hiểu hơn, không đối lập với câu trước.
+#Collocations · Đi lại và du lịch|Học động từ theo từng chặng, từ lúc đặt vé cho đến khi lấy hành lý.
+catch a train|đón tàu cho kịp|If we leave now, we can [catch/hold/earn] the last train home.|Catch nhấn mạnh việc lên tàu kịp giờ.
+miss a flight|lỡ chuyến bay|A flat tyre almost made us [miss/lose/drop] our flight.|Miss dùng khi đến quá trễ để lên phương tiện.
+book a room|đặt phòng|Could I [book/order/subscribe] a room with a sea view?|Book dùng cho dịch vụ cần giữ chỗ trước.
+pack a suitcase|xếp đồ vào va li|I always [pack/fold/dress] my suitcase the night before a trip.|Fold chỉ thao tác gấp quần áo trước khi xếp vào va li.
+heavy traffic|giao thông đông đúc|Allow an extra hour for [heavy/strong/deep] traffic near the stadium.|Heavy chỉ mật độ xe cao.
+take a shortcut|đi đường tắt|Let's [take/do/build] a shortcut through the park.|Take đi cùng route hoặc shortcut khi chọn đường.
+travel light|đi với ít hành lý|With three changes of train, it pays to travel [light/thin/low].|Light ở đây là trạng từ chỉ việc mang ít đồ.
+board a plane|lên máy bay|Passengers with small children can [board/approach on/mount] the plane first.|Board là ngoại động từ, theo sau trực tiếp bằng tên phương tiện.
+ask for directions|hỏi đường|We stopped at a bakery to ask [for/to/with] directions.|Ask for đi với thông tin muốn xin.
+get lost|bị lạc|It's easy to get [lost/missing/absent] in these narrow streets.|Get lost diễn tả việc mất phương hướng.
+claim your luggage|nhận lại hành lý|You can [claim/demand/declare back] your luggage at belt six.|Claim ở sân bay là lấy lại hành lý ký gửi.
+make a reservation|đặt chỗ|Do we need to [make/do/set out] a reservation for brunch?|Dùng make a reservation for kèm thời gian hoặc số khách.
+#Collocations · Sức khỏe và sinh hoạt|Để ý mạo từ và cách kết hợp động từ với triệu chứng, thói quen hoặc lời khuyên.
+have a headache|bị đau đầu|I [have/do/take] a headache. Could you turn the music down?|Have a headache mô tả triệu chứng hiện tại.
+take medicine|uống thuốc|Grandpa sets an alarm so he remembers to [take/eat/do] his medicine.|Take dùng chung cho nhiều dạng thuốc.
+make an appointment|đặt lịch hẹn|I'd like to [make/do/put] an appointment with Dr Lee.|Dùng with trước tên người gặp.
+get better|khỏe lên|I hope you [get/do/take] better soon and can join us again.|Get diễn tả chuyển biến về sức khỏe.
+fall asleep|thiếp đi|I often [fall/drop into/turn] asleep on the sofa halfway through a film.|Fall asleep chỉ thời điểm bắt đầu ngủ.
+stay awake|thức, không ngủ|I could barely [stay/stand/live] awake during the late show.|Stay đi với tính từ chỉ trạng thái được duy trì.
+skip breakfast|bỏ bữa sáng|I sometimes [skip/jump/escape] breakfast when I'm late for class.|Skip a meal nghĩa là không ăn một bữa.
+balanced diet|chế độ ăn cân bằng|Our class planned a [balanced/level/horizontal] diet on a tight budget.|Balanced nói đến sự cân đối các nhóm thực phẩm.
+break a habit|bỏ một thói quen|It took months to [break/crack/tear] the habit of biting my nails.|Break a habit là ngừng hành vi lặp lại.
+brush your teeth|đánh răng|Don't forget to [brush/comb/sweep] your teeth before bed.|Brush đi với teeth, còn comb thường đi với hair.
+do the laundry|giặt quần áo|It's your turn to [do/make/build] the laundry this weekend.|Do dùng với nhiều việc nhà như laundry và dishes.
+set the table|dọn bàn ăn|Can you [set/put/sit] the table while I drain the pasta?|Set the table là bày bát đĩa trước bữa ăn.
+#Collocations · TOEIC tài chính và bán hàng|Xác định hành động thuộc về người bán, khách hàng hay ngân hàng.
+offer a discount|đề nghị giảm giá|Do you [offer/pay/earn] a discount for bulk orders?|Người bán offer a discount, khách hàng get a discount.
+request a refund|yêu cầu hoàn tiền|Customers can [request/issue/lend] a refund through the app.|Khách yêu cầu hoàn tiền, cửa hàng mới là bên issue.
+charge a fee|thu phí|Does the bank [charge/spend/owe] a fee for overseas transfers?|Charge someone a fee for something là thu phí dịch vụ.
+make a payment|thanh toán|Use the link below to [make/do/give out] a payment online.|Make a payment là thực hiện giao dịch trả tiền.
+outstanding balance|số dư còn nợ|Please pay the [outstanding/outgoing/outspoken] balance by Friday.|Outstanding trong hóa đơn là chưa thanh toán.
+within budget|trong phạm vi ngân sách|We finished two days early and stayed [within/among/along] budget.|Within chỉ không vượt quá giới hạn.
+cut costs|cắt giảm chi phí|The hotel hopes to [cut/slice up/dismiss] costs by switching to LED bulbs.|Cut costs là giảm số tiền phải chi.
+boost sales|thúc đẩy doanh số|The shop extended its hours to [boost/claim/collect] sales.|Boost diễn tả tác động tích cực đến doanh số.
+turn a profit|bắt đầu có lãi|It took the café a year to [turn/do/spend] a profit.|Turn a profit nghĩa là doanh thu vượt chi phí.
+market share|thị phần|Our market [share/piece/slice of] rose from 12 to 15 percent.|Market share đo tỷ lệ doanh số trong toàn thị trường.
+sales target|chỉ tiêu doanh số|We're three orders short of our monthly sales [target/direction/destination].|Target là mốc định lượng cần đạt.
+track spending|theo dõi chi tiêu|I use a spreadsheet to [track/chase/hunt] spending across departments.|Track là ghi nhận và theo dõi thay đổi theo thời gian.
+#Collocations · IELTS nghiên cứu và môi trường|Dùng những cụm này khi mô tả bằng chứng, chính sách và biến đổi môi trường.
+conduct research|tiến hành nghiên cứu|The institute will [conduct/commit/operate] research into urban heat.|Research thường không đếm được, dùng into trước vấn đề.
+collect data|thu thập dữ liệu|Volunteers [collect/catch/pick out of] data on local bird populations.|Collect là thu thập trước bước phân tích.
+test a hypothesis|kiểm định giả thuyết|We designed a second experiment to [test/sit/attend] the hypothesis.|Test kiểm tra xem dữ liệu có ủng hộ giả thuyết hay không.
+sample size|cỡ mẫu|A small sample [size/height/length] limits how widely we can apply the findings.|Size ở đây là số đối tượng trong mẫu.
+peer review|bình duyệt khoa học|The paper underwent peer [review/revision/rehearsal] before publication.|Peer review là đánh giá do chuyên gia cùng lĩnh vực thực hiện.
+draw a distinction|phân biệt rõ|The authors [draw/paint/print] a distinction between access and actual use.|Draw a distinction between A and B nêu rõ sự khác nhau.
+causal relationship|quan hệ nhân quả|A correlation alone cannot establish a [causal/casual/cautious] relationship.|Causal liên quan nguyên nhân, casual là không trang trọng.
+carbon footprint|lượng phát thải carbon|Cycling to work has reduced my carbon [footprint/footstep/footnote].|Footprint biểu thị tác động môi trường của một hoạt động.
+renewable energy|năng lượng tái tạo|Wind and solar power are sources of [renewable/renewed/renovated] energy.|Renewable chỉ nguồn có thể được bổ sung tự nhiên.
+conserve water|tiết kiệm nước|The council urged residents to [conserve/consume/observe] water during the drought.|Conserve nhấn mạnh tránh lãng phí tài nguyên.
+habitat loss|mất môi trường sống|Forest clearance has led to habitat [loss/lost/lose] across the valley.|Sau habitat cần danh từ loss.
+long-term impact|tác động dài hạn|It's too soon to assess the [long-term/long-time/long-distance] impact of the ban.|Long-term bổ nghĩa cho tác động kéo dài trong tương lai.
+#Idioms · Giao tiếp hằng ngày|Đoán nghĩa qua tình huống trước khi nhìn từng từ. Các thành ngữ này hợp với hội thoại thân mật.
+a piece of cake|dễ như ăn bánh|After that steep climb, the walk home was a piece of [cake/bread/pie].|Cả cụm diễn tả một việc rất dễ, không nói về món ăn.
+under the weather|hơi mệt, không khỏe|I'll skip football tonight. I'm feeling under the [weather/rain/cloud].|Dùng sau feel khi không khỏe nhưng không muốn kể chi tiết.
+once in a blue moon|rất hiếm khi|We live on opposite coasts, so we meet once in a blue [moon/star/sky].|Cụm chỉ tần suất rất thấp, gần nghĩa very rarely.
+cost an arm and a leg|đắt cắt cổ|Those front-row tickets cost an arm and a [leg/foot/hand].|Cách nói phóng đại về giá quá cao.
+hit the sack|đi ngủ|My train leaves at six, so I'd better hit the [sack/roof/road] and get some sleep.|Hit the road là lên đường, còn ở đây người nói sắp ngủ.
+spill the beans|tiết lộ bí mật|Who spilled the [beans/peas/rice] about the surprise party?|Dùng khi ai đó tiết lộ chuyện đang được giữ kín.
+break the ice|phá tan sự ngượng ngùng|Our host told a silly story to break the [ice/glass/snow].|Một hành động giúp người lạ thoải mái bắt chuyện.
+in hot water|gặp rắc rối|Sam got into hot [water/air/tea] for borrowing the car without asking.|Get into hot water with someone là gặp rắc rối với người đó.
+out of the blue|bất ngờ, không báo trước|An old classmate called out of the [blue/green/red] after ten years.|Cuộc gọi không có dấu hiệu báo trước.
+on the fence|chưa quyết định|I'm still on the [fence/gate/wall] about moving abroad.|On the fence about diễn tả phân vân giữa các lựa chọn.
+call it a day|dừng công việc hôm nay|We've painted three rooms. Let's call it a [day/week/time] and finish tomorrow.|Dùng để đề nghị dừng sau khi đã làm đủ.
+hang in there|cố lên, đừng bỏ cuộc|Just two more laps, Jo. Hang in [there/here/then]!|Lời động viên người đang gặp khó khăn.
+#Idioms · Cảm xúc và quan hệ|Khi kể chuyện, chú ý người trải qua cảm xúc và giới từ đi sau thành ngữ.
+over the moon|vui sướng vô cùng|Dad was over the [moon/clouds/rainbow] when he heard he'd become a grandad.|Dùng be over the moon about để kể tin vui.
+butterflies in my stomach|cảm giác hồi hộp|I always get [butterflies/birds/bees] in my stomach before a piano recital.|Đổi my thành your hoặc her tùy người đang hồi hộp.
+down in the dumps|buồn bã, chán nản|Ben's been down in the [dumps/bins/boxes] since his team lost.|Cách nói thân mật về tâm trạng buồn chán.
+on cloud nine|sung sướng lâng lâng|I was on cloud [nine/seven/ten] for days after getting the scholarship.|Thành ngữ cố định dùng số chín.
+get cold feet|chùn bước vào phút cuối|I wanted to try skydiving but got cold [feet/hands/knees] at the airfield.|Người nói đã định làm nhưng đột nhiên sợ.
+lose my temper|nổi nóng|I nearly lost my [temper/mood/temperature] when he scratched my bike.|Lose one's temper là không còn kiềm chế cơn giận.
+pull my leg|trêu tôi|You won a trip to the Arctic? Are you pulling my [leg/arm/ear]?|Câu hỏi thân mật khi nghi ai đó đang nói đùa.
+see eye to eye|đồng quan điểm|My brother and I rarely see eye to [eye/face/mind] on politics.|Dùng with trước người và on trước chủ đề.
+hit it off|nhanh chóng hợp nhau|We hit it [off/out/up] at the bus stop and talked the whole way home.|Thường dùng cho hai người vừa gặp đã thấy hợp.
+lend an ear|sẵn lòng lắng nghe|If you ever need to talk, I'm happy to lend an [ear/eye/arm].|Ear gắn với việc lắng nghe tâm sự.
+clear the air|giải tỏa hiểu lầm|After a week of awkward silence, we met to clear the [air/sky/wind].|Nói chuyện thẳng thắn để giảm căng thẳng.
+bury the hatchet|làm hòa|The cousins finally buried the [hatchet/hammer/shovel] and agreed to start again.|Hình ảnh chôn vũ khí tượng trưng cho kết thúc bất hòa.
+#Idioms · TOEIC hội thoại công sở|Nhận diện cách nói trong họp nhóm. Khi viết hợp đồng, nên diễn đạt trực tiếp và chính xác.
+on the same page|hiểu thống nhất|Before we call the client, let's make sure we're on the same [page/line/book].|Nghĩa là mọi người có cùng cách hiểu về kế hoạch.
+get the ball rolling|bắt đầu triển khai|I'll get the ball [rolling/flying/swimming] by introducing our first speaker.|Người giới thiệu thực hiện bước mở đầu.
+back to square one|quay lại từ đầu|Both venues cancelled, so we're back to square [one/zero/two].|Kế hoạch thất bại khiến nhóm phải bắt đầu lại.
+learn the ropes|học cách làm việc|I shadowed a senior nurse for a week to learn the [ropes/wires/strings].|Cụm dùng khi làm quen quy trình của công việc mới.
+cut corners|làm tắt, bỏ qua bước cần thiết|We can't afford to cut [corners/edges/sides] on safety checks.|Hàm ý tiêu cực vì tiết kiệm thời gian có thể làm giảm chất lượng.
+in the loop|được cập nhật thông tin|Please keep me in the [loop/ring/chain] while I'm away.|Keep someone in the loop là tiếp tục thông báo cho người đó.
+go the extra mile|nỗ lực hơn mức mong đợi|The receptionist went the extra [mile/metre/yard] and found us a late train.|Dùng để khen dịch vụ vượt mong đợi.
+a ballpark figure|con số ước tính sơ bộ|I don't need a formal quote yet. A [ballpark/playground/stadium] figure will do.|Một ước lượng gần đúng trước báo giá chính thức.
+touch base|liên lạc ngắn để cập nhật|Let's touch [base/ground/floor] after lunch to compare our notes.|Touch base with someone thường chỉ một cuộc trao đổi ngắn.
+think outside the box|suy nghĩ sáng tạo|With no budget for ads, we had to think outside the [box/bag/desk].|Dùng khi cần giải pháp vượt khỏi cách làm quen thuộc.
+raise the bar|nâng tiêu chuẩn|The new delivery service has raised the [bar/pole/stick] for local shops.|Bar tượng trưng cho mức tiêu chuẩn phải vượt qua.
+under the table|ngầm, không khai báo|The contractor offered to pay us under the [table/chair/countertop] in cash without receipts.|Trong thanh toán, cụm này thường hàm ý che giấu giao dịch.
+#Idioms · IELTS Speaking kể chuyện|Sử dụng khi thật sự hợp ngữ cảnh ở phần nói. Trong Writing Task 2, ưu tiên cách diễn đạt trung tính trong phần giải thích.
+a blessing in disguise|trong cái rủi có cái may|Missing that bus was a blessing in [disguise/secret/hiding]. I met my future wife at the stop.|Sự việc tưởng xấu lại có kết quả tốt, có thể viết an unexpected benefit.
+the last straw|giọt nước tràn ly|The fourth rent increase was the last [straw/stick/branch]. We moved out.|Sự việc cuối cùng khiến người ta hết chịu nổi sau nhiều lần trước.
+a double-edged sword|con dao hai lưỡi|Working from home is a double-edged [sword/axe/arrow]. I save time but miss my team.|Mô tả một việc có cả lợi lẫn hại, có thể viết has both benefits and drawbacks.
+the tip of the iceberg|phần nổi của tảng băng|Those three complaints were just the tip of the [iceberg/glacier/snowball]. Hundreds more followed.|Phần nhìn thấy nhỏ hơn nhiều so với vấn đề thật.
+a drop in the ocean|muối bỏ bể|Our donation was a drop in the [ocean/river/pond] compared with the cost of rebuilding.|Cách nói Anh–Anh chỉ lượng quá nhỏ so với nhu cầu.
+a steep learning curve|giai đoạn phải học nhanh nhiều điều|My first month as a chef was a steep learning [curve/turn/bend].|Cụm thường diễn tả khó khăn khi học nhiều kỹ năng trong thời gian ngắn.
+the best of both worlds|lợi ích của cả hai phía|Living near the city but beside a forest gives me the best of both [worlds/lands/places].|Người nói hưởng đồng thời hai lợi thế vốn khó kết hợp.
+a far cry from|khác xa|This quiet village is a far [cry/call/shout] from the busy port I grew up in.|Theo sau from là đối tượng so sánh, tương đương very different from.
+by trial and error|bằng cách thử và sửa sai|I taught myself to bake bread by trial and [error/fault/blame].|Học qua các lần thử, nhận ra sai và điều chỉnh.
+broaden my horizons|mở rộng tầm nhìn|Studying abroad broadened my [horizons/skylines/borders] and changed how I saw my hometown.|Horizons dùng số nhiều để nói về kiến thức và trải nghiệm.
+in the long run|về lâu dài|Insulation costs money now but saves energy in the long [run/walk/race].|Nêu kết quả sau thời gian dài, tương đương over time.
+take for granted|coi là điều hiển nhiên|I took clean water for [granted/given/allowed] until our taps ran dry.|Đặt tân ngữ giữa take và for granted khi nói điều mình chưa trân trọng.`.split(/\r?\n#/).map((block,g)=>{
  const [head,...rows]=block.split(/\r?\n/)
  const [name,intro]=head.split('|')
  const cards=rows.map((line,i)=>{
@@ -297,7 +401,7 @@ in other words|nói cách khác|The service is complimentary. [In other words/On
   const choices=sentence.match(/\[(.+?)\]/)[1],o=choices.split('/')
   return {title,form,example:sentence.replace('['+choices+']',o[0]),note,p:sentence.replace('['+choices+']','___'),a:o[0],o,g,i}
  })
- return {name,intro,cards,course:g===1?1:g===2?2:0,skill:g===4||g===6?'Ngữ pháp':'Từ vựng'}
+ return {name,intro,cards,course:[1,9,13].includes(g)?1:[2,10,14].includes(g)?2:0,skill:g===4||g===6?'Ngữ pháp':'Từ vựng'}
 })
 function usageArticle(title,form,use,example,note,id){
  return `<article id="ref-${id}"><h4>${safe(title)}</h4><b>${safe(form)}</b>${use?'<p>'+safe(use)+'</p>':''}
@@ -312,14 +416,14 @@ function focusReference(){
 }
 let usageRun
 function usageQuiz(g,ids){
- const group=usageGroups[g]
+ const group=quizGroup(g)
  if(!group)return show(2)
  usageRun={g,queue:ids||group.cards.map(q=>q.i),pos:0,errors:[]}
- panelPage('/ly-thuyet/'+g,group.name,link('← Xem lý thuyết',`returnReference(${g})`)+'<section class="panel" id="usageQuiz">'+usageQuestion()+'</section>')
+ panelPage('/ly-thuyet/'+g,group.name,(group.text?passageIntro(g,group):link('← Xem lý thuyết',`returnReference(${g})`))+'<section class="panel" id="usageQuiz">'+usageQuestion()+'</section>')
 }
 function usageQuestion(){
  const {g,queue,pos,errors}=usageRun
- const q=usageGroups[g].cards[queue[pos]]
+ const q=quizGroup(g).cards[queue[pos]]
  const task=taskPlus(q.a,q.example+' — '+q.note,q.o)
  currentPlus.errorKey='usage:'+g+':'+q.i
  currentPlus.log=ok=>{
@@ -334,10 +438,12 @@ function nextUsage(){
  stopPlayback()
  if(++r.pos<r.queue.length)root.innerHTML=usageQuestion()
  else root.innerHTML=heading('Đúng '+(r.queue.length-r.errors.length)+'/'+r.queue.length)+resultMarks(r.queue,r.errors)+
- (r.errors.length?btn('Làm lại câu sai','usageQuiz(usageRun.g,usageRun.errors)'):'')+link('Về tài liệu','returnReference(usageRun.g)')
- root.scrollIntoView({block:'start'})
+ (r.errors.length?btn('Làm lại câu sai','usageQuiz(usageRun.g,usageRun.errors)'):'')+link(r.g>=100?'Danh sách bài':'Về tài liệu','returnReference(usageRun.g)')
+ const target=r.g>=100&&r.pos<r.queue.length?el('passageText'):root
+ target.scrollIntoView({block:'start'})
 }
 function returnReference(g){
+ if(g>=100)return skillsHome(quizGroup(g).course)
  show(2)
  const group=el('usageGroup'+g)
  group.open=true
@@ -391,7 +497,7 @@ possible · likely · probable|có thể, có khả năng cao|Possible chỉ kh�
   <div class="refList">${group.cards.map(q=>usageArticle(q.title,q.form,'',q.example,q.note,'usage-'+g+'-'+q.i)).join('')}</div></details>`)
  }
  return `<section class="panel" id="reference"><h3>Tra cứu lý thuyết</h3>
- <input id="refQuery" type="search" aria-label="Tìm lý thuyết" placeholder="Tìm thì, collocation, cụm từ…" oninput="filterReference(this.value)">
+ <input id="refQuery" type="search" aria-label="Tìm lý thuyết" placeholder="Tìm thì, collocation, idiom…" oninput="filterReference(this.value)">
  <small role="status" id="referenceCount"></small>
  <p id="refLegend"><small>S = chủ ngữ · V = nguyên mẫu · V2 = quá khứ · V3 = quá khứ phân từ</small></p>
  <div class="refList">${sections.join('')}</div>
@@ -419,7 +525,7 @@ function filterReference(value){
   group.open=!!key&&!group.hidden
  }
  el('refLegend').hidden=!!key
- el('referenceCount').textContent=total?(total+' mục'+(key?' phù hợp':' · 84 câu tự kiểm tra')):'Không tìm thấy. Thử từ khóa ngắn hơn hoặc bỏ dấu.'
+ el('referenceCount').textContent=total?(total+' mục'+(key?' phù hợp':' · 180 câu tự kiểm tra')):'Không tìm thấy. Thử từ khóa ngắn hơn hoặc bỏ dấu.'
  if(online)history.replaceState({...history.state,reference:value},'')
 }
 
@@ -429,4 +535,188 @@ function resultMarks(items,missed,offset=0){
   const wrong=errors.has(item)
   return `<span class="${wrong?'bad':'good'}" aria-label="Câu ${i+1+offset} ${wrong?'sai':'đúng'}">${i+1+offset} ${wrong?'✗':'✓'}</span>`
  }).join('')+'</div>'
+}
+
+const shortTexts=`The missing scarf|Mia, it's Dad. I checked the car for your red scarf. It wasn't there, but Grandma just called. She found it under her kitchen table. I'll pick it up after work. Wear the grey one to school today.
+Who found the scarf?|Grandma/Dad/Mia|Grandma gọi báo đã tìm thấy khăn.
+Where was it?|Under a table/In the car/At school|Chiếc xe chỉ là nơi bố đã tìm.
+Which scarf should Mia wear today?|The grey one/The red one/Neither|Bố chỉ lấy khăn đỏ sau giờ làm.
+#Lunch by the lake|I made cheese sandwiches for our picnic, but I forgot the drinks. Can you bring some water? There's a new café by the lake, but it's closed on Mondays. Let's meet at the blue gate at noon.
+What is already prepared?|Sandwiches/Water/Coffee|Người nói đã làm bánh kẹp phô mai.
+When is the café closed?|On Mondays/Every afternoon/On Sundays|Closed on Mondays cho biết ngày nghỉ.
+Where will they meet?|At a gate/Inside the café/At a bus stop|Họ hẹn ở cổng màu xanh lúc trưa.
+#A change of rooms|Hi everyone, our dance class is usually upstairs in room twelve. The floor is wet, so today we'll use the hall next to the library. Bring your trainers. You can leave your bags in the library until six.
+Why is the class moving?|The floor is wet/The room is small/The library is busy|So nối nguyên nhân sàn ướt với việc đổi phòng.
+Where is today's class?|In the hall/In room twelve/In the library|Room twelve là phòng thường dùng.
+What can students leave in the library?|Bags/Books/Water bottles|Thông báo chỉ cho phép gửi túi đến sáu giờ.
+#The last bus|The concert ends at nine fifteen. Our last bus leaves at nine twenty, and the stop is a ten-minute walk away. My sister finishes work at ten, so she can drive us home if we wait at the pizza shop.
+How long is the walk to the stop?|Ten minutes/Five minutes/Fifteen minutes|Năm phút là khoảng cách giữa hai mốc giờ.
+Why is the bus a problem?|There is too little time/It costs too much/It does not run tonight|Đi bộ mất mười phút nhưng chỉ còn năm phút.
+Who can give them a lift?|A sister/A bus driver/A shop owner|Drive us home nghĩa là chở về nhà.
+#A small favour|I'm away until Thursday evening. Please feed Pepper every morning. Her food is in the cupboard above the sink. Don't worry about the plants. I watered them yesterday. The spare key is with Mr Green downstairs.
+What needs daily attention?|A pet/The plants/The sink|Feed và her food cho thấy Pepper là vật nuôi.
+Where is the food?|Above the sink/Under the sink/Downstairs|Above nghĩa là phía trên.
+How can the visitor get in?|Ask Mr Green/Use an open window/Wait until Thursday|Ông Green giữ chìa khóa dự phòng.
+#The market stall|My aunt sells flowers at the Saturday market. I help her carry boxes before breakfast. Last week it rained, so we sold only ten bunches. Today the sun is out and we've already sold thirty. We have five left.
+What does the speaker help with?|Moving boxes/Growing flowers/Cooking breakfast|Carry là mang hoặc bê đồ.
+How was the weather last week?|Rainy/Sunny/Snowy|Last week it rained mô tả tuần trước.
+How many bunches were available today at first?|35/30/40|Cộng 30 bó đã bán với 5 bó còn lại.
+#A library card|You can borrow four books with your new card. Please return them in two weeks. Films are different. You can take one film home for three days. If we're closed, use the box beside the main door.
+How many books can a member borrow?|Four/One/Three|Giới hạn một áp dụng cho phim.
+When is a film due back?|In three days/In two weeks/Tomorrow|Phim có thời hạn riêng là ba ngày.
+What should members do after hours?|Use the return box/Call a librarian/Keep all items|Thùng trả đồ nằm cạnh cửa chính.
+#A birthday surprise|Leo thinks we're going bowling on Friday. Actually, we've booked a cooking lesson for him. He loves making soup but has never baked bread. The teacher will bring all the ingredients. We just need our aprons.
+What does Leo expect to do?|Go bowling/Make bread/Buy soup|Leo thinks giới thiệu điều Leo tưởng.
+What is new to Leo?|Baking bread/Making soup/Going bowling|Has never baked nghĩa là chưa từng nướng.
+What should the group bring?|Aprons/Flour/Bowling shoes|Giáo viên lo nguyên liệu, người học mang tạp dề.
+#Visitor access|The east entrance will be closed for repairs from Monday through Wednesday. Employees may use the loading entrance with their badges. Visitors must report to the temporary desk in the west lobby, where a host will collect them. Deliveries will continue as scheduled.
+Who may use the loading entrance?|Employees with badges/All visitors/Meeting hosts only|Quyền vào cửa giao hàng gắn với thẻ nhân viên.
+Where must guests check in?|West lobby/East entrance/Loading bay|Report to là đến trình diện tại bàn tiếp đón.
+What is unaffected?|Delivery times/Visitor check-in/Staff access routes|As scheduled nghĩa là giữ nguyên lịch.
+#A delayed shipment|We have dispatched the six desks on your order. Two matching cabinets are still at the factory because the handles failed inspection. We can send them separately on Tuesday at no extra cost, or credit your account if you prefer to cancel the cabinets.
+What has already shipped?|Desks/Cabinets/Replacement handles|Dispatched nghĩa là đã gửi đi.
+Why were some items held back?|A quality issue/A payment dispute/A lack of drivers|Tay nắm không đạt kiểm tra chất lượng.
+What can the client avoid paying for?|Separate shipping/The six desks/An account upgrade|At no extra cost áp dụng cho chuyến gửi riêng.
+#Conference catering|Our original estimate covered sixty lunches. Registration has now reached seventy-two, including eight vegetarian guests. The caterer can accommodate the increase if we confirm by noon tomorrow. Please check the dietary notes before sending the final count.
+How many extra lunches are needed?|12/8/20|72 trừ 60 bằng 12, tám suất chay đã nằm trong tổng số.
+What is due by noon tomorrow?|Final confirmation/Full payment/Guest registration|Confirm by noon là xác nhận chậm nhất vào buổi trưa.
+What should be reviewed first?|Dietary requirements/Room capacity/Speaker biographies|Dietary notes ghi yêu cầu ăn uống.
+#Shift exchange|Nora has agreed to cover my Friday evening shift so I can attend a graduation ceremony. In return, I'll work her Sunday morning shift. Could you update the roster before payroll downloads it on Thursday? Both of us have signed the exchange form.
+Why does the writer need cover?|A ceremony/A payroll meeting/A training session|Attend a graduation ceremony là dự lễ tốt nghiệp.
+When will the writer work instead?|Sunday morning/Friday evening/Thursday morning|In return giới thiệu ca làm đổi lại.
+What must the recipient do?|Revise the schedule/Sign for Nora/Download payroll|Roster là bảng phân ca cần cập nhật.
+#Software training|Attendance at the new billing workshop is mandatory for cashiers. Supervisors who completed the pilot may skip the first hour but must join the troubleshooting session. A recording will be posted for reference, although watching it does not count as attendance.
+Who must attend the full workshop?|Cashiers/Pilot supervisors/Customers|Mandatory nghĩa là bắt buộc, ngoại lệ chỉ dành cho giám sát viên.
+Which session is required even after the pilot?|Troubleshooting/Introductions/Registration|Must join cho biết phần xử lý sự cố bắt buộc.
+Why is the recording provided?|For review/To replace attendance/For advertising|For reference là để tham khảo lại.
+#Hotel renovation|During the renovation, breakfast will be served on the terrace rather than in the dining room. Guests leaving before seven can request a packed breakfast at reception the night before. The fitness centre remains open, but access is via the garden stairs.
+Where is regular breakfast served?|On the terrace/In the garden/In the dining room|Rather than loại trừ phòng ăn cũ.
+When should early travellers place their requests?|The previous evening/At seven/After checkout|The night before là tối hôm trước.
+What has changed at the fitness centre?|The access route/The opening hours/The equipment|Via the garden stairs chỉ lối đi mới.
+#A revised quotation|Your quotation includes installation, but our facilities team can handle that internally. Please remove this line and add an optional maintenance plan priced separately. We need the revised figures by Friday to prepare for Monday's budget meeting.
+Which service is unnecessary?|Installation/Maintenance advice/Equipment supply|Handle internally nghĩa là đội nội bộ tự làm.
+How should maintenance appear?|As a separate option/Included for free/As a compulsory fee|Optional và priced separately chỉ phương án tách giá.
+When is the revised quote due?|Friday/Monday/After the meeting|Friday là hạn báo giá, Monday là ngày họp.
+#Returns counter|For a full refund, bring the original receipt within thirty days. Without a receipt, we can offer store credit at the current selling price. This policy excludes personalised items unless they are faulty. Online purchases can also be returned at this counter.
+What is needed for a full refund?|An original receipt/A membership card/Store credit|Hóa đơn gốc là điều kiện kèm thời hạn 30 ngày.
+What determines the credit without proof of purchase?|Today's selling price/The original price/The delivery fee|Current chỉ mức giá đang áp dụng.
+When can a personalised item be returned?|When defective/Whenever unused/Only if ordered online|Unless faulty tạo ngoại lệ khi hàng bị lỗi.
+#The cooling effect of trees|Researchers compared two streets with similar traffic levels. At noon the tree-lined street had cooler pavements, but the difference in air temperature was modest. Residents still reported greater comfort there. The team suspects that reduced exposure to direct sunlight mattered more to pedestrians than the small change in air temperature.
+What was similar across the sites?|Traffic volume/Tree cover/Pavement temperature|Similar traffic levels là yếu tố hai nơi có chung.
+Which difference was described as modest?|Air temperature/Street length/Traffic noise|Modest ở đây nghĩa là nhỏ.
+What might explain greater comfort?|Shade from trees/Less traffic/Wider pavements|Reduced exposure to direct sunlight tương ứng với bóng râm.
+#Recording birdsong|An automated recorder detects more bird calls than a human observer can note in a short visit. Yet a single bird may call hundreds of times. To avoid confusing activity with population size, ecologists now compare recordings with visual counts made at the same sites.
+What is the recorder good at?|Detecting calls/Identifying every individual/Measuring body size|Thiết bị thu nhiều tiếng kêu hơn trong cùng khoảng thời gian.
+Why can recordings mislead?|One bird may call repeatedly/Birds always avoid people/The sites are too distant|Nhiều tiếng kêu chưa chắc có nhiều cá thể.
+How do researchers check their interpretation?|By counting visible birds/By shortening every visit/By moving the microphones|Visual counts là phép kiểm chứng độc lập.
+#A museum experiment|For a month, a museum removed dates from the labels in one gallery. Visitors spent longer discussing the paintings, yet several said they missed the historical context. The curator plans to put dates behind small sliding panels, allowing viewers to look first and check the chronology later.
+What changed initially?|Information on labels/The paintings on display/The admission charge|Chỉ thông tin năm tháng bị bỏ.
+Which result suggests more engagement?|Longer discussions/More ticket sales/Shorter queues|Thảo luận lâu hơn cho thấy sự tham gia tích cực.
+What is the purpose of sliding panels?|To offer a choice/To hide damaged paintings/To reduce staffing|Khách tự chọn thời điểm xem thông tin lịch sử.
+#Repair versus replacement|A survey found that many households replaced kettles even when spare parts were inexpensive. Interviews revealed that locating a compatible part often took longer than buying a new appliance. A proposed labelling system would print a standard part code beside the serial number.
+Why was the survey result surprising?|Parts were affordable/Kettles were rare/Repairs were compulsory|Giá phụ tùng thấp nhưng nhiều người vẫn mua mới.
+What barrier did interviews identify?|Time spent finding a match/Lack of electricity/High delivery charges|Compatible là tương thích với thiết bị.
+What would the proposed code simplify?|Identifying parts/Comparing energy use/Booking interviews|Mã chuẩn giúp tìm đúng phụ tùng.
+#Night buses|When the city introduced a night bus, officials expected most passengers to be tourists. In fact, hospital and warehouse staff accounted for the majority. Passenger numbers rose again after the timetable was adjusted to match shift changes, even though fares remained unchanged.
+Who dominated actual use?|Shift workers/Tourists/Transport officials|Nhân viên bệnh viện và kho hàng là nhóm chính.
+What was adjusted?|Departure times/Ticket prices/Vehicle capacity|Timetable là lịch chạy xe.
+Which explanation lacks support?|Cheaper tickets attracted riders/Workers used the route/Demand rose after rescheduling|Fares remained unchanged loại trừ giả thuyết giảm giá.
+#A seed archive|Seeds in a regional archive are periodically tested for germination. A low rate triggers a new growing cycle, during which plants produce fresh seeds for storage. This is especially important for varieties no longer grown commercially, since farmers may have no alternative source.
+What is measured?|The ability to sprout/Market prices/Seed colour|Germination là sự nảy mầm.
+What follows a poor result?|Growing new plants/Discarding the variety/Selling the seeds|A low rate triggers a new growing cycle cho biết biện pháp xử lý.
+Why are old varieties vulnerable?|Other supplies may be unavailable/They grow too quickly/They are always expensive|Không còn canh tác thương mại nên có thể thiếu nguồn thay thế.
+#Digital note-taking|Students who typed lecture notes captured more words than those writing by hand. On questions requiring explanation, however, the advantage disappeared. When both groups were asked to summarise each section in their own words, their scores improved by a similar amount.
+Which advantage did typing provide?|More words recorded/Better explanations/Fewer interruptions|Captured more words chỉ số lượng ghi lại.
+What did the second task demand?|Paraphrasing/Exact copying/Faster typing|In their own words nghĩa là diễn đạt lại.
+Which conclusion is best supported?|Summarising helped both groups/Handwriting always wins/Typing prevents learning|Cả hai nhóm cải thiện tương tự, không thể khẳng định một cách luôn tốt hơn.
+#A coastal footpath|A council moved a popular footpath inland to protect nesting birds. Although the new route added eight minutes to the walk, most visitors accepted it once signs explained the reason. A few still used the old path, prompting volunteers to guide walkers during the breeding season.
+Why was the path moved?|To protect nests/To shorten the walk/To create parking|Mục tiêu là bảo vệ chim làm tổ.
+What encouraged visitors to accept the change?|Explanatory signs/Free transport/Shorter distances|Biển báo giải thích lý do thay đổi.
+Why were volunteers needed?|Some people ignored the diversion/All signs were removed/Birds moved inland|Một số người vẫn theo lối cũ nên cần hướng dẫn.`.split(/\r?\n#/).map((block,n)=>{
+ const [header,...lines]=block.split(/\r?\n/)
+ const [name,text]=header.split('|')
+ const cards=lines.map((line,i)=>{
+  const [p,choices,note]=line.split('|'),o=choices.split('/')
+  return {p,o,a:o[0],i,note,example:o[0]}
+ })
+ return {name,text,cards,course:Math.floor(n/8)}
+})
+const writingPrompts=`My morning|Describe a normal school or work morning. What changes at weekends?|Dùng hiện tại đơn, thêm first, then và một câu so sánh.
+A favourite meal|Describe a meal you love. Who makes it and when do you eat it?|Nêu món, hương vị và một kỷ niệm cụ thể.
+My neighbourhood|Tell a new neighbour about two useful places and how to get there.|Dùng next to, opposite và câu chỉ đường.
+An invitation|Invite a friend to a picnic. Give the date, meeting point and one thing to bring.|Mở bằng Would you like to, kết bằng lời nhờ phản hồi.
+A lost item|Write a notice about something you lost yesterday and how to contact you.|Tả màu, nơi thấy lần cuối và cách liên hệ giả định.
+An apology|You missed a friend's birthday. Explain why and suggest another time to meet.|Xin lỗi, kể lý do ở quá khứ và hẹn lại.
+A person I admire|Describe someone who helped you learn a skill. Give one example.|Giới thiệu người đó, kể hành động cụ thể và kết quả.
+A day without a phone|Imagine spending a day without a phone. What would you do instead?|Chia theo buổi, thử dùng I would để nói dự định giả định.
+A weekend story|Write about a weekend that did not go as planned. How did it end?|Kể kế hoạch, biến cố và kết thúc bằng quá khứ đơn.
+A better classroom|Suggest two changes to your classroom and explain who would benefit.|Mỗi ý có một lý do với because.
+A new hobby|Recommend a hobby to a friend who has little free time.|Nêu dụng cụ, thời lượng và cách bắt đầu.
+My goal|Write about a goal for the next month and how you will measure progress.|Nêu mục tiêu có con số và lịch kiểm tra.
+#Delivery complaint|A buyer received a cracked lamp. Reply with two remedies and ask for one detail.|Xin lỗi, đề xuất hoàn tiền hoặc thay hàng, xin mã đơn.
+Meeting conflict|A client wants a Tuesday call. Decline politely, suggest two times and ask about their time zone.|Nêu lý do ngắn, ghi rõ múi giờ của bạn.
+Supplier enquiry|Ask a printer about prices for 200 brochures, paper choices and delivery dates.|Tách yêu cầu báo giá, mẫu giấy và hạn giao.
+Training request|Ask your manager to fund a course. Explain two benefits and how you will cover your shift.|Gắn lợi ích với công việc và nêu phương án bàn giao.
+Office move|Tell colleagues about a change of office. Include the move date, packing instructions and a contact.|Dùng tiêu đề rõ, sắp việc theo hạn.
+Hotel reply|A guest requests early check-in. Explain availability and offer two alternatives if the room is not ready.|Phân biệt điều có thể đảm bảo và điều phụ thuộc phòng trống.
+Interview follow-up|Thank the interviewer, mention a topic you discussed and ask about the next step.|Nhắc một chi tiết cho thấy bạn đã lắng nghe.
+Invoice correction|Explain a duplicate charge, specify the correct amount and request a revised invoice.|Đưa số liệu nhất quán và hạn cần hóa đơn mới.
+Remote work|Should companies let employees decide where to work? Support your opinion with reasons and examples.|Cân nhắc năng suất cá nhân và phối hợp nhóm.
+Recruitment|Is experience more valuable than formal qualifications when hiring a manager?|So sánh hai ứng viên giả định và bảo vệ tiêu chí lựa chọn.
+Staff rewards|Which motivates employees more, extra pay or additional time off? Give reasons and examples.|Đặt hai chính sách trong cùng một môi trường làm việc.
+Customer loyalty|Should shops invest more in customer service than in advertising? Give reasons and examples.|Đối chiếu giữ khách cũ với thu hút khách mới.
+#Public transport|Some cities want to make public transport free. To what extent do you agree or disagree?|Phân biệt chi phí vé và chất lượng dịch vụ, nêu cách tài trợ.
+Homework|Some people support daily homework while others prefer longer school days with no homework. Discuss both views and give your opinion.|Dành chỗ cho cả hai quan điểm và nêu lập trường nhất quán.
+Food waste|Households throw away large quantities of food. What causes this and what measures could reduce it?|Ghép từng nguyên nhân với giải pháp đúng đối tượng.
+Digital museums|Many museums now offer virtual visits. Do the advantages outweigh the disadvantages?|So sánh khả năng tiếp cận và trải nghiệm hiện vật thật.
+Rural migration|Why do young adults move to large cities? How does this affect the communities they leave behind?|Câu thứ hai tập trung vào nơi đi, không phải nơi đến.
+Animal habitats|Some argue that protecting habitats deserves more funding than breeding endangered animals in captivity. To what extent do you agree?|Xác định tiêu chí phân bổ và xét ngoại lệ loài nguy cấp.
+News habits|More people get news from short videos. Is this a positive or negative development?|Cân nhắc tốc độ tiếp cận và nguy cơ mất ngữ cảnh.
+Lifelong learning|Should employers or individuals pay for retraining when technology changes jobs? Discuss both views and give your opinion.|Phân tích lợi ích cho doanh nghiệp và khả năng chuyển việc.
+Tourism|Popular destinations are becoming overcrowded. What problems arise and how can local authorities respond?|Nêu vấn đề cụ thể và đánh giá tính khả thi của từng biện pháp.
+Housing|Some people prefer high-rise housing while others favour low-rise neighbourhoods. Discuss both views and give your opinion.|So sánh nhu cầu đất và chất lượng sống trên cùng tiêu chí.
+Language learning|Why are some minority languages disappearing? Should governments intervene?|Tách nguyên nhân khỏi lập luận về vai trò của nhà nước.
+Science funding|Public research money should be spent only on projects with immediate practical benefits. To what extent do you agree?|Chú ý từ only và đưa ví dụ về lợi ích dài hạn của nghiên cứu cơ bản.`.split(/\r?\n#/).flatMap((block,course)=>block.split(/\r?\n/).map((line,n)=>{
+ const [name,task,hint]=line.split('|')
+ const goal=course===2?250:course===1?n>=8?300:80:n<6?50:100
+ return {name,task,hint,course,goal}
+}))
+// Reserve 100 and above for passages, with separate mistake keys per mode.
+function quizGroup(g){
+ if(g<100)return usageGroups[g]
+ const t=shortTexts[Math.floor((g-100)/2)]
+ if(t)return {...t,skill:g%2?'Đọc hiểu':'Nghe',listen:g%2===0}
+}
+function skillsHome(c=0){
+ if(![0,1,2].includes(c))c=0
+ const filters=names.map((n,i)=>`<button class="${i===c?'active':''}" onclick="skillsHome(${i})">${n}</button>`).join('')
+ const texts=shortTexts.map(({name,course},i)=>course!==c?'':`<section class="panel"><b>${safe(name)}</b><div class="filters"><button onclick="usageQuiz(${100+2*i})">Nghe</button><button onclick="usageQuiz(${101+2*i})">Đọc hiểu</button></div></section>`).join('')
+ const prompts=writingPrompts.map(({name,course,goal},i)=>course!==c?'':`<button class="item" onclick="writeTask(${i})"><span>${safe(name)}<small>${goal>=250?'Bài luận':c===1?'Email':'Bài viết ngắn'} · ${goal} từ ${learning.drafts?.[i]?'· Có bản nháp':''}</small></span>${arrow}</button>`).join('')
+ panelPage('/ky-nang/'+c,'Nghe, đọc và viết','<div class="filters">'+filters+'</div>'+link('Đến đề viết ↓',"el('essayList').scrollIntoView()")+'<h3>8 bài nghe và đọc</h3><p>Mỗi bài có 3 câu hỏi chung cho hai chế độ. Bài nghe dùng giọng đọc trên thiết bị.</p>'+texts+'<h3 id="essayList">12 đề viết</h3>'+prompts)
+}
+function passageIntro(g,t){
+ const controls=t.listen?`<div class="filters"><button onclick="loopSpeak(quizGroup(${g}).text)">▷ Nghe</button><button onclick="loopSpeak(quizGroup(${g}).text,0.8)">Nghe chậm</button><button onclick="stopPlayback()">Dừng</button></div><details><summary>Xem lời bài nghe</summary><p lang="en">${safe(t.text)}</p></details>`:`<article lang="en">${safe(t.text)}</article>`
+ return link('← Danh sách bài','skillsHome('+t.course+')')+'<section id="passageText" class="panel">'+controls+'</section>'
+}
+function writeTask(i){
+ const t=writingPrompts[i]
+ if(!t)return skillsHome()
+ const draft=learning.drafts?.[i]||''
+ const guide=t.goal>=250?'Nêu quan điểm hoặc trả lời câu hỏi ở mở bài. Mỗi đoạn thân bài phát triển một ý bằng lý do và ví dụ. Kết bài tổng hợp lập luận.':t.course===1?'Chào người nhận, nêu mục đích, trả lời từng yêu cầu rồi kết thư lịch sự.':'Bắt đầu bằng câu chủ đề. Thêm chi tiết cụ thể và kết bằng cảm nhận của bạn.'
+ panelPage('/viet-bai/'+i,t.name,link('← Danh sách đề','skillsHome('+t.course+')')+`
+ <section class="panel"><small>${names[t.course]} · Mục tiêu ${t.goal} từ</small><h3 lang="en">${safe(t.task)}</h3>
+ <details><summary>Gợi ý lập dàn ý</summary><p>${t.hint}</p><p>${guide}</p></details>
+ <textarea id="essayText" lang="en" rows="12" aria-label="Bài viết tiếng Anh" placeholder="Write your answer here…" oninput="saveEssay(${i},this.value)">${safe(draft)}</textarea>
+ <small id="draftState">${wordCount(draft)} / ${t.goal} từ · Tự lưu trên thiết bị</small>
+ <details><summary>Tự kiểm tra bài viết</summary>${['Đã trả lời đủ các ý của đề','Mỗi ý có ví dụ hoặc chi tiết cụ thể','Đã kiểm tra thì và sự hòa hợp chủ ngữ, động từ','Đã rà chính tả, viết hoa và dấu câu'].map(v=>'<label class="choice"><input type="checkbox"> '+v+'</label>').join('')}</details></section>`)
+}
+function saveEssay(i,value){
+ const count=wordCount(value)+' / '+writingPrompts[i].goal+' từ · '
+ learning.drafts??={}
+ if(value)learning.drafts[i]=value
+ else delete learning.drafts[i]
+ try{
+  localStorage.lingoPractice1=JSON.stringify(learning)
+  el('draftState').textContent=count+'Đã lưu trên thiết bị'
+ }catch{el('draftState').textContent=count+'Không lưu được. Hãy sao chép bài trước khi rời trang.'}
 }

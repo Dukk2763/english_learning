@@ -11,6 +11,7 @@ files += [name + '.js' for name in (
     'data art library bank ai exam learner basics picture-art picture-extra pictures app '
     'lexicon extra-forms practice-plus workshop patterns plus sw'
 ).split()]
+shutil.copytree('dictionary', site/'dictionary', dirs_exist_ok=True)
 for file in files:
     shutil.copyfile(file, site / file)
 for url in json.loads(Path('offline-list.json').read_text('utf8')):

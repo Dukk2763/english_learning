@@ -126,7 +126,7 @@ function describeError(key){
  const listen='Nghe',read='Đọc hiểu',grammar='Ngữ pháp',words='Từ vựng',write='Viết',sound='Phát âm'
  switch(parts[0]){
  case 'usage':{
-  const group=usageGroups[i]
+  const group=quizGroup(i)
   return info(group.course,group.skill,group.name,group.cards[m].p)
  }
  case 'exam':{
@@ -298,6 +298,8 @@ function compareClip(i,reveal=false){
 }
 function studyRoute(key,part){
  const c=Math.max(0,slugs.indexOf(part))
+ if(key==='ky-nang')return skillsHome(Number(part))
+ if(key==='viet-bai')return writeTask(Number(part))
  if(key==='ly-thuyet')return usageQuiz(Number(part))
  if(key==='dau-vao')return placement()
  if(key==='cau-sai'){

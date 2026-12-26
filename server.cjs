@@ -2,8 +2,8 @@ const http = require('node:http')
 const fs = require('node:fs')
 const path = require('node:path')
 const grading=require('./grading.cjs')
-const types = {json:'application/json',webmanifest:'application/manifest+json',png:'image/png',svg:'image/svg+xml',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',jpg:'image/jpeg',mp3:'audio/mpeg'}
-const publicFile = /^\/(?:patterns\.js|workshop\.js|extra-forms\.js|offline-list\.json|plus\.js|practice-plus\.js|lexicon\.js|sw\.js|icon-(?:192|512)\.png|icon\.svg|app\.webmanifest|pictures\.js|picture-art\.js|picture-extra\.js|basics\.js|ai\.js|learner\.js|app\.js|art\.js|bank\.js|data\.js|library\.js|exam\.(?:js|css)|audio\/[\w-]+\.mp3|photos\/\d+\.jpg)$/
+const types = {txt:'text/plain; charset=utf-8',json:'application/json',webmanifest:'application/manifest+json',png:'image/png',svg:'image/svg+xml',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',jpg:'image/jpeg',mp3:'audio/mpeg'}
+const publicFile = /^\/(?:dictionary\/(?:[a-z]\.json|other\.json|ATTRIBUTION\.txt)|patterns\.js|workshop\.js|extra-forms\.js|offline-list\.json|plus\.js|practice-plus\.js|lexicon\.js|sw\.js|icon-(?:192|512)\.png|icon\.svg|app\.webmanifest|pictures\.js|picture-art\.js|picture-extra\.js|basics\.js|ai\.js|learner\.js|app\.js|art\.js|bank\.js|data\.js|library\.js|exam\.(?:js|css)|audio\/[\w-]+\.mp3|photos\/\d+\.jpg)$/
 http.createServer((req,res)=>{
  const url=req.url.split('?')[0]
  res.setHeader('Cache-Control','no-cache')

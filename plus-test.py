@@ -33,7 +33,7 @@ with sync_playwright() as pw:
  p.mouse.click(2,5)
  assert not ev('popup.open')
  ev('lookupBox("candy")')
- assert ev('el("clearQuery").offsetHeight<=36')
+ assert 44<=ev('el("clearQuery").offsetHeight')<=48
  p.locator('#clearQuery').click()
  assert ev('popup.open && !el("quick").value')
  p.locator('.dictTitle button').click()

@@ -13,7 +13,7 @@ const cardAudio=example=>{
 const safe=escapeText
 const actions=(list)=>'<div class="filters">'+list.map(([t,fn])=>`<button onclick="${fn}">${t}</button>`).join('')+'</div>'
 function hub(){
- return `<section class="studyNav">${link('Bảng học tập','lab()')}${link('Lịch học',"lab('plan')")}${link('Mẫu câu',"lab('sentences')")}${link('Phát âm',"lab('ipa')")}${link('Tra từ','lookupBox()')}</section>`
+ return `<section class="studyNav">${link("Nghe, đọc và viết","skillsHome()")}${link('Bảng học tập','lab()')}${link('Lịch học',"lab('plan')")}${link('Mẫu câu',"lab('sentences')")}${link('Phát âm',"lab('ipa')")}${link('Tra từ','lookupBox()')}</section>`
 }
 function frontPage(total,next){
  const z=zeroNext(),lesson=total&&next>=0?lessons[next]:null
@@ -133,8 +133,8 @@ function skillTasks(c,row,day=0){
  let lesson=id==null?['Xem lý thuyết','show(2)']:['Học · '+safe(lessons[id].title),'intro('+id+')']
  let practice=id==null?['Luyện cấu trúc',`lab('patterns',${c*20},2)`]:['Luyện bài này',`intro(${id});start()`]
  if(source==='usage'){
-  lesson=['Học · '+safe(usageGroups[i].name),`returnReference(${i})`]
-  practice=['Luyện 12 câu',`usageQuiz(${i})`]
+  lesson=['Học · '+safe(quizGroup(i).name),`returnReference(${i})`]
+  practice=['Luyện '+quizGroup(i).cards.length+' câu',`usageQuiz(${i})`]
  }else if(source==='exam'){
   const block=tests[i].sections[m].blocks[j]
   const part=isToe(i)?block.part-1:m?readingType(block.qs[+parts[4]]):5+block.part
@@ -1195,6 +1195,10 @@ function lookupBox(s=''){
  if(!s)el('quick').focus()
 }
 function entryHTML(w){
+ if(w.local)return `<section class="entry"><div class="entryTop"><div><h2 lang="en">${safe(w.en)}</h2><strong>${safe(w.vi)}</strong></div></div>
+ <div class="wordActions"><button onclick="speak(this.closest('.entry').querySelector('h2').textContent)">▷ Nghe từ</button></div>
+ ${w.example?`<div class="sentenceBlock"><button lang="en" onclick="speak(this.textContent)">${safe(w.example)}</button></div>`:''}
+ ${lexDetails(w.en,true)}</section>`
  const id=w.photo
  const sound=id==null?`speak(deck[${w.key}].en)`:`picListen(${id})`
  const type=id==null?'':wordTypes(w.en)
@@ -1207,28 +1211,344 @@ function entryHTML(w){
  ${w.topic.tip?safe(w.topic.tip):lexDetails(w.en,true)}
  ${id!=null?`<details><summary>Báo lỗi thẻ</summary>${actions([['Ảnh sai nghĩa','flagPic('+id+',0,this)'],['Dịch chưa chuẩn','flagPic('+id+',1,this)']])}</details>`:''}</section>`
 }
+// Local bilingual supplement. Each row pairs an English entry and a Vietnamese gloss.
+const commonDictionary=`the|mạo từ xác định, chỉ người hoặc vật đã biết
+a|một (trước âm phụ âm)
+an|một (trước âm nguyên âm)
+to|đến, tới, để (trước động từ)
+I|tôi, mình
+you|bạn, các bạn
+he|anh ấy, cậu ấy
+she|cô ấy, chị ấy
+it|nó, điều đó
+we|chúng tôi, chúng ta
+they|họ, chúng
+me|tôi (tân ngữ)
+him|anh ấy (tân ngữ)
+her|cô ấy, của cô ấy
+us|chúng tôi, chúng ta (tân ngữ)
+them|họ, chúng (tân ngữ)
+my|của tôi
+your|của bạn
+his|của anh ấy
+its|của nó
+our|của chúng ta, của chúng tôi
+their|của họ
+mine|của tôi, mỏ
+yours|của bạn
+ours|của chúng ta
+theirs|của họ
+this|này, cái này
+that|đó, kia, rằng
+these|những cái này
+those|những cái kia
+who|ai, người mà
+whom|ai (tân ngữ)
+whose|của ai
+which|cái nào, mà
+what|gì, cái gì
+where|ở đâu
+when|khi nào, khi
+why|tại sao
+how|như thế nào
+how much|bao nhiêu, giá bao nhiêu
+how many|bao nhiêu (danh từ đếm được)
+how long|bao lâu, dài bao nhiêu
+how often|bao lâu một lần
+be|là, thì, ở
+am|là, ở (đi với I)
+is|là, ở (ngôi thứ ba số ít)
+are|là, ở (đi với you hoặc chủ ngữ số nhiều)
+was|đã là, đã ở (quá khứ của am, is)
+were|đã là, đã ở (quá khứ của are)
+been|phân từ quá khứ của be
+being|đang là, sự tồn tại
+have|có, dùng làm trợ động từ trong thì hoàn thành
+has|có (ngôi thứ ba số ít)
+had|đã có (quá khứ và phân từ của have)
+do|làm, trợ động từ trong câu hỏi và phủ định
+does|làm (ngôi thứ ba số ít)
+did|đã làm (quá khứ của do)
+done|đã làm xong
+can|có thể, lon
+could|có thể, đã có thể, dùng khi nhờ vả lịch sự
+would|sẽ (giả định), thường làm trong quá khứ
+should|nên, lẽ ra nên
+must|phải, chắc hẳn
+might|có lẽ, có thể
+may|có thể, được phép, tháng Năm
+will|sẽ, ý chí
+shall|sẽ, dùng khi đề nghị với I hoặc we
+would like|muốn (cách nói lịch sự)
+have to|phải làm gì
+used to|đã từng, trước đây thường
+be going to|dự định, sắp
+in|trong, vào
+of|của, thuộc về
+for|cho, vì, trong khoảng
+on|trên, vào (ngày)
+before|trước, trước khi
+after|sau, sau khi
+at|tại, vào lúc
+with|với, cùng với
+about|về, khoảng
+by|bởi, bằng, chậm nhất vào
+from|từ
+as|như, với tư cách là, khi
+over|ở phía trên, hơn, đã kết thúc
+under|bên dưới, dưới mức
+during|trong suốt, trong thời gian
+until|cho đến khi
+without|không có, mà không
+into|vào trong, thành
+through|xuyên qua, thông qua
+around|xung quanh, khoảng
+between|giữa
+behind|đằng sau
+inside|bên trong
+outside|bên ngoài
+across|ngang qua, bên kia
+along|dọc theo
+out|ra ngoài
+up|lên trên
+down|xuống dưới
+off|tắt, rời khỏi
+and|và
+or|hoặc
+but|nhưng
+if|nếu, liệu
+whether|liệu có hay không
+because|bởi vì
+so|vì vậy, rất
+while|trong khi
+although|mặc dù
+than|hơn, so với
+not|không
+no|không, không có
+yes|vâng, có
+there|ở đó
+here|ở đây
+more|nhiều hơn, thêm
+most|hầu hết, nhiều nhất
+some|một số, một ít
+any|bất kỳ, chút nào
+anyone|bất kỳ ai
+everyone|mọi người
+something|điều gì đó
+much|nhiều (không đếm được)
+many|nhiều (đếm được)
+little|nhỏ, ít
+few|ít, vài
+every|mỗi, mọi
+both|cả hai
+all|tất cả
+too|cũng, quá
+only|chỉ, duy nhất
+just|vừa mới, chỉ
+still|vẫn, đứng yên
+already|đã, rồi
+now|bây giờ
+today|hôm nay
+yesterday|hôm qua
+tomorrow|ngày mai
+Friday|thứ Sáu
+first|đầu tiên, trước hết
+next|tiếp theo
+last|cuối cùng, vừa qua, kéo dài
+latest|mới nhất
+early|sớm
+soon|sớm, chẳng bao lâu
+twice|hai lần
+long|dài, lâu
+short|ngắn, thấp
+same|giống nhau, cùng
+better|tốt hơn
+sure|chắc chắn
+local|thuộc địa phương
+public|công cộng, công chúng
+final|cuối cùng, trận chung kết
+free|miễn phí, rảnh, tự do
+time|thời gian, lần
+home|nhà, về nhà
+way|đường, cách thức
+room|phòng, chỗ trống
+staff|nhân viên, đội ngũ
+problem|vấn đề, bài toán
+plan|kế hoạch, lên kế hoạch
+job|công việc
+date|ngày tháng, cuộc hẹn
+past|quá khứ, đã qua
+project|dự án, dự kiến
+opening|sự khai trương, vị trí còn trống
+transport|vận tải, vận chuyển
+role|vai trò
+food|thức ăn
+care|sự chăm sóc, quan tâm
+form|biểu mẫu, hình thành
+town|thị trấn
+need|cần, nhu cầu
+like|thích, giống như
+take|lấy, mang đi, mất (thời gian)
+get|nhận, lấy, trở nên
+let|cho phép, để cho
+see|nhìn thấy, hiểu
+find|tìm thấy
+ask|hỏi, yêu cầu
+use|sử dụng, công dụng
+make|làm, tạo ra
+keep|giữ, tiếp tục
+pay|trả tiền, tiền công
+go|đi
+stop|dừng lại, điểm dừng
+put|đặt, để
+spend|chi tiêu, dành thời gian
+meet|gặp, đáp ứng
+look|nhìn, trông có vẻ
+start|bắt đầu
+try|thử, cố gắng
+teach|dạy
+return|trở về, trả lại
+turn|rẽ, xoay, lượt
+think|nghĩ, cho rằng
+watch|xem, đồng hồ đeo tay
+come|đến
+reduce|giảm
+bring|mang đến
+hear|nghe thấy
+own|sở hữu, của riêng
+know|biết, quen
+include|bao gồm
+expect|mong đợi, dự kiến
+run|chạy, điều hành
+eat|ăn
+write|viết
+read|đọc
+speak|nói
+buy|mua
+give|cho, đưa
+say|nói
+tell|kể, bảo
+leave|rời đi, để lại, nghỉ phép
+feel|cảm thấy
+understand|hiểu
+hello|xin chào
+thanks|cảm ơn
+thank you|cảm ơn bạn
+please|vui lòng
+sorry|xin lỗi, lấy làm tiếc
+goodbye|tạm biệt
+how are you|bạn khỏe không
+don't|không (viết tắt của do not)
+doesn't|không (viết tắt của does not)
+didn't|đã không (viết tắt của did not)
+can't|không thể
+won't|sẽ không
+I'm|tôi là, tôi đang (viết tắt của I am)
+it's|viết tắt của it is hoặc it has`.split('\n').map(row=>{
+ const [en,vi]=row.split('|')
+ return {en,vi,local:true}
+})
+const baseForms=new Map('went:go gone:go took:take taken:take got:get gotten:get found:find made:make spent:spend taught:teach saw:see seen:see met:meet paid:pay kept:keep thought:think came:come brought:bring heard:hear knew:know known:know ran:run ate:eat eaten:eat wrote:write written:write spoke:speak spoken:speak bought:buy gave:give given:give said:say told:tell left:leave felt:feel understood:understand children:child men:man women:woman feet:foot teeth:tooth mice:mouse'.split(' ').map(pair=>pair.split(':')))
+function dictionaryRoots(q){
+ const roots=[baseForms.get(q)]
+ if(/ies$/.test(q))roots.push(q.slice(0,-3)+'y')
+ if(/s$/.test(q))roots.push(q.slice(0,-1))
+ if(/es$/.test(q))roots.push(q.slice(0,-2))
+ if(/ied$/.test(q))roots.push(q.slice(0,-3)+'y')
+ if(/(ing|ed)$/.test(q)){
+  const stem=q.replace(/(ing|ed)$/,'')
+  roots.push(stem,stem+'e')
+  if(/(.)\1$/.test(stem))roots.push(stem.slice(0,-1))
+ }
+ return roots.filter(Boolean)
+}
+let dictionaryIndex
+function getDictionary(){
+ if(!dictionaryIndex){
+  const phrases=usageGroups.flatMap(g=>g.cards.map(c=>({local:true,en:c.title,vi:c.form,example:c.example})))
+  dictionaryIndex=[...deck,...commonDictionary,...phrases].map(w=>({w,en:norm(w.en),vi:norm(w.vi)}))
+ }
+ return dictionaryIndex
+}
+const dictionaryFiles=new Map()
+let lookupDelay
+async function dictionaryFile(key){
+ const letter=/^[a-z]/.test(key)?key[0]:'other'
+ if(!dictionaryFiles.has(letter)){
+  if(dictionaryFiles.size>=3)dictionaryFiles.delete(dictionaryFiles.keys().next().value)
+  const request=fetch('dictionary/'+letter+'.json').then(r=>{
+   if(!r.ok)throw Error(r.status)
+   return r.json()
+  }).catch(e=>{dictionaryFiles.delete(letter);throw e})
+  dictionaryFiles.set(letter,request)
+ }
+ return dictionaryFiles.get(letter)
+}
+const dictionaryCredit=`<small class="dictCredit">Dữ liệu mở rộng · <a href="https://github.com/skypediacode/english-vietnamese-dictionary" target="_blank" rel="noopener">Skypedia</a> / MinhQND · <a href="dictionary/ATTRIBUTION.txt" target="_blank" rel="noopener">CC BY-SA 4.0 và nguồn</a></small>`
+async function expandedLookup(node,key,hasHead){
+ try{
+  const group=await dictionaryFile(key)
+  if(!node.isConnected)return
+  let word=key
+  if(!Object.hasOwn(group,key))word=dictionaryRoots(key).find(x=>Object.hasOwn(group,x))
+  if(word){
+   const [en,ipa,senses]=group[word]
+   const body=`<section class="entry"><div class="entryTop"><div>${word===key?'':'<small>Dạng gốc có thể phù hợp</small>'}<h2 lang="en">${safe(en)}</h2><div class="phonetic">${safe(ipa)}</div></div></div>
+    <div class="wordActions"><button onclick="speak(this.closest('.entry').querySelector('h2').textContent)">▷ Nghe từ</button></div>
+    <ol>${senses.map(([vi,ex])=>`<li><strong>${safe(vi)}</strong>${ex?`<div class="sentenceBlock"><button lang="en" onclick="speak(this.textContent)">${safe(ex)}</button></div>`:''}</li>`).join('')}</ol>${dictionaryCredit}</section>`
+   node.innerHTML=hasHead?`<details><summary>Thêm nghĩa và ví dụ · ${senses.length}</summary>${body}</details>`:body
+   node.parentElement.querySelector('.dictMiss')?.remove()
+  }else{
+   const similar=Object.keys(group).filter(w=>w.startsWith(key)).slice(0,6)
+   node.innerHTML=similar.length?`<div class="filters">${similar.map(w=>`<button onclick="el('quick').value=this.textContent;findPlus(this.textContent)">${safe(group[w][0])}</button>`).join('')}</div>${dictionaryCredit}`:''
+  }
+ }catch{
+  node.textContent='Chưa tải được từ điển mở rộng. Kiểm tra mạng hoặc tải gói ngoại tuyến.'
+ }
+}
+
 function findPlus(s){
- const q=norm(s),root=el('matches')
- el("clearQuery").hidden=!s
+ clearTimeout(lookupDelay)
+ const raw=s.trim().toLowerCase().replace(/[’‘]/g,"'").replace(/^[.,!?“”"()]+|[.,!?“”"()]+$/g,'').replace(/\s+/g,' ')
+ const q=norm(raw),root=el('matches'),index=getDictionary()
+ el('clearQuery').hidden=!s
  root.scrollTop=0
- if(!q){root.textContent='Bôi đen một cụm từ hoặc nhấp đúp vào từ trong bài để tra nhanh.';return}
- const rank=w=>{
-  const en=norm(w.en),vi=norm(w.vi)
-  return (en===q?0:vi===q?2:en.startsWith(q)||vi.startsWith(q)?4:6)+(w.photo==null?1:0)
+ if(!q){
+  root.innerHTML='<p>Tra từ, cụm từ tiếng Anh hoặc nghĩa tiếng Việt, có thể gõ không dấu.</p><div class="filters">'+['over','went','take a break','cảm ơn'].map(t=>'<button onclick="el(\'quick\').value=this.textContent;findPlus(this.textContent)">'+t+'</button>').join('')+'</div><small>'+new Set(index.map(x=>x.en)).size.toLocaleString('vi-VN')+' mục trong kho học · Từ điển mở rộng 109.258 mục</small>'+dictionaryCredit
+  return
+ }
+ const roots=dictionaryRoots(q)
+ const rank=({en,vi,w})=>{
+  const accented=raw!==q
+  if(w.vi.toLowerCase()===raw&&accented)return 0
+  if(en===q)return accented?2:0
+  if(vi===q)return 1
+  if(!accented&&roots.includes(en))return 3
+  if(en.startsWith(q)||vi.startsWith(q))return 4
+  return 5
  }
  const seen=new Set()
- const hits=deck.filter(w=>norm(w.en).includes(q)||norm(w.vi).includes(q)).sort((a,b)=>rank(a)-rank(b)).filter(w=>{
+ const hits=index.filter(x=>x.en.includes(q)||x.vi.includes(q)||roots.includes(x.en))
+ .map(x=>({...x,score:rank(x)})).sort((a,b)=>a.score-b.score||Number(b.w.photo!=null)-Number(a.w.photo!=null)||a.en.length-b.en.length)
+ .filter(({w})=>{
   const key=[w.en,w.vi].join('|').toLowerCase()
   if(seen.has(key))return false
   seen.add(key)
   return true
- }).slice(0,8)
+ }).slice(0,10)
  const related=Object.hasOwn(wordData.lex,q)||wordData.awl.includes(q)
- const exact=hits.some(w=>norm(w.en)===q||norm(w.vi)===q)
- const head=related&&!hits.some(w=>norm(w.en)===q)?'<h3>'+safe(q)+'</h3>'+link('Nghe từ',"loopSpeak(el('quick').value)")+lexDetails(q,true):exact?entryHTML(hits.shift()):hits.length?'<p>Không có kết quả khớp chính xác. Các từ có chứa “'+safe(s)+'”</p>':'Chưa có trong kho ngoại tuyến.'
- root.innerHTML=head+hits.map(w=>`<details><summary>${safe(w.en)} · ${safe(w.vi)}</summary>${entryHTML(w)}</details>`).join('')+`<a class="dictSource" href="https://dictionary.cambridge.org/dictionary/english/${encodeURIComponent(s.trim().replaceAll(' ','-'))}" target="_blank" rel="noopener">Tra trên Cambridge ↗</a>`
+ let head=''
+ if(hits[0]?.score<=3){
+  const {w,score}=hits.shift()
+  head=(score===3?'<small>Có thể bạn đang tìm dạng gốc</small>':'')+entryHTML(w)
+ }else if(related)head='<h3>'+safe(q)+'</h3>'+link('Nghe từ',"loopSpeak(el('quick').value)")+lexDetails(q,true)
+ else head='<p class="dictMiss">Chưa có mục khớp chính xác trong kho học.</p>'
+ const hasHead=head.includes('class="entry"')
+ const extra='<div id="dictExtra"><small>Đang tra từ điển mở rộng…</small></div>'
+ root.innerHTML=(hasHead?head+extra:extra+head)+hits.map(({w})=>`<details><summary>${safe(w.en)} · ${safe(w.vi)}</summary>${entryHTML(w)}</details>`).join('')+`<a class="dictSource" href="https://dictionary.cambridge.org/dictionary/english-vietnamese/${encodeURIComponent(raw.replaceAll(' ','-'))}" target="_blank" rel="noopener">Tra Anh – Việt trên Cambridge ↗</a>`
+ const node=el('dictExtra')
+ lookupDelay=setTimeout(()=>expandedLookup(node,raw,hasHead),220)
 }
-
 const posNames={noun:'Danh từ',verb:'Động từ',adj:'Tính từ',adv:'Trạng từ'}
 function wordTypes(en){
  const k=en.toLowerCase()

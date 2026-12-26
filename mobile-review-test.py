@@ -22,7 +22,7 @@ with sync_playwright() as pw:
  p.go_back()
  assert p.locator('#picSearch').input_value()=='apple'
  p.evaluate("lookupBox('over')")
- assert p.locator('#matches .entryTop:visible').count()==0
+ assert p.locator('#matches h2').first.inner_text()=='over'
  p.locator('#quick').fill('apple')
  assert p.locator('#matches h2').first.inner_text().lower()=='apple'
  p.touchscreen.tap(2,2)

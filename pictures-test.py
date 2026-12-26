@@ -32,12 +32,13 @@ with sync_playwright() as pw:
  assert page.locator('.picWord').count()>=1
  page.fill('#picSearch','')
  fit()
- assert page.locator('.picTopic').count()==300
+ assert page.locator('.picTopic').count()==24 and ev('picResultsList.length')==300
  page.fill('#picSearch','qua tao')
  page.fill('#picSearch','apple')
  page.locator('.picWord').first.locator('.remember').click()
  page.reload()
  assert ev('picProgress.known[0]')
+ page.fill('#picSearch','')
  page.locator('.picTopic').first.click()
  page.locator('.picWord .filters button').first.click()
  page.wait_for_function('zeroAudio.currentTime>0')
@@ -81,7 +82,7 @@ with sync_playwright() as pw:
  }''')
  for course,first in [('toeic',121),('ielts',211)]:
   page.goto('http://localhost:4388/tu-vung-tranh/'+course,timeout=90000)
-  assert page.locator('.picTopic').count()==100
+  assert page.locator('.picTopic').count()==24 and ev('picResultsList.length')==100
   page.locator('.picTopic').nth(9).click()
   page.get_by_text('Chủ đề tiếp theo',exact=False).last.click()
   assert page.url.endswith('/'+str(first))

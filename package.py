@@ -10,7 +10,8 @@ files += [f'audio/pic-{i}-{field}.mp3' for i in range(3000) for field in ('en','
 files += [f'photos/{10000+i}.jpg' for i in range(3000)]
 files.append('photo-sources.json')
 files+=['extra-forms.js']+sorted(p.as_posix() for p in Path('audio').glob('*set-*.mp3'))
-Path('offline-list.json').write_text(json.dumps(['/'+f for f in files if f.endswith(('.jpg','.mp3'))]),'utf8')
+files += sorted(p.as_posix() for p in Path('dictionary').glob('*'))
+Path('offline-list.json').write_text(json.dumps(['/'+f for f in files if f.endswith(('.jpg','.mp3')) or f.startswith('dictionary/')]),'utf8')
 files+=['offline-list.json','icon.svg','icon-192.png','icon-512.png','app.webmanifest','sw.js','accounts.cjs','community.cjs','workshop.js','patterns.js','daily.json','plus.js','practice-plus.js','lexicon.js']
 assert len(files)==9904
 assert all(Path(x).is_file() for x in files)
