@@ -425,12 +425,13 @@ function usageQuestion(){
  const {g,queue,pos,errors}=usageRun
  const q=quizGroup(g).cards[queue[pos]]
  const task=taskPlus(q.a,q.example+' — '+q.note,q.o)
+ if(!q.o.length)currentPlus.correct=v=>norm(v).replace(/[.,!?]+$/,'').replace(/ +/g,' ')===norm(q.a).replace(/[.,!?]+$/,'')
  currentPlus.errorKey='usage:'+g+':'+q.i
  currentPlus.log=ok=>{
   if(!ok)errors.push(q.i)
   el('resultPlus').innerHTML+=btn(pos+1<queue.length?'Câu tiếp theo':'Xem kết quả','nextUsage()')
  }
- return `<small>Câu ${pos+1}/${queue.length}</small><h3 lang="en">${safe(q.p)}</h3>${task}`
+ return `<small>Câu ${pos+1}/${queue.length}</small><h3 lang="en">${safe(q.p)}</h3>${q.hint?'<details><summary>Gợi ý ngữ cảnh</summary><p>'+safe(q.hint)+'</p></details>':''}${task}`
 }
 function nextUsage(){
  const r=usageRun,root=el('usageQuiz')
@@ -439,11 +440,17 @@ function nextUsage(){
  if(++r.pos<r.queue.length)root.innerHTML=usageQuestion()
  else root.innerHTML=heading('Đúng '+(r.queue.length-r.errors.length)+'/'+r.queue.length)+resultMarks(r.queue,r.errors)+
  (r.errors.length?btn('Làm lại câu sai','usageQuiz(usageRun.g,usageRun.errors)'):'')+link(r.g>=100?'Danh sách bài':'Về tài liệu','returnReference(usageRun.g)')
+ if(r.pos>=r.queue.length&&r.g>=100){
+  const group=quizGroup(r.g)
+  const list=skillLibraryRows(group.course,group.listen?0:1)
+  const index=list.findIndex(t=>t.id===r.g)
+  if(index>=0&&list[index+1])root.innerHTML+=btn('Bài tiếp theo','usageQuiz('+list[index+1].id+')')
+ }
  const target=r.g>=100&&r.pos<r.queue.length?el('passageText'):root
  target.scrollIntoView({block:'start'})
 }
 function returnReference(g){
- if(g>=100)return skillsHome(quizGroup(g).course)
+ if(g>=100)return backToSet(quizGroup(g).course,quizGroup(g).listen?0:1,g)
  show(2)
  const group=el('usageGroup'+g)
  group.open=true
@@ -681,37 +688,160 @@ Science funding|Public research money should be spent only on projects with imme
  const goal=course===2?250:course===1?n>=8?300:80:n<6?50:100
  return {name,task,hint,course,goal}
 }))
-// Reserve 100 and above for passages, with separate mistake keys per mode.
+function chartTask(subject,i){
+ const places=['Branton','Easthill','Millford','Torrance','Westford','Linton','Riverton','Clayton','Deansby','Oakfield','Newton','Greendale']
+ const city=[0,1,2,3].map((_,j)=>places[(i*5+j*7+Math.floor(i/12))%12])
+ const year=1998+i%13,years=[year,year+5,year+10,year+15]
+ const y=years.at(-1)
+ const choose=(...options)=>options[(i+Math.floor(i/options.length))%options.length]
+ const rows=city.map((name,k)=>{
+  const v=years.map((_,j)=>12+((i+7)*(k+5)*17+j*13+(i+1)*j*(k+1)*7+j*j*3+k*11+Math.floor(i/75)*(k+2)*(j+1)*13)%75)
+  return {name,v}
+ })
+ // Unique figures within a year keep comparisons unambiguous.
+ for(let j=0;j<4;j++){
+  const taken=new Set()
+  for(const {v} of rows){
+   while(taken.has(v[j]))v[j]++
+   taken.add(v[j])
+  }
+ }
+ const ranked=j=>[...rows].sort((a,b)=>b.v[j]-a.v[j])
+ const [a,b,c,d]=ranked(0),[x,z,w,f]=ranked(3)
+ const gap=a.v[0]-d.v[0],end=x.v[3]-f.v[3]
+ // Keep adjacent points and endpoints distinct for directional comparisons.
+ for(const row of rows)for(let j=1;j<4;j++){
+  let v=row.v[j]
+  while(row.v.slice(0,j).includes(v)||rows.some(other=>other!==row&&other.v[j]===v))v=(v+1)%90+1
+  row.v[j]=v
+ }
+ const title=subject.charAt(0).toUpperCase()+subject.slice(1)
+ const task='The table shows the percentage of '+subject+' in four regions between '+year+' and '+y+'. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.'
+ const intro=choose('The figures compare four regions in terms of the proportion of '+subject+' over a fifteen-year period beginning in '+year+'.','The table records regional differences in the percentage of '+subject+'. Figures are provided at five-year intervals from '+year+' to '+y+'.','Data for '+city.slice(0,3).join(', ')+' and '+city[3]+' illustrate how the share of '+subject+' varied across four survey years.','Covering the period from '+year+' to '+y+', the table presents four regional estimates of the percentage of '+subject+' at each of four points in time.')
+ const rising=rows.filter(r=>r.v[3]>r.v[0]).length
+ const overall=(x===a?x.name+' ranked first at both ends of the period':x.name+' replaced '+a.name+' at the top of the ranking')+', while '+(d===f?d.name+' occupied the lowest position in both years':f.name+' recorded the lowest final figure')+'.'
+ const span=end===gap?'was the same at the beginning and end':end>gap?'was wider in the final year than in the first':'narrowed between the first and last observations'
+ const overview=choose('Overall, '+overall+' The gap between the highest and lowest figures '+span+'.','The clearest comparison is that the range of regional values '+span+'. In terms of individual regions, '+overall,'Looking at the overall pattern, '+overall+(rising===0?' All four figures ended below their initial levels.':rising===4?' Each of the four regional percentages increased over the period.':' In '+['zero','one','two','three'][rising]+' of the four regions the final percentage exceeded the starting value.'))
+ const base=choose('In '+year+', '+a.name+' led with '+a.v[0]+'%, followed by '+b.name+' at '+b.v[0]+'%. At the opposite end of the scale, '+d.name+' registered '+d.v[0]+'%, compared with '+c.v[0]+'% in '+c.name+'.','At the outset, the four figures ranged from '+d.v[0]+'% in '+d.name+' to '+a.v[0]+'% in '+a.name+'. Between these extremes were '+c.name+' and '+b.name+', with respective shares of '+c.v[0]+'% and '+b.v[0]+'%.','The first survey put '+a.name+' ahead of '+b.name+' by '+(a.v[0]-b.v[0])+' percentage points, with figures of '+a.v[0]+'% and '+b.v[0]+'% respectively. The two remaining regions, '+c.name+' and '+d.name+', stood at '+c.v[0]+'% and '+d.v[0]+'%.')
+ const m=ranked(1)[0],n=ranked(2)[0]
+ const middle='By '+years[1]+', the largest share was recorded in '+m.name+' ('+m.v[1]+'%). Five years later, '+(m===n?'the same region still held first place':n.name+' was in the lead')+' with '+n.v[2]+'%, whereas the corresponding proportion for '+ranked(2)[3].name+' was '+ranked(2)[3].v[2]+'%.'
+ const detail=rows.sort((p,q)=>Math.abs(q.v[3]-q.v[0])-Math.abs(p.v[3]-p.v[0]))[0]
+ const delta=detail.v[3]-detail.v[0]
+ const close=choose('The final distribution was headed by '+x.name+' at '+x.v[3]+'%, followed in descending order by '+z.name+' ('+z.v[3]+'%), '+w.name+' ('+w.v[3]+'%) and '+f.name+' ('+f.v[3]+'%).','In the last survey, '+x.name+' and '+z.name+' accounted for the two highest rates, at '+x.v[3]+'% and '+z.v[3]+'% respectively. The figures for '+w.name+' and '+f.name+' were lower, at '+w.v[3]+'% and '+f.v[3]+'%.')+' This left a difference of '+end+' percentage points between the extremes, compared with '+gap+' points at the start. Over the entire period, '+detail.name+' recorded a net '+(delta>0?'increase':'decrease')+' of '+Math.abs(delta)+' percentage points, moving from '+detail.v[0]+'% to '+detail.v[3]+'%.'
+ const mode=i%3,kind=['Table','Line graph','Bar chart'][mode]
+ const desc=kind.toLowerCase()
+ const report=[intro,overview,base+' '+middle,close].join('\n\n').replace(/table/g,desc)
+ const point=(r,j)=>r.v[j]+'%'
+ const trace=(r,index)=>{
+  const [v0,v1,v2,v3]=r.v
+  const change=(u,v)=>u<v?'rose':u>v?'fell':'remained unchanged'
+  const peak=Math.max(...r.v),low=Math.min(...r.v)
+  const highYear=years[r.v.indexOf(peak)],lowYear=years[r.v.indexOf(low)]
+  if(index===0)return r.name+' began at '+v0+'%. Its share '+change(v0,v1)+' to '+v1+'% over the next five years and then '+change(v1,v2)+' to '+v2+'% in '+years[2]+'. The final reading of '+v3+'% was '+Math.abs(v3-v0)+' percentage points '+(v3>v0?'above':'below')+' its initial level.'
+  if(index===1)return 'In '+r.name+', the highest recorded value was '+peak+'% in '+highYear+', compared with a low of '+low+'% in '+lowYear+'. This gives a spread of '+(peak-low)+' percentage points across the four observations.'
+  if(index===2)return 'Turning to '+r.name+', the figures for the first two years were '+v0+'% and '+v1+'% respectively. The corresponding percentages in '+years[2]+' and '+y+' were '+v2+'% and '+v3+'%, leaving this region in '+['first','second','third','fourth'][ranked(3).indexOf(r)]+' place at the end.'
+  return 'Finally, '+r.name+' moved from '+v0+'% at the beginning to '+v3+'% at the end. Its largest recorded share, '+peak+'%, came in '+highYear+', while its smallest, '+low+'%, was observed in '+lowYear+'.'
+ }
+ const line=[intro.replace(/table/g,desc),overview,trace(a,0)+' '+trace(b,1),trace(c,2)+' '+trace(d,3)].join('\n\n')
+ const compare=years.map((yr,j)=>{
+  const [h,u,v,l]=ranked(j)
+  if(j===0)return base
+  if(j===1)return 'Five years later, '+h.name+' stood at '+point(h,j)+', which put it '+(h.v[j]-u.v[j])+' percentage points ahead of its closest neighbour in the ranking, '+u.name+'. At the lower end, '+v.name+' recorded '+point(v,j)+' and '+l.name+' just '+point(l,j)+'.'
+  if(j===2)return 'In the third survey, conducted in '+yr+', the figures for '+h.name+' and '+l.name+' were '+point(h,j)+' and '+point(l,j)+' respectively. The gap between them was '+(h.v[j]-l.v[j])+' points, against a difference of '+(u.v[j]-v.v[j])+' points between the two middle regions, '+u.name+' and '+v.name+'.'
+  return close
+ })
+ const bars=[intro.replace(/table/g,desc),overview,compare.slice(0,2).join(' '),compare.slice(2).join(' ')].join('\n\n')
+ const model=mode===1?line:mode===2?bars:report
+ return {course:2,name:title,goal:150,mode,kind:'Academic Task 1 · '+kind,task:task.replace('table',desc),table:[['Region',...years],...city.map(name=>[name,...rows.find(r=>r.name===name).v.map(v=>v+'%')])],hint:'Tổng quan so sánh '+a.name+' đầu kỳ với '+x.name+' cuối kỳ. Khoảng cách cao nhất và thấp nhất chuyển từ '+gap+' sang '+end+' điểm phần trăm. Không suy đoán nguyên nhân.',sample:model}
+}
+// IDs 0–35 and 100–147 are permanent: drafts and the mistake book depend on them.
+writingPrompts.forEach((t,i)=>{t.sample=writingModels[i]})
+for(const [name,sample] of miniWriting){
+ writingPrompts.push({name,course:0,task:name+'. Viết hai câu tiếng Anh, thêm một chi tiết phù hợp.',sample,goal:6,kind:'Viết theo tình huống',hint:'Xác định người nhận và mục đích. Viết ý chính trước, sau đó bổ sung lý do, lời đề nghị hoặc thông tin cụ thể.'})
+}
+for(const [photo,words,sample] of photoWriting){
+ writingPrompts.push({course:1,photo:1000+Number(photo),name:words.split(', ').join(' + '),goal:1,kind:'Write a sentence based on a picture',task:'Write ONE sentence describing the picture. Use both words. You may change their forms or order. Words: '+words+'.',hint:'Chỉ mô tả điều nhìn thấy. Kiểm tra hai từ khóa “'+words+'”, chủ ngữ và động từ đã chia.',sample})
+}
+for(const [name,request,reply] of businessMail){
+ writingPrompts.push({name,course:1,kind:'Respond to a written request',task:'Subject: '+name+'\n\nHello, '+request+'\n\nBest, Alex\n\nRespond to Alex. Address both points in the message and provide relevant details.',goal:25,hint:'Đọc riêng từng yêu cầu trong thư. Trả lời trực tiếp, bổ sung chi tiết giúp người nhận hành động và dùng cách kết thư phù hợp.',sample:'Dear Alex,\n\n'+reply+'\n\nBest regards,\nJamie'})
+}
+writingPrompts.push(...chartSubjects.map(chartTask))
+const listeningSet=[...extraListening,...academicBank[0]]
+const readingSet=[...extraReading,...academicBank[1]]
 function quizGroup(g){
  if(g<100)return usageGroups[g]
- const t=shortTexts[Math.floor((g-100)/2)]
- if(t)return {...t,skill:g%2?'Đọc hiểu':'Nghe',listen:g%2===0}
+ const listen=g>=1000?g<2000:g%2===0
+ const t=g>=2000?readingSet[g-2000]:g>=1000?listeningSet[g-1000]:shortTexts[Math.floor((g-100)/2)]
+ if(t)return {...t,skill:listen?'Nghe':'Đọc hiểu',listen}
 }
-function skillsHome(c=0){
+function skillLibraryRows(c,k){
+ if(k===2)return writingPrompts.flatMap((t,id)=>t.course===c?[{...t,id}]:[])
+ const legacy=k?[]:shortTexts.flatMap((t,i)=>t.course===c?[{...t,id:100+i*2}]:[])
+ return legacy.concat((k?readingSet:listeningSet).flatMap((t,i)=>t.course===c?[{...t,id:(k?2000:1000)+i}]:[]))
+}
+function backToSet(c,k,id){
+ const index=skillLibraryRows(c,k).findIndex(t=>t.id===id)
+ skillsHome(c,k,Math.max(0,Math.floor(index/10)))
+}
+function skillsHome(c=0,k=0,pg=0){
  if(![0,1,2].includes(c))c=0
- const filters=names.map((n,i)=>`<button class="${i===c?'active':''}" onclick="skillsHome(${i})">${n}</button>`).join('')
- const texts=shortTexts.map(({name,course},i)=>course!==c?'':`<section class="panel"><b>${safe(name)}</b><div class="filters"><button onclick="usageQuiz(${100+2*i})">Nghe</button><button onclick="usageQuiz(${101+2*i})">Đọc hiểu</button></div></section>`).join('')
- const prompts=writingPrompts.map(({name,course,goal},i)=>course!==c?'':`<button class="item" onclick="writeTask(${i})"><span>${safe(name)}<small>${goal>=250?'Bài luận':c===1?'Email':'Bài viết ngắn'} · ${goal} từ ${learning.drafts?.[i]?'· Có bản nháp':''}</small></span>${arrow}</button>`).join('')
- panelPage('/ky-nang/'+c,'Nghe, đọc và viết','<div class="filters">'+filters+'</div>'+link('Đến đề viết ↓',"el('essayList').scrollIntoView()")+'<h3>8 bài nghe và đọc</h3><p>Mỗi bài có 3 câu hỏi chung cho hai chế độ. Bài nghe dùng giọng đọc trên thiết bị.</p>'+texts+'<h3 id="essayList">12 đề viết</h3>'+prompts)
+ if(![0,1,2].includes(k))k=0
+ if(!Number.isInteger(pg)||pg<0||pg>9)pg=0
+ const rows=skillLibraryRows(c,k)
+ const filters=names.map((n,i)=>`<button class="${i===c?'active':''}" onclick="skillsHome(${i},${k})">${n}</button>`).join('')
+ const tabs=['Listening','Reading','Writing'].map((n,i)=>`<button aria-pressed="${i===k}" class="${i===k?'active':''}" onclick="skillsHome(${c},${i})">${n} · 100</button>`).join('')
+ const list=rows.slice(pg*10,pg*10+10).map((t,j)=>{
+  const type=t.kind||(k!==2?t.cards.length+' câu':t.goal>=250?(c===2?'Academic Task 2':'Opinion essay'):c===1?'Email':'Đoạn văn')
+  const status=k===2&&learning.drafts?.[t.id]?' · Có bản nháp':''
+  return `<button class="item" onclick="${k===2?'writeTask':'usageQuiz'}(${t.id})"><span>${pg*10+j+1}. ${safe(t.name)}<small>${type}${status}</small></span>${arrow}</button>`
+ }).join('')
+ const jump=Array.from({length:10},(_,i)=>`<option value="${i}" ${i===pg?'selected':''}>Bài ${10*i+1}–${10*i+10}</option>`).join('')
+ const nav=`<div class="filters"><button ${pg?'':'disabled'} onclick="skillsHome(${c},${k},${pg-1})">←</button><select aria-label="Nhóm bài" onchange="skillsHome(${c},${k},+this.value)">${jump}</select><button ${pg===9?'disabled':''} onclick="skillsHome(${c},${k},${pg+1})">→</button></div>`
+ panelPage('/ky-nang/'+c+(k||pg?'-'+k+'-'+pg:''),'Nghe, đọc và viết','<div class="filters">'+filters+'</div><div class="filters">'+tabs+'</div><small>'+['Bài nghe ngắn dùng giọng đọc của thiết bị.','Đọc kỹ yêu cầu và đối chiếu chi tiết trước khi trả lời.','Viết trước khi mở bài mẫu. Bản nháp lưu trên thiết bị.'][k]+' Bài luyện riêng theo kỹ năng, không phải đề thi chính thức.</small>'+nav+list+nav)
 }
 function passageIntro(g,t){
  const controls=t.listen?`<div class="filters"><button onclick="loopSpeak(quizGroup(${g}).text)">▷ Nghe</button><button onclick="loopSpeak(quizGroup(${g}).text,0.8)">Nghe chậm</button><button onclick="stopPlayback()">Dừng</button></div><details><summary>Xem lời bài nghe</summary><p lang="en">${safe(t.text)}</p></details>`:`<article lang="en">${safe(t.text)}</article>`
- return link('← Danh sách bài','skillsHome('+t.course+')')+'<section id="passageText" class="panel">'+controls+'</section>'
+ const source=t.source?`<small>Chọn đoạn và biên soạn lời giải từ <a href="https://rajpurkar.github.io/SQuAD-explorer/" target="_blank" rel="noopener">SQuAD 1.1</a> · <a href="https://en.wikipedia.org/wiki/${encodeURIComponent(t.source)}" target="_blank" rel="noopener">Wikipedia contributors</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></small>`:''
+ const hint=t.source?'Short answers · Tối đa ba từ hoặc số lấy nguyên văn từ bài.':t.cards[0].o.length?'':t.listen?'Nghe ba câu, điền cụm còn thiếu theo thứ tự.':'Trả lời câu hỏi hoặc điền chỗ trống bằng một từ trong đoạn.'
+ return link('← Danh sách bài','backToSet('+t.course+','+(t.listen?0:1)+','+g+')')+'<section id="passageText" class="panel">'+controls+'<small>'+hint+'</small>'+source+'</section>'
+}
+function plotData(t){
+ const palette=['#006957','#ac4020','#314fb4','#773975']
+ const X=j=>50+j*123,Y=v=>226-2*v
+ let svg=''
+ for(let v=0;v<=100;v+=20)svg+=`<text x="3" y="${Y(v)+5}">${v}%</text><path stroke="#dadfdf" d="M44 ${Y(v)}H500"/>`
+ for(let j=0;j<4;j++)svg+=`<text x="${X(j)+16}" y="248">${t.table[0][j+1]}</text>`
+ t.table.slice(1).forEach(([city,...values],r)=>{
+  const color=palette[r]
+  const ys=values.map(v=>Y(parseInt(v)))
+  svg+=`<text fill="${color}" x="${X(r)-9}" y="275">${city}</text>`
+  if(t.mode===1)svg+=`<polyline fill="none" stroke="${color}" stroke-width="3" points="${ys.map((v,j)=>[X(j)+36,v].join(',')).join(' ')}"/>`
+  ys.forEach((v,j)=>svg+=t.mode===1?`<circle cx="${X(j)+36}" cy="${v}" r="4" fill="${color}"/>`:`<rect x="${X(j)+18*r}" y="${v}" width="16" height="${226-v}" fill="${color}"/>`)
+ })
+ return '<svg viewBox="0 0 510 290" width="100%" role="img" aria-label="'+t.kind+'" style="background:white;font:15px sans-serif">'+svg+'</svg>'
+}
+function taskVisual(t){
+ if(t.photo!=null)return `<img src="${pictureArt[t.photo]}" alt="Ảnh đề bài" style="max-width:100%;max-height:40vh;object-fit:contain">`
+ if(!t.table)return ''
+ return '<small>Số liệu mô phỏng · 20 phút</small>'+(t.mode?plotData(t)+'<details><summary>Bảng số liệu</summary>':'')+'<div style="overflow:auto"><table>'+t.table.map(row=>'<tr>'+row.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</table></div>'+(t.mode?'</details>':'')
 }
 function writeTask(i){
  const t=writingPrompts[i]
  if(!t)return skillsHome()
  const draft=learning.drafts?.[i]||''
- const guide=t.goal>=250?'Nêu quan điểm hoặc trả lời câu hỏi ở mở bài. Mỗi đoạn thân bài phát triển một ý bằng lý do và ví dụ. Kết bài tổng hợp lập luận.':t.course===1?'Chào người nhận, nêu mục đích, trả lời từng yêu cầu rồi kết thư lịch sự.':'Bắt đầu bằng câu chủ đề. Thêm chi tiết cụ thể và kết bằng cảm nhận của bạn.'
- panelPage('/viet-bai/'+i,t.name,link('← Danh sách đề','skillsHome('+t.course+')')+`
- <section class="panel"><small>${names[t.course]} · Mục tiêu ${t.goal} từ</small><h3 lang="en">${safe(t.task)}</h3>
+ const list=skillLibraryRows(t.course,2)
+ const next=list[list.findIndex(x=>x.id===i)+1]
+ const guide=t.table?'Viết mở bài, tổng quan rồi nhóm các số liệu nổi bật. So sánh tỷ lệ bằng điểm phần trăm.':t.photo!=null?'Một câu hoàn chỉnh là đủ. Có thể biến đổi dạng từ cho đúng ngữ pháp.':t.goal>=250?'Nêu quan điểm hoặc trả lời câu hỏi ở mở bài. Mỗi đoạn thân bài phát triển một ý bằng lý do và ví dụ. Kết bài tổng hợp lập luận.':t.course===1?'Chào người nhận, nêu mục đích, trả lời từng yêu cầu rồi kết thư lịch sự.':'Bắt đầu bằng câu chủ đề. Thêm chi tiết cụ thể và kết bằng cảm nhận của bạn.'
+ panelPage('/viet-bai/'+i,t.name,link('← Danh sách đề','backToSet('+t.course+',2,'+i+')')+`
+ <section class="panel"><small>${names[t.course]} · ${t.kind||'Writing'} · ${t.photo!=null?'1 câu':'Mục tiêu '+t.goal+' từ'}</small><h3 style="white-space:pre-line">${safe(t.task)}</h3>${taskVisual(t)}
  <details><summary>Gợi ý lập dàn ý</summary><p>${t.hint}</p><p>${guide}</p></details>
  <textarea id="essayText" lang="en" rows="12" aria-label="Bài viết tiếng Anh" placeholder="Write your answer here…" oninput="saveEssay(${i},this.value)">${safe(draft)}</textarea>
- <small id="draftState">${wordCount(draft)} / ${t.goal} từ · Tự lưu trên thiết bị</small>
- <details><summary>Tự kiểm tra bài viết</summary>${['Đã trả lời đủ các ý của đề','Mỗi ý có ví dụ hoặc chi tiết cụ thể','Đã kiểm tra thì và sự hòa hợp chủ ngữ, động từ','Đã rà chính tả, viết hoa và dấu câu'].map(v=>'<label class="choice"><input type="checkbox"> '+v+'</label>').join('')}</details></section>`)
+ <small id="draftState">${wordCount(draft)}${t.photo==null?' / '+t.goal:''} từ · Tự lưu trên thiết bị</small>
+ <details id="modelAnswer"><summary>Bài mẫu · ${wordCount(t.sample)} từ</summary><p lang="en" style="white-space:pre-line">${safe(t.sample)}</p><div class="filters"><button onclick="loopSpeak(writingPrompts[${i}].sample)">▷ Nghe mẫu</button><button onclick="stopPlayback()">Dừng</button></div><p>${safe(t.hint)}</p></details>
+ <details><summary>Tự kiểm tra bài viết</summary>${['Đã trả lời đủ các ý của đề','Mỗi ý có ví dụ hoặc chi tiết cụ thể','Đã kiểm tra thì và sự hòa hợp chủ ngữ, động từ','Đã rà chính tả, viết hoa và dấu câu'].map(v=>'<label class="choice"><input type="checkbox"> '+v+'</label>').join('')}</details></section>${next?btn('Đề tiếp theo','writeTask('+next.id+')'):''}`)
 }
 function saveEssay(i,value){
- const count=wordCount(value)+' / '+writingPrompts[i].goal+' từ · '
+ const count=wordCount(value)+(writingPrompts[i].photo==null?' / '+writingPrompts[i].goal:'')+' từ · '
  learning.drafts??={}
  if(value)learning.drafts[i]=value
  else delete learning.drafts[i]
