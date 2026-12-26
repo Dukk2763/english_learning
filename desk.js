@@ -233,12 +233,16 @@ const desk={
   const root=el('parallelText'),s=root?.children[j]
   if(!s)return
   if(!window.speechSynthesis)return alert('Trình duyệt chưa hỗ trợ đọc văn bản.')
-  speechSynthesis.cancel()
+  stopPlayback()
   root.querySelector('.playing')?.classList.remove('playing');s.classList.add('playing')
   s.scrollIntoView({block:'center',behavior:'smooth'})
   const u=new SpeechSynthesisUtterance(s.querySelector('p').textContent)
   u.lang=el('studyAccent').value;u.rate=.9
   u.onend=()=>{s.classList.remove('playing');if(this.currentVoice===u&&all&&root.isConnected)this.readLine(j+1,true)}
+  u.onerror=e=>{
+   s.classList.remove('playing')
+   if(!['canceled','interrupted'].includes(e.error))alert('Không phát được câu. Hãy kiểm tra giọng tiếng Anh trên thiết bị.')
+  }
   this.currentVoice=u;speechSynthesis.speak(u)
  },
 
@@ -285,6 +289,10 @@ const desk={
    clearInterval(this.timer)
    delete this.data.quizzes[key]
    const score=log.filter(x=>x.ok).length
+   if(key.startsWith('daily-')){
+    const date=key.slice(6)
+    if(!this.data.dailyScore||this.data.dailyScore.date<date)this.data.dailyScore={date,score}
+   }
    const summary=title+' · '+score+'/'+qs.length+' · '+Math.round((Date.now()-start)/1000)+'s'
    learning.history=[dayKey()+' · '+summary,...(learning.history||[])].slice(0,50)
    saveLearning(true)
@@ -353,7 +361,8 @@ const desk={
   if(qs.length)this.timer=setInterval(()=>{
    if(!this.dialog.open||!el('quickClock'))return clearInterval(this.timer)
    const n=Math.floor((Date.now()-start)/1000)
-   el('quickClock').textContent=(seconds?seconds-n:n)+'s'
+   const left=Math.max(0,seconds-n)
+   el('quickClock').textContent=seconds?Math.floor(left/60)+':'+String(left%60).padStart(2,'0'):n+'s'
    if(seconds&&n>=seconds)finish()
   },300)
  }
@@ -465,7 +474,7 @@ Object.assign(desk,{
   el('dropPack').onclick=async()=>{
    if(!confirm('Xóa các tệp phương tiện đã tải?'))return
    await caches.delete(name)
-   for(const n of names.filter(x=>x==='lingo-shell-v53'+name.slice('lingo-study-v3'.length)))await (await caches.open(n)).delete(name.slice('lingo-study-v3'.length)+'/pack-ready')
+   for(const n of names.filter(x=>x==='lingo-shell-v55'+name.slice('lingo-study-v3'.length)))await (await caches.open(n)).delete(name.slice('lingo-study-v3'.length)+'/pack-ready')
    this.storage()
   }
  }

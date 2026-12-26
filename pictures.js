@@ -460,16 +460,10 @@ function picGuide(w){
  return [vowel,consonant].filter(Boolean).map(([s,h])=>'<p><b>/'+s+'/</b> '+h+'</p>').join('')+(end&&!w.ipa.endsWith('tʃ')?'<p>Cuối từ giữ âm <b>/'+end+'/</b>, không thêm âm “ơ” sau đó.</p>':'')+(w.ipa.includes('ə')&&vowel?.[0]!=='ə'?'<p>Đọc /ə/ ngắn và nhẹ hơn âm tiết chính.</p>':'')
 }
 function picListen(id,field='en',rate=1,accent=learning.accent){
- stopPlayback()
- const player=zeroAudio=new Audio('audio/pic-'+id+'-'+field+'.mp3')
- if(accent==='en-GB'){zeroAudio=null;loopSpeak(picWords[id][field],rate,accent);return}
- player.playbackRate=rate*(learning.speed||1)
- let repeats=learning.repeat||1
- player.onended=()=>{if(--repeats>0&&zeroAudio===player)player.play()}
- player.play().catch(()=>{if(zeroAudio===player)speak(picWords[id][field])})
+ loopSpeak(picWords[id][field],rate,accent,'audio/pic-'+id+'-'+field+'.mp3')
 }
 function picControls(id){
- return `<div class="filters"><button onclick="picListen(${id})">▶ Nghe</button><button onclick="picListen(${id},'en',1,'en-GB')">UK</button><button onclick="picListen(${id},'en',1,'en-US')">US</button><button onclick="picListen(${id},'en',.7)">▶ Chậm</button></div>`
+ return `<div class="filters"><button onclick="picListen(${id})">▶ Nghe</button><button onclick="picListen(${id},'en',1,'en-GB')">UK · Anh</button><button onclick="picListen(${id},'en',1,'en-US')">US · Mỹ</button><button onclick="picListen(${id},'en',.7)">▶ Chậm</button></div>`
 }
 function flipPicture(card){
  const back=card.querySelector('.picAnswer')
