@@ -9,7 +9,7 @@ const desk={
   d.innerHTML='<div class="drawerTitle"><h3>'+safe(title)+'</h3><button aria-label="Đóng" onclick="desk.dialog.close()">×</button></div>'+html
   d.onclick=e=>{if(e.target===d){const b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()}}
   if(!d.open)d.showModal()
-  d.onclose=()=>{if(!d.open)clearInterval(this.timer)}
+  d.onclose=()=>{if(!d.open){clearInterval(this.timer);studyHub.refreshDrafts()}}
   d.scrollTop=0
  },
  init(){
@@ -18,6 +18,7 @@ const desk={
    clips.push({l:{title:picTopics[w.t].title+' · '+w.en,course:0},text:w.example,path:'audio/pic-'+w.id+'-example.mp3',k:0})
   }
   document.addEventListener('play',e=>this.loop(e.target),true)
+  studyHub.init()
   const bar=document.querySelector('.bar')
   const search=document.createElement('button')
   search.className='tool deskSearch'
@@ -70,6 +71,7 @@ const desk={
     wordData.pairs.push([w.example,pictureTranslations[w.id],'Lingo · '+w.en]);seen.add(norm(w.example))
    }
   }
+  wordData.pairs.push(...practiceData[0])
  },
  rememberY(path){try{sessionStorage.setItem('lingoY'+path,String(scrollY))}catch{}},
  font(n){this.data.size=Math.min(130,Math.max(90,Number(n)||100));document.documentElement.style.setProperty('--studySize',this.data.size+'%')},
@@ -103,6 +105,7 @@ const desk={
   const exam=!!main.querySelector('.timerbar')
   const compact=exam||!!main.querySelector('#patternQuiz,#feedback,#picChoices,#typedPlus,#tileBank')
   document.body.classList.toggle('studyCompact',compact)
+  studyHub.page(path,exam)
   const active=path==='/'?0:page===6?2:path.includes('loi-sai')||path.includes('cau-sai')?3:page===1?1:4
   Array.from(el('studyDock').children).slice(0,5).forEach((b,i)=>b.setAttribute('aria-current',active===i?'page':'false'))
   if(path==='/')main.insertAdjacentHTML('afterbegin',this.recent()+link('Không gian cá nhân · Học và ôn tập','desk.home()'))
@@ -188,11 +191,14 @@ const desk={
     old.forEach(([k])=>localStorage.removeItem(k))
     for(const [k,v] of pairs)localStorage.setItem(k,JSON.stringify(v))
    }catch(e){this.keys().forEach(k=>localStorage.removeItem(k));old.forEach(([k,v])=>localStorage.setItem(k,v));throw e}
+   studyHub.reloading=true
    location.reload()
   }catch{alert('Không thể khôi phục. Kiểm tra định dạng tệp và dung lượng trình duyệt.')}
  },
  home(k='',i=0){
   if(k==='conversation')return this.conversation(Math.min(199,Math.max(0,Math.floor(i))))
+  if(k==='reading')return studyHub.reading(i)
+  if(k==='syntax')return studyHub.syntax(i)
   if(k==='speaking')return this.speaking(i)
   if(k==='essay')return this.essay(i)
   if(k==='frames')return this.framesPage(i)
@@ -258,11 +264,24 @@ const desk={
   const wrong=this.data.retry||{}
   this.quiz(this.shuffle([...new Map(pool.map(q=>[q.p,q])).values()]).sort((a,b)=>(wrong[b.p]||0)-(wrong[a.p]||0)).slice(0,n*2),n*60,'TOEIC · Part 5')
  },
- quiz(qs,seconds,title,menu=''){
+ quiz(qs,seconds,title,menu='',resume=null){
   clearInterval(this.timer)
-  const start=Date.now(),log=[]
+  if(!qs.length)return this.modal(title,'Chưa có câu phù hợp.')
+  qs=qs.map(q=>({...q}))
+  const start=resume?.start||Date.now(),log=resume?.log||[]
+  const key=title
+  const checkpoint=()=>{
+   const drafts=this.data.quizzes??={}
+   delete drafts[key]
+   const compact=({w,...q})=>({...q,card:w?.key??q.card})
+   drafts[key]={title,seconds,start,qs:qs.map(compact),log:log.map(({q,...x})=>x)}
+   for(const k of Object.keys(drafts).slice(0,-6))delete drafts[k]
+   this.save()
+  }
+  checkpoint()
   const finish=()=>{
    clearInterval(this.timer)
+   delete this.data.quizzes[key]
    const score=log.filter(x=>x.ok).length
    const summary=title+' · '+score+'/'+qs.length+' · '+Math.round((Date.now()-start)/1000)+'s'
    learning.history=[dayKey()+' · '+summary,...(learning.history||[])].slice(0,50)
@@ -276,15 +295,27 @@ const desk={
    const q=qs[log.length]
    if(!q)return finish()
    const t=Date.now()
-   this.modal(title,menu+'<small>Câu '+(log.length+1)+' / '+qs.length+' · <span id="quickClock"></span></small>'+(q.body?'<article style="white-space:pre-line">'+safe(q.body)+'</article>':'')+'<h3>'+safe(q.p)+'</h3><form id="quickForm">'+(q.o.length?q.o.map((v,i)=>'<button type="button" class="item">'+safe(v)+'</button>').join(''):'<input required autocomplete="off" id="quickAnswer"><button>Kiểm tra</button>')+'</form><div id="quickResult"></div>')
+   const showText=x=>q.school?examText(x):safe(x)
+   this.modal(title,menu+'<small>Câu '+(log.length+1)+' / '+qs.length+' · <span id="quickClock"></span></small>'+(q.body?'<article style="white-space:pre-line">'+showText(q.body)+'</article>':'')+'<h3 style="white-space:pre-line">'+showText(q.p)+'</h3><form id="quickForm">'+(q.o.length?q.o.map((v,i)=>'<button type="button" class="item">'+showText(v)+'</button>').join(''):'<input required autocomplete="off" id="quickAnswer"><button>Kiểm tra</button>')+'</form><div id="quickResult"></div>')
    if(q.listen){
     const b=document.createElement('button')
     b.className='link';b.textContent='▶ Nghe';b.onclick=()=>speak(q.listen)
     el('quickForm').before(b)
+    if(q.reflex)b.click()
    }
    const form=el('quickForm')
+   if(el('quickAnswer')){
+    const input=el('quickAnswer')
+    input.value=resume?.typed||''
+    this.data.quizzes[key].typed=input.value
+    resume=null
+    input.oninput=()=>{this.data.quizzes[key].typed=input.value;this.save()}
+   }
    const check=choice=>{
-    const ok=norm(choice)===norm(q.a)||!!q.accept?.some(x=>norm(x)===norm(choice))
+    if(form.hidden)return
+    if(seconds&&Date.now()-start>=seconds*1000)return finish()
+    const ok=(q.full?patternText(choice)===patternText(q.a):norm(choice)===norm(q.a))||!!q.accept?.some(x=>norm(x)===norm(choice))
+    studyHub.record(q,title,ok)
     const saved=this.data.quickErrors??={}
     const mark=JSON.stringify([q.p,q.a,q.body])
     if(ok)delete saved[mark];else{const {w,...item}=q;saved[mark]={item,count:(saved[mark]?.count||0)+1}}
@@ -295,14 +326,16 @@ const desk={
      const stage=ok?Math.min(5,1+(learning.cards[q.w.key]?.stage||0)):0
      learning.cards[q.w.key]={stage,day:dayKey([0,1,3,7,14,30][stage])}
     }
-    this.save()
+    checkpoint()
     form.hidden=true
     el('quickResult').innerHTML='<b style="color:'+(ok?'var(--accent)':'#d44949')+'">'+(ok?'Đúng':'Sai · '+safe(choice))+' → '+safe(q.a)+'</b><p>'+safe(q.e)+'</p><button class="link">Tiếp tục →</button>'
+    if(q.guide)el('quickResult').insertAdjacentHTML('beforeend',studyHub.reasons(q))
     el('quickResult').querySelector('button').onclick=next
    }
    form.onsubmit=e=>{e.preventDefault();check(el('quickAnswer').value)}
    if(q.o.length)Array.from(form.children).forEach((b,i)=>b.onclick=()=>check(q.o[i]))
   }
+  if(log.length>=qs.length||seconds&&Date.now()-start>=seconds*1000)return finish()
   next()
   if(qs.length)this.timer=setInterval(()=>{
    if(!this.dialog.open||!el('quickClock'))return clearInterval(this.timer)
@@ -419,7 +452,7 @@ Object.assign(desk,{
   el('dropPack').onclick=async()=>{
    if(!confirm('Xóa các tệp phương tiện đã tải?'))return
    await caches.delete(name)
-   for(const n of names.filter(x=>x==='lingo-shell-v48'+name.slice('lingo-study-v3'.length)))await (await caches.open(n)).delete(name.slice('lingo-study-v3'.length)+'/pack-ready')
+   for(const n of names.filter(x=>x==='lingo-shell-v49'+name.slice('lingo-study-v3'.length)))await (await caches.open(n)).delete(name.slice('lingo-study-v3'.length)+'/pack-ready')
    this.storage()
   }
  }
@@ -435,12 +468,12 @@ Object.assign(desk,{
   this.quiz(a.slice(0,10).map(x=>x.item),0,'Ôn lỗi luyện nhanh')
  },
  soundMenu(){
-  this.modal('500 cặp từ khác một âm','<p>Chọn một bộ, nhấn Nghe rồi chọn từ vừa nghe. Cặp âm Mỹ theo <a href="CMU-LICENSE.txt" target="_blank">CMUdict</a>. Giọng đọc phụ thuộc thiết bị.</p><div class="filters">'+Array.from({length:50},(_,i)=>'<button onclick="desk.soundsQuiz('+i+')">'+(10*i+1)+'–'+(10*i+10)+'</button>').join('')+'</div>')
+  this.modal('1.000 cặp từ khác một âm','<p>Chọn một bộ, nhấn Nghe rồi chọn từ vừa nghe. Cặp âm Mỹ theo <a href="CMU-LICENSE.txt" target="_blank">CMUdict</a>. Giọng đọc phụ thuộc thiết bị.</p><div class="filters">'+Array.from({length:this.sounds.length/10},(_,i)=>'<button onclick="desk.soundsQuiz('+i+')">'+(10*i+1)+'–'+(10*i+10)+'</button>').join('')+'</div>')
  },
  soundsQuiz(i){
   this.quiz(this.shuffle(this.sounds.slice(i*10,i*10+10)).map(pair=>{
    const a=this.shuffle(pair)[0]
-   return {a,listen:a,p:'Bạn nghe thấy từ nào?',o:this.shuffle(pair),e:pair.map(x=>x+' · '+deck.find(w=>w.en.toLowerCase()===x).vi).join(' / ')}
+   return {a,listen:a,p:'Bạn nghe thấy từ nào?',o:this.shuffle(pair),e:pair.map(x=>x+' · '+(deck.find(w=>w.en.toLowerCase()===x)?.vi||practiceData[2][x])).join(' / ')}
   }),0,'Phân biệt âm')
  },
  readShelf(c=0){
@@ -489,14 +522,8 @@ Object.assign(desk,{
    const [head,particle]=prep.split(' ')
    const a=preps?particle:word
    const p=preps?s.replace(new RegExp('\\b'+prep+'\\b'),head+' ___'):s.replace(new RegExp('\\b'+word+'\\b'),'___')
-   const tokens=new Set(s.toLowerCase().split(/\W+/))
-   const dist=[...new Set(this.shuffle(choices).filter(w=>w!==a&&!tokens.has(w)&&!s.toLowerCase().includes(w)))]
-   if(!preps){
-    const len=a.split(' ').length
-    const close=dist.filter(x=>x.split(' ').length===len)
-    if(close.length>=3)dist.splice(0,dist.length,...close)
-   }
-   return {p,a,o:this.shuffle([a,...dist.slice(0,3)]),e:s+' · '+word+' — '+vi,body:preps?'Khôi phục câu gốc · '+head+' …':'Gợi ý nghĩa · '+vi}
+   const dist=studyHub.distractors(a,s,vi,choices,preps)
+   return {p,a,o:this.shuffle([a,...dist.slice(0,3)]),e:s+' · '+word+' — '+vi,guide:true,preps,course:deck.find(w=>w.en===word)?.topic.course,skill:preps?'Ngữ pháp':'Từ vựng',body:preps?'Khôi phục câu gốc · '+head+' …':'Gợi ý nghĩa · '+vi}
   }),i<0?600:0,(preps?'Giới từ':'Luyện dạng Part 5')+(i<0?' · Trộn':' · Bộ '+(i+1)))
  }
 })
@@ -504,7 +531,7 @@ Object.assign(desk,{
 Object.assign(desk,{
  conversations(){
   if(this.scenes)return this.scenes
-  const groups=tests.flatMap((t,i)=>isToe(i)?t.sections[0].blocks.map(b=>({b,name:t.name})):[])
+  const groups=tests.slice(0,20).flatMap((t,i)=>isToe(i)?t.sections[0].blocks.map(b=>({b,name:t.name})):[])
   const mini=new Map()
   for(const {b,name} of groups)if(+b.part===2){
    const first=b.audio.split('|')[0]
@@ -550,7 +577,7 @@ Object.assign(desk,{
    ['Từ và cụm từ','M4 19V5a2 2 0 0 1 2-2h13v14H6a2 2 0 0 0 0 4h13M9 13l3-7 3 7M10 11h4',[
     ['Kho từ mở rộng','extra()'],['Cụm động từ và thành ngữ','wordGroups()'],['Tra cụm từ','catalogue()'],['Họ từ mở rộng','wordGroups(2)']]],
    ['Nghe và nói','M3 13v-1a9 9 0 0 1 18 0v1M3 13h4v7H5a2 2 0 0 1-2-2zM21 13h-4v7h2a2 2 0 0 0 2-2z',[
-    ['500 cặp âm','soundMenu()'],['Nối âm và trọng âm','stress()'],['Hội thoại theo vai','conversation()'],['Luyện nói theo mẫu','shadowLesson()']]],
+    ['1.000 cặp âm','soundMenu()'],['Nối âm và trọng âm','stress()'],['Hội thoại theo vai','conversation()'],['Luyện nói theo mẫu','shadowLesson()']]],
    ['Cấu trúc và cách dùng','M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4',[
     ['400 mẫu kết hợp','framesPage()'],['Cụm từ và giới từ','workBank(true)'],['Họ từ, đồng nghĩa và trái nghĩa','relations()'],['500 cặp dễ nhầm','confuse()']]],
    ['Đọc, viết và luyện thi','M14 5l5 5M4 20l5-1L21 7l-5-5L4 14zM13 20h8',[

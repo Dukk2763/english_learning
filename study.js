@@ -1,0 +1,602 @@
+const studyHub={
+ get data(){return desk.data},
+ init(){
+  desk.sounds.push(...practiceData[1])
+  const paths=new Set(clips.map(c=>c.path))
+  for(let j=0;clips.length<500&&j<3000;j++){
+   const w=picWords[j*997%3000],path='audio/pic-'+w.id+'-example.mp3'
+   if(!paths.has(path))clips.push({l:{title:picTopics[w.t].title+' · '+w.en,course:deck.find(v=>v.photo===w.id)?.topic.course??0},text:w.example,path,k:0})
+  }
+  this.style()
+  this.data.seq??=0
+  for(const {item} of Object.values(this.data.quickErrors||{}))if(!item.quickId)this.record(item,'Luyện nhanh',false)
+  let active=Date.now(),last=active
+  for(const e of ['pointerdown','keydown','scroll','input'])addEventListener(e,()=>active=Date.now(),{passive:true})
+  const tick=()=>{
+   const t=Date.now(),gap=t-last;last=t
+   if(this.reloading||document.hidden||t-active>90000||gap>35000)return
+   const times=this.data.time??={}
+   times[dayKey()]=(times[dayKey()]||0)+Math.round(gap/1000)
+   if(JSON.parse(localStorage.lingoPractice1||'{}').workspace?.seq===this.data.seq){
+    const copy=JSON.parse(localStorage.lingoPractice1||'{}')
+    if(copy.workspace){copy.workspace.time=times;try{localStorage.lingoPractice1=JSON.stringify(copy)}catch{}}
+   }
+   this.remind()
+  }
+  setInterval(tick,30000)
+  addEventListener('pagehide',tick)
+  document.addEventListener('visibilitychange',()=>{last=active=Date.now()})
+  document.addEventListener('selectionchange',()=>this.selection())
+  addEventListener('scroll',()=>this.progress(),{passive:true})
+ },
+ record(q,title,ok){
+  const d=this.data,info=d.quickInfo??={},key=JSON.stringify([q.p,q.a,q.body])
+  const original=d.quickErrors?.[key]?.item
+  if(ok&&!original&&!q.quickId){
+   const course=q.course??q.w?.topic.course??(/TOEIC|Part [57]/.test(title)?1:/IELTS/.test(title)?2:0)
+   const skill=q.skill||(q.listen?'Nghe':/Part 7|Reading/.test(title)?'Đọc hiểu':/ngữ pháp|Part 5|câu/i.test(title)?'Ngữ pháp':'Từ vựng')
+   const group=100000000+course*10+["Nghe","Đọc hiểu","Ngữ pháp","Viết","Từ vựng"].indexOf(skill)
+   info[group]={course,skill,title,prompt:""}
+   recordError("quick:"+group,true);return
+  }
+  const id=q.quickId||original?.quickId||(d.seq=(d.seq||0)+1)
+  if(!Number.isSafeInteger(id)||id<1)return
+  q.quickId=id
+  const course=q.course??q.w?.topic.course??(/TOEIC|Part [57]/.test(title)?1:/IELTS/.test(title)?2:0)
+  const skill=q.skill||(q.listen?'Nghe':/Part 7|Reading/.test(title)?'Đọc hiểu':/ngữ pháp|Part 5|câu/i.test(title)?'Ngữ pháp':'Từ vựng')
+  q.course=course;q.skill=skill
+  info[id]??={course,skill,title,prompt:q.p}
+  recordError('quick:'+id,ok)
+  if(ok&&d.retry)delete d.retry[q.p]
+ },
+ review(id){
+  const r=Object.values(this.data.quickErrors||{}).find(x=>x.item.quickId===id)
+  if(!r)return mistakes()
+  desk.quiz([r.item],0,'Ôn câu sai')
+  desk.dialog.addEventListener('close',()=>{if(routePath().includes('cau-sai'))mistakes()},{once:true})
+ },
+ draftHTML(){
+  const list=Object.values(this.data.quizzes||{})
+  return list.length?'<details open><summary>Bài luyện đang làm</summary>'+list.map((r,i)=>'<button class="item" onclick="studyHub.resume('+i+')">'+safe(r.title)+' · '+r.log.length+'/'+r.qs.length+' →</button>').join('')+'</details>':''
+ },
+ refreshDrafts(){if(el('pendingPractice'))el('pendingPractice').innerHTML=this.draftHTML()},
+ resume(i){
+  const r=Object.values(this.data.quizzes||{})[i]
+  if(!r)return
+  const qs=r.qs.map(q=>({...q,w:deck.find(w=>w.key===q.card)}))
+  desk.quiz(qs,r.seconds,r.title,'',{...r,log:r.log.map((x,j)=>({...x,q:qs[j]}))})
+ },
+ reasons(q){
+  const bank=desk.bank??=desk.makeBank()
+  return '<details><summary>Đối chiếu từng phương án</summary>'+q.o.map(x=>{
+   const vi=(q.preps&&this.particles[x])||bank.find(r=>r[0]===x)?.[1]||deck.find(w=>w.en===x)?.vi||'Xem cách dùng trong câu'
+   return '<p><b>'+safe(x)+'</b> · '+safe(vi)+'<br>'+safe(q.p.replace('___',x))+(x===q.a?' ✓ Câu gốc':q.preps?' · Khác cách kết hợp trong bản gốc.':' · Khác nghĩa đích ở phần gợi ý.')+'</p>'
+  }).join('')+'</details>'
+ },
+ scale(raw){
+  const v=raw.map(x=>5+5*Math.round(98*x/100))
+  return '<b>Chỉ số luyện tập '+v.reduce((a,b)=>a+b,0)+'/990</b> · Nghe '+v[0]+' · Đọc '+v[1]+'. Mỗi phần nội suy tuyến tính 5–495 và làm tròn đến 5 điểm. Không dùng để dự đoán điểm thi thật.'
+ },
+ result(i,a){
+  const v=[0,1].map(j=>mark(i,a,j)),d=this.data
+  const results=d.results??=[]
+  const errors={}
+  tests[i].sections.slice(0,2).forEach((s,j)=>s.blocks.forEach(b=>b.qs.forEach((q,k)=>{
+   const value=a.answers[j]?.[b.start+k]
+   if(correct(q,value))return
+   const kind=!value?(a.timedOut?.[j]?'Bỏ trống khi hết giờ':'Bỏ trống'):!j?'Nghe':/infer|imply|suggest|probably/i.test(q.p)?'Suy luận':/meaning|closest|word|synonym/i.test(q.p)?'Từ vựng':isToe(i)&&b.part===5?'Điền câu':'Đọc hiểu'
+   errors[kind]=(errors[kind]||0)+1
+  })))
+  results.unshift({i,v,errors,date:dayKey()});results.splice(80)
+ },
+ page(path,exam){
+  if(!el('studyDock'))return
+  el('textActions')?.remove()
+  el('readBar')?.remove()
+  if(main.querySelector('article,blockquote,#parallelText,.passage')){
+   main.insertAdjacentHTML('beforeend','<progress id="readBar" aria-label="Tiến độ đọc" max="100" value="0"></progress>')
+   this.progress()
+  }
+  if(exam)return
+  if(path==='/'||path==='/goc-hoc'||path==='/tien-do'){
+   const d=this.data,list=Object.values(d.quizzes||{})
+   const resume=this.draftHTML()
+   const block='<section class="panel studyToday"><h3>Hôm nay · '+Math.floor((d.time?.[dayKey()]||0)/60)+' phút học</h3><div class="filters">'+
+    [['Thử thách hôm nay','daily()'],['Tạo đề','custom()'],['Sổ tay','notes()'],['Tiến bộ','stats()'],['Tuỳ chỉnh','options()']].map(([t,f])=>'<button onclick="studyHub.'+f+'">'+t+'</button>').join('')+'</div>'+
+    '<div id="pendingPractice">'+resume+'</div>'+'</section>'
+   if(path==='/goc-hoc')main.querySelector('h2')?.insertAdjacentHTML('afterend',block)
+   else main.insertAdjacentHTML('afterbegin',block)
+  }
+  if(path==='/thi-thu')main.querySelector('h2')?.insertAdjacentHTML('afterend','<button class="link" onclick="studyHub.custom()">Tạo đề theo kỹ năng</button>')
+  if(path!=='/'){
+   const crumbs=document.createElement('div');crumbs.className='breadcrumbs'
+   crumbs.innerHTML='<button onclick="show(0)">Trang chủ</button> / '+(path.split('/').length>2?'<button onclick="show('+page+')">'+safe(labels[page]||'Tự học')+'</button> / ':'')+safe(document.title.split(' · Lingo')[0])
+   main.prepend(crumbs)
+  }
+  if(path==='/thi-thu')main.querySelector('h2')?.insertAdjacentHTML('afterend','<button class="link" onclick="studyHub.school()">THPT theo chuyên đề</button>')
+  if(path.startsWith('/hoc/patterns/')||path==='/goc-hoc')main.querySelector('h2')?.insertAdjacentHTML('afterend','<div class="filters"><button onclick="studyHub.syntaxMenu()">600 bài vận dụng cấu trúc</button><button onclick="studyHub.frames()">600 mẫu câu mở rộng</button><button onclick="studyHub.library()">Đọc A1–C2</button><button onclick="studyHub.language(0)">Giao tiếp nghề nghiệp</button><button onclick="studyHub.language(1)">Phân biệt từ gần nghĩa</button></div>')
+  this.restoreMarks()
+ },
+ progress(){const b=el('readBar');if(b)b.value=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)},
+ stats(){
+  const d=this.data,history=d.results||[]
+  const bars=Array.from({length:7},(_,j)=>{
+   const day=dayKey(j-6),min=Math.floor((d.time?.[day]||0)/60)
+   return '<label>'+day.slice(5)+' <meter value="'+min+'" max="'+Math.max(30,...Object.values(d.time||{}).map(x=>x/60))+'"></meter> '+min+' phút</label>'
+  }).join('<br>')
+  desk.modal('Tiến bộ của bạn',this.trend()+bars+'<p>Tính thời gian tab hiển thị có tương tác trong 90 giây gần nhất. Cập nhật mỗi 30 giây.</p>'+link('Xem kỹ năng yếu',"lab('insights')")+'<h3>So sánh kết quả</h3>'+history.map((r,j)=>{
+   const old=history.slice(j+1).find(x=>isToe(x.i)===isToe(r.i))
+   return '<section class="panel"><b>'+safe(tests[r.i].name)+' · '+safe(r.date)+'</b><p>'+r.v.map((x,k)=>(k?'Đọc ':'Nghe ')+Number(x)+(old?' ('+(x>=old.v[k]?'+':'')+(x-old.v[k])+')':'')).join(' · ')+'</p>'+Object.entries(r.errors).map(([name,n])=>safe(name)+' '+Number(n)).join(' · ')+'</section>'
+  }).join('')+(history.length?'':'<p>Hoàn thành đề TOEIC hoặc IELTS để xem thay đổi theo từng kỹ năng.</p>'))
+ },
+
+ custom(){
+  desk.modal('Tạo đề luyện tập','<div class="studioForm"><label>Khóa<select id="practiceCourse">'+names.map((n,i)=>'<option value="'+i+'">'+n+'</option>').join('')+'</select></label><label>Kỹ năng<select id="practiceType"><option>Đọc hiểu</option><option>Nghe</option><option>Từ vựng</option><option>Ngữ pháp</option><option>Phản xạ nghe</option></select></label><label>Số câu<input type="number" min="1" max="50" value="10" id="practiceN"></label><label>Số phút (0 để tự do)<input type="number" min="0" max="120" value="15" id="practiceMin"></label><label>Độ khó<select id="practiceLevel"><option>Thích ứng</option><option>Cơ bản</option><option>Nâng cao</option></select></label></div><div class="filters"><button onclick="studyHub.generate()">Bắt đầu</button><button onclick="studyHub.generate(true)">In / PDF</button></div><p id="poolInfo">Độ khó ước lượng theo độ dài văn bản và dạng câu hỏi. Phản xạ nghe dùng giọng của thiết bị.</p>')
+ },
+ pool(c,k){
+  if(k===0||k===1)return skillLibraryRows(c,k?0:1).flatMap(x=>{
+   const g=quizGroup(x.id)
+   return (g?.cards||[]).filter(q=>q.p&&q.a&&typeof q.a==='string').map(q=>({p:q.p,a:q.a,o:q.o||[],course:c,skill:k?'Nghe':'Đọc hiểu',body:k?'':g.text,listen:k?g.text:'',e:q.note||q.example||q.a}))
+  })
+  if(k===3)return lessons.filter(l=>l.course===c&&/ngữ pháp/i.test(l.type)).flatMap(l=>l.q.map(([p,opts,e])=>({p,a:opts.split('/')[0],o:desk.shuffle(opts.split('/')),e:e||l.tip,course:c,skill:'Ngữ pháp'})))
+  const rows=desk.shuffle(deck.filter(w=>w.topic.course===c))
+  return rows.map((w,i)=>{
+   const others=rows.slice(i+1,i+10).concat(rows.slice(0,10))
+   const a=k===4?w.vi:w.en
+   const dist=[...new Set(others.filter(x=>x.en!==w.en&&x.vi!==w.vi).map(x=>k===4?x.vi:x.en))].slice(0,3)
+   return {p:k===4?'Chọn nghĩa của từ vừa nghe':w.vi,listen:k===4?w.en:'',reflex:k===4,a,o:desk.shuffle([a,...dist]),e:w.example,course:c,skill:k===4?'Nghe':'Từ vựng',w}
+  })
+ },
+ generate(print=false){
+  if(![el('practiceN'),el('practiceMin')].every(x=>x.value!==''&&x.reportValidity()))return
+  const c=+el('practiceCourse').value,k=el('practiceType').selectedIndex,n=+el('practiceN').value,sec=+el('practiceMin').value*60
+  const pool=this.pool(c,k),level=el('practiceLevel').selectedIndex
+  const length=q=>(q.body||q.listen||'').length+q.p.length+q.a.length+(/infer|suggest|probably/i.test(q.p)?500:0)
+  const ordered=desk.shuffle(pool).sort((a,b)=>length(a)-length(b))
+  const count=Math.max(n,Math.ceil(ordered.length/2))
+  const selected=desk.shuffle(level===1?ordered.slice(0,count):level===2?ordered.slice(-count):ordered)
+  const missed=new Set(Object.values(this.data.quickErrors||{}).map(x=>x.item.p))
+  if(!level)selected.sort((a,b)=>Number(missed.has(b.p))-Number(missed.has(a.p)))
+  const qs=selected.slice(0,n)
+  if(qs.length<n){el('poolInfo').textContent='Kho này có '+qs.length+' câu. Hãy giảm số câu hoặc chọn kỹ năng khác.';return}
+  const title=names[c]+' · '+el('practiceType').value+' · '+n+' câu'
+  if(print)return this.print(title,qs.map((q,j)=>[j+1,q.body,q.p,...q.o].filter(Boolean).join('\n')).concat(['ĐÁP ÁN VÀ LỜI THOẠI'],qs.map((q,j)=>(j+1)+'. '+q.a+' · '+(q.listen||q.e))))
+  desk.quiz(qs,sec,title)
+ },
+ daily(c=this.data.course||0){
+  const d=this.data
+  d.course=c
+  const day=dayKey(),miss=Object.values(d.quickErrors||{}).filter(r=>r.item.course===c)
+  const due=deck.filter(w=>w.topic.course===c&&learning.cards[w.key]?.day<=dayKey(1))
+  const stats={}
+  for(const [id,counts] of Object.entries(learning.skillStats||{})){
+   let r
+   try{r=describeError(id)}catch{continue}
+   if(!r||r.course!==c)continue
+   const a=stats[r.skill]??=[0,0];a[0]+=counts[0];a[1]+=counts[1]
+  }
+  const days=Math.ceil((Date.parse(d.date)-Date.parse(day))/86400000)
+  const weak=Object.entries(stats).filter(x=>x[1][0]>=3).sort((a,b)=>b[1][1]/b[1][0]-a[1][1]/a[1][0])[0]
+  const type=({'Nghe':1,'Đọc hiểu':0,'Ngữ pháp':3,'Từ vựng':2})[weak?.[0]]??2
+  const n=days>=0&&days<=7?15:10
+  const pool=this.pool(c,type)
+  const accuracy=weak?1-weak[1][1]/weak[1][0]:0.6
+  const ranked=pool.sort((a,b)=>(a.body||a.listen||a.p).length-(b.body||b.listen||b.p).length)
+  const cap=Math.max(n,Math.ceil(pool.length*.6))
+  const rows=!pool.length?this.pool(c,2):accuracy<.5?ranked.slice(0,cap):accuracy>.8?ranked.slice(-cap):ranked
+  const rank=q=>[...day+q.p+q.a].reduce((n,s)=>(n*31+s.charCodeAt(0))>>>0,11)
+  const risk=new Set(due.map(w=>w.key))
+  rows.sort((a,b)=>Number(risk.has(b.w?.key))-Number(risk.has(a.w?.key))||rank(a)-rank(b))
+  this.dailyQs=[...new Map([...miss.slice(0,4).map(x=>x.item),...rows].map(q=>[JSON.stringify([q.p,q.a,q.body]),q])).values()].slice(0,n)
+  const dateKey=day+'-'+c
+  const cache=d.challenge??={}
+  for(const k of Object.keys(cache))if(!k.startsWith(day))delete cache[k]
+  cache[dateKey]??=this.dailyQs.map(({w,...q})=>({...q,card:w?.key}))
+  this.dailyQs=cache[dateKey].map(q=>({...q,w:q.card==null?undefined:deck[q.card]}))
+  this.dailyTitle=names[c]+' · '+day
+  desk.modal('Thử thách hôm nay','<div class="filters">'+names.map((t,j)=>'<button class="'+(j===c?'active':'')+'" onclick="studyHub.daily('+j+')">'+t+'</button>').join('')+'</div><p>'+safe(weak?.[0]||'Từ vựng')+' · '+due.length+' thẻ đến hạn trước ngày kia · '+miss.length+' lỗi luyện nhanh</p><p>'+(days>=0?'Còn '+days+' ngày đến kỳ thi. ':'')+'Ưu tiên câu sai và kỹ năng có tỷ lệ lỗi cao. Tuần cuối tăng từ 10 lên 15 câu.</p><div class="filters"><button onclick="desk.quiz(studyHub.dailyQs,0,studyHub.dailyTitle)">Luyện '+this.dailyQs.length+' câu</button><button onclick="lab(\'plan\')">Lịch học</button></div>')
+  desk.save()
+ },
+ selection(){
+  const sel=getSelection(),txt=sel.toString().trim()
+  el('textActions')?.remove()
+  if(!txt||!sel.rangeCount||txt.length>500||!main.contains(sel.anchorNode)||!main.contains(sel.focusNode)||document.querySelector('dialog[open],.timerbar')||document.activeElement?.matches('textarea,input'))return
+  const r=sel.getRangeAt(0).cloneRange(),box=document.createElement('div')
+  box.id='textActions';box.className='filters'
+  const parent=r.startContainer.parentElement.closest('article,blockquote,p,li')
+  const action=(name,fn)=>{
+   const b=document.createElement('button');b.textContent=name;b.onmousedown=e=>e.preventDefault()
+   b.onclick=()=>{box.remove();sel.removeAllRanges();fn()};box.appendChild(b)
+  }
+  action('Dịch / Tra',()=>this.translate(txt))
+  action('Nghe',()=>speak(txt))
+  action('Lưu đoạn',()=>{
+   const note=prompt('Ghi chú hoặc bản dịch của bạn','')
+   if(note===null)return
+   const items=this.data.excerpts??=[]
+   items.unshift({path:routePath(),text:txt,note,context:parent?.textContent||''})
+   desk.save();this.restoreMarks()
+  })
+  document.body.appendChild(box)
+ },
+ restoreMarks(){
+  for(const x of this.data.excerpts||[]){
+   if(x.path!==routePath()||!x.context)continue
+   const p=[...main.querySelectorAll('article,blockquote,p,li')].find(p=>p.textContent===x.context)
+   if(!p)continue
+   const walker=document.createTreeWalker(p,NodeFilter.SHOW_TEXT)
+   while(walker.nextNode()){
+    const node=walker.currentNode,i=node.data.indexOf(x.text)
+    if(i<0||node.parentElement.closest('mark,button'))continue
+    const r=document.createRange();r.setStart(node,i);r.setEnd(node,i+x.text.length)
+    const m=document.createElement('mark');m.className='userMark';m.title=x.note;r.surroundContents(m);break
+   }
+  }
+ },
+ notes(){
+  const d=this.data
+  desk.modal('Sổ tay','<div class="filters"><button onclick="studyHub.addWord()">Thêm từ</button><button onclick="studyHub.printNotes()">In / PDF</button><button onclick="studyHub.exportWords()">Xuất CSV</button></div><label>Nhập TXT, CSV hoặc XLSX · hai cột Anh và Việt, trang tính đầu<input type="file" accept=".txt,.csv,.tsv,.xlsx" onchange="studyHub.importWords(this.files[0])"></label><div id="importResult"></div><h3>Đoạn đã lưu</h3>'+(d.excerpts||[]).map((x,j)=>'<section class="panel"><b>'+safe(x.text)+'</b><p>'+safe(x.note)+'</p><button class="link" onclick="desk.open(desk.data.excerpts['+j+'])">Về bài</button> <button class="link" onclick="studyHub.removeClip('+j+')">Xóa</button></section>').join('')+'<h3>Từ cá nhân</h3>'+Object.values(d.words||{}).map(w=>'<p>'+safe(w.en)+' · '+safe(w.vi)+'</p>').join('')+'<h3>Ghi chú bài học</h3>'+Object.values(d.notes||{}).map(t=>'<p>'+safe(t)+'</p>').join(''))
+ },
+ removeClip(j){if(confirm('Xóa đoạn đã lưu?')){this.data.excerpts.splice(j,1);desk.save();main.querySelectorAll('.userMark').forEach(m=>m.replaceWith(m.textContent));this.restoreMarks();this.notes()}},
+ addWord(){
+  const en=prompt('Từ hoặc cấu trúc')?.trim()
+  if(!en)return
+  const vi=prompt('Nghĩa tiếng Việt')?.trim()
+  if(vi)this.keep([[en,vi]])
+ },
+ keep(rows){
+  const words=this.data.words??={}
+  let n=0
+  for(const [en,vi] of rows){
+   if(!en||!vi||en.length>120||vi.length>300||words[en]||/[<>]/.test(en+vi)||/^[=+\-@]/.test(en)||/^english$/i.test(en))continue
+   words[en]={en,vi,s:en,p:'___'};n++
+  }
+  desk.save();this.notes();el('importResult').textContent='Đã thêm '+n+' mục, bỏ qua '+(rows.length-n)+' mục trùng hoặc không hợp lệ.'
+ },
+ async importWords(f){
+  if(!f)return
+  if(f.size>500000)return alert('Chọn tệp dưới 500 KB.')
+  if(/\.xlsx$/i.test(f.name)){
+   try{return this.keep(await this.xlsx(f))}catch{return alert('Không đọc được XLSX. Dùng hai cột A, B ở trang tính đầu hoặc lưu CSV.')}
+  }
+  const lines=(await f.text()).split(/\r?\n/).filter(x=>x.trim())
+  this.keep(lines.map(s=>{
+   const match=s.match(/^"((?:[^"]|"")*)"[,;\t]"((?:[^"]|"")*)"$/)
+   return match?match.slice(1).map(x=>x.replaceAll('""','"').trim()):s.split(/[\t;,]/).map(x=>x.trim())
+  }))
+ },
+ exportWords(){
+  const esc=x=>'"'+x.replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"'
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob(['\ufeff'+Object.values(this.data.words||{}).map(w=>esc(w.en)+','+esc(w.vi)).join('\r\n')],{type:'text/csv'}))
+  a.download='lingo.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+ },
+ printNotes(){
+  this.print('Sổ tay Lingo',[...Object.values(this.data.words||{}).map(w=>w.en+' — '+w.vi),...Object.values(this.data.notes||{}),...(this.data.excerpts||[]).map(x=>x.text+' — '+x.note),...Object.keys(learning.errors).map(k=>{try{return describeError(k)?.prompt}catch{return ''}}).filter(Boolean)])
+ },
+ print(title,lines){
+  const win=window.open('','_blank')
+  if(!win)return alert('Cho phép mở cửa sổ in trong trình duyệt.')
+  win.document.title=title
+  win.document.body.style.cssText='white-space:pre-wrap;font:16px/1.5 Arial'
+  win.document.body.textContent=[title,...lines].join('\n\n')
+  win.print()
+ },
+
+ options(){
+  desk.modal('Tuỳ chỉnh học tập','<div class="studioForm"><label>Giãn dòng<select id="spacing">'+[1.5,1.8,2.1].map(x=>'<option '+(x===this.data.spacing?'selected':'')+'>'+x+'</option>').join('')+'</select></label><label>Nền đọc<select id="tone"><option>Mặc định</option><option>Giấy ấm</option><option>Xanh dịu</option></select></label><label>Nhắc học khi đang mở web<input id="reminder" type="time" value="'+safe(this.data.reminder||'')+'"></label></div><div class="filters"><button onclick="studyHub.update()">Lưu</button><button onclick="studyHub.full()">Toàn màn hình</button></div>')
+  el('tone').selectedIndex=this.data.tone||0
+ },
+ full(){
+  desk.dialog.close()
+  if(document.fullscreenElement)document.exitFullscreen()
+  else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>alert('Trình duyệt chưa cho phép toàn màn hình.'))
+  else document.body.classList.toggle('readingFocus')
+ },
+ async update(){
+  const d=this.data
+  d.tone=el('tone').selectedIndex;d.spacing=+el('spacing').value;d.reminder=el('reminder').value
+  this.style();desk.save();desk.dialog.close()
+  if(d.reminder&&'Notification' in window&&Notification.permission==='default')await Notification.requestPermission()
+ },
+ style(){
+  main.dataset.tone=this.data.tone||0
+  main.style.setProperty('--readingSpace',this.data.spacing||1.7)
+ },
+ remind(){
+  const d=this.data
+  if(!d.reminder||d.notified===dayKey()||new Date().toTimeString().slice(0,5)<d.reminder)return
+  d.notified=dayKey()
+  const msg='Đến giờ ôn tập · Mở thử thách hôm nay'
+  if('Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker?.controller)navigator.serviceWorker.ready.then(r=>r.showNotification('Lingo',{body:msg})).catch(()=>{})
+  main.insertAdjacentHTML('afterbegin','<button class="item" onclick="studyHub.daily()">'+msg+'</button>')
+ }
+}
+
+// Preserve whole stimuli and answer ranges. The source identifier also fixes audio URLs.
+studyHub.mixForms=function(){
+ if(tests.length!==20)return
+ const bases=[true,false].map(toe=>tests.map((_,i)=>i).filter(i=>isToe(i)===toe))
+ for(let n=0;n<10;n++)for(let k=0;k<2;k++){
+  const ids=bases[k],t=tests[ids[n]]
+  const sections=t.sections.map((s,si)=>({...s,blocks:s.blocks.map((block,j)=>{
+   const offset=k?(si===3?9:si===2?7+j:si*4+j):si*4+block.part-1
+   const i=ids[(n+offset)%10]
+   const b=tests[i].sections[si].blocks[j]
+   if(!b||b.part!==block.part||b.start!==block.start||b.qs.length!==block.qs.length)throw Error('Incompatible exam section '+i+' '+j)
+   return {...b,recording:b.audio?(b.recording||i+'-'+j):b.recording,origin:tests[i].name,originId:i}
+  })}))
+  tests.push({name:(k?'IELTS Academic':'TOEIC L&R')+' · Phối lại '+(11+n),sections,remix:true})
+  examSlugs.push((k?'ielts-':'toeic-')+(11+n))
+ }
+}
+
+
+Object.assign(studyHub,{
+ particles:{of:'quan hệ, thành phần hoặc sở hữu',to:'đích đến, đối tượng hoặc dấu hiệu của động từ nguyên mẫu',on:'trên bề mặt, chủ đề hoặc ngày',at:'mốc giờ, điểm cụ thể',in:'bên trong, khoảng thời gian hoặc lĩnh vực',for:'mục đích, người hưởng lợi hoặc khoảng thời gian',from:'nguồn gốc hoặc điểm xuất phát',by:'tác nhân, phương tiện hoặc hạn chót',about:'chủ đề hoặc số gần đúng',with:'đi cùng hoặc công cụ',against:'đối lập hoặc tiếp xúc',over:'bên trên hoặc trong suốt',into:'hướng vào hoặc biến đổi',through:'xuyên qua hoặc nhờ vào',as:'vai trò hoặc tư cách',up:'hướng lên hoặc hoàn tất',out:'ra ngoài hoặc kết quả',before:'trước',after:'sau',during:'trong suốt giai đoạn',under:'bên dưới hoặc chịu sự chi phối',without:'thiếu, không có',between:'giữa các đối tượng'},
+ distractors(a,s,vi,choices,prep){
+  if(prep)return desk.shuffle(Object.keys(this.particles).filter(x=>x!==a)).slice(0,3)
+  if(!this.byLength){
+   this.byLength=new Map()
+   for(const [word,meaning] of desk.bank){
+    const len=word.split(' ').length
+    if(!this.byLength.has(len))this.byLength.set(len,new Map())
+    this.byLength.get(len).set(word,meaning)
+   }
+  }
+  const len=a.split(' ').length
+  const avoid=new Set((wordData.lex[a]||[]).flatMap(r=>r.slice(2).flat()))
+  const group=x=>wordData.lex[x]?.[0]?.[0]||(/ing$/.test(x)?'ing':/ed$/.test(x)?'ed':/ly$/.test(x)?'ly':'other')
+  const category=group(a)
+  const res=[]
+  for(const n of [...this.byLength.keys()].sort((x,y)=>Math.abs(x-len)-Math.abs(y-len))){
+   const all=this.byLength.get(n)
+   this.pools??={}
+   const samples=this.pools[n]??=[...all]
+   const pos=Math.floor(Math.random()*samples.length)
+   const entries=desk.shuffle(samples.length<=40?samples:samples.slice(pos,pos+40).concat(samples.slice(0,Math.max(0,pos+40-samples.length)))).sort(([x],[y])=>Number(group(y)===category)-Number(group(x)===category))
+   for(const [word,meaning] of entries){
+    if(s.toLowerCase().includes(word)||word.includes(a)||avoid.has(word)||norm(vi).includes(norm(meaning))||norm(meaning).includes(norm(vi)))continue
+    res.push(word)
+    if(res.length===3)return res
+   }
+  }
+  return res
+ },
+ school(){
+  const all={}
+  for(const [year,{key,items}] of Object.entries(originalPapers)){
+   let body=''
+   items.forEach(([p,o,d,text,e],i)=>{
+    if(text)body=text
+    if(d&&!d.includes('blank')&&!text)body=''
+    const type=/stress/i.test(d)?'Trọng âm':/pronunciation/i.test(d)?'Phát âm':/(closest|opposite).*word/i.test(d)?'Đồng nghĩa và trái nghĩa':/blank/i.test(d)?'Điền đoạn văn':body?'Đọc hiểu':/correction/i.test(d)?'Tìm lỗi sai':/combines|closest in meaning to the sentence|sentence/i.test(d)?'Câu và đoạn văn':'Ngôn ngữ và giao tiếp'
+    const a=o['ABCD'.indexOf(key[i])]
+    ;(all[type]??=[]).push({p:'THPT '+year+' · Câu '+(i+1)+'\n'+(d||'')+'\n'+p,o,a,e,body,course:0,skill:type==='Đọc hiểu'?type:'Ngữ pháp',school:true})
+   })
+  }
+  this.schoolSets=Object.values(all)
+  desk.modal('THPT theo chuyên đề','<p>Trộn tối đa 10 câu từ các đề gốc 2017–2026. Mỗi lượt có 12 phút.</p>'+Object.entries(all).map(([name,items],i)=>'<button class="item" onclick="desk.quiz(desk.shuffle(studyHub.schoolSets['+i+']).slice(0,10),720,this.textContent)">'+name+' · '+items.length+'</button>').join(''))
+ },
+ syntaxMenu(c=0){
+  const rows=patternTopics.filter(t=>t.course===c)
+  desk.modal('Vận dụng cấu trúc','<p>Mỗi bài mở rộng một cấu trúc đã học bằng cách so sánh ngữ cảnh, nghe và tự viết.</p><div class="filters">'+names.map((n,i)=>'<button onclick="studyHub.syntaxMenu('+i+')" class="'+(i===c?'active':'')+'">'+n+'</button>').join('')+'</div><input id="syntaxQ" placeholder="Tìm mẫu câu"><div id="syntaxList"></div>')
+  const draw=()=>el('syntaxList').innerHTML=rows.filter(t=>norm(t.title+' '+t.words[1].frame).includes(norm(el('syntaxQ').value))).map(t=>'<button class="item" onclick="studyHub.syntax('+t.i+')">'+safe(t.words[1].frame.replace('~','___'))+'</button>').join('')
+  el('syntaxQ').oninput=draw;draw()
+ },
+ syntax(i){
+  const t=patternTopics[i]||patternTopics[0]
+  page=7;visit('/goc-hoc/syntax/'+t.i,t.title)
+  render('<h2>'+safe(t.title)+'</h2><div class="filters"><button onclick="studyHub.syntaxMenu('+t.course+')">Chọn bài</button><button onclick="lab(\'patterns\','+t.i+')">Cấu trúc gốc</button><button onclick="studyHub.syntaxQuiz('+t.i+')">Làm bài</button></div><section class="panel"><small>So sánh hai cách diễn đạt</small><h3>'+safe(t.en.replace('~','___'))+'</h3><p>'+safe(t.words[1].frame.replace('~','___'))+'</p><p>'+safe(t.tip)+'</p></section>'+t.words.slice(1,5).map((w,j)=>'<section class="panel"><button class="link" onclick="speak(patternTopics['+t.i+'].words['+(j+1)+'].example)">▶ Câu '+(j+1)+'</button><p>'+safe(w.frame).replace('~','<b>'+safe(w.en)+'</b>')+'</p><details><summary>Đối chiếu bản dịch</summary>'+safe(w.translation)+'</details></section>').join('')+link('Vận dụng với câu khác','studyHub.syntaxQuiz('+t.i+')'))
+ },
+ syntaxQuiz(i){
+  const t=patternTopics[i]
+  desk.quiz(t.words.slice(4).map((w,j)=>({p:j===0?w.frame.replace('~','___'):j===1?'Nghe và chép lại câu':j===2?'Viết lại theo mẫu '+w.frame.replace('~','___'):desk.shuffle(w.example.split(' ')).join(' / '),a:j?w.example:w.en,o:[],course:t.course,body:j===1?'':w.translation,listen:j===1?w.example:'',full:true,skill:j===1?'Nghe':'Viết',e:t.tip+' · '+w.translation})),0,'Vận dụng '+(i+1)+' · '+t.title)
+ },
+ frames(){
+  const rows=patternTopics.map(t=>({t,w:t.words[0]}))
+  desk.modal('600 mẫu câu mở rộng','<input id="frameQ" placeholder="Tìm theo mẫu, từ hoặc nghĩa"><div id="moreFrames"></div>')
+  const draw=()=>el('moreFrames').innerHTML=rows.filter(({t,w})=>norm(w.example+' '+w.translation+' '+t.title).includes(norm(el('frameQ').value))).map(({t,w})=>'<details class="panel"><summary>'+safe(w.frame.replace('~','___'))+'</summary><p>'+safe(w.example)+'</p>'+safe(w.translation)+'<p>'+safe(t.tip)+'</p><button class="link" onclick="studyHub.syntax('+t.i+')">Vận dụng</button></details>').join('')
+  el('frameQ').oninput=draw;draw()
+ }
+})
+
+studyHub.readings=`A1|At the hotel|Du lịch|Where is the guest staying tonight?|Across the street|At the station|On the train|Phòng được đặt ở tòa nhà bên kia đường. Hành lý vẫn được gửi ở quầy lễ tân.
+I arrive at the hotel at ten. My room is not ready yet.|Tôi đến khách sạn lúc mười giờ. Phòng của tôi vẫn chưa sẵn sàng.
+“Can I leave my bag here?” I ask. The man at the desk gives me a ticket.|Tôi hỏi có thể gửi túi ở đây được không. Nhân viên lễ tân đưa tôi một chiếc vé.
+“Your room is across the street,” he says. “Come back here for your bag after lunch.”|Anh ấy nói phòng của tôi ở bên kia đường và dặn tôi quay lại đây lấy túi sau bữa trưa.
+A1|The early shift|Công việc|Who opens the shop on Friday?|Minh|Mai|The driver|Mai thường mở cửa nhưng thứ Sáu Minh làm thay vì Mai đi khám.
+Mai usually opens the shop at seven. On Friday she has a doctor's appointment.|Mai thường mở cửa hàng lúc bảy giờ. Thứ Sáu cô ấy có lịch khám.
+“Can you open the shop for me, Minh?” she asks.|Cô hỏi Minh có thể mở cửa hàng giúp mình được không.
+“Sure. Give me the key tonight. I can be there at six thirty.”|“Được chứ. Tối nay đưa mình chìa khóa nhé. Sáu rưỡi mình có thể có mặt rồi.”
+A2|A return ticket|Du lịch|Why does Lan take the later train?|She can use her ticket on it.|Her train has been cancelled.|She wants a window seat.|Vé giá rẻ chỉ dùng được sau chín giờ. Chuyến 9 giờ 10 phù hợp.
+Lan bought a cheap return ticket online. At the station she saw a train leaving in five minutes.|Lan mua vé khứ hồi giá rẻ trên mạng. Tại ga, cô thấy có chuyến tàu sắp chạy trong năm phút nữa.
+“Is this ticket valid on the eight thirty?” she asked. “Only after nine,” the guard replied.|Cô hỏi vé này có dùng cho chuyến tám rưỡi được không. Nhân viên trả lời rằng vé chỉ có hiệu lực sau chín giờ.
+She bought a newspaper and waited for the nine ten instead.|Cô mua một tờ báo rồi chờ chuyến chín giờ mười.
+A2|The wrong parcel|Thương mại|What does the seller need first?|A photo of the label|A new payment|The original box by post|Người bán yêu cầu xem ảnh nhãn trước khi gửi đúng sản phẩm.
+I ordered a blue lamp but received a green one. I sent the shop a message straight away.|Tôi đặt đèn màu xanh dương nhưng lại nhận được đèn xanh lá. Tôi nhắn cho cửa hàng ngay.
+“Could you send a photo of the label? We need the number under the barcode.”|“Bạn gửi ảnh nhãn hàng giúp chúng tôi được không? Chúng tôi cần số bên dưới mã vạch.”
+An hour after I sent it, the shop confirmed that a blue lamp was on its way.|Một giờ sau khi tôi gửi ảnh, cửa hàng xác nhận đèn xanh dương đang được chuyển đến.
+B1|A question at the interview|Phỏng vấn|What impressed the interviewer?|The applicant checked the cause of a problem.|The applicant worked without breaks.|The applicant promised a new system.|Ứng viên tìm hiểu tại sao đơn bị chậm trước khi đề xuất thay đổi.
+When the interviewer asked about a difficult customer, I told her about a café that kept receiving late deliveries.|Khi người phỏng vấn hỏi về một khách hàng khó tính, tôi kể về quán cà phê thường xuyên nhận hàng muộn.
+Instead of offering another discount, I rode along with the driver. The address was correct, but the loading entrance was on a different street.|Thay vì đề nghị giảm giá thêm, tôi đi cùng tài xế. Địa chỉ đúng nhưng lối giao hàng nằm ở phố khác.
+“You took the trouble to find out why,” she said, making a note. “That's what we look for here.”|“Bạn đã chịu khó tìm hiểu nguyên nhân,” cô vừa nói vừa ghi chú. “Đó là điều chúng tôi tìm kiếm ở đây.”
+B1|A quieter classroom|Giáo dục|Why did more pupils join the discussion?|They had time to prepare.|They received extra marks.|They could leave early.|Một phút ghi ý giúp cả những bạn cần thời gian suy nghĩ có thể tham gia.
+I used to think that the quiet pupils in my class had little to say. Then I changed one small part of my routine.|Tôi từng nghĩ những học sinh ít nói trong lớp chẳng có nhiều điều để chia sẻ. Rồi tôi thay đổi một phần nhỏ trong cách dạy.
+Before calling on anyone, I gave everyone a minute to write down an idea. No one had to hand in the notes.|Trước khi gọi ai phát biểu, tôi cho cả lớp một phút ghi ý tưởng. Không ai phải nộp phần ghi chép đó.
+By the end of the week, pupils who rarely raised a hand were asking to speak first.|Đến cuối tuần, những em hiếm khi giơ tay đã chủ động xin phát biểu trước.
+B2|A release on hold|Công nghệ|What prompted the team to postpone the release?|Customers risked being charged twice.|The new page was slower.|An employee had lost a password.|Thử nghiệm cho thấy thao tác gửi lại khi mạng chậm có thể tạo hai đơn.
+On a fast connection, the redesigned checkout page took half as long to load. The team was ready to roll it out on Monday.|Khi kết nối nhanh, trang thanh toán mới chỉ mất một nửa thời gian để tải. Nhóm đã sẵn sàng triển khai vào thứ Hai.
+A tester on a slow mobile network noticed that the payment button remained active while the first request was pending.|Một kiểm thử viên dùng mạng di động chậm phát hiện nút thanh toán vẫn hoạt động khi yêu cầu đầu tiên đang chờ xử lý.
+Tapping it again created a second order. We held back the release until the service could recognise repeated requests.|Bấm lại tạo ra đơn hàng thứ hai. Chúng tôi hoãn phát hành đến khi dịch vụ nhận diện được các yêu cầu gửi lặp.
+B2|Beyond the headline price|Thương mại|Which expense changed the purchasing decision?|Replacing damaged goods|Staff training|Warehouse rent|Tổn thất do hàng vỡ khiến thùng rẻ hơn lại tốn kém hơn trên mỗi sản phẩm giao thành công.
+A supplier offered us lighter cartons at a price that would have cut our packaging bill by a fifth.|Một nhà cung cấp chào bán thùng nhẹ hơn với mức giá có thể giúp giảm một phần năm chi phí đóng gói.
+Rather than switch immediately, we sent identical orders to two branches using the old and new cartons.|Thay vì chuyển đổi ngay, chúng tôi dùng hai loại thùng cũ và mới để gửi các đơn hàng giống nhau tới hai chi nhánh.
+Once we included the cost of replacing broken jars, the original cartons worked out cheaper per jar delivered intact.|Khi tính cả chi phí thay lọ bị vỡ, thùng cũ hóa ra rẻ hơn trên mỗi lọ được giao nguyên vẹn.
+C1|The invisible queue|Y tế|Why does the author question the reported improvement?|The measurement excludes an earlier delay.|The figures cover several hospitals.|The hospital hired more receptionists.|Thời gian chờ được tính từ lúc đăng ký tại quầy nên bỏ qua thời gian chờ đặt lịch.
+The clinic halved its reported waiting time by asking patients to book online before approaching reception.|Phòng khám giảm một nửa thời gian chờ được báo cáo bằng cách yêu cầu bệnh nhân đặt lịch trực tuyến trước khi đến quầy.
+The clock, however, started only when a receptionist confirmed a patient's arrival. Securing an appointment could take days.|Tuy nhiên, đồng hồ chỉ bắt đầu chạy khi lễ tân xác nhận bệnh nhân đã đến. Việc đặt được lịch có thể mất nhiều ngày.
+What looked like a gain in efficiency was, at least in part, a decision about which stretch of the queue to count.|Điều tưởng như là sự cải thiện hiệu suất, ít nhất một phần, bắt nguồn từ cách chọn khoảng chờ được tính vào số liệu.
+C1|A forest of one age|Môi trường|What does the writer imply about the planting figures?|They reveal little about resilience.|They exaggerate the area planted.|They prove that native trees grow faster.|Số cây chưa cho biết mức đa dạng tuổi và loài, hai yếu tố liên quan khả năng chống chịu.
+The council's report dwelt on the number of trees planted, a figure readily translated into a striking graphic.|Báo cáo của hội đồng tập trung vào số cây đã trồng, một con số dễ thể hiện bằng biểu đồ bắt mắt.
+Less conspicuous was the decision to use a single species and seedlings of roughly the same age.|Ít được chú ý hơn là quyết định chỉ sử dụng một loài cây và cây giống xấp xỉ cùng tuổi.
+A pest to which those seedlings were susceptible could undo a decade of planting in a single season.|Một loài sâu bệnh mà những cây giống ấy dễ mắc có thể phá hỏng công sức trồng cây suốt một thập kỷ chỉ trong một mùa.
+C2|The price of a clean archive|Nghiên cứu|What is lost when the spelling is silently corrected?|Evidence of how the letters circulated|The dates of publication|The names of the editors|Lỗi giống nhau giúp suy ra một bản đã được chép từ bản khác. Sửa hết sẽ làm mất dấu vết này.
+To a reader intent on recovering the substance of a letter, the editor's decision to regularise its spelling may seem an unqualified kindness.|Với người chỉ muốn nắm nội dung bức thư, quyết định chuẩn hóa chính tả của biên tập viên có vẻ hoàn toàn có lợi.
+Yet a misspelling shared by two otherwise divergent copies may be the slender thread by which a historian traces one copy back to the other.|Tuy nhiên, một lỗi chính tả chung trong hai bản vốn khác nhau có thể là manh mối mong manh giúp nhà sử học lần ra quan hệ sao chép giữa chúng.
+In sparing us the distraction, the editor has quietly disposed of a piece of evidence.|Khi giúp chúng ta khỏi phân tâm, biên tập viên đã vô tình loại bỏ một bằng chứng.
+C2|The art of conceding|Đàm phán|How does the writer interpret the apparent concession?|It narrowed the scope for future objections.|It signalled the abandonment of the project.|It transferred responsibility to the critics.|Nhượng bộ về thời điểm khiến cuộc tranh luận mặc nhiên chấp nhận việc triển khai.
+The chair's readiness to postpone the vote was widely taken as a sign that the proposal had run out of steam.|Việc chủ tọa sẵn lòng hoãn bỏ phiếu được nhiều người xem là dấu hiệu cho thấy đề xuất đã mất đà.
+By inviting her critics to nominate a more convenient date, she had, however, induced them to discuss when the scheme should proceed.|Tuy nhiên, bằng cách mời những người phản đối chọn ngày thuận tiện hơn, bà đã khiến họ bàn về thời điểm triển khai kế hoạch.
+The question of whether it should proceed at all had slipped, almost imperceptibly, from the agenda.|Câu hỏi liệu có nên triển khai hay không đã gần như âm thầm biến mất khỏi chương trình nghị sự.`.split('\n').reduce((a,line,i)=>{
+ const parts=line.split('|')
+ if(i%4===0)a.push({meta:parts,lines:[]})
+ else a.at(-1).lines.push(parts)
+ return a
+},[])
+
+Object.assign(studyHub,{
+ library(){
+  desk.modal('Đọc song ngữ A1–C2','<p>Cấp độ gợi ý · Nghe từng câu, tự dịch rồi đối chiếu.</p>'+this.readings.map(({meta:[level,title,field]},i)=>'<button class="item" onclick="studyHub.reading('+i+')">'+level+' · '+title+'<small>'+field+'</small></button>').join(''))
+ },
+ reading(i){
+  const r=this.readings[i]
+  if(!r)return this.library()
+  const [level,title,field]=r.meta
+  page=7;visit('/goc-hoc/reading/'+i,title)
+  render(link('Đọc song ngữ','studyHub.library()')+'<h2>'+title+'</h2><p>'+level+' · '+field+'</p><div class="filters"><select aria-label="Giọng" id="studyAccent"><option>en-GB</option><option>en-US</option><option>en-AU</option><option>en-CA</option></select><button onclick="desk.readLine(0,true)">Nghe cả bài</button><button onclick="el(\'parallelText\').classList.toggle(\'hideVi\')">Ẩn / hiện dịch</button></div><div id="parallelText" class="hideVi">'+r.lines.map(([en,vi],j)=>'<section class="panel"><button class="link" onclick="desk.readLine('+j+')">▶ Câu '+(j+1)+'</button><p lang="en">'+safe(en)+'</p><p lang="vi">'+safe(vi)+'</p></section>').join('')+'</div><div class="filters"><button onclick="studyHub.checkReading('+i+')">Kiểm tra đọc hiểu</button><button onclick="studyHub.build('+i+')">Ghép câu</button><button onclick="studyHub.reading('+((i+1)%this.readings.length)+')">Bài tiếp theo</button></div>')
+ },
+ checkReading(i){
+  const {meta:[lev,title,field,p,a,b,c,e],lines}=this.readings[i]
+  desk.quiz([{p,a,o:desk.shuffle([a,b,c]),e,body:lines.map(l=>l[0]).join('\n'),course:i<6?0:2,skill:'Đọc hiểu'}],0,title)
+ },
+ build(i,j=0){
+  const [en,vi]=this.readings[i].lines[j]
+  const parts=desk.shuffle(en.split(' ')),chosen=[]
+  desk.modal('Ghép câu · '+(j+1)+'/3','<p>'+safe(vi)+'</p><div id="chosen" class="panel"></div><div id="chunks" class="filters"></div><p role="status" id="buildStatus"></p><button class="link" id="buildNext">Kiểm tra</button>')
+  const draw=()=>{
+   for(const [name,indices] of [['chosen',chosen],['chunks',parts.map((_,k)=>k).filter(k=>!chosen.includes(k))]]){
+    const dest=el(name);dest.replaceChildren()
+    for(const k of indices){
+     const b=document.createElement('button');b.textContent=parts[k];b.className='link'
+     b.onclick=()=>{if(name==='chunks')chosen.push(k);else chosen.splice(chosen.indexOf(k),1);draw()}
+     dest.appendChild(b)
+    }
+   }
+  }
+  draw()
+  el('buildNext').onclick=()=>{
+   if(chosen.map(k=>parts[k]).join(' ')!==en){el('buildStatus').textContent='Chưa khớp câu gốc. Chạm để trả từ về.';return}
+   saveLearning(true)
+   if(j<2)this.build(i,j+1);else desk.modal('Hoàn thành','<p>'+safe(en)+'</p>')
+  }
+ }
+})
+
+// Read only the first two columns of the first worksheet. No formulas or external resources are evaluated.
+studyHub.xlsx=async function(file){
+ const bytes=new Uint8Array(await file.arrayBuffer()),view=new DataView(bytes.buffer)
+ const u16=i=>view.getUint16(i,true),u32=i=>view.getUint32(i,true)
+ let end=bytes.length-22
+ while(end>0&&u32(end)!==0x06054b50)end--
+ if(!end||u16(end+10)>512)throw Error()
+ const files=new Map(),decoder=new TextDecoder()
+ let pos=u32(end+16)
+ for(let i=0;i<u16(end+10);i++){
+  if(u32(pos)!==0x02014b50)throw Error()
+  const len=u16(pos+28),name=decoder.decode(bytes.slice(pos+46,pos+46+len))
+  files.set(name,[u32(pos+42),u32(pos+20),u16(pos+10)])
+  pos+=46+len+u16(pos+30)+u16(pos+32)
+ }
+ const xml=async name=>{
+  const [at,size,method]=files.get(name)
+  const offset=at+30+u16(at+26)+u16(at+28)
+  if(![0,8].includes(method)||offset+size>bytes.length)throw Error()
+  const src=new Blob([bytes.slice(offset,offset+size)]).stream()
+  const reader=(method?src.pipeThrough(new DecompressionStream('deflate-raw')):src).getReader()
+  let data='',count=0
+  for(;;){
+   const {done,value}=await reader.read()
+   if(done)break
+   if((count+=value.length)>4000000){await reader.cancel();throw Error()}
+   data+=decoder.decode(value,{stream:true})
+  }
+  data+=decoder.decode()
+  if(/<!DOCTYPE/i.test(data))throw Error()
+  const doc=new DOMParser().parseFromString(data,'application/xml')
+  if(doc.querySelector('parsererror'))throw Error()
+  return doc
+ }
+ const strings=files.has('xl/sharedStrings.xml')?[...(await xml('xl/sharedStrings.xml')).querySelectorAll('si')].map(x=>x.textContent):[]
+ const sheet=await xml('xl/worksheets/sheet1.xml')
+ return [...sheet.querySelectorAll('row')].map(row=>['A','B'].map(col=>{
+  const c=row.querySelector('c[r^="'+col+'"]')
+  if(!c||!/^([AB])\d+$/.test(c.getAttribute('r'))||c.querySelector('f'))return ''
+  const v=c.querySelector('v')?.textContent||''
+  return String(c.getAttribute('t')==='s'?strings[+v]||'':c.querySelector('is')?.textContent||v).trim()
+ }))
+}
+studyHub.translate=function(txt){
+ const clean=x=>norm(x).replace(/[.!?,”“"'’]/g,'').replace(/\s+/g,' ')
+ const t=clean(txt)
+ const pair=[...wordData.pairs,...this.readings.flatMap(r=>r.lines),...deck.filter(w=>w.translation).map(w=>[w.example,w.translation])].find(x=>clean(x[0])===t)
+ if(pair)return desk.modal('Bản dịch','<p>'+safe(pair[0])+'</p><p>'+safe(pair[1])+'</p><small>'+safe(pair[2]||'Lingo')+'</small>')
+ if(txt.split(/\s+/).length<=3)return lookupBox(txt)
+ const words=[...new Set(txt.toLowerCase().match(/[a-z]+/g)||[])].slice(0,40)
+ desk.modal('Tra nghĩa trong đoạn','<p>Chưa có bản dịch nguyên đoạn trong kho ngoại tuyến. Chọn từ cần tra.</p><div class="filters">'+words.map(w=>'<button onclick="desk.dialog.close();lookupBox(this.textContent)">'+w+'</button>').join('')+'</div>')
+}
+studyHub.trend=function(){
+ const d=this.data
+ const rows=Object.entries(learning.skillStats||{}).reduce((table,[key,v])=>{
+  let row
+  try{row=describeError(key)}catch{return table}
+  if(!row||!v[0])return table
+  const label=names[row.course]+' · '+row.skill
+  const totals=table[label]??=[0,0]
+  totals[0]+=v[0];totals[1]+=v[1];return table
+ },{})
+ const stats=Object.entries(rows).map(([label,[total,bad]])=>{
+  const rate=Math.round(100*(total-bad)/total)
+  return '<p>'+safe(label)+'<br><meter value="'+rate+'" max="100"></meter> '+rate+'% · '+total+' lượt</p>'
+ }).join('')
+ const goal=Number(d.target)||80
+ const exams=(d.results||[]).filter(x=>isToe(x.i)===(d.targetCourse!==2))
+ const rate=r=>100*(r.v[0]+r.v[1])/(isToe(r.i)?200:80)
+ const first=exams.at(-1),last=exams[0]
+ const duration=last?(Date.parse(last.date)-Date.parse(first.date))/86400000:0
+ const increase=last?rate(last)-rate(first):0
+ let message='Cần ít nhất 3 lần thi trong 7 ngày trở lên với xu hướng tăng để ước tính.'
+ if(last&&rate(last)>=goal)message='Lần gần nhất đã đạt mục tiêu.'
+ else if(exams.length>=3&&duration>=7&&increase>0){
+  const days=Math.ceil((goal-rate(last))*duration/increase)
+  message='Khoảng '+days+' ngày kể từ lần thi gần nhất nếu duy trì mức tăng từ lần đầu. Dự báo tuyến tính theo tỷ lệ đúng Nghe và Đọc, có thể thay đổi khi độ khó khác nhau.'
+ }
+ return '<h3>Mục tiêu tỷ lệ đúng</h3><div class="filters"><select aria-label="Kỳ thi" onchange="desk.data.targetCourse=+this.value;desk.save();studyHub.stats()"><option value="1">TOEIC</option><option value="2" '+(d.targetCourse===2?'selected':'')+'>IELTS</option></select><label><input style="width:90px" type="number" min="10" max="100" value="'+goal+'" onchange="if(this.reportValidity()){desk.data.target=+this.value;desk.save();studyHub.stats()}"> %</label></div><p>'+message+'</p><details><summary>Tỷ lệ đúng theo kỹ năng</summary>'+stats+'</details>'
+}
+
+studyHub.language=function(mode){
+ const scenes=[
+ ['Lễ tân khách sạn','Would you mind keeping my bags until this afternoon?','Of course. May I see your room key?','Of course. What size do you wear?','I will book a flight instead.','Would you mind là lời nhờ lịch sự. Hỏi chìa khóa để xác nhận khách lưu trú.'],
+ ['Nhà hàng','Could we have the dressing on the side?','Certainly. I’ll bring it in a small bowl.','It’s beside the entrance.','Your table is outside.','On the side trong gọi món là để riêng, thường trong bát nhỏ.'],
+ ['Phỏng vấn','Tell me about a time you missed a deadline.','I once underestimated testing time. Since then, I’ve scheduled a full day for checks.','Our office is open until six.','The deadline is next Thursday.','Người phỏng vấn muốn nghe tình huống đã xảy ra và bài học rút ra.'],
+ ['Lập trình','Can you reproduce the issue on a clean install?','Yes. It crashes as soon as I open Settings.','I’ve already printed the invoice.','The new design looks clean.','Reproduce ở đây là làm cho lỗi xảy ra lại. Clean install là cài đặt mới.'],
+ ['Bán hàng','Is there any room for a discount on a bulk order?','We can offer five percent off orders over 200 units.','The meeting room is upstairs.','We ordered new shelves.','Room for nghĩa là khả năng thương lượng. Bulk order là đơn hàng lớn.'],
+ ['Điều dưỡng','Do I need to make a follow-up appointment?','Let me check the doctor’s calendar for next week.','The lift is behind you.','I’ve put the forms in alphabetical order.','Follow-up appointment là lịch tái khám.'],
+ ['Kho vận','The packing list says twelve cartons, but I only count eleven.','Let’s check the delivery note before signing.','The boxes are made of cardboard.','They cost eleven dollars each.','Đối chiếu chứng từ giao hàng trước khi ký nhận vì thiếu một thùng.'],
+ ['Du lịch','Can I get to the museum without changing trains?','Yes. Stay on this line for four more stops.','There is a currency exchange downstairs.','You can change your ticket online.','Changing trains là đổi tàu. Stay on this line nghĩa là đi tiếp tuyến hiện tại.']
+ ]
+ const pairs=[
+ ['say / tell','Please ___ me what happened.','tell','say','Tell + người nghe. Say thường dùng say something to someone.'],
+ ['borrow / lend','Could you ___ me your charger?','lend','borrow','Lend là đưa đồ cho mượn. Borrow là nhận đồ mượn từ người khác.'],
+ ['job / work','She found a new ___ in March.','job','work','Job đếm được. Work với nghĩa công việc thường không đi với a.'],
+ ['raise / rise','The bank plans to ___ interest rates.','raise','rise','Raise cần tân ngữ. Với rise, bản thân lãi suất là chủ ngữ.'],
+ ['economic / economical','The new car is more ___ to run.','economical','economic','Economical nhấn mạnh tiết kiệm chi phí. Economic chỉ vấn đề kinh tế.'],
+ ['sensible / sensitive','This equipment is highly ___ to heat.','sensitive','sensible','Sensitive to là nhạy với. Sensible chỉ sự hợp lý, biết suy xét.'],
+ ['historic / historical','The novel mixes fiction with ___ evidence from the archives.','historical','historic','Historical là liên quan quá khứ. Historic nhấn mạnh tầm quan trọng trong lịch sử.'],
+ ['assure / ensure','I can ___ you that the files are safe.','assure','ensure','Assure đi với người được trấn an. Ensure that nhấn mạnh bảo đảm kết quả.'],
+ ['affect / effect','How will the delay ___ our plans?','affect','effect','Affect nghĩa là tác động đến. Effect dùng như động từ nghĩa là làm cho điều gì xảy ra.'],
+ ['remember / remind','Please ___ me to call the supplier.','remind','remember','Remind someone to do something là nhắc ai. Remember to do something là bản thân nhớ làm.']
+ ]
+ const qs=mode?pairs.map(([body,p,a,b,e])=>({body,p,a,o:desk.shuffle([a,b]),e,skill:'Từ vựng'})):scenes.map(([body,listen,a,b,c,e])=>({body,listen,p:'Chọn lời đáp phù hợp',a,o:desk.shuffle([a,b,c]),e:listen+' · '+e,reflex:true,skill:'Nghe',course:1}))
+ desk.quiz(desk.shuffle(qs),mode?0:160,mode?'Phân biệt nghĩa và cách dùng':'Phản xạ nghề nghiệp')
+}

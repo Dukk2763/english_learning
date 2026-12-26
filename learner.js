@@ -25,7 +25,7 @@ function daily(){
  return `<section class="panel"><div class="row"><h3>Hôm nay · ${n}/${learning.goal} lượt</h3><label>Mục tiêu <select onchange="learning.goal=+this.value;saveLearning();show(page)">${[5,10,20,30,50].map(g=>'<option '+(g===learning.goal?'selected':'')+'>'+g+'</option>').join('')}</select></label></div>${track(Math.min(4,n*4/learning.goal))}<p>${streak} ngày học liên tiếp · ${deck.filter(due).length} thẻ đến hạn · ${Object.keys(learning.errors).length} câu cần sửa</p><small>Mỗi câu luyện tập, lượt ôn thẻ hoặc đoạn chép đúng được tính một lượt. Thi thử tính riêng.</small></section>`
 }
 function learnHome(){
- const entries=[['Kiểm tra đầu vào','15 câu ngữ pháp · Gợi ý bài cần học','placement()'],['Thẻ ghi nhớ',`${deck.length.toLocaleString("vi-VN")} thẻ · ${flashTopics.length} chủ đề · Ôn theo lịch`,'flashHome()'],['Sổ câu sai','Làm lại từng câu chưa nắm vững','mistakes()'],['Nghe chép chính tả','200 đoạn nghe · Chỉnh tốc độ và luyện nói theo','dictHome()'],['Chấm bài AI','Phát âm · IELTS Writing và Speaking','studio()'],['Shadowing','So sánh bản thu và câu mẫu',"lab('shadow')"],['Hội thoại với AI','Luyện nói hoặc viết theo tình huống',"lab('chat')"],['Kiểm tra tổng hợp','Cuối chương và cuối khóa',"lab('tests')"],['Thử thách cùng bạn','Nhiệm vụ và xếp hạng theo nhóm',"lab('friends')"]]
+ const entries=[['Kiểm tra đầu vào','15 câu ngữ pháp · Gợi ý bài cần học','placement()'],['Thẻ ghi nhớ',`${deck.length.toLocaleString("vi-VN")} thẻ · ${flashTopics.length} chủ đề · Ôn theo lịch`,'flashHome()'],['Sổ câu sai','Làm lại từng câu chưa nắm vững','mistakes()'],['Nghe chép chính tả','500 đoạn nghe · Chỉnh tốc độ và luyện nói theo','dictHome()'],['Chấm bài AI','Phát âm · IELTS Writing và Speaking','studio()'],['Shadowing','So sánh bản thu và câu mẫu',"lab('shadow')"],['Hội thoại với AI','Luyện nói hoặc viết theo tình huống',"lab('chat')"],['Kiểm tra tổng hợp','Cuối chương và cuối khóa',"lab('tests')"],['Thử thách cùng bạn','Nhiệm vụ và xếp hạng theo nhóm',"lab('friends')"]]
  panelPage('','Góc tự học',hub()+daily()+entries.map(([n,h,f],i)=>`<button class="item" onclick="${f}"><b>0${i+1}</b><span>${n}<small>${h}</small></span>${arrow}</button>`).join(''))
 }
 function starButton(k){
@@ -125,6 +125,10 @@ function describeError(key){
  const info=(course,skill,title,prompt='')=>({key,course,skill,title,prompt})
  const listen='Nghe',read='Đọc hiểu',grammar='Ngữ pháp',words='Từ vựng',write='Viết',sound='Phát âm'
  switch(parts[0]){
+ case 'quick':{
+  const q=learning.workspace?.quickInfo?.[i]
+  return info(q?.course??0,q?.skill||words,q?.title||'Luyện nhanh',q?.prompt||'')
+ }
  case 'usage':{
   const group=quizGroup(i)
   return info(group.course,group.skill,group.name,group.cards[m].p)
@@ -187,6 +191,7 @@ function openError(index,frequent=false){
  bookIndex=index
  const key=bookKeys[index],parts=key.split(':'),kind=parts[0]
  const [i,m,j,k]=parts.slice(1).map(Number)
+ if(kind==='quick')return studyHub.review(i)
  const r=describeError(key)
  const single=(name,body)=>panelPage('/cau-sai',name,body)
  const wasRestoring=restoring

@@ -17,7 +17,7 @@ function scoreDetails(t,a){
  })
  const worst=rows.slice().sort((a,b)=>a[5]-b[5])[0]
  const title=(si,part)=>(si?'Đọc':'Nghe')+' · '+(toe||!si?'Part ':'Bài ')+part
- const details=toe?`<p>Tổng cộng ${totals[0]+totals[1]}/200 câu đúng. ETS quy đổi riêng theo độ khó từng mã đề. Không thể suy ra điểm 10–990 chính thức từ đề tự luyện.</p>`:
+ const details=toe?`<p>${typeof studyHub==='undefined'?'':studyHub.scale(totals)} Tổng cộng ${totals[0]+totals[1]}/200 câu đúng. ETS quy đổi riêng theo độ khó từng mã đề. Không thể suy ra điểm 10–990 chính thức từ đề tự luyện.</p>`:
  totals.map((raw,i)=>{
   const points=[i?15:16,23,30,35],ix=points.findLastIndex(n=>n<=raw)
   return `<p>${i?'Academic Reading':'Listening'} · ${raw}/40 · ${ix<0?'Dưới mốc tham khảo Band 5':'Đạt mốc tham khảo Band '+(ix+5)}${ix<3?' · Còn '+(points[ix+1]-raw)+' câu đến mốc '+(ix+6):''}</p>`
