@@ -79,6 +79,12 @@ with sync_playwright() as pw:
       await desk.restore(new Blob([JSON.stringify({format:'lingo-1',records})]))
       return localStorage.lingoPractice1===before
     }''')
+    ev("desk.speaking(11)")
+    page.locator('#cueNotes').fill("a green jacket")
+    ev("desk.speaking(0)")
+    assert ev("el('cueNotes').value===''")
+    ev("desk.speaking(11)")
+    assert ev("el('cueNotes').value==='a green jacket'&&main.innerText.includes('Part 3')")
     ev("desk.essay(0)")
     assert ev("upgrade.models.length===5&&upgrade.models.every(m=>wordCount(m[2])>=250)&&main.innerText.includes('Mục tiêu Band 9')")
     assert not errors, errors

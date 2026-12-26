@@ -250,7 +250,7 @@ const desk={
   this.quiz(qs,mode===2?60:0,due?'Ôn lại thẻ':'Ôn từ nhanh',due?'':'<div class="filters"><button onclick="desk.play()">Chọn từ</button><button onclick="desk.play(1)">Tự viết</button><button onclick="desk.play(2)">60 giây</button></div>')
  },
  drills(){
-  this.modal('Luyện thi nhanh','<h3>TOEIC</h3><div class="filters"><button onclick="desk.workBank()">5.000 câu luyện dạng Part 5</button><button onclick="desk.workBank(true)">Cụm từ và giới từ</button>'+[15,30].map(n=>'<button onclick="desk.toe('+n+')">Part 5 · '+n+' phút</button>').join('')+'</div><button class="link" onclick="desk.part7()">Part 7 · 15 phút</button><h3>IELTS</h3><div class="filters"><button onclick="desk.mapTest()">Listening · Sơ đồ</button><button onclick="desk.chart()">Writing · Biểu đồ</button><button onclick="desk.truth()">Reading · True / False / Not Given</button></div><div class="filters"><button onclick="desk.speaking()">Speaking · Part 2</button><button onclick="desk.essay()">Writing · Task 2</button></div>')
+  this.modal('Luyện thi nhanh','<h3>TOEIC</h3><div class="filters"><button onclick="desk.workBank()">5.000 câu luyện dạng Part 5</button><button onclick="desk.workBank(true)">Cụm từ và giới từ</button>'+[15,30].map(n=>'<button onclick="desk.toe('+n+')">Part 5 · '+n+' phút</button>').join('')+'</div><button class="link" onclick="desk.part7()">Part 7 · 15 phút</button><h3>IELTS</h3><div class="filters"><button onclick="desk.mapTest()">Listening · Sơ đồ</button><button onclick="desk.chart()">Writing · Biểu đồ</button><button onclick="desk.truth()">Reading · True / False / Not Given</button></div><div class="filters"><button onclick="desk.speaking()">Speaking · Part 1–3</button><button onclick="desk.essay()">Writing · Task 2</button></div>')
  },
  prep(){
   clearInterval(this.timer)
@@ -465,7 +465,7 @@ Object.assign(desk,{
   el('dropPack').onclick=async()=>{
    if(!confirm('Xóa các tệp phương tiện đã tải?'))return
    await caches.delete(name)
-   for(const n of names.filter(x=>x==='lingo-shell-v52'+name.slice('lingo-study-v3'.length)))await (await caches.open(n)).delete(name.slice('lingo-study-v3'.length)+'/pack-ready')
+   for(const n of names.filter(x=>x==='lingo-shell-v53'+name.slice('lingo-study-v3'.length)))await (await caches.open(n)).delete(name.slice('lingo-study-v3'.length)+'/pack-ready')
    this.storage()
   }
  }
@@ -524,11 +524,39 @@ Object.assign(desk,{
    if(!n.isConnected||!this.dialog.open)return
    const rows=preps?this.bank.filter(x=>x[3]):this.bank
    this.workRows=rows
-   this.modal(title,'<p>'+rows.length.toLocaleString('vi-VN')+' câu · 20 câu mỗi bộ. Chọn từ để khôi phục câu gốc. '+(preps?'Câu giới từ dùng lựa chọn tự động.':'Bộ 1–40 được biên tập từng câu, có lời giải riêng. Các bộ sau dùng lựa chọn tự động.')+' Có thể có cách diễn đạt khác.</p><small>Bài bổ trợ từ ví dụ của ba khóa, ưu tiên TOEIC. Không phải đề thi chính thức.</small><div class="filters"><button onclick="desk.workSet(-1,'+preps+')">Trộn · 10 phút</button></div><div class="filters">'+Array.from({length:Math.ceil(rows.length/20)},(_,i)=>'<button onclick="desk.workSet('+i+','+preps+')">Bộ '+(i+1)+'</button>').join('')+'</div>')
+   const reviewed=preps?0:rows.filter(x=>x[4]).length
+   const count=Math.ceil(rows.length/20)
+   this.modal(title,'<p>'+rows.length.toLocaleString('vi-VN')+' câu · 20 câu mỗi bộ. '+(preps?'Chọn giới từ để khôi phục câu gốc.':'Bộ 1–'+Math.floor(reviewed/20)+' có lời giải biên tập riêng. Các bộ sau dùng lựa chọn tự động.')+'</p><small>Bài bổ trợ từ ba khóa, ưu tiên TOEIC. Câu tự động có thể có cách diễn đạt khác.</small>'+
+    '<div class="filters"><button onclick="desk.workSet(-1,'+preps+')">Trộn · 10 phút</button>'+(reviewed?'<button id="mixEdited">Trộn câu đã biên tập</button>':'')+'</div>'+
+    '<form id="openSet" class="filters"><label>Đến bộ <input required type="number" inputmode="numeric" min="1" max="'+count+'" id="setNumber" style="width:6em"></label><button>Mở bộ</button></form>'+
+    '<label>Tìm theo từ hoặc nghĩa<input id="setSearch" type="search" placeholder="Ví dụ: budget, ngân sách"></label>'+
+    (reviewed?'<label><input type="checkbox" id="onlyEdited"> Chỉ hiện bộ đã biên tập</label>':'')+
+    '<small id="setCount" role="status"></small><div class="filters" id="setList"></div><div id="setPager" class="filters"></div>')
+   const draw=(page=0)=>{
+    const term=norm(el('setSearch').value.trim()),only=el('onlyEdited')?.checked
+    const sets=Array.from({length:count},(_,i)=>i).filter(i=>(!only||(i+1)*20<=reviewed)&&(!term||rows.slice(i*20,i*20+20).some(([word,vi,s])=>norm(word+' '+vi+' '+s).includes(term))))
+    el('setCount').textContent=sets.length+' bộ phù hợp'
+    el('setList').innerHTML=sets.slice(page,page+25).map(i=>'<button onclick="desk.workSet('+i+','+preps+')">Bộ '+(i+1)+'</button>').join('')
+    const nav=el('setPager')
+    nav.replaceChildren()
+    for(const [offset,label] of [[-25,'Trước'],[25,'Tiếp']]){
+     if(page+offset<0||page+offset>=sets.length)continue
+     const button=document.createElement('button')
+     button.textContent=label;button.onclick=()=>{draw(page+offset);el('setCount').scrollIntoView({block:'center'})}
+     nav.append(button)
+    }
+   }
+   el('setSearch').oninput=()=>draw()
+   el('openSet').onsubmit=e=>{e.preventDefault();this.workSet(Number(el('setNumber').value)-1,preps)}
+   if(reviewed){
+    el('onlyEdited').onchange=()=>draw()
+    el('mixEdited').onclick=()=>this.workSet(-2,false)
+   }
+   draw()
   }catch{n.textContent='Chưa mở được ngân hàng câu. Kiểm tra mạng và thử lại.'}
  },
  workSet(i,preps){
-  const rows=this.workRows
+  const rows=i===-2?this.workRows.filter(x=>x[4]):this.workRows
   const choices=preps?['at','in','on','of','to','by','for','with','from','over','about','against','out','up','through','as','into']:this.bank.map(r=>r[0])
   const set=i<0?this.shuffle(rows).slice(0,20):rows.slice(i*20,i*20+20)
   this.quiz(set.map(([word,vi,s,prep,review,course])=>{
@@ -678,7 +706,6 @@ desk.makeBank=function(){
   const prep=Array.from(s.matchAll(/\b([A-Za-z]{3,}) (at|in|to|on|of|for|about|with|by|from|over|into|against|through|as|out|up|after|before|during|under|without|between)\b/g))
    .find(m=>!frames.has(m[0].toLowerCase())&&!/^(she|his|her|has|are|were|have|had|was|the|you|they|this|that|how|what|there|their|and|our|not|will|who|would|could|them|him|your|its|but|some|any|those|these|which|when|where|why|from|with|into|over|out|all|just|here|only|then|now)$/i.test(m[1]))
   if(prep)frames.add(prep[0].toLowerCase())
-  seen.add(s.toLowerCase())
   rows.push([en,vi,s,prep?.[0]||'',review?.w===en?review:revised?.w===en?revised:null,w.topic.course])
   if(rows.length===5000)break
  }
@@ -1181,11 +1208,13 @@ Object.assign(desk,{
    'Describe a skill you learned outside school. Say who taught you, how you practised, what was difficult and how you use it now.',
    'Describe a journey that took longer than expected. Explain where you went, who was with you, what caused the delay and how you spent the extra time.',
    'Describe a time someone gave you useful advice. Say who the person was, what they told you, what you did next and why it helped.',
-   'Describe an object you have kept for a long time. Say what it is, where you got it, where you keep it and why you still have it.'
+   'Describe an object you have kept for a long time. Say what it is, where you got it, where you keep it and why you still have it.',
+   ...upgrade.speakingPrompts.slice(5).map(row=>row[6])
   ]
   if(!topics[i])i=0
-  page=7;visit('/goc-hoc/speaking/'+i,'Speaking Part 2 · '+(i+1))
-  render(link('Không gian cá nhân','desk.home()')+'<h2>IELTS Speaking · Part 2</h2><div class="filters">'+topics.map((_,j)=>'<button class="'+(i===j?'active':'')+'" onclick="desk.speaking('+j+')">Thẻ '+(j+1)+'</button>').join('')+'</div><section class="panel"><h3>'+topics[i]+'</h3><textarea placeholder="Ghi từ khóa, sự kiện và cảm xúc"></textarea><button class="link" onclick="desk.prep()">Chuẩn bị 1 phút, nói 2 phút</button><h3 id="prepTime"></h3>'+voiceControls()+'<p>Đồng hồ độc lập với ghi âm. Bấm dừng ghi trước khi đổi thẻ.</p></section>')
+  page=7;visit('/goc-hoc/speaking/'+i,'Speaking · '+upgrade.speakingPrompts[i][0])
+  render(link('Không gian cá nhân','desk.home()')+'<h2>IELTS Speaking · Part 1–3</h2><div class="filters">'+topics.map((_,j)=>'<button class="'+(i===j?'active':'')+'" onclick="desk.speaking('+j+')">'+(j+1)+' · '+safe(upgrade.speakingPrompts[j][0])+'</button>').join('')+'</div>'+upgrade.speakingBlock(i,1)+'<section class="panel"><h3>Part 2 · Nói theo thẻ</h3><p lang="en">'+safe(topics[i])+'</p><label>Ghi chú cá nhân<textarea id="cueNotes" maxlength="3000" placeholder="Ghi từ khóa, sự kiện và cảm xúc">'+safe(this.data.cueNotes?.[i]||'')+'</textarea></label><button class="link" onclick="desk.prep()">Chuẩn bị 1 phút, nói 2 phút</button><h3 id="prepTime"></h3>'+voiceControls()+'<p>Đồng hồ độc lập với ghi âm. Bấm dừng ghi trước khi đổi thẻ.</p></section>'+upgrade.speakingBlock(i,3))
+  el('cueNotes').oninput=e=>{(this.data.cueNotes??={})[i]=e.target.value;this.save()}
  },
  essay(i=0){
   const tasks=[
