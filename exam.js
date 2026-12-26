@@ -44,7 +44,7 @@ function openExam(i,fresh=false,part,group){
  // Older attempts allowed only sequential submission.
  session.submitted??=Object.fromEntries(Array.from({length:session.si},(_,k)=>[k,true]))
  session.paused??={}
- if(session.end&&session.si!==3&&current().name.toLowerCase()===part&&current().blocks[group-1]){
+ if(session.end&&!session.fullRun&&session.si!==3&&current().name.toLowerCase()===part&&current().blocks[group-1]){
   session.bi=group-1;saveAttempt()
  }
  if(session.end)return paper()
@@ -58,12 +58,12 @@ function sectionChoices(){
  }).join('')
 }
 function sectionMenu(active=false){
- if(active&&session.strict)return ''
+ if(session.fullRun||active&&session.strict)return ''
  const body='<div class="sectionChoices">'+sectionChoices()+'</div><small>Đổi kỹ năng sẽ tạm dừng giờ phần hiện tại và giữ bài làm. Phần đã nộp không thể mở lại.</small>'
  return active?'<details class="switchPanel"><summary>Bỏ qua / đổi kỹ năng</summary>'+body+'</details>':'<section class="panel"><b>Chọn kỹ năng làm trước</b>'+body+'</section>'
 }
 function switchSection(i){
- if(!session||session.done||i===session.si||!tests[examId].sections[i]||session.submitted[i])return
+ if(!session||session.fullRun||session.done||i===session.si||!tests[examId].sections[i]||session.submitted[i])return
  if(session.end){
   upgrade.focus(null)
   const ms=session.end-Date.now()
@@ -82,21 +82,21 @@ function switchSection(i){
 function ready(){
  visit(examPath()+'/huong-dan',tests[examId].name)
  const s=current()
- render('<div class="quiz">'+back('examHome()','Phòng thi')+heading(tests[examId].name)+sectionMenu()+`<label><input type="checkbox" ${session.strict?"checked":""} onchange="session.strict=this.checked;saveAttempt()"> Mô phỏng nghe một lượt (đổi nhóm khi đang nghe sẽ mất lượt)</label><section class="panel"><small>Phần ${session.si+1} trên ${tests[examId].sections.length}</small><h3>${s.name} · ${s.min} phút</h3><p>${[
+ render('<div class="quiz">'+back('examHome()','Phòng thi')+heading(tests[examId].name)+sectionMenu()+`${!Object.keys(session.submitted).length&&!Object.keys(session.paused).length?'<label><input id="fullRun" type="checkbox" '+(session.fullRun?'checked':'')+' onchange="upgrade.examMode(this.checked)"> Thi liên tục theo thứ tự đề</label><small>Tự chuyển kỹ năng khi nộp hoặc hết giờ. Đồng hồ chạy khi rời trang. Mỗi nhóm nghe chỉ phát một lượt. Chỉ đổi chế độ trước khi bắt đầu.</small>':''}<label><input type="checkbox" ${session.fullRun?'disabled':''} ${session.strict?"checked":""} onchange="session.strict=this.checked;saveAttempt()"> Mô phỏng nghe một lượt (đổi nhóm khi đang nghe sẽ mất lượt)</label><section class="panel"><small>Phần ${session.si+1} trên ${tests[examId].sections.length}</small><h3>${s.name} · ${s.min} phút</h3><p>${[
  'Bấm phát ở mỗi nhóm. Khi bật nghe một lượt, bạn không thể đổi kỹ năng giữa chừng. Có thể chọn tự chuyển nhóm sau khi nghe. Đồng hồ tính từ lúc vào thi. '+(isToe(examId)?'Part 1 chọn mô tả khớp hình. Part 2 chọn lời đáp. Part 3–4 nghe hội thoại và bài nói.':'Nghe bốn đoạn theo thứ tự. Mỗi ô điền một từ hoặc số.'),
  isToe(examId)?'Hoàn thành câu, điền đoạn văn và đọc hiểu. Bạn có thể đánh dấu câu cần xem lại.':'Đọc ba văn bản. Điền đúng một từ từ bài đọc hoặc chọn True, False, Not Given. Không dùng kiến thức ngoài bài.',
  'Viết cả hai bài bằng tiếng Anh. Dành khoảng 20 phút cho Task 1 và 40 phút cho Task 2. Bài thứ hai có trọng số gấp đôi.',
  'Tự trả lời thành tiếng. Phần 1 dài 5 phút. Phần 2 gồm 1 phút chuẩn bị và 2 phút nói. Phần 3 dài 5 phút. Màn hình tự chuyển phần theo đồng hồ. Bấm Ghi âm ở từng phần để lưu lời nói trong tab hiện tại. Chỉ bản ghi cuối mỗi phần được giữ. Không tải lại trang trước khi chấm.'
  ][session.si]}</p>${session.si===0?'<p>Thử loa trước khi thi</p><audio controls preload="none" src="audio/p-30.mp3"></audio>':''}<p>Hết giờ hệ thống tự nộp phần này. Sau khi nộp bạn không thể sửa câu trả lời.</p>${btn((session.paused[session.si]?'Tiếp tục ':'Bắt đầu ')+s.name,'beginSection()')}</section></div>`)
 }
-function beginSection(){
+function beginSection(startAt=Date.now()){
  if(session.end)return
  const i=session.si,prev=session.paused[i]
  if(session.done||session.submitted[i])return
  if(!prev)session.answers[i]={}
  session.bi=prev?.bi??0
  session.lastQuestion=prev?.question??null
- session.end=Date.now()+(prev?.ms??current().min*60000)
+ session.end=startAt+(prev?.ms??current().min*60000)
  delete session.paused[i]
  saveAttempt();paper()
  const audio=el('listen')
@@ -107,6 +107,7 @@ function finishSection(timeout=false){
  if(!session.end)return
  const s=current(),n=Object.values(session.answers[session.si]).filter(x=>x.trim()).length
  if(!timeout&&!confirm('Nộp '+s.name+'? '+(session.si===3?'Bạn sẽ kết thúc phần nói.':'Đã trả lời '+n+'/'+s.n+'. Không thể sửa sau khi nộp.')))return
+ const nextStart=timeout?session.end:Date.now()
  upgrade.focus(null);if(session.si<2){recordExam(examId,session.si,session.answers[session.si]);saveLearning()}
  haltExam();session.end=0;session.bi=0;session.lastQuestion=null
  if(timeout)(session.timedOut??={})[session.si]=true
@@ -121,6 +122,7 @@ function finishSection(timeout=false){
   saveLearning()
  }
  saveAttempt()
+ if(session.fullRun&&!session.done)return beginSection(nextStart)
  if(timeout)alert('Đã hết giờ '+s.name+'. Phần này đã được nộp.')
  session.done?report():ready()
 }

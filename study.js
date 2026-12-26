@@ -66,11 +66,27 @@ const studyHub={
   const qs=r.qs.map(q=>({...q,w:deck.find(w=>w.key===q.card)}))
   desk.quiz(qs,r.seconds,r.title,'',{...r,log:r.log.map((x,j)=>({...x,q:qs[j]}))})
  },
+ explainGap(p,a,s,word,vi,preps){
+  const [left,right]=p.split('___')
+  const before=left.trim().split(/\s+/).slice(-2).join(' ')
+  const after=right.trim().split(/\s+/).slice(0,2).join(' ')
+  const context=[before,a,after].filter(Boolean).join(' ').replace(/[.,;?!]+$/,'')
+  const tip=preps?'Đối chiếu cụm “'+context+'” trong bản gốc. Các cách dùng thường gặp của “'+a+'” gồm '+this.particles[a]+'.':
+   /\b(can|could|should|must|will|would|may|might|shall)\s+$/i.test(left)&&!/^(not|never|always|also|still|often|only)\b/i.test(a)?
+   'Sau động từ khuyết thiếu, động từ chính ở dạng nguyên mẫu. Đọc cả cụm “'+context+'” để kiểm tra vị trí của từ cần điền.':
+   /\b(a|an)\s+$/i.test(left)?'Trong cụm “'+context+'”, mạo từ mở đầu một cụm danh từ đếm được số ít. Chọn a hay an dựa trên âm đầu của từ theo sau.':
+   a.includes(' ')?'Cần đối chiếu cả cụm “'+a+'” với nghĩa “'+vi+'”, rồi đọc liền mạch “'+context+'”.':
+   'Đối chiếu nghĩa “'+vi+'” với cách dùng của “'+a+'” trong cụm “'+context+'”.'
+  return s+' · '+word+' — '+vi+'. '+tip
+ },
  reasons(q){
   const bank=desk.bank??=desk.makeBank()
   return '<details><summary>Đối chiếu từng phương án</summary>'+q.o.map(x=>{
-   const vi=(q.preps&&this.particles[x])||bank.find(r=>r[0]===x)?.[1]||deck.find(w=>w.en===x)?.vi||'Xem cách dùng trong câu'
-   return '<p><b>'+safe(x)+'</b> · '+safe(vi)+'<br>'+safe(q.p.replace('___',x))+(x===q.a?' ✓ Câu gốc':q.preps?' · Khác cách kết hợp trong bản gốc.':' · Khác nghĩa đích ở phần gợi ý.')+'</p>'
+   const original=q.p.replace('___',q.a)
+   const row=bank.find(r=>r[0]===x&&(x!==q.a||r[2]===original))
+   const vi=(q.preps&&this.particles[x])||row?.[1]||deck.find(w=>w.en===x)?.vi
+   const example=x===q.a?original:q.preps?'Cách ghép khác bản gốc · '+q.p.replace('___',x):row?.[2]
+   return '<p><b>'+safe(x)+'</b> · '+safe(vi||'')+(x===q.a?' ✓ Câu gốc':'')+(example?'<br>'+safe(example):'')+'</p>'
   }).join('')+'</details>'
  },
  scale(raw){
@@ -592,7 +608,8 @@ studyHub.translate=function(txt){
  if(pair)return desk.modal('Bản dịch','<p>'+safe(pair[0])+'</p><p>'+safe(pair[1])+'</p><small>'+safe(pair[2]||'Lingo')+'</small>')
  if(txt.split(/\s+/).length<=3)return lookupBox(txt)
  const words=[...new Set(txt.toLowerCase().match(/[a-z]+/g)||[])].slice(0,40)
- desk.modal('Tra nghĩa trong đoạn','<p>Chưa có bản dịch nguyên đoạn trong kho ngoại tuyến. Chọn từ cần tra.</p><div class="filters">'+words.map(w=>'<button onclick="desk.dialog.close();lookupBox(this.textContent)">'+w+'</button>').join('')+'</div>')
+ this.pendingText=txt
+ desk.modal('Tra nghĩa trong đoạn','<p>'+safe(txt)+'</p><button class="link" onclick="upgrade.translateLocal(this,studyHub.pendingText)">Dịch đoạn tại máy</button><p role="status"></p>'+upgrade.grammarNotes(txt)+'<p>Chọn từ cần tra.</p><div class="filters">'+words.map(w=>'<button onclick="desk.dialog.close();lookupBox(this.textContent)">'+w+'</button>').join('')+'</div>')
 }
 studyHub.trend=function(){
  const d=this.data

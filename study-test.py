@@ -20,20 +20,20 @@ with sync_playwright() as pw:
  })))""")
  assert all(Path(x).is_file() for x in files if x)
  assert ev("studyHub.readings.length===24 && studyHub.readings.every(r=>r.lines.length===3&&r.meta.length===8) && new Set(patternTopics.flatMap(t=>[t.words[0].frame,t.words[1].frame])).size===1200")
- assert ev("desk.bank=desk.makeBank();desk.bank.length===5000&&desk.bank.slice(0,300).every(x=>x[4])&&upgrade.edits.size===300")
+ assert ev("desk.bank=desk.makeBank();desk.bank.length===5000&&desk.bank.slice(0,800).every(x=>x[4])&&upgrade.edits.size+practiceReviews.size===800")
  ev("""()=>{const original=desk.quiz;let count=0,reviewed=0;const prompts=new Set();desk.quiz=(qs)=>{for(const q of qs){
  if(q.o.length!==4||new Set(q.o).size!==4||!q.p.includes('___')||!q.o.includes(q.a))throw Error(q.p)
  if(!q.preps){
   if(prompts.has(q.p.toLowerCase()))throw Error('Duplicate '+q.p)
   prompts.add(q.p.toLowerCase())
  }
- if(q.reviewed){reviewed++;if(!q.e||q.e.length<50)throw Error(q.p)}
+ if(!q.e||q.e.length<50||!q.e.includes(q.p.replace('___',q.a)))throw Error(q.p);if(q.reviewed)reviewed++
  count++}}
  for(const prep of [false,true]){
  desk.workRows=desk.bank.filter(q=>!prep||q[3])
  for(let j=0;j<Math.ceil(desk.workRows.length/20);j++)desk.workSet(j,prep)
  }
- if(count<7000||prompts.size!==5000||reviewed!==upgrade.edits.size)throw Error([count,prompts.size,reviewed])
+ if(count<7000||prompts.size!==5000||reviewed!==upgrade.edits.size+practiceReviews.size)throw Error([count,prompts.size,reviewed])
  desk.quiz=original}""")
  ev('desk.home();studyHub.school()')
  assert ev("studyHub.schoolSets.flat().length===480 && studyHub.schoolSets.flat().every(q=>q.o.includes(q.a))")

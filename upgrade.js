@@ -70,7 +70,7 @@ const upgrade={
   if(q&&!/[<>]/.test(q)){this.d.queries=[...new Set([q,...this.d.queries||[]])].slice(0,6);desk.save()}
  },
  panel(){
-  el('learnTools').innerHTML='<div class="filters">'+[['Lộ trình kỹ năng','course'],['Đọc TXT / PDF','reader'],['Phòng nghe','audio'],['Lịch ôn FSRS','memory'],['Nhật ký học','history']].map(([t,f])=>'<button onclick="upgrade.'+f+'()">'+t+'</button>').join('')+'</div>'
+  el('learnTools').innerHTML='<div class="filters">'+[['Lộ trình kỹ năng','course'],['Đọc TXT / PDF','reader'],['Phòng nghe','audio'],['Lịch ôn FSRS','memory'],['Nhật ký học','history'],['Đã lưu','saved']].map(([t,f])=>'<button onclick="upgrade.'+f+'()">'+t+'</button>').join('')+'</div>'
  },
  memory(){
   const all=Object.entries(learning.cards).filter(([k,c])=>c.fs&&deck[k])
@@ -228,9 +228,10 @@ const upgrade={
  part(j){
   const lines=this.lines,known=new Set(deck.filter(w=>learning.cards[w.key]?.stage>0).map(w=>w.en.toLowerCase()))
   const count=this.terms.filter(w=>known.has(w)).length
-  el('readOut').innerHTML='<p>'+count+'/'+this.terms.length+' từ có thẻ đã học · '+Math.round(100*count/(this.terms.length||1))+'%. Chạm vào từ để tra và lưu.</p>'+lines.slice(j,j+15).map((s,i)=>{
-   const note=/\b(have|has) (been|done|seen|gone|taken|\w+ed)\b/i.test(s)?'Kiểm tra have/has + V3, dấu hiệu hiện tại hoàn thành.':/\b(if|unless)\b/i.test(s)?'Tìm mệnh đề điều kiện và kết quả.':/\b(although|though|whereas)\b/i.test(s)?'Xác định hai vế tương phản.':'Tìm động từ chính, sau đó xác định ai thực hiện hành động.'
-   return '<article><button class="link" onclick="speak(upgrade.lines['+(j+i)+'])">▶ '+(j+i+1)+'</button> '+s.split(/([A-Za-z]+(?:\'[A-Za-z]+)?)/).map((x,k)=>k%2?'<button class="tapTerm" onclick="lookupBox(this.textContent)">'+x+'</button>':safe(x)).join('')+'<details><summary>Gợi ý đọc</summary>'+safe(this.lex.get(norm(s))||'Chưa có bản dịch đối chiếu cho câu này.')+'<p>'+note+'</p></details></article>'
+  el('readOut').innerHTML='<button class="link" onclick="upgrade.translateLocal(this,upgrade.lines.slice('+j+','+(j+15)+').join(String.fromCharCode(10)))">Dịch đoạn đang đọc tại máy</button><p role="status"></p><p>'+count+'/'+this.terms.length+' từ có thẻ đã học · '+Math.round(100*count/(this.terms.length||1))+'%. Chạm vào từ để tra và lưu.</p>'+lines.slice(j,j+15).map((s,i)=>{
+   const note=this.grammarNotes(s)
+   const trans=this.lex.get(norm(s))
+   return '<article><button class="link" onclick="speak(upgrade.lines['+(j+i)+'])">▶ '+(j+i+1)+'</button> '+s.split(/([A-Za-z]+(?:\'[A-Za-z]+)?)/).map((x,k)=>k%2?'<button class="tapTerm" onclick="lookupBox(this.textContent)">'+x+'</button>':safe(x)).join('')+'<details><summary>Gợi ý đọc</summary>'+(trans?safe(trans):'<button class="link" onclick="upgrade.translateLocal(this,upgrade.lines['+(j+i)+'])">Dịch câu tại máy</button><p role="status"></p>')+note+'</details></article>'
   }).join('')+'<div class="filters">'+(j?'<button onclick="upgrade.part('+(j-15)+')">Trước</button>':'')+(j+15<lines.length?'<button onclick="upgrade.part('+(j+15)+')">Tiếp</button>':'')+'</div>'
   el('readOut').scrollIntoView()
  },
@@ -252,7 +253,7 @@ const upgrade={
   el('stopAB').onclick=()=>{start=end=0;el('setA').textContent='Đặt A'}
   a.ontimeupdate=()=>{if(end&&a.currentTime>=end)a.currentTime=start}
   const set=async src=>{
-   a.src=src
+   a.segments=null;canvas.hidden=false;a.src=src
    const ctx=canvas.getContext('2d')
    ctx.clearRect(0,0,640,80)
    try{
@@ -260,6 +261,7 @@ const upgrade={
     const sound=await new OfflineAudioContext(1,1,16000).decodeAudioData(buf)
     if(!a.src.endsWith(src))return
     const data=sound.getChannelData(0),step=Math.ceil(data.length/640)
+    a.segments=this.pauseCues(data,sound.sampleRate)
     ctx.fillStyle='#20a488'
     for(let j=0;j<640;j++){
      let max=0
@@ -635,8 +637,13 @@ Object.assign(upgrade,{
  subtitles(audio){
   let rows=[],active=-1,stopAt=null
   const box=el('subLab')
-  box.innerHTML='<label>Phụ đề SRT hoặc VTT của tệp<input type="file" accept=".srt,.vtt" id="labSubs"></label><label><input type="checkbox" id="labPause" checked> Tự dừng sau mỗi câu</label><p id="labCue" lang="en" role="status"></p><div class="filters"><button id="prevCue">Câu trước</button><button id="repeatCue">Nghe lại câu</button><button id="nextCue">Câu sau</button></div>'
+  box.innerHTML='<button class="link" id="splitPauses">Tách đoạn theo khoảng lặng</button><small>Ước tính điểm ngắt từ âm lượng, có thể không trùng ranh giới câu. Không tạo lời thoại.</small><label>Phụ đề SRT hoặc VTT của tệp<input type="file" accept=".srt,.vtt" id="labSubs"></label><label><input type="checkbox" id="labPause" checked> Tự dừng sau mỗi câu</label><p id="labCue" lang="en" role="status"></p><div class="filters"><button id="prevCue">Câu trước</button><button id="repeatCue">Nghe lại câu</button><button id="nextCue">Câu sau</button></div>'
   const status=el('labCue'),pause=el('labPause')
+  el('splitPauses').onclick=()=>{
+   if(!audio.segments?.length){status.textContent='Chờ tải âm thanh hoặc dùng phụ đề nếu không phát hiện được giọng nói.';return}
+   audio.pause();rows=audio.segments;active=-1;stopAt=null;el('labSubs').value=''
+   status.textContent='Đã tách '+rows.length+' đoạn. Chọn Câu sau để nghe từ đầu.'
+  }
   function jump(i){
    if(!rows[i]||!audio.duration)return
    active=i;audio.currentTime=rows[i].from
@@ -769,3 +776,126 @@ for(const [source,item] of [
 ["I wrote her number on my notepad.",{"w":"notepad","p":"I tore a sheet from my ___ and wrote down the caller’s number.","opts":["keyboard","headset","desktop monitor"],"why":"Tear a sheet from nghĩa là xé một tờ giấy từ tập giấy ghi chú.","vi":"tập giấy ghi chú"}],
 ["There's a paper jam in the copier.",{"w":"copier","p":"There’s a paper jam in the ___, so I can’t make the thirty copies we need.","opts":["projector","calculator","scanner stand"],"why":"Paper jam nghĩa là kẹt giấy. Make copies xác định thiết bị là máy photocopy.","vi":"máy photocopy"}]
 ])upgrade.edits.set(source,item)
+
+// Detect sustained pauses from 20 ms RMS frames. These are listening segments,
+// not speech recognition. No audio samples leave the browser.
+upgrade.examMode=function(on){
+ if(session.end||Object.keys(session.submitted).length||Object.keys(session.paused).length)return
+ session.fullRun=on;session.strict=on
+ if(on){session.si=0;session.bi=0}
+ saveAttempt();ready()
+}
+upgrade.pauseCues=function(data,hz){
+ const frame=Math.max(1,Math.round(hz/50)),levels=[]
+ let peak=0
+ for(let i=0;i<data.length;i+=frame){
+  let sum=0
+  for(let k=i;k<Math.min(data.length,i+frame);k++)sum+=data[k]*data[k]
+  const level=Math.sqrt(sum/frame)
+  levels.push(level);peak=Math.max(peak,level)
+ }
+ if(!peak)return []
+ const floor=levels.slice().sort((a,b)=>a-b)[Math.floor(levels.length*.15)]
+ const threshold=Math.min(peak*.16,Math.max(peak*.025,floor*2))
+ const rows=[]
+ let first=-1,last=-1
+ const close=()=>{
+  if(first>=0&&last-first>=5){
+   const from=Math.max(0,(first-5)*frame/hz),to=Math.min(data.length/hz,(last+8)*frame/hz)
+   rows.push({from,to,text:'Đoạn '+(rows.length+1)+' · '+from.toFixed(1)+' – '+to.toFixed(1)+' giây'})
+  }
+  first=last=-1
+ }
+ levels.forEach((v,i)=>{
+  if(v>threshold){if(first<0)first=i;last=i}
+  else if(last>=0&&i-last>=20)close()
+ })
+ close()
+ return rows
+}
+upgrade.saved=function(){
+ const entries=[
+  ...Object.entries(this.d.essays||{}).filter(([k,v])=>v&&/^[0-4]$/.test(k)).map(([k,v])=>({kind:'Bài viết',title:'IELTS Task 2 · '+['Opinion','Discussion','Advantages and disadvantages','Problems and solutions','Two questions'][k],body:v,open:()=>{desk.dialog.close();desk.essay(Number(k))},remove:()=>delete this.d.essays[k]})),
+  ...Object.entries(this.d.notes||{}).map(([path,note])=>({kind:'Ghi chú',title:this.d.pins?.[path]?.label||path,body:note,open:()=>{desk.dialog.close();desk.open({path})},remove:()=>delete this.d.notes[path]})),
+  ...Object.values(this.d.pins||{}).map(r=>({kind:'Đã ghim',title:r.label||r.path,body:r.path,open:()=>{desk.dialog.close();desk.open(r)},remove:()=>delete this.d.pins[r.path]})),
+  ...deck.filter(w=>learning.stars[w.key]).map(w=>({kind:'Thẻ',title:w.en,body:w.vi,open:()=>lookupBox(w.en),remove:()=>delete learning.stars[w.key]})),
+  ...Object.entries(this.d.words||{}).map(([key,w])=>({kind:'Sổ từ',title:w.en,body:w.vi,open:()=>lookupBox(w.en),remove:()=>delete this.d.words[key]})),
+  ...(this.d.excerpts||[]).map((r,i)=>({kind:'Đoạn trích',title:r.text,body:r.note,open:()=>desk.modal('Đoạn trích','<p>'+safe(r.context||r.text)+'</p><p>'+safe(r.note)+'</p><button class="link" onclick="upgrade.saved()">Quay lại</button>'),remove:()=>this.d.excerpts.splice(i,1)})),
+  ...Object.entries(this.d.quizzes||{}).map(([key,r],i)=>({kind:'Bài dở',title:r.title,body:r.log.length+'/'+r.qs.length+' · '+new Date(r.start).toLocaleString('vi-VN'),open:()=>studyHub.resume(i),remove:()=>delete this.d.quizzes[key]}))
+ ]
+ desk.modal('Nội dung đã lưu','<input type="search" aria-label="Tìm nội dung đã lưu" id="savedTerm" placeholder="Từ, nghĩa, ghi chú hoặc tên bài"><div class="filters" id="savedTypes"></div><p role="status" id="savedTotal"></p><div id="savedItems"></div>')
+ const input=el('savedTerm'),types=el('savedTypes'),out=el('savedItems')
+ let filter=this.savedFilter||'Tất cả'
+ input.value=this.savedTerm||''
+ const draw=(limit=25)=>{
+  this.savedTerm=input.value;this.savedFilter=filter
+  const q=norm(input.value)
+  const selected=entries.filter(r=>(filter==='Tất cả'||filter===r.kind)&&norm(r.title+' '+r.body).includes(q))
+  el('savedTotal').textContent=selected.length+' mục'
+  out.replaceChildren()
+  for(const b of types.children)b.classList.toggle('active',b.textContent===filter)
+  for(const r of selected.slice(0,limit)){
+   const row=document.createElement('section');row.className='panel'
+   row.innerHTML='<small>'+safe(r.kind)+'</small><button class="item">'+safe(r.title)+'</button><p>'+safe(r.body)+'</p><button class="link">Bỏ lưu</button>'
+   row.querySelector('.item').onclick=r.open
+   row.querySelector('.link').onclick=()=>{
+    if(!confirm('Bỏ lưu “'+r.title.slice(0,90)+'”?'))return
+    r.remove();desk.save();studyHub.refreshDrafts();this.saved()
+   }
+   out.append(row)
+  }
+  if(limit<selected.length){
+   const b=document.createElement('button');b.textContent='Xem thêm';b.className='link';b.onclick=()=>draw(limit+25);out.append(b)
+  }
+ }
+ for(const t of ['Tất cả','Thẻ','Sổ từ','Đoạn trích','Bài dở','Bài viết','Ghi chú','Đã ghim']){
+  const b=document.createElement('button');b.textContent=t;b.onclick=()=>{filter=t;draw()};types.append(b)
+ }
+ input.oninput=()=>draw();draw()
+}
+upgrade.grammarNotes=function(s){
+ const rules=[
+ [/\b(?:will|can|could|may|might|must|should|would|shall)\s+(?:not\s+)?[a-z]+\b/i,'Xác định động từ khuyết thiếu. Động từ chính sau nó dùng dạng nguyên mẫu không có to.'],
+ [/\b(?:have|has|had)\s+(?:already\s+|just\s+|never\s+)?(?:been|done|seen|gone|taken|made|given|lost|left|found|built|written|\w+ed)\b/i,'Kiểm tra cấu trúc hoàn thành với have, has hoặc had và phân từ quá khứ.'],
+ [/\b(?:am|is|are|was|were|been)\s+(?:being\s+)?(?:given|sent|built|made|sold|written|\w+ed)\b/i,'Có thể là câu bị động. Kiểm tra xem chủ ngữ nhận tác động hay cụm từ chỉ trạng thái.'],
+ [/\b(?:am|is|are|was|were)\s+\w+ing\b/i,'Tìm hành động đang diễn ra với be và động từ thêm ing.'],
+ [/\b(?:unless|if)\b/i,'Phân biệt điều kiện và kết quả. Nếu if đi sau ask hoặc wonder, hãy kiểm tra xem đó có phải câu hỏi gián tiếp.'],
+ [/\b(?:although|even though|though|whereas)\b/i,'Tìm hai ý tương phản và xác định ý chính.'],
+ [/\b(?:because of|because|therefore|as a result)\b/i,'Đánh dấu nguyên nhân và kết quả. Because of đi với cụm danh từ, because đi với mệnh đề.'],
+ [/\b(?:whose|which|who|whom)\b/i,'Kiểm tra xem từ này đặt câu hỏi hay mở đầu mệnh đề bổ nghĩa cho danh từ đứng trước.'],
+ [/\b(?:by|without|after|before)\s+\w+ing\b/i,'Khi một động từ theo sau giới từ, động từ đó thường ở dạng V-ing.']
+ ]
+ const notes=[]
+ for(const [pattern,tip] of rules){
+  const m=s.match(pattern)
+  if(m)notes.push('<p><b>'+safe(m[0])+'</b> · '+tip+'</p>')
+ }
+ return notes.join('')||'<p>Thử tìm động từ chính, sau đó xác định chủ ngữ và những cụm từ chỉ thời gian hoặc nơi chốn.</p>'
+}
+upgrade.translateLocal=async function(button,text){
+ const box=button.nextElementSibling
+ if(!globalThis.Translator){box.textContent='Trình duyệt chưa hỗ trợ dịch tại máy. Bạn vẫn có thể chạm từng từ để tra nghĩa.';return}
+ button.disabled=true
+ try{
+  const pair={sourceLanguage:'en',targetLanguage:'vi'}
+  const status=await Translator.availability(pair)
+  if(status==='unavailable')throw Error()
+  if(status==='downloadable'&&!confirm('Trình duyệt cần tải mô hình dịch Anh – Việt. Tiếp tục tải?'))return
+  box.textContent='Đang chuẩn bị bản dịch trên máy…'
+  this.localTranslator??=await Translator.create(pair)
+  box.textContent=await this.localTranslator.translate(text)
+ }catch{box.textContent='Chưa thể dịch tại máy. Kiểm tra hỗ trợ ngôn ngữ hoặc thử một đoạn ngắn hơn.'}
+ finally{button.disabled=false}
+}
+
+// These are teaching examples, not examiner-rated scripts.
+upgrade.models=[
+[5,"Đọc lại câu đầu của mỗi đoạn. Bài có trả lời đề nhưng nhiều câu chỉ nhắc lại việc đường đông. Thử thay một lần lặp bằng lý do cụ thể khiến một người thay đổi phương tiện.","Cars are a problem in many cities today. In the morning there are many cars and in the evening there are many cars too. Some people say we should pay to drive in the busy places at these times. I agree with this idea in some ways but there are also some problems with it.\n\nFirst of all, if drivers have to pay money, some people will not drive their cars. They will think about the money and maybe take a bus. In my town the buses are not expensive. I sometimes take the bus to the shops and it is quite good. If more people take the bus, the roads will be better and people will get to work on time. It is a good thing for the city because traffic is a big problem.\n\nOn the other hand, some people need their cars. My uncle works in a shop in the city and he drives there every day. He does not get a lot of money from his job. If he pays every day, it is a lot of money at the end of the month. There are many people like him and it is not fair for them.\n\nAnother thing is the buses. Some buses are full in the morning. I think the city should buy more buses and make them better. People want to be comfortable when they go to work and they do not like standing for a long time.\n\nIn conclusion, paying money to drive can be good because there will be fewer cars. But the city should also think about the people who need to drive and the buses."],
+[6,"Đoạn hai giải thích được vì sao mức phí hằng ngày có thể thay đổi lựa chọn đi lại. Đoạn ba nêu nhóm bị ảnh hưởng nhưng đề xuất giảm phí còn rộng. Hãy xác định điều kiện để được giảm và nguồn kinh phí.","In many cities, people who work in the centre spend a long time sitting in traffic. One suggestion is to make drivers pay to enter these areas at the busiest times. I generally agree with this idea, although I think some drivers should pay less than others.\n\nThe main reason for my view is that a charge would encourage people to use public transport. At present, many people prefer driving because they can leave home at a convenient time. However, if they have to pay an additional fee every morning, a monthly bus ticket may become more attractive. For example, an office worker who lives near a bus stop could save quite a lot of money by taking the bus five days a week. This would also reduce pollution in the city centre.\n\nThere are also disadvantages to this plan. Some employees live a long way from the centre and there is no direct bus from their area. They might have to change buses several times to get to work. This would be particularly difficult for parents who have to collect their children from school. I think the government should give a discount to people who have difficulties like these.\n\nThe money from the charge could be used to improve transport. The city could buy new buses and provide more services in the morning. This would make it easier for people to leave their cars at home.\n\nOverall, I believe that charging drivers at busy times is a good way to reduce traffic. However, the government should offer discounts to people who need their cars and improve public transport at the same time."],
+[7,"Lập trường có điều kiện xuất hiện ở mở bài và được giữ đến kết luận. Chú ý cách ví dụ về ca làm sớm dẫn đến đề xuất miễn phí có thời hạn. Có thể phát triển thêm cách kiểm tra kết quả khi áp dụng chính sách.","I support charging motorists to enter congested city centres during rush hour, provided that most commuters have a practical alternative to driving. Where public transport is inadequate, introducing a fee should be the second step, after improving the service.\n\nOne argument for charging drivers is that even a small reduction in traffic can make buses more useful. On my route to work, buses share a narrow road with private cars for the last two kilometres. Although the timetable allows ten minutes for this stretch, the journey often takes half an hour. A fee might persuade some drivers to use the train instead. If buses could then keep to their timetable, more passengers would be willing to rely on them for the morning commute.\n\nHowever, the same policy could cause hardship for workers with little control over their hours. Consider a cleaner who has to reach an office building before the first train arrives. Increasing the cost of the journey will not change the time of the first train. The cleaner will simply take home less money each week. For this reason, I would offer temporary exemptions to employees who can show that no service runs early enough for their shift.\n\nCities could use part of the income from the scheme to pay for earlier departures on routes where many workers apply for exemptions. Once those services are running regularly, the exemptions could be reviewed.\n\nIn short, I favour a rush-hour fee because it could make public transport more reliable. Its introduction should depend on the availability of other ways to travel, especially for employees who cannot choose when to start work."],
+[8,"Bài phân biệt giảm xe trong khu thu phí với giảm ùn tắc toàn khu vực. Cấu trúc If … merely … diễn đạt điều kiện khiến kết quả bề ngoài trở nên kém thuyết phục. Thử tìm ba chỉ số được đề xuất để đánh giá chính sách.","Charging for road space makes sense when demand for it is greatest. I would support a peak-hour entry fee in busy urban districts, but only if the city took responsibility for what happened on the streets immediately outside the charging zone.\n\nThe strongest case for a fee concerns travellers who can move a journey by an hour or two. A self-employed accountant visiting a client, for instance, might be equally happy to arrive at eight or ten. At present, there is little reason to ask the client for a later appointment. A charge that ended at nine would give both parties a reason to reconsider. Moving even some of these flexible journeys out of the morning peak would leave more room for school buses and delivery vehicles with fixed schedules.\n\nThe difficulty lies in drawing a boundary. If motorists merely drive around the zone, residents of neighbouring streets may find that crossing the road to school has become considerably more dangerous. A fall in the number of cars entering the centre would then be a poor measure of success. Before introducing the charge, I would record traffic volumes on the surrounding roads, bus journey times and the number of pedestrians using key crossings. These figures would provide a basis for judging the effects of a six-month trial.\n\nThe city should also be prepared to act on the findings. If a residential street became a popular shortcut, restricting through traffic there might be more effective than increasing the entry fee.\n\nI therefore favour a charge that gives drivers a reason to travel at quieter times. Its continuation should depend on whether journeys become easier and safer across the wider district."],
+[9,"Mục tiêu luyện viết ở mức cao. Bài tách hai câu hỏi về phân bổ mặt đường và phân bổ chi phí. Cùng một ví dụ về người chăm sóc được dùng để kiểm tra lập luận rồi thiết kế cách xử lý ngoại lệ. Câu kết chốt tiêu chí áp dụng, không đưa thêm luận điểm.","I would charge drivers to enter a congested district at peak times. My reservation concerns who ultimately pays. A charge can be an effective way of rationing scarce road space even when asking the person behind the wheel to bear the cost would be manifestly unfair.\n\nConsider two journeys to the same block of flats at eight in the morning. An estate agent is bringing a prospective buyer to a viewing. A care worker is helping a resident out of bed. Both cars take up much the same amount of space, yet postponing the viewing is likely to be considerably easier than postponing the resident’s morning routine. A fee gives the agent an incentive to offer a later appointment. It gives the care worker a bill.\n\nOne response would be to exempt everyone employed in social care. That would be simple to explain, but it would also remove any incentive for agencies to look at how they allocate visits. An agency might routinely send three employees across town to the same street when one worker based nearby could cover all three calls in succession. The individual employee has no say in that decision.\n\nI would therefore require employers to reimburse staff for charges incurred on essential journeys between clients. The agency would then have a reason to reorganise its rounds wherever it could do so without compromising care. Where a particular visit genuinely could not be moved, its cost would be reflected in the price of providing the service and should be recognised in public contracts.\n\nPeak pricing deserves support precisely because it can prompt thousands of small scheduling decisions. It works best when the charge reaches the person with the authority to make them."]
+]
+upgrade.modelHTML=function(){
+ return '<h3>Đọc đối chiếu năm bài hoàn chỉnh</h3><p>Cùng đề thu phí giao thông. Band là mục tiêu minh họa do Lingo biên soạn, chưa được giám khảo chấm. Chỉ riêng một đặc điểm không quyết định điểm toàn bài.</p>'+this.models.map(([band,note,text])=>'<details class="panel"><summary>Mục tiêu Band '+band+' · '+wordCount(text)+' từ</summary><article lang="en">'+text.split('\n\n').map(p=>'<p>'+safe(p)+'</p>').join('')+'</article><h4>Điểm cần phân tích</h4><p>'+safe(note)+'</p></details>').join('')
+}

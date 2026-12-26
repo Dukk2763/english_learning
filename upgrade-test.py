@@ -62,5 +62,24 @@ with sync_playwright() as pw:
     assert ev("document.querySelectorAll('.examPaint').length===3")
     ev("upgrade.clearMarks();upgrade.restorePaint()")
     assert ev("!document.querySelector('.examPaint')")
+    ev("haltExam();openExam(1,true);upgrade.examMode(true);beginSection();switchSection(1)")
+    assert ev("session.si===0&&session.strict&&session.fullRun&&!document.querySelector('.switchPanel')")
+    ev("session.end=Date.now()-75000;tick()")
+    assert ev("session.si===1&&session.submitted[0]&&Math.abs(session.end-Date.now()-current().min*60000+75000)<5000")
+    ev("haltExam();desk.home();upgrade.saved()")
+    assert ev("el('savedItems').children.length>=8")
+    ev("desk.dialog.close()")
+    assert ev("upgrade.pauseCues(new Float32Array(4000).fill(1,100,1000).fill(1,2200,3700),1000).length===2")
+    assert ev("upgrade.grammarNotes('Although I was invited, I could not attend.').includes('was invited')")
+    page.on('dialog',lambda d:d.accept())
+    assert ev('''async()=>{
+      desk.save()
+      const before=localStorage.lingoPractice1
+      const records={lingoPractice1:JSON.parse(before),lingoV1:{text:'x'.repeat(1024*1024*6)}}
+      await desk.restore(new Blob([JSON.stringify({format:'lingo-1',records})]))
+      return localStorage.lingoPractice1===before
+    }''')
+    ev("desk.essay(0)")
+    assert ev("upgrade.models.length===5&&upgrade.models.every(m=>wordCount(m[2])>=250)&&main.innerText.includes('Mục tiêu Band 9')")
     assert not errors, errors
     print('OK 320px, drafts, FSRS, reading, listening, keyboard and elimination')
