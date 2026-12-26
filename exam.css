@@ -337,12 +337,15 @@ dialog.lookup{--surface:#fffefa;--wash:#eff4ef;width:min(560px,94vw);max-height:
 @media(prefers-reduced-motion:no-preference){.picWord .picFaces{transition:transform .38s ease}}
 
 /* A stationary pointer can hover the next answer after automatic navigation. */
-html main button.item.placementOption{
+html main :is(
+ button.placementOption, button.item[data-index], button.item[data-pic],
+ #answerPlus button.item, #zeroChoices button.item, #patternQuiz button[onclick^="answerPattern"]
+){
  color:var(--ink);background:var(--paper);border:1px solid var(--rule);
- box-shadow:none;transform:none;transition:none;-webkit-tap-highlight-color:transparent
+ box-shadow:none;transform:none;transition:none;-webkit-tap-highlight-color:transparent;
+ &:active{border-color:var(--accent)}
+ &:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 }
-html main button.item.placementOption:active{border-color:var(--accent)}
-html main button.item.placementOption:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 .placementResult{--error-text:#af252b;overflow-wrap:anywhere}
 .night .placementResult{--error-text:#ff9d9d}
@@ -388,3 +391,17 @@ dialog.lookup,#matches{overscroll-behavior:contain}
  .lookup .dictSearch{flex:1;min-width:0;margin:0}
  #matches{padding:10px 14px}
 }
+
+#reference .refList{display:flex;flex-direction:column}
+#reference [hidden]{display:none}
+#reference details{border-bottom:1px solid var(--rule);margin:0;min-width:0}
+#reference summary{cursor:pointer;padding:14px 0;line-height:1.45}
+#reference article{white-space:normal;margin:8px 0 16px;padding:16px;overflow-wrap:anywhere}
+#reference article h4{font:600 21px/1.3 var(--serif);margin:0 0 6px;color:var(--accent)}
+#reference article p{margin:10px 0}
+#reference article small{display:block;color:var(--ink)}
+#reference article .filters{margin:14px 0 0;gap:6px}
+#reference article button{font-size:14px;padding:8px;min-height:44px}
+#referenceCount{display:block;margin:10px 0}
+#usageQuiz,#reference details{scroll-margin-top:12px}
+#usageQuiz h3{overflow-wrap:anywhere}
