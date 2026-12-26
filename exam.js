@@ -209,7 +209,7 @@ const schoolAnchors={
  2618:'even when they',2621:'decisions that appear',2623:'return exceeds',2624:'return exceeds',2625:'counting too little',2626:'what must be relinquished',2633:'what has changed',2635:'less in the technology',2638:'bone of contention',2639:'continuous filtering',2640:'misleading'
 }
 const reviewedSources=new Map()
-for(const [start,p,...prefixes] of readingSources){
+for(const [start,p,...prefixes] of (typeof readingSources==='undefined'?[]:readingSources)){
  if(!reviewedSources.has(p))reviewedSources.set(p,new Map())
  reviewedSources.get(p).set(start,prefixes)
 }

@@ -552,7 +552,7 @@ possible · likely · probable|có thể, có khả năng cao|Possible chỉ kh�
  <small role="status" id="referenceCount"></small>
  <p id="refLegend"><small>S = chủ ngữ · V = nguyên mẫu · V2 = quá khứ · V3 = quá khứ phân từ</small></p>
  <div class="refList">${sections.join('')}</div>
- ${link('Luyện 300 cấu trúc',"lab('patterns')")}</section><h3>Nguồn tham khảo và bài tập</h3>`
+ ${link(typeof patternTopics==='undefined'?'Luyện cấu trúc':'Luyện '+patternTopics.length+' cấu trúc',"lab('patterns')")}</section><h3>Nguồn tham khảo và bài tập</h3>`
 }
 function filterReference(value){
  const fold=x=>norm(x).replace(/[’']/g,"'").replace(/\s+/g,' ')
