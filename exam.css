@@ -479,3 +479,5 @@ dialog.lookup,#matches{overscroll-behavior:contain}
 .examCue{font-size:.94em;font-style:italic;font-weight:500}
 #answerSheet u{text-underline-offset:3px;text-decoration-thickness:2px}
 .sheetText{white-space:pre-line}
+
+.examProof{margin-top:.65rem;padding-inline-start:.8rem;border-inline-start:3px solid currentColor;white-space:pre-line;overflow-wrap:anywhere}

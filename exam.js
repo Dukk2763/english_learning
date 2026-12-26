@@ -292,20 +292,24 @@ function schoolPrompt(q,i){
 function examText(value){
  return escapeText(value).replace(/\{([^{}]+)\}/g,'<u>$1</u>')
 }
-const originalNotes={
- '2017-49':'Hai chủ ngữ nói về hai nhóm cá khác nhau. And nối hai sự việc cùng đúng, còn so và for sẽ thêm quan hệ nguyên nhân không có trong đề.',
- '2018-43':'Các ví dụ về Henry và Muskoka tập trung vào việc chó hỗ trợ học sinh trong lớp, nhất là luyện đọc. Tiêu đề C bao quát cả hai ví dụ.',
- '2023-31':'Comparative có nghĩa là mang tính so sánh. Ở đây cần phân biệt nhóm được thử nghiệm với nhóm đối chứng (control group), nên phải sửa từ chỉ loại nhóm ở C.',
- '2025-3':'Tác giả so sánh mức độ nghiêm trọng của hai rủi ro. Du khách ít lo về thời tiết xấu hơn về tội phạm nên hệ quả thích hợp là phương án A.',
- '2025-15':'Louis hỏi cách giữ dáng (d), Susan trả lời và hỏi lại (a). Louis mô tả thói quen (c), Susan nhận xét (b), Louis đồng tình (e).',
- '2025-17':'D giới thiệu hai tuần trải nghiệm làm nông. B nêu sự bất ngờ, C liệt kê công việc, E nói về ảnh hưởng thể chất và A rút ra bài học.',
- '2025-18':'E báo đổi thẻ. D yêu cầu dùng thẻ mới để B giải thích tác dụng của thao tác đó. C nêu hạn thẻ cũ và A hướng dẫn liên hệ khi chưa nhận được thẻ.',
- '2025-29':'Galleries là danh từ chỉ vật. Which làm chủ ngữ cho are derived trong mệnh đề quan hệ.',
- '2025-35':'Make a routine of doing something là biến một việc thành thói quen. Of nối routine với cụm being active.',
- '2026-7':'D thông báo trúng học bổng, B nêu căn cứ, C mô tả quyền lợi, A chỉ cách nhận và E cung cấp đầu mối giải đáp.',
- '2026-8':'Khách chưa nhận thư xác nhận (b). Nhân viên yêu cầu xem biên nhận (c), rồi khách đưa giấy và cảm ơn (a).',
- '2026-10':'Celine hỏi ý kiến (b). Steward khuyên học đại học ngay (e). Celine hỏi lý do (a), Steward giải thích để việc học không gián đoạn (d), Celine cảm ơn (c).',
- '2026-11':'C nêu tình trạng giao thông. E giới thiệu giải pháp, B giải thích cách thu và dùng phí, A nêu số liệu quý đầu rồi D kết luận.',
+// Only render supporting text after submission. Never fill neighbouring blanks.
+function paperEvidence(question,answer,passage,number){
+ const gap='('+number+') ______'
+ const term=question.match(/^The (?:word|phrase) ["“]?(.+?)["”]? in paragraph (\d+)/)
+ let example=''
+ if(passage.includes(gap)){
+  example=passage.split(/\n|(?<=[.!?])\s+/).find(line=>line.includes(gap))||''
+  example=example.replace(gap,'______').replace(/\(\d+\) ______/g,'…')
+ }else if(term){
+  const paragraph=passage.split('\n')[Number(term[2])-1]||''
+  const needle=' '+term[1].toLowerCase()+' '
+  example=paragraph.split(/(?<=[.!?])\s+/).find(line=>(' '+line.toLowerCase().replace(/[^a-z]+/g,' ')+' ').includes(needle))||''
+ }else if(!passage && question.includes('______')){
+  example=question
+ }
+ if(!example)return ''
+ const fill=answer.startsWith('Ø')?'':answer
+ return '<div class="examProof" lang="en">'+examText(example).replace('______',()=>'<strong>'+examText(fill)+'</strong>')+'</div>'
 }
 function schoolPaper(id,vocab=false,original=false){
  const paper=schoolPapers.find(p=>p.year===id)
@@ -339,9 +343,10 @@ function schoolPaper(id,vocab=false,original=false){
  const rows=Array.from({length:n},(_,i)=>{
   const a=state.answers[i],correct=key[i],w=topic&&topic.words[i]
   const [q,choices,detail,text]=w?[w.en,options[i],w.example]:original?originalPapers[id].items[i]:thptPractice[id].items[i]
-  const note=original?(originalNotes[id+'-'+(i+1)]||thptPractice[id].items[i][2]):detail
+  const note=original?originalPapers[id].items[i][4]:detail
   if(text)passage=i
   if(original?detail&&!detail.includes('blank')&&!text:q.startsWith('^')||q.startsWith('>')||q.startsWith('!'))passage=-1
+  const evidence=done&&original?paperEvidence(q,choices[letters.indexOf(correct)],passage<0?'':originalPapers[id].items[passage][3],i+1):''
   const prompt=original?(detail?'<span class="examCue">'+escapeText(detail)+'</span> ':'')+examText(q):w?escapeText(q):schoolPrompt(q,i)
   return `${text?`<article lang="en" class="sheetText" id="text${i}">${examText(text)}</article>`:''}
   <div id="item${i}" class="sheetRow long" role="group" aria-label="Câu ${i+1}">
@@ -352,7 +357,7 @@ function schoolPaper(id,vocab=false,original=false){
    const style=done&&l===correct?'right':l===a?done?'wrong':'chosen':''
    return `<button lang="en" data-row="${i}" aria-pressed="${l===a}" value="${l}" ${done?'disabled':''} class="${style}">${l}. ${examText(o)}</button>`
   }).join('')}
-  ${done?`<div class="sheetNote"><b>${a===correct?'✓ Đúng':a?'✗ Sai · Bạn chọn '+a:'Bỏ trống'} · Đáp án ${correct}</b><br>${escapeText(note)}</div>`:''}</div>`
+  ${done?`<div class="sheetNote"><b>${a===correct?'✓ Đúng':a?'✗ Sai · Bạn chọn '+a:'Bỏ trống'} · Đáp án ${correct}</b><br>${escapeText(note)}${evidence}</div>`:''}</div>`
  }).join('')
  render(link('← Phòng thi thử','examHome()')+heading(title)+
  `<p>${n} câu · ${minutes} phút · Chấm tự động. Đồng hồ vẫn chạy khi rời trang.</p>

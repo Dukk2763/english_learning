@@ -158,7 +158,7 @@ with sync_playwright() as pw:
    if(items.length!==n||key.length!==n||/[^ABCD]/.test(key))throw Error(year)
    schoolPaper(+year,false,true)
    el('startSheet').click()
-   if(main.querySelector('img,iframe,.sheetNote,a[target="_blank"]'))throw Error(year+' unexpected content')
+   if(main.querySelector('img,iframe,.sheetNote,.examProof,a[target="_blank"]'))throw Error(year+' unexpected content')
    const blocks=main.querySelectorAll('.sheetText')
    if(blocks.length!==(n===50?3:5))throw Error(year+' missing passage')
    passages+=blocks.length
@@ -171,6 +171,16 @@ with sync_playwright() as pw:
    }
    el('submitSheet').click()
    if(!main.innerText.includes('10.00/10')||main.querySelectorAll('.sheetNote').length!==n||document.documentElement.scrollWidth>innerWidth)throw Error(year+' result')
+   for(const [i,[question,choices,,,note]] of items.entries()){
+    const row=el('item'+i)
+    if(!note || note.length<70 || !row.querySelector('.sheetNote').textContent.includes(note))
+     throw Error(year+' missing explanation '+(i+1))
+    if(row.querySelector('button.right').value!==key[i])throw Error(year+' marked answer '+(i+1))
+    const proof=row.querySelector('.examProof')
+    if(/^The (word|phrase) .+ in paragraph [0-9]/.test(question)&&!proof)
+     throw Error(year+' missing paragraph evidence '+(i+1))
+    if(proof&&proof.textContent.includes('______'))throw Error(year+' unfilled example '+(i+1))
+   }
    el('resetSheet').click()
   }
   return [total,passages]
