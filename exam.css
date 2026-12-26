@@ -475,20 +475,7 @@ dialog.lookup,#matches{overscroll-behavior:contain}
 .audioMode{display:flex;align-items:center;gap:10px;min-height:44px;margin-bottom:10px;cursor:pointer}
 .audioMode input{width:18px;height:18px;flex-shrink:0}
 .answers:has(#audioOnly:checked) .spokenOption{display:none}
-.scanLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(265px,30%);gap:18px;scroll-margin-top:76px;margin-top:16px}
-.scanReader{min-width:0;margin:auto;max-width:940px;width:100%}
-.scanTools{display:flex;align-items:center;gap:4px;margin:6px 0}
-.scanTools button,.scanTools select,.scanRow button{padding:5px;min-height:42px;min-width:0;font-size:15px;background:#789a9520;border-radius:6px}
-.scanTools button{min-width:40px}
-.scanTools select{flex:1;width:0}
-#scanViewport{overflow:auto;max-height:72dvh;background:white;color:#163647;border:1px solid #93a6a9;border-radius:8px}
-#scanViewport img{display:block;height:auto;max-width:none}
-.scanLayout #answerSheet{overflow-y:auto;position:relative;max-height:80dvh;width:100%;padding-right:4px}
-.scanRow button[data-find]{text-decoration:underline;background:transparent}
-@media(max-width:760px){
- .scanLayout{display:block}
- .scanLayout #scanViewport{max-height:41dvh}
- .scanLayout #answerSheet{max-height:28dvh;border-top:1px solid #92acaa}
- .scanTools select,.scanTools button{font-size:13px}
- .scanReader small{font-size:12px}
-}
+.sheetRow.long>b{white-space:pre-line}
+.examCue{font-size:.94em;font-style:italic;font-weight:500}
+#answerSheet u{text-underline-offset:3px;text-decoration-thickness:2px}
+.sheetText{white-space:pre-line}
