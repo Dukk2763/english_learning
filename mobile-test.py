@@ -26,6 +26,12 @@ with sync_playwright() as pw:
    p.locator('#tileBank button').first.tap()
    p.locator('#builtSentence button').first.tap()
    assert ev('patternRun.built.length===0')
+   p.locator('.lessonSteps button').last.tap()
+   assert ev('patternRun.topic.i===298 && patternRun.mode===4')
+   p.locator('.lessonSteps button').first.tap()
+   assert ev('patternRun.topic.i===297 && patternRun.mode===4')
+   ev("lab()")
+   assert ev("parseFloat(getComputedStyle(document.querySelector('.goalMeter select')).fontSize)>=16")
   else:
    assert p.locator('#mainNav').is_visible() and p.locator('#mobileMenu').is_hidden()
   for fn in [*[f'show({j})' for j in range(8)],"lab('patterns',297,1)","picTopic(0)","lab()","lab('settings')","lab('plan')","lab('ipa')","openExam(0,true);beginSection()"]:

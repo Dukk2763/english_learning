@@ -493,3 +493,14 @@ button.proofLink,button.proofBack{display:block;max-width:100%;white-space:norma
 button.proofBack{display:inline-block;font-size:.87rem;margin:.2em .4em}
 button.proofLink:hover,button.proofBack:hover{background:#40947b25}
 mark.readProof{background:#ffe384;color:#282008;border-bottom:2px solid #b57600;scroll-margin-block:6rem;box-decoration-break:clone}
+
+.lessonSteps{display:flex;gap:12px;align-items:center}
+.lessonSteps button{white-space:nowrap;min-height:44px}
+@media(max-width:900px){
+ .patternNav .lessonSteps{grid-column:1/-1;justify-content:space-between}
+ .patternNav select:first-child{grid-column:1/-1}
+ .bar button.avatar,.night .bar button.avatar{width:44px;height:44px;flex-shrink:0}
+ main figcaption button,.word>button,main summary{min-height:44px}
+ main .goalMeter select,main .quiz select,main .panel select,main select,main textarea,main input:not([type=checkbox],[type=radio]),dialog input[type=search]{font-size:16px}
+ #patternQuiz input,#patternResult{scroll-margin-block:76px}
+}
