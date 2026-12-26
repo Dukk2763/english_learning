@@ -6,10 +6,10 @@ from pathlib import Path
 site = Path('.test-tools/pages/english_learning')
 if not (site / '.git').is_file():
     raise SystemExit('Prepare the gh-pages worktree first (see README.md).')
-files = ['word-groups.json', 'exam.css', 'icon.svg', 'icon-192.png', 'icon-512.png', 'offline-list.json', 'CMU-LICENSE.txt']
+files = ['FSRS-LICENSE.txt','PDF-LICENSE.txt','pdf.min.mjs','pdf.worker.min.mjs','word-groups.json', 'exam.css', 'icon.svg', 'icon-192.png', 'icon-512.png', 'offline-list.json', 'CMU-LICENSE.txt']
 files += [name + '.js' for name in (
     'data art library academic skills-bank bank ai original-papers reading-sources thpt exam learner basics picture-art picture-extra pictures app '
-    'lexicon extra-forms practice-plus workshop patterns desk practice-data study plus sw'
+    'lexicon extra-forms practice-plus workshop patterns desk practice-data study fsrs upgrade plus sw'
 ).split()]
 shutil.copytree('dictionary', site/'dictionary', dirs_exist_ok=True)
 for file in files:
@@ -37,7 +37,7 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
 
-for script in ('desk.js','study.js','practice-data.js','exam.js','plus.js','sw.js'):
+for script in ('upgrade.js','desk.js','study.js','practice-data.js','exam.js','plus.js','sw.js'):
     subprocess.run(['node','--check',script],check=True)
 http.server.ThreadingHTTPServer.request_queue_size=128
 handler=functools.partial(QuietHandler,directory=str(site.parent))
@@ -45,7 +45,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),handler) as server:
     threading.Thread(target=server.serve_forever,daemon=True).start()
     url=f'http://127.0.0.1:{server.server_port}/{site.name}/'
     try:
-        for test in ('desk-test.py','study-test.py','section-test.py'):
+        for test in ('desk-test.py','study-test.py','section-test.py','upgrade-test.py'):
             subprocess.run([sys.executable,'-X','utf8',test,url],check=True)
     finally:
         server.shutdown()

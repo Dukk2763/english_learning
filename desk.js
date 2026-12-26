@@ -9,7 +9,7 @@ const desk={
   d.innerHTML='<div class="drawerTitle"><h3>'+safe(title)+'</h3><button aria-label="Đóng" onclick="desk.dialog.close()">×</button></div>'+html
   d.onclick=e=>{if(e.target===d){const b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()}}
   if(!d.open)d.showModal()
-  d.onclose=()=>{if(!d.open){clearInterval(this.timer);studyHub.refreshDrafts()}}
+  d.onclose=()=>{if(!d.open){upgrade.cleanup?.();clearInterval(this.timer);studyHub.refreshDrafts()}}
   d.scrollTop=0
  },
  init(){
@@ -72,6 +72,7 @@ const desk={
    }
   }
   wordData.pairs.push(...practiceData[0])
+  upgrade.init()
  },
  rememberY(path){try{sessionStorage.setItem('lingoY'+path,String(scrollY))}catch{}},
  font(n){this.data.size=Math.min(130,Math.max(90,Number(n)||100));document.documentElement.style.setProperty('--studySize',this.data.size+'%')},
@@ -106,6 +107,7 @@ const desk={
   const compact=exam||!!main.querySelector('#patternQuiz,#feedback,#picChoices,#typedPlus,#tileBank')
   document.body.classList.toggle('studyCompact',compact)
   studyHub.page(path,exam)
+  if(el("learnTools"))upgrade.panel()
   const active=path==='/'?0:page===6?2:path.includes('loi-sai')||path.includes('cau-sai')?3:page===1?1:4
   Array.from(el('studyDock').children).slice(0,5).forEach((b,i)=>b.setAttribute('aria-current',active===i?'page':'false'))
   if(path==='/')main.insertAdjacentHTML('afterbegin',this.recent()+link('Không gian cá nhân · Học và ôn tập','desk.home()'))
@@ -152,10 +154,11 @@ const desk={
    const q=norm(el('studyQuery').value),c=+el('studyCourse').value,s=el('studyStatus').value
    this.hits=rows.filter(x=>(c===-1||x.c===c)&&(!s||x.status===s)&&x.text.includes(q)).sort((a,b)=>rank(a)-rank(b))
    function rank(x){const t=norm(x.title);return t===q?0:t.startsWith(q)?1:t.includes(q)?2:3}
-   el('studyResults').innerHTML='<small>'+this.hits.length+' kết quả</small>'+this.hits.slice(0,limit).map((r,i)=>'<button class="item" onclick="desk.dialog.close();desk.hits['+i+'].run()"><span>'+safe(r.title)+'<small>'+safe([r.kind,names[r.c],r.status].filter(Boolean).join(' · '))+'</small></span></button>').join('')+(limit<this.hits.length?'<button class="link" id="studyMore">Xem thêm</button>':'')
+   el('studyResults').innerHTML='<small>'+this.hits.length+' kết quả</small>'+this.hits.slice(0,limit).map((r,i)=>'<button class="item" onclick="upgrade.query();desk.dialog.close();desk.hits['+i+'].run()"><span>'+safe(r.title)+'<small>'+safe([r.kind,names[r.c],r.status].filter(Boolean).join(' · '))+'</small></span></button>').join('')+(limit<this.hits.length?'<button class="link" id="studyMore">Xem thêm</button>':'')
    if(el('studyMore'))el('studyMore').onclick=()=>draw(limit+25)
   }
   for(const node of this.dialog.querySelectorAll('input,select'))node.oninput=()=>draw()
+  el('studyQuery').insertAdjacentHTML('afterend','<div id="recentQuery" class="filters">'+(this.data.queries||[]).map((q,i)=>'<button onclick="el(\'studyQuery\').value=desk.data.queries['+i+'];el(\'studyQuery\').oninput()">'+safe(q)+'</button>').join('')+((this.data.queries||[]).length?'<button onclick="desk.data.queries=[];desk.save();el(\'recentQuery\').remove()">Xóa lịch sử</button>':'')+'</div>')
   draw();el('studyQuery').focus()
  },
 
@@ -269,13 +272,12 @@ const desk={
   if(!qs.length)return this.modal(title,'Chưa có câu phù hợp.')
   qs=qs.map(q=>({...q}))
   const start=resume?.start||Date.now(),log=resume?.log||[]
-  const key=title
+  const key=resume?.key||crypto.randomUUID?.()||Date.now()+"-"+Math.random()
   const checkpoint=()=>{
    const drafts=this.data.quizzes??={}
-   delete drafts[key]
    const compact=({w,...q})=>({...q,card:w?.key??q.card})
-   drafts[key]={title,seconds,start,qs:qs.map(compact),log:log.map(({q,...x})=>x)}
-   for(const k of Object.keys(drafts).slice(0,-6))delete drafts[k]
+   drafts[key]={key,title,seconds,start,qs:qs.map(compact),log:log.map(({q,...x})=>x)}
+
    this.save()
   }
   checkpoint()
@@ -297,6 +299,17 @@ const desk={
    const t=Date.now()
    const showText=x=>q.school?examText(x):safe(x)
    this.modal(title,menu+'<small>Câu '+(log.length+1)+' / '+qs.length+' · <span id="quickClock"></span></small>'+(q.body?'<article style="white-space:pre-line">'+showText(q.body)+'</article>':'')+'<h3 style="white-space:pre-line">'+showText(q.p)+'</h3><form id="quickForm">'+(q.o.length?q.o.map((v,i)=>'<button type="button" class="item">'+showText(v)+'</button>').join(''):'<input required autocomplete="off" id="quickAnswer"><button>Kiểm tra</button>')+'</form><div id="quickResult"></div>')
+   if(q.guide){
+    const tip=document.createElement('button')
+    tip.className='link';tip.textContent='Gợi ý chính tả nếu có nhiều cách điền'
+    tip.onclick=()=>{
+     const options=q.o.filter(v=>v!==q.a)
+     let n=0
+     while(n<q.a.length&&options.some(v=>v.length===q.a.length&&v.slice(0,n)===q.a.slice(0,n)))n++
+     tip.textContent='Từ trong câu gốc · '+q.a.slice(0,n)+'_'.repeat(q.a.length-n)+' ('+q.a.length+' ký tự)'
+    }
+    el('quickForm').before(tip)
+   }
    if(q.listen){
     const b=document.createElement('button')
     b.className='link';b.textContent='▶ Nghe';b.onclick=()=>speak(q.listen)
@@ -317,14 +330,14 @@ const desk={
     const ok=(q.full?patternText(choice)===patternText(q.a):norm(choice)===norm(q.a))||!!q.accept?.some(x=>norm(x)===norm(choice))
     studyHub.record(q,title,ok)
     const saved=this.data.quickErrors??={}
-    const mark=JSON.stringify([q.p,q.a,q.body])
+    const mark=upgrade.identity(q,title)
     if(ok)delete saved[mark];else{const {w,...item}=q;saved[mark]={item,count:(saved[mark]?.count||0)+1}}
     log.push({q,ok,choice,time:Math.ceil((Date.now()-t)/1000)})
     const retry=this.data.retry??={}
-    if(title.includes('Part 5')){if(ok)delete retry[q.p];else retry[q.p]=(retry[q.p]||0)+1}
+    if(q.originQuiz==='TOEIC · Part 5'){if(ok)delete retry[q.p];else retry[q.p]=(retry[q.p]||0)+1}
     if(q.w){
      const stage=ok?Math.min(5,1+(learning.cards[q.w.key]?.stage||0)):0
-     learning.cards[q.w.key]={stage,day:dayKey([0,1,3,7,14,30][stage])}
+     upgrade.rate(q.w.key,stage,ok,1)
     }
     checkpoint()
     form.hidden=true
@@ -452,7 +465,7 @@ Object.assign(desk,{
   el('dropPack').onclick=async()=>{
    if(!confirm('Xóa các tệp phương tiện đã tải?'))return
    await caches.delete(name)
-   for(const n of names.filter(x=>x==='lingo-shell-v49'+name.slice('lingo-study-v3'.length)))await (await caches.open(n)).delete(name.slice('lingo-study-v3'.length)+'/pack-ready')
+   for(const n of names.filter(x=>x==='lingo-shell-v50'+name.slice('lingo-study-v3'.length)))await (await caches.open(n)).delete(name.slice('lingo-study-v3'.length)+'/pack-ready')
    this.storage()
   }
  }

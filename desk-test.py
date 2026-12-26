@@ -10,7 +10,7 @@ with sync_playwright() as pw:
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto(sys.argv[1] if len(sys.argv)>1 else 'http://localhost:4411/')
     ev=page.evaluate
-    assert ev("wordData.pairs.length===5000 && new Set(wordData.pairs.map(x=>norm(x[0]))).size===5000")
+    assert ev("wordData.pairs.length===10000 && new Set(wordData.pairs.map(x=>norm(x[0]))).size===10000")
     assert ev("desk.sounds.length===1000 && new Set(desk.sounds.map(x=>x.join(':'))).size===1000")
     assert all(Path(f).is_file() for f in ev("clips.map(c=>c.path)"))
     ev("intro(0);start();answer(1);show(0);desk.open(desk.data.recent[0])")
