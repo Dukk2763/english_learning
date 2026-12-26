@@ -38,7 +38,7 @@ function toggleStar(k,node){
 let flashCourse=0
 function flashHome(c=0){
  flashCourse=c
- panelPage('/the-tu/'+slugs[c],'Thẻ ghi nhớ',`<p>Lật thẻ để kiểm tra nghĩa. Từ đã nhớ sẽ trở lại sau 1, 3, 7, 14 rồi 30 ngày. Từ chưa nhớ được đưa về cuối lượt ôn.</p>
+ panelPage('/the-tu/'+slugs[c],'Thẻ ghi nhớ',`<p>Lật thẻ để kiểm tra nghĩa. FSRS hẹn ngày ôn dựa trên mức độ ghi nhớ của từng thẻ. Từ chưa nhớ được đưa về cuối lượt ôn.</p>
  <div class="filters"><button onclick="beginCards('due')">Đến hạn · ${deck.filter(due).length}</button><button onclick="beginCards('saved')">★ Đã lưu · ${Object.keys(learning.stars).length}</button><button onclick="beginCards('new')">10 từ mới</button></div><div id="emptyCards" role="status"></div>
  <div class="filters">${names.map((n,i)=>`<button class="${i===c?'active':''}" onclick="flashHome(${i})">${n}</button>`).join('')}</div>`+flashTopics.map((t,k)=>t.course===c?`<button class="item" onclick="beginCards(${k})"><b>✦</b><span>${t.title}${t.i>=60?" · "+safe(t.en.replace("~","___")):""}<small>${deck.filter(w=>w.t===k&&learning.cards[w.key]?.stage>0).length}/${t.words.length} từ đã nhớ</small></span>${arrow}</button>`:'').join(''))
 }

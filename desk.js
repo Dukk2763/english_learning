@@ -288,7 +288,7 @@ const desk={
    const summary=title+' · '+score+'/'+qs.length+' · '+Math.round((Date.now()-start)/1000)+'s'
    learning.history=[dayKey()+' · '+summary,...(learning.history||[])].slice(0,50)
    saveLearning(true)
-   this.modal(title,'<h3>'+safe(summary)+'</h3>'+menu+log.map(x=>'<p>'+safe(x.q.p)+' · '+x.time+'s<br>'+safe(x.choice)+' '+(x.ok?'✓':'✗ → '+safe(x.q.a))+'</p>').join(''))
+   this.modal(title,'<h3>'+safe(summary)+'</h3>'+menu+log.map((x,j)=>'<p>'+safe(x.q.p)+' · '+x.time+'s<br>'+safe(x.choice)+' '+(x.ok?'✓':'✗ → '+safe(x.q.a))+'</p>'+(x.q.reviewed||x.q.guide?'<details><summary>Giải thích câu '+(j+1)+'</summary><p>'+safe(x.q.e)+'</p>'+(x.q.guide?studyHub.reasons(x.q):'')+'</details>':'')).join(''))
    if(log.some(x=>!x.ok)){
     const b=document.createElement('button');b.className='link';b.textContent='Làm lại câu sai';b.onclick=()=>this.quiz(log.filter(x=>!x.ok).map(x=>x.q),0,title);this.dialog.append(b)
    }
@@ -465,7 +465,7 @@ Object.assign(desk,{
   el('dropPack').onclick=async()=>{
    if(!confirm('Xóa các tệp phương tiện đã tải?'))return
    await caches.delete(name)
-   for(const n of names.filter(x=>x==='lingo-shell-v51'+name.slice('lingo-study-v3'.length)))await (await caches.open(n)).delete(name.slice('lingo-study-v3'.length)+'/pack-ready')
+   for(const n of names.filter(x=>x==='lingo-shell-v52'+name.slice('lingo-study-v3'.length)))await (await caches.open(n)).delete(name.slice('lingo-study-v3'.length)+'/pack-ready')
    this.storage()
   }
  }
@@ -524,7 +524,7 @@ Object.assign(desk,{
    if(!n.isConnected||!this.dialog.open)return
    const rows=preps?this.bank.filter(x=>x[3]):this.bank
    this.workRows=rows
-   this.modal(title,'<p>'+rows.length.toLocaleString('vi-VN')+' câu · 20 câu mỗi bộ. Chọn từ để khôi phục câu gốc. '+(preps?'Câu giới từ dùng lựa chọn tự động.':'Bộ 1–15 được biên tập từng câu, có lời giải riêng. Các bộ sau dùng lựa chọn tự động.')+' Có thể có cách diễn đạt khác.</p><small>Bài bổ trợ từ ví dụ của ba khóa, ưu tiên TOEIC. Không phải đề thi chính thức.</small><div class="filters"><button onclick="desk.workSet(-1,'+preps+')">Trộn · 10 phút</button></div><div class="filters">'+Array.from({length:Math.ceil(rows.length/20)},(_,i)=>'<button onclick="desk.workSet('+i+','+preps+')">Bộ '+(i+1)+'</button>').join('')+'</div>')
+   this.modal(title,'<p>'+rows.length.toLocaleString('vi-VN')+' câu · 20 câu mỗi bộ. Chọn từ để khôi phục câu gốc. '+(preps?'Câu giới từ dùng lựa chọn tự động.':'Bộ 1–40 được biên tập từng câu, có lời giải riêng. Các bộ sau dùng lựa chọn tự động.')+' Có thể có cách diễn đạt khác.</p><small>Bài bổ trợ từ ví dụ của ba khóa, ưu tiên TOEIC. Không phải đề thi chính thức.</small><div class="filters"><button onclick="desk.workSet(-1,'+preps+')">Trộn · 10 phút</button></div><div class="filters">'+Array.from({length:Math.ceil(rows.length/20)},(_,i)=>'<button onclick="desk.workSet('+i+','+preps+')">Bộ '+(i+1)+'</button>').join('')+'</div>')
   }catch{n.textContent='Chưa mở được ngân hàng câu. Kiểm tra mạng và thử lại.'}
  },
  workSet(i,preps){
@@ -535,9 +535,9 @@ Object.assign(desk,{
    const [head,particle]=prep.split(' ')
    const a=preps?particle:word
    const p=preps?s.replace(new RegExp('\\b'+prep+'\\b'),head+' ___'):s.replace(new RegExp('\\b'+word+'\\b'),'___')
-   if(review&&!preps)return {p:review.p,a,o:this.shuffle([a,...review.opts]),e:s+' · '+review.why,course,skill:'Từ vựng',body:'Chọn phương án phù hợp nhất',reviewed:true}
+   if(review&&!preps)return {p:review.p,a,o:this.shuffle([a,...review.opts]),e:s+' · '+a+' — '+vi+'. '+review.why,course,skill:'Từ vựng',body:'Chọn phương án phù hợp nhất',reviewed:true}
    const dist=studyHub.distractors(a,s,vi,choices,preps)
-   return {p,a,o:this.shuffle([a,...dist.slice(0,3)]),e:s+' · '+word+' — '+vi,guide:true,preps,course,skill:preps?'Ngữ pháp':'Từ vựng',body:preps?'Khôi phục câu gốc · '+head+' …':'Gợi ý nghĩa · '+vi}
+   return {p,a,o:this.shuffle([a,...dist.slice(0,3)]),e:studyHub.explainGap(p,a,s,word,vi,preps),guide:true,preps,course,skill:preps?'Ngữ pháp':'Từ vựng',body:preps?'Khôi phục câu gốc · '+head+' …':'Gợi ý nghĩa · '+vi}
   }),i<0?600:0,(preps?'Giới từ':'Luyện dạng Part 5')+(i<0?' · Trộn':' · Bộ '+(i+1)))
  }
 })
@@ -670,14 +670,20 @@ desk.makeBank=function(){
   const prompt=s.replace(new RegExp('\\b'+en+'\\b'),'___').toLowerCase().replace(/\s+/g,' ')
   if(prompts.has(prompt))continue
   prompts.add(prompt)
+  const revised=practiceReviews.get(s)
+  if(revised&&revised.w===en){
+   vi=revised.vi
+   s=revised.p.replace('___',en)
+  }
   const prep=Array.from(s.matchAll(/\b([A-Za-z]{3,}) (at|in|to|on|of|for|about|with|by|from|over|into|against|through|as|out|up|after|before|during|under|without|between)\b/g))
    .find(m=>!frames.has(m[0].toLowerCase())&&!/^(she|his|her|has|are|were|have|had|was|the|you|they|this|that|how|what|there|their|and|our|not|will|who|would|could|them|him|your|its|but|some|any|those|these|which|when|where|why|from|with|into|over|out|all|just|here|only|then|now)$/i.test(m[1]))
   if(prep)frames.add(prep[0].toLowerCase())
   seen.add(s.toLowerCase())
-  rows.push([en,vi,s,prep?.[0]||'',review?.w===en?review:null,w.topic.course])
+  rows.push([en,vi,s,prep?.[0]||'',review?.w===en?review:revised?.w===en?revised:null,w.topic.course])
   if(rows.length===5000)break
  }
- return rows.sort((a,b)=>Number(!!b[4])-Number(!!a[4]))
+ const base=new Set(upgrade.edits.values())
+ return rows.sort((a,b)=>Number(base.has(b[4]))-Number(base.has(a[4])))
 }
 
 Object.assign(desk,{
@@ -1198,7 +1204,7 @@ Object.assign(desk,{
    ['A rush-hour charge could persuade office workers to switch to rail, freeing road space for people who cannot travel by train. A nurse finishing a night shift, for instance, may have no bus home. I would therefore exempt workers whose shifts fall outside public transport hours.','Ví dụ cụ thể dẫn tới đề xuất miễn phí hợp lý. Có thể phân tích sâu hơn điều kiện để chính sách hiệu quả.'],
    ['A congestion charge changes behaviour only when drivers have a credible alternative. On a route served by frequent trains, a modest fee may be enough to shift hundreds of commuters off the road. On an estate where the first bus arrives after the factory gates close, the same fee simply cuts workers’ pay. I would introduce the charge corridor by corridor, once reliable services were in place.','Đối chiếu hai tình huống cùng một mức phí, chỉ ra điều kiện quyết định và chuyển lập luận thành khuyến nghị cụ thể.']
   ]
-  render(link('Không gian cá nhân','desk.home()')+'<h2>IELTS Writing · Task 2</h2><div class="filters">'+tasks.map(([x],j)=>'<button class="'+(i===j?'active':'')+'" onclick="desk.essay('+j+')">'+x+'</button>').join('')+'</div><section class="panel"><h3>'+tasks[i][1]+'</h3><p>Write at least 250 words. · 40 phút</p><textarea rows="12" id="essayDraft" placeholder="Write your essay…">'+safe(drafts[i]||'')+'</textarea><p id="essayCount"></p><details><summary>Gợi ý lập dàn ý</summary>'+tasks[i][2]+'</details></section>'+(i===0?'<h3>Cùng một ý, bốn cách triển khai</h3><p>Đoạn minh họa theo mức điểm tham khảo. Điểm thực tế phụ thuộc toàn bài và cả bốn tiêu chí.</p>'+samples.map(([text,note],j)=>'<details class="panel"><summary>Band '+(5+j)+' · Minh họa</summary><p lang="en">'+text+'</p>'+note+'</details>').join(''):''))
+  render(link('Không gian cá nhân','desk.home()')+'<h2>IELTS Writing · Task 2</h2><div class="filters">'+tasks.map(([x],j)=>'<button class="'+(i===j?'active':'')+'" onclick="desk.essay('+j+')">'+x+'</button>').join('')+'</div><section class="panel"><h3>'+tasks[i][1]+'</h3><p>Write at least 250 words. · 40 phút</p><textarea rows="12" id="essayDraft" placeholder="Write your essay…">'+safe(drafts[i]||'')+'</textarea><p id="essayCount"></p><details><summary>Gợi ý lập dàn ý</summary>'+tasks[i][2]+'</details></section>'+(i===0?'<h3>Cùng một ý, bốn cách triển khai</h3><p>Đoạn minh họa theo mức điểm tham khảo. Điểm thực tế phụ thuộc toàn bài và cả bốn tiêu chí.</p>'+samples.map(([text,note],j)=>'<details class="panel"><summary>Band '+(5+j)+' · Minh họa</summary><p lang="en">'+text+'</p>'+note+'</details>').join('')+upgrade.modelHTML():''))
   const t=el('essayDraft')
   const draw=()=>el('essayCount').textContent=(t.value.match(/\S+/g)||[]).length+' / 250 từ · Tự lưu trên máy'
   draw();t.oninput=()=>{drafts[i]=t.value;this.save();draw()}
