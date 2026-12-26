@@ -91,7 +91,7 @@ function recordError(key,ok){
   status.textContent=ok?'✓ Đã xóa khỏi sổ':'Câu này vẫn còn trong sổ'
   queueMicrotask(()=>{
    if(!status.isConnected)return
-   const next=main.querySelector('button[onclick="advance()"],button[onclick="picNext()"],button[onclick="zeroAdvance()"],button[onclick="nextScoreQuestion()"],button[onclick="nextPattern()"],button[onclick="nextPart()"]')
+   const next=main.querySelector('button[onclick="nextUsage()"],button[onclick="advance()"],button[onclick="picNext()"],button[onclick="zeroAdvance()"],button[onclick="nextScoreQuestion()"],button[onclick="nextPattern()"],button[onclick="nextPart()"]')
    if(next){
     next.textContent=bookIndex+1<bookKeys.length?'Ôn câu tiếp theo →':'Kết thúc lượt ôn'
     next.onclick=()=>el('bookNext').click()
@@ -125,6 +125,10 @@ function describeError(key){
  const info=(course,skill,title,prompt='')=>({key,course,skill,title,prompt})
  const listen='Nghe',read='Đọc hiểu',grammar='Ngữ pháp',words='Từ vựng',write='Viết',sound='Phát âm'
  switch(parts[0]){
+ case 'usage':{
+  const group=usageGroups[i]
+  return info(group.course,group.skill,group.name,group.cards[m].p)
+ }
  case 'exam':{
   const t=tests[i],b=t.sections[m].blocks[j]
   return info(isToe(i)?1:2,m?(isToe(i)&&b.part===5?grammar:read):listen,t.name+' · Part '+b.part+' · Câu '+(b.start+k+1+(m&&isToe(i)?100:0)),b.qs[k].p)
@@ -189,6 +193,7 @@ function openError(index,frequent=false){
  restoring=true
  try{
  switch(kind){
+ case 'usage':usageQuiz(i,[m]);break
  case 'entry':beginRemediation([{q:diagnostic[i],b:{},si:1}],'placement()');break
  case 'exam':{
   const b=tests[i].sections[m].blocks[j]
@@ -293,6 +298,7 @@ function compareClip(i,reveal=false){
 }
 function studyRoute(key,part){
  const c=Math.max(0,slugs.indexOf(part))
+ if(key==='ly-thuyet')return usageQuiz(Number(part))
  if(key==='dau-vao')return placement()
  if(key==='cau-sai'){
   const state=history.state||{}

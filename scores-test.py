@@ -49,7 +49,7 @@ with sync_playwright() as pw:
     p.get_by_text('Lập lịch học theo mục tiêu').click()
     assert p.locator('#goalPlus').input_value()=='IELTS 5.5'
     p.goto(base+'tai-lieu')
-    assert p.locator('#reference article').count()==36
+    assert p.locator('#reference article').count()==120
     p.locator('#reference input').fill('qua khu don')
     assert p.locator('#reference article:visible').count()>0
     p.evaluate('intro(4)')

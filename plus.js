@@ -132,7 +132,10 @@ function skillTasks(c,row,day=0){
  }
  let lesson=id==null?['Xem lý thuyết','show(2)']:['Học · '+safe(lessons[id].title),'intro('+id+')']
  let practice=id==null?['Luyện cấu trúc',`lab('patterns',${c*20},2)`]:['Luyện bài này',`intro(${id});start()`]
- if(source==='exam'){
+ if(source==='usage'){
+  lesson=['Học · '+safe(usageGroups[i].name),`returnReference(${i})`]
+  practice=['Luyện 12 câu',`usageQuiz(${i})`]
+ }else if(source==='exam'){
   const block=tests[i].sections[m].blocks[j]
   const part=isToe(i)?block.part-1:m?readingType(block.qs[+parts[4]]):5+block.part
   practice=['Luyện · '+safe(partGroups(i)[part]),`lab('parts',${i},${part})`]
