@@ -19,6 +19,19 @@ with sync_playwright() as pw:
  if(patternText("I’ll call.")!==patternText("I will call")||patternText("I can")===patternText("I can't"))throw Error('contractions')
  if(new Set(patternTopics.flatMap(t=>t.words.map(w=>w.example))).size!==4800)throw Error('duplicate example')
  if(patternContexts.length!==300)throw Error('missing contexts')
+ if(patternText("I'd like to try")!==patternText("I would like to try")||patternText("I'd better check")!==patternText("I had better check"))throw Error('modal expansion')
+ for(const t of patternTopics.slice(348)){
+  if(new Set(t.words.map(w=>w.frame)).size<2)throw Error('single frame '+t.i)
+  for(const w of t.words){
+   if(w.frame.replace('~',w.en)!==w.example||/[#~]|undefined/.test(w.translation))throw Error(w.example)
+   for(let type=0;type<4;type++){
+    const options=patternOptions(w,type)
+    if(options.length!==4||!options.includes(w)||!options.some(o=>o.topic===t&&o!==w))throw Error('options '+w.en)
+    if(options.some(o=>o.topic!==t&&similarActions.some(g=>g.includes(t.i)&&g.includes(o.topic.i))))throw Error('near synonym '+w.en)
+    for(const key of ['en','vi','translation'])if(new Set(options.map(o=>patternText(o[key]))).size!==4)throw Error('repeated '+key)
+   }
+  }
+ }
  const frames=new Set()
  patternContexts.forEach(([id,...parts],i)=>{
   if(+id!==i||parts.length!==8||parts.some(f=>f.split('~').length!==2))throw Error(i)
