@@ -28,7 +28,7 @@ function examHome(){
  page=6
  visit('/thi-thu','Phòng thi thử')
  render(heading('Phòng thi thử')+link('Luyện theo mốc điểm TOEIC và IELTS',"lab('scores')")+`<p>Mỗi kỳ thi có 10 đề tự luyện. Đề 3–10 dùng giọng tổng hợp và có một số dạng câu, cấu trúc bài đọc lặp lại. · Bạn có thể làm các kỹ năng theo thứ tự tùy chọn. Đổi kỹ năng trong đề sẽ tạm dừng phần cũ. Chuyển tab trình duyệt vẫn tính giờ. Mỗi kỹ năng bắt đầu khi bạn bấm vào thi. Bài làm gần nhất lưu trong trình duyệt này.</p>
- <h3>Đề tiếng Anh THPT theo năm</h3>
+ <h3>Đề luyện tiếng Anh THPT theo năm</h3>
  <div class="filters">${schoolPapers.map(p=>`<button onclick="schoolPaper(${p.year})">${p.year}</button>`).join('')}</div>
  <details><summary>30 đề cụm từ · 5 phút mỗi đề</summary><div class="filters">${typeof flashTopics==='undefined'?'':flashTopics.slice(645,675).map((t,i)=>`<button onclick="schoolPaper(${i+1},true)">${i+1}. ${t.title.slice(10)}</button>`).join('')}</div></details>
  <h3>TOEIC và IELTS</h3>
@@ -373,10 +373,20 @@ const schoolPapers=[
   "pages": []
  }
 ]
-const schoolKeys={
- 2018:'DBDBBCCACCCBACC BDBDC ABBAA BADCC CBCAA CAAAD CCAAB BABBB'.replaceAll(' ',''),
- 2023:'DACADDCCACDABCCDCDBADBADADBADCCCABBDCCBCCBDBBDDBCB',
- 2026:'DDCDABCCCA'+'BDACABADCB'+'BBDCDCDDAA'+'BCAABABDCD'
+const schoolKeys=typeof thptPractice==='undefined'?{}:Object.fromEntries(Object.entries(thptPractice).map(([year,p])=>[year,p.key]))
+function schoolPrompt(q,i){
+ const prefix=q[0],body=escapeText(q.slice(1))
+ const cues={
+  '*':'Choose the word with a different main stress.',
+  '~':'Choose the word with a different pronunciation of “'+body+'”.',
+  '#':'Choose the best option for gap ('+(i+1)+').',
+  '=':'Choose the closest meaning of “'+body+'”.',
+  '-':'Choose the opposite of “'+body+'”.',
+  '!':'Find the error. '+body,
+  '>':'Choose the equivalent sentence. '+body,
+  '^':'Put the lines in the correct order.<br>'+body.split('~').join('<br>')
+ }
+ return cues[prefix]||escapeText(q)
 }
 function schoolPaper(id,vocab=false){
  const paper=schoolPapers.find(p=>p.year===id)
@@ -384,9 +394,10 @@ function schoolPaper(id,vocab=false){
  if(vocab?!topic:!paper)return examHome()
  page=6
  const path=(vocab?'/de-cum-tu/':'/thi-thpt/')+id
- const title=vocab?topic.title:'Tiếng Anh THPT '+id+' · Mã '+(id>=2025?'1101':'401')
+ const title=vocab?topic.title:'Luyện thi THPT · '+id
  visit(path,title)
- const storage='lingo:'+path
+ if(!vocab&&!schoolKeys[id])return render(heading(title)+'<p>Chưa tải được đề luyện. Hãy kiểm tra kết nối rồi thử lại.</p><button onclick="location.reload()">Tải lại đề</button>')
+ const storage='lingo:'+path+(vocab?'':':practice1')
  let state
  try{state=JSON.parse(localStorage.getItem(storage))}catch{}
  state??={answers:{}}
@@ -397,34 +408,42 @@ function schoolPaper(id,vocab=false){
   choices.splice((id*3+i*7+Math.floor(i/3))%4,0,w.vi)
   return choices
  })
- const key=vocab?options.map((o,i)=>letters[o.indexOf(topic.words[i].vi)]).join(''):schoolKeys[id]||state.key||''
+ const key=vocab?options.map((o,i)=>letters[o.indexOf(topic.words[i].vi)]).join(''):schoolKeys[id]
  const save=()=>localStorage.setItem(storage,JSON.stringify(state))
  const redraw=()=>schoolPaper(id,vocab)
  const done=state.done,active=state.end&&!done
  const score=Array.from(key).filter((a,i)=>state.answers[i]===a).length
- const source=vocab?'':`<p><a target="_blank" rel="noopener" href="${paper.src}">Mở đề và đáp án tại Tuyển Sinh 247 ↗</a> · Cần Internet. Bản quét có thể có ghi chú hoặc đáp án.</p>
- ${id===2026?'<a target="_blank" rel="noopener" href="https://baohaiphong.vn/de-va-goi-y-giai-de-thi-mon-tieng-anh-ky-thi-tot-nghiep-thpt-2026-545261.html">Đáp án gợi ý từ Báo Hải Phòng ↗</a>':''}
- ${paper.pages.length?`<details><summary>Xem bản quét đề tại đây</summary>${paper.pages.map((url,i)=>`<a href="${url}" target="_blank" rel="noopener"><img loading="lazy" style="width:100%;display:block" src="${url}" alt="Trang ${i+1} · Nếu ảnh lỗi, mở đề tại nguồn phía trên"></a>`).join('')}</details>`:''}`
+ const source=vocab?'':`<p>Đề luyện biên soạn theo cấu trúc năm ${id}, có điều chỉnh câu hỏi và phương án. <a href="${paper.src}" target="_blank" rel="noopener">Đối chiếu đề gốc ↗</a></p>`
+ const map=vocab||!state.end?'':`<details class="sheetMap"><summary>Đi đến câu</summary><div>${Array.from(key,(k,i)=>`<button type="button" data-jump="${i}" class="${done?state.answers[i]===k?'right':'wrong':state.answers[i]?'chosen':''}">${i+1}</button>`).join('')}</div></details>`
+ let passage=-1
  const rows=Array.from({length:n},(_,i)=>{
   const a=state.answers[i],correct=key[i],w=topic&&topic.words[i]
-  return `<div class="sheetRow ${vocab?'long':''}"><b>${i+1}. ${w?escapeText(w.en):''}</b>
-  ${Array.from(letters,l=>`<button data-row="${i}" aria-pressed="${l===a}" value="${l}" ${done?'disabled':''} class="${done&&correct&&l===correct?'right':l===a?done&&correct?'wrong':'chosen':''}">${l}${w?'. '+escapeText(options[i][letters.indexOf(l)]):''}</button>`).join('')}
-  ${done&&correct?`<small>${a===correct?'✓ Đúng':(a?'✗ Sai':'Bỏ trống')+' · Đáp án '+correct} ${w?escapeText(w.example):''}</small>`:''}</div>`
+  const [q,choices,note,text]=w?[w.en,options[i],w.example]:thptPractice[id].items[i]
+  if(text)passage=i
+  if(q.startsWith('^')||q.startsWith('>')||q.startsWith('!'))passage=-1
+  return `${text?`<article lang="en" class="sheetText" id="text${i}">${escapeText(text)}</article>`:''}
+  <div id="item${i}" class="sheetRow long" role="group" aria-label="Câu ${i+1}">
+  ${passage>=0&&passage!==i?`<button class="link textJump" onclick="el('text${passage}').scrollIntoView()">↑ Đoạn văn</button>`:''}
+  <b lang="en">${i+1}. ${w?escapeText(q):schoolPrompt(q,i)}</b>
+  ${choices.map((o,j)=>{
+   const l=letters[j]
+   const style=done&&l===correct?'right':l===a?done?'wrong':'chosen':''
+   return `<button lang="en" data-row="${i}" aria-pressed="${l===a}" value="${l}" ${done?'disabled':''} class="${style}">${l}. ${escapeText(o)}</button>`
+  }).join('')}
+  ${done?`<div class="sheetNote"><b>${a===correct?'✓ Đúng':a?'✗ Sai · Bạn chọn '+a:'Bỏ trống'} · Đáp án ${correct}</b><br>${escapeText(note)}</div>`:''}</div>`
  }).join('')
  render(link('← Phòng thi thử','examHome()')+heading(title)+
- `<p>${n} câu · ${minutes} phút · ${key?'Chấm tự động':'Tự đối chiếu hoặc nhập đáp án sau khi nộp'}. Đồng hồ vẫn chạy khi rời trang.</p>
- ${active?'<section class="timerbar"><b id="answered"></b><strong id="clock"></strong><button id="submitSheet">Nộp bài</button></section>':''}
- ${done?`<h3>${key?score+'/'+n+' đúng · '+(10*score/n).toFixed(2)+'/10':'Đã nộp · '+Object.keys(state.answers).length+'/'+n+' câu đã chọn'}</h3>
- ${key?'':`<label>Nhập ${n} chữ cái A–D theo đáp án của mã đề trên<input id="manualKey"></label><button id="markSheet">Chấm điểm</button>`}
- <button id="resetSheet">Làm lại</button>`:''}
- ${source}${state.end?'<section id="answerSheet">'+rows+'</section>':'<button class="primary" id="startSheet">Bắt đầu làm bài</button>'}`)
+ `<p>${n} câu · ${minutes} phút · Chấm tự động. Đồng hồ vẫn chạy khi rời trang.</p>
+ ${active?`<section class="timerbar"><b id="answered"></b>${map}<strong id="clock"></strong><button id="submitSheet">Nộp bài</button></section>`:''}
+ ${done?`<h3>${score}/${n} đúng · ${(10*score/n).toFixed(2)}/10</h3>${map}<button id="resetSheet">Làm lại</button>`:''}
+ ${active?'':source}${state.end?'<section id="answerSheet">'+rows+'</section>':'<button class="primary" id="startSheet">Bắt đầu làm bài</button>'}`)
+ const jump=main.querySelector('.sheetMap')
+ if(jump)jump.onclick=e=>{
+  const i=e.target.dataset.jump
+  if(i!=null){jump.open=false;el('item'+i).scrollIntoView()}
+ }
  if(done){
   el('resetSheet').onclick=()=>{if(confirm('Xóa lượt này và làm lại?')){localStorage.removeItem(storage);redraw()}}
-  if(!key)el('markSheet').onclick=()=>{
-   const k=el('manualKey').value.toUpperCase().replace(/\s/g,'')
-   if(k.length!==n||/[^ABCD]/.test(k))return alert('Cần đúng '+n+' đáp án A–D.')
-   state.key=k;save();redraw()
-  }
  }else if(!active){
   el('startSheet').onclick=()=>{state.end=Date.now()+minutes*60000;save();redraw()}
  }else{
@@ -437,10 +456,11 @@ function schoolPaper(id,vocab=false){
   }
   el('submitSheet').onclick=()=>{if(confirm('Nộp bài ngay?'))finish()}
   el('answerSheet').onclick=e=>{
-   const b=e.target.closest('button')
+   const b=e.target.closest('button[data-row]')
    if(!b||!tickSheet())return
    state.answers[b.dataset.row]=b.value
-   for(const opt of b.parentElement.querySelectorAll('button')){
+   if(jump)jump.querySelector('[data-jump="'+b.dataset.row+'"]').className='chosen'
+   for(const opt of b.parentElement.querySelectorAll('button[data-row]')){
     opt.classList.toggle('chosen',opt===b)
     opt.setAttribute('aria-pressed',opt===b)
    }

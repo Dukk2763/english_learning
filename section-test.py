@@ -73,16 +73,32 @@ with sync_playwright() as pw:
   p.locator('#startSheet').tap()
   assert p.locator('.sheetRow').count()==count
   p.locator('.sheetRow button').first.tap()
-  assert p.locator('.chosen').count()==1
+  assert p.locator('.sheetRow .chosen').count()==1
   p.reload()
-  p.locator('.chosen').wait_for()
+  p.locator('.sheetRow .chosen').wait_for()
   assert ev('document.documentElement.scrollWidth<=innerWidth'),path
   p.locator('#submitSheet').tap()
-  if path.endswith('2019'):
-   p.locator('#manualKey').fill('A'*50)
-   p.locator('#markSheet').tap()
-  assert p.locator('.right').count()==count
+  assert p.locator('.sheetRow .right').count()==count
+  assert p.locator('.sheetNote').count()==count
   p.locator('#resetSheet').tap()
+ print(ev('''()=>{
+  let total=0
+  for(const [year,{key,items}] of Object.entries(thptPractice)){
+   if(items.length!==(year<2025?50:40)||!/^[ABCD]+$/.test(key)||key.length!==items.length)throw Error(year)
+   schoolPaper(+year)
+   el('startSheet').click()
+   if(main.querySelector('.sheetNote'))throw Error('early feedback')
+   items.forEach(([q,options,note],i)=>{
+    if(!q||new Set(options).size!==4||note.length<30)throw Error(year+' '+i)
+    el('item'+i).querySelector('[value='+key[i]+']').click()
+    total++
+   })
+   el('submitSheet').click()
+   if(!main.innerText.includes('10.00/10')||main.querySelectorAll('.sheetNote').length!==items.length||document.documentElement.scrollWidth>innerWidth)throw Error(year+' scoring or layout')
+   el('resetSheet').click()
+  }
+  return total
+ }'''))
  assert ev("Object.values(schoolKeys).every(k=>k.length===50||k.length===40)")
  assert ev("flashTopics.slice(645).length===30 && flashTopics.slice(645).every(t=>new Set(t.words.map(w=>w.vi)).size===10)")
  assert not errors,errors

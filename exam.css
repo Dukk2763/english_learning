@@ -111,7 +111,7 @@ nav{gap:21px}audio{display:block;width:100%;margin:12px 0}input[type=radio],inpu
 .picWord .picSentence:before,.lookup .picSentence:before{color:#129b80}
 
 /* Shared reading layout */
-:root{--paper:#fbfaf6;--ink:#202b30;--muted:#636960;--rule:#dcdcd3;--accent:#185645;--rust:#a7432b;--serif:Georgia,"Times New Roman",serif}
+:root{--paper:#fbfaf6;--ink:#202b30;--muted:#636960;--rule:#dcdcd3;--accent:#185645;--rust:#a7432b;--serif:"Segoe UI",Arial,sans-serif}
 :root.night{--paper:#14201f;--ink:#f5f2e9;--muted:#bbc7c2;--rule:#384943;--accent:#9addc5;--rust:#f3aa89}
 html body,html header,.night body,.night header{background:var(--paper);color:var(--ink)}
 header,.night header{border-color:var(--rule)}
@@ -446,3 +446,28 @@ dialog.lookup,#matches{overscroll-behavior:contain}
 .sheetRow button.chosen{background:#2257ac;color:white}
 .sheetRow button.right{background:#076449;color:white}
 .sheetRow button.wrong{background:#b32835;color:white}
+#answerSheet{max-width:850px;margin:0 auto}
+.sheetText,.sheetRow{scroll-margin-top:96px;overflow-wrap:anywhere}
+.sheetText{white-space:pre-line;line-height:1.8;padding:18px;background:#45987c12;border-left:4px solid #27836f;margin:28px 0 8px}
+.sheetRow.long{padding:22px 0;gap:10px;grid-template-columns:minmax(0,1fr)}
+.sheetRow.long b{line-height:1.65}
+.sheetRow.long button[data-row]{text-align:left;white-space:normal;overflow-wrap:anywhere;padding:12px 15px;line-height:1.45;border:1px solid #79928b66;border-radius:9px;font-weight:500}
+.sheetRow.long button[data-row]:not(.chosen,.wrong,.right){color:inherit;background:transparent}
+.sheetRow.long .textJump{justify-self:start;min-height:36px;font-size:14px}
+.sheetNote{padding:14px;border-radius:8px;background:#658d9a15;line-height:1.6}
+.sheetMap{position:relative;display:inline-block;margin:0 10px 0 0;padding:0;border:0;background:inherit}
+.sheetMap summary{cursor:pointer;font-size:15px;padding:8px 0}
+.sheetMap>div{position:absolute;top:100%;left:0;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px;background:var(--paper,#fff);color:var(--ink,#17303e);width:min(300px,94vw);max-height:55dvh;overflow:auto;box-shadow:0 8px 24px #0003;border-radius:10px;z-index:10}
+.sheetMap button{min-height:43px;padding:5px;background:#899a9c22;color:inherit}
+.sheetMap .chosen{background:#2257ac;color:white}
+.sheetMap .right{background:#076449;color:white}
+.sheetMap .wrong{background:#b32835;color:white}
+@media(max-width:700px){
+.timerbar:has(.sheetMap){display:flex;flex-wrap:wrap;justify-content:space-between}
+.timerbar .sheetMap{position:static;margin:0}
+.timerbar .sheetMap summary{font-size:13px}
+.timerbar .sheetMap>div{left:50%;transform:translateX(-50%)}
+.timerbar:has(.sheetMap) #clock{font-size:17px}
+.timerbar #submitSheet{padding:5px;font-size:14px}
+.sheetText{padding:12px}
+}

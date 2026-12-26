@@ -8,7 +8,7 @@ if not (site / '.git').is_file():
     raise SystemExit('Prepare the gh-pages worktree first (see README.md).')
 files = ['exam.css', 'icon.svg', 'icon-192.png', 'icon-512.png', 'offline-list.json', 'CMU-LICENSE.txt']
 files += [name + '.js' for name in (
-    'data art library academic skills-bank bank ai exam learner basics picture-art picture-extra pictures app '
+    'data art library academic skills-bank bank ai thpt exam learner basics picture-art picture-extra pictures app '
     'lexicon extra-forms practice-plus workshop patterns plus sw'
 ).split()]
 shutil.copytree('dictionary', site/'dictionary', dirs_exist_ok=True)
