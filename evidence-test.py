@@ -27,6 +27,9 @@ function check(text,qs,html=readingMarkup(text)){
  const lines=evidenceLines(article)
  for(const q of qs){
   const found=reviewedEvidence(lines,q.p)
+  if(q.e?.startsWith('Dẫn chứng “')&&q.p.endsWith('(ONE WORD)')&&!lines.some(x=>q.e.startsWith('Dẫn chứng “'+x.body+'”')))throw Error('Bad quote '+q.e)
+  if(q.p.startsWith('Potential members also need directions')&&!evidenceMatch(lines,q).line.body.includes('to the start'))throw Error('Wrong start')
+  if(q.p==='More popular channel?'&&!evidenceMatch(lines,q).line.body.includes('three to one'))throw Error('Missing ratio')
   if(found)seen.add(JSON.stringify([lines[0].body.slice(0,38),q.p]))
   if(/^(true|false|not given)$/i.test(q.a)&&!found)throw Error('Unreviewed: '+q.p)
   if(/^not given$/i.test(q.a)){
