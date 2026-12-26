@@ -141,13 +141,39 @@ with sync_playwright() as pw:
  p.goto(url.split('#')[0]+'#/thi-thpt/2020/goc')
  p.locator('#startSheet').tap()
  p.locator('#item0 [value="A"]').tap()
- p.locator('#item49 [data-find]').evaluate('b=>b.click()')
- assert ev("el('scanPage').value==='4' && document.documentElement.scrollWidth<=innerWidth")
- p.locator('#zoomScan').tap()
+ p.locator('.sheetMap summary').tap()
+ p.locator('[data-jump="49"]').tap()
+ assert p.locator('#item49').is_visible()
  p.reload()
- p.locator('.scanRow .chosen').wait_for()
- assert ev("el('scanPage').value==='4'")
+ p.locator('.sheetRow .chosen').wait_for()
+ assert p.locator('#item0 .chosen').inner_text()=='A. expensive'
  p.locator('#submitSheet').tap()
- assert p.locator('.scanRow .right').count()==50
+ assert p.locator('.sheetRow .right').count()==50
+ assert p.locator('#item0 .wrong').count()==1
+ p.locator('#resetSheet').tap()
+ print(ev("""()=>{
+  let total=0, passages=0
+  for(const [year,{key,items}] of Object.entries(originalPapers)){
+   const n=year>=2025?40:50
+   if(items.length!==n||key.length!==n||/[^ABCD]/.test(key))throw Error(year)
+   schoolPaper(+year,false,true)
+   el('startSheet').click()
+   if(main.querySelector('img,iframe,.sheetNote,a[target="_blank"]'))throw Error(year+' unexpected content')
+   const blocks=main.querySelectorAll('.sheetText')
+   if(blocks.length!==(n===50?3:5))throw Error(year+' missing passage')
+   passages+=blocks.length
+   for(const [i,[q,opts,cue]] of items.entries()){
+    const elRow=el('item'+i)
+    if(!elRow||(!q&&!cue)||opts.length!==4||new Set(opts).size!==4||opts.some(x=>!x.trim()))throw Error(year+' row '+i)
+    if(elRow.querySelectorAll('button[data-row]').length!==4||/[{}]/.test(elRow.innerText))throw Error(year+' options '+i)
+    elRow.querySelector('[value='+key[i]+']').click()
+    total++
+   }
+   el('submitSheet').click()
+   if(!main.innerText.includes('10.00/10')||main.querySelectorAll('.sheetNote').length!==n||document.documentElement.scrollWidth>innerWidth)throw Error(year+' result')
+   el('resetSheet').click()
+  }
+  return [total,passages]
+ }"""))
  assert not errors,errors
- print('TOEIC fields and THPT scan OK')
+ print('TOEIC fields and original THPT text OK')

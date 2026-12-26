@@ -273,572 +273,7 @@ function retryExam(){
  if(confirm('Lần thi mới sẽ thay kết quả cũ khi bạn bắt đầu. Tiếp tục?'))openExam(examId,true)
 }
 
-// Page boundaries checked against scans. Positions are OCR line offsets in percent.
-const schoolPapers=[
- {
-  "year": 2026,
-  "pages": [
-   "https://cdn.tuyensinh247.com/picture/2026/0612/de-thi-tot-nghiep-thpt-2026-mon-anh-ma-1101-1-result_2.png",
-   "https://cdn.tuyensinh247.com/picture/2026/0612/de-thi-tot-nghiep-thpt-2026-mon-anh-ma-1101-2-result_2.png",
-   "https://cdn.tuyensinh247.com/picture/2026/0612/de-thi-tot-nghiep-thpt-2026-mon-anh-ma-1101-3-result_2.png",
-   "https://cdn.tuyensinh247.com/picture/2026/0612/de-thi-tot-nghiep-thpt-2026-mon-anh-ma-1101-4-result_2.png"
-  ],
-  "ends": [
-   10,
-   16,
-   26,
-   40
-  ],
-  "positions": {
-   "1": 33.2,
-   "2": 34.9,
-   "3": 36.5,
-   "5": 39.8,
-   "6": 41.4,
-   "7": 47.8,
-   "8": 62.3,
-   "9": 70.2,
-   "10": 87.5,
-   "12": 37.9,
-   "13": 43.7,
-   "14": 49.5,
-   "15": 52.3,
-   "16": 58.1,
-   "17": 9.9,
-   "18": 13.1,
-   "19": 21.2,
-   "20": 29.3,
-   "21": 35.9,
-   "24": 55.7,
-   "25": 64.0,
-   "26": 72.4,
-   "27": 3.7,
-   "28": 5.1,
-   "29": 6.5,
-   "30": 7.9,
-   "31": 9.3,
-   "32": 10.6,
-   "33": 46.3,
-   "34": 53.7,
-   "35": 56.6,
-   "36": 70.1,
-   "37": 73.1,
-   "38": 75.9,
-   "39": 83.7,
-   "40": 86.8
-  }
- },
- {
-  "year": 2025,
-  "pages": [
-   "https://images.tuyensinh247.com/picture/2025/0627/de-anh-thpt-de-1101-1-result.jpg",
-   "https://images.tuyensinh247.com/picture/2025/0627/de-anh-thpt-de-1101-2-result.jpg",
-   "https://images.tuyensinh247.com/picture/2025/0627/de-anh-thpt-de-1101-3-result.jpg",
-   "https://images.tuyensinh247.com/picture/2025/0627/de-anh-thpt-de-1101-4-result.jpg"
-  ],
-  "ends": [
-   5,
-   18,
-   27,
-   40
-  ],
-  "positions": {
-   "1": 27.2,
-   "3": 39.1,
-   "5": 51.9,
-   "10": 13.1,
-   "11": 19.2,
-   "13": 28.2,
-   "14": 34.5,
-   "15": 49.7,
-   "17": 65.7,
-   "18": 78.1,
-   "20": 40.7,
-   "22": 52.5,
-   "23": 57.0,
-   "29": 31.5,
-   "30": 33.2,
-   "37": 76.8,
-   "32": 36.4,
-   "33": 38.1,
-   "34": 39.7,
-   "36": 74.9,
-   "38": 80.7,
-   "39": 82.7,
-   "40": 84.8
-  }
- },
- {
-  "year": 2024,
-  "pages": [
-   "https://images.tuyensinh247.com/picture/2024/0628/de-thi-tn-thpt-mon-anh-ma-de-401-1-result.jpg",
-   "https://images.tuyensinh247.com/picture/2024/0628/de-thi-tn-thpt-mon-anh-ma-de-401-2-result.jpg",
-   "https://images.tuyensinh247.com/picture/2024/0628/de-thi-tn-thpt-mon-anh-ma-de-401-3-result.jpg",
-   "https://images.tuyensinh247.com/picture/2024/0628/de-thi-tn-thpt-mon-anh-ma-de-401-4-result.jpg"
-  ],
-  "ends": [
-   16,
-   30,
-   39,
-   50
-  ],
-  "positions": {
-   "1": 20.9,
-   "2": 27.9,
-   "3": 38.1,
-   "4": 40.0,
-   "5": 45.2,
-   "6": 47.1,
-   "7": 52.2,
-   "8": 55.6,
-   "9": 62.3,
-   "10": 67.3,
-   "11": 73.3,
-   "12": 77.6,
-   "13": 82.7,
-   "15": 89.6,
-   "16": 94.6,
-   "17": 4.5,
-   "18": 7.7,
-   "20": 14.3,
-   "21": 19.0,
-   "23": 25.4,
-   "24": 28.7,
-   "25": 31.9,
-   "26": 55.0,
-   "27": 56.7,
-   "28": 58.5,
-   "29": 60.3,
-   "30": 62.1,
-   "31": 2.2,
-   "32": 10.1,
-   "36": 72.8,
-   "43": 31.2,
-   "44": 39.6,
-   "45": 52.0,
-   "46": 54.8,
-   "47": 59.5,
-   "48": 70.1
-  }
- },
- {
-  "year": 2023,
-  "pages": [
-   "https://cdn.tuyensinh247.com/picture/2023/0629/de-tot-nghiep-2023-mon-anh-401-1-result.jpg",
-   "https://cdn.tuyensinh247.com/picture/2023/0629/de-tot-nghiep-2023-mon-anh-401-2-result.jpg",
-   "https://cdn.tuyensinh247.com/picture/2023/0629/de-tot-nghiep-2023-mon-anh-401-3-result.jpg",
-   "https://cdn.tuyensinh247.com/picture/2023/0629/de-tot-nghiep-2023-mon-anh-401-4-result.jpg"
-  ],
-  "ends": [
-   15,
-   30,
-   39,
-   50
-  ],
-  "positions": {
-   "1": 18.5,
-   "4": 39.6,
-   "5": 44.3,
-   "6": 46.1,
-   "7": 51.1,
-   "8": 54.4,
-   "10": 65.9,
-   "11": 74.4,
-   "12": 78.0,
-   "13": 81.7,
-   "14": 87.1,
-   "15": 90.9,
-   "16": 1.6,
-   "17": 4.1,
-   "18": 6.8,
-   "19": 9.9,
-   "20": 13.2,
-   "21": 16.8,
-   "22": 21.8,
-   "23": 25.2,
-   "24": 28.7,
-   "27": 58.0,
-   "29": 77.0,
-   "30": 85.1,
-   "32": 14.0,
-   "33": 17.5,
-   "34": 44.2,
-   "35": 46.1,
-   "36": 48.0,
-   "37": 49.8,
-   "38": 51.7,
-   "39": 84.5,
-   "40": 1.2,
-   "42": 11.4,
-   "43": 15.3,
-   "44": 56.1,
-   "45": 63.8,
-   "46": 67.2,
-   "47": 70.1,
-   "49": 77.6,
-   "50": 87.0
-  }
- },
- {
-  "year": 2022,
-  "pages": [
-   "https://cdn.tuyensinh247.com/picture/2022/0708/de-thi-tot-nghiep-thpt-2022-mon-anh-ma-de-401-1-result_1.jpg",
-   "https://cdn.tuyensinh247.com/picture/2022/0708/de-thi-tot-nghiep-thpt-2022-mon-anh-ma-de-401-2-result_1.jpg",
-   "https://cdn.tuyensinh247.com/picture/2022/0708/de-thi-tot-nghiep-thpt-2022-mon-anh-ma-de-401-3-result_1.jpg",
-   "https://cdn.tuyensinh247.com/picture/2022/0708/de-thi-tot-nghiep-thpt-2022-mon-anh-ma-de-401-4-result_1.jpg"
-  ],
-  "ends": [
-   20,
-   30,
-   41,
-   50
-  ],
-  "positions": {
-   "3": 12.1,
-   "4": 15.5,
-   "5": 19.0,
-   "6": 22.4,
-   "7": 26.1,
-   "8": 31.2,
-   "9": 36.0,
-   "10": 39.5,
-   "11": 43.2,
-   "12": 46.9,
-   "13": 52.8,
-   "14": 56.8,
-   "15": 61.0,
-   "17": 72.1,
-   "18": 79.2,
-   "20": 89.8,
-   "22": 9.1,
-   "23": 12.5,
-   "24": 21.0,
-   "25": 29.2,
-   "26": 55.1,
-   "27": 56.7,
-   "28": 57.7,
-   "29": 60.2,
-   "30": 61.9,
-   "31": 1.8,
-   "34": 17.5,
-   "35": 21.1,
-   "36": 64.9,
-   "37": 70.3,
-   "39": 79.1,
-   "40": 82.8,
-   "41": 86.5,
-   "42": 1.8,
-   "43": 16.8,
-   "45": 31.5,
-   "46": 40.0,
-   "47": 46.7,
-   "48": 50.3,
-   "49": 56.7,
-   "50": 65.6
-  }
- },
- {
-  "year": 2021,
-  "pages": [
-   "https://images.tuyensinh247.com/picture/2021/0708/de-thi-tot-nghiep-mon-anh-401-2021-result.jpg",
-   "https://images.tuyensinh247.com/picture/2021/0709/de-thi-tot-nghiep-thpt-2021-mon-anh-ma-401-2-result.jpg",
-   "https://images.tuyensinh247.com/picture/2021/0709/de-thi-tot-nghiep-thpt-2021-mon-anh-ma-401-3-result.jpg",
-   "https://images.tuyensinh247.com/picture/2021/0709/de-thi-tot-nghiep-thpt-2021-mon-anh-ma-401-4-result.jpg"
-  ],
-  "ends": [
-   15,
-   30,
-   39,
-   50
-  ],
-  "positions": {
-   "1": 18.7,
-   "2": 20.7,
-   "4": 28.5,
-   "5": 33.9,
-   "6": 41.3,
-   "7": 52.5,
-   "16": 1.8,
-   "17": 5.6,
-   "18": 9.7,
-   "20": 17.1,
-   "21": 20.7,
-   "22": 27.6,
-   "23": 31.1,
-   "24": 37.9,
-   "25": 43.1,
-   "28": 70.4,
-   "31": 6.9,
-   "32": 12.6,
-   "33": 16.4,
-   "34": 20.4,
-   "35": 24.3,
-   "38": 81.3,
-   "40": 1.6,
-   "41": 6.2,
-   "42": 16.0,
-   "43": 29.2,
-   "44": 37.8,
-   "45": 51.5
-  }
- },
- {
-  "year": 2020,
-  "pages": [
-   "https://images.tuyensinh247.com/picture/2020/0810/de-thi-tot-nghiep-thpt-mon-anh-401.jpg",
-   "https://images.tuyensinh247.com/picture/2020/0810/de-thi-tot-nghiep-thpt-mon-anh-401jpg-2-result.jpg",
-   "https://images.tuyensinh247.com/picture/2020/0810/de-thi-tot-nghiep-thpt-mon-anh-401jpg-3-result.jpg",
-   "https://images.tuyensinh247.com/picture/2020/0810/de-thi-tot-nghiep-thpt-mon-anh-401jpg-4-result.jpg",
-   "https://images.tuyensinh247.com/picture/2020/0810/de-thi-tot-nghiep-thpt-mon-anh-401jpg-5.jpg"
-  ],
-  "ends": [
-   17,
-   30,
-   35,
-   48,
-   50
-  ],
-  "positions": {
-   "1": 16.7,
-   "2": 18.6,
-   "3": 24.0,
-   "4": 26.0,
-   "5": 31.4,
-   "6": 35.3,
-   "7": 42.4,
-   "9": 54.9,
-   "10": 58.5,
-   "12": 67.4,
-   "13": 71.0,
-   "15": 80.2,
-   "18": 3.3,
-   "19": 6.7,
-   "20": 10.0,
-   "21": 13.3,
-   "22": 16.7,
-   "23": 20.1,
-   "24": 26.9,
-   "25": 35.7,
-   "26": 72.4,
-   "27": 74.3,
-   "28": 76.1,
-   "29": 77.7,
-   "30": 79.7,
-   "31": 23.0,
-   "32": 28.1,
-   "33": 31.6,
-   "34": 40.2,
-   "36": 8.7,
-   "37": 13.6,
-   "39": 25.0,
-   "40": 28.3,
-   "41": 31.5,
-   "42": 39.7,
-   "43": 51.6,
-   "44": 54.9,
-   "45": 58.2,
-   "46": 68.6,
-   "47": 77.1,
-   "48": 86.2,
-   "50": 61.0
-  }
- },
- {
-  "year": 2019,
-  "pages": [
-   "https://images.tuyensinh247.com/picture/2019/0626/401-de-anh-trang-1-result.jpg",
-   "https://images.tuyensinh247.com/picture/2019/0626/401-de-anh-trang-2-result.jpg",
-   "https://images.tuyensinh247.com/picture/2019/0626/401-de-anh-trang-3-result.jpg",
-   "https://images.tuyensinh247.com/picture/2019/0626/401-de-anh-trang-4-result.jpg",
-   "https://images.tuyensinh247.com/picture/2019/0626/401-de-anh-trang-5-result.jpg"
-  ],
-  "ends": [
-   13,
-   29,
-   34,
-   45,
-   50
-  ],
-  "positions": {
-   "3": 25.6,
-   "4": 27.6,
-   "5": 32.9,
-   "6": 40.3,
-   "8": 56.5,
-   "9": 63.8,
-   "10": 69.2,
-   "11": 80.1,
-   "12": 85.8,
-   "13": 91.4,
-   "14": 3.5,
-   "15": 7.0,
-   "16": 10.5,
-   "17": 14.0,
-   "18": 17.5,
-   "19": 20.8,
-   "20": 24.4,
-   "21": 29.6,
-   "22": 33.0,
-   "23": 36.7,
-   "24": 40.2,
-   "25": 71.6,
-   "26": 73.2,
-   "27": 74.7,
-   "28": 76.4,
-   "29": 78.1,
-   "30": 23.0,
-   "31": 27.9,
-   "32": 31.2,
-   "33": 39.5,
-   "34": 42.7,
-   "35": 9.4,
-   "36": 14.3,
-   "37": 17.4,
-   "38": 24.0,
-   "40": 32.2,
-   "41": 40.5,
-   "42": 48.9,
-   "43": 61.2,
-   "44": 70.1,
-   "47": 26.3,
-   "48": 47.8,
-   "49": 66.2,
-   "50": 75.2
-  }
- },
- {
-  "year": 2018,
-  "pages": [
-   "https://images.tuyensinh247.com/picture/2018/0626/1-result_5.jpg",
-   "https://images.tuyensinh247.com/picture/2018/0626/2-result_5.jpg",
-   "https://images.tuyensinh247.com/picture/2018/0626/3-result_4.jpg",
-   "https://images.tuyensinh247.com/picture/2018/0626/4-result_4.jpg",
-   "https://images.tuyensinh247.com/picture/2018/0626/5-result_1.jpg"
-  ],
-  "ends": [
-   13,
-   29,
-   36,
-   42,
-   50
-  ],
-  "positions": {
-   "1": 16.9,
-   "2": 25.5,
-   "3": 37.8,
-   "4": 42.7,
-   "5": 49.7,
-   "6": 56.4,
-   "7": 65.2,
-   "8": 66.9,
-   "9": 72.5,
-   "10": 74.3,
-   "11": 79.8,
-   "14": 1.6,
-   "15": 4.7,
-   "16": 9.8,
-   "17": 14.8,
-   "18": 19.7,
-   "19": 23.0,
-   "20": 26.4,
-   "21": 29.6,
-   "23": 40.0,
-   "24": 46.6,
-   "25": 53.3,
-   "26": 60.7,
-   "28": 75.3,
-   "29": 84.3,
-   "31": 38.9,
-   "32": 40.8,
-   "33": 42.5,
-   "34": 44.2,
-   "35": 45.8,
-   "37": 2.6,
-   "39": 15.9,
-   "40": 19.4,
-   "41": 27.6,
-   "42": 31.1,
-   "43": 0.0,
-   "44": 6.5,
-   "45": 12.4,
-   "46": 18.3,
-   "48": 29.8,
-   "49": 40.7,
-   "50": 49.5
-  }
- },
- {
-  "year": 2017,
-  "pages": [
-   "https://dethithu.net/wp-content/uploads/de-va-dap-an-thpt-quoc-gia-2017-mon-tieng-anh-24-ma-de-9264.jpg",
-   "https://dethithu.net/wp-content/uploads/de-va-dap-an-thpt-quoc-gia-2017-mon-tieng-anh-24-ma-de-9264-1.jpg",
-   "https://dethithu.net/wp-content/uploads/de-va-dap-an-thpt-quoc-gia-2017-mon-tieng-anh-24-ma-de-9264-2.jpg",
-   "https://dethithu.net/wp-content/uploads/de-va-dap-an-thpt-quoc-gia-2017-mon-tieng-anh-24-ma-de-9264-3.jpg",
-   "https://dethithu.net/wp-content/uploads/de-va-dap-an-thpt-quoc-gia-2017-mon-tieng-anh-24-ma-de-9264-4.jpg",
-   "https://dethithu.net/wp-content/uploads/de-va-dap-an-thpt-quoc-gia-2017-mon-tieng-anh-24-ma-de-9264-5.jpg"
-  ],
-  "ends": [
-   10,
-   22,
-   31,
-   34,
-   44,
-   50
-  ],
-  "positions": {
-   "1": 25.4,
-   "2": 27.5,
-   "3": 35.1,
-   "4": 37.1,
-   "5": 44.6,
-   "6": 54.8,
-   "7": 68.5,
-   "8": 72.7,
-   "9": 84.3,
-   "10": 88.5,
-   "11": 10.9,
-   "12": 14.9,
-   "13": 18.9,
-   "14": 22.8,
-   "15": 26.8,
-   "16": 32.7,
-   "17": 36.8,
-   "18": 42.6,
-   "19": 46.6,
-   "20": 50.5,
-   "21": 54.6,
-   "22": 58.5,
-   "23": 7.0,
-   "24": 9.0,
-   "25": 11.1,
-   "26": 13.1,
-   "27": 15.2,
-   "28": 63.9,
-   "29": 70.0,
-   "30": 73.9,
-   "31": 80.2,
-   "32": 7.0,
-   "33": 11.0,
-   "34": 23.1,
-   "35": 7.0,
-   "36": 13.4,
-   "37": 17.7,
-   "38": 28.3,
-   "39": 34.7,
-   "40": 41.1,
-   "41": 45.4,
-   "42": 56.1,
-   "43": 72.4,
-   "44": 83.0,
-   "45": 7.0,
-   "46": 22.6,
-   "47": 30.5,
-   "48": 34.4,
-   "49": 48.3,
-   "50": 58.6
-  }
- }
-]
+const schoolPapers=Array.from({length:10},(_,i)=>({year:2026-i}))
 const schoolKeys=typeof thptPractice==='undefined'?{}:Object.fromEntries(Object.entries(thptPractice).map(([year,p])=>[year,p.key]))
 function schoolPrompt(q,i){
  const prefix=q[0],body=escapeText(q.slice(1))
@@ -854,63 +289,23 @@ function schoolPrompt(q,i){
  }
  return cues[prefix]||escapeText(q)
 }
-function scanViewer(paper){
- return `<section class="scanReader">
-  <div class="scanTools">
-   <button id="prevScan" aria-label="Trang trước">←</button>
-   <select aria-label="Trang đề" id="scanPage">${paper.ends.map((end,j)=>`<option value="${j}">Trang ${j+1} · Câu ${(paper.ends[j-1]||0)+1}–${end}</option>`).join('')}</select>
-   <button id="nextScan" aria-label="Trang sau">→</button>
-   <button id="zoomScan" aria-label="Đổi mức phóng to">100%</button>
-  </div>
-  <div id="scanViewport" tabindex="0" aria-label="Bản quét đề thi"></div>
-  <small>Nguồn ảnh · ${paper.year===2017?'Đề Thi Thử':'Tuyển Sinh 247'} · Bản quét có thể có nét bút.</small>
- </section>`
+function examText(value){
+ return escapeText(value).replace(/\{([^{}]+)\}/g,'<u>$1</u>')
 }
-function setupScan(paper,state,save){
- const viewport=el('scanViewport'),menu=el('scanPage')
- let zoom=100
- function load(j,q){
-  if(!paper.pages[j])return
-  menu.value=String(j)
-  state.page=j
-  const list=el('answerSheet')
-  if(list)list.scrollTop=el('item'+(q?q-1:paper.ends[j-1]||0)).offsetTop
-  save()
-  el('prevScan').disabled=j===0
-  el('nextScan').disabled=j===paper.pages.length-1
-  const img=new Image()
-  img.alt='Đề '+paper.year+' · trang '+(j+1)
-  img.style.width=zoom+'%'
-  img.onload=()=>{
-   if(!img.isConnected)return
-   viewport.scrollTop=Math.max(0,img.height*(paper.positions[q]||0)/100-32)
-   viewport.scrollLeft=0
-  }
-  img.onerror=()=>{
-   if(!img.isConnected)return
-   viewport.innerHTML='<p>Không tải được ảnh đề. Kiểm tra Internet hoặc chuyển sang đề luyện dạng chữ.</p><button>Thử lại</button>'
-   viewport.querySelector('button').onclick=()=>load(j,q)
-  }
-  viewport.replaceChildren(img)
-  img.src=paper.pages[j]
- }
- menu.onchange=()=>load(+menu.value)
- el('prevScan').onclick=()=>load(+menu.value-1)
- el('nextScan').onclick=()=>load(+menu.value+1)
- el('zoomScan').onclick=e=>{
-  const img=viewport.querySelector('img')
-  if(!img)return
-  const fraction=viewport.scrollTop/img.height
-  zoom=zoom===300?100:zoom+50
-  e.target.textContent=zoom+'%'
-  img.style.width=zoom+'%'
-  viewport.scrollTop=fraction*img.height
- }
- load(state.page||0)
- return i=>{
-  const q=Number(i)+1
-  load(paper.ends.findIndex(end=>q<=end),q)
- }
+const originalNotes={
+ '2017-49':'Hai chủ ngữ nói về hai nhóm cá khác nhau. And nối hai sự việc cùng đúng, còn so và for sẽ thêm quan hệ nguyên nhân không có trong đề.',
+ '2018-43':'Các ví dụ về Henry và Muskoka tập trung vào việc chó hỗ trợ học sinh trong lớp, nhất là luyện đọc. Tiêu đề C bao quát cả hai ví dụ.',
+ '2023-31':'Comparative có nghĩa là mang tính so sánh. Ở đây cần phân biệt nhóm được thử nghiệm với nhóm đối chứng (control group), nên phải sửa từ chỉ loại nhóm ở C.',
+ '2025-3':'Tác giả so sánh mức độ nghiêm trọng của hai rủi ro. Du khách ít lo về thời tiết xấu hơn về tội phạm nên hệ quả thích hợp là phương án A.',
+ '2025-15':'Louis hỏi cách giữ dáng (d), Susan trả lời và hỏi lại (a). Louis mô tả thói quen (c), Susan nhận xét (b), Louis đồng tình (e).',
+ '2025-17':'D giới thiệu hai tuần trải nghiệm làm nông. B nêu sự bất ngờ, C liệt kê công việc, E nói về ảnh hưởng thể chất và A rút ra bài học.',
+ '2025-18':'E báo đổi thẻ. D yêu cầu dùng thẻ mới để B giải thích tác dụng của thao tác đó. C nêu hạn thẻ cũ và A hướng dẫn liên hệ khi chưa nhận được thẻ.',
+ '2025-29':'Galleries là danh từ chỉ vật. Which làm chủ ngữ cho are derived trong mệnh đề quan hệ.',
+ '2025-35':'Make a routine of doing something là biến một việc thành thói quen. Of nối routine với cụm being active.',
+ '2026-7':'D thông báo trúng học bổng, B nêu căn cứ, C mô tả quyền lợi, A chỉ cách nhận và E cung cấp đầu mối giải đáp.',
+ '2026-8':'Khách chưa nhận thư xác nhận (b). Nhân viên yêu cầu xem biên nhận (c), rồi khách đưa giấy và cảm ơn (a).',
+ '2026-10':'Celine hỏi ý kiến (b). Steward khuyên học đại học ngay (e). Celine hỏi lý do (a), Steward giải thích để việc học không gián đoạn (d), Celine cảm ơn (c).',
+ '2026-11':'C nêu tình trạng giao thông. E giới thiệu giải pháp, B giải thích cách thu và dùng phí, A nêu số liệu quý đầu rồi D kết luận.',
 }
 function schoolPaper(id,vocab=false,original=false){
  const paper=schoolPapers.find(p=>p.year===id)
@@ -920,7 +315,7 @@ function schoolPaper(id,vocab=false,original=false){
  const path=(vocab?'/de-cum-tu/':'/thi-thpt/')+id+(original?'/goc':'')
  const title=vocab?topic.title:original?'THPT '+id+' · Mã '+(id>=2025?'1101':'401'):'Luyện thi THPT · '+id
  visit(path,title)
- if(!vocab&&!schoolKeys[id])return render(heading(title)+'<p>Chưa tải được đề luyện. Hãy kiểm tra kết nối rồi thử lại.</p><button onclick="location.reload()">Tải lại đề</button>')
+ if(!vocab&&(!schoolKeys[id]||(original&&typeof originalPapers==='undefined')))return render(heading(title)+'<p>Chưa tải được đề luyện. Hãy kiểm tra kết nối rồi thử lại.</p><button onclick="location.reload()">Tải lại đề</button>')
  const storage='lingo:'+path+(vocab||original?'':':practice1')
  let state
  try{state=JSON.parse(localStorage.getItem(storage))}catch{}
@@ -932,32 +327,30 @@ function schoolPaper(id,vocab=false,original=false){
   choices.splice((id*3+i*7+Math.floor(i/3))%4,0,w.vi)
   return choices
  })
- const key=vocab?options.map((o,i)=>letters[o.indexOf(topic.words[i].vi)]).join(''):schoolKeys[id]
+ const key=vocab?options.map((o,i)=>letters[o.indexOf(topic.words[i].vi)]).join(''):original?originalPapers[id].key:schoolKeys[id]
  const save=()=>localStorage.setItem(storage,JSON.stringify(state))
  const redraw=()=>schoolPaper(id,vocab,original)
  const done=state.done,active=state.end&&!done
  const score=Array.from(key).filter((a,i)=>state.answers[i]===a).length
- const source=vocab?'':`<div class="filters"><button class="${original?'active':''}" onclick="schoolPaper(${id},false,true)">Đề gốc · bản quét</button><button class="${!original?'active':''}" onclick="schoolPaper(${id})">Đề luyện · dạng chữ</button></div>
- <small>${original?'Xem đề ngay bên dưới. Chọn số câu để tìm trang tương ứng. Điểm theo đáp án tham khảo.':'Câu hỏi và các phương án đã được biên soạn lại theo cấu trúc đề năm '+id+'.'} Hai chế độ lưu bài riêng, chuyển chế độ vẫn tính giờ.</small>`
+ const source=vocab?'':`<div class="filters"><button class="${original?'active':''}" onclick="schoolPaper(${id},false,true)">Đề gốc</button><button class="${!original?'active':''}" onclick="schoolPaper(${id})">Đề luyện</button></div>
+ <small>${original?'Đề gốc dạng chữ · Chọn trực tiếp vào phương án A–D. Điểm theo đáp án tham khảo.':'Câu hỏi và các phương án đã được biên soạn lại theo cấu trúc đề năm '+id+'.'} Hai chế độ lưu bài riêng, chuyển chế độ vẫn tính giờ.</small>`
  const map=vocab||!state.end?'':`<details class="sheetMap"><summary>Đi đến câu</summary><div>${Array.from(key,(k,i)=>`<button type="button" data-jump="${i}" class="${done?state.answers[i]===k?'right':'wrong':state.answers[i]?'chosen':''}">${i+1}</button>`).join('')}</div></details>`
  let passage=-1
  const rows=Array.from({length:n},(_,i)=>{
   const a=state.answers[i],correct=key[i],w=topic&&topic.words[i]
-  const [q,choices,note,text]=w?[w.en,options[i],w.example]:thptPractice[id].items[i]
-  if(original)return `<div id="item${i}" class="sheetRow scanRow" role="group" aria-label="Câu ${i+1}">
-   <button data-find="${i}" aria-label="Tìm câu ${i+1} trên đề">${i+1}</button>
-   ${Array.from(letters,l=>`<button data-row="${i}" value="${l}" aria-pressed="${l===a}" class="${done&&l===correct?'right':l===a?done?'wrong':'chosen':''}" ${done?'disabled':''}>${l}</button>`).join('')}
-   ${done?`<small>${a===correct?'✓ Đúng':a?'✗ Sai · Bạn chọn '+a:'Bỏ trống'} · Đáp án ${correct}</small>`:''}</div>`
+  const [q,choices,detail,text]=w?[w.en,options[i],w.example]:original?originalPapers[id].items[i]:thptPractice[id].items[i]
+  const note=original?(originalNotes[id+'-'+(i+1)]||thptPractice[id].items[i][2]):detail
   if(text)passage=i
-  if(q.startsWith('^')||q.startsWith('>')||q.startsWith('!'))passage=-1
-  return `${text?`<article lang="en" class="sheetText" id="text${i}">${escapeText(text)}</article>`:''}
+  if(original?detail&&!detail.includes('blank')&&!text:q.startsWith('^')||q.startsWith('>')||q.startsWith('!'))passage=-1
+  const prompt=original?(detail?'<span class="examCue">'+escapeText(detail)+'</span> ':'')+examText(q):w?escapeText(q):schoolPrompt(q,i)
+  return `${text?`<article lang="en" class="sheetText" id="text${i}">${examText(text)}</article>`:''}
   <div id="item${i}" class="sheetRow long" role="group" aria-label="Câu ${i+1}">
   ${passage>=0&&passage!==i?`<button class="link textJump" onclick="el('text${passage}').scrollIntoView()">↑ Đoạn văn</button>`:''}
-  <b lang="en">${i+1}. ${w?escapeText(q):schoolPrompt(q,i)}</b>
+  <b lang="en">${i+1}. ${prompt}</b>
   ${choices.map((o,j)=>{
    const l=letters[j]
    const style=done&&l===correct?'right':l===a?done?'wrong':'chosen':''
-   return `<button lang="en" data-row="${i}" aria-pressed="${l===a}" value="${l}" ${done?'disabled':''} class="${style}">${l}. ${escapeText(o)}</button>`
+   return `<button lang="en" data-row="${i}" aria-pressed="${l===a}" value="${l}" ${done?'disabled':''} class="${style}">${l}. ${examText(o)}</button>`
   }).join('')}
   ${done?`<div class="sheetNote"><b>${a===correct?'✓ Đúng':a?'✗ Sai · Bạn chọn '+a:'Bỏ trống'} · Đáp án ${correct}</b><br>${escapeText(note)}</div>`:''}</div>`
  }).join('')
@@ -967,24 +360,15 @@ function schoolPaper(id,vocab=false,original=false){
  ${done?`<h3>${score}/${n} đúng · ${(10*score/n).toFixed(2)}/10</h3>${map}<button id="resetSheet">Làm lại</button>`:''}
  ${source}
  ${!state.end?'<button class="primary" id="startSheet">Bắt đầu làm bài</button>':''}
- <div class="${original&&state.end?'scanLayout':''}">${original?scanViewer(paper):''}
- ${state.end?'<section id="answerSheet">'+rows+'</section>':''}</div>`)
- const findScan=original&&setupScan(paper,state,save)
- if(original&&active)main.querySelector('.scanLayout').scrollIntoView()
+ ${state.end?'<section id="answerSheet">'+rows+'</section>':''}`)
  const jump=main.querySelector('.sheetMap')
  if(jump)jump.onclick=e=>{
   const i=e.target.dataset.jump
   if(i!=null){
    jump.open=false
-   if(original){
-    findScan(i)
-    main.querySelector('.scanLayout').scrollIntoView()
-   }else el('item'+i).scrollIntoView()
+   ;(el('text'+i)||el('item'+i)).scrollIntoView()
   }
  }
- if(original&&state.end)el('answerSheet').addEventListener('click',e=>{
-  if(e.target.dataset.find!=null)findScan(e.target.dataset.find)
- })
  if(done){
   el('resetSheet').onclick=()=>{if(confirm('Xóa lượt này và làm lại?')){localStorage.removeItem(storage);redraw()}}
  }else if(!active){
