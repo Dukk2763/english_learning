@@ -3,7 +3,7 @@ const studyHub={
  init(){
   desk.sounds.push(...practiceData[1])
   const paths=new Set(clips.map(c=>c.path))
-  for(let j=0;clips.length<500&&j<3000;j++){
+  for(let j=0;clips.length<1000&&j<3000;j++){
    const w=picWords[j*997%3000],path='audio/pic-'+w.id+'-example.mp3'
    if(!paths.has(path))clips.push({l:{title:picTopics[w.t].title+' · '+w.en,course:deck.find(v=>v.photo===w.id)?.topic.course??0},text:w.example,path,k:0})
   }
@@ -30,7 +30,7 @@ const studyHub={
   addEventListener('scroll',()=>this.progress(),{passive:true})
  },
  record(q,title,ok){
-  const d=this.data,info=d.quickInfo??={},key=JSON.stringify([q.p,q.a,q.body])
+  const d=this.data,info=d.quickInfo??={},key=upgrade.identity(q,title)
   const original=d.quickErrors?.[key]?.item
   if(ok&&!original&&!q.quickId){
    const course=q.course??q.w?.topic.course??(/TOEIC|Part [57]/.test(title)?1:/IELTS/.test(title)?2:0)
@@ -47,7 +47,7 @@ const studyHub={
   q.course=course;q.skill=skill
   info[id]??={course,skill,title,prompt:q.p}
   recordError('quick:'+id,ok)
-  if(ok&&d.retry)delete d.retry[q.p]
+  if(ok&&d.retry&&q.originQuiz==="TOEIC · Part 5")delete d.retry[q.p]
  },
  review(id){
   const r=Object.values(this.data.quickErrors||{}).find(x=>x.item.quickId===id)
@@ -57,7 +57,7 @@ const studyHub={
  },
  draftHTML(){
   const list=Object.values(this.data.quizzes||{})
-  return list.length?'<details open><summary>Bài luyện đang làm</summary>'+list.map((r,i)=>'<button class="item" onclick="studyHub.resume('+i+')">'+safe(r.title)+' · '+r.log.length+'/'+r.qs.length+' →</button>').join('')+'</details>':''
+  return list.length?'<details open><summary>Bài luyện đang làm</summary>'+list.map((r,i)=>'<button class="item" onclick="studyHub.resume('+i+')">'+safe(r.title)+' · '+new Date(r.start).toLocaleString('vi-VN')+' · '+r.log.length+'/'+r.qs.length+' →</button><button class="link" onclick="upgrade.drop('+i+')">Xóa bài dở</button>').join('')+'</details>':''
  },
  refreshDrafts(){if(el('pendingPractice'))el('pendingPractice').innerHTML=this.draftHTML()},
  resume(i){
@@ -87,7 +87,8 @@ const studyHub={
    const kind=!value?(a.timedOut?.[j]?'Bỏ trống khi hết giờ':'Bỏ trống'):!j?'Nghe':/infer|imply|suggest|probably/i.test(q.p)?'Suy luận':/meaning|closest|word|synonym/i.test(q.p)?'Từ vựng':isToe(i)&&b.part===5?'Điền câu':'Đọc hiểu'
    errors[kind]=(errors[kind]||0)+1
   })))
-  results.unshift({i,v,errors,date:dayKey()});results.splice(80)
+  const seen=d.examSeen??=Object.fromEntries(results.map(x=>[x.i,true]))
+  results.unshift({i,v,errors,date:dayKey(),repeat:!!seen[i],times:a.times});seen[i]=true;results.splice(80)
  },
  page(path,exam){
   if(!el('studyDock'))return
@@ -103,7 +104,7 @@ const studyHub={
    const resume=this.draftHTML()
    const block='<section class="panel studyToday"><h3>Hôm nay · '+Math.floor((d.time?.[dayKey()]||0)/60)+' phút học</h3><div class="filters">'+
     [['Thử thách hôm nay','daily()'],['Tạo đề','custom()'],['Sổ tay','notes()'],['Tiến bộ','stats()'],['Tuỳ chỉnh','options()']].map(([t,f])=>'<button onclick="studyHub.'+f+'">'+t+'</button>').join('')+'</div>'+
-    '<div id="pendingPractice">'+resume+'</div>'+'</section>'
+    '<div id="learnTools"></div><div id="pendingPractice">'+resume+'</div>'+'</section>'
    if(path==='/goc-hoc')main.querySelector('h2')?.insertAdjacentHTML('afterend',block)
    else main.insertAdjacentHTML('afterbegin',block)
   }
@@ -187,7 +188,7 @@ const studyHub={
   const rank=q=>[...day+q.p+q.a].reduce((n,s)=>(n*31+s.charCodeAt(0))>>>0,11)
   const risk=new Set(due.map(w=>w.key))
   rows.sort((a,b)=>Number(risk.has(b.w?.key))-Number(risk.has(a.w?.key))||rank(a)-rank(b))
-  this.dailyQs=[...new Map([...miss.slice(0,4).map(x=>x.item),...rows].map(q=>[JSON.stringify([q.p,q.a,q.body]),q])).values()].slice(0,n)
+  this.dailyQs=[...new Map([...miss.slice(0,4).map(x=>x.item),...rows].map(q=>[upgrade.identity({...q},'Ôn hằng ngày'),q])).values()].slice(0,n)
   const dateKey=day+'-'+c
   const cache=d.challenge??={}
   for(const k of Object.keys(cache))if(!k.startsWith(day))delete cache[k]
@@ -356,7 +357,7 @@ Object.assign(studyHub,{
    const pos=Math.floor(Math.random()*samples.length)
    const entries=desk.shuffle(samples.length<=40?samples:samples.slice(pos,pos+40).concat(samples.slice(0,Math.max(0,pos+40-samples.length)))).sort(([x],[y])=>Number(group(y)===category)-Number(group(x)===category))
    for(const [word,meaning] of entries){
-    if(s.toLowerCase().includes(word)||word.includes(a)||avoid.has(word)||norm(vi).includes(norm(meaning))||norm(meaning).includes(norm(vi)))continue
+    if((wordData.lex[word]||[]).some(r=>r.slice(2).flat().includes(a))||s.toLowerCase().includes(word)||word.includes(a)||avoid.has(word)||norm(vi).includes(norm(meaning))||norm(meaning).includes(norm(vi)))continue
     res.push(word)
     if(res.length===3)return res
    }
@@ -560,12 +561,12 @@ studyHub.trend=function(){
   return '<p>'+safe(label)+'<br><meter value="'+rate+'" max="100"></meter> '+rate+'% · '+total+' lượt</p>'
  }).join('')
  const goal=Number(d.target)||80
- const exams=(d.results||[]).filter(x=>isToe(x.i)===(d.targetCourse!==2))
+ const exams=(d.results||[]).filter((x,j,list)=>!x.repeat&&tests[x.i]&&!tests[x.i].remix&&list.findLastIndex(y=>y.i===x.i&&!y.repeat)===j&&isToe(x.i)===(d.targetCourse!==2))
  const rate=r=>100*(r.v[0]+r.v[1])/(isToe(r.i)?200:80)
  const first=exams.at(-1),last=exams[0]
  const duration=last?(Date.parse(last.date)-Date.parse(first.date))/86400000:0
  const increase=last?rate(last)-rate(first):0
- let message='Cần ít nhất 3 lần thi trong 7 ngày trở lên với xu hướng tăng để ước tính.'
+ let message='Cần ít nhất 3 đề gốc khác nhau (lần đầu) trong 7 ngày trở lên với xu hướng tăng để ước tính.'
  if(last&&rate(last)>=goal)message='Lần gần nhất đã đạt mục tiêu.'
  else if(exams.length>=3&&duration>=7&&increase>0){
   const days=Math.ceil((goal-rate(last))*duration/increase)

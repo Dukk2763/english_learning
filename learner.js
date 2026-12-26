@@ -25,7 +25,7 @@ function daily(){
  return `<section class="panel"><div class="row"><h3>Hôm nay · ${n}/${learning.goal} lượt</h3><label>Mục tiêu <select onchange="learning.goal=+this.value;saveLearning();show(page)">${[5,10,20,30,50].map(g=>'<option '+(g===learning.goal?'selected':'')+'>'+g+'</option>').join('')}</select></label></div>${track(Math.min(4,n*4/learning.goal))}<p>${streak} ngày học liên tiếp · ${deck.filter(due).length} thẻ đến hạn · ${Object.keys(learning.errors).length} câu cần sửa</p><small>Mỗi câu luyện tập, lượt ôn thẻ hoặc đoạn chép đúng được tính một lượt. Thi thử tính riêng.</small></section>`
 }
 function learnHome(){
- const entries=[['Kiểm tra đầu vào','15 câu ngữ pháp · Gợi ý bài cần học','placement()'],['Thẻ ghi nhớ',`${deck.length.toLocaleString("vi-VN")} thẻ · ${flashTopics.length} chủ đề · Ôn theo lịch`,'flashHome()'],['Sổ câu sai','Làm lại từng câu chưa nắm vững','mistakes()'],['Nghe chép chính tả','500 đoạn nghe · Chỉnh tốc độ và luyện nói theo','dictHome()'],['Chấm bài AI','Phát âm · IELTS Writing và Speaking','studio()'],['Shadowing','So sánh bản thu và câu mẫu',"lab('shadow')"],['Hội thoại với AI','Luyện nói hoặc viết theo tình huống',"lab('chat')"],['Kiểm tra tổng hợp','Cuối chương và cuối khóa',"lab('tests')"],['Thử thách cùng bạn','Nhiệm vụ và xếp hạng theo nhóm',"lab('friends')"]]
+ const entries=[['Kiểm tra đầu vào','15 câu ngữ pháp · Gợi ý bài cần học','placement()'],['Thẻ ghi nhớ',`${deck.length.toLocaleString("vi-VN")} thẻ · ${flashTopics.length} chủ đề · Ôn theo lịch`,'flashHome()'],['Sổ câu sai','Làm lại từng câu chưa nắm vững','mistakes()'],['Nghe chép chính tả','1.000 đoạn nghe · Chỉnh tốc độ và luyện nói theo','dictHome()'],['Chấm bài AI','Phát âm · IELTS Writing và Speaking','studio()'],['Shadowing','So sánh bản thu và câu mẫu',"lab('shadow')"],['Hội thoại với AI','Luyện nói hoặc viết theo tình huống',"lab('chat')"],['Kiểm tra tổng hợp','Cuối chương và cuối khóa',"lab('tests')"],['Thử thách cùng bạn','Nhiệm vụ và xếp hạng theo nhóm',"lab('friends')"]]
  panelPage('','Góc tự học',hub()+daily()+entries.map(([n,h,f],i)=>`<button class="item" onclick="${f}"><b>0${i+1}</b><span>${n}<small>${h}</small></span>${arrow}</button>`).join(''))
 }
 function starButton(k){
@@ -56,12 +56,12 @@ function flash(){
  panelPage('/the-tu/hoc','Ôn thẻ',`<div class="row"><span>${w.topic.title} · Còn ${cardQueue.length} thẻ</span>${starButton(w.key)}</div>
  <button class="panel flip" aria-expanded="false" onclick="const face=el('meaning');face.hidden=!face.hidden;this.setAttribute('aria-expanded',!face.hidden);el('reveal').textContent=face.hidden?'Chạm để lật thẻ':'Chạm để lật lại'"><strong lang="en">${w.en}</strong><small id="reveal">Chạm để lật thẻ</small></button>
  <div class="filters"><button onclick="cardAudio(false)">▶ Nghe từ</button><button onclick="cardAudio(true)">▶ Nghe ví dụ</button></div>
- <section id="meaning" hidden><h3>${w.vi}</h3>${w.photo!=null?picImg(w.photo,w.vi)+w.ipa:""}<blockquote lang="en">${w.example}</blockquote>${w.topic.tip?safe(w.translation):""}<a href="https://dictionary.cambridge.org/dictionary/english/${encodeURIComponent(w.en.replaceAll(' ','-'))}" target="_blank" rel="noopener">Tra phát âm Anh và Mỹ trên Cambridge ↗</a><div class="filters"><button onclick="rateCard(false)">Chưa nhớ</button><button onclick="rateCard(true,0)">Khó · mai ôn</button><button onclick="rateCard(true,2)">Dễ</button><button class="active" onclick="rateCard(true)">Đã nhớ · ôn sau ${[0,1,3,7,14,30][next]} ngày</button></div></section>${link('Chọn bộ thẻ','flashHome('+w.topic.course+')')}`)
+ <section id="meaning" hidden><h3>${w.vi}</h3>${w.photo!=null?picImg(w.photo,w.vi)+w.ipa:""}<blockquote lang="en">${w.example}</blockquote>${w.topic.tip?safe(w.translation):""}<a href="https://dictionary.cambridge.org/dictionary/english/${encodeURIComponent(w.en.replaceAll(' ','-'))}" target="_blank" rel="noopener">Tra phát âm Anh và Mỹ trên Cambridge ↗</a><div class="filters"><button onclick="rateCard(false)">Chưa nhớ</button><button onclick="rateCard(true,0)">Khó</button><button onclick="rateCard(true,2)">Dễ</button><button class="active" onclick="rateCard(true)">Đã nhớ · FSRS</button></div></section>${link('Chọn bộ thẻ','flashHome('+w.topic.course+')')}`)
 }
 function rateCard(ok,step=1){
  const w=cardQueue.shift()
  const stage=ok?Math.min(5,step===0?1:(learning.cards[w.key]?.stage||0)+step):0
- learning.cards[w.key]={stage,day:dayKey([0,1,3,7,14,30][stage])}
+ upgrade.rate(w.key,stage,ok,step)
  if(w.photo!=null){
   if(ok)picProgress.known[w.photo]=true
   else delete picProgress.known[w.photo]

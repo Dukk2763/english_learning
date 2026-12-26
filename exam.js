@@ -58,12 +58,14 @@ function sectionChoices(){
  }).join('')
 }
 function sectionMenu(active=false){
+ if(active&&session.strict)return ''
  const body='<div class="sectionChoices">'+sectionChoices()+'</div><small>Đổi kỹ năng sẽ tạm dừng giờ phần hiện tại và giữ bài làm. Phần đã nộp không thể mở lại.</small>'
  return active?'<details class="switchPanel"><summary>Bỏ qua / đổi kỹ năng</summary>'+body+'</details>':'<section class="panel"><b>Chọn kỹ năng làm trước</b>'+body+'</section>'
 }
 function switchSection(i){
  if(!session||session.done||i===session.si||!tests[examId].sections[i]||session.submitted[i])return
  if(session.end){
+  upgrade.focus(null)
   const ms=session.end-Date.now()
   if(ms<=0)return finishSection(true)
   const audio=el('listen')
@@ -80,8 +82,8 @@ function switchSection(i){
 function ready(){
  visit(examPath()+'/huong-dan',tests[examId].name)
  const s=current()
- render('<div class="quiz">'+back('examHome()','Phòng thi')+heading(tests[examId].name)+sectionMenu()+`<section class="panel"><small>Phần ${session.si+1} trên ${tests[examId].sections.length}</small><h3>${s.name} · ${s.min} phút</h3><p>${[
- 'Bấm phát âm thanh tại mỗi nhóm câu. Bạn có thể nghe lại, hoặc chọn tự chuyển nhóm sau khi nghe. Đồng hồ tính từ lúc vào thi. '+(isToe(examId)?'Part 1 chọn mô tả khớp hình. Part 2 chọn lời đáp. Part 3–4 nghe hội thoại và bài nói.':'Nghe bốn đoạn theo thứ tự. Mỗi ô điền một từ hoặc số.'),
+ render('<div class="quiz">'+back('examHome()','Phòng thi')+heading(tests[examId].name)+sectionMenu()+`<label><input type="checkbox" ${session.strict?"checked":""} onchange="session.strict=this.checked;saveAttempt()"> Mô phỏng nghe một lượt (đổi nhóm khi đang nghe sẽ mất lượt)</label><section class="panel"><small>Phần ${session.si+1} trên ${tests[examId].sections.length}</small><h3>${s.name} · ${s.min} phút</h3><p>${[
+ 'Bấm phát ở mỗi nhóm. Khi bật nghe một lượt, bạn không thể đổi kỹ năng giữa chừng. Có thể chọn tự chuyển nhóm sau khi nghe. Đồng hồ tính từ lúc vào thi. '+(isToe(examId)?'Part 1 chọn mô tả khớp hình. Part 2 chọn lời đáp. Part 3–4 nghe hội thoại và bài nói.':'Nghe bốn đoạn theo thứ tự. Mỗi ô điền một từ hoặc số.'),
  isToe(examId)?'Hoàn thành câu, điền đoạn văn và đọc hiểu. Bạn có thể đánh dấu câu cần xem lại.':'Đọc ba văn bản. Điền đúng một từ từ bài đọc hoặc chọn True, False, Not Given. Không dùng kiến thức ngoài bài.',
  'Viết cả hai bài bằng tiếng Anh. Dành khoảng 20 phút cho Task 1 và 40 phút cho Task 2. Bài thứ hai có trọng số gấp đôi.',
  'Tự trả lời thành tiếng. Phần 1 dài 5 phút. Phần 2 gồm 1 phút chuẩn bị và 2 phút nói. Phần 3 dài 5 phút. Màn hình tự chuyển phần theo đồng hồ. Bấm Ghi âm ở từng phần để lưu lời nói trong tab hiện tại. Chỉ bản ghi cuối mỗi phần được giữ. Không tải lại trang trước khi chấm.'
@@ -105,7 +107,7 @@ function finishSection(timeout=false){
  if(!session.end)return
  const s=current(),n=Object.values(session.answers[session.si]).filter(x=>x.trim()).length
  if(!timeout&&!confirm('Nộp '+s.name+'? '+(session.si===3?'Bạn sẽ kết thúc phần nói.':'Đã trả lời '+n+'/'+s.n+'. Không thể sửa sau khi nộp.')))return
- if(session.si<2){recordExam(examId,session.si,session.answers[session.si]);saveLearning()}
+ upgrade.focus(null);if(session.si<2){recordExam(examId,session.si,session.answers[session.si]);saveLearning()}
  haltExam();session.end=0;session.bi=0;session.lastQuestion=null
  if(timeout)(session.timedOut??={})[session.si]=true
  session.submitted[session.si]=true
@@ -127,6 +129,7 @@ function tick(){
  if(sec<=0)return finishSection(true)
  if(!el('clock'))return
  el('clock').textContent=formatTime(sec)
+ upgrade.warn(sec)
  if(session.si===3){
  let k=sec>480?0:sec>300?1:2
  if(k!==session.bi){session.bi=k;saveAttempt();paper();return}
@@ -136,7 +139,7 @@ function tick(){
 function setAnswer(k,v){
  if(!session.end)return
  if(Date.now()>=session.end)return tick()
- session.lastQuestion=k;session.answers[session.si][k]=v;saveAttempt()
+ upgrade.focus(k);session.lastQuestion=k;session.answers[session.si][k]=v;saveAttempt()
  if(el('wc'+k))el('wc'+k).textContent=wordCount(v)+' từ'
  if(el('map')){
   el('map').children[k]?.classList.toggle('filled',!!v.trim())
@@ -148,7 +151,7 @@ function jump(j,k){
  if(k!=null){
   const sheet=el('map')?.closest('details')
   if(sheet)sheet.open=false
-  el('q'+k)?.scrollIntoView({block:'start'})
+  upgrade.focus(k);el('q'+k)?.scrollIntoView({block:'start'})
  }
 }
 function flag(k){
@@ -407,12 +410,23 @@ function paper(){
  <p lang="en">${q.p}</p>${si===3?voiceControls():''}${si>=2?`<textarea rows="${si===2?15:5}" aria-label="Bài làm" placeholder="${si===2?'Write your answer here…':'Ghi chú riêng…'}" oninput="setAnswer(${k},this.value)" spellcheck="false">${escapeText(v)}</textarea><small id="wc${k}">${wordCount(v)} từ</small>`:q.o.length?q.o.map((opt,x)=>`<label class="choice"><input type="radio" name="r${k}" ${v===opt?'checked':''} onchange="setAnswer(${k},current().blocks[session.bi].qs[${n}].o[${x}])"> ${letters[x]}. ${b.hidden?`<span class="spokenOption">${escapeText(opt)}</span>`:opt}</label>`).join(''):`<input aria-label="Câu ${k+1}" autocomplete="off" spellcheck="false" value="${escapeText(v)}" oninput="setAnswer(${k},this.value)">`}</section>`
  }).join('')}</div></div>
  ${si===3?'':`<div class="row">${j?link('Quay lại','jump('+(j-1)+')'):'<span></span>'}<small>Nhóm ${j+1}/${s.blocks.length}</small>${j+1<s.blocks.length?btn('Tiếp theo','jump('+(j+1)+')'):btn('Nộp '+s.name,'finishSection()')}</div>`}`)
- updateMap();timer=setInterval(tick,500);tick()
+ updateMap();upgrade.paper(b);timer=setInterval(tick,500);tick()
 }
+// Allow spelling variants only for typed answers. A radio selection is an exact option.
+const writtenNumbers=new Map()
+const units='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ')
+const tens='zero ten twenty thirty forty fifty sixty seventy eighty ninety'.split(' ')
+for(let i=0;i<100;i++)writtenNumbers.set(units[i]||tens[Math.floor(i/10)]+(i%10?'-'+units[i%10]:''),String(i))
 function correct(q,v){
- const normal=t=>String(t??'').trim().toLowerCase().replace(/^(\d{1,2}):(\d\d)$/,'$1.$2').replace(/^0(\d\.)/,'$1').replace(/^color$/,'colour')
- let a=normal(q.a),x=normal(v)
- return x===a||(!q.o.length&&({'six':'6','seven':'7','6':'six','7':'seven','11':'eleven','3.45':'15.45','6.30':'18.30','email':'e-mail','80':'eighty','50':'fifty','20':'twenty','40':'forty','17':'seventeen','12':'twelve','14':'fourteen','35':'thirty-five'})[a]===x)
+ if(!String(v??'').trim())return false
+ if(q.o?.length)return v===q.a
+ const normal=t=>{
+  const s=String(t??'').trim().toLowerCase().replace(/\s+/g,' ').replace(/[‐‑–]/g,'-')
+   .replace(/^(\d{1,2}):(\d\d)$/,'$1.$2').replace(/^0(\d\.)/,'$1').replace(/^color$/,'colour').replace(/^e-mail$/,'email')
+  return writtenNumbers.get(s)??s
+ }
+ const a=normal(q.a),x=normal(v)
+ return x===a||({'3.45':'15.45','6.30':'18.30'})[a]===x||!!q.accept?.some(y=>normal(y)===x)
 }
 function mark(i,a,si){
  const s=tests[i].sections[si]
