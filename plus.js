@@ -708,7 +708,7 @@ function skillTasks(c,row,day=0){
   lesson=source==='ipa'?['Xem khẩu hình',`lab('ipa',${i})`]:['Học âm',`zeroTools(${i})`]
   practice=['Luyện nghe âm',`zeroDrill(${source==='ipa'?2:i})`]
  }else if(source==='clip'){
-  lesson=['Học · '+safe(clips[i].l.title),`intro(${clips[i].l.id})`]
+  lesson=clips[i].l.id==null?['Luyện nghe', 'dictate('+i+')']:['Học · '+safe(clips[i].l.title),`intro(${clips[i].l.id})`]
   practice=['Chép chính tả',`dictate(${i})`]
  }else if(['read','dialog','sentences','grammar'].includes(source)){
   practice=['Luyện · '+safe(row.questions[0].title),`lab('${source}',${i},${m})`]
@@ -758,7 +758,7 @@ const menu=[
  ['insights','Thống kê kỹ năng','Câu hay sai và gợi ý ôn theo khóa'],
  ['scores','Luyện theo mốc điểm','TOEIC 350–900+ · IELTS 4.0–8.0'],
  ['patterns','Từ vựng và cấu trúc',(patternTopics.length*8).toLocaleString('vi-VN')+' cụm từ · '+patternTopics.length+' cấu trúc · luyện đặt câu'],
- ['shadow','Shadowing','Ghi âm và so sánh nhịp với 36 đoạn mẫu'],
+ ['shadow','Shadowing','Ghi âm và so sánh nhịp với 200 đoạn mẫu'],
  ['chat','Hội thoại với AI','Luyện nói hoặc viết theo 20 tình huống'],
  ['tests','Kiểm tra cuối chương và cuối khóa','Làm bài tổng hợp rồi xem lời giải'],
  ['friends','Thử thách cùng bạn','Nhiệm vụ ngày và bảng xếp hạng nhóm'],
@@ -768,7 +768,7 @@ const menu=[
  ['grammar','Ghép câu từng bước','Sơ đồ · tìm lỗi sai · tự sửa'],
  ['dialog','100 hội thoại','Nghe từng lượt và luyện phản xạ'],
  ['read','100 bài đọc','Pre-A1 đến B1 · kiểm tra đọc hiểu'],
- ['sentences','500 mẫu câu','Dịch hai chiều · chép chính tả · xếp câu'],
+ ['sentences','2.000 mẫu câu','Dịch hai chiều · chép chính tả · xếp câu'],
  ['parts','Luyện từng phần thi','TOEIC 1–7 · IELTS theo dạng câu · phân tích lỗi'],
  ['writing','IELTS Writing và Speaking','Bài mẫu · phân tích · chủ đề nói'],
  ['awl','Từ học thuật','Tra cứu từ học thuật trong ngữ cảnh'],
@@ -777,16 +777,16 @@ function lab(k='',n=k==='scores'?preferredBand():0,m=0){
  page=7
  const item=menu.find(x=>x[0]===k)
  const title=item?.[1]||'Bảng học tập'
- const lastLesson=k==='patterns'?patternTopics.length-1:499
+ const lastLesson=k==='patterns'?patternTopics.length-1:k==='sentences'?wordData.pairs.length-1:499
  n=Math.max(0,Math.min(lastLesson,Math.floor(+n)||0));m=Math.max(0,Math.min(99,Math.floor(+m)||0))
  visit('/hoc'+(item?'/'+k+'/'+n+'/'+m:''),title)
  const body=item?({insights:insightPage,scores:scorePage,patterns:patternPage,shadow,chat:voiceChat,tests:checkpoints,friends:socialPage,admin:manageSchool,plan,settings,ipa:ipaPage,grammar:grammarPage,dialog:storyPage,read:storyPage,sentences:sentencePage,parts:partPage,writing:writingPage,awl:academicPage})[k](n,m,k):
  todayPanel()+dashboard()+'<h3>Chọn nội dung học</h3><div class="studyGrid">'+menu.filter(([key])=>!(staticSite&&['admin','friends','chat'].includes(key))&&(key!=='admin'||account?.role==='admin')).map(([key,t,d])=>`<button class="item" onclick="lab('${key}')"><span>${t}<small>${d}</small></span>${arrow}</button>`).join('')+'</div>'+actions([['Ôn thẻ','flashHome()'],['Lỗi sai','mistakes()'],['Kiểm tra đầu vào','placement()']])
  if(['read','dialog','grammar','sentences','ipa'].includes(k)&&currentPlus){
-  const count={read:100,dialog:100,grammar:grammarSteps.length,sentences:500,ipa:44}[k]
+  const count={read:100,dialog:100,grammar:grammarSteps.length,sentences:wordData.pairs.length,ipa:44}[k]
   currentPlus.errorKey=[k,n%count,k==='ipa'?contrasts[n%44].indexOf(currentPlus.target)+1:k==='grammar'?0:m].join(':')
  }
- render('<div class="quiz">'+back(item?'lab()':'show(0)',item?'Bảng học tập':'Trang chủ')+heading(title)+body+'</div>')
+ render('<div class="quiz">'+back(item?'lab()':'show(0)',item?'Bảng học tập':'Trang chủ')+heading(title)+(k==='patterns'?link('400 mẫu kết hợp bổ sung','desk.framesPage()'):k==='read'?link('Thêm 300 bài từ thư viện kỹ năng','desk.readShelf()'):k==='dialog'?link('200 bài nghe theo vai từ đề TOEIC','desk.conversation()'):'')+body+'</div>')
  if(k==='settings'&&window.caches){
   const status=el('downloadState')
   caches.match(new URL('pack-ready',document.baseURI)).then(r=>{if(r&&!status.textContent)status.textContent='Đã tải gói ngoại tuyến trên trình duyệt này.'}).catch(()=>{})
@@ -1650,7 +1650,9 @@ function plan(n){
  const placed=learning.placement.length===15?diagnostic.filter((q,i)=>q.a===learning.placement[i]).length:0
  const a=learning.plan||{target:targets[placed>=6?1:0],minutes:20,length:30,start:dayKey(),level:placed>=12?'Nâng cao':placed>=6?'Đã có nền':'Mới bắt đầu'}
  const idx=Math.max(0,targets.indexOf(a.target)),band=scoreBands[idx-2],c=!band?0:band.toe?1:2
- const day=Math.min(+a.length,n||Math.max(1,1+Math.round((Date.parse(dayKey())-Date.parse(a.start))/86400000)))
+ const today=Math.min(+a.length,Math.max(1,1+Math.round((Date.parse(dayKey())-Date.parse(a.start))/86400000)))
+ const missed=Array.from({length:today-1},(_,i)=>i+1).find(i=>!a.checked?.[i])
+ const day=Math.min(+a.length,n||missed||today)
  const completed=Object.values(a.checked||{}).filter(Boolean).length
  const stage=(day-1)/a.length
  const focus=stage<.34?'Xây nền':stage<.75?'Luyện theo kỹ năng':'Đánh giá và ôn lỗi'
@@ -1668,7 +1670,8 @@ function plan(n){
   tasks[1]=[tests[t].name+' · '+partGroups(t)[j],`lab('parts',${t},${j})`]
  }else if(!idx&&day<=14)tasks.push(['Khẩu hình và âm mẫu',`lab('ipa',${(day-1)*3})`])
  if(c){
-  const topicId=(c===1?20:40)+(day-1)%20
+  const pool=patternTopics.filter(t=>t.course===c)
+  const topicId=pool[(day-1+Math.max(0,level)*50)%pool.length].i
   if(+a.minutes>=20)tasks.push(['Cấu trúc · '+safe(patternTopics[topicId].title),`lab('patterns',${topicId},1)`])
   const clipsForCourse=clips.map((x,i)=>i).filter(i=>clips[i].l.course===c)
   if(+a.minutes>=40&&clipsForCourse.length)tasks.push(['Chép chính tả · '+names[c],`dictate(${clipsForCourse[(day-1)%clipsForCourse.length]})`])
@@ -1698,7 +1701,7 @@ function plan(n){
  ${btn(learning.plan?'Lưu lịch học':'Bắt đầu từ hôm nay','startPlan()')}<small>Đổi thời lượng hoặc trình độ vẫn giữ ngày bắt đầu. Đề thi thử cần buổi riêng.</small>${learning.plan?link('Bắt đầu lại từ hôm nay','startPlan(true)'):''}</details>
  <details><summary>Lịch học · ${Object.keys(a.checked||{}).length} ngày đã hoàn thành</summary>
  ${actions(Array.from({length:+a.length},(_,i)=>[(a.checked?.[i+1]?'✓ ':'')+(i+1),`goPlanDay(${i+1})`]))}</details>
- <h3 id="dayTitle">Ngày ${day}/${a.length} · ${focus}</h3><small>Đã hoàn thành ${completed}/${a.length} ngày${a.checked?.[day]?' · ✓ Đã học ngày này':''}</small>${track(4*completed/a.length)}
+ ${missed&&day===missed?link('Đang học bù · Chuyển tới ngày '+today,'goPlanDay('+today+')'):''}<h3 id="dayTitle">Ngày ${day}/${a.length} · ${focus}</h3><small>Đã hoàn thành ${completed}/${a.length} ngày${a.checked?.[day]?' · ✓ Đã học ngày này':''}</small>${track(4*completed/a.length)}
  ${tailored.note}
  <div id="dailyTasks">${unique.slice(0,limit).map(taskButton).join('')}</div>
  ${alternatives.length?'<details><summary>Luyện thêm · '+alternatives.length+' hoạt động</summary>'+alternatives.map(taskButton).join('')+'</details>':''}
@@ -2179,7 +2182,7 @@ function reportList(){
  return reports().map(r=>`<p><b>${safe(r.word)}</b> · ${r.type} · ${safe(r.date)}<br>${safe(r.note)} <button class="link" onclick="delete learning.feedback['${r.key}'];saveLearning();el('reportList').innerHTML=reportList()">Gỡ báo cáo</button></p>`).join('')+(reports().length?btn('Xuất tệp JSON','exportFeedback()'):'Chưa có phản hồi.')
 }
 function settings(){
- return `<section class="panel"><h3>Đọc và nghe</h3>${actions([['Sáng / tối','setNight()']])}
+ return `<section class="panel"><h3>Đọc và nghe</h3><button class="link" onclick="desk.home()">Cỡ chữ · Sao lưu và khôi phục</button>${actions([['Sáng / tối','setNight()']])}
  <label>Giọng ${selectPlus('accent',['en-US','en-GB'],learning.accent)}</label>
  <label>Tốc độ ${selectPlus('speed',[0.6,0.8,1,1.2],learning.speed||1)}</label>
  <label>Lượt nghe ${selectPlus('repeat',[1,2,3,5],learning.repeat)}</label>
@@ -2256,4 +2259,5 @@ applyArt()
 loadMaterials()
 migrateErrors()
 initSkillStats()
+desk.init()
 boot()
