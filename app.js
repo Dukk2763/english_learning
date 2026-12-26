@@ -87,6 +87,10 @@ logAnswer(n)
 if(n)miss.push(queue[pos]);else points++
 main.querySelectorAll('[data-index]').forEach(b=>{b.disabled=true;if(b.dataset.index==0)b.classList.add('good');else if(b.dataset.index==n)b.classList.add('bad')})
 document.querySelector('#feedback').innerHTML=`<div class="panel"><b>${n?'Đáp án đúng là '+lessons[id].q[queue[pos]][1].split('/')[0]:'Chính xác!'}</b><p>${lessons[id].q[queue[pos]][2]}</p>${btn(pos+1<queue.length?'Câu tiếp theo':'Xem kết quả','advance()')}</div>`
+if(lessons[id].passage){
+ const [p,choices,e]=lessons[id].q[queue[pos]]
+ addProof(main.querySelector('.quiz blockquote'),el('feedback').firstElementChild,{p,a:choices.split('/')[0],e})
+}
 if(lessons[id].sound)document.querySelector('#feedback').insertAdjacentHTML('beforeend','<details><summary>Xem lời thoại</summary><p>'+lessons[id].audio.replaceAll('|',' ')+'</p></details>')
 document.querySelector('#feedback').scrollIntoView({block:'nearest'})}
 function advance(){
@@ -96,7 +100,12 @@ function quizResult(record){
 quizPath(null,true)
 let warning=''
 if(full&&record){scores[id]=Math.max(scores[id]||0,points);try{localStorage.lingoV1=JSON.stringify(scores)}catch{warning='Không lưu được khi đóng trang.'}}
-render('<div class="quiz">'+heading('Kết quả · '+lessons[id].title)+`<div class="panel"><h3>Bạn trả lời đúng ${points}/${queue.length} câu</h3>${track(4*points/queue.length)}${warning}${resultMarks(queue,miss)}${!full?'<small>Lượt ôn câu sai không thay đổi điểm toàn bài.</small>':''}${miss.length?btn('Làm lại câu sai','start(miss)'):''}${btn('Làm lại toàn bài','start()')}<br>${page===7&&!full?link('Về sổ câu sai','mistakes()'):nextId()!=null?link('Bài tiếp theo','intro(nextId())'):link('Xem tiến độ','show(3)')}</div></div>`)}
+render('<div class="quiz">'+heading('Kết quả · '+lessons[id].title)+`<div class="panel"><h3>Bạn trả lời đúng ${points}/${queue.length} câu</h3>${track(4*points/queue.length)}${warning}${resultMarks(queue,miss)}${!full?'<small>Lượt ôn câu sai không thay đổi điểm toàn bài.</small>':''}${miss.length?btn('Làm lại câu sai','start(miss)'):''}${btn('Làm lại toàn bài','start()')}<br>${page===7&&!full?link('Về sổ câu sai','mistakes()'):nextId()!=null?link('Bài tiếp theo','intro(nextId())'):link('Xem tiến độ','show(3)')}</div></div>`)
+if(lessons[id].passage)readingRecap(main.querySelector('.quiz'),lessons[id].passage,queue.map(i=>{
+ const [p,o,e]=lessons[id].q[i]
+ return {p,a:o.split('/')[0],e}
+}))
+}
 function nextId(){const a=groups[lessons[id].course],n=a[a.indexOf(id)+1];return page===5&&lessons[n]?.type!==lessons[id].type?undefined:n}
 function topicRow(t){
 const ids=[t.first,t.first+1,t.first+2]
@@ -460,10 +469,12 @@ function usageQuestion(){
  currentPlus.log=ok=>{
   if(!ok)errors.push(q.i)
   el('resultPlus').innerHTML+=btn(pos+1<queue.length?'Câu tiếp theo':'Xem kết quả','nextUsage()')
+  addProof(el('passageText')?.querySelector('article'),el('resultPlus'),q)
  }
  return `<small>Câu ${pos+1}/${queue.length}</small><h3 lang="en">${safe(q.p)}</h3>${q.hint?'<details><summary>Gợi ý ngữ cảnh</summary><p>'+safe(q.hint)+'</p></details>':''}${task}`
 }
 function nextUsage(){
+ clearEvidence()
  const r=usageRun,root=el('usageQuiz')
  if(!root||!currentPlus.done||r.pos>=r.queue.length)return
  stopPlayback()
@@ -476,6 +487,7 @@ function nextUsage(){
   const list=group.field?[]:skillLibraryRows(group.course,group.listen?0:1)
   const index=list.findIndex(t=>t.id===r.g)
   if(index>=0&&list[index+1])root.innerHTML+=btn('Bài tiếp theo','usageQuiz('+list[index+1].id+')')
+  if(!group.listen)readingRecap(root,group.text,r.queue.map(k=>group.cards[k]),el('passageText')?.querySelector('article'))
  }
  const target=r.g>=100&&r.pos<r.queue.length?el('passageText'):root
  target.scrollIntoView({block:'start'})

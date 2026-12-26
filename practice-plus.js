@@ -40,6 +40,8 @@ function checkPlus(value){
  el('answerPlus').hidden=true
  el('resultPlus').innerHTML=`<section class="panel ${ok?'good':a.manual?'':'bad'}"><b>${ok?'Chính xác':a.manual?'Bản dịch tham khảo':'Cần xem lại'}</b><p>Bạn viết · ${safe(value)}</p><p class="${a.manual?'':'answerRight'}">${safe(a.target)}</p>${safe(a.explanation)}</section>`
  if(a.log)a.log(ok)
+ const story=el('proofStory')
+ if(story)addProof(story,el('resultPlus'),{a:a.target,anchor:a.explanation.split('“')[1]?.split('”')[0]})
  else if(!ok)el('resultPlus').innerHTML+=btn(a.manual?'Thử dịch lại':'Làm lại câu sai','repeatSingle()')
 }
 function sentencePage(i,m){
@@ -1066,8 +1068,8 @@ function storyPage(i,m,key){
  const opts=j===1?[time,'six','eight']:j===3?[reason,contexts[(i+1)%20][5],'the place is closed']:[first,second,'neither option']
  return `<section class="panel"><small>${['Pre-A1','A1','A1+','A2','B1'][j]} · ${title}${isRead?"":" · "+person}</small>${btn("Chép chính tả từng câu",`lab('${key}',${i},1)`)}
  ${!isRead?accentMenu()+actions([['Nghe cả đoạn',`speakScene([...document.querySelectorAll('.dialogLine')].map(x=>x.textContent))`]]):''}
- ${isRead?'<details open><summary>Đọc bài rồi thu gọn để tự kiểm tra</summary>':''}
- ${lines.map((s,k)=>`<p lang="en">${isRead?'':k%2?'B · ':'A · '}${s} <button class="link" onclick="loopSpeak(this.parentNode.querySelector('span').textContent)" aria-label="Nghe câu">▶</button><span hidden class="dialogLine">${s}</span></p>`).join('')}
+ ${isRead?'<details open id="proofStory"><summary>Đọc bài rồi thu gọn để tự kiểm tra</summary>':''}
+ ${lines.map((s,k)=>`<p lang="en" class="storyLine">${isRead?'':k%2?'B · ':'A · '}${s} <button class="link" onclick="loopSpeak(this.parentNode.querySelector('span').textContent)" aria-label="Nghe câu">▶</button><span hidden class="dialogLine">${s}</span></p>`).join('')}
  ${isRead?`</details><h3 lang="en">${readingQuestions[i%20][j]}</h3>${taskPlus(word,'Đối chiếu với câu trong bài “'+left+word+right+'”',[word,...other])}`:`<h3>${j===0&&!isRead?'What does speaker B want?':q}</h3>${taskPlus(answer,'Tìm chi tiết trực tiếp trong bài. '+['want diễn tả điều muốn có.','at + giờ chỉ thời điểm.','instead là thay vào đó.','Phân biệt lý do thay đổi và lợi ích đi kèm.','Lựa chọn cuối khác dự định ban đầu.'][j],opts)}`}</section>`+navPlus(key,i,100)+actions(['Pre-A1','A1','A1+','A2','B1'].map((s,i)=>[s,`lab('${key}',${20*i})`]))
 }
 let partRun
@@ -1111,6 +1113,7 @@ function partQuestion(){
   saveLearning()
   }
   el('resultPlus').innerHTML+='<article>'+safe(b.audio?.replaceAll('|',' '))+'</article><p><b>Bẫy thường gặp</b> · '+tip+'</p>'+btn(pos+1===qs.length?'Xem kết quả':'Câu tiếp theo','nextPart()')
+  if(si===1&&b.body)addProof(el('resultPlus').closest('section.panel').querySelector('article'),el('resultPlus'),{...q,gap:b.qs.indexOf(q)+1})
  }
  return `<section class="panel"><small>Câu ${pos+1} / ${qs.length}</small>${stimulus(b,si)}
  ${b.audio?`<audio controls src="audio/${b.scene?'photo-':''}${b.recording||t+'-'+j}.mp3"></audio>${accentMenu()}${link('Nghe theo giọng đã chọn',"speakScene(partRun.qs[partRun.pos].b.audio.split('|'))")}`:''}<p>${safe(q.p)}</p>${task}</section>`
@@ -1262,5 +1265,12 @@ function nextPart(){
  const root=el('partBody')
  root.innerHTML='<h3>Đúng '+(r.qs.length-r.miss.length)+'/'+r.qs.length+' câu</h3>'+resultMarks(r.qs,r.miss)+
  (r.miss.length?btn('Làm lại câu sai ('+r.miss.length+')','repeatParts()'):'<p class="answerRight">✓ Không còn câu sai.</p>')
+ const groups=new Map()
+ for(const {b,q,si=r.si} of r.qs){
+  if(si!==1||!b.body)continue
+  if(!groups.has(b))groups.set(b,[])
+  groups.get(b).push({...q,gap:b.qs.indexOf(q)+1})
+ }
+ for(const [b,questions] of groups)readingRecap(root,b.body,questions)
  root.scrollIntoView({block:'start'})
 }

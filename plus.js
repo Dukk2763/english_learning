@@ -1526,7 +1526,7 @@ function scorePage(n,m){
 }
 function scoreQuestion(){
  const {section,pos,n,m}=scoreRun,q=section.questions[pos]
- const text=m%3===2?link('▷ Nghe tiếng Anh','loopSpeak(scoreRun.section.questions[scoreRun.pos].audio||scoreRun.section.text)'):m%3===0?`<article style="white-space:pre-line" lang="en">${safe(section.text)}</article>`:''
+ const text=m%3===2?link('▷ Nghe tiếng Anh','loopSpeak(scoreRun.section.questions[scoreRun.pos].audio||scoreRun.section.text)'):m%3===0?`<article id="scoreReading" style="white-space:pre-line" lang="en">${safe(section.text)}</article>`:''
  const clue=m<=3&&section.text?section.text.split(/(?<=[.!?])\s+/).find(line=>line.toLowerCase().includes(q.a.toLowerCase())):null
  const task=taskPlus(q.a,q.e+(clue?' Đối chiếu “'+clue+'”':''),q.o)
  currentPlus.errorKey=['band',n,m,scoreBands[n].sections[m-1].questions.indexOf(q)].join(':')
@@ -1555,6 +1555,7 @@ function scoreQuestion(){
    saveLearning()
   }
   el('resultPlus').innerHTML+=btn(last?'Xem kết quả':'Câu tiếp theo','nextScoreQuestion()')
+  if(m%3===0)addProof(el('scoreReading'),el('resultPlus'),q)
  }
  return `<small>Câu ${pos+1} / ${section.questions.length}</small>${section.note?`<article style="white-space:pre-line">${safe(section.note)}</article>`: ''}${text}<p lang="en">${safe(q.p)}</p>${task}`
 }
@@ -1575,6 +1576,7 @@ function nextScoreQuestion(){
  ${errors.length?btn('Làm lại câu sai','repeatScoreErrors()'):''}
  ${errors.map(q=>`<p class="bad">✗ ${safe(q.p)}<br><b class="answerRight">${safe(q.a)}</b> · ${safe(q.e)}</p>`).join('')}`+
  actions([['Làm lại',`lab('scores',${n},${m})`],[m<30?(m%3?'Phần tiếp theo':'Bộ tiếp theo'):'Xem tiến độ',`lab('scores',${n},${m===30?0:m+1})`]])
+ if(m%3===0&&run.pos>=section.questions.length)readingRecap(root,section.text,section.questions)
  root.scrollIntoView({block:'start'})
 }
 function selectPlus(id,values,val){

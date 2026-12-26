@@ -367,6 +367,14 @@ function zeroOrder(k,remove=false){
  el('zeroBits').innerHTML=r.options.map((o,k)=>`<button ${r.picked.includes(k)?'disabled':''} onclick="zeroOrder(${k})">${o}</button>`).join('')
  el('zeroChoices').querySelector('.primary').disabled=r.options.length!==r.picked.length
 }
+const zeroEvidence=[
+ ['Good morning','Can you spell','I am thirteen','See you tomorrow'],
+ ['It is small','two English books','She is a student','Those are her bags'],
+ ['Where is my blue bag','black bag','next to the window','My keys'],
+ ['walk to school','start at eight','do not go to school','My brother'],
+ ['five pounds','leaves at ten','next to the station','asks for tea'],
+ ['small town','needed a new bag','liked the blue one','visit my cousin']
+]
 function zeroCheck(k){
  const r=zeroRun
  if(r.locked)return
@@ -389,6 +397,7 @@ function zeroCheck(k){
   }
  })
  el('zeroResult').innerHTML=`<section class="panel ${ok?'good':'bad'}"><h3>${ok?'Đúng rồi!':'✗ Sai · <span class="answerRight">Đáp án '+r.answer+'</span>'}</h3><p>${r.why}</p>${r.listen}${btn(r.pos+1<r.order.length?'Câu tiếp theo':'Xem kết quả','zeroAdvance()')}</section>`
+ if(r.tab==null&&r.i>=36)addProof(main.querySelector('article[lang=en]'),el('zeroResult'),{p:zeroReviews[r.i-36][2][r.q][0],a:r.answer,e:r.why,anchor:zeroEvidence[r.i-36][r.q],extra:r.i===40&&r.q===0?"two tickets":null})
  el('zeroResult').scrollIntoView({block:'nearest'})
 }
 function zeroAdvance(){
@@ -403,6 +412,10 @@ function zeroAdvance(){
  ${miss.length?`<button onclick="retryZeroMisses()">Làm lại câu sai (${miss.length})</button>`:''}
  <button onclick="zeroOpen(${i})">${i>=36?'Đọc lại':'Xem bài học'}</button><button onclick="zeroStart(${i})">Làm lại toàn bài</button></div>
  ${zeroPassed(i)?btn(next===42?'Học tiếp khóa cơ bản':'Bài tiếp theo',i===41?'course(0)':'zeroOpen('+next+')'):''}`))
+ if(tab==null&&i>=36)readingRecap(main,zeroReviews[i-36][1],order.map(k=>{
+  const [p,o,e]=zeroReviews[i-36][2][k]
+  return {p,a:o.split('/')[0],e,anchor:zeroEvidence[i-36][k],extra:i===40&&k===0?'two tickets':null}
+ }))
  zeroSave()
 }
 function zeroRoute(key,part){

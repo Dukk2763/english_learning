@@ -163,6 +163,154 @@ function updateMap(){
  }).join('')).join('')
 }
 // Keep section labels, numbered blanks and possible sentence positions distinct.
+// Index visible text only. Offsets refer to the actual rendered paragraph so
+// underlining, sentence-insertion chips and bold gap numbers survive review.
+function evidenceLines(root){
+ const blocks=[...root.querySelectorAll('span.readLine, .storyLine')]
+ const lines=[]
+ for(const [index,block] of (blocks.length?blocks:[root]).entries()){
+  const walker=document.createTreeWalker(block,NodeFilter.SHOW_TEXT)
+  let raw='',nodes=[],node
+  while(node=walker.nextNode()){
+   if(node.parentElement.closest('.readHint,.readLabel,button,[hidden],.proofBack'))continue
+   nodes.push({node,offset:raw.length})
+   raw+=node.data
+  }
+  let number=0
+  for(const row of raw.matchAll(/[^\n]+/g)){
+   if(!row[0].trim()||/^\((Source|Adapted)/i.test(row[0]))continue
+   const label=block.classList.contains('storyLine')?'Đoạn 1':block.querySelector('.readLabel')?.textContent||'Đoạn '+(blocks.length?index+1:++number)
+   let start=0,sentence=0
+   const text=row[0]
+   for(const point of text.matchAll(/[.!?]+["”’']*(?=\s|$)|$/g)){
+    const end=point.index+point[0].length
+    if(end<=start||(/\b(?:Mrs?|Dr|Prof|Ms|St|e\.g|i\.e|[A-Z])\.$/i.test(text.slice(0,end))&&end<text.length))continue
+    const body=text.slice(start,end).trim()
+    if(body){
+     const from=row.index+text.indexOf(body,start)
+     lines.push({block,nodes,from,to:from+body.length,body,label,number:block.classList.contains('storyLine')?lines.length+1:++sentence})
+    }
+    start=end
+   }
+  }
+ }
+ return lines
+}
+const schoolAnchors={
+ 1728:'different cultures',1733:'takes the tooth',1735:'moral dilemma',1741:'non-native species',1742:'will people accept',
+ 1836:'letter of application is',1843:'improved students',1846:'a number of studies',1848:'their anxiety',1849:'traditionalist',1850:'perhaps that is because',
+ 1930:'tribal tourism is a relatively',1940:'one law holds',1942:'under current',
+ 2031:'go native',2033:'the biggest plus',2036:'the question remains',2037:'he was delivered',2041:'if asked a factual',2042:'induce forgetfulness',
+ 2131:'one UK company',2135:'how many people visit',2136:'growth of text',2141:'must type correctly',2142:'correct grammar and spelling',
+ 2231:'concept of traffic',2236:'computer-generated',2238:'produced entirely',2241:'market for computer art',2242:'expression of human',
+ 2339:'negative long-term',2341:'body language',2344:'recent survey',2349:'one in four',
+ 2431:'influence that it',2434:'fishing net',2435:'you can also get ill',2436:'a possible explanation',2440:'come up against criticism',2442:'only a link',
+ 2506:'soil conditions',2512:'the moment they change',2513:'camera traps',2519:'huge capital',2521:'airline websites',2524:'exposing this deception',2525:'expanding drilling',2526:'public anxiety',2528:'pressure on high',
+ 2618:'even when they',2621:'decisions that appear',2623:'return exceeds',2624:'return exceeds',2625:'counting too little',2626:'what must be relinquished',2633:'what has changed',2635:'less in the technology',2638:'bone of contention',2639:'continuous filtering',2640:'misleading'
+}
+function evidenceMatch(lines,{p='',a='',note='',e=note,gap=0,anchor=''}){
+ const norm=s=>' '+String(s).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()+' '
+ if(!anchor&&/^Giá thành viên/.test(e))anchor='members receive'
+ const term=p.match(/^The (?:word|phrase) ["“]?(.+?)["”]? in paragraph/i)?.[1]
+ const para=p.match(/paragraph ([1-9A-I])\b/)?.[1]||a.match(/^Paragraph ([1-9A-I])$/)?.[1]||e.match(/^(?:Đoạn )?([A-I]) /)?.[1]
+ const quotes=[...e.matchAll(/“([^”]{10,})”/g)].map(x=>norm(x[1]))
+ const slot=p.match(/^\[(\d+)\]|blank (\d+)/i)
+ const key=slot?.[1]||slot?.[2]||gap
+ const tokens=s=>new Set(norm(s).trim().split(' ').filter(w=>w.length>2&&!/^(the|and|for|that|this|from|with|how|can|was|why|are|which|does|where|what|when|not|who|has|will|should|their|they|paragraph|passage|according|following|true|false|given|word|only)$/.test(w)))
+ const answer=tokens(a),question=tokens(p),reason=tokens(e)
+ const weights=new Map()
+ const rows=lines.map(line=>{
+  const words=tokens(line.body)
+  for(const w of words)weights.set(w,(weights.get(w)||0)+1)
+  return {line,words}
+ })
+ const ranked=rows.map(({line,words})=>{
+  const text=norm(line.body),exact=norm(a)
+  let score=0
+  for(const w of words)score+=((answer.has(w)?4:0)+(question.has(w)?2:0)+(reason.has(w)?2:0))/weights.get(w)
+  if(exact.trim()&&text.includes(exact)&&!/^true|false|not given$/i.test(a))score+=10
+  if(para&&line.label==='Đoạn '+para)score+=50
+  if(term&&text.includes(norm(term)))score+=30
+  if(quotes.some(q=>text.includes(q)))score+=100
+  if(key&&['('+key+')','['+key+']'].some(m=>line.body.includes(m)))score+=500
+  if(/^\[I+V?\]$/.test(a)&&line.body.includes(a))score+=500
+  if(anchor&&text.includes(norm(anchor)))score+=1000
+  return {line,score}
+ }).sort((x,y)=>y.score-x.score)
+ return ranked[0]
+}
+function readingRecap(parent,text,questions,article=null){
+ if(!text||!questions.length||text.startsWith('Choose the best word or phrase for each sentence.'))return
+ const box=document.createElement('details')
+ box.className='panel'
+ box.innerHTML='<summary>Xem lại dẫn chứng · '+questions.length+' câu</summary>'
+ if(!article){
+  article=document.createElement('article')
+  article.lang='en'
+  article.innerHTML=readingMarkup(text)
+  box.append(article)
+ }
+ for(const [i,q] of questions.entries()){
+  const item=document.createElement('div')
+  item.className='review'
+  item.innerHTML='<b>'+(i+1)+'. '+escapeText(q.p)+'</b><p class="answerRight">'+escapeText(q.a)+'</p>'+escapeText(q.e||q.note)
+  box.append(item)
+  addProof(article,item,q)
+ }
+ parent.append(box)
+}
+function clearEvidence(){
+ document.querySelectorAll('mark.readProof').forEach(mark=>{
+  const parent=mark.parentNode
+  mark.replaceWith(...mark.childNodes)
+  parent.normalize()
+ })
+ document.querySelectorAll('.proofBack').forEach(b=>b.remove())
+}
+function jumpEvidence(root,index,button){
+ clearEvidence()
+ const line=evidenceLines(root)[index]
+ if(!line)return
+ for(let d=root.closest('details');d;d=d.parentElement.closest('details'))d.open=true
+ let first,last
+ for(const {node,offset} of line.nodes){
+  const start=Math.max(0,line.from-offset),end=Math.min(node.length,line.to-offset)
+  if(end<=start)continue
+  const range=document.createRange()
+  range.setStart(node,start);range.setEnd(node,end)
+  const mark=document.createElement('mark')
+  mark.className='readProof'
+  range.surroundContents(mark)
+  first??=mark;last=mark
+ }
+ if(!first)return
+ const back=document.createElement('button')
+ back.type='button';back.className='proofBack';back.textContent='↩ Về lời giải'
+ back.onclick=()=>{clearEvidence();button.focus({preventScroll:true});button.scrollIntoView({block:'center'})}
+ last.after(back)
+ first.tabIndex=-1;first.focus({preventScroll:true});first.scrollIntoView({block:'center'})
+}
+function addProof(root,holder,q){
+ if(!root?.textContent||!holder||holder.querySelector('.proofLink')||root.textContent.startsWith('Choose the best word or phrase for each sentence.'))return
+ const lines=evidenceLines(root)
+ const result=evidenceMatch(lines,q)
+ if(!result)return
+ const {line,score}=result,index=lines.indexOf(line)
+ const related=/^Giá thành viên/.test(q.e)?lines.filter(x=>x!==line&&(/\$\d/.test(x.body)||/member rate/i.test(x.body))):q.extra?[lines.find(x=>x.body.includes(q.extra))].filter(Boolean):[]
+ const absent=/^not given$/i.test(q.a)||/not (?:mentioned|stated)/i.test(q.p)
+ const indirect=score<9||/^Giá thành viên/.test(q.e)||/^(True|False)$/i.test(q.a)||/mainly|summary|summari[sz]|infer|best title|title for|impli|conclusion|purpose|suggests|best serves/i.test(q.p)
+ const button=document.createElement('button')
+ button.type='button';button.className='proofLink'
+ button.textContent=(absent?'Đối chiếu ngữ cảnh':indirect?'Gợi ý đối chiếu':'Xem dẫn chứng')+' · '+line.label+' · Câu '+line.number
+ button.onclick=()=>jumpEvidence(root,index,button)
+ holder.append(button)
+ for(const other of related){
+  const more=button.cloneNode(false)
+  more.textContent='Đối chiếu thêm · '+other.label+' · Câu '+other.number
+  more.onclick=()=>jumpEvidence(root,lines.indexOf(other),more)
+  holder.append(more)
+ }
+}
 function readingMarkup(text){
  const lines=text.split('\n').filter(s=>s.trim())
  if(/(?:\[\d+\]|_{2,}\s*\(\d+\))/.test(text)&&!/^\[1\] /.test(text)){
@@ -283,12 +431,16 @@ function review(si,wrongOnly=false){
  const qs=b.qs.map((q,n)=>{
  let k=b.start+n,v=a[k]||'',ok=correct(q,v)
  if(wrongOnly&&ok)return ''
- return `<div class="review ${si>=2?'':ok?'good':'bad'}"><b>${si<2?(ok?'✓ Đúng · ':'✗ Sai · '):''}${si<2?'Câu '+(k+1+(isToe(examId)&&si===1?100:0)):si===2?'Task '+(k+1):'Part '+(k+1)} · ${q.p}</b><p>${si<2?'Bạn chọn':si===2?'Bài viết ('+wordCount(v)+' từ)':'Ghi chú'} — ${escapeText(v)||'Để trống'}</p>${si<2?'<b class="answerRight">Đáp án · '+(q.o.length?letters[q.o.indexOf(q.a)]+'. ':'')+q.a+'</b>':''}<p>${q.e}</p></div>`
+ return `<div data-proof-block="${j}" data-proof-q="${n}" class="review ${si>=2?'':ok?'good':'bad'}"><b>${si<2?(ok?'✓ Đúng · ':'✗ Sai · '):''}${si<2?'Câu '+(k+1+(isToe(examId)&&si===1?100:0)):si===2?'Task '+(k+1):'Part '+(k+1)} · ${q.p}</b><p>${si<2?'Bạn chọn':si===2?'Bài viết ('+wordCount(v)+' từ)':'Ghi chú'} — ${escapeText(v)||'Để trống'}</p>${si<2?'<b class="answerRight">Đáp án · '+(q.o.length?letters[q.o.indexOf(q.a)]+'. ':'')+q.a+'</b>':''}<p>${q.e}</p></div>`
  }).join('')
  return qs?`<details class="panel"><summary>${si===2?'Task':'Part'} ${b.part} ${si<2?' · Câu '+(b.start+1+(isToe(examId)&&si===1?100:0))+'–'+(b.start+b.qs.length+(isToe(examId)&&si===1?100:0))+' · Đúng '+b.qs.filter((q,n)=>correct(q,a[b.start+n])).length+'/'+b.qs.length:''}</summary>${si<2?resultMarks(b.qs,b.qs.filter((q,n)=>!correct(q,a[b.start+n])),b.start+(isToe(examId)&&si===1?100:0)):''}${stimulus(b,si)}${b.audio?'<audio controls preload="none" src="audio/'+(b.scene?'photo-':'')+(b.recording||examId+'-'+j)+'.mp3"></audio><article>'+b.audio.replaceAll('|','\n')+'</article>':''}${qs}</details>`:''
  }).join('')
  visit(examPath()+'/ket-qua/'+s.name.toLowerCase()+(wrongOnly?'/cau-sai':''),'Kết quả · '+tests[examId].name)
  el('review').innerHTML='<h3>'+s.name+'</h3>'+(si<2?`<button class="link" onclick="review(${si},${!wrongOnly})">${wrongOnly?'Hiện tất cả':'Chỉ xem câu sai và bỏ trống'}</button>`:'')+(si<2&&out&&examMisses(si).length?btn('Làm lại câu sai phần này','retryExamMisses('+si+')'):'')+(out||'<p>Không có câu sai.</p>')
+ if(si===1)el('review').querySelectorAll('[data-proof-block]').forEach(row=>{
+  const b=s.blocks[row.dataset.proofBlock],n=+row.dataset.proofQ
+  if(b.body)addProof(row.closest('details.panel').querySelector('article'),row,{...b.qs[n],gap:n+1})
+ })
 }
 function report(part,group){
  const t=tests[examId]
@@ -371,12 +523,14 @@ function schoolPaper(id,vocab=false,original=false){
  <small>${original?'Đề gốc dạng chữ · Chọn trực tiếp vào phương án A–D. Điểm theo đáp án tham khảo.':'Câu hỏi và các phương án đã được biên soạn lại theo cấu trúc đề năm '+id+'.'} Hai chế độ lưu bài riêng, chuyển chế độ vẫn tính giờ.</small>`
  const map=vocab||!state.end?'':`<details class="sheetMap"><summary>Đi đến câu</summary><div>${Array.from(key,(k,i)=>`<button type="button" data-jump="${i}" class="${done?state.answers[i]===k?'right':'wrong':state.answers[i]?'chosen':''}">${i+1}</button>`).join('')}</div></details>`
  let passage=-1
+ const proofs=[]
  const rows=Array.from({length:n},(_,i)=>{
   const a=state.answers[i],correct=key[i],w=topic&&topic.words[i]
   const [q,choices,detail,text]=w?[w.en,options[i],w.example]:original?originalPapers[id].items[i]:thptPractice[id].items[i]
   const note=original?originalPapers[id].items[i][4]:detail
   if(text)passage=i
   if(original?detail&&!detail.includes('blank')&&!text:q.startsWith('^')||q.startsWith('>')||q.startsWith('!'))passage=-1
+  if(done&&passage>=0&&!vocab)proofs.push([passage,i,{p:q,a:choices[letters.indexOf(correct)],e:note,gap:i+1,anchor:original?schoolAnchors[(id-2000)*100+i+1]:null}])
   const evidence=done&&original?paperEvidence(q,choices[letters.indexOf(correct)],passage<0?'':originalPapers[id].items[passage][3],i+1):''
   const prompt=original?(detail?'<span class="examCue">'+escapeText(detail)+'</span> ':'')+examText(q):w?escapeText(q):schoolPrompt(q,i)
   return `${text?`<article lang="en" class="sheetText" id="text${i}">${schoolReading(text,(original?originalPapers:thptPractice)[id].items,i)}</article>`:''}
@@ -397,6 +551,7 @@ function schoolPaper(id,vocab=false,original=false){
  ${source}
  ${!state.end?'<button class="primary" id="startSheet">Bắt đầu làm bài</button>':''}
  ${state.end?'<section id="answerSheet">'+rows+'</section>':''}`)
+ for(const [start,i,q] of proofs)addProof(el('text'+start),el('item'+i).querySelector('.sheetNote'),q)
  const jump=main.querySelector('.sheetMap')
  if(jump)jump.onclick=e=>{
   const i=e.target.dataset.jump
