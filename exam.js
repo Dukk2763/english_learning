@@ -6,7 +6,7 @@ function practicePage(c=0,type='Ngữ pháp'){
  page=5
  visit('/luyen-tap/'+slugs[c]+'/'+skills[types.indexOf(type)],type+' · '+names[c])
  const items=study.filter(l=>l.course===c&&l.type===type)
- render(heading('Lý thuyết và luyện tập',link('Nghe chép chính tả','dictHome('+c+')'))+`<div class="filters">${names.map((n,i)=>`<button class="${i===c?'active':''}" onclick="practicePage(${i},'${type}')">${n}</button>`).join('')}</div><div class="filters">${['Ngữ pháp','Nghe','Đọc hiểu'].map(n=>`<button class="${type===n?'active':''}" onclick="practicePage(${c},'${n}')">${n}</button>`).join('')}</div><div class="studyNav">${link('Nghe, đọc và viết theo đề','skillsHome('+c+')')}</div>${link('Luyện theo mốc điểm TOEIC và IELTS',"lab('scores',preferredBand("+c+"))")}<p>${items.length} bài · ${items.reduce((a,l)=>a+l.qs.length,0)} câu · Bấm vào tên bài để xem hướng dẫn.</p>`+items.map((l,i)=>`<details class="panel"><summary>${i+1}. ${l.title} <small>${done(l.id)?'Tốt nhất '+scores[l.id]+'/4':'4 câu'}</small></summary><p>${l.tip}</p>${theoryCard(l)}${type==='Ngữ pháp'?'<blockquote>'+l.qs[0].p.replace('___','<b>'+l.qs[0].a+'</b>')+'</blockquote>':''}${btn('Luyện tập','intro('+l.id+')')}</details>`).join(''))
+ render(heading('Lý thuyết và luyện tập',link('Nghe chép chính tả','dictHome('+c+')'))+`<div class="filters">${names.map((n,i)=>`<button class="${i===c?'active':''}" onclick="practicePage(${i},'${type}')">${n}</button>`).join('')}</div><div class="filters">${['Ngữ pháp','Nghe','Đọc hiểu'].map(n=>`<button class="${type===n?'active':''}" onclick="practicePage(${c},'${n}')">${n}</button>`).join('')}</div><div class="studyNav"><a class="practiceLink" href="${staticSite?'#/':'/'}tu-hoc/ky-nang/${c}" onclick="if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey){event.preventDefault();skillsHome(${c})}">Nghe, đọc và viết theo đề ${arrow}</a></div>${link('Luyện theo mốc điểm TOEIC và IELTS',"lab('scores',preferredBand("+c+"))")}<p>${items.length} bài · ${items.reduce((a,l)=>a+l.qs.length,0)} câu · Bấm vào tên bài để xem hướng dẫn.</p>`+items.map((l,i)=>`<details class="panel"><summary>${i+1}. ${l.title} <small>${done(l.id)?'Tốt nhất '+scores[l.id]+'/4':'4 câu'}</small></summary><p>${l.tip}</p>${theoryCard(l)}${type==='Ngữ pháp'?'<blockquote>'+l.qs[0].p.replace('___','<b>'+l.qs[0].a+'</b>')+'</blockquote>':''}${btn('Luyện tập','intro('+l.id+')')}</details>`).join(''))
 }
 let examId=-1,session=null,timer,autoTimer
 const key=i=>(i<4?'lingo.exam.2.':'lingo.exam.5.')+i
@@ -27,7 +27,11 @@ const isToe=i=>tests[i].sections.length===2
 function examHome(){
  page=6
  visit('/thi-thu','Phòng thi thử')
- render(heading('Phòng thi thử')+link('Luyện theo mốc điểm TOEIC và IELTS',"lab('scores')")+`<p>Mỗi kỳ thi có 10 đề tự luyện. Đề 3–10 dùng giọng tổng hợp và có một số dạng câu, cấu trúc bài đọc lặp lại. · Đồng hồ chạy cả khi chuyển tab. Mỗi kỹ năng bắt đầu khi bạn bấm vào thi. Bài làm gần nhất lưu trong trình duyệt này.</p>
+ render(heading('Phòng thi thử')+link('Luyện theo mốc điểm TOEIC và IELTS',"lab('scores')")+`<p>Mỗi kỳ thi có 10 đề tự luyện. Đề 3–10 dùng giọng tổng hợp và có một số dạng câu, cấu trúc bài đọc lặp lại. · Bạn có thể làm các kỹ năng theo thứ tự tùy chọn. Đổi kỹ năng trong đề sẽ tạm dừng phần cũ. Chuyển tab trình duyệt vẫn tính giờ. Mỗi kỹ năng bắt đầu khi bạn bấm vào thi. Bài làm gần nhất lưu trong trình duyệt này.</p>
+ <h3>Đề tiếng Anh THPT theo năm</h3>
+ <div class="filters">${schoolPapers.map(p=>`<button onclick="schoolPaper(${p.year})">${p.year}</button>`).join('')}</div>
+ <details><summary>30 đề cụm từ · 5 phút mỗi đề</summary><div class="filters">${typeof flashTopics==='undefined'?'':flashTopics.slice(645,675).map((t,i)=>`<button onclick="schoolPaper(${i+1},true)">${i+1}. ${t.title.slice(10)}</button>`).join('')}</div></details>
+ <h3>TOEIC và IELTS</h3>
  <div class="testgrid">${tests.map((t,i)=>{
  const a=readAttempt(i)
  return `<section class="panel"><small>${isToe(i)?'200 câu · 120 phút':'80 câu + 2 bài viết + 3 phần nói · 163 phút'}</small><h3>${t.name}</h3><p>${t.sections.map(s=>s.name+' '+s.min+'′').join(' · ')}</p>${a?'<b>'+ (a.done?'Đã nộp · '+summary(i,a):'Đang làm · '+t.sections[a.si].name)+'</b>':''}${btn(a?a.done?'Xem lời giải':'Tiếp tục':'Xem hướng dẫn','openExam('+i+')')}</section>`
@@ -37,6 +41,9 @@ function openExam(i,fresh=false,part,group){
  page=6;examId=i;session=fresh?null:readAttempt(i)
  if(!session)session={si:0,bi:0,answers:[],flags:{},ratings:{},end:0}
  if(session.done)return report(part,group)
+ // Older attempts allowed only sequential submission.
+ session.submitted??=Object.fromEntries(Array.from({length:session.si},(_,k)=>[k,true]))
+ session.paused??={}
  if(session.end&&session.si!==3&&current().name.toLowerCase()===part&&current().blocks[group-1]){
   session.bi=group-1;saveAttempt()
  }
@@ -44,27 +51,67 @@ function openExam(i,fresh=false,part,group){
  ready()
 }
 const current=()=>tests[examId].sections[session.si]
+function sectionChoices(){
+ return tests[examId].sections.map((s,i)=>{
+  const state=session.submitted[i]?'Đã nộp':session.paused[i]?'Còn '+formatTime(Math.ceil(session.paused[i].ms/1000)):i===session.si?'Đang chọn':s.min+' phút'
+  return `<button type="button" data-section="${i}" ${session.submitted[i]||session.si===i?'disabled':''} onclick="switchSection(${i})">${s.name}<small>${state}</small></button>`
+ }).join('')
+}
+function sectionMenu(active=false){
+ const body='<div class="sectionChoices">'+sectionChoices()+'</div><small>Đổi kỹ năng sẽ tạm dừng giờ phần hiện tại và giữ bài làm. Phần đã nộp không thể mở lại.</small>'
+ return active?'<details class="switchPanel"><summary>Bỏ qua / đổi kỹ năng</summary>'+body+'</details>':'<section class="panel"><b>Chọn kỹ năng làm trước</b>'+body+'</section>'
+}
+function switchSection(i){
+ if(!session||session.done||i===session.si||!tests[examId].sections[i]||session.submitted[i])return
+ if(session.end){
+  const ms=session.end-Date.now()
+  if(ms<=0)return finishSection(true)
+  const audio=el('listen')
+  session.paused[session.si]={ms,bi:session.bi,time:audio?.currentTime||0,question:session.lastQuestion}
+ }
+ haltExam()
+ session.si=i
+ session.end=0
+ session.bi=session.paused[i]?.bi??0
+ session.lastQuestion=null
+ saveAttempt()
+ ready()
+}
 function ready(){
  visit(examPath()+'/huong-dan',tests[examId].name)
  const s=current()
- render('<div class="quiz">'+back('examHome()','Phòng thi')+heading(tests[examId].name)+`<section class="panel"><small>Phần ${session.si+1} trên ${tests[examId].sections.length}</small><h3>${s.name} · ${s.min} phút</h3><p>${[
+ render('<div class="quiz">'+back('examHome()','Phòng thi')+heading(tests[examId].name)+sectionMenu()+`<section class="panel"><small>Phần ${session.si+1} trên ${tests[examId].sections.length}</small><h3>${s.name} · ${s.min} phút</h3><p>${[
  'Bấm phát âm thanh tại mỗi nhóm câu. Bạn có thể nghe lại, hoặc chọn tự chuyển nhóm sau khi nghe. Đồng hồ tính từ lúc vào thi. '+(isToe(examId)?'Part 1 chọn mô tả khớp hình. Part 2 chọn lời đáp. Part 3–4 nghe hội thoại và bài nói.':'Nghe bốn đoạn theo thứ tự. Mỗi ô điền một từ hoặc số.'),
  isToe(examId)?'Hoàn thành câu, điền đoạn văn và đọc hiểu. Bạn có thể đánh dấu câu cần xem lại.':'Đọc ba văn bản. Điền đúng một từ từ bài đọc hoặc chọn True, False, Not Given. Không dùng kiến thức ngoài bài.',
  'Viết cả hai bài bằng tiếng Anh. Dành khoảng 20 phút cho Task 1 và 40 phút cho Task 2. Bài thứ hai có trọng số gấp đôi.',
  'Tự trả lời thành tiếng. Phần 1 dài 5 phút. Phần 2 gồm 1 phút chuẩn bị và 2 phút nói. Phần 3 dài 5 phút. Màn hình tự chuyển phần theo đồng hồ. Bấm Ghi âm ở từng phần để lưu lời nói trong tab hiện tại. Chỉ bản ghi cuối mỗi phần được giữ. Không tải lại trang trước khi chấm.'
- ][session.si]}</p>${session.si===0?'<p>Thử loa trước khi thi</p><audio controls preload="none" src="audio/p-30.mp3"></audio>':''}<p>Hết giờ hệ thống tự nộp phần này. Sau khi nộp bạn không thể sửa câu trả lời.</p>${btn('Bắt đầu '+s.name,'beginSection()')}</section></div>`)
+ ][session.si]}</p>${session.si===0?'<p>Thử loa trước khi thi</p><audio controls preload="none" src="audio/p-30.mp3"></audio>':''}<p>Hết giờ hệ thống tự nộp phần này. Sau khi nộp bạn không thể sửa câu trả lời.</p>${btn((session.paused[session.si]?'Tiếp tục ':'Bắt đầu ')+s.name,'beginSection()')}</section></div>`)
 }
 function beginSection(){
  if(session.end)return
- session.answers[session.si]={};session.bi=0;session.end=Date.now()+current().min*60000;saveAttempt();paper()
+ const i=session.si,prev=session.paused[i]
+ if(session.done||session.submitted[i])return
+ if(!prev)session.answers[i]={}
+ session.bi=prev?.bi??0
+ session.lastQuestion=prev?.question??null
+ session.end=Date.now()+(prev?.ms??current().min*60000)
+ delete session.paused[i]
+ saveAttempt();paper()
+ const audio=el('listen')
+ if(prev?.time&&audio)audio.currentTime=prev.time
+ if(prev?.question!=null)el('q'+prev.question)?.scrollIntoView({block:'start'})
 }
 function finishSection(timeout=false){
  if(!session.end)return
  const s=current(),n=Object.values(session.answers[session.si]).filter(x=>x.trim()).length
  if(!timeout&&!confirm('Nộp '+s.name+'? '+(session.si===3?'Bạn sẽ kết thúc phần nói.':'Đã trả lời '+n+'/'+s.n+'. Không thể sửa sau khi nộp.')))return
  if(session.si<2){recordExam(examId,session.si,session.answers[session.si]);saveLearning()}
- haltExam();session.end=0;session.si++;session.bi=0
- if(session.si===tests[examId].sections.length){
+ haltExam();session.end=0;session.bi=0;session.lastQuestion=null
+ session.submitted[session.si]=true
+ const sections=tests[examId].sections
+ const next=sections.map((_,j)=>(session.si+j+1)%sections.length).find(i=>!session.submitted[i])
+ session.si=next??sections.length
+ if(next==null){
   session.done=true
   learning.history=[dayKey()+' · '+tests[examId].name+' · '+summary(examId,session),...(learning.history||[])].slice(0,50)
   saveLearning()
@@ -87,7 +134,7 @@ function tick(){
 function setAnswer(k,v){
  if(!session.end)return
  if(Date.now()>=session.end)return tick()
- session.answers[session.si][k]=v;saveAttempt()
+ session.lastQuestion=k;session.answers[session.si][k]=v;saveAttempt()
  if(el('wc'+k))el('wc'+k).textContent=wordCount(v)+' từ'
  if(el('map')){
   el('map').children[k]?.classList.toggle('filled',!!v.trim())
@@ -95,7 +142,7 @@ function setAnswer(k,v){
  }
 }
 function jump(j,k){
- if(j!==session.bi){session.bi=j;saveAttempt();paper()}
+ if(j!==session.bi){session.lastQuestion=k??null;session.bi=j;saveAttempt();paper()}
  if(k!=null){
   const sheet=el('map')?.closest('details')
   if(sheet)sheet.open=false
@@ -144,7 +191,7 @@ function paper(){
  const s=current(),j=session.bi,b=s.blocks[j],si=session.si,a=session.answers[si]
  visit(examPath()+'/'+s.name.toLowerCase()+'/'+(j+1),tests[examId].name+' · '+s.name+' · '+(j+1))
  render(`<section class="timerbar"><b>${s.name} · ${si===2?'Task':'Part'} ${b.part}</b><strong id="clock">…</strong><button class="link" onclick="finishSection()">Nộp phần này</button></section>
- <small id="saving">${storageFailed?'Không lưu được trên máy':tests[examId].name+' · Đồng hồ vẫn chạy khi rời trang'}</small>
+ ${sectionMenu(true)}<small id="saving">${storageFailed?'Không lưu được trên máy':tests[examId].name+' · Đồng hồ vẫn chạy khi rời trang'}</small>
  ${si!==3?'<details class="panel"><summary>Phiếu trả lời · <span id="count"></span></summary><div id="map"></div></details>':'<h3 id="phase"></h3>'}
  <div class="${(b.body||b.audio)&&si!==2?'split':''}">
  ${(b.body||b.audio)&&si<2&&b.qs.length>1?`<div class="examJump"><button onclick="examAnchor('reading')">${b.audio?'Bài nghe':'Đoạn đọc'} ↑</button><button onclick="examAnchor('answers')">Câu hỏi ↓</button></div>`:''}
@@ -224,4 +271,181 @@ function report(part,group){
 }
 function retryExam(){
  if(confirm('Lần thi mới sẽ thay kết quả cũ khi bạn bắt đầu. Tiếp tục?'))openExam(examId,true)
+}
+
+const schoolPapers=[
+ {
+  "year": 2026,
+  "src": "https://thi.tuyensinh247.com/dap-an-de-thi-tot-nghiep-thpt-2026-mon-anh-ma-de-1101-c28a89937.html",
+  "pages": [
+   "https://cdn.tuyensinh247.com/picture/2026/0612/de-thi-tot-nghiep-thpt-2026-mon-anh-ma-1101-1-result_2.png",
+   "https://cdn.tuyensinh247.com/picture/2026/0612/de-thi-tot-nghiep-thpt-2026-mon-anh-ma-1101-2-result_2.png",
+   "https://cdn.tuyensinh247.com/picture/2026/0612/de-thi-tot-nghiep-thpt-2026-mon-anh-ma-1101-3-result_2.png",
+   "https://cdn.tuyensinh247.com/picture/2026/0612/de-thi-tot-nghiep-thpt-2026-mon-anh-ma-1101-4-result_2.png"
+  ]
+ },
+ {
+  "year": 2025,
+  "src": "https://thi.tuyensinh247.com/dap-an-de-thi-tot-nghiep-thpt-2025-mon-anh-ma-de-01-c28a86265.html",
+  "pages": [
+   "https://images.tuyensinh247.com/picture/2025/0627/de-anh-thpt-de-1101-1-result.jpg",
+   "https://images.tuyensinh247.com/picture/2025/0627/de-anh-thpt-de-1101-2-result.jpg",
+   "https://images.tuyensinh247.com/picture/2025/0627/de-anh-thpt-de-1101-3-result.jpg",
+   "https://images.tuyensinh247.com/picture/2025/0627/de-anh-thpt-de-1101-4-result.jpg"
+  ]
+ },
+ {
+  "year": 2024,
+  "src": "https://thi.tuyensinh247.com/dap-an-de-thi-tot-nghiep-thpt-mon-anh-2024-ma-de-401-c28a82071.html",
+  "pages": [
+   "https://images.tuyensinh247.com/picture/2024/0628/de-thi-tn-thpt-mon-anh-ma-de-401-1-result.jpg",
+   "https://images.tuyensinh247.com/picture/2024/0628/de-thi-tn-thpt-mon-anh-ma-de-401-2-result.jpg",
+   "https://images.tuyensinh247.com/picture/2024/0628/de-thi-tn-thpt-mon-anh-ma-de-401-3-result.jpg",
+   "https://images.tuyensinh247.com/picture/2024/0628/de-thi-tn-thpt-mon-anh-ma-de-401-4-result.jpg"
+  ]
+ },
+ {
+  "year": 2023,
+  "src": "https://thi.tuyensinh247.com/dap-an-de-thi-tot-nghiep-thpt-2023-mon-anh-ma-de-401-c28a76855.html",
+  "pages": [
+   "https://cdn.tuyensinh247.com/picture/2023/0629/de-tot-nghiep-2023-mon-anh-401-1-result.jpg",
+   "https://cdn.tuyensinh247.com/picture/2023/0629/de-tot-nghiep-2023-mon-anh-401-2-result.jpg",
+   "https://cdn.tuyensinh247.com/picture/2023/0629/de-tot-nghiep-2023-mon-anh-401-3-result.jpg",
+   "https://cdn.tuyensinh247.com/picture/2023/0629/de-tot-nghiep-2023-mon-anh-401-4-result.jpg"
+  ]
+ },
+ {
+  "year": 2022,
+  "src": "https://thi.tuyensinh247.com/dap-an-de-thi-mon-anh-tot-nghiep-thpt-2022-ma-de-401-c28a71152.html",
+  "pages": [
+   "https://cdn.tuyensinh247.com/picture/2022/0708/de-thi-tot-nghiep-thpt-2022-mon-anh-ma-de-401-1-result_1.jpg",
+   "https://cdn.tuyensinh247.com/picture/2022/0708/de-thi-tot-nghiep-thpt-2022-mon-anh-ma-de-401-2-result_1.jpg",
+   "https://cdn.tuyensinh247.com/picture/2022/0708/de-thi-tot-nghiep-thpt-2022-mon-anh-ma-de-401-3-result_1.jpg",
+   "https://cdn.tuyensinh247.com/picture/2022/0708/de-thi-tot-nghiep-thpt-2022-mon-anh-ma-de-401-4-result_1.jpg"
+  ]
+ },
+ {
+  "year": 2021,
+  "src": "https://thi.tuyensinh247.com/dap-an-de-thi-tot-nghiep-thpt-mon-anh-2021-ma-de-401-c28a63918.html",
+  "pages": [
+   "https://images.tuyensinh247.com/picture/2021/0708/de-thi-tot-nghiep-mon-anh-401-2021-result.jpg",
+   "https://images.tuyensinh247.com/picture/2021/0709/de-thi-tot-nghiep-thpt-2021-mon-anh-ma-401-2-result.jpg",
+   "https://images.tuyensinh247.com/picture/2021/0709/de-thi-tot-nghiep-thpt-2021-mon-anh-ma-401-3-result.jpg",
+   "https://images.tuyensinh247.com/picture/2021/0709/de-thi-tot-nghiep-thpt-2021-mon-anh-ma-401-4-result.jpg"
+  ]
+ },
+ {
+  "year": 2020,
+  "src": "https://thi.tuyensinh247.com/dap-an-de-thi-tot-nghiep-thpt-nam-2020-mon-anh-ma-de-401-c28a52819.html",
+  "pages": [
+   "https://images.tuyensinh247.com/picture/2020/0810/de-thi-tot-nghiep-thpt-mon-anh-401.jpg",
+   "https://images.tuyensinh247.com/picture/2020/0810/de-thi-tot-nghiep-thpt-mon-anh-401jpg-2-result.jpg",
+   "https://images.tuyensinh247.com/picture/2020/0810/de-thi-tot-nghiep-thpt-mon-anh-401jpg-3-result.jpg",
+   "https://images.tuyensinh247.com/picture/2020/0810/de-thi-tot-nghiep-thpt-mon-anh-401jpg-4-result.jpg",
+   "https://images.tuyensinh247.com/picture/2020/0810/de-thi-tot-nghiep-thpt-mon-anh-401jpg-5.jpg"
+  ]
+ },
+ {
+  "year": 2019,
+  "src": "https://thi.tuyensinh247.com/dap-an-de-thi-thptqg-mon-anh-ma-de-401-nam-2019-c28a45946.html",
+  "pages": [
+   "https://images.tuyensinh247.com/picture/2019/0626/401-de-anh-trang-1-result.jpg",
+   "https://images.tuyensinh247.com/picture/2019/0626/401-de-anh-trang-2-result.jpg",
+   "https://images.tuyensinh247.com/picture/2019/0626/401-de-anh-trang-3-result.jpg",
+   "https://images.tuyensinh247.com/picture/2019/0626/401-de-anh-trang-4-result.jpg",
+   "https://images.tuyensinh247.com/picture/2019/0626/401-de-anh-trang-5-result.jpg"
+  ]
+ },
+ {
+  "year": 2018,
+  "src": "https://thi.tuyensinh247.com/dap-an-de-thi-thpt-quoc-gia-2018-mon-anh-ma-de-1-c28a39572.html",
+  "pages": [
+   "https://images.tuyensinh247.com/picture/2018/0626/1-result_5.jpg",
+   "https://images.tuyensinh247.com/picture/2018/0626/2-result_5.jpg",
+   "https://images.tuyensinh247.com/picture/2018/0626/3-result_4.jpg",
+   "https://images.tuyensinh247.com/picture/2018/0626/4-result_4.jpg",
+   "https://images.tuyensinh247.com/picture/2018/0626/5-result_1.jpg"
+  ]
+ },
+ {
+  "year": 2017,
+  "src": "https://thi.tuyensinh247.com/de-thi-thpt-quoc-gia-mon-anh-nam-2017-c28a35215.html",
+  "pages": []
+ }
+]
+const schoolKeys={
+ 2018:'DBDBBCCACCCBACC BDBDC ABBAA BADCC CBCAA CAAAD CCAAB BABBB'.replaceAll(' ',''),
+ 2023:'DACADDCCACDABCCDCDBADBADADBADCCCABBDCCBCCBDBBDDBCB',
+ 2026:'DDCDABCCCA'+'BDACABADCB'+'BBDCDCDDAA'+'BCAABABDCD'
+}
+function schoolPaper(id,vocab=false){
+ const paper=schoolPapers.find(p=>p.year===id)
+ const topic=vocab&&Number.isInteger(id)&&id>0&&id<=30&&flashTopics[644+id]
+ if(vocab?!topic:!paper)return examHome()
+ page=6
+ const path=(vocab?'/de-cum-tu/':'/thi-thpt/')+id
+ const title=vocab?topic.title:'Tiếng Anh THPT '+id+' · Mã '+(id>=2025?'1101':'401')
+ visit(path,title)
+ const storage='lingo:'+path
+ let state
+ try{state=JSON.parse(localStorage.getItem(storage))}catch{}
+ state??={answers:{}}
+ const n=vocab?10:id>=2025?40:50,minutes=vocab?5:n+10
+ const letters='ABCD'
+ const options=topic&&topic.words.map((w,i)=>{
+  const choices=[1,4,7].map(d=>topic.words[(i+d)%10].vi)
+  choices.splice((id*3+i*7+Math.floor(i/3))%4,0,w.vi)
+  return choices
+ })
+ const key=vocab?options.map((o,i)=>letters[o.indexOf(topic.words[i].vi)]).join(''):schoolKeys[id]||state.key||''
+ const save=()=>localStorage.setItem(storage,JSON.stringify(state))
+ const redraw=()=>schoolPaper(id,vocab)
+ const done=state.done,active=state.end&&!done
+ const score=Array.from(key).filter((a,i)=>state.answers[i]===a).length
+ const source=vocab?'':`<p><a target="_blank" rel="noopener" href="${paper.src}">Mở đề và đáp án tại Tuyển Sinh 247 ↗</a> · Cần Internet. Bản quét có thể có ghi chú hoặc đáp án.</p>
+ ${id===2026?'<a target="_blank" rel="noopener" href="https://baohaiphong.vn/de-va-goi-y-giai-de-thi-mon-tieng-anh-ky-thi-tot-nghiep-thpt-2026-545261.html">Đáp án gợi ý từ Báo Hải Phòng ↗</a>':''}
+ ${paper.pages.length?`<details><summary>Xem bản quét đề tại đây</summary>${paper.pages.map((url,i)=>`<a href="${url}" target="_blank" rel="noopener"><img loading="lazy" style="width:100%;display:block" src="${url}" alt="Trang ${i+1} · Nếu ảnh lỗi, mở đề tại nguồn phía trên"></a>`).join('')}</details>`:''}`
+ const rows=Array.from({length:n},(_,i)=>{
+  const a=state.answers[i],correct=key[i],w=topic&&topic.words[i]
+  return `<div class="sheetRow ${vocab?'long':''}"><b>${i+1}. ${w?escapeText(w.en):''}</b>
+  ${Array.from(letters,l=>`<button data-row="${i}" aria-pressed="${l===a}" value="${l}" ${done?'disabled':''} class="${done&&correct&&l===correct?'right':l===a?done&&correct?'wrong':'chosen':''}">${l}${w?'. '+escapeText(options[i][letters.indexOf(l)]):''}</button>`).join('')}
+  ${done&&correct?`<small>${a===correct?'✓ Đúng':(a?'✗ Sai':'Bỏ trống')+' · Đáp án '+correct} ${w?escapeText(w.example):''}</small>`:''}</div>`
+ }).join('')
+ render(link('← Phòng thi thử','examHome()')+heading(title)+
+ `<p>${n} câu · ${minutes} phút · ${key?'Chấm tự động':'Tự đối chiếu hoặc nhập đáp án sau khi nộp'}. Đồng hồ vẫn chạy khi rời trang.</p>
+ ${active?'<section class="timerbar"><b id="answered"></b><strong id="clock"></strong><button id="submitSheet">Nộp bài</button></section>':''}
+ ${done?`<h3>${key?score+'/'+n+' đúng · '+(10*score/n).toFixed(2)+'/10':'Đã nộp · '+Object.keys(state.answers).length+'/'+n+' câu đã chọn'}</h3>
+ ${key?'':`<label>Nhập ${n} chữ cái A–D theo đáp án của mã đề trên<input id="manualKey"></label><button id="markSheet">Chấm điểm</button>`}
+ <button id="resetSheet">Làm lại</button>`:''}
+ ${source}${state.end?'<section id="answerSheet">'+rows+'</section>':'<button class="primary" id="startSheet">Bắt đầu làm bài</button>'}`)
+ if(done){
+  el('resetSheet').onclick=()=>{if(confirm('Xóa lượt này và làm lại?')){localStorage.removeItem(storage);redraw()}}
+  if(!key)el('markSheet').onclick=()=>{
+   const k=el('manualKey').value.toUpperCase().replace(/\s/g,'')
+   if(k.length!==n||/[^ABCD]/.test(k))return alert('Cần đúng '+n+' đáp án A–D.')
+   state.key=k;save();redraw()
+  }
+ }else if(!active){
+  el('startSheet').onclick=()=>{state.end=Date.now()+minutes*60000;save();redraw()}
+ }else{
+  const finish=()=>{state.done=true;save();redraw()}
+  const tickSheet=()=>{
+   if(Date.now()>=state.end){finish();return false}
+   el('clock').textContent=formatTime(Math.ceil((state.end-Date.now())/1000))
+   el('answered').textContent=Object.keys(state.answers).length+'/'+n+' câu'
+   return true
+  }
+  el('submitSheet').onclick=()=>{if(confirm('Nộp bài ngay?'))finish()}
+  el('answerSheet').onclick=e=>{
+   const b=e.target.closest('button')
+   if(!b||!tickSheet())return
+   state.answers[b.dataset.row]=b.value
+   for(const opt of b.parentElement.querySelectorAll('button')){
+    opt.classList.toggle('chosen',opt===b)
+    opt.setAttribute('aria-pressed',opt===b)
+   }
+   save();tickSheet()
+  }
+  timer=setInterval(tickSheet,500);tickSheet()
+ }
 }
