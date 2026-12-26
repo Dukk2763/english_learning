@@ -336,7 +336,7 @@ studyHub.mixForms=function(){
 Object.assign(studyHub,{
  particles:{of:'quan hệ, thành phần hoặc sở hữu',to:'đích đến, đối tượng hoặc dấu hiệu của động từ nguyên mẫu',on:'trên bề mặt, chủ đề hoặc ngày',at:'mốc giờ, điểm cụ thể',in:'bên trong, khoảng thời gian hoặc lĩnh vực',for:'mục đích, người hưởng lợi hoặc khoảng thời gian',from:'nguồn gốc hoặc điểm xuất phát',by:'tác nhân, phương tiện hoặc hạn chót',about:'chủ đề hoặc số gần đúng',with:'đi cùng hoặc công cụ',against:'đối lập hoặc tiếp xúc',over:'bên trên hoặc trong suốt',into:'hướng vào hoặc biến đổi',through:'xuyên qua hoặc nhờ vào',as:'vai trò hoặc tư cách',up:'hướng lên hoặc hoàn tất',out:'ra ngoài hoặc kết quả',before:'trước',after:'sau',during:'trong suốt giai đoạn',under:'bên dưới hoặc chịu sự chi phối',without:'thiếu, không có',between:'giữa các đối tượng'},
  distractors(a,s,vi,choices,prep){
-  if(prep)return desk.shuffle(Object.keys(this.particles).filter(x=>x!==a)).slice(0,3)
+  if(prep)return upgrade.stable(Object.keys(this.particles).filter(x=>x!==a),s).slice(0,3)
   if(!this.byLength){
    this.byLength=new Map()
    for(const [word,meaning] of desk.bank){
@@ -354,8 +354,8 @@ Object.assign(studyHub,{
    const all=this.byLength.get(n)
    this.pools??={}
    const samples=this.pools[n]??=[...all]
-   const pos=Math.floor(Math.random()*samples.length)
-   const entries=desk.shuffle(samples.length<=40?samples:samples.slice(pos,pos+40).concat(samples.slice(0,Math.max(0,pos+40-samples.length)))).sort(([x],[y])=>Number(group(y)===category)-Number(group(x)===category))
+   const pos=upgrade.seed(s)%samples.length
+   const entries=(samples.length<=40?samples.slice():samples.slice(pos,pos+40).concat(samples.slice(0,Math.max(0,pos+40-samples.length)))).sort(([x],[y])=>Number(group(y)===category)-Number(group(x)===category))
    for(const [word,meaning] of entries){
     if((wordData.lex[word]||[]).some(r=>r.slice(2).flat().includes(a))||s.toLowerCase().includes(word)||word.includes(a)||avoid.has(word)||norm(vi).includes(norm(meaning))||norm(meaning).includes(norm(vi)))continue
     res.push(word)
@@ -449,7 +449,55 @@ In sparing us the distraction, the editor has quietly disposed of a piece of evi
 C2|The art of conceding|Đàm phán|How does the writer interpret the apparent concession?|It narrowed the scope for future objections.|It signalled the abandonment of the project.|It transferred responsibility to the critics.|Nhượng bộ về thời điểm khiến cuộc tranh luận mặc nhiên chấp nhận việc triển khai.
 The chair's readiness to postpone the vote was widely taken as a sign that the proposal had run out of steam.|Việc chủ tọa sẵn lòng hoãn bỏ phiếu được nhiều người xem là dấu hiệu cho thấy đề xuất đã mất đà.
 By inviting her critics to nominate a more convenient date, she had, however, induced them to discuss when the scheme should proceed.|Tuy nhiên, bằng cách mời những người phản đối chọn ngày thuận tiện hơn, bà đã khiến họ bàn về thời điểm triển khai kế hoạch.
-The question of whether it should proceed at all had slipped, almost imperceptibly, from the agenda.|Câu hỏi liệu có nên triển khai hay không đã gần như âm thầm biến mất khỏi chương trình nghị sự.`.split('\n').reduce((a,line,i)=>{
+The question of whether it should proceed at all had slipped, almost imperceptibly, from the agenda.|Câu hỏi liệu có nên triển khai hay không đã gần như âm thầm biến mất khỏi chương trình nghị sự.
+A1|A wet morning|Gia đình|Where are the boots now?|By the back door|In the car|Under the bed|Câu cuối nêu vị trí hiện tại. Under the bed là chỗ Ben tìm ban đầu.
+Ben looks under his bed for his red boots.|Ben tìm đôi ủng đỏ dưới gầm giường.
+He asks his dad, “Are they in the car?”|Cậu hỏi bố xem đôi ủng có ở trong xe không.
+“No, I put them by the back door. They are still wet.”|“Không, bố để chúng cạnh cửa sau. Chúng vẫn còn ướt.”
+A1|Two tickets|Đi lại|How many tickets does the woman buy?|One|Two|Three|Trẻ dưới sáu tuổi không cần vé. Người mẹ chỉ mua vé cho mình.
+“One ticket for me and one for my son, please.”|“Cho tôi một vé và con trai tôi một vé.”
+The driver smiles. “Kids under six ride for free.”|Tài xế mỉm cười. “Trẻ dưới sáu tuổi được đi miễn phí.”
+“He’s five. Just one ticket, then!”|“Cháu năm tuổi. Vậy cho tôi một vé thôi!”
+A2|The quiet table|Quán ăn|Why do the friends move?|They want to hear each other.|The window is broken.|They need more chairs.|Can hardly hear là gần như không nghe thấy. Máy pha cà phê khiến việc trò chuyện khó khăn.
+We usually sit near the window at the café.|Chúng tôi thường ngồi gần cửa sổ ở quán cà phê.
+Today the new coffee machine is so loud that I can hardly hear Jo.|Hôm nay máy pha cà phê mới ồn đến mức tôi hầu như không nghe được Jo nói.
+We take our drinks outside and finish our chat in the sun.|Chúng tôi mang đồ uống ra ngoài và trò chuyện nốt dưới nắng.
+A2|A note on the fridge|Sinh hoạt|What should Sam do first when he gets home?|Feed the cat|Buy milk|Call his sister|As soon as yêu cầu cho mèo ăn ngay khi về. Việc gọi điện có thể để sau bữa tối.
+Sam, I bought milk on my way to work, so you can skip the shop.|Sam à, chị đã mua sữa trên đường đi làm nên em khỏi ghé cửa hàng.
+Please feed the cat as soon as you get home.|Nhớ cho mèo ăn ngay khi em về đến nhà nhé.
+Call me after dinner and tell me about your first day at school.|Ăn tối xong thì gọi kể chị nghe về ngày đầu đi học nhé.
+B1|The wrong platform|Giao thông|Why does Mia stay on platform four?|Her train now leaves from there.|She has missed her train.|She is waiting for a friend.|Instead of six cho biết sân ga đã đổi. Mia tình cờ đứng đúng nơi sau thay đổi.
+Mia was halfway across the station when she noticed she was on platform four, not six.|Lúc đi được nửa đường qua nhà ga, Mia nhận ra mình đang ở sân ga số bốn chứ không phải số sáu.
+Just as she turned back, an announcement came over the speakers.|Ngay lúc cô quay lại, loa phát thông báo.
+Her train would leave from platform four instead of six, so she stayed where she was.|Tàu của cô sẽ xuất phát từ sân ga số bốn thay vì số sáu, nên cô đứng yên tại chỗ.
+B1|A second life for a bike|Cộng đồng|What did the volunteers give Arun?|Help fixing his bike|Money for a new bike|A free delivery service|Showed me how cho thấy họ hướng dẫn Arun tự sửa xe.
+Arun had planned to throw his old bicycle away because the brakes no longer worked.|Arun định bỏ chiếc xe đạp cũ vì phanh đã hỏng.
+At a repair café, two volunteers showed him how to replace a worn cable.|Ở một điểm sửa đồ cộng đồng, hai tình nguyện viên chỉ anh cách thay dây phanh đã mòn.
+He rode home that afternoon with enough money left for a new helmet.|Chiều hôm ấy anh đạp xe về, vẫn còn đủ tiền mua mũ bảo hiểm mới.
+B2|The four-day trial|Công việc|What weakens the claim that productivity rose?|Extra work went unrecorded.|Fewer orders arrived.|Staff took longer breaks.|Sản lượng không đổi nhưng số giờ làm chưa được ghi đầy đủ. Không thể kết luận năng suất mỗi giờ tăng.
+A design studio reported that it completed the same number of orders after switching to a four-day week.|Một xưởng thiết kế cho biết họ hoàn thành số đơn hàng như cũ sau khi chuyển sang tuần làm việc bốn ngày.
+The figures impressed potential recruits, yet several designers admitted checking proofs on Fridays.|Số liệu gây ấn tượng với ứng viên, nhưng vài nhà thiết kế thừa nhận vẫn kiểm tra bản in thử vào thứ Sáu.
+Those hours never appeared on the studio’s timesheets.|Số giờ ấy chưa từng xuất hiện trên bảng chấm công của xưởng.
+B2|The missing bus stop|Đô thị|Why did the council revise its plan?|The proposed route was hard to walk.|The buses were too large.|The hospital was moving.|Bản đồ chỉ thể hiện khoảng cách. Việc đi bộ thực tế cho thấy tuyến đường có cầu thang gây trở ngại.
+On the map, the proposed bus stop was barely a hundred metres from the hospital entrance.|Trên bản đồ, điểm dừng xe buýt dự kiến chỉ cách lối vào bệnh viện khoảng một trăm mét.
+Only when councillors walked the route did they notice the steep flight of steps between the two.|Mãi khi đi bộ thử, các thành viên hội đồng mới nhận thấy dãy bậc thang dốc ở giữa.
+They moved the stop to a level stretch of pavement beside the outpatient clinic.|Họ chuyển điểm dừng đến đoạn vỉa hè bằng phẳng bên cạnh phòng khám ngoại trú.
+C1|Whose silence counts?|Nghiên cứu|What assumption does the author question?|Silence implies approval.|Residents dislike surveys.|Meetings should be shorter.|Lời mời bằng một ngôn ngữ và khung giờ bất tiện khiến im lặng chưa chắc là đồng ý.
+The report took the absence of objections as evidence of broad consent.|Báo cáo coi việc không có phản đối là bằng chứng cho thấy đa số đồng thuận.
+Invitations, however, had gone out in one language only, and hearings coincided with the evening shift.|Tuy nhiên, thư mời chỉ được gửi bằng một ngôn ngữ, còn các phiên lấy ý kiến trùng với ca làm tối.
+What the committee had measured may have been access to the process rather than enthusiasm for the proposal.|Điều ủy ban đo được có lẽ là khả năng tham gia quy trình hơn là mức độ ủng hộ đề xuất.
+C1|An accidental archive|Lịch sử|What made the envelopes valuable?|They preserved traces of a network.|They contained signed letters.|They were made of rare paper.|Dấu bưu điện và địa chỉ chuyển tiếp cho thấy mối liên hệ giữa các nhà in dù thư đã mất.
+The letters themselves had long since vanished, leaving the archivist with a drawer of empty envelopes.|Những lá thư đã thất lạc từ lâu, chỉ để lại cho người lưu trữ một ngăn kéo đầy phong bì rỗng.
+Yet the postmarks and forwarding addresses allowed her to reconstruct exchanges among provincial printers.|Thế nhưng dấu bưu điện và địa chỉ chuyển tiếp giúp bà lần lại mối trao đổi giữa các nhà in địa phương.
+What a previous curator had dismissed as packaging became the backbone of her exhibition.|Thứ người phụ trách trước từng xem là vỏ bọc vô giá trị lại trở thành nội dung cốt lõi của triển lãm.
+C2|The price of precision|Khoa học|What is the author’s main reservation?|The apparent precision obscures uncertainty.|The model lacks numerical output.|The estimate was rounded too heavily.|Hai chữ số thập phân tạo cảm giác chính xác dù thay đổi một giả định hợp lý cũng làm kết quả biến động lớn.
+The projection was presented to two decimal places, a flourish that lent it an air of inevitability.|Con số dự báo được trình bày đến hai chữ số thập phân, một cách phô diễn khiến nó có vẻ chắc chắn sẽ thành hiện thực.
+Substituting one equally defensible assumption for another, however, shifted the estimate by a third.|Tuy nhiên, thay một giả định bằng một giả định khác có cơ sở tương đương lại khiến ước tính thay đổi tới một phần ba.
+The arithmetic was impeccable. The confidence it inspired was harder to justify.|Phép tính hoàn toàn chuẩn xác. Niềm tin mà nó tạo ra thì khó biện minh hơn.
+C2|A carefully staged retreat|Chính sách|What happened to the disputed policy?|It survived under a different description.|It was abolished immediately.|Its funding was withdrawn.|Giữ nguyên ngân sách và người thực hiện cho thấy chính sách vẫn tiếp diễn dù tên gọi thay đổi.
+The minister’s apparent concession drew applause even from critics who had spent months demanding a reversal.|Lời nhượng bộ bề ngoài của bộ trưởng nhận được tràng pháo tay ngay cả từ những người đã suốt nhiều tháng đòi đảo ngược quyết định.
+Buried in the annex was a provision retaining both the original budget and the officials charged with implementation.|Ẩn trong phụ lục là điều khoản giữ nguyên cả ngân sách ban đầu lẫn những người phụ trách thực hiện.
+The initiative, it transpired, had been relieved chiefly of its unpopular name.|Hóa ra điều chủ yếu mà sáng kiến này trút bỏ được là cái tên không được lòng dân.`.split('\n').reduce((a,line,i)=>{
  const parts=line.split('|')
  if(i%4===0)a.push({meta:parts,lines:[]})
  else a.at(-1).lines.push(parts)
@@ -469,7 +517,7 @@ Object.assign(studyHub,{
  },
  checkReading(i){
   const {meta:[lev,title,field,p,a,b,c,e],lines}=this.readings[i]
-  desk.quiz([{p,a,o:desk.shuffle([a,b,c]),e,body:lines.map(l=>l[0]).join('\n'),course:i<6?0:2,skill:'Đọc hiểu'}],0,title)
+  desk.quiz([{p,a,o:desk.shuffle([a,b,c]),e,body:lines.map(l=>l[0]).join('\n'),course:/^(A1|A2|B1)$/.test(lev)?0:2,skill:'Đọc hiểu'}],0,title)
  },
  build(i,j=0){
   const [en,vi]=this.readings[i].lines[j]
