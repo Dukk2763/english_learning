@@ -206,7 +206,7 @@ const desk={
   this.items=[]
   const remaining=Math.round((Date.parse(d.date)-Date.parse(dayKey()))/86400000)
   render('<h2>Không gian cá nhân</h2>'+this.hub()+
-   '<section class="panel"><h3>Mục tiêu '+(remaining>=0?'· Còn '+remaining+' ngày':'')+'</h3><label>Ngày thi <input type="date" value="'+safe(d.date||'')+'" onchange="desk.data.date=this.value;desk.save();desk.home()"></label><div class="testgrid">'+[7,30,365].map(n=>{
+   '<section class="panel deskGoal"><h3>Mục tiêu '+(remaining>=0?'· Còn '+remaining+' ngày':'')+'</h3><label>Ngày thi <input type="date" value="'+safe(d.date||'')+'" onchange="desk.data.date=this.value;desk.save();desk.home()"></label><div class="testgrid">'+[7,30,365].map(n=>{
     const a=days.filter(([day])=>day>=dayKey(1-n)&&day<=dayKey())
     return '<p><b>'+n+' ngày qua</b><br>'+a.length+' ngày học · '+a.reduce((s,x)=>s+Number(x[1]),0)+' lượt</p>'
    }).join('')+'</div><p>'+due.length+' thẻ đến hạn · '+due.filter(w=>learning.cards[w.key].day<dayKey(-3)).length+' thẻ trễ hơn 3 ngày</p>'+link('Ôn thẻ đến hạn','desk.play(0,true)')+'</section>'+
@@ -419,7 +419,7 @@ Object.assign(desk,{
   el('dropPack').onclick=async()=>{
    if(!confirm('Xóa các tệp phương tiện đã tải?'))return
    await caches.delete(name)
-   for(const n of names.filter(x=>x==='lingo-shell-v47'+name.slice('lingo-study-v3'.length)))await (await caches.open(n)).delete(name.slice('lingo-study-v3'.length)+'/pack-ready')
+   for(const n of names.filter(x=>x==='lingo-shell-v48'+name.slice('lingo-study-v3'.length)))await (await caches.open(n)).delete(name.slice('lingo-study-v3'.length)+'/pack-ready')
    this.storage()
   }
  }
@@ -542,13 +542,29 @@ Object.assign(desk,{
 })
 
 Object.assign(desk,{
+ shadowLesson(){lab("shadow",0)},
  hub(){
   const groups=[
-   ['Học nền tảng',[['Kiểm tra Pre-A1 đến C2','stages()'],['78 bài theo ảnh','foundation()'],['Ngữ pháp dễ nhầm','grammar()'],['Ngày giờ, giá tiền, địa chỉ','numbers()'],['500 cặp âm','soundMenu()'],['Nối âm và trọng âm','stress()']]],
-   ['Từ và cụm từ',[['Cụm động từ và thành ngữ','wordGroups()'],['400 mẫu kết hợp','framesPage()'],['Kho từ mở rộng','extra()'],['Cụm từ và giới từ','workBank(true)'],['Họ từ, đồng nghĩa và trái nghĩa','relations()'],['Tra cụm từ','catalogue()'],['Họ từ mở rộng','wordGroups(2)'],['Ghép cụm từ','halves()'],['Sửa lỗi và viết lại câu','transform()'],['500 cặp dễ nhầm','confuse()'],['Ghép từ với nghĩa','match()'],['Trò chơi từ vựng','play()']]],
-   ['Luyện kỹ năng',[['Đọc song ngữ','reader(0)'],['Hội thoại theo vai','conversation()'],['Thư viện đọc','readShelf()'],['Luyện thi nhanh','drills()']]]
+   ['Học nền tảng','M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1zM12 6v14',[
+    ['Kiểm tra Pre-A1 đến C2','stages()'],['78 bài theo ảnh','foundation()'],['Ngữ pháp dễ nhầm','grammar()'],['Ngày giờ, giá tiền, địa chỉ','numbers()']]],
+   ['Từ và cụm từ','M4 19V5a2 2 0 0 1 2-2h13v14H6a2 2 0 0 0 0 4h13M9 13l3-7 3 7M10 11h4',[
+    ['Kho từ mở rộng','extra()'],['Cụm động từ và thành ngữ','wordGroups()'],['Tra cụm từ','catalogue()'],['Họ từ mở rộng','wordGroups(2)']]],
+   ['Nghe và nói','M3 13v-1a9 9 0 0 1 18 0v1M3 13h4v7H5a2 2 0 0 1-2-2zM21 13h-4v7h2a2 2 0 0 0 2-2z',[
+    ['500 cặp âm','soundMenu()'],['Nối âm và trọng âm','stress()'],['Hội thoại theo vai','conversation()'],['Luyện nói theo mẫu','shadowLesson()']]],
+   ['Cấu trúc và cách dùng','M3 7l9-4 9 4-9 4zM3 12l9 4 9-4M3 17l9 4 9-4',[
+    ['400 mẫu kết hợp','framesPage()'],['Cụm từ và giới từ','workBank(true)'],['Họ từ, đồng nghĩa và trái nghĩa','relations()'],['500 cặp dễ nhầm','confuse()']]],
+   ['Đọc, viết và luyện thi','M14 5l5 5M4 20l5-1L21 7l-5-5L4 14zM13 20h8',[
+    ['Đọc song ngữ','reader(0)'],['Thư viện đọc','readShelf()'],['Sửa lỗi và viết lại câu','transform()'],['Luyện thi nhanh','drills()']]],
+   ['Trò chơi ôn tập','M8 6h8q4 0 5 6l1 6q-1 4-5 0l-2-2H9l-2 2q-4 4-5 0l1-6q1-6 5-6zM6 11h4M8 9v4M15 12h.1M18 10h.1',[
+    ['Ghép cụm từ','halves()'],['Ghép từ với nghĩa','match()'],['Trò chơi từ vựng','play()'],['Thử thách 60 giây','play(2)']]]
   ]
-  return '<div class="filters"><button onclick="desk.search()">Tìm học liệu</button><button onclick="desk.gaps(true,Object.values(desk.data.words||{}))">Ôn bộ từ cá nhân</button><button onclick="desk.retry()">Ôn lỗi luyện nhanh</button></div><div class="deskGroups">'+groups.map(([title,items])=>'<section><h3>'+title+'</h3>'+items.map(([name,run])=>'<button class="item" onclick="desk.'+run+'">'+name+arrow+'</button>').join('')+'</section>').join('')+'</div>'
+  const icon=path=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>'
+  const mobile=matchMedia('(max-width: 620px)').matches
+  const actions='<div class="deskShortcuts"><button onclick="desk.search()">'+icon('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6')+'Tìm học liệu</button><button onclick="desk.gaps(true,Object.values(desk.data.words||{}))">'+icon('M6 3h12v18l-6-4-6 4z')+'Ôn bộ từ cá nhân</button><button onclick="desk.retry()">'+icon('M4 11a8 8 0 1 1 2 7M4 5v6h6')+'Ôn lỗi luyện nhanh</button></div>'
+  return actions+'<div class="deskGroups">'+groups.map(([title,path,items],i)=>
+   '<details class="deskGroup"'+(!mobile||i===0?' open':'')+'><summary><span>'+icon(path)+'</span>'+title+icon('M6 9l6 6 6-6')+'</summary>'+
+   items.map(([name,run])=>'<button onclick="desk.'+run+'"><span>'+name+'</span>'+icon('M9 6l6 6-6 6')+'</button>').join('')+'</details>'
+  ).join('')+'</div>'
  },
  relations(k){
   if(!k)return this.modal('Quan hệ giữa các từ','<p>Đọc định nghĩa trước khi chọn. Cùng một từ có thể mang nhiều nghĩa khác nhau.</p><div class="filters"><button onclick="desk.relations(2)">Đồng nghĩa</button><button onclick="desk.relations(3)">Trái nghĩa</button><button onclick="desk.relations(4)">Họ từ</button></div>')
