@@ -487,9 +487,7 @@ function nextUsage(){
  if(r.pos>=r.queue.length&&r.g>=100){
   const group=quizGroup(r.g)
   if(group.field&&fieldQuizzes.has(r.g+1))root.innerHTML+=btn('Tiếp · '+safe(fieldQuizzes.get(r.g+1).name),'usageQuiz('+(r.g+1)+')')
-  const list=group.field?[]:skillLibraryRows(group.course,group.listen?0:1)
-  const index=list.findIndex(t=>t.id===r.g)
-  if(index>=0&&list[index+1])root.innerHTML+=btn('Bài tiếp theo','usageQuiz('+list[index+1].id+')')
+  if(!group.field)root.insertAdjacentHTML('beforeend',skillSteps(group.course,group.listen?0:1,r.g))
   if(!group.listen)readingRecap(root,group.text,r.queue.map(k=>group.cards[k]),el('passageText')?.querySelector('article'))
  }
  const target=r.g>=100&&r.pos<r.queue.length?el('passageText'):root
@@ -914,6 +912,15 @@ function skillLibraryRows(c,k){
  const legacy=k?[]:shortTexts.flatMap((t,i)=>t.course===c?[{...t,id:100+i*2}]:[])
  return legacy.concat((k?readingSet:listeningSet).flatMap((t,i)=>t.course===c?[{...t,id:(k?2000:1000)+i}]:[]))
 }
+function skillSteps(c,k,id){
+ const list=skillLibraryRows(c,k),i=list.findIndex(t=>t.id===id)
+ if(i<0)return ''
+ const label=k===2?'Đề':'Bài',open=k===2?'writeTask':'usageQuiz'
+ const step=(t,text)=>t?'<button onclick="'+open+'('+t.id+')" title="'+safe(t.name)+'">'+text+'</button>':''
+ return '<div class="stepLinks" role="group" aria-label="Chuyển bài">'+step(list[i-1],'← '+label+' trước')+
+  '<button onclick="backToSet('+c+','+k+','+id+')">Danh sách · '+(i+1)+'/'+list.length+'</button>'+
+  step(list[i+1],label+' tiếp theo →')+'</div>'
+}
 function backToSet(c,k,id){
  const index=skillLibraryRows(c,k).findIndex(t=>t.id===id)
  skillsHome(c,k,Math.max(0,Math.floor(index/10)))
@@ -932,7 +939,7 @@ function skillsHome(c=0,k=0,pg=0){
   return `<button class="item" onclick="${k===2?'writeTask':'usageQuiz'}(${t.id})"><span>${pg*10+j+1}. ${safe(t.name)}<small>${type}${status}</small></span>${arrow}</button>`
  }).join('')
  const jump=Array.from({length:10},(_,i)=>`<option value="${i}" ${i===pg?'selected':''}>Bài ${10*i+1}–${10*i+10}</option>`).join('')
- const nav=`<div class="filters"><button ${pg?'':'disabled'} onclick="skillsHome(${c},${k},${pg-1})">←</button><select aria-label="Nhóm bài" onchange="skillsHome(${c},${k},+this.value)">${jump}</select><button ${pg===9?'disabled':''} onclick="skillsHome(${c},${k},${pg+1})">→</button></div>`
+ const nav=`<div class="filters"><button aria-label="Nhóm bài trước" ${pg?'':'disabled'} onclick="skillsHome(${c},${k},${pg-1})">←</button><select aria-label="Nhóm bài" onchange="skillsHome(${c},${k},+this.value)">${jump}</select><button aria-label="Nhóm bài tiếp theo" ${pg===9?'disabled':''} onclick="skillsHome(${c},${k},${pg+1})">→</button></div>`
  panelPage('/ky-nang/'+c+(k||pg?'-'+k+'-'+pg:''),'Nghe, đọc và viết','<div class="filters">'+filters+'</div><div class="filters">'+tabs+'</div><small>'+['Bài nghe ngắn dùng giọng đọc của thiết bị.','Đọc kỹ yêu cầu và đối chiếu chi tiết trước khi trả lời.','Viết trước khi mở bài mẫu. Bản nháp lưu trên thiết bị.'][k]+' Bài luyện riêng theo kỹ năng, không phải đề thi chính thức.</small>'+nav+list+nav)
 }
 function passageIntro(g,t){
@@ -966,8 +973,6 @@ function writeTask(i){
  const t=writingPrompts[i]
  if(!t)return skillsHome()
  const draft=learning.drafts?.[i]||''
- const list=skillLibraryRows(t.course,2)
- const next=list[list.findIndex(x=>x.id===i)+1]
  const guide=t.table?'Viết mở bài, tổng quan rồi nhóm các số liệu nổi bật. So sánh tỷ lệ bằng điểm phần trăm.':t.photo!=null?'Một câu hoàn chỉnh là đủ. Có thể biến đổi dạng từ cho đúng ngữ pháp.':t.goal>=250?'Nêu quan điểm hoặc trả lời câu hỏi ở mở bài. Mỗi đoạn thân bài phát triển một ý bằng lý do và ví dụ. Kết bài tổng hợp lập luận.':t.course===1?'Chào người nhận, nêu mục đích, trả lời từng yêu cầu rồi kết thư lịch sự.':'Bắt đầu bằng câu chủ đề. Thêm chi tiết cụ thể và kết bằng cảm nhận của bạn.'
  panelPage('/viet-bai/'+i,t.name,link('← Danh sách đề','backToSet('+t.course+',2,'+i+')')+`
  <section class="panel"><small>${names[t.course]} · ${t.kind||'Writing'} · ${t.photo!=null?'1 câu':'Mục tiêu '+t.goal+' từ'}</small><h3 style="white-space:pre-line">${safe(t.task)}</h3>${taskVisual(t)}
@@ -975,7 +980,7 @@ function writeTask(i){
  <textarea id="essayText" lang="en" rows="12" aria-label="Bài viết tiếng Anh" placeholder="Write your answer here…" oninput="saveEssay(${i},this.value)">${safe(draft)}</textarea>
  <small id="draftState">${wordCount(draft)}${t.photo==null?' / '+t.goal:''} từ · Tự lưu trên thiết bị</small>
  <details id="modelAnswer"><summary>Bài mẫu · ${wordCount(t.sample)} từ</summary><p lang="en" style="white-space:pre-line">${safe(t.sample)}</p><div class="filters"><button onclick="loopSpeak(writingPrompts[${i}].sample)">▷ Nghe mẫu</button><button onclick="stopPlayback()">Dừng</button></div><p>${safe(t.hint)}</p></details>
- <details><summary>Tự kiểm tra bài viết</summary>${['Đã trả lời đủ các ý của đề','Mỗi ý có ví dụ hoặc chi tiết cụ thể','Đã kiểm tra thì và sự hòa hợp chủ ngữ, động từ','Đã rà chính tả, viết hoa và dấu câu'].map(v=>'<label class="choice"><input type="checkbox"> '+v+'</label>').join('')}</details></section>${next?btn('Đề tiếp theo','writeTask('+next.id+')'):''}`)
+ <details><summary>Tự kiểm tra bài viết</summary>${['Đã trả lời đủ các ý của đề','Mỗi ý có ví dụ hoặc chi tiết cụ thể','Đã kiểm tra thì và sự hòa hợp chủ ngữ, động từ','Đã rà chính tả, viết hoa và dấu câu'].map(v=>'<label class="choice"><input type="checkbox"> '+v+'</label>').join('')}</details></section>${skillSteps(t.course,2,i)}`)
 }
 function saveEssay(i,value){
  const count=wordCount(value)+(writingPrompts[i].photo==null?' / '+writingPrompts[i].goal:'')+' từ · '

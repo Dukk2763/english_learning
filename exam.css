@@ -635,3 +635,49 @@ body.warmStudy main .panel{background-image:linear-gradient(#ebaa3710,#ebaa3710)
  body.oneHand:has(.examTools){padding-bottom:155px}
  body.oneHand:has(input:focus,textarea:focus) .examTools{display:none}
 }
+
+/* Navigation within a lesson, independent of the global dock. */
+.stepLinks:not([hidden]){
+ display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;
+ border-top:1px solid var(--rule,#81999155);margin:18px 0 12px;padding-top:14px
+}
+.stepLinks>button{
+ display:flex;align-items:center;justify-content:center;min-width:0;max-width:100%;
+ min-height:46px;padding:10px 16px;border:1px solid var(--rule,#81999155);
+ border-radius:10px;color:inherit;font:inherit;font-weight:600;line-height:1.35;
+ white-space:normal;overflow-wrap:anywhere;text-align:center;flex:1 1 130px
+}
+.stepLinks>button:hover,.stepLinks>button:focus-visible{background:#369f861c}
+.stepLinks>button:last-child:not(:only-child){background:#14634f;color:#fff;border-color:transparent}
+.stepLinks>button:last-child:hover{background:#0c503f}
+.studyDrawer{max-height:min(92dvh,calc(100dvh - 2 * env(safe-area-inset-bottom)));scroll-padding-top:76px}
+.studyDrawer .drawerTitle{position:sticky;top:-20px;background:var(--paper,#fff);padding:10px 0;z-index:3;border-bottom:1px solid var(--rule,#81999155)}
+.studyDrawer .drawerTitle h3{margin:0;min-width:0;line-height:1.3}
+.studyDrawer .drawerTitle button{flex:0 0 44px;display:grid;place-items:center;min-height:44px;border-radius:50%;background:#7f9f961c}
+.studyDrawer :is(button,select),main .filters button{min-height:44px;white-space:normal;overflow-wrap:anywhere}
+.studyDrawer :is(button,select,audio),main :is(audio,video,canvas,select){max-width:100%}
+main :is(.filters,.row,.picGrid,.picOptions,.deskGroups)>*{min-width:0}
+#labResult mark{background:#ffde88;color:#352704;padding:0 3px;border-radius:3px}
+#labResult{overflow-wrap:anywhere}
+#essayText{width:100%;min-height:180px;max-height:65dvh;resize:vertical;line-height:1.65}
+@media(max-width:740px){
+ .studyDrawer .drawerTitle{top:-14px}
+ main :is(input,textarea,select),.studyDrawer :is(input,textarea,select){font-size:max(16px,1em)}
+ .stepLinks>button{flex-basis:calc(50% - 5px);padding:10px 8px}
+ .stepLinks>button:last-child:nth-child(3){flex-basis:100%}
+ .picOptions{gap:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .picturePage .picOptions .item{margin:0;overflow-wrap:anywhere}
+ .picturePage .picOptions .item span{min-width:0}
+ .picturePage .picOptions img{max-width:100%}
+ .picturePage .picClue{padding:clamp(10px,3vw,18px)}
+ main .flip+.filters button,.picturePage>.filters button{flex:1 1 124px;justify-content:center}
+}
+@media(max-height:480px){
+ .studyDrawer .drawerTitle{position:static}
+ .studyDrawer{scroll-padding-top:10px;max-height:96dvh}
+ body.oneHand .studyToday #learnTools{position:static}
+}
+@media(min-width:1100px){
+ main:has(#essayText)>.panel{max-width:900px;margin-inline:auto}
+ main:has(#essayText)>.stepLinks{max-width:900px;margin-inline:auto}
+}

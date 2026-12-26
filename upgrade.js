@@ -77,7 +77,7 @@ const upgrade={
    .map(([k,c])=>[k,c,this.fs.retrievability(c.fs,new Date(),false)]).sort((a,b)=>a[2]-b[2])
   this.due=all.filter(x=>x[1].day<=dayKey()).map(x=>deck[x[0]])
   desk.modal('Lịch ôn FSRS','<p>'+this.due.length+' thẻ đến hạn · '+all.length+' thẻ đã đánh giá theo FSRS. Tỉ lệ dưới đây là xác suất nhớ ước tính.</p>'+
-   (this.due.length?'<button class="primary" onclick="desk.dialog.close();cardQueue=upgrade.due.slice(0,20);cardCount=cardQueue.length;flash()">Ôn thẻ dễ quên trước</button>':'')+
+   (this.due.length?'<button class="primary" onclick="desk.dialog.close();flash.topic=null;cardQueue=upgrade.due.slice(0,20);cardCount=cardQueue.length;flash()">Ôn thẻ dễ quên trước</button>':'')+
    '<div class="filters"><button onclick="upgrade.confused()">Thẻ dễ nhầm</button><button onclick="upgrade.tsv()">Xuất TSV cho Anki</button></div><label>Nhập hai cột Anh và Việt vào sổ tay<input type="file" accept=".txt,.tsv" onchange="upgrade.import(this.files[0])"></label>'+
    all.slice(0,60).map(([k,c,r])=>'<p>'+safe(deck[k].en)+' · '+Math.round(r*100)+'% · '+safe(c.day)+'</p>').join(''))
  },
@@ -295,8 +295,21 @@ const upgrade={
   const resetSubs=this.subtitles(a)
   let start=0,end=0,local
   if(answer){
-   el('labCheck').onclick=()=>this.labFeedback(c.text,answer,vi)
-   el('labBlank').oninput=()=>el('labResult').replaceChildren()
+   const result=el('labResult')
+   result.insertAdjacentHTML('afterend','<div class="stepLinks" id="labSteps" hidden><button id="labAgain">Nghe lại</button><button id="labRetry">Điền lại</button><button onclick="upgrade.move(1)">Câu tiếp →</button></div>')
+   const reset=()=>{result.replaceChildren();el('labSteps').hidden=true}
+   el('labAgain').onclick=()=>{
+    start=end=0
+    el('setA').textContent='Đặt A'
+    a.currentTime=0
+    a.play().catch(()=>el('labAgain').textContent='Thử nghe lại')
+   }
+   el('labRetry').onclick=()=>{reset();el('labBlank').value='';el('labBlank').focus()}
+   el('labCheck').onclick=()=>{
+    this.labFeedback(c.text,answer,vi)
+    el('labSteps').hidden=!el('labBlank').value.trim()
+   }
+   el('labBlank').oninput=reset
    el('labBlank').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();el('labCheck').click()}}
   }
   el('setA').onclick=()=>{start=a.currentTime;end=0;el('setA').textContent='A · '+start.toFixed(1)}
@@ -740,7 +753,7 @@ Object.assign(upgrade,{
    .sort((a,b)=>b[1].misses-a[1].misses)
   this.hard=rows.filter(([k,c])=>c.follow&&c.follow<=dayKey()).map(([k])=>deck[k])
   desk.modal('Thẻ dễ nhầm','<p>Thẻ sai từ hai lần được ôn riêng sau 1, 3 và 7 ngày trả lời đúng liên tiếp. Sai lại sẽ bắt đầu lại lịch này.</p>'+
-   (this.hard.length?'<button class="primary" onclick="desk.dialog.close();cardQueue=upgrade.hard.slice(0,20);cardCount=cardQueue.length;flash()">Ôn '+Math.min(20,this.hard.length)+' thẻ đến hạn</button>':'<p>Chưa có thẻ đến hạn.</p>')+
+   (this.hard.length?'<button class="primary" onclick="desk.dialog.close();flash.topic=null;cardQueue=upgrade.hard.slice(0,20);cardCount=cardQueue.length;flash()">Ôn '+Math.min(20,this.hard.length)+' thẻ đến hạn</button>':'<p>Chưa có thẻ đến hạn.</p>')+
    rows.map(([k,c])=>'<p>'+safe(deck[k].en)+' · '+c.misses+' lần sai · '+safe(c.follow||'Đã qua ba lần ôn')+'</p>').join(''))
  }
 })
