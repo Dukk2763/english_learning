@@ -1156,7 +1156,7 @@ The real commitment test came before a new ___:season|The change in attendance f
   const text=paragraphs.join('\n\n')
   const questions=prompts[i].split('|').map(item=>{
    const [p,a]=item.split(':')
-   const sentence=text.split(/(?<=[.!?])\s+/).find(x=>x.toLowerCase().includes(a.toLowerCase()))
+   const sentence=text.split(/(?<=[.!?])\s+/).find(x=>x.toLowerCase().split(/[^a-z0-9]+/).includes(a.toLowerCase()))
    return {p:p+' (ONE WORD)',a,o:[],e:'Dẫn chứng “'+sentence+'” Câu hoàn chỉnh “'+p.replace('___',a)+'”. Chỉ điền một từ đúng theo đoạn văn.'}
   })
   return {name:'Reading',text,questions}
