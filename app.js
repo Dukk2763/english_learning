@@ -44,7 +44,7 @@ const source=k=>`<a target="_blank" rel="noopener" href="${sources[k][2]}">${sou
 const track=n=>`<div class="track"><div style="width:${n*25}%"></div></div>`
 const done=i=>Object.hasOwn(scores,i)
 const count=i=>groups[i].filter(done).length
-function cards(){return '<div class="grid">'+names.map((n,i)=>`<button class="card" onclick="course(${i})" style="--bg:${colors[i][0]};--ink:${colors[i][1]}">${pic(i)}<div class="inner"><div class="row" style="margin:0 0 10px"><span class="pill">${['A1 – A2','Listening & Reading','Academic'][i]}</span><span class="small">29 bài · 15 chủ đề từ vựng</span></div><div class="row" style="margin:0"><h3>${n}</h3><span class="circle">${arrow}</span></div><p>${['Giao tiếp và ngữ pháp hằng ngày','Luyện nghe, đọc và từ vựng công sở','Đọc hiểu và kỹ năng viết học thuật'][i]}</p>${count(i)?track(4*count(i)/groups[i].length)+count(i)+'/'+groups[i].length+' phần đã học':''}</div></button>`).join('')+'</div>'}
+function cards(){return '<div class="grid">'+names.map((n,i)=>`<button class="card" onclick="course(${i})" style="--bg:${colors[i][0]};--ink:${colors[i][1]}">${pic(i)}<div class="inner"><div class="row" style="margin:0 0 10px"><span class="pill">${['A1 – A2','Listening & Reading','Academic'][i]}</span><span class="small">${groups[i].filter(k=>!lessons[k].words).length} bài · ${i===1?'7 phần thi':topics.filter(t=>t.course===i).length+' chủ đề từ vựng'}</span></div><div class="row" style="margin:0"><h3>${n}</h3><span class="circle">${arrow}</span></div><p>${['Giao tiếp và ngữ pháp hằng ngày','Nghe và đọc về công việc, du lịch, mua sắm, dịch vụ và đời sống','Đọc hiểu và kỹ năng viết học thuật'][i]}</p>${count(i)?track(4*count(i)/groups[i].length)+count(i)+'/'+groups[i].length+' phần đã học':''}</div></button>`).join('')+'</div>'}
 function show(p){
 const referenceQuery=p===2&&restoring&&typeof history.state?.reference==='string'?history.state.reference:''
 page=p
@@ -65,8 +65,8 @@ return
 }
 render(heading('Tiến độ của tôi')+dashboard()+zeroBanner()+picJump()+daily()+`<div class="panel"><h3>${total}/${lessons.length} phần đã học</h3>${track(4*total/lessons.length)}<p>Tổng số câu đúng theo kết quả tốt nhất từng bài · ${Object.values(scores).reduce((a,b)=>a+b,0)}/${lessons.reduce((a,l)=>a+l.q.length,0)}</p><small>Kết quả được lưu trong trình duyệt này.</small></div>`+names.map((n,i)=>heading(n+' · '+count(i)+'/'+groups[i].length)+list(i)).join(''))}
 function item(i){let l=lessons[i];return `<button class="item" onclick="intro(${i})"><span class="pill" style="background:${colors[l.course][0]}">${String(groups[l.course].indexOf(i)+1).padStart(2,'0')}</span><span>${l.title}<small>${l.type} · ${done(i)?'Tốt nhất '+scores[i]+'/'+l.q.length:l.q.length+' câu hỏi'}</small></span>${arrow}</button>`}
-function list(i){return groups[i].filter(k=>!lessons[k].words).map(item).join('')+heading('15 chủ đề từ vựng',link('Tra từ','vocabulary('+i+')'))+catalogue(i)}
-function course(i){page=1;visit('/khoa-hoc/'+slugs[i],names[i]);render(back('show(1)','Khóa học')+heading(names[i])+(i===0?zeroBanner()+picJump(4):picJump(picFilterForCourse(i)))+track(4*count(i)/groups[i].length)+link('Kiểm tra cuối chương và cuối khóa',`lab('tests',${i})`)+list(i))}
+function list(i){return groups[i].filter(k=>!lessons[k].words).map(item).join('')+heading(i===1?'15 chủ đề từ vựng nền tảng':'15 chủ đề từ vựng',link('Tra từ','vocabulary('+i+')'))+catalogue(i)}
+function course(i){page=1;visit('/khoa-hoc/'+slugs[i],names[i]);render(back('show(1)','Khóa học')+heading(names[i])+(i===1?link('12 lĩnh vực · 72 cụm từ · 120 câu luyện nghe, đọc và điền câu','fieldHome()'):'')+(i===0?zeroBanner()+picJump(4):picJump(picFilterForCourse(i)))+track(4*count(i)/groups[i].length)+link('Kiểm tra cuối chương và cuối khóa',`lab('tests',${i})`)+list(i))}
 function intro(i){id=i;visit(lessonPath(),lessons[i].title,{page});let l=lessons[i];render('<div class="quiz">'+(page===5?back('practicePage('+l.course+',&quot;'+l.type+'&quot;)','Luyện tập'):back('course('+l.course+')',names[l.course]))+heading(l.title)+`<section class="panel"><b>${l.type} · ${l.q.length} câu hỏi</b><p>${l.tip}</p>${theoryCard(l)}${l.words?wordList(l):''}${btn('Làm bài','start()')}</section><small>Tham khảo · ${source(l.src)}</small></div>`)}
 let full
 function start(q){full=!q;queue=q||lessons[id].q.map((_,i)=>i)
@@ -151,7 +151,7 @@ function lookup(c=filter,pg=0){
  const pictureCount=query?picWords.filter(w=>picIn(w.t,picFilterForCourse(c))&&picMatches(w,query)).length:0
  const pictures=pictureCount?'<button class="item" onclick="picHome(picFilterForCourse(filter),el(&quot;search&quot;).value)">'+pictureCount+' thẻ hình có IPA và âm thanh '+arrow+'</button>':''
  const html=groups.slice(pg*12,pg*12+12).map(({t,i,matches,rank})=>{
-  const practice=i<topics.length?modes.map((m,k)=>`<button onclick="intro(${t.first+k})">${m}</button>`).join(''):i<345?`<button onclick="picTopic(${i-45})">Xem thẻ hình</button>`:t.i!=null?`<button onclick="lab('patterns',${t.i},1)">Luyện cấu trúc</button>`:i>=645?`<button onclick="schoolPaper(${i-644},true)">Luyện 10 câu</button>`:''
+  const practice=i<topics.length?modes.map((m,k)=>`<button onclick="intro(${t.first+k})">${m}</button>`).join(''):i<345?`<button onclick="picTopic(${i-45})">Xem thẻ hình</button>`:t.i!=null?`<button onclick="lab('patterns',${t.i},1)">Luyện cấu trúc</button>`:t.field?`<button onclick="fieldHome(${t.field})">Luyện 10 câu</button>`:i>=645?`<button onclick="schoolPaper(${i-644},true)">Luyện 10 câu</button>`:''
   return `<details class="panel" ${query&&rank<=1?'open':''}><summary>${safe(t.title)}<small>${names[t.course]} · ${matches.length} mục</small></summary>${t.tip?'<p>'+safe(t.tip)+'</p>':''}${matches.map(({w})=>vocabularyRow(w)).join('')}<div class="filters"><button onclick="beginCards(${i})">Ôn thẻ</button>${practice}</div></details>`
  }).join('')
  const nav=pages===1?'':`<div class="filters"><button ${pg===0?'disabled':''} onclick="wordPage(${pg-1})">←</button><select aria-label="Trang chủ đề" onchange="wordPage(+this.value)">${Array.from({length:pages},(_,n)=>'<option value="'+n+'" '+(pg===n?'selected':'')+'>Trang '+(n+1)+' / '+pages+'</option>').join('')}</select><button ${pg===pages-1?'disabled':''} onclick="wordPage(${pg+1})">→</button></div>`
@@ -185,7 +185,7 @@ function route(){
  try{
  const path=routePath().replace(/\/+$/,'')||'/'
  const [,root,key,part,group,last]=path.split('/')
- if(root==='thi-thpt')return schoolPaper(+key)
+ if(root==='thi-thpt')return schoolPaper(+key,false,part==='goc')
  if(root==='de-cum-tu')return schoolPaper(+key,true)
  if(root==='hoc')return lab(key,part,group)
  if(root==='tu-vung-tranh')return picRoute(key,part)
@@ -445,7 +445,7 @@ function focusReference(){
 }
 let usageRun
 function usageQuiz(g,ids){
- if(g>=100&&!listeningSet.length)return recoverSkills(()=>usageQuiz(g,ids))
+ if(g>=100&&g<3000&&!listeningSet.length)return recoverSkills(()=>usageQuiz(g,ids))
  const group=quizGroup(g)
  if(!group)return show(2)
  usageRun={g,queue:ids||group.cards.map(q=>q.i),pos:0,errors:[]}
@@ -472,7 +472,8 @@ function nextUsage(){
  (r.errors.length?btn('Làm lại câu sai','usageQuiz(usageRun.g,usageRun.errors)'):'')+link(r.g>=100?'Danh sách bài':'Về tài liệu','returnReference(usageRun.g)')
  if(r.pos>=r.queue.length&&r.g>=100){
   const group=quizGroup(r.g)
-  const list=skillLibraryRows(group.course,group.listen?0:1)
+  if(group.field&&fieldQuizzes.has(r.g+1))root.innerHTML+=btn('Tiếp · '+safe(fieldQuizzes.get(r.g+1).name),'usageQuiz('+(r.g+1)+')')
+  const list=group.field?[]:skillLibraryRows(group.course,group.listen?0:1)
   const index=list.findIndex(t=>t.id===r.g)
   if(index>=0&&list[index+1])root.innerHTML+=btn('Bài tiếp theo','usageQuiz('+list[index+1].id+')')
  }
@@ -480,6 +481,7 @@ function nextUsage(){
  target.scrollIntoView({block:'start'})
 }
 function returnReference(g){
+ if(g>=3000)return fieldHome(quizGroup(g).field)
  if(g>=100)return backToSet(quizGroup(g).course,quizGroup(g).listen?0:1,g)
  show(2)
  const group=el('usageGroup'+g)
@@ -886,6 +888,7 @@ function recoverSkills(action){
  })
 }
 function quizGroup(g){
+ if(g>=3000)return fieldQuizzes.get(g)
  if(g<100)return usageGroups[g]
  const listen=g>=1000?g<2000:g%2===0
  const t=g>=2000?readingSet[g-2000]:g>=1000?listeningSet[g-1000]:shortTexts[Math.floor((g-100)/2)]
@@ -921,7 +924,7 @@ function passageIntro(g,t){
  const controls=t.listen?`<div class="filters"><button onclick="loopSpeak(quizGroup(${g}).text)">▷ Nghe</button><button onclick="loopSpeak(quizGroup(${g}).text,0.8)">Nghe chậm</button><button onclick="stopPlayback()">Dừng</button></div><details><summary>Xem lời bài nghe</summary><p lang="en">${safe(t.text)}</p></details>`:`<article lang="en" style="white-space:pre-line">${safe(t.text)}</article>`
  const source=t.source?`<small>Chọn đoạn và biên soạn lời giải từ <a href="https://rajpurkar.github.io/SQuAD-explorer/" target="_blank" rel="noopener">SQuAD 1.1</a> · <a href="https://en.wikipedia.org/wiki/${encodeURIComponent(t.source)}" target="_blank" rel="noopener">Wikipedia contributors</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></small>`:''
  const hint=t.source?'Short answers · Tối đa ba từ hoặc số lấy nguyên văn từ bài.':t.cards[0].o.length?'':t.listen?'Nghe ba câu, điền cụm còn thiếu theo thứ tự.':'Trả lời câu hỏi hoặc điền chỗ trống bằng một từ trong đoạn.'
- return link('← Danh sách bài','backToSet('+t.course+','+(t.listen?0:1)+','+g+')')+'<section id="passageText" class="panel">'+controls+'<small>'+hint+'</small>'+source+'</section>'
+ return link('← Danh sách bài','returnReference('+g+')')+'<section id="passageText" class="panel">'+controls+'<small>'+hint+'</small>'+source+'</section>'
 }
 function plotData(t){
  const palette=['#006957','#ac4020','#314fb4','#773975']

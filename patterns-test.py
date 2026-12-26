@@ -8,7 +8,7 @@ with sync_playwright() as pw:
  p.on('pageerror',lambda e:errors.append(str(e)))
  p.goto('http://localhost:4388/hoc/patterns/0/0')
  ev=p.evaluate
- assert ev('patternTopics.length===300 && deck.length===6060')
+ assert ev('patternTopics.length===300 && deck.length===6132')
  duplicates=ev("()=>{const seen=new Set(deck.slice(0,3360).map(w=>norm(w.en)));return deck.slice(3360).map(w=>norm(w.en)).filter(x=>seen.has(x)||!seen.add(x))}")
  assert not duplicates,duplicates
  ev("""()=>{

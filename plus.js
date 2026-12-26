@@ -53,7 +53,7 @@ a bag for life|túi mua sắm tái sử dụng|I keep a bag for life in my backp
 #1|TOEIC · Hợp đồng và đấu thầu
 submit a bid|nộp hồ sơ dự thầu|Three local firms submitted bids for the project.
 binding agreement|thỏa thuận có tính ràng buộc|Both sides have signed a binding agreement.
-notice period|thời hạn báo trước|The lease specifies a notice period of thirty days.
+give written notice|thông báo bằng văn bản|Tenants must ~ by letter thirty days before moving out.
 breach of contract|vi phạm hợp đồng|Late delivery could constitute a breach of contract.
 subject to approval|chờ phê duyệt|The proposed budget is subject to approval.
 renewal clause|điều khoản gia hạn|Please check the renewal clause on page five.
@@ -65,7 +65,7 @@ written consent|sự đồng ý bằng văn bản|Tenants need written consent t
 delivery confirmation email|thư xác nhận giao hàng|Your delivery confirmation email includes a photo of the parcel.
 partial shipment|lô hàng giao một phần|We'll accept a partial shipment if the rest arrives by Friday.
 freight charges|cước vận chuyển hàng hóa|The quote excludes freight charges.
-customs clearance|thông quan|The equipment is awaiting customs clearance.
+await customs clearance|chờ thông quan|The trucks must ~ before crossing the border.
 warehouse capacity|sức chứa của kho|New shelves have doubled our warehouse capacity.
 dispatch date|ngày gửi hàng|Please confirm the dispatch date for order 51.
 incoming stock|hàng mới nhập|Staff check incoming stock against the packing list.
@@ -344,6 +344,216 @@ rural depopulation|sự suy giảm dân số nông thôn|The region has experien
   const w={en,vi,example,key:deck.length,t,topic}
   deck.push(w);topic.words.push(w)
  }
+}
+// Append new sets after the original cards so saved card IDs remain stable.
+const toeicFields=[]
+const fieldQuizzes=new Map()
+const fieldModes=['Part 5 · Điền câu','Part 4 · Nghe','Part 7 · Đọc']
+for(const block of `Nhà hàng và tiệc đặt trước
+party of six|nhóm sáu khách|Could you seat a ~ by the window?
+set menu|thực đơn cố định|The ~ includes three courses for one price.
+dietary restrictions|yêu cầu kiêng ăn|Tell the chef about any ~ before the banquet.
+mandatory service charge|phí phục vụ bắt buộc|A ten percent ~ will appear on the bill.
+private dining room|phòng ăn riêng|Our ~ has a door that closes for confidential meetings.
+complimentary dessert|món tráng miệng miễn phí|Birthday guests receive a ~ after dinner.
+Hi, this is Rose at the Harbor Grill. The terrace is closed because of the wind. We've moved your group to the library room upstairs. Your reservation is still for seven. Please let us know by noon if anyone needs a vegetarian meal.
+Why was the table moved?|Bad weather|A late arrival|A private concert|Kitchen repairs|Wind khiến sân ngoài trời phải đóng. Giờ đặt bàn vẫn giữ nguyên.
+What should the caller be told about?|Special meal requests|The room number|Parking fees|A new arrival time|Cụm vegetarian meal chỉ yêu cầu ăn chay, cần báo trước trưa.
+Event order • April 8 • 18 guests at $30 each. A $90 deposit has already been received. The final balance is due on arrival. Changes to the menu close two days before the event. Tax and service are included.
+How much remains to be paid?|$450|$540|$630|$90|18 suất × 30 đô là 540 đô. Trừ tiền cọc 90 đô, không cộng phí phục vụ.
+When is the last day to change dishes?|April 6|April 7|April 8|April 10|Lùi hai ngày từ ngày 8 theo hạn thay đổi thực đơn.
+
+Đường sắt và chuyển tuyến
+platform change|thay đổi sân ga|Listen for a ~ before boarding your train.
+off-peak fare|giá vé giờ thấp điểm|Travel after rush hour to qualify for the ~.
+connecting train|tàu nối chuyến|Our late arrival in York meant we missed our ~ to Leeds.
+replacement bus|xe buýt chạy thay tàu|A ~ will serve stations where the track is closed.
+season ticket|vé định kỳ|My monthly ~ covers unlimited trips to work.
+quiet carriage|toa yên tĩnh|Please avoid phone conversations in the ~.
+Passengers for Bristol, please note that the eight fifteen express will now depart from platform twelve instead of platform three. Use the footbridge next to the bakery. Passengers needing assistance can use the lift opposite the ticket office.
+Where will the express leave from?|Platform 12|Platform 3|Platform 8|Platform 15|Instead of giới thiệu sân cũ. Twelve là sân khởi hành mới.
+What is across from the ticket office?|A lift|A bakery|A bus stop|A bridge|Opposite diễn đạt vị trí đối diện. Tiệm bánh ở cạnh cầu đi bộ.
+Weekend notice • Track work between Elm and Lake ends Sunday night. Shuttle buses run every 20 minutes from Elm's east entrance. Rail tickets are accepted. Cycles are not permitted on the shuttles. Normal rail service returns Monday.
+Who cannot use the shuttle as planned?|A cyclist taking a bicycle aboard|A rail ticket holder|A passenger leaving Elm|A visitor travelling on Saturday|Cycles are not permitted cấm mang xe đạp lên xe trung chuyển.
+When do trains resume?|Monday|Saturday morning|Sunday afternoon|Friday night|Công việc kết thúc tối Chủ nhật nhưng tàu chạy lại từ thứ Hai.
+
+Khách sạn và hội nghị
+early check-in|nhận phòng sớm|Our flight lands at dawn, so we requested ~.
+room block|nhóm phòng giữ trước|The conference organiser reserved a ~ for delegates.
+incidentals|các khoản phụ phí phát sinh|The company covers lodging but guests pay for ~ such as minibar snacks.
+wake-up call|cuộc gọi báo thức|Please arrange a ~ at six tomorrow morning.
+luggage storage|dịch vụ giữ hành lý|We used the hotel's ~ to leave our bags after checkout.
+occupancy rate|tỷ lệ lấp đầy phòng|With nine of ten rooms occupied, the ~ is 90 percent.
+Good afternoon, Ms Chen. Your suite won't be ready until three, but we can hold your suitcase at reception. The seminar has moved to the rooftop lounge. Take the lift to the sixth floor, then follow the signs.
+What does the speaker offer to do?|Store a bag|Upgrade a room|Cancel a booking|Print a map|Hold your suitcase là giữ hộ va li trong lúc đợi phòng.
+Where is the seminar now?|In the rooftop lounge|At reception|In a suite|At another hotel|Has moved to cho biết địa điểm mới. Quầy lễ tân chỉ là nơi giữ đồ.
+Delegate rate • Book by May 12 using code FORUM. The $120 nightly rate covers breakfast for one. Parking costs $15 per night. Reservations made through travel agencies do not qualify. Both the code and a direct booking are required.
+How must guests book to get the rate?|Directly with the hotel using the code|Through an agency|By purchasing breakfast|Through the parking office|Both ... and yêu cầu đủ hai điều kiện là đặt trực tiếp và dùng mã.
+What would a delegate pay for two nights with parking?|$270|$240|$255|$300|Mỗi đêm 120 đô tiền phòng cộng 15 đô gửi xe. Bữa sáng đã bao gồm.
+
+Phòng khám và lịch hẹn
+follow-up appointment|lịch tái khám|The clinic scheduled a ~ to review my progress.
+referral letter|giấy giới thiệu khám chuyên khoa|My family doctor wrote a ~ introducing me to the specialist.
+waiting list|danh sách chờ|All slots are full, but I can add you to the ~.
+health insurance card|thẻ bảo hiểm y tế|Show your ~ so we can verify your coverage.
+intake form|phiếu thông tin ban đầu|New patients fill out an ~ with their contact details.
+cancellation fee|phí hủy lịch|A late cancellation may incur a ~.
+Hello, this is Westside Dental calling about your visit on Tuesday. A morning slot has opened up at ten. If you prefer it to your original time of four, please call us before five today. Otherwise, no action is needed.
+What is being offered?|An earlier appointment|A different dentist|Free parking|A lower fee|Ten là giờ mới sớm hơn four vào buổi chiều. Cơ sở không nói đổi bác sĩ.
+What should listeners do to keep their original time?|Do nothing|Call by ten|Pay a deposit|Reply by email|Otherwise là trường hợp không muốn đổi giờ. Khi đó không cần phản hồi.
+Reception update • From June 1, first-time visitors should arrive 20 minutes early to complete registration. Returning visitors can check in at a kiosk unless their contact details have changed. Anyone with a new address should visit desk B.
+Who should use desk B?|A returning visitor who has moved|Every new employee|All kiosk users|Someone booking online|Đổi địa chỉ là ngoại lệ với cách đăng ký ở máy tự phục vụ.
+When should a new visitor arrive for a 9:40 booking?|9:20|9:40|9:00|10:00|First-time visitors cần đến trước 20 phút để làm thủ tục.
+
+Ngân hàng và thanh toán
+account holder|chủ tài khoản|Only the registered ~ may close this account.
+itemised bank statement|sao kê ngân hàng chi tiết|An ~ lists every transaction for the month.
+standing order|lệnh chuyển khoản định kỳ|She set up a ~ to send the same amount every Friday.
+transfer fee|phí chuyển tiền|Sending money overseas incurs a small ~.
+daily limit|hạn mức hằng ngày|I cannot withdraw any more until tomorrow because I reached my ~.
+outstanding balance|số tiền còn nợ|After the partial payment, the ~ fell to $80.
+This is a reminder from Park Street Bank. Our branch is closing at noon this Friday for staff training. The machines in the lobby will remain available throughout the afternoon. For help with a loan application, please visit the branch on Hill Road.
+Why will the branch close early?|A training session|New equipment|A holiday|A power failure|For staff training nêu mục đích đóng cửa sớm. Các máy vẫn dùng được.
+Where should a loan applicant go on Friday afternoon?|Hill Road|The Park Street lobby|The training room|The post office|Thông báo chỉ dẫn người cần hỗ trợ hồ sơ vay đến chi nhánh Hill Road.
+Statement notice • Printed statements cost $2 per month from August. Electronic copies remain free. Switch online by July 25 to stop the August mailing. Joint accounts receive a single envelope regardless of the number of holders.
+What is the monthly charge for one printed statement on a joint account?|$2|$4|$25|$0|Tài khoản chung chỉ nhận một phong bì. Phí không tính theo số chủ tài khoản.
+How can customers avoid the August charge?|Switch online by July 25|Visit in August|Add an account holder|Request extra copies|Đổi sang bản điện tử trước hạn sẽ ngừng gửi thư tháng Tám.
+
+Bán lẻ và đổi trả
+proof of purchase|chứng từ mua hàng|Keep the receipt as ~ for warranty claims.
+issue store credit|cấp khoản tín dụng mua hàng|Rather than refund cash, we can ~ to use next time.
+return window|thời hạn đổi trả|The thirty-day ~ starts on delivery.
+price match|điều chỉnh giá bằng giá đối thủ|Show us a cheaper local offer to request a ~.
+clearance rack|giá treo hàng thanh lý|Last season's coats are half price on the ~.
+gift receipt|biên lai quà tặng|Please include a ~ that hides the price from the recipient.
+Thanks for calling West Market. The blue jacket you asked about is sold out here, but our downtown branch has one in medium. They can hold it until closing tonight. Give your surname at the counter to collect it.
+What is available downtown?|A medium jacket|A large coat|A blue shirt|A pair of shoes|One thay cho blue jacket và in medium chỉ cỡ áo còn hàng.
+What should the customer provide?|A family name|A receipt number|A postal code|A phone charger|Surname đồng nghĩa với family name. Khách chỉ cần đọc họ tại quầy.
+Returns • Regular items can be returned for a refund within 28 days with a receipt. Discounted items may be exchanged within 14 days only. Earrings are excluded from both policies. All returned goods must be unused.
+What may a customer do with an unused discounted scarf after ten days?|Exchange it|Get cash back|Return it after another month|Keep it and claim a refund|Hàng giảm giá chỉ đổi được trong 14 ngày. Mười ngày vẫn trong hạn.
+Which item cannot be returned even with a receipt?|Earrings|A regular shirt|An unused coat|A full-price scarf|Excluded from both policies loại hoa tai khỏi cả hai chính sách.
+
+Thuê nhà và quản lý tòa nhà
+lease renewal|gia hạn hợp đồng thuê|Our landlord sent a ~ offer for another year.
+refundable security deposit|tiền cọc bảo đảm có thể hoàn lại|You must pay a ~ that you can reclaim if nothing is damaged.
+utility bills|hóa đơn điện nước|Rent excludes ~ for electricity and water.
+vacant unit|căn hộ đang trống|Nobody lives in the ~ next door.
+maintenance request|yêu cầu bảo trì|Submit a ~ online if the tap leaks.
+notice period|thời hạn báo trước|Tenants must observe a thirty-day ~ before moving out.
+Attention residents of Cedar Court. The water supply to the west wing will be interrupted tomorrow from nine until eleven while a pipe is replaced. The east wing is unaffected. The laundry room will reopen at noon after cleaning.
+Who will lose water service?|West wing residents|East wing residents|Only the cleaners|Visitors to a nearby mall|Chỉ cánh phía tây mất nước. Unaffected loại phía đông.
+When can residents use the laundry room again?|At noon|At nine|At eleven|At midnight|Nước có lại lúc 11 giờ nhưng phòng giặt mở sau khi vệ sinh, vào buổi trưa.
+Rental listing • Studio with a monthly rent of $850, including water. Electricity is billed separately. A deposit equal to one month's rent is due along with the first month's payment at signing. A parking space is optional.
+How much is required at signing without parking?|$1,700|$850|$425|$2,550|Cần trả tiền tháng đầu và cọc tương đương một tháng nên tổng là 850 nhân hai.
+Which cost is included in rent?|Water|Electricity|Parking|Internet|Including water xác định dịch vụ đã nằm trong giá thuê. Điện được tính riêng.
+
+Bảo tàng và biểu diễn
+advance ticket|vé mua trước|Buy an ~ online before the concert date.
+guided tour|chuyến tham quan có hướng dẫn|An art historian leads our ~ through the galleries.
+sold-out performance|suất diễn đã bán hết vé|No seats remain for tonight's ~.
+admission fee|phí vào cửa|The museum waives the ~ for children under six.
+temporary exhibition|triển lãm ngắn hạn|The ~ closes in May and then moves to Rome.
+box office|quầy bán vé|Collect your theatre tickets at the ~ near the entrance.
+Welcome to the Maritime Museum. Today's talk by Captain Reed will start at two thirty, half an hour later than advertised. Please meet in the auditorium rather than the ship gallery. Show your entry ticket at the door at no additional cost.
+What was the original start time?|Two o'clock|Two thirty|Three o'clock|One thirty|Giờ mới 2 giờ 30 muộn hơn nửa giờ nên lịch ban đầu là 2 giờ.
+Where will the talk take place?|In the auditorium|In the ship gallery|At the ticket counter|On a boat|Rather than loại địa điểm cũ là ship gallery. Khán phòng là nơi được yêu cầu đến.
+Festival pass • A weekend pass covers three film screenings. Workshops require separate booking. Pass holders get 20 percent off the usual workshop price of $25. Places are allocated in order of registration.
+How much does a pass holder pay for one workshop?|$20|$5|$25|$15|Giảm 20% của 25 đô tương ứng 5 đô. Số phải trả còn 20 đô.
+What determines who gets a workshop place?|Registration order|Ticket price|Number of films seen|Membership length|In order of registration nghĩa là ưu tiên theo thứ tự đăng ký.
+
+Giao nhận và vận tải
+parcel tracking number|mã theo dõi bưu kiện|Enter the ~ to see where your parcel is.
+loading dock entrance|lối vào khu bốc dỡ|Drivers queue at the ~ before entering the unloading area.
+delivery slot|khung giờ giao hàng|Choose a two-hour ~ when you will be at home.
+packing slip|phiếu kê hàng đóng gói|Compare the contents of the box with the enclosed ~.
+customs clearance|thủ tục thông quan|The imports are awaiting ~ at the border.
+prepaid shipping label|nhãn vận chuyển đã trả trước phí|Use the ~ to return the parcel at no extra cost.
+Hello, I'm calling from Rapid Freight. The dining tables arrived at our depot, but the chairs are still in transit. We can deliver everything together on Thursday or send the tables tomorrow at no extra charge. Please call back with your preference.
+Which items have not reached the depot?|The chairs|The tables|The cabinets|The desks|In transit nghĩa là còn đang vận chuyển. Bàn đã đến kho.
+Why should the listener call back?|To choose a delivery arrangement|To dispute a charge|To update a street address|To order more furniture|Preference là lựa chọn giữa giao bàn trước và giao chung cả bộ.
+Order 61 • Ordered 30 lamps and 12 shades. Delivery note • Received 27 lamps and all shades on 6 July. The supplier will send the missing units within two business days. One received lamp has a cracked base and must be returned separately.
+How many lamps were missing from the delivery?|3|4|1|12|Đặt 30 nhưng nhận 27. Đèn bị nứt đã nhận nên không tính là thiếu.
+What must the purchaser do with the damaged item?|Send it back separately|Keep it for display|Include it in the missing count|Pay a repair fee|Returned separately là gửi trả riêng. Lịch gửi bù chỉ áp dụng số hàng thiếu.
+
+Sản xuất và kiểm định
+automated assembly line|dây chuyền lắp ráp tự động|Robots fit doors on the ~ without human assistance.
+quality inspection|kiểm tra chất lượng|Each unit undergoes a ~ to detect defects.
+raw materials|nguyên liệu thô|Cotton and wool are ~ used by textile mills.
+production quota|chỉ tiêu sản xuất|The team exceeded its weekly ~ by fifty units.
+defect rate|tỷ lệ sản phẩm lỗi|With two faulty parts per hundred, the ~ is two percent.
+scheduled downtime|thời gian ngừng máy theo kế hoạch|Engineers will service the machines during Sunday's ~.
+Before we start today's shift, please check the serial numbers on the valves. A supplier has recalled batch forty because the seals may leak. Place those valves in the red container. All other batches can be used as usual.
+Why was a batch recalled?|Possible leaks|An incorrect price|A missing manual|A colour change|May leak chỉ khả năng bị rò. Đây là lý do nhà cung cấp thu hồi lô hàng.
+What should staff do with batch forty?|Put it in a red container|Fit the valves immediately|Return every batch|Print new numbers|Those valves chỉ các van thuộc lô 40. Lô khác vẫn dùng bình thường.
+Shift report • Monday output was 800 units. The Tuesday target was 10 percent higher. Tuesday's count reached 900, but 12 units failed inspection. Only approved units count towards the target.
+What was Tuesday's target?|880 units|900 units|810 units|800 units|Tăng 10% trên 800 nghĩa là thêm 80. Mục tiêu là 880.
+By how many units did approved output exceed the target?|8|20|12|100|900 trừ 12 lỗi còn 888 đạt chuẩn. So với 880 thì vượt 8.
+
+Bảo hành và sửa chữa
+warranty claim|yêu cầu bảo hành|Submit a ~ with the serial number if the motor fails within a year.
+replacement component|linh kiện thay thế|We need a ~ to replace this faulty switch.
+labour costs|chi phí nhân công|The estimate lists parts separately from ~ for the technician's time.
+wear and tear|hao mòn do sử dụng|Small scratches from daily use count as normal ~.
+repair estimate|báo giá sửa chữa|Ask for a written ~ before authorising the work.
+loan device|thiết bị cho mượn tạm|Use this ~ while we fix your laptop, then return it.
+Hi Ravi, this is Ella at Central Repairs. We found a fault in your printer's feed roller. We have the part, but we need your approval before we fit it. Check the quote in your email and reply by four for collection tomorrow.
+What caused the problem?|A faulty roller|An empty ink cartridge|A power cut|A network outage|Feed roller là con lăn nạp giấy. Kỹ thuật viên đã xác định lỗi ở bộ phận này.
+What is Ravi asked to do?|Approve the emailed quote|Order a replacement part|Collect the printer today|Call the manufacturer|Xưởng đã có linh kiện. Họ cần khách xem báo giá và đồng ý trước khi lắp.
+Warranty terms • Parts are covered for 24 months and labour for 12 months. Accidental damage is excluded. Service record • A motor failed after 15 months due to a manufacturing fault. Parts cost $75 and labour costs $40.
+What must the customer pay?|$40|$75|$115|$0|Sau 15 tháng linh kiện vẫn trong hạn 24 tháng nhưng nhân công đã hết hạn 12 tháng.
+Why is the motor eligible for replacement coverage?|It has a manufacturing fault within the parts period.|It was damaged in an accident.|All repairs are free forever.|Labour coverage was extended.|Lỗi sản xuất xảy ra khi còn hạn bảo hành linh kiện. Điều khoản loại trừ tai nạn không áp dụng.
+
+Sự kiện cộng đồng và dịch vụ công
+public hearing|buổi lấy ý kiến công khai|Residents can comment on the proposed bridge at a ~.
+temporary road closure|đợt đóng đường tạm thời|A ~ will stop traffic during the parade.
+detour route|lộ trình đi vòng|Follow the marked ~ around the construction site.
+registration deadline|hạn đăng ký|Applications received after the ~ will be rejected.
+volunteer shift|ca làm tình nguyện|My unpaid Saturday ~ at the food bank lasts three hours.
+rain date|ngày dự phòng nếu trời mưa|If storms cancel the picnic, the ~ is next Sunday.
+This is a message for volunteers at Saturday's river cleanup. Due to flooding, meet at the sports hall instead of the riverside car park. Gloves will be provided, but bring your own water bottle. Team leaders should arrive fifteen minutes before the nine o'clock start.
+Where should volunteers meet?|At the sports hall|At the car park|On the riverbank|At the library|Instead of thay điểm tập kết ở bãi xe bằng nhà thi đấu do ngập.
+When should team leaders arrive?|8:45|9:00|9:15|8:15|Trưởng nhóm cần có mặt sớm 15 phút so với giờ bắt đầu 9 giờ.
+Town bulletin • The outdoor market is scheduled for September 9. If severe rain is forecast, the event will move to September 16. Vendor permits remain valid for both dates. Update • The council has confirmed the postponement. Stall holders unable to attend may request a refund by September 11.
+When will the market now take place?|September 16|September 9|September 11|September 10|Thông báo sau xác nhận hoãn. Đối chiếu lịch dự phòng ở bản tin đầu để tìm ngày 16.
+Who may request money back?|Vendors unavailable on the new date|Every shopper|Only newly registered vendors|Anyone arriving early|Stall holders là người bán có quầy. Điều kiện hoàn tiền là không thể dự ngày mới.`.trim().split(/\n\n/)){
+ const [name,...lines]=block.split('\n')
+ const g=3000+toeicFields.length*3
+ const t=flashTopics.length
+ const topic={course:1,title:'TOEIC · '+name,t,words:[],field:g}
+ const gaps=[]
+ for(const line of lines.slice(0,6)){
+  const [en,vi,frame]=line.split('|')
+  const example=frame.replace('~',en)
+  const word={en,vi,example,t,topic,key:deck.length}
+  deck.push(word)
+  topic.words.push(word)
+  gaps.push({i:gaps.length,p:frame.replace('~','____'),a:en,note:en+' nghĩa là “'+vi+'”. '+example})
+ }
+ for(const q of gaps)q.o=[0,1,3,5].map(offset=>gaps[(q.i+offset)%6].a)
+ flashTopics.push(topic)
+ toeicFields.push(topic)
+ for(let k=0;k<3;k++){
+  const start=k===1?6:9
+  const cards=k===0?gaps:lines.slice(start+1,start+3).map((line,i)=>{
+   const [p,a,b,c,d,note]=line.split('|')
+   return {i,p,a,o:[a,b,c,d],note}
+  })
+  fieldQuizzes.set(g+k,{name:name+' · '+fieldModes[k],course:1,skill:['Từ vựng','Nghe','Đọc hiểu'][k],
+   text:k?lines[start]:'Chọn cụm từ phù hợp với ngữ cảnh từng câu.',listen:k===1,cards,field:g})
+ }
+}
+function fieldHome(g){
+ const index=toeicFields.findIndex(t=>t.field===g)
+ const cards=toeicFields.map((t,i)=>`<details class="panel" id="field${i}" ${index===i?'open':''}>
+ <summary>${i+1}. ${safe(t.title.slice(8))}</summary>
+ ${t.words.map(vocabularyRow).join('')}
+ <div class="filters"><button onclick="beginCards(${t.t})">Ôn 6 thẻ</button>
+ ${fieldModes.map((label,k)=>`<button onclick="usageQuiz(${t.field+k})">${label}</button>`).join('')}</div></details>`)
+ panelPage('/toeic-linh-vuc'+(index<0?'':'/'+g),'TOEIC theo lĩnh vực',
+ link('← Khóa TOEIC','course(1)')+'<p>Học 6 cụm từ, điền 6 câu, rồi nghe thông báo và đọc văn bản ngắn. Mỗi chuyên đề có 10 câu luyện tập kèm giải thích. Bài nghe dùng giọng đọc của thiết bị.</p>'+
+ cards.map((html,i)=>(i%4?'':'<h3>'+['1 · Giao tiếp và dịch vụ','2 · Giao dịch và đời sống','3 · Vận hành và thông báo'][i/4]+'</h3>')+html).join('')+
+ link('Thi thử TOEIC và IELTS','examHome()'))
+ if(index>=0)el('field'+index).scrollIntoView({block:'start'})
 }
 const cardAudio=example=>{
  const w=cardQueue[0]
@@ -1461,6 +1671,16 @@ function plan(n){
  if(!c&&+a.minutes>=40)tasks.push(['Chính tả','lab("sentences",'+(day*3)+',2)'])
  if(+a.minutes>=60)tasks.push([c===2?'Viết và nói':c===1?'Luyện câu TOEIC':'Ngữ pháp từng bước',c===2?"lab('writing')":c===1?"lab('parts',1,4)":"lab('grammar',"+day+")"])
  if(day%7===0||stage>.75)tasks.push([c?'Thi thử':'Làm lại câu sai',c?'examHome()':'mistakes(0)'])
+ if(c===1){
+  const fieldIndex=Math.floor((day-1)*toeicFields.length/a.length)
+  const field=toeicFields[fieldIndex]
+  const firstDay=Math.ceil(fieldIndex*a.length/toeicFields.length)
+  const k=(day-1-firstDay)%3
+  const fieldTask=mode=>[field.title+' · '+fieldModes[mode],`usageQuiz(${field.field+mode})`]
+  tasks.splice(3,0,tasks[0])
+  tasks[0]=fieldTask(k)
+  if(day===firstDay+2&&day===Math.ceil((fieldIndex+1)*a.length/toeicFields.length))tasks.splice(3,0,fieldTask(2))
+ }
  const tailored=dailyFocus(a,c,day,band)
  const ordered=tailored.tasks.length?[...tailored.tasks,...(band?[tasks[2],tasks[0],tasks[1],...tasks.slice(3)]:tasks)]:tasks
  const unique=ordered.filter(([,fn],i)=>ordered.findIndex(([,f])=>f===fn)===i)

@@ -100,7 +100,7 @@ with sync_playwright() as pw:
   return total
  }'''))
  assert ev("Object.values(schoolKeys).every(k=>k.length===50||k.length===40)")
- assert ev("flashTopics.slice(645).length===30 && flashTopics.slice(645).every(t=>new Set(t.words.map(w=>w.vi)).size===10)")
+ assert ev("flashTopics.slice(645,675).length===30 && flashTopics.slice(645,675).every(t=>new Set(t.words.map(w=>w.vi)).size===10)")
  assert not errors,errors
  print('THPT and phrase tests OK')
  ev('openExam(0,true);beginSection();jump(1)')
@@ -114,3 +114,40 @@ with sync_playwright() as pw:
  assert p.locator('.spokenOption:visible').count()==3
  assert not errors,errors
  print('Listening choices OK')
+ p.goto(url.split('#')[0]+'#/tu-hoc/toeic-linh-vuc')
+ p.locator('#field0 summary').tap()
+ assert p.locator('#field0 .word').count()==6
+ print(ev(r"""()=>{
+  let total=0
+  for(const [id,g] of fieldQuizzes){
+   usageQuiz(id)
+   for(const q of g.cards){
+    if(new Set(q.o).size!==4||!q.o.includes(q.a)||!q.note)throw Error(id)
+    checkPlus(q.a)
+    if(!el('resultPlus').querySelector('.good'))throw Error(id+' score')
+    nextUsage()
+    total++
+   }
+   if(document.documentElement.scrollWidth>innerWidth)throw Error(id+' width')
+  }
+  for(const length of [30,60,90]){
+   learning.plan={length,target:targets[3],minutes:20,start:dayKey(),level:'Đã có nền'}
+   const all=new Set()
+   for(let i=1;i<=length;i++)for(const m of plan(i).matchAll(/usageQuiz\((30\d\d)\)/g))all.add(m[1])
+   if(all.size!==36)throw Error(length+' schedule '+all.size)
+  }
+  return total
+ }"""))
+ p.goto(url.split('#')[0]+'#/thi-thpt/2020/goc')
+ p.locator('#startSheet').tap()
+ p.locator('#item0 [value="A"]').tap()
+ p.locator('#item49 [data-find]').evaluate('b=>b.click()')
+ assert ev("el('scanPage').value==='4' && document.documentElement.scrollWidth<=innerWidth")
+ p.locator('#zoomScan').tap()
+ p.reload()
+ p.locator('.scanRow .chosen').wait_for()
+ assert ev("el('scanPage').value==='4'")
+ p.locator('#submitSheet').tap()
+ assert p.locator('.scanRow .right').count()==50
+ assert not errors,errors
+ print('TOEIC fields and THPT scan OK')
