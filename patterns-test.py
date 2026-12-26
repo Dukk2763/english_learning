@@ -8,7 +8,7 @@ with sync_playwright() as pw:
  p.on('pageerror',lambda e:errors.append(str(e)))
  p.goto('http://localhost:4388/hoc/patterns/0/0')
  ev=p.evaluate
- assert ev('patternTopics.length===300 && deck.length===6132')
+ assert ev('patternTopics.length===324 && deck.length===6324')
  duplicates=ev("()=>{const seen=new Set(deck.slice(0,3360).map(w=>norm(w.en)));return deck.slice(3360).map(w=>norm(w.en)).filter(x=>seen.has(x)||!seen.add(x))}")
  assert not duplicates,duplicates
  ev("""()=>{
@@ -17,7 +17,7 @@ with sync_playwright() as pw:
   if(+id!==i||a.split('~').length!==2||b.split('~').length!==2)throw Error(i)
  })
  if(patternText("I’ll call.")!==patternText("I will call")||patternText("I can")===patternText("I can't"))throw Error('contractions')
- if(new Set(deck.slice(3360).map(w=>w.example)).size!==2400)throw Error('duplicate example')
+ if(new Set(patternTopics.flatMap(t=>t.words.map(w=>w.example))).size!==2592)throw Error('duplicate example')
  if(patternContexts.length!==300)throw Error('missing contexts')
  const frames=new Set()
  patternContexts.forEach(([id,...parts],i)=>{
@@ -27,7 +27,7 @@ with sync_playwright() as pw:
  if(frames.size!==1200)throw Error('repeated context')
  for(let course=0;course<3;course++){
   const lessons=patternTopics.filter(t=>t.course===course)
-  if(lessons.length!==100||new Set(lessons.map(t=>t.en)).size!==100)throw Error(course)
+  if(lessons.length!==108||new Set(lessons.map(t=>t.en)).size!==108)throw Error(course)
   lab('patterns',lessons[19].i)
   document.querySelector('.patternNav button').click()
   if(!location.pathname.endsWith('/'+lessons[20].i+'/0'))throw Error('navigation')
@@ -70,16 +70,19 @@ with sync_playwright() as pw:
  if(r.correct!==1)throw Error('tiles')
  }''')
  p.reload()
- assert ev('Object.keys(learning.patternScores).length===300')
+ assert ev('Object.keys(learning.patternScores).length===324')
  ev("lab('patterns',59,2)")
+ p.locator('#patternQuiz input').fill('   ')
+ p.locator('#patternQuiz input').press('Enter')
+ assert ev('!patternRun.locked && !patternRun.missed.length')
  p.locator('#patternQuiz input').fill('wrong')
  p.locator('#patternQuiz input').press('Enter')
  assert ev('patternRun.missed.length===1 && patternRun.correct===0')
  ev('lookupBox(deck.at(-1).en)')
  assert ev("el('matches').innerText.includes(deck.at(-1).translation)")
  p.locator('.wordActions button[aria-pressed]').first.click()
- assert ev('learning.stars[5759]')
+ assert ev('learning.stars[6323]')
  ev('popup.close();beginCards("saved")')
- assert ev('cardQueue[0].key===5759')
+ assert ev('cardQueue[0].key===6323')
  assert not errors,errors
  print('Patterns OK')

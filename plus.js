@@ -542,6 +542,7 @@ Who may request money back?|Vendors unavailable on the new date|Every shopper|On
    text:k?lines[start]:'Chọn cụm từ phù hợp với ngữ cảnh từng câu.',listen:k===1,cards,field:g})
  }
 }
+addContextLessons()
 function fieldHome(g){
  const index=toeicFields.findIndex(t=>t.field===g)
  const cards=toeicFields.map((t,i)=>`<details class="panel" id="field${i}" ${index===i?'open':''}>
@@ -572,7 +573,7 @@ function frontPage(total,next){
  const note=lesson?lesson.type+' · '+lesson.q.length+' câu hỏi':z<36?zeroUnits[z].rule:z<42?'Đọc đoạn văn ngắn và trả lời câu hỏi.':'Bạn đã hoàn thành 42 bài nền tảng. Chọn bài tiếp theo trong khóa cơ bản.'
  const open=lesson?'intro('+next+')':'zeroOpen('+z+')'
  const tracks=[['Tiếng Anh từ số 0','Pre-A1','zeroHome()',zeroCount(),42],...names.map((n,i)=>[n,['A1 – A2','Listening & Reading','Academic'][i],'course('+i+')',count(i),groups[i].length])]
- const links=[['Luyện theo mốc điểm',"lab('scores')",'TOEIC · IELTS'],['Từ vựng và cấu trúc',"lab('patterns')",'300 bài'],['Từ vựng bằng hình ảnh','picHome()','3.000 từ'],['Phát âm IPA',"lab('ipa')",'44 âm'],['Mẫu câu thông dụng',"lab('sentences')",'500 câu'],['Ôn thẻ từ','flashHome()',deck.filter(due).length+' đến hạn'],['Thi thử có tính giờ','examHome()','20 đề'],['Lịch học',"lab('plan')",'30 – 90 ngày']]
+ const links=[['Luyện theo mốc điểm',"lab('scores')",'TOEIC · IELTS'],['Từ vựng và cấu trúc',"lab('patterns')",patternTopics.length+' bài'],['Từ vựng bằng hình ảnh','picHome()','3.000 từ'],['Phát âm IPA',"lab('ipa')",'44 âm'],['Mẫu câu thông dụng',"lab('sentences')",'500 câu'],['Ôn thẻ từ','flashHome()',deck.filter(due).length+' đến hạn'],['Thi thử có tính giờ','examHome()','20 đề'],['Lịch học',"lab('plan')",'30 – 90 ngày']]
  return `<div class="front">
  <section class="opening zeroBanner">
  <div class="lessonLead"><div class="chapter">${courseName} <span>/</span> ${lesson?'Bài '+(groups[lesson.course].indexOf(next)+1):z<42?'Bài '+(z+1)+' trong 42':'A1'}</div>
@@ -755,7 +756,7 @@ function practiceFrequent(key,c){
 const menu=[
  ['insights','Thống kê kỹ năng','Câu hay sai và gợi ý ôn theo khóa'],
  ['scores','Luyện theo mốc điểm','TOEIC 350–900+ · IELTS 4.0–8.0'],
- ['patterns','Từ vựng và cấu trúc','2.400 cụm từ · 300 cấu trúc · luyện đặt câu'],
+ ['patterns','Từ vựng và cấu trúc',(patternTopics.length*8).toLocaleString('vi-VN')+' cụm từ · '+patternTopics.length+' cấu trúc · luyện đặt câu'],
  ['shadow','Shadowing','Ghi âm và so sánh nhịp với 36 đoạn mẫu'],
  ['chat','Hội thoại với AI','Luyện nói hoặc viết theo 20 tình huống'],
  ['tests','Kiểm tra cuối chương và cuối khóa','Làm bài tổng hợp rồi xem lời giải'],

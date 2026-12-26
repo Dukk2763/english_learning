@@ -1,12 +1,13 @@
-import os,sys,subprocess,tempfile,time
+import os,sys,subprocess,tempfile
 from pathlib import Path
 sys.path.insert(0,'.test-tools')
 from playwright.sync_api import sync_playwright
 with tempfile.TemporaryDirectory(dir='.test-tools') as tmp, sync_playwright() as pw:
- env=dict(os.environ,LINGO_DB=str(Path(tmp).resolve()/'school.sqlite'),LINGO_PORT='4396')
- server=subprocess.Popen(['node','server.cjs'],env=env)
+ env=dict(os.environ,LINGO_DB=str(Path(tmp).resolve()/'school.sqlite'),LINGO_PORT='0')
+ server=subprocess.Popen(['node','server.cjs'],env=env,stdout=subprocess.PIPE,text=True)
  try:
-  time.sleep(0.5)
+  url=server.stdout.readline().strip().removeprefix('Lingo ')
+  assert url.startswith('http://localhost:') and server.poll() is None
   b=pw.chromium.launch(channel='chrome',args=['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream'])
   errors=[]
   def tab():
@@ -14,7 +15,7 @@ with tempfile.TemporaryDirectory(dir='.test-tools') as tmp, sync_playwright() as
    p.set_default_timeout(6000)
    p.on('pageerror',lambda e:errors.append(str(e)))
    p.on('dialog',lambda d:d.accept())
-   p.goto('http://localhost:4396/hoc/settings')
+   p.goto(url+'/hoc/settings')
    return p
   a=tab()
   def sign(p,mode,user):

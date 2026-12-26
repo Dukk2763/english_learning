@@ -17,7 +17,7 @@ with sync_playwright() as pw:
  fit()
 
  page.goto('http://localhost:4388/tu-hoc')
- assert ev('deck.length===6132&&clips.length===36')
+ assert ev('deck.length===6324&&clips.length===36')
  fit()
  page.locator('main .item').first.click()
  for k in range(15):
@@ -35,7 +35,7 @@ with sync_playwright() as pw:
  page.locator('#meaning button').last.click()
  page.reload()
  assert ev('learning.cards[0].stage')==1
- ev('intro(0);start();answer(1);mistakes()')
+ ev('learning.errors={};intro(0);start();answer(1);mistakes()')
  page.reload()
  assert ev('Object.keys(learning.errors).length')==1
  page.locator('.item').first.click()
@@ -58,7 +58,7 @@ with sync_playwright() as pw:
  page.wait_for_selector('#myVoice audio')
  ev('show(7)')
  assert ev('voiceSession===null')
- assert ev('learning.days[dayKey()]')==19
+ assert ev('learning.days[dayKey()]')==20  # 15 placement, one card, two quiz attempts, two dictations
  for w in [390,768,990,1200]:
   page.set_viewport_size({'width':w,'height':800})
   for path in ['show(0)','show(7)','flashHome()','dictHome()','placement()','mistakes()']:

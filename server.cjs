@@ -28,4 +28,4 @@ http.createServer((req,res)=>{
  const stream=fs.createReadStream(file,{start,end})
  res.on('close',()=>stream.destroy())
  stream.on('error',()=>res.destroy()).pipe(res)
-}).listen(Number(process.env.LINGO_PORT||4388),'127.0.0.1',()=>console.log('Lingo http://localhost:4388'))
+}).listen(Number(process.env.LINGO_PORT||4388),'127.0.0.1',function(){console.log('Lingo http://localhost:'+this.address().port)})

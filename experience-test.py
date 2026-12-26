@@ -20,6 +20,7 @@ with sync_playwright() as pw:
  p.screenshot(path='.test-tools/card.png')
  assert ev("document.documentElement.classList.contains('night')")
  p.on('dialog',lambda d:d.accept('Ảnh cần kiểm tra'))
+ p.locator('.picTurn').first.click()
  p.locator('.reportCard summary').first.click()
  p.get_by_text('Ảnh sai nghĩa',exact=True).first.click()
  assert ev("reports()[0].note==='Ảnh cần kiểm tra'")

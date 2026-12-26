@@ -36,7 +36,7 @@ with sync_playwright() as pw:
     }'''))
     p.locator('main .primary').last.tap()
     p.locator('input[name=r0]').first.tap()
-    p.locator('details summary').first.tap()
+    p.locator('details:has(#map) summary').first.tap()
     p.locator('#map button').nth(1).tap()
     assert not p.locator('#map').is_visible()
     p.reload(timeout=60000)
