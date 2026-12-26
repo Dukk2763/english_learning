@@ -20,7 +20,7 @@ with sync_playwright() as pw:
     p.wait_for_function("document.querySelector('#dictExtra h2')?.textContent.toLowerCase()==='zebra'")
     assert ev("el('matches').scrollWidth<=el('matches').clientWidth")
     ev("popup.close()")
-    print(ev("""()=>{
+    print(ev(r"""()=>{
       const check=(v,m)=>{if(!v)throw Error(m)}
       check(shortTexts.length===24&&writingPrompts.length===300,'count')
       const unique=new Set(), questions=new Set()
@@ -45,6 +45,9 @@ with sync_playwright() as pw:
         for(const q of t.cards){
           const key=currentPlus.errorKey
           check(q.note&&q.a&&(!q.o.length||currentPlus.options.includes(q.a)),'options')
+          check(new Set(q.o.map(norm)).size===q.o.length,'duplicate choice')
+          if(t.source)check(t.text.includes(q.a),'evidence')
+          if(q.p.includes('____')&&t.source)check(t.text.includes(q.p.replace('____',q.a).replace(/\.$/,'')),'gap '+q.p)
           questions.add(q.p+t.text)
           checkPlus(q.i?q.a:'__wrong__')
           if(!q.i)check(describeError(key).skill===t.skill,'skill')
@@ -56,10 +59,19 @@ with sync_playwright() as pw:
        }
       }
       check(new Set(writingPrompts.map(t=>t.sample)).size===300,'samples')
+      const sentences=writingPrompts.flatMap(t=>t.sample.split(/(?<=[.!?])\s+/))
+      check(new Set(sentences).size===sentences.length,'repeated model sentences')
       const tables=writingPrompts.filter(x=>x.table)
       check(new Set(tables.map(x=>JSON.stringify(x.table.slice(1).map(r=>r.slice(1))))).size===tables.length,'duplicate data')
       for(let i=0;i<300;i++){
         writeTask(i)
+        const t=writingPrompts[i]
+        if(t.table){
+          const values=t.table.slice(1).map(row=>row.slice(1).map(v=>parseInt(v)))
+          const range=j=>Math.max(...values.map(v=>v[j]))-Math.min(...values.map(v=>v[j]))
+          check(t.hint.includes(range(0)+' sang '+range(3)+' điểm'),'chart range '+i)
+          check(!/undefined|NaN/.test(t.sample),'missing number')
+        }
         check(wordCount(writingPrompts[i].sample)>=writingPrompts[i].goal,'short '+i)
         el('modelAnswer').open=true
         check(document.documentElement.scrollWidth<=innerWidth,'writing '+i)

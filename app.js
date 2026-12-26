@@ -424,7 +424,7 @@ function usageQuiz(g,ids){
 function usageQuestion(){
  const {g,queue,pos,errors}=usageRun
  const q=quizGroup(g).cards[queue[pos]]
- const task=taskPlus(q.a,q.example+' — '+q.note,q.o)
+ const task=taskPlus(q.a,g>=100?q.note:q.example+' — '+q.note,q.o)
  if(!q.o.length)currentPlus.correct=v=>norm(v).replace(/[.,!?]+$/,'').replace(/ +/g,' ')===norm(q.a).replace(/[.,!?]+$/,'')
  currentPlus.errorKey='usage:'+g+':'+q.i
  currentPlus.log=ok=>{
@@ -688,12 +688,12 @@ Science funding|Public research money should be spent only on projects with imme
  const goal=course===2?250:course===1?n>=8?300:80:n<6?50:100
  return {name,task,hint,course,goal}
 }))
+const chartLanguage=[["Cycling accounted for very different shares of the journey to work","commuters cycled to work"],["The survey tracked how widely local buses and trains were used","residents used public transport"],["Train punctuality varied considerably over the period covered","trains ran on time"],["The figures document changes in the prevalence of remote working","employees worked remotely"],["Access to paid training differed markedly among employees","workers received paid training"],["The survey followed graduates into their first six months after university","graduates found employment within six months"],["Rental housing occupied a different share of the housing market in each area","households rented their homes"],["The installation of domestic solar panels followed several regional patterns","homes had solar panels"],["Wind supplied very different proportions of the electricity generated locally","electricity came from wind"],["Glass recycling was measured at household level","households recycled glass"],["The survey recorded the reach of local library services","residents visited a public library"],["The popularity of studying abroad varied both geographically and over time","students studied abroad"],["Participation in evening education among adults changed substantially","adults took evening classes"],["The provision of free school meals was far from uniform","schools provided meals free of charge"],["The journey to school was made on foot by varying proportions of pupils","pupils walked to school"],["The figures illustrate regional differences in children's participation in music","children played an instrument"],["Rates of car ownership among families changed across the survey period","families owned a car"],["Walking made up a changing share of all journeys","journeys were made on foot"],["The use of online ticketing differed among passengers","passengers bought tickets online"],["The commuting figures distinguish people living beyond city limits","commuters lived outside the city"],["The figures measure the extent of dedicated cycling infrastructure","roads had dedicated cycle lanes"],["Residents expressed different levels of satisfaction with local parks","residents were satisfied with their parks"],["Overnight stays accounted for varying proportions of visits","visitors stayed overnight"],["Rail travel attracted different shares of the tourist market","tourists travelled by train"],["The availability of breakfast varied among hotels","hotels offered breakfast"],["The figures give a snapshot of room occupancy each July","rooms were occupied in July"],["Travel agents handled a changing proportion of all reservations","bookings went through travel agents"],["Free admission was available at varying shares of museums","museums admitted visitors free of charge"],["The survey measured how frequently visitors returned within twelve months","visitors returned within a year"],["Attendance at live performances was recorded among adults","adults attended live performances"],["Cinemas sold varying proportions of their tickets online","cinema tickets were sold online"],["Electronic books accounted for different shares of library loans","books were borrowed in digital form"],["The figures compare the reach of daily newspapers","people read daily newspapers"],["Household subscriptions to streaming services changed over the survey period","households subscribed to a streaming service"],["The survey tracked podcast listening as a share of the total audience","listeners chose podcasts"],["Live news attracted varying proportions of television viewers","viewers watched live news"],["Mobile banking reached different proportions of the adult population","adults used mobile banking"],["The use of cash at the checkout varied among shoppers","shoppers paid in cash"],["Retailers differed in their willingness to accept contactless payments","retailers accepted contactless payments"],["The figures track the take-up of online grocery shopping","customers ordered groceries online"],["The proportion of firms selling goods abroad varied considerably","companies exported goods"],["Research investment was measured by the share of firms participating","businesses invested in research"],["The survey examined recruitment through apprenticeship schemes","firms recruited apprentices"],["Part-time work accounted for varying shares of employment","staff worked part time"],["The data show how often managerial posts were filled from within","managers were promoted internally"],["Bus travel formed a changing component of the journey to work","employees went to work by bus"],["The figures provide a measure of recruitment speed","vacancies were filled within a month"],["Trade union membership varied as a proportion of the workforce","workers belonged to a union"],["The survey examined regular exercise among adults","adults exercised weekly"],["The data compare the proportions of people meeting a seven-hour sleep threshold","people slept for at least seven hours"],["Home vegetable growing was recorded as a household activity","households grew vegetables"],["The figures indicate how common shared evening meals were among families","families ate dinner together"],["Bringing a packed lunch to school varied in popularity","students brought packed lunches"],["Use of public swimming pools differed among local populations","residents used public pools"],["The survey tracked regular participation in voluntary work","adults volunteered regularly"],["The figures concern public involvement in neighbourhood meetings","residents attended community meetings"],["Patients used online appointment systems to varying degrees","patients booked appointments online"],["Weekend medical services were offered by different proportions of clinics","clinics offered weekend appointments"],["The figures compare the distribution of doctors between rural and other areas","doctors worked in rural areas"],["Access to same-day care varied among patients","patients received care on the same day"],["The data record household access to broadband","households had broadband access"],["The survey measured smartphone ownership among adults","adults owned a smartphone"],["Digital textbooks were used in varying proportions of schools","schools used digital textbooks"],["Completion rates for online courses varied among students","students completed their online courses"],["The figures measure teachers' access to technical assistance","teachers received technical support"],["The survey tracked the availability of electronic devices for loan","libraries lent electronic devices"],["The data show the prevalence of double glazing in homes","homes had double glazing"],["Compliance with building energy standards varied over time","buildings met the energy standards"],["Landfill accounted for different shares of waste disposal","waste went to landfill"],["The figures measure the use of recycled materials in packaging","packaging was made from recycled materials"],["The application of drip irrigation varied among farms","farms used drip irrigation"],["Fruit cultivation occupied varying shares of agricultural land","farmland was devoted to fruit production"],["Local markets handled different proportions of food sales","food was sold through local markets"],["Industrial consumption represented a changing share of water use","water was used by industry"],["Forest cover varied as a share of total land area","land was covered by forest"],["The figures compare the allocation of urban land to parks","urban space was reserved for parks"],["The survey measured proximity to bus services among residents","residents lived near a bus stop"],["Ownership of two bicycles was recorded at household level","households owned two bicycles"],["Engineering attracted different proportions of students","students chose engineering"],["The share of university places going to women varied over time","university places were awarded to women"],["The data describe the international reach of academic publishing","research papers were published internationally"],["The figures track participation in education after graduation","graduates continued their studies"],["Second-language study varied in popularity among students","students learned a second language"],["Overseas holidays attracted varying shares of families","families took holidays abroad"],["The survey recorded attendance at art galleries among adults","adults visited art galleries"],["Delivery punctuality varied over the four observations","deliveries arrived on time"],["Sunday opening was measured as a share of all shops","shops opened on Sundays"],["The availability of vegetarian meals varied across the restaurant sector","restaurants offered vegetarian meals"]]
 function chartTask(subject,i){
  const places=['Branton','Easthill','Millford','Torrance','Westford','Linton','Riverton','Clayton','Deansby','Oakfield','Newton','Greendale']
  const city=[0,1,2,3].map((_,j)=>places[(i*5+j*7+Math.floor(i/12))%12])
  const year=1998+i%13,years=[year,year+5,year+10,year+15]
  const y=years.at(-1)
- const choose=(...options)=>options[(i+Math.floor(i/options.length))%options.length]
  const rows=city.map((name,k)=>{
   const v=years.map((_,j)=>12+((i+7)*(k+5)*17+j*13+(i+1)*j*(k+1)*7+j*j*3+k*11+Math.floor(i/75)*(k+2)*(j+1)*13)%75)
   return {name,v}
@@ -706,64 +706,113 @@ function chartTask(subject,i){
    taken.add(v[j])
   }
  }
- const ranked=j=>[...rows].sort((a,b)=>b.v[j]-a.v[j])
- const [a,b,c,d]=ranked(0),[x,z,w,f]=ranked(3)
- const gap=a.v[0]-d.v[0],end=x.v[3]-f.v[3]
  // Keep adjacent points and endpoints distinct for directional comparisons.
  for(const row of rows)for(let j=1;j<4;j++){
   let v=row.v[j]
   while(row.v.slice(0,j).includes(v)||rows.some(other=>other!==row&&other.v[j]===v))v=(v+1)%90+1
   row.v[j]=v
  }
+ const ranked=j=>[...rows].sort((a,b)=>b.v[j]-a.v[j])
+ const [a,b,c,d]=ranked(0),[x,z,w,f]=ranked(3)
+ const gap=a.v[0]-d.v[0],end=x.v[3]-f.v[3]
  const title=subject.charAt(0).toUpperCase()+subject.slice(1)
  const task='The table shows the percentage of '+subject+' in four regions between '+year+' and '+y+'. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.'
- const intro=choose('The figures compare four regions in terms of the proportion of '+subject+' over a fifteen-year period beginning in '+year+'.','The table records regional differences in the percentage of '+subject+'. Figures are provided at five-year intervals from '+year+' to '+y+'.','Data for '+city.slice(0,3).join(', ')+' and '+city[3]+' illustrate how the share of '+subject+' varied across four survey years.','Covering the period from '+year+' to '+y+', the table presents four regional estimates of the percentage of '+subject+' at each of four points in time.')
- const rising=rows.filter(r=>r.v[3]>r.v[0]).length
- const overall=(x===a?x.name+' ranked first at both ends of the period':x.name+' replaced '+a.name+' at the top of the ranking')+', while '+(d===f?d.name+' occupied the lowest position in both years':f.name+' recorded the lowest final figure')+'.'
- const span=end===gap?'was the same at the beginning and end':end>gap?'was wider in the final year than in the first':'narrowed between the first and last observations'
- const overview=choose('Overall, '+overall+' The gap between the highest and lowest figures '+span+'.','The clearest comparison is that the range of regional values '+span+'. In terms of individual regions, '+overall,'Looking at the overall pattern, '+overall+(rising===0?' All four figures ended below their initial levels.':rising===4?' Each of the four regional percentages increased over the period.':' In '+['zero','one','two','three'][rising]+' of the four regions the final percentage exceeded the starting value.'))
- const base=choose('In '+year+', '+a.name+' led with '+a.v[0]+'%, followed by '+b.name+' at '+b.v[0]+'%. At the opposite end of the scale, '+d.name+' registered '+d.v[0]+'%, compared with '+c.v[0]+'% in '+c.name+'.','At the outset, the four figures ranged from '+d.v[0]+'% in '+d.name+' to '+a.v[0]+'% in '+a.name+'. Between these extremes were '+c.name+' and '+b.name+', with respective shares of '+c.v[0]+'% and '+b.v[0]+'%.','The first survey put '+a.name+' ahead of '+b.name+' by '+(a.v[0]-b.v[0])+' percentage points, with figures of '+a.v[0]+'% and '+b.v[0]+'% respectively. The two remaining regions, '+c.name+' and '+d.name+', stood at '+c.v[0]+'% and '+d.v[0]+'%.')
- const m=ranked(1)[0],n=ranked(2)[0]
- const middle='By '+years[1]+', the largest share was recorded in '+m.name+' ('+m.v[1]+'%). Five years later, '+(m===n?'the same region still held first place':n.name+' was in the lead')+' with '+n.v[2]+'%, whereas the corresponding proportion for '+ranked(2)[3].name+' was '+ranked(2)[3].v[2]+'%.'
- const detail=rows.sort((p,q)=>Math.abs(q.v[3]-q.v[0])-Math.abs(p.v[3]-p.v[0]))[0]
- const delta=detail.v[3]-detail.v[0]
- const close=choose('The final distribution was headed by '+x.name+' at '+x.v[3]+'%, followed in descending order by '+z.name+' ('+z.v[3]+'%), '+w.name+' ('+w.v[3]+'%) and '+f.name+' ('+f.v[3]+'%).','In the last survey, '+x.name+' and '+z.name+' accounted for the two highest rates, at '+x.v[3]+'% and '+z.v[3]+'% respectively. The figures for '+w.name+' and '+f.name+' were lower, at '+w.v[3]+'% and '+f.v[3]+'%.')+' This left a difference of '+end+' percentage points between the extremes, compared with '+gap+' points at the start. Over the entire period, '+detail.name+' recorded a net '+(delta>0?'increase':'decrease')+' of '+Math.abs(delta)+' percentage points, moving from '+detail.v[0]+'% to '+detail.v[3]+'%.'
- const mode=i%3,kind=['Table','Line graph','Bar chart'][mode]
- const desc=kind.toLowerCase()
- const report=[intro,overview,base+' '+middle,close].join('\n\n').replace(/table/g,desc)
- const point=(r,j)=>r.v[j]+'%'
- const trace=(r,index)=>{
-  const [v0,v1,v2,v3]=r.v
-  const change=(u,v)=>u<v?'rose':u>v?'fell':'remained unchanged'
-  const peak=Math.max(...r.v),low=Math.min(...r.v)
-  const highYear=years[r.v.indexOf(peak)],lowYear=years[r.v.indexOf(low)]
-  if(index===0)return r.name+' began at '+v0+'%. Its share '+change(v0,v1)+' to '+v1+'% over the next five years and then '+change(v1,v2)+' to '+v2+'% in '+years[2]+'. The final reading of '+v3+'% was '+Math.abs(v3-v0)+' percentage points '+(v3>v0?'above':'below')+' its initial level.'
-  if(index===1)return 'In '+r.name+', the highest recorded value was '+peak+'% in '+highYear+', compared with a low of '+low+'% in '+lowYear+'. This gives a spread of '+(peak-low)+' percentage points across the four observations.'
-  if(index===2)return 'Turning to '+r.name+', the figures for the first two years were '+v0+'% and '+v1+'% respectively. The corresponding percentages in '+years[2]+' and '+y+' were '+v2+'% and '+v3+'%, leaving this region in '+['first','second','third','fourth'][ranked(3).indexOf(r)]+' place at the end.'
-  return 'Finally, '+r.name+' moved from '+v0+'% at the beginning to '+v3+'% at the end. Its largest recorded share, '+peak+'%, came in '+highYear+', while its smallest, '+low+'%, was observed in '+lowYear+'.'
+ const mode=i%3,kind=['Table','Line graph','Bar chart'][mode],desc=kind.toLowerCase()
+ const [opening,metric]=chartLanguage[i]
+ const point=n=>Math.abs(n)+' percentage point'+(Math.abs(n)===1?'':'s')
+ const rank=(r,j)=>['first','second','third','fourth'][ranked(j).indexOf(r)]
+ const direction=(p,q)=>q>p?'rose':'fell'
+ const difference=(p,q)=>point(p-q)+(p>q?' above ':' below ')
+ const delta=r=>r.v[3]-r.v[0]
+ const high=rows.map(r=>Math.max(...r.v)),low=rows.map(r=>Math.min(...r.v))
+ const top=rows[high.indexOf(Math.max(...high))],bottom=rows[low.indexOf(Math.min(...low))]
+ const share=(r,j)=>r.v[j]+'% in '+r.name
+ const first=ranked(0),last=ranked(3)
+ const rising=rows.filter(r=>delta(r)>0).length
+ const spread=years.map((_,j)=>ranked(j)[0].v[j]-ranked(j)[3].v[j])
+ const net=[...rows].sort((p,q)=>Math.abs(delta(q))-Math.abs(delta(p)))[0]
+ const peak=Math.max(...top.v),floor=Math.min(...bottom.v)
+ const peakYear=years[top.v.indexOf(peak)],floorYear=years[bottom.v.indexOf(floor)]
+ const intro=[
+  opening+'. The '+desc+' compares four regions at five-year intervals between '+year+' and '+y+'.',
+  'The '+desc+' presents four regional surveys conducted from '+year+' to '+y+'. '+opening+'.',
+  'Between '+year+' and '+y+', the percentage of '+subject+' was recorded every five years in '+city.slice(0,3).join(', ')+' and '+city[3]+'.',
+  opening+'. Each figure in the '+desc+' is a percentage, with observations for '+years.slice(0,3).join(', ')+' and '+y+'.'
+ ][i%4]
+ const lead=x===a?a.name+' held the highest share at both the start and the end':x.name+' moved from '+rank(x,0)+' place to lead the four regions'
+ const tail=d===f?d.name+' was last in both years':f.name+' ended the period at the bottom of the ranking'
+ const range=end===gap?'was identical in the first and final years':end>gap?'was greater at the end than at the outset':'was smaller in the last year than in the first'
+ const risingNames=rows.filter(r=>delta(r)>0).map(r=>r.name)
+ const general=[
+  'the proportion of '+subject+' fell overall in each region',
+  risingNames[0]+' was the only region where the proportion of '+subject+' increased overall',
+  'the share of '+subject+' rose overall in '+risingNames.join(' and ')+' but declined elsewhere',
+  'the percentage of '+subject+' rose in all regions except '+rows.find(r=>delta(r)<0)?.name,
+  'all four regions saw an overall increase in the proportion of '+subject
+ ][rising]
+ const netChange='the largest net '+(delta(net)>0?'gain':'fall')+' was in '+net.name+' ('+point(delta(net))+')'
+ const limits=top===bottom?top.name+' recorded both the highest and the lowest percentages in the series':top.name+' registered the highest single reading and '+bottom.name+' the lowest'
+ const overview=[
+  'Overall, '+lead+', while '+tail+' at '+f.v[3]+'%. Over the fifteen years, '+general+'.',
+  'On balance, '+general+'. In absolute terms, '+netChange+', from '+net.v[0]+'% to '+net.v[3]+'%.',
+  'The regional gap in the share of '+subject+' '+range+'. By '+y+', '+lead+' with '+x.v[3]+'%.',
+  'Across the four surveys, '+limits+' (a range of '+point(peak-floor)+'). Comparing '+year+' with '+y+', '+general+'.',
+  'Overall, '+general+'. By the final survey in '+y+', '+lead+' at '+x.v[3]+'%, while the gap between the two extremes '+range+'.'
+ ][i%5]
+ function trend(r,form){
+  const [p,q,u,v]=r.v
+  const mid=q>u?'declined':'climbed'
+  const trajectory=p<q&&q<u&&u<v?'rose at every observation':p>q&&q>u&&u>v?'fell at every observation':q>p&&q>u?'reached a local peak in '+years[1]:q<p&&q<u?'reached a local low in '+years[1]:'changed direction after '+years[2]
+  return [
+   'In '+r.name+', '+p+'% of '+metric+' in '+year+'. The figure '+direction(p,q)+' to '+q+'% five years later and '+mid+' to '+u+'% in '+years[2]+', before ending at '+v+'%.',
+   r.name+' went from '+p+'% to '+v+'%, a net '+(v>p?'gain':'loss')+' of '+point(v-p)+'. The intervening figures, '+q+'% and '+u+'% respectively, show how the position changed during those fifteen years.',
+   'For '+r.name+', the highest of the four figures was '+Math.max(...r.v)+'% in '+years[r.v.indexOf(Math.max(...r.v))]+'. Its lowest share was '+Math.min(...r.v)+'%, recorded in '+years[r.v.indexOf(Math.min(...r.v))]+', giving a range of '+point(Math.max(...r.v)-Math.min(...r.v))+'.',
+   r.name+' ranked '+rank(r,0)+' in '+year+' at '+p+'%. By '+years[2]+', its figure stood at '+u+'%, '+difference(u,q)+'the level recorded five years earlier, and the region finished in '+rank(r,3)+' place at '+v+'% in '+y+'.',
+   'The percentage in '+r.name+' '+trajectory+'. From a starting point of '+p+'%, the figure moved to '+q+'% and then '+u+'% in successive surveys. By '+y+' it stood at '+v+'%.',
+   'In the first half of the series, '+r.name+' recorded values of '+p+'% and '+q+'%. Over the final five years its share '+direction(u,v)+' by '+point(u-v)+', from '+u+'% to '+v+'%.',
+   'By '+y+', '+v+'% of '+metric+' in '+r.name+'. This put the region '+rank(r,3)+' overall, compared with '+rank(r,0)+' place in '+year+', when the equivalent proportion was '+p+'%.'
+  ][form%7]
  }
- const line=[intro.replace(/table/g,desc),overview,trace(a,0)+' '+trace(b,1),trace(c,2)+' '+trace(d,3)].join('\n\n')
- const compare=years.map((yr,j)=>{
-  const [h,u,v,l]=ranked(j)
-  if(j===0)return base
-  if(j===1)return 'Five years later, '+h.name+' stood at '+point(h,j)+', which put it '+(h.v[j]-u.v[j])+' percentage points ahead of its closest neighbour in the ranking, '+u.name+'. At the lower end, '+v.name+' recorded '+point(v,j)+' and '+l.name+' just '+point(l,j)+'.'
-  if(j===2)return 'In the third survey, conducted in '+yr+', the figures for '+h.name+' and '+l.name+' were '+point(h,j)+' and '+point(l,j)+' respectively. The gap between them was '+(h.v[j]-l.v[j])+' points, against a difference of '+(u.v[j]-v.v[j])+' points between the two middle regions, '+u.name+' and '+v.name+'.'
-  return close
- })
- const bars=[intro.replace(/table/g,desc),overview,compare.slice(0,2).join(' '),compare.slice(2).join(' ')].join('\n\n')
- const model=mode===1?line:mode===2?bars:report
+ function snapshot(j,form){
+  const [h,m,n,l]=ranked(j),yr=years[j]
+  return [
+   'In '+yr+', '+h.v[j]+'% of '+metric+' in '+h.name+', compared with just '+share(l,j)+'. The corresponding figures for '+m.name+' and '+n.name+' were '+m.v[j]+'% and '+n.v[j]+'%, respectively.',
+   'The '+yr+' results ranged from '+share(l,j)+' to '+share(h,j)+'. Between these two extremes, '+m.name+' led '+n.name+' by '+point(m.v[j]-n.v[j])+', with shares of '+m.v[j]+'% and '+n.v[j]+'%.',
+   'Taking '+yr+' as a reference point, the closest rival to '+h.name+' ('+h.v[j]+'%) was '+m.name+' ('+m.v[j]+'%). Both were ahead of '+n.name+' and '+l.name+', where the shares were '+n.v[j]+'% and '+l.v[j]+'%.',
+   'The gap between '+h.name+' and '+l.name+' in '+yr+' amounted to '+point(spread[j])+'. In that year the figure for '+h.name+' was '+h.v[j]+'%, placing it '+point(h.v[j]-m.v[j])+' ahead of second-placed '+m.name+'.',
+   'Of the four regions surveyed in '+yr+', '+l.name+' had the smallest proportion, at '+l.v[j]+'%. This was '+point(n.v[j]-l.v[j])+' below the next lowest figure, recorded in '+n.name+', and '+point(spread[j])+' below that of '+h.name+'.'
+  ][form%5]
+ }
+ const detail='The difference between the largest and smallest shares was '+point(gap)+' in '+year+' and '+point(end)+' in '+y+'.'
+ const extremes='Across all sixteen observations, values ranged from '+share(bottom,bottom.v.indexOf(floor))+' in '+floorYear+' to '+share(top,top.v.indexOf(peak))+' in '+peakYear+'.'
+ const order=i%2?first:last
+ let body
+ if(mode===1)body=[trend(order[0],i)+' '+trend(order[1],i+2),trend(order[2],i+4)+' '+trend(order[3],i+6)]
+ else if(mode===2)body=[snapshot(0,i)+' '+snapshot(1,i+2),snapshot(2,i+1)+' '+snapshot(3,i+3)]
+ else body=[snapshot(0,i)+' '+trend(net,i+2),snapshot(3,i+1)+' '+(i%2?extremes:detail)]
+ const text=[intro,overview,...body]
+ if(text.join(' ').split(/\s+/).length<150)text[3]+=' '+(mode===1?detail:mode===2?extremes:snapshot(1,i+4))
+ if(text.join(' ').split(/\s+/).length<150)text[2]+=' '+snapshot(2,i+2)
+ const model=text.join('\n\n')
  return {course:2,name:title,goal:150,mode,kind:'Academic Task 1 · '+kind,task:task.replace('table',desc),table:[['Region',...years],...city.map(name=>[name,...rows.find(r=>r.name===name).v.map(v=>v+'%')])],hint:'Tổng quan so sánh '+a.name+' đầu kỳ với '+x.name+' cuối kỳ. Khoảng cách cao nhất và thấp nhất chuyển từ '+gap+' sang '+end+' điểm phần trăm. Không suy đoán nguyên nhân.',sample:model}
 }
 // IDs 0–35 and 100–147 are permanent: drafts and the mistake book depend on them.
 writingPrompts.forEach((t,i)=>{t.sample=writingModels[i]})
+function miniHint(sample){
+ const cues=[['Could','Dùng Could để nhờ giúp đỡ một cách lịch sự.'],['Would you','Would you mở đầu lời mời hoặc câu hỏi về lựa chọn.'],['because','Because nối ý chính với lý do.'],['Please','Please làm lời yêu cầu nhẹ nhàng hơn.'],['Let’s','Let’s dùng để đề nghị cùng làm một việc.'],['I’ll','I’ll diễn tả ý định hoặc lời hứa.'],['How','How mở đầu câu hỏi về cách thức, giá hoặc trải nghiệm.'],['but','But nối hai ý tương phản.'],['before','Before giúp sắp xếp hai hành động theo thời gian.'],['after','After chỉ một mốc thời gian hoặc hành động xảy ra trước.']]
+ return cues.find(([key])=>sample.replaceAll("'",'’').includes(key))?.[1]||'Viết rõ tình huống ở câu đầu. Dùng câu sau để thêm một chi tiết giúp người đọc hiểu rõ hơn.'
+}
 for(const [name,sample] of miniWriting){
- writingPrompts.push({name,course:0,task:name+'. Viết hai câu tiếng Anh, thêm một chi tiết phù hợp.',sample,goal:6,kind:'Viết theo tình huống',hint:'Xác định người nhận và mục đích. Viết ý chính trước, sau đó bổ sung lý do, lời đề nghị hoặc thông tin cụ thể.'})
+ writingPrompts.push({name,course:0,task:name+'. Viết hai câu tiếng Anh, thêm một chi tiết phù hợp.',sample,goal:6,kind:'Viết theo tình huống',hint:miniHint(sample)})
 }
 for(const [photo,words,sample] of photoWriting){
  writingPrompts.push({course:1,photo:1000+Number(photo),name:words.split(', ').join(' + '),goal:1,kind:'Write a sentence based on a picture',task:'Write ONE sentence describing the picture. Use both words. You may change their forms or order. Words: '+words+'.',hint:'Chỉ mô tả điều nhìn thấy. Kiểm tra hai từ khóa “'+words+'”, chủ ngữ và động từ đã chia.',sample})
 }
-for(const [name,request,reply] of businessMail){
- writingPrompts.push({name,course:1,kind:'Respond to a written request',task:'Subject: '+name+'\n\nHello, '+request+'\n\nBest, Alex\n\nRespond to Alex. Address both points in the message and provide relevant details.',goal:25,hint:'Đọc riêng từng yêu cầu trong thư. Trả lời trực tiếp, bổ sung chi tiết giúp người nhận hành động và dùng cách kết thư phù hợp.',sample:'Dear Alex,\n\n'+reply+'\n\nBest regards,\nJamie'})
+for(const [name,request,reply,who,role,directions] of businessMail){
+ const first=who.split(' ')[0]
+ const task=`From: ${who}\nTo: ${role}\nSubject: ${name}\n\n${request}\n\nWrite a reply on behalf of the ${role.toLowerCase()} team. ${directions}`
+ const sample=`Dear ${first},\n\n${reply}\n\nBest regards,\n${role}`
+ writingPrompts.push({name,course:1,kind:'Respond to a written request · 10 phút',task,goal:25,hint:'Bạn đại diện cho bộ phận '+role+'. Kiểm tra đủ hai yêu cầu trong thư, rồi nêu rõ bước tiếp theo cho '+first+'.',sample})
 }
 writingPrompts.push(...chartSubjects.map(chartTask))
 const listeningSet=[...extraListening,...academicBank[0]]
@@ -800,7 +849,7 @@ function skillsHome(c=0,k=0,pg=0){
  panelPage('/ky-nang/'+c+(k||pg?'-'+k+'-'+pg:''),'Nghe, đọc và viết','<div class="filters">'+filters+'</div><div class="filters">'+tabs+'</div><small>'+['Bài nghe ngắn dùng giọng đọc của thiết bị.','Đọc kỹ yêu cầu và đối chiếu chi tiết trước khi trả lời.','Viết trước khi mở bài mẫu. Bản nháp lưu trên thiết bị.'][k]+' Bài luyện riêng theo kỹ năng, không phải đề thi chính thức.</small>'+nav+list+nav)
 }
 function passageIntro(g,t){
- const controls=t.listen?`<div class="filters"><button onclick="loopSpeak(quizGroup(${g}).text)">▷ Nghe</button><button onclick="loopSpeak(quizGroup(${g}).text,0.8)">Nghe chậm</button><button onclick="stopPlayback()">Dừng</button></div><details><summary>Xem lời bài nghe</summary><p lang="en">${safe(t.text)}</p></details>`:`<article lang="en">${safe(t.text)}</article>`
+ const controls=t.listen?`<div class="filters"><button onclick="loopSpeak(quizGroup(${g}).text)">▷ Nghe</button><button onclick="loopSpeak(quizGroup(${g}).text,0.8)">Nghe chậm</button><button onclick="stopPlayback()">Dừng</button></div><details><summary>Xem lời bài nghe</summary><p lang="en">${safe(t.text)}</p></details>`:`<article lang="en" style="white-space:pre-line">${safe(t.text)}</article>`
  const source=t.source?`<small>Chọn đoạn và biên soạn lời giải từ <a href="https://rajpurkar.github.io/SQuAD-explorer/" target="_blank" rel="noopener">SQuAD 1.1</a> · <a href="https://en.wikipedia.org/wiki/${encodeURIComponent(t.source)}" target="_blank" rel="noopener">Wikipedia contributors</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></small>`:''
  const hint=t.source?'Short answers · Tối đa ba từ hoặc số lấy nguyên văn từ bài.':t.cards[0].o.length?'':t.listen?'Nghe ba câu, điền cụm còn thiếu theo thứ tự.':'Trả lời câu hỏi hoặc điền chỗ trống bằng một từ trong đoạn.'
  return link('← Danh sách bài','backToSet('+t.course+','+(t.listen?0:1)+','+g+')')+'<section id="passageText" class="panel">'+controls+'<small>'+hint+'</small>'+source+'</section>'
