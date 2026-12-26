@@ -405,3 +405,28 @@ dialog.lookup,#matches{overscroll-behavior:contain}
 #referenceCount{display:block;margin:10px 0}
 #usageQuiz,#reference details{scroll-margin-top:12px}
 #usageQuiz h3{overflow-wrap:anywhere}
+
+.examJump{display:none}
+#dictExtra li{margin:12px 0}
+#dictExtra ol{padding-left:22px}
+#matches .dictCredit{display:block;margin:14px 0;line-height:1.6}
+#matches .dictCredit a{display:inline}
+#matches .filters{flex-wrap:wrap}
+#matches .wordActions button,#matches .filters button,#matches summary{min-height:44px}
+#matches .entry,#matches summary,#matches .filters button{overflow-wrap:anywhere;max-width:100%;white-space:normal}
+@media(max-width:760px){
+ .timerbar:has(~ .split .examJump){height:58px;min-height:58px}
+ .examJump{position:sticky;top:58px;z-index:3;display:flex;background:var(--paper);border-bottom:1px solid var(--rule)}
+ .examJump button{flex:1;min-height:44px;justify-content:center;font-size:14px;color:var(--accent)}
+ .examJump button+button{border-left:1px solid var(--rule)}
+ .timerbar~.split:has(.examJump) :is(.reading,.answers,.panel[id^="q"]){scroll-margin-top:110px}
+ .answers input:not([type=radio]),.answers textarea,#quick{font-size:16px}
+ .answers textarea{max-height:48dvh}
+ .choice{display:flex;gap:8px;align-items:baseline}
+ .choice input[type=radio]{flex:none;width:18px;height:18px;accent-color:var(--accent)}
+ #matches .sentenceBlock button{min-height:44px}
+}
+
+#essayText{display:block;width:100%;max-width:100%;margin:16px 0;font-size:16px;line-height:1.6;max-height:52dvh}
+#passageText article{max-height:42dvh;overflow:auto}
+#passageText summary,#essayText~details summary{padding:12px 0}
