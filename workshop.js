@@ -74,6 +74,7 @@ function submitCheck(){
    else if(input.checked)input.parentElement.classList.add('bad')
   })
   el('why'+i).innerHTML=`<p class="${ok?'good':'bad'}">${ok?'Đúng':choices[i]?'Sai':'Bỏ trống'} · <b class="answerRight">${safe(q.answer)}</b></p><p>${safe(q.why)}</p>`+link('Ôn lại bài',`intro(${q.id})`)
+  addProof(el('why'+i).parentElement.querySelector('article'),el('why'+i),q)
  })
  learning.checks??={}
  const grade=score+'/'+state.items.length
