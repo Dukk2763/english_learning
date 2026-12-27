@@ -92,21 +92,18 @@ function accentMenu(){
  return `<label>Giọng đọc <select id="voiceRegion">${['en-GB','en-US','en-AU','en-IN','en-CA','en-NZ'].map(x=>`<option>${x}</option>`).join('')}</select></label><small id="regionNote">Giọng có sẵn tùy thiết bị. Dùng tai nghe để tránh thu lại tiếng mẫu.</small>`
 }
 function speakScene(lines){
- if(!window.speechSynthesis)return alert('Cần trình duyệt hỗ trợ đọc văn bản.')
- stopPlayback()
- const locale=el('voiceRegion').value
- const voices=speechSynthesis.getVoices().filter(v=>v.lang.replace('_','-').toLowerCase()===locale.toLowerCase())
- el('regionNote').textContent=voices.length?voices.slice(0,2).map(v=>v.name).join(' · '):'Không tìm thấy giọng '+locale+' trên máy. Trình duyệt sẽ chọn giọng thay thế.'
- lines.forEach((line,i)=>{
-  const u=new SpeechSynthesisUtterance(line)
-  u.lang=locale
-  if(voices.length)u.voice=voices[i%Math.min(2,voices.length)]
-  u.rate=learning.speed||1
-  u.onerror=e=>{
-   if(el('regionNote')&&!['canceled','interrupted'].includes(e.error))el('regionNote').textContent='Không phát được giọng đọc. Hãy thử đổi giọng hoặc kiểm tra cài đặt tiếng Anh.'
-  }
-  speechSynthesis.speak(u)
- })
+ const text=lines.join(' '),locale=el('voiceRegion')?.value||learning.accent||'en-US'
+ const note=el('regionNote')
+ const audio=main.querySelector('audio')
+ const fallback=recordedVoice(text)||audio?.getAttribute('src')
+ const voices=window.speechSynthesis?.getVoices().filter(v=>v.lang.replace('_','-').toLowerCase()===locale.toLowerCase())||[]
+ if(note)note.textContent=voices.length?voices.slice(0,2).map(v=>v.name).join(' · '):'Dùng bản thu khi máy không có giọng đã chọn.'
+ if(!voices.length&&fallback)return loopSpeak(text,1,'en-US',fallback)
+ function next(i){
+  if(i>=lines.length)return
+  loopSpeak(lines[i],1,locale,recordedVoice(lines[i]),ok=>{if(ok!==false)next(i+1)})
+ }
+ next(0)
 }
 function shadow(i){
  i%=clips.length

@@ -9,6 +9,9 @@ with sync_playwright() as pw:
         p.set_default_timeout(5000)
         tools=p.locator('#learnTools button')
         assert tools.count()==12
+        if not tools.first.locator('small').is_visible():
+            p.locator('#showToolNotes').click()
+        assert tools.first.locator('small').is_visible()
         for i in range(12):
             tool=tools.nth(i)
             assert tool.locator('small').is_visible()

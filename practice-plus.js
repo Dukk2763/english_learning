@@ -24,6 +24,37 @@ function navPlus(key,i,max,mode=0){
  return actions([['← Trước',`lab('${key}',${(i+max-1)%max},${mode})`],[(i+1)+' / '+max+' · Đổi bài',`lab('${key}',Math.floor(Math.random()*${max}),${mode})`],['Tiếp →',`lab('${key}',${(i+1)%max},${mode})`]])+
  `<label>Đến bài <input type="number" style="width:95px" min="1" max="${max}" value="${i+1}" onchange="if(this.checkValidity())lab('${key}',this.value-1,${mode})"></label>`
 }
+// Keep the original explanation visible. Add the actual sentence or a precise
+// listening cue only when it can be identified without guessing.
+function answerDetail(prompt,answer,choice='',source='',reason='',typed=false){
+ const p=String(prompt||'').replace(/^~/,'').trim(),a=String(answer??'').trim()
+ if(!a)return ''
+ reason=String(reason||'')
+ const hints=[]
+ if((p.match(/_{2,}/g)||[]).length===1&&!answerContext(p,a)){
+  const full=p.replace(/_{2,}/,()=>a)
+  if(!reason.includes(full))hints.push(['Câu hoàn chỉnh',full])
+ }
+ if(source&&a.length>2&&!/^(true|false|not given|yes|no)$/i.test(a)){
+  const lines=String(source).split(/\||\n|(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean)
+  const match=lines.filter(s=>(' '+norm(s).replace(/[^a-z0-9]+/g,' ')+' ').includes(' '+norm(a).replace(/[^a-z0-9]+/g,' ').trim()+' '))
+  if(match.length===1&&match[0].length<350&&!reason.includes(match[0])&&norm(match[0])!==norm(a))hints.push(['Đối chiếu lời nghe',match[0]])
+ }
+ if(typed&&choice&&norm(choice)!==norm(a)){
+  const tokens=s=>String(s).trim().split(/\s+/)
+  const got=tokens(choice),want=tokens(a)
+  let i=0
+  while(i<got.length&&i<want.length&&norm(got[i])===norm(want[i]))i++
+  if(i<want.length||i<got.length){
+   const note=!got[i]?'Thiếu “'+want.slice(i).join(' ')+'”':!want[i]?'Thừa “'+got.slice(i).join(' ')+'”':
+    want[i+1]&&i+1<want.length&&norm(want[i+1])===norm(got[i])?'Thiếu “'+want[i]+'” trước “'+got[i]+'”':
+    got[i+1]&&norm(got[i+1])===norm(want[i])?'Thừa “'+got[i]+'” trước “'+got[i+1]+'”':'Bạn viết “'+got[i]+'”, đáp án dùng “'+want[i]+'”'
+   hints.push(['Khác ở từ thứ '+(i+1),note])
+  }
+ }
+ return hints.map(([k,v])=>'<p class="answerClue"><b>'+safe(k)+'</b> · '+safe(v)+'</p>').join('')
+}
+
 function answerReason(prompt,answer,reason){
  const detail=String(reason||'')
  const completed=String(prompt).replace('___',()=>answer)
@@ -76,6 +107,7 @@ function checkPlus(value,replay=false){
  const submitted=ok&&!a.manual?'':`<p>${a.options.length?'Bạn chọn':'Bạn viết'} · ${safe(value)}</p>`
  const solution=context&&(!a.prompt||a.prompt===a.target)?'':`<p class="${a.manual?'':'answerRight'}">${a.manual?'Gợi ý dịch':'Đáp án'} · ${safe(a.target)}</p>`
  el('resultPlus').innerHTML=`<section class="panel ${ok?'good':a.manual?'':'bad'}"><b>${a.manual?'Bản dịch tham khảo':ok?'Chính xác':'Cần xem lại'}</b>${submitted}${solution}${context}<p>${safe(answerReason(a.prompt,a.target,a.explanation))}</p></section>`
+ if(!a.manual)el('resultPlus').querySelector('.panel').insertAdjacentHTML('beforeend',answerDetail(a.prompt,a.target,value,a.source,a.explanation,!ok&&!a.options.length))
  if(a.log)a.log(ok,value,replay)
  const story=el('proofStory')
  if(story)addProof(story,el('resultPlus'),{a:a.target,anchor:a.explanation.split('“')[1]?.split('”')[0]})
@@ -1143,6 +1175,7 @@ function partQuestion(){
  const labels=b.hidden?q.o.map((_,i)=>letters[i]):null
  const task=taskPlus(answer,q.e,labels||q.o,false,labels)
  currentPlus.prompt=q.p
+ currentPlus.source=b.audio
  const traps=['Đối chiếu người, động tác và vị trí. Đừng chọn chỉ vì nghe đúng tên đồ vật.','Nghe từ hỏi và mục đích. Một câu trả lời gián tiếp vẫn có thể đúng.','Đánh dấu người nói và thông tin được sửa lại.','Phân biệt thông báo hiện tại với việc sắp làm.','Xác định từ loại còn thiếu trước khi dịch.','Đọc câu trước và sau để nhận ra từ nối và đại từ.','Tìm câu chứng minh, kiểm tra ngày giờ và đối tượng.']
  const tip=partRun.placement?'Đọc lại cấu trúc và đối chiếu với lời giải.':isToe(t)?traps[b.part-1]:si===0?'Nghe cả đoạn sửa thông tin, kiểm tra chính tả và số ít hoặc nhiều.':readingType(q)>=4?'Đọc toàn đoạn và loại phương án chỉ lặp từ khóa nhưng sai ý chính.':q.o.length?'False cần bằng chứng trái ngược. Thiếu bằng chứng thì chọn Not Given.':'Chép đúng từ trong bài và kiểm tra giới hạn từ.'
  currentPlus.errorKey=partRun.placement?'entry:'+diagnostic.indexOf(q):['exam',t,si,j,b.qs.indexOf(q)].join(':')
@@ -1155,7 +1188,7 @@ function partQuestion(){
   log.n++;if(ok)log.ok++
   saveLearning()
   }
-  el('resultPlus').innerHTML+='<article>'+safe(b.audio?.replaceAll('|',' '))+'</article><p><b>Bẫy thường gặp</b> · '+tip+'</p>'+btn(pos+1===qs.length?'Xem kết quả':'Câu tiếp theo','nextPart()')
+  el('resultPlus').innerHTML+=(b.hidden?'<p><b>'+answer+'</b> · '+safe(q.a)+'</p>':'')+(b.audio?'<details><summary>Xem lời thoại</summary><article lang="en">'+safe(b.audio.replaceAll('|',' '))+'</article></details>':'')+'<details><summary>Bẫy thường gặp</summary><p>'+tip+'</p></details>'+btn(pos+1===qs.length?'Xem kết quả':'Câu tiếp theo','nextPart()')
   if(si===1&&b.body)addProof(el('resultPlus').closest('section.panel').querySelector('article'),el('resultPlus'),{...q,gap:b.qs.indexOf(q)+1})
  }
  return `<section class="panel"><small>Câu ${pos+1} / ${qs.length}</small>${b.hidden?'<p class="taskHint">Nghe các phương án theo thứ tự. Chọn chữ cái tương ứng, sau đó xem lời thoại để đối chiếu.</p>':''}${stimulus(b,si)}

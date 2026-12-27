@@ -274,6 +274,23 @@ const diagnostic=lines(`0|My neighbour ___ English every morning.|studies/study/
 24|The river, ___ runs through both towns, flooded.|which/that/what|Mệnh đề bổ sung cho vật sau dấu phẩy dùng which.
 26|Not until the next day ___ they discover the error.|did/have/were|Đảo ngữ ở mệnh đề chính với động từ gốc discover cần did.
 28|The new engine consumes ___ fuel than the old one.|less/fewer/fewest|Fuel là lượng không đếm được, so sánh hơn dùng less.`).map(([index,p,o,e])=>({index:+index,...Q(p,o,e)}))
+;[
+ 'Every morning chỉ thói quen. Với I hoặc they, bạn sẽ dùng study. Studying cần trợ động từ.',
+ 'Nếu bỏ did và chuyển sang câu kể, ta viết The bus arrived on time yesterday.',
+ 'Hour đọc gần như our. Hãy nghe âm đầu thay vì nhìn chữ h, tương tự an honest person.',
+ 'So sánh on 12 August với in August và at noon. Chỉ cách đầu nêu ngày cụ thể.',
+ 'Hai câu đố được so sánh trực tiếp. Easiest dùng để chọn câu dễ nhất trong một nhóm.',
+ 'Careful miêu tả người trong a careful accountant. Carefully miêu tả cách người đó kiểm tra.',
+ 'Thử bỏ cụm of these offices. Chủ ngữ còn lại là Each nên chọn has, không chia theo offices.',
+ 'Người khách trả chìa khóa nên keys là đối tượng nhận hành động. Câu chủ động là A visitor returned the keys yesterday.',
+ '2018 trả lời câu hỏi từ khi nào. Muốn dùng for, hãy thay bằng một khoảng như eight years.',
+ 'Có thể viết lại thành The buyer suggested that we order a smaller quantity. Không dùng suggested to order.',
+ 'Had left cho thấy đây là chuyện đã qua. Thực tế chúng tôi đi muộn nên đã lỡ phà.',
+ 'Muốn dùng Although hoặc Even though, hãy viết thành mệnh đề prices rose sharply.',
+ 'Phần giữa hai dấu phẩy chỉ thêm thông tin về con sông. That không mở đầu được mệnh đề bổ sung này.',
+ 'Trật tự thường là They did not discover the error until the next day. Khi đưa Not until lên đầu, did đứng trước they.',
+ 'Fewer cần danh từ đếm được số nhiều, chẳng hạn fewer litres. Fewest là dạng so sánh nhất.'
+].forEach((note,i)=>diagnostic[i].e+=' '+note)
 function placement(){
  const n=learning.placement.length
  if(n===diagnostic.length){

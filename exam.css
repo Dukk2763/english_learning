@@ -883,3 +883,24 @@ html body #quickForm button.item:active{border-color:var(--accent)}
 #review :is(audio,.review){scroll-margin-top:72px}
 #review .review{overflow-wrap:anywhere}
 @media(max-height:480px){#review :is(audio,.review){scroll-margin-top:12px}}
+#learnTools.shortTools small,#examHint:empty,#examNotes[hidden]{display:none}
+#learnTools.shortTools button,#showToolNotes,.compactActions summary,.lessonReason summary{min-height:44px}
+#learnTools.shortTools{gap:12px 22px;margin-top:6px}
+.compactActions{margin:0}
+.compactActions summary{width:fit-content;margin-left:auto;color:var(--accent);font-size:.92em}
+.compactActions .studyTools,#examNotes:not([hidden]){display:flex;flex-wrap:wrap;gap:6px}
+.compactActions .studyTools button{min-height:44px}
+.lessonReason{border-bottom:1px solid var(--rule);padding-block:6px}
+.lessonReason summary{line-height:1.5;padding-block:10px}
+.answerClue,.lessonReason{overflow-wrap:anywhere}
+.answerClue{border-inline-start:3px solid var(--accent);padding-inline-start:12px}
+body:not(.oneHand) .examTools button[onclick="upgrade.sheet()"]{display:none}
+body:not(.oneHand) .examTools:has(#annotateToggle[hidden]):has([aria-pressed][hidden]){display:none}
+@media(max-width:760px),(max-height:480px){
+ .examTools{gap:6px;margin-block:4px}
+ .examTools button{min-height:44px;padding:6px 10px;font-size:14px}
+ .answerMap{padding:4px 12px;margin-block:6px}
+ .answerMap summary{min-height:44px}
+ #examHint:not(:empty){display:block;padding:6px 0}
+ body.oneHand #examNotes:not([hidden]){flex-wrap:nowrap}
+}
