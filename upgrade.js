@@ -70,13 +70,36 @@ const upgrade={
   if(q&&!/[<>]/.test(q)){this.d.queries=[...new Set([q,...this.d.queries||[]])].slice(0,6);desk.save()}
  },
  panel(){
-  el('learnTools').innerHTML='<div class="filters">'+[['Lộ trình kỹ năng','course'],['Đọc TXT / PDF','reader'],['Phòng nghe','audio'],['Kiểm tra 15 phút mỗi ngày','daily'],['Lịch ôn FSRS','memory'],['Nhật ký học','history'],['Đã lưu','saved']].map(([t,f])=>'<button onclick="upgrade.'+f+'()">'+t+'</button>').join('')+'</div>'
+  const groups=[
+   ['Chọn bài luyện',[
+    ['Thử thách hôm nay','studyHub.daily','Chọn khóa rồi luyện các câu từng sai và kỹ năng còn yếu.'],
+    ['Kiểm tra 15 phút mỗi ngày','upgrade.daily','Bấm Bắt đầu để làm 20 câu điền từ có tính giờ.'],
+    ['Tạo đề','studyHub.custom','Tự chọn khóa, kỹ năng, số câu và thời gian làm bài.'],
+    ['Lộ trình kỹ năng','upgrade.course','Mở từng chủ đề, đọc hướng dẫn rồi chọn Luyện ngay.']
+   ]],
+   ['Tự học và ôn tập',[
+    ['Phòng nghe','upgrade.audio','Phát đoạn nghe, điền từ còn thiếu rồi bấm Kiểm tra.'],
+    ['Đọc TXT / PDF','upgrade.reader','Dán đoạn tiếng Anh hoặc chọn tệp rồi bấm Bắt đầu đọc.'],
+    ['Sổ tay','studyHub.notes','Chọn Thêm từ để ghi lại từ mới và nghĩa tiếng Việt.'],
+    ['Lịch ôn FSRS','upgrade.memory','Xem thẻ đến hạn và ôn những từ dễ quên trước.']
+   ]],
+   ['Theo dõi và quản lý',[
+    ['Tiến bộ','studyHub.stats','Xem kết quả và tìm kỹ năng cần luyện thêm.'],
+    ['Nhật ký học','upgrade.history','Chọn khoảng thời gian để xem lại hoạt động học.'],
+    ['Đã lưu','upgrade.saved','Tìm lại nội dung đã lưu theo từ khóa hoặc loại tài liệu.'],
+    ['Tuỳ chỉnh','studyHub.options','Điều chỉnh cách hiển thị văn bản khi học.']
+   ]]
+  ]
+  el('learnTools').innerHTML=groups.map(([name,items])=>
+   '<div class="toolGroup"><h4>'+name+'</h4>'+items.map(([title,action,hint])=>
+    '<button type="button" onclick="'+action+'()" aria-label="'+title+'" aria-describedby="hint-'+action+'"><strong>'+title+'</strong><small id="hint-'+action+'">'+hint+'</small></button>'
+   ).join('')+'</div>').join('')
  },
  memory(){
   const all=Object.entries(learning.cards).filter(([k,c])=>c.fs&&deck[k])
    .map(([k,c])=>[k,c,this.fs.retrievability(c.fs,new Date(),false)]).sort((a,b)=>a[2]-b[2])
   this.due=all.filter(x=>x[1].day<=dayKey()).map(x=>deck[x[0]])
-  desk.modal('Lịch ôn FSRS','<p>'+this.due.length+' thẻ đến hạn · '+all.length+' thẻ đã đánh giá theo FSRS. Tỉ lệ dưới đây là xác suất nhớ ước tính.</p>'+
+  desk.modal('Lịch ôn FSRS','<p>Sau khi lật thẻ, hãy tự đánh giá mức độ nhớ. FSRS dùng kết quả đó để hẹn ngày ôn tiếp theo.</p><p>'+this.due.length+' thẻ đến hạn · '+all.length+' thẻ đã đánh giá theo FSRS. Tỉ lệ dưới đây là xác suất nhớ ước tính.</p>'+
    (this.due.length?'<button class="primary" onclick="desk.dialog.close();flash.topic=null;cardQueue=upgrade.due.slice(0,20);cardCount=cardQueue.length;flash()">Ôn thẻ dễ quên trước</button>':'')+
    '<div class="filters"><button onclick="upgrade.confused()">Thẻ dễ nhầm</button><button onclick="upgrade.tsv()">Xuất TSV cho Anki</button></div><label>Nhập hai cột Anh và Việt vào sổ tay<input type="file" accept=".txt,.tsv" onchange="upgrade.import(this.files[0])"></label>'+
    all.slice(0,60).map(([k,c,r])=>'<p>'+safe(deck[k].en)+' · '+Math.round(r*100)+'% · '+safe(c.day)+'</p>').join(''))
@@ -294,7 +317,7 @@ const upgrade={
   const c=clips[i],id=c.path.match(/pic-(\d+)-example/)?.[1]
   const vi=pictureTranslations[id]||wordData.pairs.find(x=>norm(x[0])===norm(c.text))?.[1]
   const answer=c.text.match(/\b[a-zA-Z]{4,}\b/g)?.sort((a,b)=>b.length-a.length)[0]
-  desk.modal('Phòng nghe · '+(i+1)+' / '+clips.length,'<div class="filters"><button onclick="upgrade.move(-1)">Trước</button><button onclick="upgrade.move(1)">Tiếp</button><button onclick="upgrade.move(200-upgrade.index)">Câu có bản dịch</button></div>'+
+  desk.modal('Phòng nghe · '+(i+1)+' / '+clips.length,'<p>Nhấn phát để nghe. Muốn nghe lại một đoạn, bấm Đặt A ở đầu đoạn rồi bấm Lặp đến B ở cuối đoạn.</p><div class="filters"><button onclick="upgrade.move(-1)">Trước</button><button onclick="upgrade.move(1)">Tiếp</button><button onclick="upgrade.move(200-upgrade.index)">Câu có bản dịch</button></div>'+
    '<audio id="sampleLab" controls></audio><canvas width="640" height="80" id="waveLab" aria-label="Dạng sóng âm thanh"></canvas><div class="filters"><button id="setA">Đặt A</button><button id="setB">Lặp đến B</button><button id="stopAB">Bỏ lặp</button><select aria-label="Tốc độ" onchange="el(\'sampleLab\').playbackRate=Number(this.value)"><option>1</option><option>0.75</option><option>0.5</option><option>1.25</option></select></div><div id="transLab">'+
    (answer?'<p>'+safe(c.text.replace(answer,' ____ '))+'</p><input id="labBlank" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Điền từ còn thiếu" placeholder="Điền từ còn thiếu"><button class="link" id="labCheck">Kiểm tra</button><p role="status" id="labResult"></p>':'')+
    '<details><summary>Lời thoại</summary>'+safe(c.text)+'<p>'+safe(vi||'')+'</p></details></div><label>Hoặc nghe tệp riêng dưới 20 MB<input type="file" accept="audio/*" id="ownSound"></label><div id="subLab"></div>'+voiceControls())
