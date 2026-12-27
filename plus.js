@@ -775,6 +775,10 @@ const menu=[
  ['settings','Tùy chỉnh và tài khoản','Giao diện · nghe lặp · ngoại tuyến · đồng bộ']]
 function activityGuide(k,m){
  const guides={
+  '':['Chọn bài cho hôm nay','Mới học thì làm Kiểm tra đầu vào. Tiếp theo, mở Lộ trình để chọn mục tiêu, học một bài rồi làm bài luyện. Cuối buổi, vào Lỗi sai để ôn lại.'],
+  chat:['Tập phản xạ hội thoại','Chọn tình huống, đọc lời mở đầu rồi tự trả lời bằng tiếng Anh. Có thể gõ câu hoặc dùng mic nếu trình duyệt hỗ trợ. Đọc góp ý rồi thử nói lại.'],
+  friends:['Học cùng nhóm','Đăng nhập để dùng các tính năng nhóm. Chọn nhóm, xem nhiệm vụ và thời hạn rồi hoàn thành bài luyện được giao.'],
+  admin:['Quản lý lớp học','Kiểm tra lớp và danh sách học viên trước khi giao bài. Xem kết quả theo từng học viên để chọn nội dung ôn tiếp.'],
   insights:['Tìm kỹ năng cần ôn','Chọn khóa học. Mở nhóm có nhiều câu sai, xem lại lời giải rồi làm bài được gợi ý.'],
   scores:['Chọn mốc điểm và bắt đầu','Chọn TOEIC hoặc IELTS, chọn điểm mục tiêu rồi mở một bộ. Làm từng phần và xem lại các câu sai trước khi chuyển bộ.'],
   patterns:['Luyện một cấu trúc','Chọn khóa, chủ đề và bài. Đọc câu mẫu trước, sau đó đổi chế độ để chọn cụm, viết câu, nghe chép hoặc xếp cụm.'],
@@ -792,6 +796,20 @@ function activityGuide(k,m){
   settings:['Tùy chỉnh cách học','Điều chỉnh tốc độ, số lần lặp và giọng đọc. Thử nghe một câu trước khi quay lại bài.']
  }
  const info=guides[k]
+ const tips={
+  dialog:'Khi chép lời thoại, nghe từng lượt ngắn, gõ cả câu và kiểm tra trước khi nghe lượt kế tiếp.',
+  plan:'Bỏ lỡ một ngày thì mở ngày chưa hoàn thành để học bù. Xem lại kỹ năng yếu khi chọn bài ôn.',
+  grammar:'Ví dụ, với She go to school, hãy nhập She goes to school, không chỉ nhập goes.',
+  ipa:'Che phần chữ khi nghe lần đầu. Sau đó tự phát âm hai từ xen kẽ và nghe lại mẫu để kiểm tra.',
+  read:'Với câu suy luận, tìm các chi tiết liên quan trước khi kết luận. Khi lời giải có dẫn chứng, chạm vào đó để trở lại đoạn đọc.',
+  parts:'Ở TOEIC Listening Part 1 và 2, các lựa chọn có thể chỉ hiện chữ cái. Hãy nghe nội dung từng lựa chọn trong bản ghi.',
+  patterns:'Khi xếp câu, chạm lần lượt vào các cụm bên dưới. Chạm cụm đã chọn để bỏ ra nếu nhầm. Ghép đủ cụm rồi bấm Kiểm tra.',
+  scores:'Nếu phải tự nhập, đọc kỹ số từ và gợi ý trên màn hình. Khi bàn phím che nút kiểm tra, ẩn bàn phím rồi cuộn xuống.',
+  tests:'Kiểm tra lại các câu chưa chọn trước khi nộp. Sau khi chấm, xem giải thích từng câu rồi bấm Làm lại câu sai nếu còn lỗi.',
+  shadow:'Nếu trình duyệt không cho dùng mic, hãy nghe một câu, tạm dừng rồi tự nhắc lại. Chú ý trọng âm và chỗ nối âm.',
+  writing:'Với bài viết, dành ít phút lập dàn ý và soát lỗi cuối bài. Với bài nói, trả lời thành tiếng trước khi đọc gợi ý.'
+ }
+ if(info&&tips[k])return helpSteps('Hướng dẫn · '+info[0],[info[1],tips[k]])
  return info?'<details class="activityGuide"><summary>Hướng dẫn · '+safe(info[0])+'</summary><p>'+safe(info[1])+'</p></details>':''
 }
 function lab(k='',n=k==='scores'?preferredBand():0,m=0){
@@ -1782,7 +1800,7 @@ popup.addEventListener('click',event=>{
 function lookupBox(s=''){
  popup.setAttribute('aria-labelledby','lookupTitle')
  popup.innerHTML=`<header class="dictHead"><div class="dictTitle"><h3 id="lookupTitle">Từ điển Anh – Việt</h3><button aria-label="Đóng" onclick="popup.close()"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5L19 19M19 5L5 19"/></svg></button></div>
- <div class="dictSearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="quick" aria-label="Tìm từ" oninput="findPlus(this.value)" placeholder="Nhập từ hoặc cụm từ" autocomplete="off"><button id="clearQuery" aria-label="Xóa từ tìm kiếm" onclick="el('quick').value='';findPlus('');el('quick').focus()">Xóa</button></div></header><div id="matches"></div>`
+ <div class="dictSearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="quick" aria-label="Tìm từ" oninput="findPlus(this.value)" placeholder="Nhập từ hoặc cụm từ" autocomplete="off"><button id="clearQuery" aria-label="Xóa từ tìm kiếm" onclick="el('quick').value='';findPlus('');el('quick').focus()">Xóa</button></div></header>${helpSteps('Cách tra và lưu từ',['Nhập từ hoặc cụm từ tiếng Anh vào ô tìm kiếm. Nếu không thấy từ, thử dạng nguyên mẫu hoặc số ít.','Khi có nút Nghe, chạm để nghe từ. Chạm câu ví dụ để nghe cả câu.','Nếu có biểu tượng sao, chạm để lưu từ vào bộ Đã lưu trong Ôn thẻ.'])}<div id="matches"></div>`
  el('quick').value=s
  popup.querySelector('.dictTitle button').autofocus=!!s
  popup.showModal()

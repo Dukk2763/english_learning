@@ -7,6 +7,7 @@ const desk={
   const d=this.dialog??=document.body.appendChild(document.createElement('dialog'))
   d.className='studyDrawer'
   d.innerHTML='<div class="drawerTitle"><h3>'+safe(title)+'</h3><button aria-label="Đóng" onclick="desk.dialog.close()">×</button></div>'+html
+  d.querySelector('.drawerTitle').insertAdjacentHTML('afterend',drawerHelp(title,d))
   d.onclick=e=>{if(e.target===d){const b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()}}
   if(!d.open)d.showModal()
   d.onclose=()=>{if(!d.open){upgrade.cleanup?.();clearInterval(this.timer);studyHub.refreshDrafts()}}
@@ -146,7 +147,8 @@ const desk={
   clearInterval(this.timer)
   document.body.classList.remove('readingFocus')
   this.dialog?.close()
-  const path=routePath()
+  // Vocabulary updates its filter URL after render.
+  const path=main.querySelector('#search')?'/tu-vung':routePath()
   const exam=!!main.querySelector('.timerbar')
   const compact=exam||!!main.querySelector('#patternQuiz,#feedback,#picChoices,#typedPlus,#tileBank')
   document.body.classList.toggle('studyCompact',compact)
@@ -161,6 +163,16 @@ const desk={
    tools.className='studyTools'
    tools.innerHTML='<button onclick="desk.search()">Tìm bài</button><button onclick="desk.notes()">Ghim · Ghi chú</button><button onclick="document.body.classList.toggle(\'readingFocus\')">Tập trung</button>'
    main.prepend(tools)
+  }
+  if(!main.querySelector('.activityGuide')){
+   const guide=pageHelp(path)
+   if(guide){
+    const anchor=main.querySelector('#saving')||main.querySelector('h2')||main.querySelector('.studyTools')
+    const target=anchor?.parentElement.classList.contains('row')?anchor.parentElement:anchor
+    const html=helpSteps(exam?'Cách làm và nộp bài':'Hướng dẫn học và làm bài',guide,true)
+    if(target)target.insertAdjacentHTML('afterend',html)
+    else main.insertAdjacentHTML('afterbegin',html)
+   }
   }
   if(restoring&&!compact&&!exam)try{const y=Number(sessionStorage.getItem('lingoY'+path));if(y>0)requestAnimationFrame(()=>{if(routePath()===path)scrollTo(0,y)})}catch{}
  },
@@ -1434,3 +1446,116 @@ Object.assign(desk,{
   }
  }
 })
+
+// Each guide follows the current activity. Never put answer content in the guide.
+function helpSteps(title,steps,inline=false){
+ if(!steps)return ''
+ const rows=steps.map(text=>'<li>'+safe(text)+'</li>').join('')
+ if(inline)return '<div class="activityGuide studyHelp"><button type="button" aria-expanded="false" aria-controls="pageSteps" onclick="const list=this.nextElementSibling;list.hidden=!list.hidden;this.setAttribute(&quot;aria-expanded&quot;,!list.hidden)">'+safe(title)+'</button><ol id="pageSteps" hidden>'+rows+'</ol></div>'
+ return '<details class="activityGuide studyHelp"><summary>'+safe(title)+'</summary><ol>'+rows+'</ol></details>'
+}
+function pageHelp(path){
+ const [,root,key,part]=path.split('/')
+ if(!root||root==='hoc')return
+ const task=main.querySelector('#feedback')
+ const pages={
+  'khoa-hoc':key?['Chọn bài theo thứ tự hoặc mở lại bài có điểm thấp.','Đọc ví dụ và thử nói lại bằng lời của mình trước khi làm bài.','Sau khi chấm, làm lại câu sai trước khi chuyển bài.']:['Nếu chưa biết trình độ, hãy làm kiểm tra đầu vào ở Góc tự học.','Chọn Tiếng Anh cơ bản để học từ đầu, TOEIC hoặc IELTS để ôn theo kỳ thi.','Mở bài đầu tiên của khóa, đọc phần lý thuyết rồi làm câu hỏi.'],
+  'tai-lieu':['Chọn một chủ điểm, chẳng hạn các thì hoặc cụm từ. Mở mục muốn học để xem công thức và ví dụ.','Nghe câu mẫu, đọc theo rồi thay chủ ngữ hoặc mốc thời gian để tự đặt câu.','Nếu có bài luyện đi kèm, làm thử trước khi xem lời giải. Dùng Ghim · Ghi chú để lưu quy tắc hay quên.'],
+  'tien-do':['Xem kết quả từng khóa và tìm bài có điểm thấp.','Mở Tiến bộ để xem kỹ năng yếu, sau đó luyện lại các câu trong Sổ câu sai.','Xem lại sau vài buổi để so sánh kết quả. Nếu chưa có số liệu, hãy hoàn thành một bài trước.'],
+  'tu-vung':['Chọn khóa hoặc tìm bằng từ tiếng Anh, nghĩa tiếng Việt hay tên chủ đề.','Chạm tên chủ đề để mở danh sách. Nghe từ, đoán nghĩa trong câu rồi đọc lại ví dụ.','Chạm ngôi sao để lưu từ. Vào Ôn thẻ và chọn Đã lưu để tự kiểm tra.'],
+  'luyen-tap':['Chọn khóa rồi chọn Ngữ pháp, Nghe hoặc Đọc hiểu.','Mở một bài để xem kiến thức và làm câu hỏi. Với bài nghe, thử trả lời trước khi xem lời thoại.','Muốn luyện viết, mở Nghe, đọc và viết theo đề rồi chuyển sang mục viết.'],
+  'bai-hoc':part==='ket-qua'?['Xem số câu đúng và tìm các câu màu đỏ.','Chọn Làm lại câu sai nếu còn lỗi. Điểm ôn riêng không thay thế điểm toàn bài.','Muốn kiểm tra lại từ đầu, chọn Làm lại toàn bài.']:task?['Đọc yêu cầu ngay dưới số câu. Với bài nghe, nhấn phát trước khi chọn.','Chạm một phương án để chấm ngay. Xem đáp án và lời giải bên dưới trước khi sang câu khác.','Bấm Câu tiếp theo, hoặc Xem kết quả ở câu cuối để ôn lại các câu sai.']:['Đọc quy tắc và ví dụ. Với bài đọc, tìm ý chính từng đoạn. Với bài nghe, nghe trọn lượt đầu.','Bắt đầu bài tập, chọn một đáp án mỗi câu rồi đọc lời giải.','Ôn lại những câu sai trước khi học bài mới.'],
+  'mat-goc':key==='on-loi'?['Chọn bài còn lỗi và làm lại từng câu.','Xem lại ví dụ nếu chưa nhớ cách dùng. Trả lời đúng để loại câu khỏi danh sách ôn.']:part==='luyen'||key?.startsWith('luyen-am')?['Nghe hoặc đọc gợi ý trước khi chọn. Khi ghép câu, chạm từng từ theo thứ tự.','Chạm từ đã ghép để bỏ nếu cần, sau đó kiểm tra câu.','Đọc lời giải và nói lại câu đúng rồi mới tiếp tục.']:key?['Chạm vào mẫu để nghe, sau đó nhắc lại mà không nhìn chữ.','Với các âm dễ nhầm, nghe luân phiên hai từ và chú ý phần âm khác nhau.','Chuyển sang luyện tập khi bạn có thể tự đọc hoặc nhận ra mẫu vừa nghe.']:['Bắt đầu với chữ cái, số đếm và các âm dễ nhầm nếu bạn chưa quen phát âm.','Học lần lượt từ bài 1. Nghe từng ví dụ rồi nói theo và tự dịch.','Làm phần luyện tập cuối bài và quay lại ôn các lỗi trước khi học tiếp.'],
+  'tu-vung-tranh':main.querySelector('#picChoices')?['Làm theo yêu cầu ngay trên câu hỏi. Nếu cần gõ, chỉ nhập từ hoặc cụm từ vừa nghe.','Sau khi trả lời, so sánh chính tả và đọc câu ví dụ. Nghe lại từ khó.','Sang câu tiếp theo. Cuối bài, ôn lỗi hoặc chọn chủ đề tiếp theo.']:key==='on-loi'?['Ôn lại từng từ đã chọn sai.','Nghe từ và xem ví dụ sau khi trả lời để nhớ nghĩa trong ngữ cảnh.']:/^\d+$/.test(key)?['Xem ảnh và thử gọi tên đồ vật hoặc hành động trước khi xem nghĩa.','Chọn UK để nghe giọng Anh, US để nghe giọng Mỹ. Đọc theo rồi nghe cả ví dụ.','Thử Nhìn hình chọn từ trước, sau đó Nghe chọn hình, Điền từ vào câu và Nghe và viết.']:['Chọn khóa rồi mở một chủ đề ảnh.','Học từ qua hình, nghe phát âm và đọc câu ví dụ.','Chọn một trong bốn cách luyện để kiểm tra trí nhớ. Ôn lại từ sai sau mỗi lượt.'],
+  'cham-ai':['Chọn kỹ năng, đề và phần thi. Đọc yêu cầu trước khi mở bài mẫu.','Với Writing, viết bài rồi kiểm tra độ dài và cách chia đoạn. Với Speaking, trả lời thành tiếng và nghe lại nếu có bản thu.','Đối chiếu với tiêu chí của đề. Chấm AI chỉ khả dụng khi máy chủ đã cấu hình dịch vụ.']
+ }
+ const personal={
+  syntax:['So sánh hai mẫu ở đầu bài. Chú ý vị trí của từ cần thay và dạng động từ theo sau.','Chạm Câu 1 để nghe. Tự dịch rồi mở Đối chiếu bản dịch.','Chọn Làm bài để luyện điền từ, nghe chép, viết lại và xếp từ. Với câu xếp từ, gõ lại câu theo đúng thứ tự.'],
+  reading:['Chọn giọng đọc và bấm Nghe cả bài. Muốn nghe lại một phần, chạm số câu.','Dịch thử rồi chọn Ẩn / hiện dịch để đối chiếu.','Ở cuối bài, chọn Kiểm tra đọc hiểu hoặc Ghép câu. Hãy thử cả hai trước khi sang bài mới.'],
+  reader:['Đọc một câu rồi tự dịch trước khi đối chiếu nghĩa.','Chạm vào từ chưa biết để tra. Nghe từng câu, dừng lại và nhại theo nhịp nói.','Đọc lại cả đoạn mà không nhìn nghĩa tiếng Việt.'],
+  basic:['Nhìn ảnh và đoán từ. Chạm để nghe phát âm và ví dụ.','Đọc lại câu, tự dịch rồi kiểm tra nghĩa. Học xong một bộ mới chuyển sang bộ khác.'],
+  conversation:['Nghe lượt đầu, tạm dừng và tự đóng vai người đáp.','Nghe lượt tiếp theo và mở Hiện lời đáp để đối chiếu.','Chọn Kiểm tra để trả lời câu hỏi về đoạn hội thoại.'],
+  frames:['Xem ký hiệu của mẫu rồi thử hoàn thành từng cụm.','Chạm một mẫu để xem nghĩa. Chọn Nhớ lại cụm từ để luyện nhóm này.','Khi đã quen, chọn Trộn 20 nhóm để kiểm tra khả năng phân biệt các mẫu.'],
+  speaking:['Chọn chủ đề và trả lời thành tiếng trước khi xem gợi ý.','Part 1 trả lời ngắn kèm lý do. Part 2 chuẩn bị ý rồi nói liền mạch. Part 3 nêu quan điểm và ví dụ.','Tự nghe lại, tìm một chỗ ngập ngừng và nói lại trọn câu.'],
+  essay:['Chọn đề, xác định câu hỏi và lập dàn ý gồm luận điểm, lý do và ví dụ.','Tự viết bài Task 2 khoảng 40 phút, ít nhất 250 từ.','Đọc lại từng đoạn và kiểm tra xem kết luận có nhất quán với mở bài không.']
+ }
+ const self={
+  'the-tu':part==='hoc'?['Đoán nghĩa, chạm vào thẻ để lật và kiểm tra câu ví dụ.','Chọn Chưa nhớ nếu đoán sai, Khó nếu phải suy nghĩ lâu, Đã nhớ hoặc Dễ nếu nhớ chắc.','Mức bạn chọn dùng để hẹn ngày ôn. Để ôn sau chỉ chuyển thẻ xuống sau trong lượt hiện tại.']:['Chọn khóa rồi mở một bộ hoặc bắt đầu với 10 từ mới.','Đoán nghĩa trước khi lật, nghe từ và tự đánh giá sau mỗi thẻ.','Lần sau ưu tiên Đến hạn. Chọn Đã lưu nếu chỉ muốn ôn những từ đã đánh sao.'],
+  'cau-sai':['Lọc theo khóa và kỹ năng để tìm nhóm lỗi cần ôn.','Mở một câu và thử làm lại trước khi xem lời giải. Chú ý từ khóa khiến bạn chọn nhầm.','Câu làm đúng sẽ rời sổ. Nếu còn lỗi luyện nhanh, mở mục đó để ôn riêng.'],
+  'chep-chinh-ta':['Chọn đoạn nghe. Phát một lượt để nắm ý, sau đó nghe từng cụm ngắn.','Giảm tốc độ nếu cần. Gõ lại tiếng Anh nghe được và bấm kiểm tra.','Đối chiếu từ thiếu hoặc sai rồi nghe lại ở tốc độ bình thường và đọc theo.'],
+  'dau-vao':['Tự làm 15 câu, không tra từ. Mỗi lần chọn sẽ tự chuyển câu.','Khi có kết quả, mở từng câu sai để xem lý do và câu đúng.','Dùng bài học gợi ý để ôn. Đây là kết quả định hướng, không phải điểm thi chính thức.'],
+  'ly-thuyet':['Đọc câu và xác định dấu hiệu liên quan đến quy tắc vừa học.','Chọn phương án phù hợp, xem lời giải rồi đọc lại cả câu.','Quay về lý thuyết nếu chưa phân biệt được các phương án.'],
+  'ky-nang':['Chọn khóa, chọn kỹ năng rồi mở bài theo chủ đề.','Nghe trước khi xem lời thoại, tìm câu làm bằng chứng khi đọc, hoặc lập dàn ý khi viết.','Sau khi làm, đối chiếu đáp án hoặc bài mẫu. Ghi lại một cụm từ bạn có thể dùng trong bài khác.'],
+  'viet-bai':['Đọc yêu cầu và mục tiêu độ dài. Nếu đề yêu cầu một câu theo ảnh, hãy mô tả đúng ảnh và dùng đủ từ gợi ý.','Mở Gợi ý lập dàn ý khi cần. Viết bằng tiếng Anh vào ô, xem số từ và trạng thái lưu bên dưới.','Mở Bài mẫu sau khi viết rồi dùng Tự kiểm tra bài viết để rà ý, ngữ pháp và chính tả.'],
+  'toeic-linh-vuc':['Chọn một lĩnh vực thường gặp trong TOEIC.','Đọc các cụm từ trong tình huống, sau đó luyện nghe hoặc đọc cùng chủ đề.','Khi chữa bài, tìm cách diễn đạt khác của từ khóa trong phương án đúng.']
+ }
+ if(root==='tu-hoc')return Object.hasOwn(self,key)?self[key]:['Chọn Kiểm tra đầu vào nếu chưa biết bắt đầu từ đâu.','Mỗi buổi, ôn thẻ đến hạn rồi chọn một kỹ năng để luyện.','Mở Sổ câu sai để làm lại những câu chưa nắm chắc.']
+ if(root==='goc-hoc')return Object.hasOwn(personal,key)?personal[key]:['Chọn bài đang làm để tiếp tục, hoặc mở Thử thách hôm nay để luyện theo điểm yếu.','Dùng Tạo đề khi muốn tự chọn kỹ năng. Muốn thi có giờ, chọn Kiểm tra 15 phút mỗi ngày.','Xem Tiến bộ và mở Lịch ôn FSRS để biết thẻ nào cần ôn.']
+ if(root==='thi-thpt'||root==='de-cum-tu'){
+  if(el('resetSheet'))return ['Xem điểm và mở câu sai trong phiếu để đối chiếu đáp án và lời giải.','Chọn Làm lại khi muốn bắt đầu một lượt mới.']
+  return [el('startSheet')?'Bấm Bắt đầu làm bài khi đã sẵn sàng. Thời gian vẫn chạy nếu rời trang.':'Đọc đề rồi chạm vào một phương án. Chạm đáp án khác nếu muốn đổi.',root==='thi-thpt'?'Dùng phiếu trả lời để chuyển câu. Khi có nút Đoạn văn, chạm để đọc lại phần liên quan.':'Đọc kỹ cụm từ và chọn nghĩa hoặc cách dùng phù hợp nhất.','Kiểm tra các câu bỏ trống trước khi bấm Nộp bài. Xem lại đáp án sau khi nộp.']
+ }
+ if(root==='thi-thu'){
+  if(!key)return ['Chọn năm để làm đề THPT hoặc chọn một bộ TOEIC hay IELTS.','Xem số câu và thời gian trước khi bắt đầu. Phần hướng dẫn của từng đề cho biết cách chuyển kỹ năng.','Khi đã nộp, xem lại đáp án và luyện riêng các câu sai.']
+  if(main.querySelector('#review')||part==='ket-qua')return ['Mở từng phần để xem câu đã làm và lời giải.','Đọc lại phần dẫn chứng nếu có. Với bài viết và nói, đối chiếu với tiêu chí đánh giá.','Chọn làm lại câu sai nếu còn câu trắc nghiệm cần ôn.']
+  const step={
+   listening:'Bấm phát ở từng nhóm. Nếu chỉ thấy A, B, C hoặc D, hãy nghe các lựa chọn trong âm thanh rồi chọn chữ tương ứng.',
+   reading:'Đọc câu hỏi, tìm thông tin trong đoạn rồi chọn đáp án hoặc nhập từ theo giới hạn đề bài.',
+   writing:'Viết trực tiếp trong ô của từng Task và kiểm tra số từ. Dành đủ thời gian cho Task 2.',
+   speaking:'Đọc yêu cầu, nói thành tiếng theo thời gian từng phần. Ô nhập dành cho ghi chú, không phải bản ghi âm.'
+  }[part]
+  return step?[step,part==='speaking'?'Theo dõi thời gian của từng phần nói trên màn hình.':'Mở Phiếu trả lời để nhảy đến câu cần xem lại. Trên điện thoại, ẩn bàn phím sau khi nhập để thấy các nút chuyển câu.','Đồng hồ vẫn chạy khi rời trang. Chỉ bấm Nộp phần này sau khi đã kiểm tra bài.']:['Chọn kỹ năng muốn làm trước. Nếu muốn thi đúng thứ tự, bật Thi liên tục trước khi bắt đầu.','Đọc hướng dẫn của phần đã chọn. Khi bật nghe một lượt, đừng chuyển nhóm trong lúc âm thanh đang phát.','Vào thi khi sẵn sàng. Rời tab trình duyệt không làm dừng đồng hồ.']
+ }
+ return Object.hasOwn(pages,root)?pages[root]:null
+}
+
+function drawerHelp(title,d){
+ if(d.querySelector('#quickForm,#workLoading,#loadingWords'))return ''
+ const byTitle={
+  'Ghép câu':['Đọc nghĩa tiếng Việt rồi chạm từng từ để tạo câu tiếng Anh trong khung trên.','Chạm vào từ đã ghép để trả lại nếu chọn nhầm. Bấm Kiểm tra để sang câu kế tiếp khi đúng.'],
+  'Phòng nghe':['Phát âm thanh rồi gõ từ bị khuyết vào ô bên dưới và chọn Kiểm tra.','Nếu nghe chưa rõ, giảm tốc độ và dùng Đặt A, Lặp đến B để nghe lại một đoạn. Mở Lời thoại sau khi tự làm.'],
+  'Kiểm tra hằng ngày':['Bấm Bắt đầu khi có đủ 15 phút. Mỗi câu có một chỗ trống, hãy chọn từ khớp với nghĩa và ngữ pháp.','Xem cả câu đã điền và bản dịch rồi bấm Tiếp tục. Nếu đóng bài, mở lại trong ngày để làm tiếp khi còn giờ.'],
+  'Tra nghĩa trong đoạn':['Đọc lại câu chứa từ vừa chọn để biết từ đó đang được dùng theo nghĩa nào.','So sánh nghĩa với ngữ cảnh trước khi ghi vào sổ tay.'],
+  'Đoạn trích':['Đọc lại đoạn đã lưu và ghi chú đi kèm.','Thử diễn đạt ý chính bằng tiếng Anh mà không nhìn văn bản.'],
+  'Tìm học liệu':['Nhập tên bài, từ hoặc nghĩa cần tìm. Thử từ khóa ngắn nếu ít kết quả.','Chọn một kết quả để mở bài tương ứng.'],
+  'Ghi chú bài học':['Ghi lại quy tắc hoặc ví dụ cần nhớ. Đánh dấu ghim nếu muốn quay lại nhanh.','Lưu thay đổi rồi vào Không gian cá nhân để xem lại.'],
+  'Thử thách hôm nay':['Chọn khóa muốn ôn. Đọc tên kỹ năng được ưu tiên rồi bấm Luyện.','Làm từng câu, đọc lời giải trước khi tiếp tục. Mở Lịch học nếu muốn quay về kế hoạch trong ngày.'],
+  'Tạo đề luyện tập':['Chọn khóa và kỹ năng trước, sau đó chọn độ khó, số câu và thời gian.','Bắt đầu để làm trên web. Với câu nghe, phát âm thanh trước khi chọn đáp án.','Chọn Tiếp tục sau khi xem lời giải. Xem kết quả khi hoàn tất hoặc hết giờ.'],
+  'Sổ tay':['Bấm Thêm từ rồi nhập từ tiếng Anh và nghĩa. Nên ghi kèm một câu giúp nhớ cách dùng.','Thử nhớ nghĩa trước khi xem lại. Dùng In / PDF nếu muốn ôn trên giấy.'],
+  'Tiến bộ của bạn':['Xem kết quả theo từng kỹ năng. So sánh cả số câu đã làm và tỷ lệ đúng.','Bấm Xem kỹ năng yếu để chọn bài phù hợp. Làm lại sau vài ngày để so sánh.'],
+  'Tuỳ chỉnh học tập':['Chọn độ giãn dòng và nền đọc dễ nhìn. Nếu muốn, đặt giờ nhắc khi đang mở web.','Bấm Lưu để áp dụng. Toàn màn hình phụ thuộc trình duyệt trên điện thoại.'],
+  'Lộ trình kỹ năng':['Chọn khóa rồi chạm vào tên một kỹ năng để mở ghi chú.','Đọc ví dụ và bấm Luyện ngay. Chọn Ôn cả chặng để thử nhiều kỹ năng cùng lúc.'],
+  'Đọc tài liệu':['Chọn tệp có chữ hoặc dán văn bản tiếng Anh vào ô. PDF chỉ có ảnh quét sẽ không trích được chữ.','Bấm Bắt đầu đọc, sau đó chạm từ chưa biết để tra. Thử tóm tắt mỗi đoạn bằng một câu.'],
+  'Nhật ký học':['Chọn 7, 30 hoặc 365 ngày. Xem những ngày đã học và khoảng ngày bị ngắt quãng.','Chọn một khung giờ cố định để học đều hơn rồi đặt nhắc trong Tuỳ chỉnh.'],
+  'Nội dung đã lưu':['Lọc theo loại rồi nhập một phần từ hoặc nội dung ghi chú.','Chọn mục muốn xem lại. Nếu chưa có dữ liệu, hãy lưu từ hoặc ghim bài trước.'],
+  'Lịch ôn FSRS':['Lật thẻ và đánh giá mức nhớ trong Ôn thẻ trước để tạo lịch.','Khi có thẻ đến hạn, chọn Ôn thẻ dễ quên trước. Mục Thẻ dễ nhầm dành cho những từ từng sai nhiều lần.'],
+  'Thẻ dễ nhầm':['Đọc từ, tự nhắc lại nghĩa rồi kiểm tra. Nếu chưa có từ nào, hãy luyện thêm thẻ trước.','Quay lại theo ngày hẹn để kiểm tra khả năng nhớ lâu.'],
+  'Luyện thi nhanh':['Chọn dạng bài muốn luyện. Khi điền từ, đọc cả câu để xác định nghĩa và loại từ.','Khi làm bài có giờ, xem thời gian còn lại và đọc giải thích sau khi trả lời.'],
+  'Luyện điền từ dạng Part 5':['Chọn một bộ 20 câu hoặc chế độ trộn. Xác định loại từ ở chỗ trống trước khi nhìn đáp án.','Sau khi chọn, đọc cả câu và bản dịch. Ghi lại cụm đúng, chẳng hạn pass an inspection.'],
+  'Cụm từ và giới từ':['Chọn bộ rồi xem từ đứng ngay trước và sau chỗ trống.','Chọn giới từ để khôi phục câu gốc. Đọc lại cả cụm, chẳng hạn responsible for, thay vì học giới từ riêng lẻ.'],
+  'Nền tảng · 78 bộ luyện thêm':['Chạm một chủ đề để xem ảnh và nghe ví dụ.','Tự gọi tên hình, đọc cả câu rồi làm bài chọn từ theo nghĩa.'],
+  'Từ vựng mở rộng':['Chọn chữ cái đầu của từ cần học. Đọc từ, xem nghĩa và thử đặt câu.','Bấm Lưu từ để đưa những từ khó vào bộ từ cá nhân.'],
+  'IELTS Academic · Task 1':['Đọc tiêu đề, đơn vị và mốc thời gian. Tìm xu hướng chung và hai điểm khác biệt nổi bật.','Viết ít nhất 150 từ trong khoảng 20 phút. Dùng số liệu để so sánh, tránh suy đoán nguyên nhân.'],
+  '1.000 cặp từ khác một âm':['Chọn một bộ. Nghe và xác định phần âm khác nhau, ví dụ ship và sheep.','Chọn từ vừa nghe rồi đọc luân phiên hai từ. Chú ý độ dài nguyên âm và phụ âm cuối.'],
+  'Đọc theo trình độ':['Chọn khóa rồi chọn bài theo trình độ. Đọc lướt để nắm ý trước khi tra từ.','Đọc câu hỏi, tìm câu chứng minh trong bài rồi mới chọn đáp án.'],
+  'Nghe và đóng vai':['Mở một đoạn, nghe người thứ nhất rồi tự nói lời đáp.','Nghe lượt tiếp theo để so sánh. Bấm Kiểm tra sau khi nghe hết.'],
+  'Quan hệ giữa các từ':['Chọn quan hệ muốn luyện. Xác định nghĩa và từ loại đang được hỏi.','Tìm từ đồng nghĩa, trái nghĩa hoặc cùng họ theo yêu cầu. Thử thay từ vào câu để kiểm tra.'],
+  'Nối âm và trọng âm':['Chạm vào câu tiếng Anh để nghe. Đọc phần ghi chú và tìm chỗ hai từ nối liền nhau.','Nghe lại, nhắc theo từng cụm rồi nói cả câu mà không dừng giữa các từ.'],
+  'Kiểm tra theo chặng':['Chọn chặng phù hợp với trình độ bạn dự đoán. Tự trả lời ba câu không tra cứu.','Dựa vào kết quả để chọn nội dung ôn. Bài ngắn chỉ giúp định hướng.'],
+  '400 mẫu kết hợp':['Chọn một nhóm và tự đoán nghĩa trước khi chạm mở từng mẫu.','Thử Nhớ lại cụm từ khi đã hiểu mẫu. Sau vài nhóm, trộn các mẫu để luyện phân biệt.'],
+  'Từ dễ nhầm khi viết':['Chọn một bộ, đọc nghĩa rồi so sánh các chữ khác nhau giữa hai từ.','Chọn cách viết đúng và tự gõ lại từ hay nhầm để ghi nhớ.'],
+  'Ghép từ với nghĩa':['Chạm một từ tiếng Anh, sau đó chạm vào nghĩa tiếng Việt tương ứng.','Nếu ghép sai, thử lại. Ghép hết các cặp để hoàn thành lượt chơi.'],
+  'Đọc song ngữ A1–C2':['Chọn bài vừa sức. Đọc từng câu tiếng Anh rồi tự dịch trước khi xem tiếng Việt.','Nghe lại và đọc theo. Khi đã hiểu, tự kể lại ý chính của đoạn.'],
+  'THPT theo chuyên đề':['Chọn một chuyên đề. Bạn có 12 phút để làm tối đa 10 câu.','Đọc yêu cầu từng câu, chọn đáp án và xem lại những chỗ dễ nhầm.'],
+  'Họ từ':['Tìm từ gốc. So sánh danh từ, động từ và tính từ trong cùng một họ.','Tự đặt một câu cho mỗi dạng và kiểm tra vị trí của từ trong câu.'],
+  'Cụm động từ':['Tìm động từ và xem nó đi với tiểu từ nào. Đọc nghĩa của cả cụm.','Đặt một câu mới. Khi gặp lại cụm đó, thử nhớ nghĩa trước khi xem.'],
+  'Thành ngữ và cụm cố định':['Tìm cụm cần học và đọc nghĩa theo ngữ cảnh. Không dịch rời từng từ.','Tự nghĩ một tình huống có thể dùng cụm đó rồi nói cả câu.'],
+  'Cụm từ theo ngữ cảnh':['Gõ một từ khóa rồi chọn cụm phù hợp.','Ghi lại những từ thường đi cùng nhau và đặt câu mới với cả cụm.'],
+  '40 động từ bất quy tắc':['Chạm từng dạng để nghe rồi nhắc lại theo thứ tự nguyên mẫu, quá khứ, phân từ.','Tự đặt một câu ở quá khứ đơn và một câu ở hiện tại hoàn thành.'],
+  'Vận dụng cấu trúc':['Đọc ý cần diễn đạt và xác định mẫu câu phù hợp.','Thử tạo câu trước khi đối chiếu. Chú ý dạng động từ theo sau cấu trúc.'],
+  '600 mẫu câu mở rộng':['Tìm theo mẫu, từ hoặc nghĩa rồi chạm mở một câu. Đọc ví dụ và chọn Vận dụng để làm bài.','Che câu tiếng Anh, nhìn nghĩa và thử nói lại.'],
+  'Ngoại tuyến':['Tải gói khi có kết nối ổn định. Đợi tải xong trước khi ngắt mạng.','Mở lại bài đã lưu để kiểm tra. Nếu xóa gói, bạn sẽ cần mạng để tải lại hình và âm thanh.']
+ }
+ const key=String(title).split(' · ')[0]
+ return Object.hasOwn(byTitle,key)||Object.hasOwn(byTitle,title)?helpSteps('Hướng dẫn sử dụng',byTitle[title]||byTitle[key]):''
+}
