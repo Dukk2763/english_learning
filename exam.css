@@ -879,3 +879,7 @@ html body #quickForm button.item:active{border-color:var(--accent)}
  main:has(.examTools [aria-pressed=true]) label.choice{border-style:dashed}
  main:has(.examTools [aria-pressed=true]) label.choice.cutChoice{opacity:.8}
 }
+#review .audioReturn{display:block;min-height:44px;text-align:left;white-space:normal}
+#review :is(audio,.review){scroll-margin-top:72px}
+#review .review{overflow-wrap:anywhere}
+@media(max-height:480px){#review :is(audio,.review){scroll-margin-top:12px}}
