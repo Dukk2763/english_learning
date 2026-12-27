@@ -352,7 +352,7 @@ const desk={
    const summary=title+' · '+score+'/'+qs.length+' · '+Math.round((Date.now()-start)/1000)+'s'
    learning.history=[dayKey()+' · '+summary,...(learning.history||[])].slice(0,50)
    saveLearning(true)
-   this.modal(title,'<h3>'+safe(summary)+'</h3>'+menu+log.map((x,j)=>'<p>'+safe(x.q.p)+' · '+x.time+'s<br>'+safe(x.choice)+' '+(x.ok?'✓':'✗ → '+safe(x.q.a))+'</p>'+(x.q.e||x.q.reviewed||x.q.guide?'<details><summary>Giải thích câu '+(j+1)+'</summary>'+answerContext(x.q.p,x.q.a)+'<p>'+safe(answerReason(x.q.p,x.q.a,x.q.e))+'</p>'+(x.q.guide?studyHub.reasons(x.q):'')+'</details>':'')).join(''))
+   this.modal(title,'<h3>'+safe(summary)+'</h3>'+menu+log.map((x,j)=>'<p>'+safe(x.q.p)+' · '+x.time+'s<br>'+safe(x.choice)+' '+(x.ok?'✓':'✗ → '+safe(x.q.a))+'</p>'+(x.q.e||x.q.reviewed||x.q.guide?'<details><summary>Giải thích câu '+(j+1)+'</summary>'+meaningContrast(x.q,x.choice)+answerContext(x.q.p,x.q.a)+'<p>'+safe(answerReason(x.q.p,x.q.a,x.q.e))+'</p>'+(x.q.guide?studyHub.reasons(x.q):'')+'</details>':'')).join(''))
    if(log.some(x=>!x.ok)){
     const b=document.createElement('button');b.className='link';b.textContent='Làm lại câu sai';b.onclick=()=>this.quiz(log.filter(x=>!x.ok).map(x=>x.q),0,title);this.dialog.append(b)
    }
@@ -405,7 +405,7 @@ const desk={
     }
     checkpoint()
     form.hidden=true
-    el('quickResult').innerHTML='<b style="color:'+(ok?'var(--accent)':'#d44949')+'">'+(ok?'Đúng':'Sai · '+safe(choice))+' → '+safe(q.a)+'</b>'+(q.w?answerContext(q.w.example,q.w.en,q.w.translation||pictureTranslations[q.w.photo]):answerContext(q.p,q.a))+'<p>'+safe(answerReason(q.p,q.a,q.e))+'</p><button class="link">Tiếp tục →</button>'
+    el('quickResult').innerHTML='<b style="color:'+(ok?'var(--accent)':'#d44949')+'">'+(ok?'Đúng':'Sai · '+safe(choice))+' → '+safe(q.a)+'</b>'+meaningContrast(q,choice)+(q.w?answerContext(q.w.example,q.w.en,q.w.translation||pictureTranslations[q.w.photo]):answerContext(q.p,q.a))+'<p>'+safe(answerReason(q.p,q.a,q.e))+'</p><button class="link">Tiếp tục →</button>'
     if(q.guide)el('quickResult').insertAdjacentHTML('beforeend',studyHub.reasons(q))
     el('quickResult').querySelector('button').onclick=next
    }

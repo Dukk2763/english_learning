@@ -1648,7 +1648,7 @@ function patternPage(n,m){
   return header+nav+'<section id="patternQuiz" class="panel">'+patternQuestion()+'</section>'
  }
  patternRun=null
- return header+`<section class="patternRule"><small>Bài ${pos+1} / ${lessons.length} · ${safe(title)}</small><h2 lang="en">${safe(en.replace('~','___'))}</h2><p>${safe(tip)}</p></section>`+nav+
+ return header+`<section class="patternRule"><small>Bài ${pos+1} / ${lessons.length} · ${safe(title)}</small><h2 lang="en">${safe(en.replace('~','___'))}</h2><p>${safe(tip)}</p></section>`+nav+link('Chọn câu sát nghĩa · 8 câu','matchPatternMeaning('+i+')')+
  words.map(w=>`<section class="patternLine"><div class="row"><button class="link" lang="en" onclick="speak(deck[${w.key}].en)">▷ ${safe(w.en)}</button>${starButton(w.key)}</div><small>${safe(w.vi)}</small>
  <button class="picSentence" lang="en" onclick="speak(deck[${w.key}].example)">${safe(w.example)}</button><div>${safe(w.translation)}</div></section>`).join('')+
  actions([['Ôn 8 thẻ','beginCards('+t+')'],['Luyện ngay',"lab('patterns',"+i+",1)"]])
