@@ -175,8 +175,7 @@ const upgrade={
   if(/^Arrow(Left|Right)$/.test(e.key)){
    e.preventDefault()
    const k=this.k+(e.key==='ArrowRight'?1:-1)
-   const j=current().blocks.findIndex(b=>k>=b.start&&k<b.start+b.qs.length)
-   if(j>=0)jump(j,k)
+   goExamQuestion(k)
   }else if(/^[abcd]$/i.test(e.key)){
    const label=el('q'+this.k)?.querySelectorAll('label.choice')[e.key.toUpperCase().charCodeAt(0)-65]
    if(label){e.preventDefault();label.click()}

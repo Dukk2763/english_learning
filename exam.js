@@ -105,8 +105,9 @@ function beginSection(startAt=Date.now()){
 }
 function finishSection(timeout=false){
  if(!session.end)return
+ if(Date.now()>=session.end)timeout=true
  const s=current(),n=Object.values(session.answers[session.si]).filter(x=>x.trim()).length
- if(!timeout&&!confirm('Nộp '+s.name+'? '+(session.si===3?'Bạn sẽ kết thúc phần nói.':'Đã trả lời '+n+'/'+s.n+'. Không thể sửa sau khi nộp.')))return
+ if(!timeout&&!confirm('Nộp '+s.name+'? '+(session.si===3?'Bạn sẽ kết thúc phần nói.':'Đã trả lời '+n+'/'+s.n+'. '+(n<s.n?'Còn '+(s.n-n)+' '+(session.si===2?'bài chưa viết':'câu bỏ trống')+'. ':'')+'Không thể sửa sau khi nộp.')))return
  const nextStart=timeout?session.end:Date.now()
  upgrade.focus(null);if(session.si<2){recordExam(examId,session.si,session.answers[session.si]);saveLearning()}
  haltExam();session.end=0;session.bi=0;session.lastQuestion=null
@@ -144,16 +145,37 @@ function setAnswer(k,v){
  upgrade.focus(k);session.lastQuestion=k;session.answers[session.si][k]=v;saveAttempt()
  if(el('wc'+k))el('wc'+k).textContent=wordCount(v)+' từ'
  if(el('map')){
+  refreshBlanks()
   el('map').children[k]?.classList.toggle('filled',!!v.trim())
   el('count').textContent=Object.values(session.answers[session.si]).filter(t=>t.trim()).length+'/'+current().n
  }
 }
+function goExamQuestion(k){
+ const j=current().blocks.findIndex(b=>k>=b.start&&k<b.start+b.qs.length)
+ if(j>=0)jump(j,k)
+}
+function refreshBlanks(){
+ const button=el('examBlank')
+ if(!button)return
+ const a=session.answers[session.si]
+ const missing=Array.from({length:current().n},(_,i)=>i).filter(i=>!a[i]?.trim())
+ button.disabled=!missing.length
+ button.textContent=missing.length?'Còn '+missing.length+' câu trống · Đến câu '+qNumber(missing[0]):'Đã trả lời đủ'
+ button.onclick=()=>{if(missing.length)goExamQuestion(missing[0])}
+}
 function jump(j,k){
+ if(!session?.end||!current().blocks[j])return
+ if(Date.now()>=session.end)return finishSection(true)
+ if(k!=null){session.lastQuestion=k;clearTimeout(autoTimer)}
+
  if(j!==session.bi){session.lastQuestion=k??null;session.bi=j;saveAttempt();paper()}
  if(k!=null){
   const sheet=el('map')?.closest('details')
   if(sheet)sheet.open=false
-  upgrade.focus(k);el('q'+k)?.scrollIntoView({block:'start'})
+  upgrade.focus(k);saveAttempt()
+  const target=el('q'+k)
+  target?.focus({preventScroll:true})
+  target?.scrollIntoView({block:'start'})
  }
 }
 function flag(k){
@@ -402,17 +424,19 @@ function paper(){
  ${sectionMenu(true)}<small id="saving">${storageFailed?'Không lưu được trên máy':tests[examId].name+' · Đồng hồ vẫn chạy khi rời trang'}</small>
  ${b.origin?'<small>Nguồn · '+escapeText(b.origin)+'</small>':''}
  ${si!==3?'<details class="panel"><summary>Phiếu trả lời · <span id="count"></span></summary><div id="map"></div></details>':'<h3 id="phase"></h3>'}
+ ${si<2?'<button class="link" id="examBlank"></button>':''}
  <div class="${(b.body||b.audio)&&si!==2?'split':''}">
  ${(b.body||b.audio)&&si<2&&b.qs.length>1?`<div class="examJump"><button onclick="examAnchor('reading')">${b.audio?'Bài nghe':'Đoạn đọc'} ↑</button><button onclick="examAnchor('answers')">Câu hỏi ↓</button></div>`:''}
  <div class="reading">${stimulus(b,si)}
  ${b.audio?`<div class="panel"><audio controls id="listen" preload="metadata" src="audio/${b.scene?'photo-':''}${b.recording||examId+'-'+j}.mp3" onplay="clearTimeout(autoTimer)" onended="playNext(this)"></audio>${j<s.blocks.length-1?`<label><input id="auto" type="checkbox" ${session.auto?'checked':''} onchange="clearTimeout(autoTimer);session.auto=this.checked;saveAttempt()"> Tự chuyển nhóm sau ${!isToe(examId)?30:j<31?5:16} giây</label>`:''}</div>`:''}</div>
  <div class="answers">${b.hidden?`<label class="audioMode"><input id="audioOnly" type="checkbox" ${session.audioOnly?'checked':''} onchange="session.audioOnly=this.checked;saveAttempt()"> Chỉ nghe A–${letters[b.qs[0].o.length-1]} (ẩn chữ)</label>`:''}${b.qs.map((q,n)=>{
  const k=b.start+n,v=a[k]||''
- return `<section class="panel" id="q${k}"><div class="row"><b>${si<2?'Câu '+qNumber(k):si===2?'Task '+(k+1)+' · ít nhất '+q.min+' từ':'Speaking · Part '+(k+1)}</b>${si<2?`<button class="link" id="flag${k}" onclick="flag(${k})">${session.flags[si+'-'+k]?'★ Đã đánh dấu':'☆ Đánh dấu'}</button>`:''}</div>
- <p lang="en">${q.p}</p>${si===3?voiceControls():''}${si>=2?`<textarea rows="${si===2?15:5}" aria-label="Bài làm" placeholder="${si===2?'Write your answer here…':'Ghi chú riêng…'}" oninput="setAnswer(${k},this.value)" spellcheck="false">${escapeText(v)}</textarea><small id="wc${k}">${wordCount(v)} từ</small>`:q.o.length?q.o.map((opt,x)=>`<label class="choice"><input type="radio" name="r${k}" ${v===opt?'checked':''} onchange="setAnswer(${k},current().blocks[session.bi].qs[${n}].o[${x}])"> ${letters[x]}. ${b.hidden?`<span class="spokenOption">${escapeText(opt)}</span>`:opt}</label>`).join(''):`<input aria-label="Câu ${k+1}" autocomplete="off" spellcheck="false" value="${escapeText(v)}" oninput="setAnswer(${k},this.value)">`}</section>`
+ return `<section class="panel" tabindex="-1" id="q${k}"><div class="row"><b>${si<2?'Câu '+qNumber(k):si===2?'Task '+(k+1)+' · ít nhất '+q.min+' từ':'Speaking · Part '+(k+1)}</b>${si<2?`<button class="link" id="flag${k}" onclick="flag(${k})">${session.flags[si+'-'+k]?'★ Đã đánh dấu':'☆ Đánh dấu'}</button>`:''}</div>
+ <p lang="en">${q.p}</p>${si===3?voiceControls():''}${si>=2?`<textarea rows="${si===2?15:5}" aria-label="Bài làm" placeholder="${si===2?'Write your answer here…':'Ghi chú riêng…'}" oninput="setAnswer(${k},this.value)" spellcheck="false">${escapeText(v)}</textarea><small id="wc${k}">${wordCount(v)} từ</small>`:q.o.length?q.o.map((opt,x)=>`<label class="choice"><input type="radio" name="r${k}" ${v===opt?'checked':''} onchange="setAnswer(${k},current().blocks[session.bi].qs[${n}].o[${x}])"> ${letters[x]}. ${b.hidden?`<span class="spokenOption">${escapeText(opt)}</span>`:opt}</label>`).join(''):`<input aria-label="Câu ${k+1}" autocomplete="off" spellcheck="false" value="${escapeText(v)}" oninput="setAnswer(${k},this.value)">`}
+ ${si<2&&b.qs.length>1?`<div class="questionNav">${k>0?`<button onclick="goExamQuestion(${k-1})">← Câu trước</button>`:''}${k+1<s.n?`<button onclick="goExamQuestion(${k+1})">Câu tiếp →</button>`:''}</div>`:''}</section>`
  }).join('')}</div></div>
- ${si===3?'':`<div class="row">${j?link('Quay lại','jump('+(j-1)+')'):'<span></span>'}<small>Nhóm ${j+1}/${s.blocks.length}</small>${j+1<s.blocks.length?btn('Tiếp theo','jump('+(j+1)+')'):btn('Nộp '+s.name,'finishSection()')}</div>`}`)
- updateMap();upgrade.paper(b);timer=setInterval(tick,500);tick()
+ ${si===3?'':`<div class="row groupNav">${j?link(si===2?'Task trước':b.qs.length>1?'Nhóm trước':'Câu trước','jump('+(j-1)+')'):'<span></span>'}<small>Nhóm ${j+1}/${s.blocks.length}</small>${j+1<s.blocks.length?btn(si===2?'Task tiếp':b.qs.length>1?'Nhóm tiếp':'Câu tiếp','jump('+(j+1)+')'):btn('Nộp '+s.name,'finishSection()')}</div>`}`)
+ updateMap();refreshBlanks();upgrade.paper(b);timer=setInterval(tick,500);tick()
 }
 // Allow spelling variants only for typed answers. A radio selection is an exact option.
 const writtenNumbers=new Map()
@@ -562,7 +586,7 @@ function schoolPaper(id,vocab=false,original=false){
  const score=Array.from(key).filter((a,i)=>state.answers[i]===a).length
  const source=vocab?'':`<div class="filters"><button class="${original?'active':''}" onclick="schoolPaper(${id},false,true)">Đề gốc</button><button class="${!original?'active':''}" onclick="schoolPaper(${id})">Đề luyện</button></div>
  <small>${original?'Đề gốc dạng chữ · Chọn trực tiếp vào phương án A–D. Điểm theo đáp án tham khảo.':'Câu hỏi và các phương án đã được biên soạn lại theo cấu trúc đề năm '+id+'.'} Hai chế độ lưu bài riêng, chuyển chế độ vẫn tính giờ.</small>`
- const map=vocab||!state.end?'':`<details class="sheetMap"><summary>Đi đến câu</summary><div>${Array.from(key,(k,i)=>`<button type="button" data-jump="${i}" class="${done?state.answers[i]===k?'right':'wrong':state.answers[i]?'chosen':''}">${i+1}</button>`).join('')}</div></details>`
+ const map=!state.end?'':`<details class="sheetMap"><summary>Đi đến câu</summary><div>${Array.from(key,(k,i)=>`<button type="button" data-jump="${i}" class="${done?state.answers[i]===k?'right':'wrong':state.answers[i]?'chosen':''}">${i+1}</button>`).join('')}</div></details>`
  let passage=-1
  const proofs=[]
  const rows=Array.from({length:n},(_,i)=>{
@@ -575,14 +599,15 @@ function schoolPaper(id,vocab=false,original=false){
   const evidence=done&&original?paperEvidence(q,choices[letters.indexOf(correct)],passage<0?'':originalPapers[id].items[passage][3],i+1):''
   const prompt=original?(detail?'<span class="examCue">'+escapeText(detail)+'</span> ':'')+examText(q):w?escapeText(q):schoolPrompt(q,i)
   return `${text?`<article lang="en" class="sheetText" id="text${i}">${schoolReading(text,(original?originalPapers:thptPractice)[id].items,i)}</article>`:''}
-  <div id="item${i}" class="sheetRow long" role="group" aria-label="Câu ${i+1}">
-  ${passage>=0&&passage!==i?`<button class="link textJump" onclick="el('text${passage}').scrollIntoView()">↑ Đoạn văn</button>`:''}
+  <div id="item${i}" tabindex="-1" class="sheetRow long" role="group" aria-label="Câu ${i+1}">
+  ${passage>=0&&passage!==i?`<button class="link textJump" data-passage="${passage}" data-return="${i}">↑ Đoạn văn</button>`:''}
   <b lang="en">${i+1}. ${prompt}</b>
   ${choices.map((o,j)=>{
    const l=letters[j]
    const style=done&&l===correct?'right':l===a?done?'wrong':'chosen':''
    return `<button lang="en" data-row="${i}" aria-pressed="${l===a}" value="${l}" ${done?'disabled':''} class="${style}">${l}. ${examText(o)}</button>`
   }).join('')}
+  <div class="questionNav">${i?`<button data-step="${i-1}">← Câu trước</button>`:''}${i+1<n?`<button data-step="${i+1}">Câu tiếp →</button>`:active?'<button id="submitBottom">Nộp bài</button>':''}</div>
   ${done?`<div class="sheetNote"><b>${a===correct?'✓ Đúng':a?'✗ Sai · Bạn chọn '+a:'Bỏ trống'} · Đáp án ${correct}</b><br>${escapeText(note)}${evidence}</div>`:''}</div>`
  }).join('')
  render(link('← Phòng thi thử','examHome()')+heading(title)+
@@ -591,14 +616,33 @@ function schoolPaper(id,vocab=false,original=false){
  ${done?`<h3>${score}/${n} đúng · ${(10*score/n).toFixed(2)}/10</h3>${map}<button id="resetSheet">Làm lại</button>`:''}
  ${source}
  ${!state.end?'<button class="primary" id="startSheet">Bắt đầu làm bài</button>':''}
+ ${active?'<button class="link" id="firstBlank"></button>':''}
  ${state.end?'<section id="answerSheet">'+rows+'</section>':''}`)
  for(const [start,i,q] of proofs)addProof(el('text'+start),el('item'+i).querySelector('.sheetNote'),q)
  const jump=main.querySelector('.sheetMap')
+ const showRow=i=>{
+  if(jump)jump.open=false
+  const row=el('item'+i)
+  if(!row)return
+  row.focus({preventScroll:true})
+  row.scrollIntoView({block:'start'})
+ }
+ for(const b of main.querySelectorAll('[data-step]'))b.onclick=()=>showRow(b.dataset.step)
+ for(const b of main.querySelectorAll('[data-passage]'))b.onclick=()=>{
+  const text=el('text'+b.dataset.passage)
+  if(!text)return
+  el('returnToQuestion')?.remove()
+  const back=document.createElement('button')
+  back.id='returnToQuestion';back.className='link'
+  back.textContent='Về câu '+(+b.dataset.return+1)+' ↓'
+  back.onclick=()=>{back.remove();showRow(b.dataset.return)}
+  text.before(back)
+  back.scrollIntoView({block:'start'})
+ }
  if(jump)jump.onclick=e=>{
   const i=e.target.dataset.jump
   if(i!=null){
-   jump.open=false
-   ;(el('text'+i)||el('item'+i)).scrollIntoView()
+   showRow(i)
   }
  }
  if(done){
@@ -613,11 +657,22 @@ function schoolPaper(id,vocab=false,original=false){
    el('answered').textContent=Object.keys(state.answers).length+'/'+n+' câu'
    return true
   }
-  el('submitSheet').onclick=()=>{if(confirm('Nộp bài ngay?'))finish()}
+  const updateMissing=()=>{
+   const button=el('firstBlank'),i=Array.from({length:n},(_,k)=>k).find(k=>!state.answers[k])
+   button.disabled=i==null
+   button.textContent=i==null?'Đã trả lời đủ':'Đến câu chưa làm · Câu '+(i+1)
+   button.onclick=()=>{if(i!=null)showRow(i)}
+  }
+  updateMissing()
+  el('submitBottom').onclick=el('submitSheet').onclick=()=>{
+   if(!tickSheet())return
+   const count=Object.keys(state.answers).length
+   if(confirm('Đã trả lời '+count+'/'+n+' câu. '+(count<n?'Còn '+(n-count)+' câu bỏ trống. ':'')+'Nộp bài ngay?')||Date.now()>=state.end)finish()
+  }
   el('answerSheet').onclick=e=>{
    const b=e.target.closest('button[data-row]')
    if(!b||!tickSheet())return
-   state.answers[b.dataset.row]=b.value
+   state.answers[b.dataset.row]=b.value;updateMissing()
    if(jump)jump.querySelector('[data-jump="'+b.dataset.row+'"]').className='chosen'
    for(const opt of b.parentElement.querySelectorAll('button[data-row]')){
     opt.classList.toggle('chosen',opt===b)

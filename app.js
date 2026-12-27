@@ -74,15 +74,24 @@ function start(q){full=!q;queue=q||lessons[id].q.map((_,i)=>i)
 if(lessons[id].words)for(let i=queue.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}
 pos=points=0;miss=[];question()}
 function speak(t=lessons[id].q[queue[pos]][0].slice(1)){if(typeof loopSpeak==='function')return loopSpeak(t);if(!window.speechSynthesis)return alert('Trình duyệt không hỗ trợ đọc tiếng Anh.');let u=new SpeechSynthesisUtterance(t);u.lang=learning.accent||"en-US";u.rate=learning.speed||.87;speechSynthesis.cancel();speechSynthesis.speak(u)}
-function question(){
+function previousPractice(){
+ if(!pos)return ''
+ const [p,opts,why]=lessons[id].q[queue[pos-1]]
+ const choices=opts.split('/'),given=choices[question.previous]
+ return `<details class="panel" id="previousPractice"><summary>Xem lại câu ${pos}</summary><p>${p.replace(/^~/,'')}</p>${given?'<p>Bạn chọn · '+given+'</p>':''}<b>Đáp án · ${choices[0]}</b><p>${why}</p></details>`
+}
+function question(savedOrder){
 locked=false
-quizPath()
 let l=lessons[id],[prompt,opts]=l.q[queue[pos]],a=opts.split('/').map((s,i)=>({s,i}))
-for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
-render('<div class="quiz">'+back('intro('+id+')','Về bài học')+heading(l.title)+`${l.type} · Câu ${pos+1}/${queue.length}${track(4*pos/queue.length)}${l.sound?'<audio controls src="'+l.sound+'"></audio>':''}${l.passage?'<blockquote>'+l.passage+'</blockquote>':''}${prompt.startsWith('~')?'<button class="link" onclick="speak()">▶ Nghe tiếng Anh</button><details><summary>Xem lời thoại</summary>'+prompt.slice(1)+'</details>':'<h3>'+prompt+'</h3>'}${a.map((o,j)=>`<button class="item" data-index="${o.i}" onclick="answer(${o.i})">${'ABCD'[j]}. &nbsp; ${o.s}</button>`).join('')}<div aria-live="polite" id="feedback"></div></div>`)}
+if(Array.isArray(savedOrder)&&savedOrder.length===a.length&&new Set(savedOrder).size===a.length&&savedOrder.every(i=>Number.isInteger(i)&&a[i]))a=savedOrder.map(i=>a[i])
+else for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+question.order=a.map(o=>o.i)
+quizPath()
+render('<div class="quiz">'+back('intro('+id+')','Về bài học')+heading(l.title)+`${l.type} · Câu ${pos+1}/${queue.length}${track(4*pos/queue.length)}${l.sound?'<audio controls src="'+l.sound+'"></audio>':''}${l.passage?'<blockquote>'+l.passage+'</blockquote>':''}${prompt.startsWith('~')?'<button class="link" onclick="speak()">▶ Nghe tiếng Anh</button><details><summary>Xem lời thoại</summary>'+prompt.slice(1)+'</details>':'<h3>'+prompt+'</h3>'}${a.map((o,j)=>`<button class="item" data-index="${o.i}" onclick="answer(${o.i})">${'ABCD'[j]}. &nbsp; ${o.s}</button>`).join('')}<div aria-live="polite" id="feedback"></div>${previousPractice()}</div>`)}
 function answer(n){
 if(locked)return
 locked=true
+question.selected=n
 quizPath(n)
 logAnswer(n)
 if(n)miss.push(queue[pos]);else points++
@@ -95,6 +104,8 @@ if(lessons[id].passage){
 if(lessons[id].sound)document.querySelector('#feedback').insertAdjacentHTML('beforeend','<details><summary>Xem lời thoại</summary><p>'+lessons[id].audio.replaceAll('|',' ')+'</p></details>')
 document.querySelector('#feedback').scrollIntoView({block:'nearest'})}
 function advance(){
+if(!locked||pos>=queue.length)return
+question.previous=question.selected
 if(++pos<queue.length)return question()
 return quizResult(true)}
 function quizResult(record){
@@ -188,7 +199,7 @@ function visit(path,title,state={}){
  history[restoring||routePath()===path?'replaceState':'pushState'](state,'',staticSite?'#'+path:path)
 }
 function quizPath(choice=null,result=false){
- visit(lessonPath()+(result?'/ket-qua':'/cau/'+(pos+1)),lessons[id].title,{id,page,pos,queue,points,miss,full,choice,result})
+ visit(lessonPath()+(result?'/ket-qua':'/cau/'+(pos+1)),lessons[id].title,{id,page,pos,queue,points,miss,full,choice,result,order:question.order,prior:pos?question.previous:null})
 }
 function route(){
  if(popup.open)popup.close()
@@ -217,7 +228,8 @@ function route(){
    ;({pos,queue,points,miss,full}=a)
    if(a.result)return quizResult(false)
    const previous=a.choice
-   question()
+   question.previous=a.prior
+   question(a.order)
    if(previous!=null)answer(previous)
    return
   }

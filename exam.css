@@ -694,3 +694,29 @@ main :is(.filters,.row,.picGrid,.picOptions,.deskGroups)>*{min-width:0}
  .quiz:has(#transcription) .filters button{flex:1 1 105px;justify-content:center}
  .quiz:has(#transcription) .row{flex-wrap:wrap}
 }
+
+.questionNav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px}
+.questionNav button,.sheetRow .questionNav button{
+ min-height:44px;flex:1 1 105px;padding:8px 10px;border-radius:9px;
+ background:#26886e14;color:var(--accent);justify-content:center;line-height:1.35
+}
+.questionNav button:is(:hover,:focus-visible){background:#26886e29}
+#examBlank,#firstBlank,#returnToQuestion,.sheetRow.long .textJump{min-height:44px}
+#returnToQuestion{scroll-margin-top:100px}
+.groupNav{gap:10px;flex-wrap:wrap;margin-block:14px}
+.groupNav .link svg{display:none}
+.groupNav .link:before{content:"←"}
+.groupNav button{min-height:46px}
+.sheetRow:focus{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:520px){
+ .groupNav{display:grid;grid-template-columns:1fr 1fr}
+ .groupNav small{grid-area:1/1/2/3;text-align:center}
+ .groupNav button{padding:10px 6px;justify-content:center;white-space:normal;line-height:1.35}
+ .groupNav .primary{grid-column:2}
+ .timerbar:has(.sheetMap){display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+ .timerbar:has(.sheetMap) #clock{grid-area:1/2;text-align:right}
+ .timerbar:has(.sheetMap) #submitSheet{justify-self:end}
+ .timerbar:has(.sheetMap) :is(summary,button){min-height:44px}
+ .timerbar .sheetMap summary{line-height:44px}
+ .sheetRow,.sheetText,#returnToQuestion{scroll-margin-top:110px}
+}
