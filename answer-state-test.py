@@ -7,6 +7,15 @@ with sync_playwright() as pw:
         p=b.new_page(viewport={'width':375 if mobile else 1200,'height':820},is_mobile=mobile,has_touch=mobile)
         p.goto(sys.argv[1],timeout=60000)
         p.set_default_timeout(5000)
+        tools=p.locator('#learnTools button')
+        assert tools.count()==12
+        for i in range(12):
+            tool=tools.nth(i)
+            assert tool.locator('small').is_visible()
+            assert tool.evaluate('b=>b.scrollWidth<=b.clientWidth+1 && b.getBoundingClientRect().right<=innerWidth')
+            tool.tap() if mobile else tool.click()
+            assert p.evaluate("desk.dialog.open")
+            p.evaluate("desk.dialog.close()")
         for dark in [False,True]:
             p.evaluate("v=>document.documentElement.classList.toggle('night',v)",dark)
             for selector in ['.placementOption','#answerPlus button.item']:

@@ -57,7 +57,7 @@ const studyHub={
  },
  draftHTML(){
   const list=Object.values(this.data.quizzes||{})
-  return list.length?'<details open><summary>Bài luyện đang làm</summary>'+list.map((r,i)=>'<button class="item" onclick="studyHub.resume('+i+')">'+safe(r.title)+' · '+new Date(r.start).toLocaleString('vi-VN')+' · '+r.log.length+'/'+r.qs.length+' →</button><button class="link" onclick="upgrade.drop('+i+')">Xóa bài dở</button>').join('')+'</details>':''
+  return list.length?'<details open><summary>Bài luyện đang làm</summary><p>Chọn tên bài để làm tiếp. Xóa bài dở sẽ bỏ các câu trả lời đã lưu của lượt đó.</p>'+list.map((r,i)=>'<button class="item" onclick="studyHub.resume('+i+')">'+safe(r.title)+' · '+new Date(r.start).toLocaleString('vi-VN')+' · '+r.log.length+'/'+r.qs.length+' →</button><button class="link" onclick="upgrade.drop('+i+')">Xóa bài dở</button>').join('')+'</details>':''
  },
  refreshDrafts(){if(el('pendingPractice'))el('pendingPractice').innerHTML=this.draftHTML()},
  resume(i){
@@ -118,9 +118,7 @@ const studyHub={
   if(path==='/'||path==='/goc-hoc'||path==='/tien-do'){
    const d=this.data,list=Object.values(d.quizzes||{})
    const resume=this.draftHTML()
-   const block='<section class="panel studyToday"><h3>Hôm nay · '+Math.floor((d.time?.[dayKey()]||0)/60)+' phút học</h3><div class="filters">'+
-    [['Thử thách hôm nay','daily()'],['Tạo đề','custom()'],['Sổ tay','notes()'],['Tiến bộ','stats()'],['Tuỳ chỉnh','options()']].map(([t,f])=>'<button onclick="studyHub.'+f+'">'+t+'</button>').join('')+'</div>'+
-    '<div id="learnTools"></div><div id="pendingPractice">'+resume+'</div>'+'</section>'
+   const block='<section class="panel studyToday"><h3>Hôm nay · '+Math.floor((d.time?.[dayKey()]||0)/60)+' phút học</h3><div id="pendingPractice">'+resume+'</div><div id="learnTools"></div></section>'
    if(path==='/goc-hoc')main.querySelector('h2')?.insertAdjacentHTML('afterend',block)
    else main.insertAdjacentHTML('afterbegin',block)
   }

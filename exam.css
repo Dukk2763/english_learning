@@ -629,7 +629,6 @@ body.warmStudy main{background:#da9e3110}
 body.warmStudy main .panel{background-image:linear-gradient(#ebaa3710,#ebaa3710)}
 #recentQuery button{overflow-wrap:anywhere;max-width:100%}
 @media(max-width:760px){
- body.oneHand .studyToday #learnTools{position:sticky;bottom:84px;z-index:2;background:var(--paper,Canvas);padding:4px}
  body.oneHand .examTools{position:fixed;bottom:calc(56px + env(safe-area-inset-bottom));left:0;right:0;z-index:14;flex-wrap:nowrap;overflow-x:auto;background:Canvas;color:CanvasText;padding:6px;margin:0}
  body.oneHand .examTools button{white-space:nowrap;flex:none}
  body.oneHand:has(.examTools){padding-bottom:155px}
@@ -675,7 +674,6 @@ main :is(.filters,.row,.picGrid,.picOptions,.deskGroups)>*{min-width:0}
 @media(max-height:480px){
  .studyDrawer .drawerTitle{position:static}
  .studyDrawer{scroll-padding-top:10px;max-height:96dvh}
- body.oneHand .studyToday #learnTools{position:static}
 }
 @media(min-width:1100px){
  main:has(#essayText)>.panel{max-width:900px;margin-inline:auto}
@@ -843,3 +841,13 @@ html body #quickForm button.item:active{border-color:var(--accent)}
 .answerContext p[lang=vi]{font-weight:400;line-height:1.55;margin:5px 0 0;color:var(--muted)}
 #quickForm .item{min-height:48px;text-align:left}
 #quickResult,#resultPlus{overflow-wrap:anywhere}
+
+#learnTools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:16px 24px;margin-top:14px}
+.toolGroup{min-width:0}
+.toolGroup h4{color:var(--accent);font-size:.93rem;margin:0 0 6px}
+#learnTools button{display:block;width:100%;text-align:left;padding:10px 6px;border:0;border-top:1px solid var(--rule);border-radius:0;background:transparent;color:var(--ink);white-space:normal;overflow-wrap:anywhere}
+#learnTools strong{display:flex;justify-content:space-between;gap:6px;line-height:1.4}
+#learnTools strong:after{content:'→';color:var(--accent)}
+#learnTools small{display:block;color:var(--muted);font-size:.88rem;line-height:1.45;font-weight:400;margin-top:3px}
+#learnTools button:is(:hover,:focus-visible){background:color-mix(in srgb,var(--accent) 8%,transparent)}
+@media(max-width:600px){#learnTools{grid-template-columns:1fr}.studyToday{padding:14px}}
