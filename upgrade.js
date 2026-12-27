@@ -146,6 +146,9 @@ const upgrade={
 
   this.restorePaint()
   this.strike=false
+  const hasChoices=!!main.querySelector('label.choice')
+  if(!hasChoices)main.querySelector('.examTools [aria-pressed]').hidden=true
+  this.answerHint()
   for(const [n,q] of b.qs.entries()){
    const k=b.start+n,node=el('q'+k)
    const select=()=>{
@@ -160,7 +163,11 @@ const upgrade={
     label.addEventListener('click',e=>{
      if(this.strike){
       e.preventDefault()
-      if(!label.querySelector('input').checked)(session.cut??={})[key]=label.classList.toggle('cutChoice')
+      if(session.answers[session.si][k]!==q.o[i]){
+       const removed=label.classList.toggle('cutChoice')
+       ;(session.cut??={})[key]=removed
+       el('examHint').textContent=(removed?'Đã gạch ':'Đã bỏ gạch ')+String.fromCharCode(65+i)+'. Bấm Dừng loại để chọn đáp án.'
+      }else el('examHint').textContent='Bạn đã chọn phương án này. Bấm Dừng loại và chọn đáp án khác trước khi gạch.'
      }else{label.classList.remove('cutChoice');if(session.cut)delete session.cut[key]}
      saveAttempt()
     },true)
@@ -182,7 +189,15 @@ const upgrade={
   }
  },
  sheet(){const s=el('map').closest('details');s.open=true;s.scrollIntoView({block:'center'})},
- cross(b){this.strike=!this.strike;b.setAttribute('aria-pressed',this.strike);b.textContent=this.strike?'Dừng loại':'Loại phương án'},
+ answerHint(){
+  const hint=el('examHint')
+  if(!hint)return
+  const choices=!!main.querySelector('label.choice')
+  hint.textContent=this.strike?'Đang loại phương án. Chạm để gạch hoặc bỏ gạch. Bấm Dừng loại trước khi chọn đáp án.':
+   (choices?'Chạm vào đáp án để chọn. Loại phương án chỉ gạch đáp án, không tính là trả lời.':'Nhập đáp án theo giới hạn từ của đề. Ẩn bàn phím để chuyển câu.')+
+   (matchMedia('(pointer:fine)').matches?(choices?' A–D chọn đáp án.':'')+' ← → chuyển câu.':'')
+ },
+ cross(b){this.strike=!this.strike;b.setAttribute('aria-pressed',this.strike);b.textContent=this.strike?'Dừng loại':'Loại phương án';this.answerHint()},
  clearMarks(){
   if(session.paint){delete session.paint[this.paintKey()];saveAttempt()}
   main.querySelectorAll('.reading .examPaint').forEach(n=>n.replaceWith(...n.childNodes))
