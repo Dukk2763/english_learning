@@ -41,7 +41,7 @@ const desk={
    main.focus({preventScroll:true})
    window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
   }
-  dock.appendChild(topButton)
+  document.body.appendChild(topButton)
   const home=dock.firstElementChild
   home.title='Về trang chủ'
   home.onclick=()=>{
@@ -49,7 +49,10 @@ const desk={
    show(0)
   }
   document.querySelector('.brand').title='Về trang chủ'
-  const updateTop=()=>dock.classList.toggle('scrolled',scrollY>160)
+  const updateTop=()=>{
+   dock.classList.toggle('scrolled',scrollY>160)
+   topButton.hidden=scrollY<Math.max(260,innerHeight*.65)
+  }
   addEventListener('scroll',updateTop,{passive:true})
   updateTop()
   document.body.appendChild(dock)
@@ -118,7 +121,7 @@ const desk={
    tools.innerHTML='<button onclick="desk.search()">Tìm bài</button><button onclick="desk.notes()">Ghim · Ghi chú</button><button onclick="document.body.classList.toggle(\'readingFocus\')">Tập trung</button>'
    main.prepend(tools)
   }
-  if(restoring&&!compact)try{const y=Number(sessionStorage.getItem('lingoY'+path));if(y>0)requestAnimationFrame(()=>{if(routePath()===path)scrollTo(0,y)})}catch{}
+  if(restoring&&!compact&&!exam)try{const y=Number(sessionStorage.getItem('lingoY'+path));if(y>0)requestAnimationFrame(()=>{if(routePath()===path)scrollTo(0,y)})}catch{}
  },
  notes(){
   const p=routePath(),d=this.data
@@ -474,7 +477,7 @@ Object.assign(desk,{
   el('dropPack').onclick=async()=>{
    if(!confirm('Xóa các tệp phương tiện đã tải?'))return
    await caches.delete(name)
-   for(const n of names.filter(x=>x==='lingo-shell-v59'+name.slice('lingo-study-v3'.length)))await (await caches.open(n)).delete(name.slice('lingo-study-v3'.length)+'/pack-ready')
+   for(const n of names.filter(x=>x==='lingo-shell-v60'+name.slice('lingo-study-v3'.length)))await (await caches.open(n)).delete(name.slice('lingo-study-v3'.length)+'/pack-ready')
    this.storage()
   }
  }

@@ -120,8 +120,12 @@ const upgrade={
   this.strike=false
   for(const [n,q] of b.qs.entries()){
    const k=b.start+n,node=el('q'+k)
-   node.onfocusin=()=>this.focus(k)
-   node.onpointerdown=()=>this.focus(k)
+   const select=()=>{
+    this.focus(k)
+    if(session.lastQuestion!==k){session.lastQuestion=k;saveAttempt()}
+   }
+   node.onfocusin=select
+   node.onpointerdown=select
    node.querySelectorAll('label.choice').forEach((label,i)=>{
     const key=session.si+'-'+k+'-'+i
     label.classList.toggle('cutChoice',!!session.cut?.[key])

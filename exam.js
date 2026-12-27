@@ -27,7 +27,14 @@ const isToe=i=>tests[i].sections.length===2
 function examHome(){
  page=6
  visit('/thi-thu','Phòng thi thử')
- render(heading('Phòng thi thử')+(typeof desk==='undefined'?'':link('Luyện nhanh TOEIC và IELTS','desk.drills()'))+link('Luyện theo mốc điểm TOEIC và IELTS',"lab('scores')")+`<p>Mỗi kỳ thi có 10 đề tự luyện và 10 bộ phối lại. Bộ 11–20 dùng lại câu hỏi, bài đọc và âm thanh của đề 1–10. Nguồn được ghi ở mỗi nhóm câu. Đề 3–10 dùng giọng tổng hợp và có một số dạng câu, cấu trúc bài đọc lặp lại. · Bạn có thể làm các kỹ năng theo thứ tự tùy chọn. Đổi kỹ năng trong đề sẽ tạm dừng phần cũ. Chuyển tab trình duyệt vẫn tính giờ. Mỗi kỹ năng bắt đầu khi bạn bấm vào thi. Bài làm gần nhất lưu trong trình duyệt này.</p>
+ render(heading('Phòng thi thử')+`
+ <div class="examShortcuts">
+ <button onclick="studyHub.school()">THPT theo chuyên đề</button>
+ <button onclick="studyHub.custom()">Tạo đề theo kỹ năng</button>
+ <button onclick="desk.drills()">Luyện thi nhanh</button>
+ <button onclick="lab('scores')">Luyện theo mốc điểm</button>
+ </div>
+ <details class="examInstructions"><summary>Cấu trúc đề và cách tính giờ</summary><p>Mỗi kỳ thi có 10 đề tự luyện và 10 bộ phối lại. Bộ 11–20 dùng lại câu hỏi, bài đọc và âm thanh của đề 1–10. Nguồn được ghi ở mỗi nhóm câu. Đề 3–10 dùng giọng tổng hợp và có một số dạng câu, cấu trúc bài đọc lặp lại. · Bạn có thể làm các kỹ năng theo thứ tự tùy chọn. Đổi kỹ năng trong đề sẽ tạm dừng phần cũ. Chuyển tab trình duyệt vẫn tính giờ. Mỗi kỹ năng bắt đầu khi bạn bấm vào thi. Bài làm gần nhất lưu trong trình duyệt này.</p></details>
  <div class="filters" id="examTabs">${['Tất cả','TOEIC','IELTS','THPT'].map((x,i)=>'<button class="'+(i?'':'active')+'" onclick="desk.examTab('+i+')">'+x+'</button>').join('')}</div><section data-paper="3"><h3>Tiếng Anh THPT theo năm</h3>
  <div class="filters">${schoolPapers.map(p=>`<button onclick="schoolPaper(${p.year},false,true)">${p.year}</button>`).join('')}</div>
  <details><summary>30 đề cụm từ · 5 phút mỗi đề</summary><div class="filters">${typeof flashTopics==='undefined'?'':flashTopics.slice(645,675).map((t,i)=>`<button onclick="schoolPaper(${i+1},true)">${i+1}. ${t.title.slice(10)}</button>`).join('')}</div></details>
@@ -47,7 +54,14 @@ function openExam(i,fresh=false,part,group){
  if(session.end&&!session.fullRun&&session.si!==3&&current().name.toLowerCase()===part&&current().blocks[group-1]){
   session.bi=group-1;saveAttempt()
  }
- if(session.end)return paper()
+ if(session.end){
+  const target=session.lastQuestion,block=current().blocks[session.bi]
+  paper()
+  if(session.end&&block&&target>=block.start&&target<block.start+block.qs.length&&target!=null){
+   el('q'+target)?.scrollIntoView({block:'start'})
+  }
+  return
+ }
  ready()
 }
 const current=()=>tests[examId].sections[session.si]
@@ -107,7 +121,8 @@ function finishSection(timeout=false){
  if(!session.end)return
  if(Date.now()>=session.end)timeout=true
  const s=current(),n=Object.values(session.answers[session.si]).filter(x=>x.trim()).length
- if(!timeout&&!confirm('Nộp '+s.name+'? '+(session.si===3?'Bạn sẽ kết thúc phần nói.':'Đã trả lời '+n+'/'+s.n+'. '+(n<s.n?'Còn '+(s.n-n)+' '+(session.si===2?'bài chưa viết':'câu bỏ trống')+'. ':'')+'Không thể sửa sau khi nộp.')))return
+ if(!timeout&&!confirm('Nộp '+s.name+'? '+(session.si===3?'Bạn sẽ kết thúc phần nói.':'Đã trả lời '+n+'/'+s.n+'. '+(n<s.n?'Còn '+(s.n-n)+' '+(session.si===2?'bài chưa viết':'câu bỏ trống')+'. ':'')+'Không thể sửa sau khi nộp.'))){if(Date.now()>=session.end)finishSection(true);return}
+ if(Date.now()>=session.end)timeout=true
  const nextStart=timeout?session.end:Date.now()
  upgrade.focus(null);if(session.si<2){recordExam(examId,session.si,session.answers[session.si]);saveLearning()}
  haltExam();session.end=0;session.bi=0;session.lastQuestion=null
@@ -624,6 +639,7 @@ function schoolPaper(id,vocab=false,original=false){
   if(jump)jump.open=false
   const row=el('item'+i)
   if(!row)return
+  if(active){state.lastQuestion=Number(i);save()}
   row.focus({preventScroll:true})
   row.scrollIntoView({block:'start'})
  }
@@ -672,6 +688,7 @@ function schoolPaper(id,vocab=false,original=false){
   el('answerSheet').onclick=e=>{
    const b=e.target.closest('button[data-row]')
    if(!b||!tickSheet())return
+   state.lastQuestion=Number(b.dataset.row)
    state.answers[b.dataset.row]=b.value;updateMissing()
    if(jump)jump.querySelector('[data-jump="'+b.dataset.row+'"]').className='chosen'
    for(const opt of b.parentElement.querySelectorAll('button[data-row]')){
@@ -680,6 +697,7 @@ function schoolPaper(id,vocab=false,original=false){
    }
    save();tickSheet()
   }
-  timer=setInterval(tickSheet,500);tickSheet()
+  timer=setInterval(tickSheet,500)
+  if(tickSheet()&&Number.isInteger(state.lastQuestion))showRow(state.lastQuestion)
  }
 }
