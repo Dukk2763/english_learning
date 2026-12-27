@@ -60,7 +60,7 @@ with sync_playwright() as pw:
     ev("desk.dialog.close();desk.data.quizzes['daily-'+dayKey()].start-=901000;upgrade.daily()")
     assert ev("desk.data.dailyScore.date===dayKey() && !desk.data.quizzes['daily-'+dayKey()] && desk.dialog.textContent.includes('Giải thích câu 1')")
     ev("desk.dialog.close()")
-    ev("for(let i=0;i<8;i++)upgrade.drill(0,0)")
+    ev("for(let i=0;i<8;i++)upgrade.drill(0,i);upgrade.drill(0,0)")
     assert ev("Object.keys(desk.data.quizzes).length===8")
     ev("desk.dialog.close();studyHub.resume(0)")
     assert ev("Object.keys(desk.data.quizzes).length===8")

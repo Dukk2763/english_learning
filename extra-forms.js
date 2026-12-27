@@ -76,14 +76,14 @@ function toeAudio(n,s){
  for(let j=0;j<25;j++){
   const {title,day,room,staff,item,action}=facts(n,j)
   const turns=[
-   [`Where will the ${title} be held?`,`In the ${room}.`,`On ${day}.`,'It lasted two hours.','Where hỏi địa điểm.'],
-   [`When is the ${title} scheduled?`,`This ${day}.`,'Only ten minutes.','By the entrance.','When hỏi thời điểm, không hỏi thời lượng.'],
-   [`Who is in charge of the ${title}?`,`Our ${staff}.`,`In the ${room}.`,`The ${item} are ready.`,'Who hỏi người phụ trách.'],
-   [`Could you ${action} for the ${title}?`,'Of course, right after lunch.','I was there last week.','It costs ten dollars.','Could you là lời nhờ, cần lời nhận hoặc từ chối.'],
-   [`How many ${item} do we need for the ${title}?`,`About ${25+n+j}.`,'In about two days.','At the main desk.','How many cần số lượng.'],
-   [`Why was the ${title} postponed?`,'The venue was unavailable.',`In the ${room}.`,'It lasted all day.','Why hỏi nguyên nhân.'],
-   [`Has anyone ordered the ${item} for the ${title}?`,`The ${staff} did that yesterday.`,'In alphabetical order.','Just around the corner.','Did that thay cho hành động đặt hàng.'],
-   [`Which room should I book for the ${title}?`,`The ${room} has enough space.`,'I read it yesterday.','Next month, probably.','Book là đặt chỗ, không phải cuốn sách.']]
+   [`Where will the ${title} be held?`,`In the ${room}.`,`On ${day}.`,'It lasted two hours.','Where yêu cầu nơi tổ chức. In the nêu địa điểm, còn On đi với ngày và lasted chỉ thời lượng.'],
+   [`When is the ${title} scheduled?`,`This ${day}.`,'Only ten minutes.','By the entrance.','When hỏi lịch tổ chức nên chọn ngày. Ten minutes đo thời lượng, còn by the entrance mô tả nơi chốn.'],
+   [`Who is in charge of the ${title}?`,`Our ${staff}.`,`In the ${room}.`,`The ${item} are ready.`,'In charge of nghĩa là chịu trách nhiệm. Who đòi hỏi người phụ trách, không phải phòng tổ chức hay tình trạng vật tư.'],
+   [`Could you ${action} for the ${title}?`,'Of course, right after lunch.','I was there last week.','It costs ten dollars.','Could you mở đầu lời nhờ. Of course là đồng ý và right after lunch hẹn lúc thực hiện. Giá tiền và việc tuần trước không đáp lại yêu cầu.'],
+   [`How many ${item} do we need for the ${title}?`,`About ${25+n+j}.`,'In about two days.','At the main desk.','How many yêu cầu số vật cần chuẩn bị. About trước con số nghĩa là xấp xỉ. In about two days lại trả lời bao giờ, còn main desk là địa điểm.'],
+   [`Why was the ${title} postponed?`,'The venue was unavailable.',`In the ${room}.`,'It lasted all day.','Postponed nghĩa là bị hoãn. Venue was unavailable giải thích không có địa điểm sử dụng. Tên phòng và thời lượng không phải lý do.'],
+   [`Has anyone ordered the ${item} for the ${title}?`,`The ${staff} did that yesterday.`,'In alphabetical order.','Just around the corner.','Did that thay cho hành động đặt hàng đã nêu. In alphabetical order nói về thứ tự chữ cái, đánh lạc hướng bằng nghĩa khác của order.'],
+   [`Which room should I book for the ${title}?`,`The ${room} has enough space.`,'I read it yesterday.','Next month, probably.','Book là động từ đặt phòng. Has enough space giải thích tại sao chọn phòng đó. Đọc sách và tháng sau không xác định phòng cần đặt.']]
   const [stem,a,b,c,e]=turns[(j+n)%8]
   heard(s,2,stem,[a,b,c].join('/'),e+' '+a)
  }
@@ -325,10 +325,10 @@ function businessReading(n,s){
   ['lost property desk','assisting passengers with reduced mobility','arrivals hall','baggage enquiry','You reported a missing suitcase after landing.']
  ][n]
  const gaps=[
- ['Staff notice','will move/will moving/moving/move to','safely/safety/safe/safest','before/despite/unless/because','Please pack your personal belongings.',`Next week the ${unit} ___ upstairs. To get the desks through the corridor ___, the movers need a clear path. Remove any loose items ___ noon on Friday. ___ Empty boxes are stacked beside the stairs.`,'Will + động từ gốc|Trạng từ chỉ cách di chuyển bàn|Before noon chỉ hạn trước buổi trưa|Hộp giấy dùng để đóng đồ khi chuyển văn phòng'],
- ['Training','invited/inviting/invite/invitation','registration/register/registering/registered','via/among/between/into','Seats are limited.',`Have you ever felt unsure about ${training}? You are ___ to join a practical workshop led by our ${manager}. Online ___ opens today and we will confirm your place ___ email. ___ Please book early to avoid disappointment.`,'Bị động are invited|Danh từ registration làm chủ ngữ|Via email là qua thư điện tử|Số chỗ giới hạn giải thích vì sao nên đặt sớm'],
+ ['Staff notice','will move/will moving/moving/move to','safely/safety/safe/safest','before/despite/unless/because','Please pack your personal belongings.',`Next week the ${unit} ___ upstairs. To get the desks through the corridor ___, the movers need a clear path. Remove any loose items ___ noon on Friday. ___ Empty boxes are stacked beside the stairs.`,'Will đã diễn tả tương lai nên động từ theo sau phải là move nguyên mẫu, không thêm ing|Trạng từ chỉ cách di chuyển bàn|Before noon chỉ hạn trước buổi trưa|Hộp giấy dùng để đóng đồ khi chuyển văn phòng'],
+ ['Training','invited/inviting/invite/invitation','registration/register/registering/registered','via/among/between/into','Seats are limited.',`Have you ever felt unsure about ${training}? You are ___ to join a practical workshop led by our ${manager}. Online ___ opens today and we will confirm your place ___ email. ___ Please book early to avoid disappointment.`,'Are invited là bị động, chủ ngữ nhận lời mời. Sau are cần phân từ invited|Danh từ registration làm chủ ngữ|Via email là qua thư điện tử|Số chỗ giới hạn giải thích vì sao nên đặt sớm'],
  ['Service update','to improve/improve/improved/improvement','temporarily/temporary/temporariness/temporaries','while/during/despite/because of','Use the side entrance instead.',`In response to visitor feedback, we aim ___ access to the ${door}. The main entrance will be ___ closed ___ contractors install a ramp. ___ Look for a blue sign above that door. Staff will be on hand to direct you.`,'Aim to V chỉ mục tiêu|Trạng từ mô tả trạng thái đóng tạm thời|While dẫn mệnh đề có chủ ngữ|That door chỉ lối vào phụ thay thế'],
- ['Customer email','received/receive/receiving/receipt','your/yours/you/yourself','within/during/until/since','No further action is needed.',`Thank you for contacting ${tag}. We have ___ the following information about your ${request}. ${context} A copy of ___ form is attached for reference. A member of our team will reply ___ two business days. ___ Please do not submit a second form.`,'Have + phân từ|Your đứng trước form|Within chỉ giới hạn tối đa|Đơn đã nhận và sẽ được xử lý, khách chỉ cần chờ']]
+ ['Customer email','received/receive/receiving/receipt','your/yours/you/yourself','within/during/until/since','No further action is needed.',`Thank you for contacting ${tag}. We have ___ the following information about your ${request}. ${context} A copy of ___ form is attached for reference. A member of our team will reply ___ two business days. ___ Please do not submit a second form.`,'Have đi với phân từ received để xác nhận thông tin đã được nhận|Form là danh từ nên cần tính từ sở hữu your. Yours đứng độc lập còn you là đại từ nhân xưng|Within chỉ giới hạn tối đa|Đơn đã nhận và sẽ được xử lý, khách chỉ cần chờ']]
  gaps.forEach(([kind,a,b,c,line,text,hints],j)=>{
   const ix=30+j
   let k=s.blocks[ix].start
@@ -674,8 +674,8 @@ function academicReading(n,s){
    tf('The researchers matched the '+sites+' before assigning the intervention.','True','Đoạn C nêu việc ghép cặp theo quy mô và địa điểm trước khi phân nhóm ngẫu nhiên.'),
    tf('The exhibition attracted more than 500 visitors.','Not Given','Đoạn G mô tả triển lãm nhưng không cho biết số khách.'),
    tf('The council rejected both recommendations.','False','Đoạn H nói accepted both recommendations, trái với rejected.'),
-   tf('The comparison included '+(count+4)+' '+sites+'.','False','Đoạn C chỉ có '+count+' đối tượng.'),
-   tf('The team found that '+finding+'.','True','Đoạn E ghi nhận chính kết quả này.'),
+   tf('The comparison included '+(count+4)+' '+sites+'.','False','Đoạn C ghi '+count+' '+sites+', trong khi nhận định nêu '+(count+4)+'. Cùng đối tượng nhưng số liệu chênh 4 nên chọn False, không phải Not Given.'),
+   tf('The team found that '+finding+'.','True','Đoạn E nêu kết quả “'+finding+'”. The team found that giới thiệu cùng phát hiện, không thay đổi ý nghĩa nên chọn True.'),
    tf('The project leader was born in '+city+'.','Not Given','Tên thành phố nghiên cứu không cho biết nơi sinh của trưởng nhóm.')]
   const extra=[
    pickPlus('Which section explains why incomplete records were kept?','G','ABCE'.split(''),'Đoạn G giải thích vì sao chỉ giữ hồ sơ đầy đủ sẽ khiến kết quả thiên lệch.'),

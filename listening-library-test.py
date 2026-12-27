@@ -18,6 +18,7 @@ with sync_playwright() as pw:
         tests.every(t=>t.sections.slice(0,2).every(s=>s.blocks.every(b=>b.qs.every(q=>q.e))))''')
     paths=ev("""()=>{
       const items=[...listeningSet,...shortTexts].map(t=>t.text)
+      items.push(...writingPrompts.map(t=>t.sample),...ipaRows.flatMap(t=>t.slice(1,3)))
       items.push(...lessons.flatMap(l=>l.q.filter(([x])=>x.startsWith('~')).map(([x])=>x.slice(1))),...desk.sounds.flat(),...contrasts.flat(),...wordData.pairs.map(x=>x[0]),...desk.conversations().flatMap(s=>[...s.lines,s.lines.join(' ')]))
       for(const key of ['dialog','read'])for(let i=0;i<100;i++){
         const d=document.createElement('div');d.innerHTML=storyPage(i,0,key)
@@ -35,7 +36,7 @@ with sync_playwright() as pw:
     missing=[s for s in paths if '/'+s not in offline or not Path(s).is_file() or Path(s).stat().st_size<500]
     assert not missing, missing[:4]
     print(len(paths),'listening files OK',flush=True)
-    for action,selector in [('desk.conversation(0)','button[onclick^="speakScene"]'),("lab('dialog',1)",'button[onclick^="speakScene"]'),('usageQuiz(1000)','button[onclick^="loopSpeak"]'),("lab('sentences',0,2)",'button[onclick^="loopSpeak"]'),('desk.reader(0)','button[onclick^="desk.readLine"]')]:
+    for action,selector in [("writeTask(0);el('modelAnswer').open=true",'button[onclick*="loopSpeak(writingPrompts"]'),('desk.conversation(0)','button[onclick^="speakScene"]'),("lab('dialog',1)",'button[onclick^="speakScene"]'),('usageQuiz(1000)','button[onclick^="loopSpeak"]'),("lab('sentences',0,2)",'button[onclick^="loopSpeak"]'),('desk.reader(0)','button[onclick^="desk.readLine"]')]:
         ev(action)
         p.locator(selector).first.tap()
         p.wait_for_function('zeroAudio && zeroAudio.currentTime>0 && zeroAudio.duration>0')

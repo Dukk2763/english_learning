@@ -1,0 +1,61 @@
+"""Skill navigation, question quality, media and resume on the static build."""
+import sys,json
+from pathlib import Path
+sys.path.insert(0,'.test-tools')
+from playwright.sync_api import sync_playwright
+with sync_playwright() as pw:
+    b=pw.chromium.launch(channel='chrome')
+    p=b.new_page(viewport={'width':320,'height':620},is_mobile=True,has_touch=True,service_workers='block')
+    p.add_init_script("Object.defineProperty(window,'speechSynthesis',{value:undefined})")
+    errors=[]
+    p.on('pageerror',lambda e:errors.append(str(e)))
+    p.goto(sys.argv[1],timeout=90000)
+    p.set_default_timeout(12000)
+    ev=p.evaluate
+    paths=ev("""()=>upgrade.lessons.flatMap((l,i)=>{
+      const rows=pathQuestions(i)
+      if(rows.length!==12||new Set(rows.map(q=>q.p+(q.listen||q.track||''))).size!==12)throw Error(l[1])
+      for(const q of rows)if(!q.a||!q.o.includes(q.a)||!q.e||q.e.length<25||new Set(q.o).size!==q.o.length)throw Error(JSON.stringify(q))
+      return rows.filter(q=>q.listen||q.track).map(q=>q.track||recordedVoice(q.listen))
+    })""")
+    files=set(json.loads(Path('offline-list.json').read_text('utf8')))
+    assert len(paths)==66 and all(s and '/'+s in files and Path(s).exists() for s in paths)
+    print('312 questions and 66 audio references OK',flush=True)
+    def tap(selector):p.locator(selector).first.tap()
+    def nextq():
+        tap('#quickForm button')
+        tap('#quickResult button')
+    ev('upgrade.drill(1,1)')
+    nextq()
+    tap('button:has-text("▶ Nghe")')
+    p.wait_for_function('zeroAudio?.currentTime>0')
+    tap('.pathControls button:last-child')
+    assert ev('!zeroAudio')
+    tap('.pathControls button:first-of-type')
+    assert '2 / 12' in p.locator('dialog[open]').inner_text()
+    p.reload(timeout=90000)
+    ev('upgrade.drill(1,1)')
+    assert '2 / 12' in p.locator('dialog[open]').inner_text()
+    p.locator('.pathControls select').select_option('0')
+    nextq()
+    ev("desk.dialog.querySelector('audio').play()")
+    p.wait_for_function("desk.dialog.querySelector('audio').currentTime>0")
+    assert ev("desk.dialog.querySelector('img').naturalWidth>0")
+    p.set_viewport_size({'width':740,'height':320})
+    tap('.pathControls button:last-child')
+    assert ev('desk.dialog.scrollWidth<=desk.dialog.clientWidth+1')
+    ev('upgrade.drill(2,0)')
+    for j in range(12):nextq()
+    tap('.pathControls button:last-child')
+    assert p.locator('.pathControls select').input_value()=='1'
+    ev('desk.dialog.close();upgrade.audio(0)')
+    p.wait_for_function("el('sampleLab').readyState>=1")
+    tap('#setB')
+    assert '0,25' in ev("el('setB').textContent")
+    ev("el('sampleLab').currentTime=.7")
+    tap('#setB')
+    p.wait_for_function("!el('sampleLab').paused")
+    tap('#stopAB')
+    assert ev("el('setB').textContent==='Lặp đến B'")
+    assert not errors,errors
+    print('Resume, mobile navigation, audio and finish OK')

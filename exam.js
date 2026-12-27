@@ -437,10 +437,15 @@ function stimulus(b,si){
 }
 function playNext(player){
  clearTimeout(autoTimer)
- if(!el('auto')?.checked)return
+ if(session.strict||!el('auto')?.checked)return
  autoTimer=setTimeout(()=>{
  if(player!==el('listen')||!el('auto')?.checked||!player.ended||session.bi+1>=current().blocks.length)return
- jump(session.bi+1);el('listen')?.play().catch(()=>{})
+ jump(session.bi+1)
+ const next=el('listen')
+ if(!next||session.strict)return
+ next.play().catch(()=>{
+  if(next===el('listen')&&el('examHint'))el('examHint').textContent='Đã chuyển nhóm. Chạm nút phát để nghe bài mới.'
+ })
  },!isToe(examId)?30000:session.bi<31?5000:16000)
 }
 function examAnchor(target){
@@ -466,7 +471,7 @@ function paper(){
  <div class="${(b.body||b.audio)&&si!==2?'split':''}">
  ${(b.body||b.audio)&&si<2&&b.qs.length>1?`<div class="examJump"><button onclick="examAnchor('reading')">${b.audio?'Bài nghe':'Đoạn đọc'} ↑</button><button onclick="examAnchor('answers')">Câu hỏi ↓</button></div>`:''}
  <div class="reading">${stimulus(b,si)}
- ${b.audio?`<div class="panel"><audio controls id="listen" preload="metadata" src="audio/${b.scene?'photo-':''}${b.recording||examId+'-'+j}.mp3" onplay="clearTimeout(autoTimer)" onended="playNext(this)"></audio>${j<s.blocks.length-1?`<label><input id="auto" type="checkbox" ${session.auto?'checked':''} onchange="clearTimeout(autoTimer);session.auto=this.checked;saveAttempt()"> Tự chuyển nhóm sau ${!isToe(examId)?30:j<31?5:16} giây</label>`:''}</div>`:''}</div>
+ ${b.audio?`<div class="panel"><audio controls id="listen" preload="metadata" src="audio/${b.scene?'photo-':''}${b.recording||examId+'-'+j}.mp3" onplay="clearTimeout(autoTimer)" onended="playNext(this)"></audio>${!session.strict&&j<s.blocks.length-1?`<label><input id="auto" type="checkbox" ${session.auto?'checked':''} onchange="clearTimeout(autoTimer);session.auto=this.checked;saveAttempt()"> Tự chuyển nhóm sau ${!isToe(examId)?30:j<31?5:16} giây</label>`:''}</div>`:''}</div>
  <div class="answers">${b.hidden?`<label class="audioMode"><input id="audioOnly" type="checkbox" ${session.audioOnly?'checked':''} onchange="session.audioOnly=this.checked;saveAttempt()"> Chỉ nghe A–${letters[b.qs[0].o.length-1]} (ẩn chữ)</label>`:''}${b.qs.map((q,n)=>{
  const k=b.start+n,v=a[k]||''
  return `<section class="panel" tabindex="-1" id="q${k}"><div class="row"><b>${si<2?'Câu '+qNumber(k):si===2?'Task '+(k+1)+' · ít nhất '+q.min+' từ':'Speaking · Part '+(k+1)}</b>${si<2?`<button class="link" id="flag${k}" onclick="flag(${k})">${session.flags[si+'-'+k]?'★ Đã đánh dấu':'☆ Đánh dấu'}</button>`:''}</div>

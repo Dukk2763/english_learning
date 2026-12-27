@@ -364,6 +364,16 @@ const upgrade={
   const a=el('sampleLab'),canvas=el('waveLab')
   const resetSubs=this.subtitles(a)
   let start=0,end=0,local
+  const buttonB=el('setB')
+  const clearLoop=()=>{
+   start=end=0
+   el('setA').textContent='Đặt A'
+   buttonB.textContent='Lặp đến B'
+  }
+  const replay=()=>{
+   a.currentTime=start
+   a.play().catch(()=>{if(a.isConnected)buttonB.textContent='Bấm phát để tiếp tục'})
+  }
   if(answer){
    const result=el('labResult')
    const draftKey='lingo:lab:'+c.path
@@ -376,10 +386,9 @@ const upgrade={
    result.insertAdjacentHTML('afterend','<div class="stepLinks" id="labSteps" hidden><button id="labAgain">Nghe lại</button><button id="labRetry">Điền lại</button><button onclick="upgrade.move(1)">Câu tiếp →</button></div>')
    const reset=()=>{result.replaceChildren();el('labSteps').hidden=true}
    el('labAgain').onclick=()=>{
-    start=end=0
-    el('setA').textContent='Đặt A'
+    clearLoop()
     a.currentTime=0
-    a.play().catch(()=>el('labAgain').textContent='Thử nghe lại')
+    a.play().catch(()=>{if(a.isConnected)el('labAgain').textContent='Thử nghe lại'})
    }
    el('labRetry').onclick=()=>{reset();input.value='';saveDraft();input.focus()}
    el('labCheck').onclick=()=>{
@@ -389,10 +398,16 @@ const upgrade={
    input.oninput=()=>{reset();saveDraft()}
    el('labBlank').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();input.blur();el('labCheck').click()}}
   }
-  el('setA').onclick=()=>{start=a.currentTime;end=0;el('setA').textContent='A · '+start.toFixed(1)}
-  el('setB').onclick=()=>{if(a.currentTime>start){end=a.currentTime;a.currentTime=start;a.play().catch(()=>{})}}
-  el('stopAB').onclick=()=>{start=end=0;el('setA').textContent='Đặt A'}
-  a.ontimeupdate=()=>{if(end&&a.currentTime>=end)a.currentTime=start}
+  el('setA').onclick=()=>{clearLoop();start=a.currentTime;el('setA').textContent='A · '+start.toFixed(1)+'s'}
+  buttonB.onclick=()=>{
+   if(a.currentTime<start+.25){buttonB.textContent='Chọn B sau A ít nhất 0,25 giây';return}
+   end=a.currentTime
+   buttonB.textContent='B · '+end.toFixed(1)+'s'
+   replay()
+  }
+  el('stopAB').onclick=clearLoop
+  a.ontimeupdate=()=>{if(end&&a.currentTime>=end&&!a.ended)a.currentTime=start}
+  a.onended=()=>{if(end&&a.isConnected)replay()}
   const set=async src=>{
    a.segments=null;canvas.hidden=false;a.src=src
    const ctx=canvas.getContext('2d')
@@ -425,15 +440,334 @@ const upgrade={
  move(step){this.cleanup?.();this.audio((this.index+step+clips.length)%clips.length)},
  course(c=0){
   const list=this.lessons.filter(x=>x[0]===c)
-  desk.modal('Lộ trình kỹ năng','<div class="filters">'+names.map((n,j)=>'<button class="'+(c===j?'active':'')+'" onclick="upgrade.course('+j+')">'+safe(n)+'</button>').join('')+'</div>'+(c===0?'<button class="link" onclick="upgrade.verbPage()">40 động từ bất quy tắc · IPA và bài tập</button>':'')+list.map(([_,title,note,q,a,b,why],i)=>'<details class="panel"><summary>'+(i+1)+'. '+safe(title)+'</summary><p>'+safe(note)+'</p><button class="link" onclick="upgrade.drill('+c+','+i+')">Luyện ngay</button></details>').join('')+'<button class="primary" onclick="upgrade.drill('+c+')">Ôn cả chặng</button>')
+  desk.modal('Lộ trình kỹ năng','<div class="filters">'+names.map((n,j)=>'<button class="'+(c===j?'active':'')+'" onclick="upgrade.course('+j+')">'+safe(n)+'</button>').join('')+'</div>'+(c===0?'<button class="link" onclick="upgrade.verbPage()">40 động từ bất quy tắc · IPA và bài tập</button>':'')+list.map(([_,title,note,q,a,b,why],i)=>'<details class="panel"><summary>'+(i+1)+'. '+safe(title)+'</summary><p>'+safe(note)+'</p><button class="link" onclick="upgrade.drill('+c+','+i+')">Luyện ngay · 12 câu</button></details>').join('')+'<button class="primary" onclick="upgrade.drill('+c+')">Ôn cả chặng · '+list.length*3+' câu</button>')
  },
- drill(c,i){
-  const qs=this.lessons.filter(x=>x[0]===c).filter((x,j)=>i==null||j===i).map(([course,body,note,p,a,b,e])=>({course,body,p,a,o:desk.shuffle([a,b]),e,skill:c?'Đọc hiểu':'Ngữ pháp'}))
-  desk.quiz(qs,0,names[c]+' · Lộ trình kỹ năng')
+ drill(c,i=-1){
+  const list=this.lessons.filter(x=>x[0]===c)
+  if(!list.length||i<-1||i>=list.length)return
+  const draft=Object.values(desk.data.quizzes||{}).findIndex(r=>r.path?.c===c&&r.path.i===i)
+  if(draft>=0)return studyHub.resume(draft)
+  const sets=list.map(x=>this.lessons.indexOf(x))
+  const qs=i<0?desk.shuffle(sets.flatMap(n=>desk.shuffle(pathQuestions(n)).slice(0,3))):pathQuestions(sets[i])
+  const title=names[c]+' · '+(i<0?'Ôn cả chặng':list[i][1])
+  desk.quiz(qs,0,title,'',null,{c,i})
  },
  lessons:[]
 }
 
+// Each block follows upgrade.lessons. A leading audio script is separated
+// from the visible question by “~” so that it stays hidden until grading.
+const pathExtras=[
+`The front door creaks.|creaks|door|Cửa trước kêu cót két. Door là vật phát ra tiếng, creaks diễn tả âm thanh.
+Two children waved.|waved|children|Hai đứa trẻ vẫy tay. Waved là hành động đã xảy ra, children là người thực hiện.
+The last train left.|left|last|Chuyến tàu cuối đã rời ga. Last bổ nghĩa cho train, left là quá khứ của leave.
+My hands are cold.|are|cold|Tay tôi lạnh. Are là động từ nối, cold là tính từ mô tả tay.
+These flowers smell sweet.|smell|sweet|Những bông hoa này thơm dịu. Smell nối flowers với tính chất sweet.
+Rain fell all night.|fell|night|Mưa rơi suốt đêm. Fell là quá khứ của fall, all night chỉ thời gian.
+Our neighbour sings beautifully.|sings|beautifully|Hàng xóm hát rất hay. Sings là hành động, beautifully mô tả cách hát.
+The dog beside the gate barked.|barked|gate|Con chó cạnh cổng sủa. Beside the gate chỉ vị trí, không phải hành động.
+A glass of milk costs two dollars.|costs|milk|Một ly sữa giá hai đô. Costs nêu giá, milk nằm trong cụm chủ ngữ.
+Her new shoes fit.|fit|new|Giày mới của cô ấy vừa chân. Fit là động từ đi với shoes số nhiều.
+My brother and I swim.|swim|brother|Tôi và anh trai bơi. Hai người tạo chủ ngữ ghép nên dùng swim.`,
+`Mai packed a red scarf last night.|a red scarf|last night|Mai đã xếp gì vào hành lý? Cả cụm a red scarf là vật được xếp. Last night chỉ lúc làm.
+The waiter brought two menus.|two menus|The waiter|Người phục vụ mang hai thực đơn. Người mang là chủ ngữ, thứ được mang là tân ngữ.
+We missed the last bus.|the last bus|We|Chúng tôi lỡ chuyến xe cuối. Giữ cả the và last khi xác định cụm tân ngữ.
+Sam called her after lunch.|her|after lunch|Sam gọi cho cô ấy. Her là đại từ tân ngữ, after lunch chỉ thời điểm.
+A strong wind broke the fence.|the fence|A strong wind|Gió mạnh làm hỏng hàng rào. Hàng rào chịu tác động của broke.
+I found my keys under the sofa.|my keys|under the sofa|Tôi tìm thấy chìa khóa. Under the sofa trả lời ở đâu, không phải tìm thấy gì.
+The children fed the ducks.|the ducks|The children|Bọn trẻ cho vịt ăn. Đàn vịt là đối tượng nhận thức ăn.
+He opened both windows slowly.|both windows|slowly|Anh ấy mở cả hai cửa sổ. Slowly chỉ cách mở.
+Can you carry this box?|this box|you|Bạn mang giúp hộp này được không? Trật tự câu hỏi không đổi tân ngữ sau carry.
+Nobody noticed the mistake.|the mistake|Nobody|Không ai nhận ra lỗi. Nobody vẫn là chủ ngữ dù mang nghĩa phủ định.
+The guide thanked us at the exit.|us|at the exit|Hướng dẫn viên cảm ơn chúng tôi. Us nhận hành động, at the exit chỉ nơi chốn.`,
+`She became a doctor in May. C là cụm nào?|a doctor|in May|Cô ấy trở thành bác sĩ vào tháng Năm. Nghề nghiệp xác định cô ấy là ai, tháng chỉ thời gian.
+The floor feels cold at night. A là cụm nào?|at night|cold|Sàn nhà lạnh về đêm. At night trả lời khi nào, cold mô tả sàn.
+The sky turned pink at sunset. C là gì?|pink|at sunset|Turned mang nghĩa chuyển sang trạng thái mới. Pink là màu của bầu trời.
+He spoke softly in class. Từ nào chỉ cách nói?|softly|class|Anh ấy nói khẽ trong lớp. Softly trả lời như thế nào, in class chỉ nơi chốn.
+The guests arrived before noon. A là gì?|before noon|the guests|Khách tới trước trưa. Arrived đã đủ nghĩa, before noon bổ sung thời gian.
+The milk tastes sour today. C là gì?|sour|today|Sữa hôm nay có vị chua. Sour mô tả sữa qua động từ nối tastes.
+My cousin looks tired after work. A là gì?|after work|tired|Sau giờ làm là mốc thời gian. Tired mới là trạng thái của người anh em họ.
+The bread stayed fresh for days. C là gì?|fresh|for days|Bánh mì vẫn tươi nhiều ngày. Fresh bổ nghĩa cho bread, for days đo thời lượng.
+We waited outside. Từ nào chỉ nơi chốn?|outside|waited|Chúng tôi đợi ở ngoài. Outside cho biết nơi đợi, waited là hành động.
+The idea seems practical to me. Từ nào mô tả ý tưởng?|practical|me|Ý tưởng có vẻ thiết thực. Practical đứng sau seems để nêu đặc điểm của idea.
+They walked home together. Từ nào chỉ hướng đi?|home|together|Họ cùng đi bộ về nhà. Home chỉ đích đến, together chỉ cách đi cùng nhau.`,
+`Please drive ___ on wet roads.|carefully|careful|Hãy lái xe cẩn thận khi đường ướt. Cần trạng từ bổ nghĩa cho drive.
+That was a ___ decision.|wise|wisely|Đó là quyết định sáng suốt. Trước danh từ decision cần tính từ.
+Her ___ surprised us.|kindness|kind|Lòng tốt của cô ấy làm chúng tôi bất ngờ. Sau her cần danh từ làm chủ ngữ.
+The room looks ___.|comfortable|comfortably|Căn phòng trông thoải mái. Looks là động từ nối nên theo sau là tính từ.
+The team worked ___.|hard|hardly|Cả đội làm việc chăm chỉ. Hard là chăm chỉ, hardly mang nghĩa hầu như không và thường đứng trước worked.
+We need a quick ___.|reply|quickly|Chúng tôi cần lời hồi đáp nhanh. A quick cần một danh từ phía sau.
+He answered the phone ___.|immediately|immediate|Anh ấy nghe máy ngay. Immediately mô tả thời điểm thực hiện hành động.
+The children were unusually ___.|quiet|quietly|Bọn trẻ im lặng khác thường. Were nối chủ ngữ với tính từ quiet.
+They arrived on a ___ morning.|foggy|fog|Họ đến vào một sáng có sương mù. Foggy là tính từ mô tả morning.
+She plays the piano very ___.|well|good|Cô ấy chơi đàn rất hay. Well bổ nghĩa cho plays, good thường mô tả danh từ.
+Your ___ means a lot to me.|support|supportive|Sự ủng hộ của bạn rất quan trọng với tôi. Cần danh từ đứng sau your.`,
+`He ___ eat meat.|doesn't|don't|Anh ấy không ăn thịt. He đi với does, động từ eat giữ nguyên.
+We ___ ready yet.|aren't|don't|Chúng tôi chưa sẵn sàng. Ready là tính từ nên phủ định trực tiếp are.
+Mia didn't ___ the email.|send|sent|Mia đã không gửi thư. Did mang thì quá khứ nên không dùng sent.
+I ___ seen that film yet.|haven't|didn't|Tôi chưa xem phim ấy. Seen là phân từ đi sau have trong hiện tại hoàn thành.
+The shop ___ very busy today.|isn't|doesn't|Cửa hàng hôm nay không đông lắm. Busy là tính từ nên phủ định bằng isn't.
+My parents ___ drive at night.|don't|doesn't|Cha mẹ tôi không lái xe ban đêm. Parents là chủ ngữ số nhiều.
+He can't ___ today.|come|comes|Anh ấy không thể đến hôm nay. Sau can hoặc can't dùng nguyên mẫu.
+___ touch the hot pan!|Don't|Doesn't|Đừng chạm vào chảo nóng. Câu mệnh lệnh phủ định bắt đầu bằng Don't.
+She ___ listening to music now.|isn't|doesn't|Cô ấy hiện không nghe nhạc. Listening diễn tả hành động tiếp diễn cần be.
+They ___ at home yesterday.|weren't|didn't|Hôm qua họ không ở nhà. Phủ định quá khứ của are là weren't.
+It won't ___ long.|take|takes|Sẽ không lâu đâu. Won't là will not và theo sau là take.`,
+`maps|/s/|/z/|Map kết thúc bằng /p/ vô thanh. Đuôi không rung và không tạo âm tiết mới.
+keys|/z/|/s/|Key kết thúc bằng nguyên âm /iː/ hữu thanh nên khi thêm s vẫn rung.
+buses|/ɪz/|/s/|Bus kết thúc bằng /s/. Thêm một âm tiết để tách hai âm xuýt.
+dogs|/z/|/ɪz/|Dog kết thúc bằng /ɡ/ hữu thanh, không phải âm xuýt.
+laughs|/s/|/z/|Gh trong laugh phát âm là /f/ vô thanh. Hãy dựa vào âm chứ không nhìn chữ h.
+wishes|/ɪz/|/z/|Wish kết thúc bằng /ʃ/. Wishes có hai âm tiết.
+plays|/z/|/s/|Play kết thúc bằng nguyên âm đôi /eɪ/ nên thêm /z/.
+cats|/s/|/ɪz/|Cat kết thúc bằng /t/ vô thanh. Đọc liền /ts/ trong một âm tiết.
+bridges|/ɪz/|/s/|Bridge kết thúc bằng /dʒ/. Cần thêm âm tiết /ɪz/.
+rooms|/z/|/s/|Âm /m/ cuối room làm dây thanh rung nên đuôi đọc /z/.
+likes|/s/|/z/|Chữ e cuối like không phát âm. Âm cuối thực là /k/ vô thanh.`,
+`played|/d/|/t/|Play kết thúc bằng nguyên âm /eɪ/ nên thêm /d/ mà không thêm âm tiết.
+wanted|/ɪd/|/d/|Want đã kết thúc bằng /t/ nên cần thêm một âm tiết.
+looked|/t/|/ɪd/|Look kết thúc bằng /k/ vô thanh. Đọc liền /kt/.
+called|/d/|/t/|Call có âm cuối /l/ hữu thanh nên đuôi đọc /d/.
+visited|/ɪd/|/t/|Visit kết thúc bằng /t/. Visited có ba âm tiết.
+kissed|/t/|/d/|Kiss có âm /s/ vô thanh, vì vậy kết thúc bằng cụm /st/.
+cleaned|/d/|/ɪd/|Clean tận cùng bằng /n/, không phải /d/. Cleaned vẫn có một âm tiết.
+stopped|/t/|/d/|Dù viết hai chữ p, stop vẫn kết thúc bằng một âm /p/ vô thanh.
+decided|/ɪd/|/d/|Decide kết thúc bằng /d/ dù chữ cuối là e. Thêm /ɪd/ để tách hai âm.
+watched|/t/|/ɪd/|Âm cuối /tʃ/ của watch là phụ âm vô thanh, khác /t/ đứng riêng.
+lived|/d/|/t/|Live kết thúc bằng /v/ hữu thanh nên lived đọc liền với /d/.`,
+`I ordered TEA, not coffee. Điều gì thay đổi?|Đồ uống|Người gọi|Hai đồ uống đối lập là trà và cà phê. Chủ ngữ I không đổi.
+We fly on FRIDAY, not Thursday. Từ nhấn sửa gì?|Ngày đi|Phương tiện|Friday đối lập với Thursday. Cả hai đều là ngày, còn fly vẫn giữ nguyên.
+Trong turn it off, âm nào nối với it?|/n/|/t/|Turn kết thúc bằng /n/. Nối âm cuối này sang nguyên âm đầu của it.
+Trong an apple, phụ âm nào nối sang apple?|/n/|/p/|Âm cuối của an là /n/. Âm /p/ nằm bên trong apple.
+SHE sent the parcel, not I. Thông tin được sửa là gì?|Người gửi|Món đồ|She đối lập với I, còn the parcel là vật được gửi trong cả hai trường hợp.
+We need THREE tickets, not two. Người nói sửa gì?|Số lượng|Loại vé|Three và two đối lập về số lượng. Không có thông tin về hạng vé.
+Trong take it, âm nào nối với it?|/k/|/e/|Chữ e cuối take không được đọc. Nối /k/ sang âm /ɪ/ đầu it.
+I asked for a SMALL box. They sent a large one. Đối lập nào nổi bật?|Kích cỡ|Chất liệu|Small và large cùng mô tả kích cỡ chiếc hộp.
+Cặp nào có phụ âm cuối nối sang nguyên âm đầu?|read aloud|read books|Read kết thúc bằng /d/. Aloud bắt đầu bằng nguyên âm còn books bắt đầu bằng /b/.
+Khi record là danh từ trong a record, nhấn ở đâu?|Âm đầu|Âm sau|Danh từ REcord thường nhấn đầu. Động từ reCORD thường nhấn âm sau.
+Trong to present a prize, present nhấn ở đâu?|Âm sau|Âm đầu|Sau to, present mang nghĩa trao tặng và là động từ. Danh từ món quà mới nhấn đầu.`,
+`Trong I can swim, khi nói trung tính can thường đọc thế nào?|/kən/|/kæn/|Swim mang thông tin chính. Can đứng trước động từ và không được nhấn.
+Trong Yes, we can, can thường đọc thế nào?|/kæn/|/kən/|Can đứng cuối câu đáp ngắn và mang trọng âm.
+Trong a cup of tea, of thường có nguyên âm nào khi nói nhanh?|/ə/|/iː/|Of là từ nối giữa cup và tea, thường rút thành /əv/ hoặc /ə/.
+Trong I want to go, to không nhấn thường đọc thế nào?|/tə/|/tuː/|Go bắt đầu bằng phụ âm. To thường rút gọn thành /tə/ ở đây.
+Câu hỏi trung tính Where do you live? thường kết thúc thế nào?|Xuống giọng|Luôn lên giọng|Câu hỏi Wh tìm thông tin thường xuống giọng. Khi hỏi lại vì chưa nghe rõ có thể khác.
+Người nói chưa chắc và hỏi You're coming, aren't you? Đuôi thường thế nào?|Lên giọng|Không phát âm đuôi|Lên giọng ở đuôi thể hiện người nói thực sự cần xác nhận.
+Trong bread and butter, and khi không nhấn thường là gì?|/ən/|/iːn/|Hai danh từ được nhấn, còn and thường rút thành /ən/ hoặc /n/.
+Trong the book, the không nhấn thường đọc thế nào?|/ðə/|/ðiː/|Book bắt đầu bằng phụ âm /b/. Dạng yếu thường là /ðə/.
+Trong I CAN do it, người nói phản bác lời nghi ngờ. Can dùng dạng nào?|Dạng mạnh|Dạng yếu|Can được nhấn tương phản để khẳng định khả năng nên đọc /kæn/.
+Trong danh sách tea, coffee and milk, giọng thường hạ ở đâu khi kết thúc?|milk|tea|Milk là mục cuối. Các mục trước thường lên giọng để báo danh sách còn tiếp.
+Trong I bought a pen, a không nhấn thường là âm nào?|/ə/|/eɪ/|Mạo từ trước danh từ thường có âm yếu schwa. Dạng mạnh dùng khi cần nhấn.`,
+`We ___ the last train yesterday.|caught|catched|Hôm qua chúng tôi đón kịp chuyến tàu cuối. Catch chuyển thành caught, không thêm ed.
+She has ___ a new job.|found|find|Cô ấy đã tìm được việc mới. Sau has cần phân từ found của find.
+I ___ him at the market last week.|saw|seen|Tôi gặp anh ấy tuần trước. Quá khứ đơn của see là saw, seen cần trợ động từ.
+Have you ever ___ to Japan?|been|went|Bạn từng đến Nhật chưa? Have been to hỏi trải nghiệm. Went thuộc quá khứ đơn.
+The glass ___ when it hit the floor.|broke|broken|Chiếc cốc vỡ khi chạm sàn. Broke là quá khứ đơn của break.
+They had already ___ dinner.|eaten|ate|Họ đã ăn tối trước đó. Had cần phân từ eaten, không dùng ate.
+He ___ me a postcard last month.|sent|sended|Anh ấy gửi tôi bưu thiếp tháng trước. Send đổi thành sent ở quá khứ.
+Who has ___ my pen?|taken|took|Ai lấy bút của tôi rồi? Sau has cần phân từ taken.
+We ___ home after the match.|drove|driven|Chúng tôi lái xe về sau trận đấu. Drove tự làm động từ chính ở quá khứ, driven cần trợ động từ.
+The letter was ___ by hand.|written|wrote|Thư được viết tay. Bị động dùng was và phân từ written.
+I ___ my umbrella on the bus yesterday.|left|leaved|Tôi để quên ô trên xe buýt hôm qua. Leave mang nghĩa để lại có quá khứ là left.`,
+null, // Photographs and recordings from TOEIC papers 1 and 2.
+`Could you send the contract today?|It's already in your inbox.|The printer is on your left.|Already cho biết đã gửi. Vị trí máy in không xác nhận việc gửi hợp đồng.
+Who's picking up our visitor?|I think Daniel has the car keys.|At the arrivals gate.|Who hỏi người đón. Người giữ chìa khóa xe là manh mối, còn gate là địa điểm.
+Why is the cafeteria closed?|They're replacing the ovens.|At half past seven.|Replacing the ovens giải thích lý do đóng cửa. Giờ giấc trả lời when.
+Do we need to reserve a table?|It's usually packed on Fridays.|The table is made of oak.|Packed nghĩa là đông kín, ngầm khuyên đặt chỗ. Vật liệu của bàn không liên quan.
+Where can I print my badge?|Try the kiosk by reception.|It's my first conference.|Try là lời chỉ dẫn. By reception cho biết vị trí máy in thẻ.
+Can I borrow your laptop?|I'm using it for a presentation.|The top floor is locked.|Đang dùng máy để thuyết trình là lời từ chối gián tiếp. Top chỉ trùng âm.
+How long will the repair take?|I'll have to ask the mechanic.|The garage is behind the bank.|Người nói cần hỏi thợ mới biết thời lượng. Đáp án kia chỉ nơi chốn.
+Didn't you order more paper?|The supplier is out of stock.|It's a daily newspaper.|Out of stock giải thích vì sao chưa có giấy. Newspaper là báo, khác giấy văn phòng.
+Should we take a taxi or walk?|The hotel is just across the street.|The driver paid in cash.|Khách sạn ở ngay bên kia đường nên có thể đi bộ. Không có câu hỏi về thanh toán.
+When will the figures be ready?|We're still waiting for the sales team.|About forty dollars.|Still waiting giải thích chưa có kết quả. Forty dollars là số tiền.
+Would you like me to check the slides?|A second pair of eyes would help.|I left my glasses at home last year.|A second pair of eyes nghĩa là thêm người xem giúp, nên đây là lời đồng ý.`,
+`Our ten o'clock tour is full. I can fit you in at noon. That works for me.~When is the tour now?|12 pm|10 am|Full loại khung 10 giờ. That works for me xác nhận giờ trưa.
+We planned to meet on Tuesday. Can we make it Thursday instead? Sure.~Which day is agreed?|Thursday|Tuesday|Instead giới thiệu ngày thay thế. Sure xác nhận thứ Năm.
+Is the interview still online? Actually, please come to our office on King Street.~Where is the interview now?|At the office|Online|Actually sửa thông tin ban đầu. Come to our office yêu cầu đến trực tiếp.
+The train leaves at eight. Let's meet at seven thirty to buy tickets.~When should they meet?|7:30|8:00|Eight là giờ tàu chạy. Meet at seven thirty là giờ hẹn sớm hơn nửa tiếng.
+I moved the demo from Monday to Friday because the samples arrived late.~Why was the demo moved?|Late samples|A staff holiday|Because dẫn lý do. Samples arrived late nghĩa là mẫu đến muộn.
+Could we start at three instead of two? Sorry, let's keep the original time.~When will they start?|2 pm|3 pm|Đề xuất ba giờ bị từ chối. Keep the original time nghĩa là giữ hai giờ.
+Lunch is usually at noon. Today we're taking it an hour later.~When is lunch today?|1 pm|11 am|An hour later là cộng một giờ vào 12 giờ trưa, không trừ.
+The morning flight was cancelled. I've booked us on the evening flight.~Which flight will they take?|Evening|Morning|Cancelled loại chuyến sáng. Booked cho biết chuyến tối đã được đặt.
+Room four is free, but it's too small. Let's stay in room six.~Which room will they use?|Room 6|Room 4|Free chỉ còn trống. Too small khiến họ quyết định giữ phòng sáu.
+We can deliver on the ninth, not the fifth as requested. That's fine.~What date is accepted?|The ninth|The fifth|The fifth là ngày khách yêu cầu. That's fine chấp nhận ngày mùng chín.
+The workshop ends at four. Can you collect me fifteen minutes later? Of course.~What time is pickup?|4:15|3:45|Later chỉ lúc sau khi kết thúc. Cộng 15 phút vào bốn giờ.`,
+`Please have your boarding passes ready as you approach gate twelve.|Air passengers|Airport cleaners|Boarding passes là thẻ lên máy bay do hành khách xuất trình.
+Before returning your rental car, please fill the tank and remove your belongings.|Car renters|Factory staff|Returning your rental car cho biết người nghe đang thuê xe.
+Please mute your microphones and type questions in the chat window.|Webinar participants|Radio listeners|Người nghe có thể tắt mic và gõ vào khung chat, đặc trưng của hội thảo trực tuyến.
+Remember to scan each item before placing it in the customer's bag.|Cashiers|Customers|Người nghe quét hàng và cho vào túi của khách, nên là thu ngân.
+Your annual membership includes access to the pool. Show your card to the lifeguard.|Club members|Lifeguards|Người nghe xuất trình thẻ cho nhân viên cứu hộ nên là hội viên.
+Leave your manuscripts on my desk before you go out to cover today's events.|Reporters|Readers|Cover events là đi đưa tin. Manuscripts là bản thảo cần nộp.
+Please remain seated until the train comes to a complete stop at Oxford.|Train passengers|Station vendors|Remain seated until the train stops chỉ người đang trên tàu.
+Before your procedure, remove all jewellery and change into the gown provided.|Patients|Surgeons|Your procedure cùng yêu cầu thay áo bệnh nhân xác định người sắp được điều trị.
+Place your finished exam papers face down and wait for permission to leave.|Candidates|Invigilators|Người nghe vừa làm bài và phải chờ được phép ra về, tức thí sinh.
+Collect your name badges and set up your display before the exhibition opens.|Exhibitors|Visitors|Set up your display trước giờ mở cửa là việc của đơn vị trưng bày.
+Please log the mileage after each delivery and return the van keys to dispatch.|Delivery drivers|Shop customers|Ghi số quãng đường và trả chìa khóa xe sau giao hàng là nhiệm vụ tài xế.`,
+`All claims require written ___.|approval|approve|Mọi yêu cầu cần phê duyệt bằng văn bản. Written bổ nghĩa cho danh từ approval.
+The software updates ___.|automatically|automatic|Phần mềm cập nhật tự động. Trạng từ chỉ cách cập nhật.
+Please ___ your attendance by Friday.|confirm|confirmation|Vui lòng xác nhận tham dự trước thứ Sáu. Sau please dùng động từ nguyên mẫu.
+The new layout is more ___.|efficient|efficiently|Bố trí mới hiệu quả hơn. Sau is more cần tính từ mô tả layout.
+Our supplier has ___ the shipment.|delayed|delay|Nhà cung cấp đã hoãn lô hàng. Has đi với phân từ delayed.
+Each invoice ___ a reference number.|needs|need|Mỗi hóa đơn cần mã tham chiếu. Each invoice là số ít.
+The board is considering ___ a branch.|opening|to open|Hội đồng cân nhắc mở chi nhánh. Consider đi với V-ing.
+Please respond as ___ as possible.|soon|sooner|Hãy trả lời sớm nhất có thể. As ... as dùng dạng gốc.
+Access is limited to ___ staff.|authorised|authorise|Chỉ nhân viên được phép mới có quyền vào. Phân từ authorised bổ nghĩa cho staff.
+The manager spoke ___ about the risks.|openly|open|Quản lý nói thẳng về rủi ro. Openly bổ nghĩa cho spoke.
+We appreciate your ___ during the move.|patience|patient|Chúng tôi cảm ơn sự kiên nhẫn của bạn. Sau your cần danh từ patience.`,
+`Demand has doubled. ___, we are hiring extra staff.|As a result|In contrast|Nhu cầu tăng dẫn đến tuyển thêm người. Không có sự tương phản.
+We expected delays. ___, the train arrived early.|However|Therefore|Đến sớm trái với dự đoán chậm nên dùng however.
+The room has a projector. ___, it offers free Wi-Fi.|In addition|Instead|Wi-Fi là tiện ích bổ sung, không thay thế máy chiếu.
+Submit the form by noon. ___, your request may be delayed.|Otherwise|Similarly|Otherwise nêu hậu quả nếu không nộp đúng hạn.
+Several colours are available. ___, the chair comes in navy and grey.|For example|Consequently|Hai màu cụ thể minh họa nhận định trước.
+The old branch closes in June. ___ replacement opens in July.|Its|Their|Branch là số ít nên dùng its để chỉ cơ sở thay thế.
+We received two proposals. ___ were over budget.|Both|Neither|Were là số nhiều. Both cho biết cả hai đều vượt ngân sách.
+First, create an account. ___, verify your email address.|Next|By contrast|Xác nhận email là bước kế tiếp, không phải ý trái ngược.
+The printer is offline. Please do not use ___ until further notice.|it|them|It thay cho một máy in vừa nêu.
+The warranty covers parts. It does not, ___, cover labour.|however|therefore|Bảo hành phụ tùng nhưng không gồm công sửa. However đặt giữa hai dấu phẩy.
+We are renovating the lobby. ___, guests can check in upstairs.|In the meantime|For instance|Khách làm thủ tục trên lầu trong thời gian thi công, nên dùng cụm chỉ thời gian tạm thời.`,
+`Invoice: 4 chairs at $25 each. Email: One chair was returned for full credit. Balance?|$75|$100|Còn ba ghế phải trả. Nhân 3 với 25 được 75 đô la.
+Invoice: $120 before discount. Email: We approved 10% off. Amount due?|$108|$110|Mười phần trăm của 120 là 12, không phải 10 đô. Trừ 12 còn 108.
+Invoice: Payment due 8 May. Email: We extended the deadline by one week. New deadline?|15 May|1 May|Extended nghĩa là lùi hạn về sau. Cộng 7 ngày vào 8 tháng Năm.
+Invoice: Express $18, standard $6. Email: Switch to standard. How much is saved?|$12|$6|Câu hỏi hỏi khoản tiết kiệm. Lấy 18 trừ 6, không chọn phí mới.
+Invoice: 12 cartons. Email: Only nine arrived. How many are missing?|3|9|Chín là số đã nhận. Số thiếu bằng 12 trừ 9.
+Invoice: $50 plus $5 delivery. Email: The price already includes tax. Total?|$55|$50|Đã gồm thuế nhưng vẫn cộng phí giao hàng năm đô.
+Invoice: Room 12. Email: Please deliver to Room 21 instead. Destination?|Room 21|Room 12|Instead cho biết yêu cầu trong email thay thế thông tin ban đầu.
+Invoice: $400. Email: We received your $150 deposit. Outstanding balance?|$250|$150|Outstanding là còn nợ. Lấy tổng trừ tiền đặt cọc đã nhận.
+Invoice: 5 boxes at $8 each. Email: Add two more at the same rate. New total?|$56|$40|Có bảy hộp sau yêu cầu bổ sung. Bảy nhân tám là 56.
+Invoice: Pay by cheque. Email: Please use bank transfer instead. Payment method?|Bank transfer|Cheque|Yêu cầu mới đổi từ séc sang chuyển khoản.
+Invoice: $90 for three equal sessions. Email: We cancelled one without charge. Amount due?|$60|$30|Mỗi buổi giá 30 đô. Hai buổi còn lại cần thanh toán 60 đô.`,
+`20 minutes for 20 questions. Seconds per question?|60|20|20 phút bằng 1.200 giây. Chia đều 20 câu được một phút mỗi câu.
+15 minutes for 10 questions. Seconds per question?|90|150|15 nhân 60 rồi chia 10 bằng 90 giây.
+You have 12 minutes and reserve 2 for review. How many minutes remain for reading?|10|14|Thời gian kiểm tra phải trừ khỏi 12 phút còn lại.
+Eight questions remain in four minutes. Seconds each?|30|120|Bốn phút bằng 240 giây. Chia tám được 30 giây.
+Three passages take five minutes each. Total time?|15 minutes|8 minutes|Mỗi bài đều mất năm phút nên nhân ba, không cộng ba.
+You start at 9:42 and finish at 9:55. Minutes spent?|13|17|Cùng một giờ nên lấy 55 trừ 42.
+You have 25 minutes for five sets. Average minutes per set?|5|4|Lấy tổng thời gian chia số bộ, 25 chia 5 bằng 5.
+You spent 7 of 18 minutes. How much time remains?|11 minutes|25 minutes|Spent là đã dùng. Còn lại 18 trừ 7.
+At 75 seconds per question, how long do four take?|5 minutes|4 minutes|75 nhân 4 bằng 300 giây, tức năm phút.
+You have 16 minutes for 12 questions. Seconds per question?|80|75|16 phút bằng 960 giây. Chia 12 được 80 giây.
+With ten minutes left, two are for review. Seconds per question for eight items?|60|75|Chỉ còn tám phút để làm tám câu sau khi dành hai phút kiểm tra.`,
+`Go past the bank and turn right at the bakery.~Where do you turn?|At the bakery|At the bank|Past yêu cầu đi qua ngân hàng. At xác định chỗ rẽ là tiệm bánh.
+The stairs are opposite the ticket office.~Where are the stairs?|Across from the ticket office|Inside the ticket office|Opposite là đối diện, không nằm bên trong phòng vé.
+Face north. Turn left at the gate.~Which way are you facing now?|West|East|Đứng quay mặt về bắc thì phía tay trái là tây.
+The lift is between the café and the shop.~What lies between the two businesses?|The lift|The exit|Between đặt thang máy ở giữa quán và cửa hàng.
+Walk straight through the garden. The pond is on your right.~Which side is the pond on?|Right|Left|Straight nói hướng đi. On your right xác định hồ ở bên phải.
+Take the second turning on the left after the bridge.~Which left turn should you take?|The second|The first|Sau cầu cần bỏ qua lối trái thứ nhất rồi rẽ ở lối thứ hai.
+The gallery is next to the theatre, not behind it.~Where is the gallery?|Beside the theatre|Behind the theatre|Next to đồng nghĩa với beside. Not phủ định phía sau.
+Enter through the south gate and head north to the library.~Which gate do you use?|South|North|South là cổng vào. North là hướng di chuyển sau đó.
+Cross the square and stop just before the fountain.~Do you pass the fountain?|No|Yes|Just before là ngay trước đài phun nước nên chưa đi qua.
+The toilets used to be upstairs. They're now near the main entrance.~Where are they now?|Near the entrance|Upstairs|Used to là thông tin cũ. Now mới chỉ nơi hiện tại.
+Follow the path until it splits. Take the branch on your right.~What do you do at the fork?|Turn right|Turn left|Fork tương ứng với nơi đường tách nhánh. Right là nhánh cần chọn.`,
+`The surname is Bell. B, E, L, L.~Surname?|Bell|Bel|Hai chữ L ở cuối. Không được bỏ chữ lặp khi ghi họ.
+I said fifteen, not fifty, pounds.~Fee?|£15|£50|Not phủ định fifty. Fifteen là mười lăm.
+The booking is for May the ninth. Sorry, May the nineteenth.~Date?|19 May|9 May|Sorry báo hiệu sửa lại. Nineteenth là ngày 19.
+My postcode starts with B, S, four.~First three characters?|BS4|SB4|Giữ nguyên thứ tự B rồi S rồi chữ số bốn.
+The class starts at a quarter past six.~Start time?|6:15|5:45|Past là sau giờ đã nêu. A quarter bằng 15 phút.
+Write the street name as H, I, double L.~Street name?|Hill|Hil|Double L nghĩa là viết chữ L hai lần sau H và I.
+We have sixteen adults and six children.~Adults only?|16|22|Chỉ điền người lớn. Hai mươi hai là tổng cả trẻ em.
+His first name is Sean, spelled S, E, A, N.~First name?|Sean|Shawn|Hai tên có thể đồng âm. Dựa vào cách đánh vần kết thúc bằng A N.
+The code ends in double seven, zero.~Final three digits?|770|700|Double chỉ áp dụng cho seven. Zero xuất hiện một lần.
+The room is on the fourth floor, number four twelve.~Room number?|412|4|Fourth là tầng. Four twelve là mã phòng 412.
+The session was two hours. It's now ninety minutes.~Current duration in minutes?|90|120|Was chỉ thời lượng cũ. Now cho biết buổi học đã rút còn 90 phút.`,
+`You need the exact cost of a ticket. What should you scan for?|Currency symbols and prices|The author's biography|Ký hiệu tiền tệ giúp định vị giá nhanh. Sau đó kiểm tra loại vé.
+Which heading is most likely to contain an opening date?|History of the centre|Safety guidelines|Lịch sử thường nêu thời điểm thành lập. Quy định an toàn chủ yếu nêu cách sử dụng.
+To grasp the overall argument quickly, start with…|The introduction and topic sentences|Every number in the appendix|Đọc lướt ý chính qua mở bài và câu chủ đề trước khi kiểm tra chi tiết.
+You need the name of a scientist. Look first for…|Capitalised surnames|Units of measurement|Tên riêng thường viết hoa. Đơn vị chỉ giúp tìm số đo.
+The question asks about a decline. Which phrase is a useful match?|fell sharply|held steady|Fell sharply diễn đạt giảm mạnh. Held steady nghĩa là giữ nguyên.
+Where would you look for the number of participants?|Methods and sample|References|Mục phương pháp thường mô tả mẫu. Tài liệu tham khảo liệt kê nguồn.
+A question mentions a ban. Which wording should you look for?|was prohibited|was encouraged|Prohibited là bị cấm, trong khi encouraged là được khuyến khích.
+You have found the keyword. What next?|Read the surrounding sentences|Copy the first word after it|Đọc ngữ cảnh để kiểm tra phủ định và quan hệ giữa các thông tin.
+To identify a paragraph's main idea, which evidence is stronger?|A claim developed throughout|An isolated example|Ý chính được nhiều câu giải thích. Một ví dụ chỉ hỗ trợ một phần.
+The question asks why sales rose. Which cue helps?|due to|in alphabetical order|Due to mở đầu nguyên nhân, phù hợp câu hỏi why.
+For a comparison between two regions, scan for…|Both place names and contrast markers|Only the first year mentioned|Tìm cả hai địa danh và dấu hiệu đối chiếu như whereas để tránh nhầm đối tượng.`,
+`The pool closes at six. Statement: It closes at seven.|False|Not Given|Hai giờ đóng cửa mâu thuẫn trực tiếp. Đề đã cho giờ cụ thể.
+Ten staff attended. Statement: All were managers.|Not Given|False|Số người có mặt không cho biết chức vụ. Không có dữ kiện để bác bỏ.
+No tickets were sold online. Statement: Some were sold online.|False|Not Given|No phủ định toàn bộ nên mâu thuẫn với some.
+The bus is electric. Statement: It was built locally.|Not Given|True|Nguồn năng lượng không cho biết nơi sản xuất.
+The lake is deeper than the pond. Statement: The pond is shallower.|True|False|Đảo đối tượng và đổi deeper thành shallower giữ nguyên quan hệ.
+Only adults may enter. Statement: Children may enter.|False|Not Given|Only adults loại trừ trẻ em một cách rõ ràng.
+The park opened in 2010. Statement: Construction took two years.|Not Given|False|Biết năm mở cửa nhưng không biết khi nào bắt đầu xây.
+All samples were frozen. Statement: Some samples were left unfrozen.|False|True|All được đông lạnh loại trừ trường hợp còn mẫu chưa đông lạnh.
+The fee includes lunch. Statement: Lunch costs extra.|False|Not Given|Includes nghĩa là đã bao gồm nên không phải trả thêm cho bữa trưa.
+Most visitors arrived by train. Statement: More than half came by rail.|True|Not Given|Most là hơn một nửa. By rail diễn đạt lại by train.
+The town has two schools. Statement: Both teach French.|Not Given|False|Số trường không nói lên môn ngoại ngữ được dạy.`,
+`Sales rose from 40 to 60. Relative increase?|50%|20%|Tăng 20 trên nền 40. Chia 20 cho 40 được 50%.
+The rate fell from 12% to 9%. Drop in percentage points?|3|25|Lấy 12 trừ 9 được ba điểm phần trăm. 25% là mức giảm tương đối.
+Output doubled from 30 units. Final output?|60 units|90 units|Doubled nghĩa là gấp đôi. Gấp ba mới là 90.
+Figures were 8, 13, 7. Which description fits?|They peaked at 13.|They rose steadily.|13 là đỉnh vì sau đó giảm còn 7. Không thể nói tăng đều.
+A stayed at 15 for five years. Best verb?|remained stable|fluctuated|Giữ nguyên cùng mức là ổn định. Fluctuate cần có thay đổi.
+A rose from 5 to 10 while B fell from 10 to 5. Overview?|They moved in opposite directions.|Both increased.|Một nhóm tăng, nhóm kia giảm. Overview cần khái quát cả hai.
+The chart shows 2.1 million people. Which figure matches?|2,100,000|210,000|Một triệu có sáu số không. Nhân 2,1 với một triệu được 2.100.000.
+The share is 24.8%. Best approximation?|Just under a quarter|Nearly a third|Một phần tư là 25%, chỉ cao hơn 0,2 điểm phần trăm.
+A line varies between 30 and 35. Which verb fits?|fluctuates|disappears|Dao động trong khoảng hẹp không đồng nghĩa với biến mất.
+A reached 80 from 50. Complete: It increased ___ 30.|by|to|By chỉ mức tăng 30. To chỉ giá trị cuối là 80.
+A table compares countries in one year. Best approach?|Compare categories|Invent a time trend|Một năm không đủ để kết luận xu hướng theo thời gian.`,
+`A car park now occupies the former garden. What changed?|The garden was replaced by parking.|The car park became a garden.|Former garden là khu vườn cũ. Hiện tại là bãi đỗ xe.
+The river runs along the eastern edge. Which side is it on a north-up map?|Right|Left|Khi phía bắc ở trên, phía đông nằm bên phải.
+The process starts with washing and ends with packing. Final stage?|Packaging|Cleaning|Ends with xác định công đoạn cuối, không phải bước rửa đầu tiên.
+Which sentence reports only visible evidence?|A cycle path was added.|Cyclists were delighted.|Bản đồ cho thấy đường mới, không đo được cảm xúc người đi xe.
+The school stayed in the same place. Best phrase?|remained in its original location|was relocated|Stayed in the same place tương đương giữ nguyên vị trí. Relocated là di dời.
+The diagram does not identify the operator. Complete: The beans ___ dried.|are|is|Beans là số nhiều. Bị động hiện tại dùng are dried khi tác nhân không quan trọng.
+A bridge connects the banks. Which statement fits?|It links the two sides.|It divides the town into islands.|Connects đồng nghĩa với links. Không có dữ kiện về đảo.
+The factory expanded northwards. What changed?|Its area grew toward the north.|It closed permanently.|Expanded chỉ mở rộng. Northwards cho biết hướng.
+Grinding comes after roasting. Which happens first?|Roasting|Grinding|After đặt grinding sau bước rang dù xuất hiện trước trong câu.
+The cycle returns to its starting point. Best overview?|The process repeats.|The process ends permanently.|Mũi tên quay về bước đầu biểu thị chu kỳ lặp.
+Two small shops became one supermarket. Which verb captures the change?|were combined|were separated|Hai đơn vị trở thành một là hợp lại, không phải tách ra.`,
+`To what extent do you agree? What is essential?|A clear degree of agreement|A list of unrelated facts|Extent yêu cầu mức độ đồng ý. Có thể đồng ý một phần nếu lý giải nhất quán.
+What are the causes and solutions? What must be addressed?|Both causes and measures|Only consequences|Đề hỏi nguyên nhân và giải pháp. Hệ quả không thay thế được hai phần.
+Do the benefits outweigh the drawbacks? What must you do?|Weigh both sides and decide|Only list benefits|Outweigh đòi hỏi so sánh mức độ quan trọng và kết luận bên nào lớn hơn.
+Why is this happening? Is it positive? How many tasks?|Two|One|Cần giải thích nguyên nhân rồi đánh giá xu hướng.
+Discuss both views. What should each side receive?|An explanation and support|Only a heading|Discuss yêu cầu lập luận và dẫn chứng cho mỗi quan điểm.
+Which introduction states a position?|I favour free public transport because it improves access.|Transport is a common topic.|I favour nêu rõ lập trường và lý do. Câu còn lại chỉ giới thiệu chủ đề.
+A paragraph argues that parks improve health. Best support?|Walking paths encourage daily exercise.|Parks have different names.|Đi bộ hằng ngày giải thích cơ chế cải thiện sức khỏe. Tên công viên không hỗ trợ luận điểm.
+Which claim avoids overgeneralisation?|Remote work can reduce commuting.|Remote work solves every problem.|Can giới hạn phạm vi kết luận. Every problem là khẳng định tuyệt đối khó chứng minh.
+A prompt asks for problems and solutions. Best pairing?|Traffic jams and better bus services|Traffic jams and air pollution|Xe buýt tốt hơn là một biện pháp. Ô nhiễm là vấn đề thứ hai.
+Which conclusion fits an essay supporting libraries?|Libraries therefore deserve continued funding.|A new topic is space travel.|Kết luận cần nối lại lập trường, không đưa chủ đề mới.
+The question concerns children under ten. Which evidence is more relevant?|A study of primary pupils aged seven|A survey of retired workers|Nhóm bảy tuổi nằm trong phạm vi đề. Người nghỉ hưu không đại diện cho trẻ nhỏ.`,
+`Do you cook often? Which answer develops the idea?|Most evenings, because I enjoy trying new recipes.|Yes.|Part 1 nên thêm lý do ngắn để thể hiện khả năng diễn đạt.
+Describe a memorable trip. Best opening?|Last spring I took a night train to Hue.|Travel is a global industry.|Part 2 yêu cầu trải nghiệm cụ thể. Câu đầu đặt thời gian và địa điểm.
+How has shopping changed? Best comparison?|People now order online more often than they used to.|I bought socks yesterday.|Now và used to tạo đối chiếu hiện tại với quá khứ.
+Why do cities need parks? Best explanation?|They give residents space to exercise.|My bag is green.|Không gian vận động giải thích lợi ích của công viên với cư dân.
+Which phrase buys natural thinking time?|Let me think for a moment.|I refuse to answer.|Câu đầu báo hiệu cần suy nghĩ, không từ chối câu hỏi.
+What did you learn from the experience? Best reply?|I learned to plan ahead after missing my train.|It was on Tuesday.|Learned to plan ahead nêu bài học và tình huống. Tuesday chỉ thời điểm.
+Which answer gives a balanced prediction?|Cars may become cleaner, but costs could stay high.|All cars will disappear tomorrow.|May và could cho phép dự đoán có điều kiện và nêu giới hạn.
+Do you prefer tea or coffee? Best direct start?|Coffee, especially in the morning.|Drinks are liquids.|Nêu lựa chọn ngay rồi thêm hoàn cảnh. Định nghĩa đồ uống không trả lời sở thích.
+Which follow-up asks about a wider social effect?|How does remote work affect local shops?|What colour is your desk?|Tác động lên cửa hàng là vấn đề cộng đồng phù hợp Part 3.
+How can you clarify a point?|What I mean is that the fares are too high.|That ends my answer.|What I mean is giúp diễn đạt lại ý, khác với báo kết thúc.
+Which detail makes a story more vivid?|The platform was empty except for a sleeping dog.|It was a place.|Hình ảnh cụ thể giúp người nghe hình dung bối cảnh thay vì chỉ biết đó là một nơi.`
+]
+
+function pathQuestions(index){
+ const [course,body,note,p,a,b,e]=upgrade.lessons[index]
+ const skill=index<5?'Ngữ pháp':index<9?'Phát âm':index===9?'Ngữ pháp':index<14||index===18||index===19?'Nghe':index===14?'Ngữ pháp':index===25?'Nói':index>=22?'Viết':'Đọc hiểu'
+ const item={course,body,p,a,o:desk.shuffle([a,b]),e,skill}
+ if(index===10){
+  const photos=tests.slice(0,2).flatMap((t,i)=>t.sections[0].blocks.slice(0,6).map((block,j)=>{
+   const q=block.qs[0],answer=letters[q.o.indexOf(q.a)]
+   return {course,skill,body:'TOEIC · Đề '+(i+1)+' · Câu '+(j+1),photoPath:block.scene,
+    track:'audio/photo-'+(block.recording||i+'-'+j)+'.mp3',p:'Nghe bốn mô tả. Chọn câu khớp với ảnh.',a:answer,o:['A','B','C','D'],
+    e:answer+'. '+q.a+' — '+q.e,script:q.o.map((x,k)=>letters[k]+'. '+x).join(' ')}
+  }))
+  return [item,...photos.slice(0,11)]
+ }
+ return [item,...pathExtras[index].split('\n').map(line=>{
+  const [raw,a,b,e]=line.split('|')
+  let [p,question]=raw.split('~'),listen=''
+  if([11,12,13,18,19].includes(index)){
+   listen=p
+   p=question||(index===11?'Which response fits best?':'Who is the speaker addressing?')
+  }
+  if(index<2)p+=(index?' Tân ngữ là gì?':' Động từ là gì?')
+  if(index===5||index===6)p+=' · Đuôi được phát âm thế nào?'
+  return {course,skill,body,p,a,o:desk.shuffle([a,b]),e,listen}
+ })]
+}
+
+function pathMenu(path){
+ if(!path)return ''
+ const {c,i}=path,list=upgrade.lessons.filter(x=>x[0]===c)
+ return '<div class="pathControls"><select aria-label="Đổi kỹ năng" onchange="upgrade.drill('+c+',+this.value)">'+list.map((x,k)=>'<option value="'+k+'" '+(i===k?'selected':'')+'>'+(k+1)+'. '+safe(x[1])+'</option>').join('')+'<option value="-1" '+(i===-1?'selected':'')+'>Ôn cả chặng</option></select>'+
+ (i<0?'':'<button onclick="upgrade.drill('+c+','+((i+list.length-1)%list.length)+')">← Kỹ năng trước</button><button onclick="upgrade.drill('+c+','+((i+1)%list.length)+')">'+(i===list.length-1?'Kỹ năng đầu':'Kỹ năng tiếp')+' →</button>')+'</div>'
+}
 upgrade.lessons=[
  [0,'Nhận diện S và V','Chủ ngữ S cho biết ai hoặc cái gì. Động từ V diễn tả hành động hoặc trạng thái. The bus stopped là một câu hoàn chỉnh.','In “The little boy laughed”, which word is the verb?','laughed','boy','Boy là danh từ trung tâm của chủ ngữ. Laughed là hành động cười ở quá khứ.'],
  [0,'Thêm tân ngữ O','Trong I lost my keys, my keys trả lời cho câu hỏi mất cái gì. Đặt cả cụm sau động từ.','Which sentence tells us what Linh borrowed?','Linh borrowed a ladder.','Linh borrowed yesterday.','A ladder là vật được mượn. Yesterday chỉ thời gian.'],
