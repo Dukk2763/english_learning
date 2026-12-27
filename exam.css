@@ -871,3 +871,11 @@ html body #quickForm button.item:active{border-color:var(--accent)}
  #parallelText p button{min-height:44px;min-width:26px;padding-inline:2px;max-width:100%;overflow-wrap:anywhere;text-decoration:underline dotted;text-underline-offset:4px}
  #parallelText p button:focus-visible{outline:2px solid currentColor}
 }
+.examTools button[hidden]{display:none}
+@media(max-width:768px),(max-height:480px),(pointer:coarse){
+ main label:has(#auto),main:has(#clip) label:has(input[type=checkbox]),main label:has(>input[type=number]){display:inline-flex;align-items:center;min-height:44px;gap:8px}
+ .timerbar #submitSheet{min-height:44px;padding-inline:12px}
+ main #auto,main:has(#clip) label input[type=checkbox]{width:20px;height:20px;flex:none;margin:0}
+ main:has(.examTools [aria-pressed=true]) label.choice{border-style:dashed}
+ main:has(.examTools [aria-pressed=true]) label.choice.cutChoice{opacity:.8}
+}

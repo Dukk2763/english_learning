@@ -22,6 +22,23 @@ with sync_playwright() as pw:
     p.locator('#feedback .primary').wait_for()
     assert p.locator('[data-index]').all_text_contents()==options
     assert ev('miss.length===1')
+    for width,height in [(320,568),(740,320)]:
+        p.set_viewport_size({'width':width,'height':height})
+        ev('openExam(0,true);beginSection()')
+        assert p.locator('label:has(#auto)').bounding_box()['height']>=44
+        tap('.examTools [aria-pressed=false]')
+        tap('#q0 .choice input')
+        assert ev("!!document.querySelector('#q0 .cutChoice') && !session.answers[0][0]")
+        tap('#q0 .choice')
+        assert not ev("document.querySelector('#q0 .cutChoice')!==null")
+        tap('.examTools [aria-pressed=true]')
+        tap('#q0 .choice input')
+        assert ev("!!session.answers[0][0]")
+        tap('.examTools [aria-pressed=false]')
+        tap('#q0 .choice input')
+        assert ev("!!session.answers[0][0] && !document.querySelector('#q0 .cutChoice')")
+        fit()
+    p.set_viewport_size({'width':320,'height':568})
     for i in (0,2):
         ev(f'openExam({i},true);switchSection(1);beginSection();jump(current().blocks.findIndex(b=>b.qs.length>1))')
         first=ev('current().blocks[session.bi].start')

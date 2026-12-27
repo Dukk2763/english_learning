@@ -1497,7 +1497,7 @@ function pageHelp(path){
  if(root==='goc-hoc')return Object.hasOwn(personal,key)?personal[key]:['Chọn bài đang làm để tiếp tục, hoặc mở Thử thách hôm nay để luyện theo điểm yếu.','Dùng Tạo đề khi muốn tự chọn kỹ năng. Muốn thi có giờ, chọn Kiểm tra 15 phút mỗi ngày.','Xem Tiến bộ và mở Lịch ôn FSRS để biết thẻ nào cần ôn.']
  if(root==='thi-thpt'||root==='de-cum-tu'){
   if(el('resetSheet'))return ['Xem điểm và mở câu sai trong phiếu để đối chiếu đáp án và lời giải.','Chọn Làm lại khi muốn bắt đầu một lượt mới.']
-  return [el('startSheet')?'Bấm Bắt đầu làm bài khi đã sẵn sàng. Thời gian vẫn chạy nếu rời trang.':'Đọc đề rồi chạm vào một phương án. Chạm đáp án khác nếu muốn đổi.',root==='thi-thpt'?'Dùng phiếu trả lời để chuyển câu. Khi có nút Đoạn văn, chạm để đọc lại phần liên quan.':'Đọc kỹ cụm từ và chọn nghĩa hoặc cách dùng phù hợp nhất.','Kiểm tra các câu bỏ trống trước khi bấm Nộp bài. Xem lại đáp án sau khi nộp.']
+  return [el('startSheet')?'Bấm Bắt đầu làm bài khi đã sẵn sàng. Thời gian vẫn chạy nếu rời trang.':'Đọc đề rồi chạm vào một phương án. Chạm đáp án khác nếu muốn đổi.',root==='thi-thpt'?'Dùng phiếu trả lời để chuyển câu. Khi có nút Đoạn văn, chạm để đọc lại phần liên quan.':'Đọc kỹ cụm từ và chọn nghĩa hoặc cách dùng phù hợp nhất.',root==='thi-thpt'?'Ví dụ, với She has lived here ___ 2020, chọn since vì 2020 là mốc bắt đầu. Với khoảng thời gian như three years, dùng for.':'Ví dụ, make a reservation nghĩa là đặt chỗ. Ghi nhớ cả cụm thay vì chỉ học từ reservation.','Kiểm tra các câu bỏ trống trước khi bấm Nộp bài. Xem lại đáp án sau khi nộp.']
  }
  if(root==='thi-thu'){
   if(!key)return ['Chọn năm để làm đề THPT hoặc chọn một bộ TOEIC hay IELTS.','Xem số câu và thời gian trước khi bắt đầu. Phần hướng dẫn của từng đề cho biết cách chuyển kỹ năng.','Khi đã nộp, xem lại đáp án và luyện riêng các câu sai.']
@@ -1508,7 +1508,13 @@ function pageHelp(path){
    writing:'Viết trực tiếp trong ô của từng Task và kiểm tra số từ. Dành đủ thời gian cho Task 2.',
    speaking:'Đọc yêu cầu, nói thành tiếng theo thời gian từng phần. Ô nhập dành cho ghi chú, không phải bản ghi âm.'
   }[part]
-  return step?[step,part==='speaking'?'Theo dõi thời gian của từng phần nói trên màn hình.':'Mở Phiếu trả lời để nhảy đến câu cần xem lại. Trên điện thoại, ẩn bàn phím sau khi nhập để thấy các nút chuyển câu.','Đồng hồ vẫn chạy khi rời trang. Chỉ bấm Nộp phần này sau khi đã kiểm tra bài.']:['Chọn kỹ năng muốn làm trước. Nếu muốn thi đúng thứ tự, bật Thi liên tục trước khi bắt đầu.','Đọc hướng dẫn của phần đã chọn. Khi bật nghe một lượt, đừng chuyển nhóm trong lúc âm thanh đang phát.','Vào thi khi sẵn sàng. Rời tab trình duyệt không làm dừng đồng hồ.']
+  const example={
+   listening:key.startsWith('toeic')?'Ví dụ, nghe Where is the meeting? và phương án B là In the lobby. Chọn B vì câu hỏi hỏi địa điểm.':'Ví dụ, nếu đề ghi ONE WORD ONLY và bạn nghe a blue bicycle, ô Colour chỉ cần điền blue.',
+   reading:key.startsWith('toeic')?'Ví dụ, thông báo ghi The store reopens on Friday. Nếu được hỏi When can customers return?, hãy tìm phương án Friday.':'Ví dụ, bài chỉ nói The library opened in May. Với dạng True / False / Not Given, thông tin mở cửa vào tháng Sáu là False, còn thông tin về giá vé là Not Given nếu bài không đề cập.',
+   writing:'Ví dụ, nếu số liệu tăng từ 20% lên 35%, có thể viết The share rose from 20% to 35%. Đây là mức tăng 15 điểm phần trăm.',
+   speaking:'Ví dụ, với How do you usually travel to work?, hãy trả lời rồi thêm lý do như I usually cycle because it is faster than taking the bus.'
+  }[part]
+  return step?[step,example,part==='writing'?'Viết xong một Task, ẩn bàn phím rồi chuyển sang Task còn lại. Kiểm tra cả hai bài trước khi nộp.':part==='speaking'?'Theo dõi thời gian của từng phần nói trên màn hình.':'Mở Phiếu trả lời để nhảy đến câu cần xem lại. Trên điện thoại, ẩn bàn phím sau khi nhập để thấy các nút chuyển câu.','Đồng hồ vẫn chạy khi rời trang. Chỉ bấm Nộp phần này sau khi đã kiểm tra bài.']:['Chọn kỹ năng muốn làm trước. Nếu muốn thi đúng thứ tự, bật Thi liên tục trước khi bắt đầu.','Đọc hướng dẫn của phần đã chọn. Khi bật nghe một lượt, đừng chuyển nhóm trong lúc âm thanh đang phát.','Vào thi khi sẵn sàng. Rời tab trình duyệt không làm dừng đồng hồ.']
  }
  return Object.hasOwn(pages,root)?pages[root]:null
 }

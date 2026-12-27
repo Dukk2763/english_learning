@@ -416,7 +416,7 @@ function playNext(player){
  clearTimeout(autoTimer)
  if(!el('auto')?.checked)return
  autoTimer=setTimeout(()=>{
- if(!el('auto')?.checked||!player.ended||session.bi+1>=current().blocks.length)return
+ if(player!==el('listen')||!el('auto')?.checked||!player.ended||session.bi+1>=current().blocks.length)return
  jump(session.bi+1);el('listen')?.play().catch(()=>{})
  },!isToe(examId)?30000:session.bi<31?5000:16000)
 }
