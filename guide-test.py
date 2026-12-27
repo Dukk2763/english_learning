@@ -10,6 +10,7 @@ with sync_playwright() as pw:
     p.on('pageerror',lambda e: errors.append(str(e)))
     p.goto(sys.argv[1],timeout=90000)
     ev=p.evaluate
+    assert ev("""readerWords("Don't re-enter & wait.").split('<button').length-1""")==3
     drawers=ev("Array.from(document.querySelectorAll('#learnTools button'),b=>b.getAttribute('onclick'))")
     assert len(drawers)==12
     def check(scope):
@@ -44,6 +45,12 @@ with sync_playwright() as pw:
                 state='[session.si,session.bi,session.answers,session.end]'
                 before=ev(state)
             check('main')
+            assert ev('document.documentElement.scrollWidth<=innerWidth+1'),action
+            if action in ['desk.reader(0)','picTopic(0)']:
+                selector='#parallelText p button' if action.startswith('desk') else '.picWord .remember'
+                assert p.locator(selector).first.bounding_box()['height']>=44
+            if action.startswith("lab('sentences") or action.startswith("lab('ipa"):
+                assert 'Ví dụ' in p.locator('.guideSample').text_content()
             if action=='beginSection()':
                 assert radio.is_checked() and before==ev(state)
             if action=='writeTask(0)':
