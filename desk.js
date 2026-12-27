@@ -340,7 +340,7 @@ const desk={
    const summary=title+' · '+score+'/'+qs.length+' · '+Math.round((Date.now()-start)/1000)+'s'
    learning.history=[dayKey()+' · '+summary,...(learning.history||[])].slice(0,50)
    saveLearning(true)
-   this.modal(title,'<h3>'+safe(summary)+'</h3>'+menu+log.map((x,j)=>'<p>'+safe(x.q.p)+' · '+x.time+'s<br>'+safe(x.choice)+' '+(x.ok?'✓':'✗ → '+safe(x.q.a))+'</p>'+(x.q.reviewed||x.q.guide?'<details><summary>Giải thích câu '+(j+1)+'</summary><p>'+safe(x.q.e)+'</p>'+(x.q.guide?studyHub.reasons(x.q):'')+'</details>':'')).join(''))
+   this.modal(title,'<h3>'+safe(summary)+'</h3>'+menu+log.map((x,j)=>'<p>'+safe(x.q.p)+' · '+x.time+'s<br>'+safe(x.choice)+' '+(x.ok?'✓':'✗ → '+safe(x.q.a))+'</p>'+(x.q.e||x.q.reviewed||x.q.guide?'<details><summary>Giải thích câu '+(j+1)+'</summary>'+answerContext(x.q.p,x.q.a)+'<p>'+safe(x.q.e||'')+'</p>'+(x.q.guide?studyHub.reasons(x.q):'')+'</details>':'')).join(''))
    if(log.some(x=>!x.ok)){
     const b=document.createElement('button');b.className='link';b.textContent='Làm lại câu sai';b.onclick=()=>this.quiz(log.filter(x=>!x.ok).map(x=>x.q),0,title);this.dialog.append(b)
    }
@@ -350,7 +350,7 @@ const desk={
    if(!q)return finish()
    const t=Date.now()
    const showText=x=>q.school?examText(x):safe(x)
-   this.modal(title,menu+'<small>Câu '+(log.length+1)+' / '+qs.length+' · <span id="quickClock"></span></small>'+(q.body?'<article style="white-space:pre-line">'+showText(q.body)+'</article>':'')+'<h3 style="white-space:pre-line">'+showText(q.p)+'</h3><form id="quickForm">'+(q.o.length?q.o.map((v,i)=>'<button type="button" class="item">'+showText(v)+'</button>').join(''):'<input required autocomplete="off" id="quickAnswer"><button>Kiểm tra</button>')+'</form><div id="quickResult"></div>')
+   this.modal(title,menu+'<small class="taskHint">'+(q.listen?'Nghe trước khi trả lời. ':'' )+(q.o.length?'Chọn một đáp án, xem lời giải rồi bấm Tiếp tục.':'Nhập câu trả lời rồi bấm Kiểm tra.')+'</small><small>Câu '+(log.length+1)+' / '+qs.length+' · <span id="quickClock"></span></small>'+(q.body?'<article style="white-space:pre-line">'+showText(q.body)+'</article>':'')+'<h3 style="white-space:pre-line">'+showText(q.p)+'</h3><form id="quickForm">'+(q.o.length?q.o.map((v,i)=>'<button type="button" class="item">'+showText(v)+'</button>').join(''):'<input required autocomplete="off" id="quickAnswer"><button>Kiểm tra</button>')+'</form><div id="quickResult"></div>')
    if(q.guide){
     const tip=document.createElement('button')
     tip.className='link';tip.textContent='Gợi ý chính tả nếu có nhiều cách điền'
@@ -393,7 +393,7 @@ const desk={
     }
     checkpoint()
     form.hidden=true
-    el('quickResult').innerHTML='<b style="color:'+(ok?'var(--accent)':'#d44949')+'">'+(ok?'Đúng':'Sai · '+safe(choice))+' → '+safe(q.a)+'</b><p>'+safe(q.e)+'</p><button class="link">Tiếp tục →</button>'
+    el('quickResult').innerHTML='<b style="color:'+(ok?'var(--accent)':'#d44949')+'">'+(ok?'Đúng':'Sai · '+safe(choice))+' → '+safe(q.a)+'</b>'+(q.w?answerContext(q.w.example,q.w.en,q.w.translation||pictureTranslations[q.w.photo]):answerContext(q.p,q.a))+'<p>'+safe(q.e||'')+'</p><button class="link">Tiếp tục →</button>'
     if(q.guide)el('quickResult').insertAdjacentHTML('beforeend',studyHub.reasons(q))
     el('quickResult').querySelector('button').onclick=next
    }
@@ -518,7 +518,7 @@ Object.assign(desk,{
   el('dropPack').onclick=async()=>{
    if(!confirm('Xóa các tệp phương tiện đã tải?'))return
    await caches.delete(name)
-   for(const n of names.filter(x=>x==='lingo-shell-v61'+name.slice('lingo-study-v3'.length)))await (await caches.open(n)).delete(name.slice('lingo-study-v3'.length)+'/pack-ready')
+   for(const n of names.filter(x=>x==='lingo-shell-v62'+name.slice('lingo-study-v3'.length)))await (await caches.open(n)).delete(name.slice('lingo-study-v3'.length)+'/pack-ready')
    this.storage()
   }
  }

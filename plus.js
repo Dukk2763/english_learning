@@ -773,6 +773,27 @@ const menu=[
  ['writing','IELTS Writing và Speaking','Bài mẫu · phân tích · chủ đề nói'],
  ['awl','Từ học thuật','Tra cứu từ học thuật trong ngữ cảnh'],
  ['settings','Tùy chỉnh và tài khoản','Giao diện · nghe lặp · ngoại tuyến · đồng bộ']]
+function activityGuide(k,m){
+ const guides={
+  insights:['Tìm kỹ năng cần ôn','Chọn khóa học. Mở nhóm có nhiều câu sai, xem lại lời giải rồi làm bài được gợi ý.'],
+  scores:['Chọn mốc điểm và bắt đầu','Chọn TOEIC hoặc IELTS, chọn điểm mục tiêu rồi mở một bộ. Làm từng phần và xem lại các câu sai trước khi chuyển bộ.'],
+  patterns:['Luyện một cấu trúc','Chọn khóa, chủ đề và bài. Đọc câu mẫu trước, sau đó đổi chế độ để chọn cụm, viết câu, nghe chép hoặc xếp cụm.'],
+  shadow:['Nghe và nhại lại','Nghe một lượt, sau đó đọc cùng nhịp với câu mẫu. Cho phép dùng mic nếu muốn thu và so sánh giọng của bạn.'],
+  tests:['Làm bài tổng hợp','Chọn khóa và phạm vi ôn. Đọc yêu cầu, làm từng câu rồi xem lại những lỗi cần sửa trong phần kết quả.'],
+  plan:['Lập lịch ôn tập','Chọn mục tiêu, số ngày và thời gian học mỗi ngày. Mở nhiệm vụ trong ngày và đánh dấu khi đã hoàn thành.'],
+  ipa:['Phân biệt hai âm','Nghe từng từ mẫu và quan sát khẩu hình. Bấm Nghe và chọn, sau đó chọn từ vừa nghe.'],
+  grammar:['Viết lại cả câu cho đúng','Tìm lỗi trong câu dưới sơ đồ. Gõ lại câu đã sửa, rồi bấm Kiểm tra để xem bản dịch và quy tắc.'],
+  dialog:['Luyện hội thoại','Đọc các lượt lời, nghe hội thoại rồi chú ý cách người nói đáp lại. Trả lời câu hỏi dựa trên tình huống.'],
+  read:['Đọc và tìm dẫn chứng','Đọc câu hỏi, tìm chi tiết trong bài rồi trả lời. Khi xem lời giải, đối chiếu với câu chứa thông tin đó.'],
+  sentences:['Luyện mẫu câu',['Đọc câu tiếng Anh, nhập bản dịch tiếng Việt rồi bấm Đối chiếu. Có thể có nhiều cách dịch đúng.','Dịch câu tiếng Việt sang tiếng Anh. Bấm Đối chiếu và so sánh cách dùng từ với câu mẫu.','Bấm Nghe, gõ lại toàn bộ câu tiếng Anh rồi bấm Kiểm tra.','Chạm vào các từ theo thứ tự để tạo câu. Có thể sửa nội dung trong ô rồi bấm Kiểm tra.'][m%4]],
+  parts:['Luyện từng phần thi','Chọn kỳ thi và dạng câu hỏi. Với bài nghe, phát âm thanh trước khi chọn. Xem lời giải và bẫy thường gặp sau mỗi câu.'],
+  writing:['Luyện viết và nói','Đọc đề và tự làm trước khi mở bài mẫu. So sánh cách triển khai ý và ghi lại những cụm từ có thể dùng lại.'],
+  awl:['Học từ học thuật','Đọc nghĩa và câu ví dụ. Chú ý từ đứng trước và sau từ mới, sau đó tự đặt một câu dùng cùng cấu trúc.'],
+  settings:['Tùy chỉnh cách học','Điều chỉnh tốc độ, số lần lặp và giọng đọc. Thử nghe một câu trước khi quay lại bài.']
+ }
+ const info=guides[k]
+ return info?'<details class="activityGuide"><summary>Hướng dẫn · '+safe(info[0])+'</summary><p>'+safe(info[1])+'</p></details>':''
+}
 function lab(k='',n=k==='scores'?preferredBand():0,m=0){
  const changingPattern=k==='patterns'&&!!main.querySelector('.patternNav')
  page=7
@@ -787,7 +808,7 @@ function lab(k='',n=k==='scores'?preferredBand():0,m=0){
   const count={read:100,dialog:100,grammar:grammarSteps.length,sentences:wordData.pairs.length,ipa:44}[k]
   currentPlus.errorKey=[k,n%count,k==='ipa'?contrasts[n%44].indexOf(currentPlus.target)+1:k==='grammar'?0:m].join(':')
  }
- render('<div class="quiz">'+back(item?'lab()':'show(0)',item?'Bảng học tập':'Trang chủ')+heading(title)+(k==='patterns'?link('400 mẫu kết hợp bổ sung','desk.framesPage()'):k==='read'?link('Thêm 300 bài từ thư viện kỹ năng','desk.readShelf()'):k==='dialog'?link('200 bài nghe theo vai từ đề TOEIC','desk.conversation()'):'')+body+'</div>')
+ render('<div class="quiz">'+back(item?'lab()':'show(0)',item?'Bảng học tập':'Trang chủ')+heading(title)+activityGuide(k,m)+(k==='patterns'?link('400 mẫu kết hợp bổ sung','desk.framesPage()'):k==='read'?link('Thêm 300 bài từ thư viện kỹ năng','desk.readShelf()'):k==='dialog'?link('200 bài nghe theo vai từ đề TOEIC','desk.conversation()'):'')+body+'</div>')
  if(k==='patterns'){
   bindPattern()
   if(changingPattern&&!restoring)main.querySelector('.patternNav')?.scrollIntoView({block:'start'})
