@@ -774,6 +774,7 @@ const menu=[
  ['awl','Từ học thuật','Tra cứu từ học thuật trong ngữ cảnh'],
  ['settings','Tùy chỉnh và tài khoản','Giao diện · nghe lặp · ngoại tuyến · đồng bộ']]
 function lab(k='',n=k==='scores'?preferredBand():0,m=0){
+ const changingPattern=k==='patterns'&&!!main.querySelector('.patternNav')
  page=7
  const item=menu.find(x=>x[0]===k)
  const title=item?.[1]||'Bảng học tập'
@@ -787,6 +788,10 @@ function lab(k='',n=k==='scores'?preferredBand():0,m=0){
   currentPlus.errorKey=[k,n%count,k==='ipa'?contrasts[n%44].indexOf(currentPlus.target)+1:k==='grammar'?0:m].join(':')
  }
  render('<div class="quiz">'+back(item?'lab()':'show(0)',item?'Bảng học tập':'Trang chủ')+heading(title)+(k==='patterns'?link('400 mẫu kết hợp bổ sung','desk.framesPage()'):k==='read'?link('Thêm 300 bài từ thư viện kỹ năng','desk.readShelf()'):k==='dialog'?link('200 bài nghe theo vai từ đề TOEIC','desk.conversation()'):'')+body+'</div>')
+ if(k==='patterns'){
+  bindPattern()
+  if(changingPattern&&!restoring)main.querySelector('.patternNav')?.scrollIntoView({block:'start'})
+ }
  if(k==='settings'&&window.caches){
   const status=el('downloadState')
   caches.match(new URL('pack-ready',document.baseURI)).then(r=>{if(r&&!status.textContent)status.textContent='Đã tải gói ngoại tuyến trên trình duyệt này.'}).catch(()=>{})

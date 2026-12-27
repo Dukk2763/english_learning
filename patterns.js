@@ -1641,6 +1641,10 @@ function patternPage(n,m){
  <select aria-label="Chế độ luyện tập" onchange="lab('patterns',${i},+this.value)">${patternModes.map((label,j)=>`<option value="${j}" ${j===mode?'selected':''}>${label}</option>`).join('')}</select></div>`
  if(mode){
   patternRun={topic,mode,queue:mix([...words]),types:mix([0,1,2,3,0,1,2,3]),index:0,correct:0,missed:[],locked:false}
+  const saved=exerciseDraft('pattern:'+i+':'+mode)
+  if(saved&&saved.order?.length===words.length&&saved.order.every(key=>words.some(w=>w.key===key))&&saved.order[saved.index]!=null){
+   Object.assign(patternRun,{queue:saved.order.map(k=>deck[k]),index:saved.index,types:saved.types,correct:saved.correct,missed:saved.missed.map(k=>deck[k]),saved})
+  }
   return header+nav+'<section id="patternQuiz" class="panel">'+patternQuestion()+'</section>'
  }
  patternRun=null
@@ -1650,6 +1654,29 @@ function patternPage(n,m){
  actions([['Ôn 8 thẻ','beginCards('+t+')'],['Luyện ngay',"lab('patterns',"+i+",1)"]])
 }
 let patternRun=null
+function persistPattern(value=''){
+ const r=patternRun
+ if(!r||r.retry)return
+ const key='pattern:'+r.topic.i+':'+r.mode
+ if(r.index>=r.queue.length)return exerciseDraft(key,null)
+ exerciseDraft(key,{order:r.queue.map(w=>w.key),types:r.types,index:r.index,correct:r.correct,
+  missed:r.missed.map(w=>w.key),value,locked:r.locked,options:r.options?.map(w=>w.key),built:r.built,bank:r.bank})
+}
+function bindPattern(){
+ const r=patternRun,box=el('patternQuiz')
+ if(!box||!r)return
+ const saved=r.saved
+ const field=box.querySelector('input[name=response]')
+ if(field){
+  field.value=saved?.value||''
+  field.oninput=()=>persistPattern(field.value)
+ }
+ if(saved?.locked)answerPattern(saved.value,true)
+ if(saved){
+  delete r.saved
+  box.scrollIntoView({block:'start'})
+ }
+}
 function patternTiles(){
  const run=patternRun
  const buttons=(indices,remove)=>indices.map((idx,j)=>`<button type="button" onclick="moveTile(${j},${remove})">${safe(run.tiles[idx])}</button>`).join('')
@@ -1663,6 +1690,7 @@ function moveTile(j,remove){
  const [from,to]=remove?[run.built,run.bank]:[run.bank,run.built]
  to.push(...from.splice(j,1))
  el('patternTiles').innerHTML=patternTiles()
+ persistPattern()
 }
 function phraseTiles(w){
  // Keep the target phrase intact. Break the rest at punctuation or a short phrase boundary.
@@ -1713,14 +1741,18 @@ function patternTask(w,mode,index){
   const tiles=phraseTiles(w)
   const bank=mix(tiles.map((_,i)=>i))
   if(bank.map(j=>tiles[j]).join(' ')===w.example)bank.push(bank.shift())
-  Object.assign(patternRun,{tiles,bank,built:[]})
+  const saved=patternRun.saved
+  const indices=saved?.bank?.concat(saved.built)||[]
+  const valid=indices.length===tiles.length&&new Set(indices).size===tiles.length&&indices.every(i=>tiles[i]!=null)
+  Object.assign(patternRun,{tiles,bank:valid?saved.bank:bank,built:valid?saved.built:[]})
   return `<h3>${safe(w.translation)}</h3><p>Xếp các cụm theo đúng thứ tự. Chạm lại để trả một cụm về dưới.</p><div id="patternTiles">${patternTiles()}</div>`
  }
  const listen=`<button type="button" class="link" onclick="speak(deck[${w.key}].example)">▷ Nghe câu</button>`
  const gap=safe(w.frame.replace('~','_____'))
  if(mode===1){
   const type=patternRun.types[index]
-  const choices=patternOptions(w,type)
+  const prior=patternRun.saved?.options
+  const choices=prior?.includes(w.key)&&prior.every(k=>deck[k])?prior.map(k=>deck[k]):patternOptions(w,type)
   patternRun.options=choices
   const start=w.frame.indexOf('~'),end=start+w.en.length
   const marked=safe(w.example.slice(0,start))+'<strong>'+safe(w.example.slice(start,end))+'</strong>'+safe(w.example.slice(end))
@@ -1773,7 +1805,7 @@ function patternText(value){
   .replace(/[a-z]+/g,s=>spellingVariants.get(s)||s)
   .replace(/\s+/g,' ').trim()
 }
-function answerPattern(value){
+function answerPattern(value,replay=false){
  const run=patternRun
  if(!run||run.locked)return
  const w=run.queue[run.index]
@@ -1785,6 +1817,7 @@ function answerPattern(value){
  }
  const right=patternText(value)===patternText(run.mode===1?w.en:w.example)
  run.locked=true
+ if(!replay){
  recordError(['pattern',w.key,run.mode,run.mode===1?run.types[run.index]:0].join(':'),right)
  if(right)run.correct++
  else run.missed.push(w)
@@ -1793,6 +1826,8 @@ function answerPattern(value){
   scores[run.topic.i]=Math.max(scores[run.topic.i]||0,run.correct)
  }
  saveLearning(true)
+ persistPattern(value)
+ }
  el('patternQuiz').querySelectorAll('button,input').forEach(x=>x.disabled=true)
  const chosen=run.mode===1&&!right?(run.options||run.topic.words).find(x=>x.en===value):null
  el('patternResult').className=right?'good':'bad'
@@ -1809,6 +1844,7 @@ function nextPattern(){
  patternRun.index++
  patternRun.locked=false
  el('patternQuiz').innerHTML=patternQuestion()
+ bindPattern();persistPattern()
  el('patternQuiz').scrollIntoView({block:'nearest'})
 }
 
@@ -1816,5 +1852,6 @@ function retryPatterns(){
  const r=patternRun
  patternRun={...r,queue:r.missed,types:r.missed.map(w=>r.types?.[r.queue.indexOf(w)]),missed:[],locked:false,index:0,correct:0,retry:true}
  el('patternQuiz').innerHTML=patternQuestion()
+ bindPattern();persistPattern()
  el('patternQuiz').scrollIntoView({block:'start'})
 }
