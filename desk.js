@@ -1501,9 +1501,9 @@ function pageHelp(path){
  }
  if(root==='thi-thu'){
   if(!key)return ['Chọn năm để làm đề THPT hoặc chọn một bộ TOEIC hay IELTS.','Xem số câu và thời gian trước khi bắt đầu. Phần hướng dẫn của từng đề cho biết cách chuyển kỹ năng.','Khi đã nộp, xem lại đáp án và luyện riêng các câu sai.']
-  if(main.querySelector('#review')||part==='ket-qua')return ['Mở từng phần để xem câu đã làm và lời giải.','Đọc lại phần dẫn chứng nếu có. Với bài viết và nói, đối chiếu với tiêu chí đánh giá.','Chọn làm lại câu sai nếu còn câu trắc nghiệm cần ôn.']
+  if(main.querySelector('#review')||part==='ket-qua')return ['Mở từng phần để xem câu đã làm và lời giải. Trong Listening, bấm Xem giải thích để bỏ qua lời thoại. Bấm Về bài nghe rồi Trở lại câu để đối chiếu đúng câu đang xem.','Đọc lại phần dẫn chứng nếu có. Với bài viết và nói, đối chiếu với tiêu chí đánh giá.','Chọn làm lại câu sai nếu còn câu trắc nghiệm cần ôn.']
   const step={
-   listening:'Bấm phát ở từng nhóm. Nếu chỉ thấy A, B, C hoặc D, hãy nghe các lựa chọn trong âm thanh rồi chọn chữ tương ứng.',
+   listening:'Bấm phát ở từng nhóm. Khi luyện nghe nhiều lần, bạn có thể rời bài rồi quay lại, bấm phát để nghe tiếp. Đồng hồ vẫn chạy. Nếu chỉ thấy A, B, C hoặc D, hãy nghe các lựa chọn trong âm thanh rồi chọn chữ tương ứng.',
    reading:'Đọc câu hỏi, tìm thông tin trong đoạn rồi chọn đáp án hoặc nhập từ theo giới hạn đề bài.',
    writing:'Viết trực tiếp trong ô của từng Task và kiểm tra số từ. Dành đủ thời gian cho Task 2.',
    speaking:'Đọc yêu cầu, nói thành tiếng theo thời gian từng phần. Ô nhập dành cho ghi chú, không phải bản ghi âm.'

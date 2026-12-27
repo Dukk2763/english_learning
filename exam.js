@@ -20,7 +20,30 @@ function saveAttempt(){
  volatile[examId]=session
  try{localStorage.setItem(key(examId),JSON.stringify(session))}catch{storageFailed=true;if(el('saving'))el('saving').textContent='Không thể lưu trên máy. Giữ trang mở.'}
 }
+let flushListening=null
+addEventListener('pagehide',()=>flushListening?.())
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flushListening?.()})
+function trackListening(){
+ const audio=el('listen')
+ if(!audio||session.strict)return
+ const attempt=session,id=session.si+'-'+session.bi
+ const times=session.listenTimes??={}
+ const resume=times[id]
+ if(Number.isFinite(resume)&&resume>0)audio.currentTime=resume
+ const record=(force=false)=>{
+  if(attempt!==session||audio!==el('listen')||!audio.readyState)return
+  const time=audio.ended?0:audio.currentTime
+  if(time===(times[id]||0)||(!force&&Math.abs(time-(times[id]||0))<2))return
+  times[id]=time
+  saveAttempt()
+ }
+ flushListening=()=>record(true)
+ audio.addEventListener('timeupdate',()=>record())
+ for(const event of ['seeked','pause','ended'])audio.addEventListener(event,flushListening)
+}
 function haltExam(){
+ flushListening?.()
+ flushListening=null
  clearInterval(timer);clearTimeout(autoTimer)
 }
 const isToe=i=>tests[i].sections.length===2
@@ -114,7 +137,7 @@ function beginSection(startAt=Date.now()){
  delete session.paused[i]
  saveAttempt();paper()
  const audio=el('listen')
- if(prev?.time&&audio)audio.currentTime=prev.time
+ if(prev?.time&&audio&&!session.strict&&!session.listenTimes?.[i+"-"+session.bi])audio.currentTime=prev.time
  if(prev?.question!=null)el('q'+prev.question)?.scrollIntoView({block:'start'})
 }
 function finishSection(timeout=false){
@@ -462,7 +485,7 @@ function paper(){
  }
  syncRadios()
  if(restoring)requestAnimationFrame(syncRadios)
- updateMap();refreshBlanks();upgrade.paper(b);timer=setInterval(tick,500);tick()
+ updateMap();refreshBlanks();upgrade.paper(b);trackListening();timer=setInterval(tick,500);tick()
 }
 // Allow spelling variants only for typed answers. A radio selection is an exact option.
 const writtenNumbers=new Map()
@@ -515,19 +538,35 @@ function examMisses(si){
 function retryExamMisses(si){
  beginRemediation(examMisses(si),'report()')
 }
+function reviewListenLink(button,toAudio){
+ const group=button.closest('details.panel')
+ if(toAudio){
+  const row=button.closest('.review')
+  group.dataset.returnQuestion=row.dataset.proofQ
+  group.querySelector('.audioReturn').textContent='Trở lại '+'câu '+row.dataset.question+' ↓'
+ }
+ const target=toAudio?group.querySelector('audio'):group.querySelector('[data-proof-q="'+group.dataset.returnQuestion+'"]')||group.querySelector('.review')
+ target?.focus({preventScroll:true})
+ target?.scrollIntoView({block:'start'})
+}
 function review(si,wrongOnly=false){
+ el('review')?.querySelectorAll('audio').forEach(a=>a.pause())
  examCoach(si)
  const s=tests[examId].sections[si],a=session.answers[si]
  let out=s.blocks.map((b,j)=>{
  const qs=b.qs.map((q,n)=>{
  let k=b.start+n,v=a[k]||'',ok=correct(q,v)
  if(wrongOnly&&ok)return ''
- return `<div data-proof-block="${j}" data-proof-q="${n}" class="review ${si>=2?'':ok?'good':'bad'}"><b>${si<2?(ok?'✓ Đúng · ':'✗ Sai · '):''}${si<2?'Câu '+(k+1+(isToe(examId)&&si===1?100:0)):si===2?'Task '+(k+1):'Part '+(k+1)} · ${q.p}</b><p>${si<2?'Bạn chọn':si===2?'Bài viết ('+wordCount(v)+' từ)':'Ghi chú'} — ${escapeText(v)||'Để trống'}</p>${si<2?'<b class="answerRight">Đáp án · '+(q.o.length?letters[q.o.indexOf(q.a)]+'. ':'')+q.a+'</b>':''}${si<2?answerContext(q.p,q.a):""}<p>${si<2?answerReason(q.p,q.a,q.e):q.e}</p></div>`
+ return `<div tabindex="-1" data-question="${k+1}" data-proof-block="${j}" data-proof-q="${n}" class="review ${si>=2?'':ok?'good':'bad'}"><b>${si<2?(ok?'✓ Đúng · ':'✗ Sai · '):''}${si<2?'Câu '+(k+1+(isToe(examId)&&si===1?100:0)):si===2?'Task '+(k+1):'Part '+(k+1)} · ${q.p}</b><p>${si<2?'Bạn chọn':si===2?'Bài viết ('+wordCount(v)+' từ)':'Ghi chú'} — ${si<2&&v&&q.o.includes(v)?letters[q.o.indexOf(v)]+'. ':''}${escapeText(v)||'Để trống'}</p>${si<2?'<b class="answerRight">Đáp án · '+(q.o.length?letters[q.o.indexOf(q.a)]+'. ':'')+q.a+'</b>':''}${si<2?answerContext(q.p,q.a):""}<p>${si<2?answerReason(q.p,q.a,q.e):q.e}</p>${b.audio?'<button class="link audioReturn" onclick="reviewListenLink(this,true)">↑ Về bài nghe và lời thoại</button>':''}</div>`
  }).join('')
- return qs?`<details class="panel"><summary>${si===2?'Task':'Part'} ${b.part} ${si<2?' · Câu '+(b.start+1+(isToe(examId)&&si===1?100:0))+'–'+(b.start+b.qs.length+(isToe(examId)&&si===1?100:0))+' · Đúng '+b.qs.filter((q,n)=>correct(q,a[b.start+n])).length+'/'+b.qs.length:''}</summary>${b.origin?'<p>Nguồn · '+escapeText(b.origin)+'</p>':''}${si<2?resultMarks(b.qs,b.qs.filter((q,n)=>!correct(q,a[b.start+n])),b.start+(isToe(examId)&&si===1?100:0)):''}${stimulus(b,si)}${b.audio?'<audio controls preload="none" src="audio/'+(b.scene?'photo-':'')+(b.recording||examId+'-'+j)+'.mp3"></audio><article>'+b.audio.replaceAll('|','\n')+'</article>':''}${qs}</details>`:''
+ return qs?`<details class="panel"><summary>${si===2?'Task':'Part'} ${b.part} ${si<2?' · Câu '+(b.start+1+(isToe(examId)&&si===1?100:0))+'–'+(b.start+b.qs.length+(isToe(examId)&&si===1?100:0))+' · Đúng '+b.qs.filter((q,n)=>correct(q,a[b.start+n])).length+'/'+b.qs.length:''}</summary>${b.origin?'<p>Nguồn · '+escapeText(b.origin)+'</p>':''}${si<2?resultMarks(b.qs,b.qs.filter((q,n)=>!correct(q,a[b.start+n])),b.start+(isToe(examId)&&si===1?100:0)):''}${stimulus(b,si)}${b.audio?'<audio controls aria-label="Nghe lại nhóm câu" preload="none" src="audio/'+(b.scene?'photo-':'')+(b.recording||examId+'-'+j)+'.mp3"></audio><button class="link audioReturn" onclick="reviewListenLink(this,false)">Xem giải thích ↓</button><article lang="en">'+b.audio.replaceAll('|','\n')+'</article>':''}${qs}</details>`:''
  }).join('')
  visit(examPath()+'/ket-qua/'+s.name.toLowerCase()+(wrongOnly?'/cau-sai':''),'Kết quả · '+tests[examId].name)
  el('review').innerHTML='<h3>'+s.name+'</h3>'+(si<2?`<button class="link" onclick="review(${si},${!wrongOnly})">${wrongOnly?'Hiện tất cả':'Chỉ xem câu sai và bỏ trống'}</button>`:'')+(si<2&&out&&examMisses(si).length?btn('Làm lại câu sai phần này','retryExamMisses('+si+')'):'')+(out||'<p>Không có câu sai.</p>')
+ for(const audio of el('review').querySelectorAll('audio')){
+  const group=audio.closest('details.panel')
+  group.addEventListener('toggle',()=>{if(!group.open)audio.pause()})
+ }
  if(si===1)el('review').querySelectorAll('[data-proof-block]').forEach(row=>{
   const b=s.blocks[row.dataset.proofBlock],n=+row.dataset.proofQ
   if(b.body)addProof(row.closest('details.panel').querySelector('article'),row,{...b.qs[n],gap:n+1})
