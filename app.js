@@ -482,7 +482,7 @@ take for granted|coi là điều hiển nhiên|I took clean water for [granted/g
 function usageArticle(title,form,use,example,note,id){
  return `<article id="ref-${id}"><h4>${safe(title)}</h4><b>${safe(form)}</b>${use?'<p>'+safe(use)+'</p>':''}
  <p lang="en"><i>${safe(example)}</i></p><small>${safe(note)}</small>
- <div class="filters"><button onclick="playExample(this.closest('article').querySelector('[lang=en]').textContent)">▷ Nghe ví dụ</button><button onclick="focusReference()">Tìm mục khác ↑</button></div></article>`
+ <div class="filters"><button onclick="playExample(this.closest('article').querySelector('[lang=en]').textContent)">▷ Nghe ví dụ</button>${ /^\d+-\d+$/.test(id)?'<button onclick="practiceReference('+id.replace('-',',')+')">Luyện 2 câu</button>':''}<button onclick="focusReference()">Tìm mục khác ↑</button></div></article>`
 }
 function focusReference(){
  const field=el('refQuery')
@@ -562,6 +562,111 @@ function returnReference(g){
  group.open=true
  group.scrollIntoView({block:'start'})
 }
+// Two contextual questions per reference entry, in chapter order.
+const referencePractice = [
+`My brother ___ the early train every Monday.|takes/take/is take|Thứ Hai nào anh tôi cũng đi chuyến tàu sớm.|Thói quen với chủ ngữ số ít cần động từ thêm s.
+How often ___ your parents visit you?|do/does/are|Bố mẹ bạn bao lâu đến thăm bạn một lần?|Parents là số nhiều. Dùng do trước chủ ngữ và giữ visit ở dạng nguyên mẫu.
+Please turn the music down. The baby ___ right now.|is sleeping/sleep/has sleep|Vặn nhỏ nhạc giúp mình. Em bé đang ngủ.|Right now chỉ việc đang diễn ra. Baby đi với is và sleeping.
+Why ___ you wearing a coat indoors?|are/do/have|Sao bạn lại đang mặc áo khoác trong nhà vậy?|Đảo are lên trước you trong câu hỏi tiếp diễn.
+I ___ my glasses. Can you help me look for them?|have lost/lose/am lose|Tôi làm mất kính rồi. Bạn tìm giúp tôi được không?|Kính vẫn chưa tìm thấy. Have lost diễn tả kết quả còn ở hiện tại.
+___ you ever ridden a horse?|Have/Did/Are|Bạn đã bao giờ cưỡi ngựa chưa?|Hỏi trải nghiệm đến hiện tại bằng Have you ever + phân từ hai.
+Your hands are covered in flour. What have you ___?|been baking/bake/been bake|Tay bạn dính đầy bột. Bạn vừa nướng món gì thế?|Bột còn trên tay là dấu vết của hoạt động vừa diễn ra. Dùng have been + V-ing.
+It has been raining ___ dawn.|since/for/during|Trời mưa từ lúc bình minh đến giờ.|Dawn là mốc bắt đầu. For đi với khoảng thời gian.
+We ___ the last ferry yesterday.|missed/have missed/miss|Hôm qua chúng tôi lỡ chuyến phà cuối.|Yesterday xác định thời gian đã kết thúc nên dùng quá khứ đơn.
+Did you ___ my message last night?|get/got/getting|Tối qua bạn có nhận được tin nhắn của tôi không?|Did đã mang dấu hiệu quá khứ nên dùng get.
+I ___ the dog when the storm broke.|was walking/am walking/have walked|Tôi đang dắt chó đi dạo thì cơn bão ập đến.|Was walking là hành động nền bị sự kiện ngắn xen vào.
+What ___ the children doing at eight last night?|were/was/did|Tám giờ tối qua bọn trẻ đang làm gì?|Children là số nhiều nên dùng were trước chủ ngữ và doing phía sau.
+By the time I reached the gate, the plane ___ already taken off.|had/has/was|Khi tôi đến cửa ra máy bay thì máy bay đã cất cánh rồi.|Việc cất cánh xảy ra trước một mốc quá khứ khác nên dùng had + taken.
+She couldn't pay because she ___ her wallet at home.|had left/has left/leaves|Cô ấy không trả tiền được vì đã để quên ví ở nhà.|Việc quên ví xảy ra trước lúc không thể trả tiền.
+His eyes were sore because he had been ___ all night.|reading/read/to read|Mắt anh ấy đau vì đã đọc sách suốt đêm.|Sau had been dùng V-ing để nhấn mạnh quá trình gây mỏi mắt.
+How long ___ you been waiting when the bus finally came?|had/have/were|Bạn đã đợi bao lâu khi xe buýt cuối cùng cũng đến?|Câu hỏi đo thời gian chờ đến một mốc trong quá khứ nên đảo had lên đầu.
+The phone is ringing. I ___ get it!|will/am going/have|Điện thoại reo kìa. Để tôi nghe cho!|Quyết định ngay lúc nói dùng will + động từ nguyên mẫu.
+I promise I won't ___ anyone your secret.|tell/told/telling|Tôi hứa sẽ không kể bí mật của bạn cho ai.|Won't là will not, theo sau là nguyên mẫu không to.
+This time tomorrow, we will be ___ over the Alps.|flying/fly/flown|Giờ này ngày mai chúng tôi sẽ đang bay qua dãy Alps.|Một hoạt động đang diễn ra tại mốc tương lai cần will be + V-ing.
+Will you ___ using the car at noon tomorrow?|be/have/are|Trưa mai bạn có đang dùng xe không?|Câu hỏi tương lai tiếp diễn có dạng Will + chủ ngữ + be + V-ing.
+By Friday, we will have ___ all the invitations.|sent/send/sending|Đến thứ Sáu chúng tôi sẽ gửi xong toàn bộ thiệp mời.|Nhấn mạnh hoàn tất trước hạn. Sau will have dùng phân từ sent.
+By the time you wake up, I ___ have left for work.|will/am/did|Đến lúc bạn thức dậy thì tôi đã đi làm rồi.|Will have left chỉ việc sẽ hoàn tất trước khi người kia thức dậy.
+In June, I will have been ___ here for a decade.|teaching/teach/taught|Đến tháng Sáu tôi sẽ dạy ở đây được mười năm.|Will have been teaching nhấn mạnh thời gian giảng dạy liên tục.
+By midnight, the crew will ___ been filming for sixteen hours.|have/has/had|Đến nửa đêm đoàn phim sẽ quay liên tục được mười sáu tiếng.|Sau will dùng have dù chủ ngữ là gì. Been filming thể hiện quá trình.`,
+`If you heat ice, it ___.|melts/melt/melting|Nếu làm nóng nước đá, nó sẽ tan.|Quy luật chung dùng hiện tại đơn ở cả hai vế. It đi với melts.
+The alarm goes off whenever someone ___ this door.|opens/open/opening|Chuông báo kêu mỗi khi có người mở cửa này.|Whenever nêu điều luôn xảy ra. Someone là số ít.
+If it ___ tomorrow, we'll move the concert indoors.|rains/will rain/rained|Nếu mai trời mưa, chúng tôi sẽ chuyển buổi hòa nhạc vào trong nhà.|Vế if nói về khả năng thực trong tương lai dùng hiện tại đơn.
+I'll save you a seat if you ___ early enough.|arrive/arrived/will arrive|Tôi sẽ giữ chỗ cho bạn nếu bạn đến đủ sớm.|Will nằm ở mệnh đề chính. Sau if dùng arrive với you.
+If I ___ a garden, I'd grow tomatoes.|had/have/would have|Nếu có vườn, tôi sẽ trồng cà chua.|Giả định trái hiện tại dùng quá khứ đơn ở vế if.
+What would you do if you ___ your passport abroad?|lost/lose/will lose|Bạn sẽ làm gì nếu bị mất hộ chiếu ở nước ngoài?|Would do đi với if + quá khứ đơn để đặt tình huống giả định.
+If we had booked earlier, we ___ less.|would have paid/will pay/would have pay|Nếu đặt sớm hơn, chúng tôi đã trả ít tiền hơn.|Kết quả giả định trong quá khứ cần would have + phân từ paid.
+I would have called if I ___ your number then.|had known/know/would know|Lúc đó nếu biết số của bạn thì tôi đã gọi rồi.|Điều kiện đã không xảy ra trong quá khứ dùng had known.
+The bridge ___ in 1920.|was built/built/is building|Cây cầu được xây năm 1920.|Cầu là đối tượng được xây. Bị động quá khứ cần was + built.
+All bags must ___ before boarding.|be checked/check/been checked|Tất cả hành lý phải được kiểm tra trước khi lên máy bay.|Bị động sau động từ khuyết thiếu dùng be + phân từ hai.
+My aunt, ___ lives in Hue, grows orchids.|who/which/that|Dì tôi sống ở Huế và trồng hoa lan.|Mệnh đề bổ sung giữa hai dấu phẩy chỉ người dùng who, không dùng that.
+That's the artist ___ work won first prize.|whose/who/which|Đó là nghệ sĩ có tác phẩm đoạt giải nhất.|Whose đứng trước work để chỉ tác phẩm thuộc về nghệ sĩ.
+The earlier we leave, ___ traffic we'll hit.|the less/less than/the fewer|Đi càng sớm, chúng ta càng ít gặp cảnh đông xe.|So sánh kép lặp the. Traffic không đếm được nên dùng less.
+The more I practise, ___ I feel.|the more confident/more confidently/the most confident|Càng luyện tập tôi càng thấy tự tin.|Vế sau cũng cần the + so sánh hơn. Feel đi với tính từ.
+___ the heavy rain, the match went ahead.|Despite/Although/Even though|Dù mưa to, trận đấu vẫn diễn ra.|The heavy rain là cụm danh từ nên dùng despite.
+___ she was exhausted, she stayed to help.|Although/Despite/In spite of|Dù kiệt sức, cô ấy vẫn ở lại giúp.|She was exhausted có đủ chủ ngữ và động từ nên dùng although.
+I used to ___ near the harbour.|live/living/lived|Tôi từng sống gần cảng.|Used to + nguyên mẫu kể về tình trạng trong quá khứ nay đã thay đổi.
+I'm used to ___ up before sunrise.|getting/get/got|Tôi quen dậy trước khi mặt trời mọc.|Trong be used to, to là giới từ nên theo sau là V-ing.
+Never ___ I seen such a crowded station.|have/am/do|Tôi chưa bao giờ thấy nhà ga nào đông như vậy.|Đưa never lên đầu phải đảo have trước I trong thì hiện tại hoàn thành.
+Only then ___ we realise the map was upside down.|did/were/had|Mãi lúc đó chúng tôi mới nhận ra bản đồ bị ngược.|Only then đứng đầu khiến trợ động từ did đảo lên trước we, còn realise giữ nguyên.
+He asked me where I ___ the keys the night before.|had put/did I put/have put|Anh ấy hỏi tôi đã để chìa khóa ở đâu tối hôm trước.|Câu hỏi gián tiếp giữ trật tự chủ ngữ rồi động từ. Việc cất chìa khóa xảy ra trước.
+The guide told us ___ touch the paintings.|not to/to not touching/don't|Hướng dẫn viên dặn chúng tôi không chạm vào tranh.|Lời dặn phủ định dùng tell someone not to do something.
+Do you mind ___ the window?|closing/to close/close|Bạn đóng cửa sổ giúp tôi được không?|Mind đi với danh động từ, kể cả trong lời đề nghị.
+We decided ___ the trip until May.|to postpone/postponing/postpone|Chúng tôi quyết định hoãn chuyến đi đến tháng Năm.|Decide đi với to + động từ nguyên mẫu.`,
+`We need a ___ amount of money to repair the roof.|substantial/substantially/substance|Chúng ta cần một khoản tiền đáng kể để sửa mái nhà.|Substantial là tính từ nhấn mạnh quy mô đáng kể, đứng trước amount.
+The concert drew a ___ crowd.|large/largely/larger than|Buổi hòa nhạc thu hút đông đảo khán giả.|Large crowd là cách nói tự nhiên về đám đông. Largely là trạng từ.
+Please ___ me the truth.|tell/say/inform|Hãy nói thật với tôi.|Tell đi trực tiếp với người nghe rồi đến nội dung. Say cần to trước người nghe.
+What did she ___ to you after the meeting?|say/tell/inform|Cô ấy đã nói gì với bạn sau cuộc họp?|Say something to someone. Tell và inform nhận người nghe trực tiếp.
+The museum will ___ a new app next week.|launch/embark/commence on|Tuần tới bảo tàng sẽ ra mắt ứng dụng mới.|Launch a new app nghĩa là đưa ứng dụng ra thị trường. Embark cần on và thường chỉ bắt tay vào dự án.
+We began ___ the boxes before lunch.|packing/pack/packed|Chúng tôi bắt đầu đóng thùng trước bữa trưa.|Begin đi với V-ing hoặc to V. Trong các lựa chọn chỉ packing phù hợp.
+Could you help me ___ this shelf?|move/moved/moving|Bạn giúp tôi chuyển cái kệ này được không?|Help someone do something cho phép nguyên mẫu không to.
+A volunteer assisted us ___ the paperwork.|with/to/for|Một tình nguyện viên giúp chúng tôi làm giấy tờ.|Assist someone with something thường dùng trong ngữ cảnh trang trọng.
+Rent is expected to ___ again in July.|rise/raise/raised|Giá thuê dự kiến sẽ tăng tiếp vào tháng Bảy.|Rise diễn tả giá tự tăng. Raise cần tân ngữ.
+The shop had to ___ its prices to cover costs.|raise/rise/rose|Cửa hàng phải tăng giá để bù chi phí.|Its prices là tân ngữ nên dùng raise sau had to.
+Sales ___ by half overnight when the ban took effect.|plunged/declined up/fell down to|Doanh số giảm mạnh một nửa chỉ sau một đêm khi lệnh cấm có hiệu lực.|Plunge nhấn mạnh giảm đột ngột. By half cho biết mức giảm.
+The chart shows a gradual ___ in demand.|decline/declining/declined|Biểu đồ cho thấy nhu cầu giảm dần.|Sau a gradual cần danh từ. A decline in demand là sự sụt giảm nhu cầu.
+These results ___ that demand may be recovering.|indicate/indicates/indication|Các kết quả này cho thấy nhu cầu có thể đang phục hồi.|Results là số nhiều. Indicate gợi dấu hiệu, phù hợp với may.
+The instructor showed us ___ to adjust the seat.|how/what/which|Giảng viên chỉ cho chúng tôi cách chỉnh ghế.|Show someone how to do something diễn tả hướng dẫn cách làm.
+Clean water is ___ for survival.|essential/essentially/essence|Nước sạch rất cần thiết cho sự sống.|Essential là tính từ mang nghĩa không thể thiếu. Essentially là trạng từ.
+The timing of the call was of crucial ___.|importance/important/importantly|Thời điểm gọi điện có ý nghĩa quyết định.|Sau of crucial cần danh từ importance. Cả cụm tương đương extremely important.
+My sister found a part-time ___ at a bakery.|job/work/employment|Chị tôi tìm được việc bán thời gian ở một tiệm bánh.|A cần danh từ đếm được số ít. Work và employment không đếm được khi chỉ việc làm.
+I've got too much ___ to do today.|work/jobs/occupations|Hôm nay tôi có quá nhiều việc phải làm.|Much dùng với danh từ không đếm được. Jobs cần many.
+Children ___ language by interacting with others.|acquire/purchase/buy|Trẻ tiếp thu ngôn ngữ qua tương tác với người khác.|Acquire dùng cho kiến thức hoặc kỹ năng có được qua trải nghiệm.
+Please keep your receipt as proof of ___.|purchase/buy/acquire|Vui lòng giữ biên lai làm bằng chứng mua hàng.|Proof of purchase là cụm cố định dùng khi đổi trả hàng.
+Have you finished ___ the report?|writing/to write/write|Bạn viết xong báo cáo chưa?|Finish đi với V-ing, không đi với to V.
+The speaker concluded her talk ___ a question.|with/at/from|Diễn giả kết thúc bài nói bằng một câu hỏi.|Conclude something with something chỉ nội dung dùng để kết thúc.
+The train is likely ___ late.|to arrive/arriving/arrive|Nhiều khả năng tàu sẽ đến muộn.|Với chủ ngữ the train, dùng be likely to + động từ.
+Is it ___ to change my booking online?|possible/possibly/possibility|Tôi có thể đổi thông tin đặt chỗ qua mạng không?|It is possible to + động từ diễn tả tính khả thi. Sau is cần tính từ.`
+].map(chapter=>chapter.split('\n').map(line=>line.split('|')))
+
+function practiceReference(g,index){
+ const chosen=g==null?referencePractice.map((_,i)=>i):[g]
+ const questions=chosen.flatMap(c=>referencePractice[c].flatMap(([p,options,translation,reason],i)=>{
+  if(index!=null&&Math.floor(i/2)!==index)return []
+  const o=options.split('/'),a=o[0]
+  return [{p,a,o:desk.shuffle(o),course:0,skill:'Ngữ pháp',reviewed:true,
+   e:p.replace('___',a)+' · '+translation+' '+reason}]
+ }))
+ const title=index!=null?el('ref-'+g+'-'+index).querySelector('h4').textContent:
+  ['12 thì','Cấu trúc và cách dùng','Từ đồng nghĩa và sắc thái'][g]||'Ôn tổng hợp lý thuyết'
+ desk.quiz(desk.shuffle(questions),0,title)
+}
+
+function meaningContrast(q,choice){
+ if(!Number.isInteger(q.meaningTopic)||choice===q.a)return ''
+ const word=patternTopics[q.meaningTopic]?.words.find(w=>w.example===choice)
+ return word?'<p><b>Câu bạn chọn có nghĩa là</b> “'+safe(word.translation)+'”</p>':''
+}
+function matchPatternMeaning(i){
+ const t=patternTopics[i]
+ const qs=t.words.map(w=>{
+  const others=desk.shuffle(t.words.filter(x=>x!==w&&x.translation!==w.translation&&x.example!==w.example))
+  return {meaningTopic:i,p:w.translation,body:'Chọn câu tiếng Anh sát nghĩa nhất.',a:w.example,
+   o:desk.shuffle([w.example,...others.slice(0,3).map(x=>x.example)]),
+   course:t.course,skill:'Đọc hiểu',reviewed:true,e:w.example+' · '+w.translation+' · '+w.en+' — '+w.vi+'. '+t.tip}
+ })
+ desk.quiz(desk.shuffle(qs),0,'Chọn câu sát nghĩa · '+t.title)
+}
+
 function studyReference(){
  const chapters=[
  ['12 thì tiếng Anh',`Hiện tại đơn · Present simple|S + V(s/es) · do/does not + V · Do/Does + S + V?|Thói quen, lịch cố định và sự thật. Với be dùng am/is/are, đảo be khi hỏi.|The last train leaves at ten.|Sau does dùng leave, không thêm s.
@@ -602,7 +707,7 @@ end · finish · conclude|kết thúc|Finish nhấn hoàn thành, conclude thư�
 possible · likely · probable|có thể, có khả năng cao|Possible chỉ khả năng, likely và probable thể hiện kỳ vọng cao hơn.|Delays are likely during the holiday.|Dùng It is probable that… hoặc S + be likely to + V.`]]
  const sections=chapters.map(([name,rows],g)=>{
   const entries=rows.split(/\r?\n/)
-  return `<details><summary>${name} · ${entries.length}</summary><div class="refList">${entries.map((line,i)=>usageArticle(...line.split('|'),g+'-'+i)).join('')}</div></details>`
+  return `<details><summary>${name} · ${entries.length}</summary>${btn('Luyện cả chương · '+referencePractice[g].length+' câu','practiceReference('+g+')')}<div class="refList">${entries.map((line,i)=>usageArticle(...line.split('|'),g+'-'+i)).join('')}</div></details>`
  })
  for(const [g,group] of usageGroups.entries()){
   sections.push(`<details id="usageGroup${g}"><summary>${group.name} · ${group.cards.length}</summary>
@@ -610,6 +715,8 @@ possible · likely · probable|có thể, có khả năng cao|Possible chỉ kh�
   <div class="refList">${group.cards.map(q=>usageArticle(q.title,q.form,'',q.example,q.note,'usage-'+g+'-'+q.i)).join('')}</div></details>`)
  }
  return `<section class="panel" id="reference"><h3>Tra cứu lý thuyết</h3>
+ <p>Chọn một mục để luyện 2 câu có giải thích hoặc trộn cả 3 chương về thì, cấu trúc và từ gần nghĩa.</p>
+ ${link('Ôn tổng hợp · 72 câu','practiceReference()')}
  <input id="refQuery" type="search" aria-label="Tìm lý thuyết" placeholder="Tìm thì, collocation, idiom…" oninput="filterReference(this.value)">
  <small role="status" id="referenceCount"></small>
  <p id="refLegend"><small>S = chủ ngữ · V = nguyên mẫu · V2 = quá khứ · V3 = quá khứ phân từ</small></p>
@@ -638,7 +745,7 @@ function filterReference(value){
   group.open=!!key&&!group.hidden
  }
  el('refLegend').hidden=!!key
- el('referenceCount').textContent=total?(total+' mục'+(key?' phù hợp':' · 180 câu tự kiểm tra')):'Không tìm thấy. Thử từ khóa ngắn hơn hoặc bỏ dấu.'
+ el('referenceCount').textContent=total?(total+' mục'+(key?' phù hợp':' · 252 câu tự kiểm tra')):'Không tìm thấy. Thử từ khóa ngắn hơn hoặc bỏ dấu.'
  if(online)history.replaceState({...history.state,reference:value},'')
 }
 
