@@ -54,10 +54,8 @@ function answerContext(prompt,answer,translation=''){
   deckTranslations??=new Map(deck.map(w=>[w.example,w.translation||pictureTranslations[w.photo]]))
   vi=deckTranslations.get(sentence)
  }
- const automatic=!vi&&gapTranslations.has(sentence)
- if(automatic)vi=gapTranslations.get(sentence)
  if(!vi)return ''
- return '<div class="answerContext"><p lang="en">'+safe(sentence)+'</p><p lang="vi">'+safe(vi)+'</p>'+(automatic?'<small>Bản dịch tự động · Tham khảo</small>':'')+'</div>'
+ return '<div class="answerContext"><p lang="en">'+safe(sentence)+'</p><p lang="vi">'+safe(vi)+'</p></div>'
 }
 function taskPlus(target,explanation,options=[],manual=false,prior=null){
  currentPlus={target,explanation,manual,options:mix([...new Set(options)]),done:false}
