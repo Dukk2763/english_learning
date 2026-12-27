@@ -74,6 +74,9 @@ with sync_playwright() as pw:
           let keys=s.blocks.flatMap(b=>b.qs.map((_,j)=>b.start+j))
           return keys.length===s.n&&keys.every((k,i)=>i===k)
         }))''')
+        assert ev("""practiceVietnamese["The region has experienced rural depopulation since 1990."].includes("dân số nông thôn") &&
+            practiceVietnamese["The rate rose by one percentage point, from 6% to 7%."].includes("từ 6% lên 7%") &&
+            practiceVietnamese["The museum waives the admission fee for children under six."].includes("miễn phí vào cửa")""")
         assert ev("""desk.makeBank().every(([a,,s,prep,r])=>{
             const translated=(p,v)=>answerContext(p,v).includes('lang="vi"')
             return translated(r?.p||s.replace(a,'___'),a)&&(!prep||translated(s.replace(prep,prep.split(' ')[0]+' ___'),prep.split(' ')[1]))
