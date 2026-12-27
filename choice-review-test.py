@@ -46,13 +46,20 @@ with sync_playwright() as pw:
     assert p.locator('#review .choiceReview').count()>=30
     assert not errors,errors
     print('Placement, Part 5, shuffled choices and exam feedback OK')
-    assert p.locator('#review .choiceReview').count()>=34
+    assert p.locator('#review .choiceReview').count()>=46
     ev("""localStorage.setItem('lingo:/thi-thpt/2025/goc',JSON.stringify({done:true,end:Date.now(),answers:{0:'A'}}));schoolPaper(2025,false,true)""")
-    assert p.locator('.sheetNote .choiceReview').count()==5
+    assert p.locator('.sheetNote .choiceReview').count()==13
     assert p.locator('#item0 .choiceReview small').count()==1
     assert p.locator('#item4 .answerContext [lang=en]').inner_text().startswith('There is evidence')
-    assert ev("""scoreBands[0].sections.slice(0,3).flatMap(s=>s.questions).every(q=>choiceReview(q.p,q.a,q.o)&&answerContext(q.p,q.a))""")
+    assert ev("""scoreBands.slice(0,2).flatMap(b=>b.sections.slice(0,3).flatMap(s=>s.questions)).every(q=>choiceReview(q.p,q.a,q.o)&&answerContext(q.p,q.a))""")
     ev("openExam(2,true);beginSection();finishSection(true);beginSection();finishSection(true);beginSection();finishSection(true);beginSection();finishSection(true);review(1)")
     assert p.locator('#review .choiceReview').count()>=19
+    assert p.locator('#review .answerContext [lang=vi]').count()>=40
+    assert p.locator('#review .answerContext').filter(has_text='Another occasionally').count()==1
     assert not errors,errors
+    assert ev('''Array.from(document.querySelectorAll('#review [data-proof-block]')).filter(row=>row.textContent.includes('ONE WORD ONLY')).every(row=>{
+      const lines=evidenceLines(row.closest('details.panel').querySelector('article'))
+      const q=tests[2].sections[1].blocks[row.dataset.proofBlock].qs[row.dataset.proofQ]
+      return evidenceMatch(lines,q).line.body.includes(reviewedChoices.get(q.p)[3].slice(0,-1))
+    })''')
     print('THPT, score drills and IELTS feedback OK')
