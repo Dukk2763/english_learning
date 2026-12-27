@@ -1558,6 +1558,7 @@ function scoreQuestion(){
  const text=m%3===2?link('▷ Nghe tiếng Anh','loopSpeak(scoreRun.section.questions[scoreRun.pos].audio||scoreRun.section.text)'):m%3===0?`<article id="scoreReading" style="white-space:pre-line" lang="en">${safe(section.text)}</article>`:''
  const clue=m<=3&&section.text?section.text.split(/(?<=[.!?])\s+/).find(line=>line.toLowerCase().includes(q.a.toLowerCase())):null
  const task=taskPlus(q.a,q.e+(clue?' Đối chiếu “'+clue+'”':''),q.o)
+ currentPlus.prompt=q.p
  currentPlus.errorKey=['band',n,m,scoreBands[n].sections[m-1].questions.indexOf(q)].join(':')
  currentPlus.correct=v=>{
   const ok=q.write?patternText(v)===patternText(q.a):correct(q,v)

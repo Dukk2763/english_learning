@@ -52,8 +52,10 @@ function showCheckItems(key,items,retry){
  const root=el('checkpoint')
  root.innerHTML=items.map(({id,p,options},i)=>{
   const lesson=lessons[id]
-  return `<section class="panel"><small>${i+1}/${items.length} · ${safe(lesson.title)}</small>${lesson.sound?`<audio controls src="${lesson.sound}"></audio>`:''}${lesson.passage?'<article>'+safe(lesson.passage)+'</article>':''}${p.startsWith('~')?link('Nghe câu',`loopSpeak(checkpoint.items[${i}].p.slice(1))`):'<h3>'+safe(p)+'</h3>'}${options.map((o,k)=>`<label class="choice"><input type="radio" name="check${i}" value="${k}"> ${safe(o)}</label>`).join('')}<div id="why${i}"></div></section>`
+  return `<section class="panel"><small>${i+1}/${items.length} · ${safe(lesson.title)}</small>${lesson.sound?`<audio controls src="${lesson.sound}"></audio>`:''}${lesson.passage?'<article>'+safe(lesson.passage)+'</article>':''}${p.startsWith('~')?link('Nghe câu',`loopSpeak(checkpoint.items[${i}].p.slice(1))`):'<h3>'+safe(p)+'</h3>'}${options.map((o,k)=>`<label class="choice"><input type="radio" autocomplete="off" name="check${i}" value="${k}"> ${safe(o)}</label>`).join('')}<div id="why${i}"></div></section>`
  }).join('')+btn('Nộp bài','submitCheck()')
+ // A retry can reuse row numbers with a different question order.
+ root.querySelectorAll('input[type=radio]').forEach(input=>{input.checked=false})
  root.scrollIntoView()
 }
 function submitCheck(){
@@ -73,7 +75,7 @@ function submitCheck(){
    if(q.options[k]===q.answer)input.parentElement.classList.add('good')
    else if(input.checked)input.parentElement.classList.add('bad')
   })
-  el('why'+i).innerHTML=`<p class="${ok?'good':'bad'}">${ok?'Đúng':choices[i]?'Sai':'Bỏ trống'} · <b class="answerRight">${safe(q.answer)}</b></p><p>${safe(q.why)}</p>`+link('Ôn lại bài',`intro(${q.id})`)
+  el('why'+i).innerHTML=`<p class="${ok?'good':'bad'}">${ok?'Đúng':choices[i]?'Sai':'Bỏ trống'} · <b class="answerRight">${safe(q.answer)}</b></p>${answerContext(q.p,q.answer)}<p>${safe(answerReason(q.p,q.answer,q.why))}</p>`+link('Ôn lại bài',`intro(${q.id})`)
   addProof(el('why'+i).parentElement.querySelector('article'),el('why'+i),q)
  })
  learning.checks??={}

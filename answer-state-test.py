@@ -54,5 +54,35 @@ with sync_playwright() as pw:
         assert 'Tôi là học sinh.' in p.locator('#resultPlus').inner_text()
         assert 'Thay' in p.locator('#resultPlus').inner_text()
         assert p.locator('.activityGuide').count()==1
+        assert ev('''tests.every((t,i)=>!isToe(i)||t.sections[1].blocks.flatMap(b=>b.qs).slice(0,30).every(q=>
+            answerContext(q.p,q.a).includes('lang="vi"') && answerReason(q.p,q.a,q.e).trim()))''')
+        ev("main.innerHTML='<div id=checkpoint></div>';startCheck(0,0)")
+        click('#checkpoint input')
+        assert ev("document.querySelectorAll('#checkpoint input:checked').length===1")
+        ev("showCheckItems(checkpoint.key,checkpoint.items.slice().reverse(),true)")
+        assert not p.locator('#checkpoint input:checked').count()
+        assert ev('''tests.every(t=>t.sections.slice(0,2).every(s=>{
+          let keys=s.blocks.flatMap(b=>b.qs.map((_,j)=>b.start+j))
+          return keys.length===s.n&&keys.every((k,i)=>i===k)
+        }))''')
+        if mobile:
+            ev('''tests.forEach((t,i)=>{
+              openExam(i,true)
+              for(const section of [0,1]){
+                if(section)switchSection(section)
+                beginSection()
+                const blocks=current().blocks
+                const j=blocks.findIndex((b,n)=>n+1<blocks.length&&b.qs.some(q=>q.o.length))
+                if(j<0)continue
+                jump(j)
+                const radio=main.querySelector('.answers input[type=radio]')
+                radio.click()
+                const name=radio.name
+                jump(j+1)
+                if(main.querySelector('.answers input[type=radio]:checked')) throw Error(t.name+' carry-over')
+                jump(j)
+                if(main.querySelector('.answers input[type=radio]:checked')?.name!==name) throw Error(t.name+' missing')
+              }
+            })''')
         p.close()
     print('OK mouse, tap, keyboard / light and dark')
