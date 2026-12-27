@@ -908,3 +908,8 @@ body:not(.oneHand) .examTools:has(#annotateToggle[hidden]):has([aria-pressed][hi
 .pathControls select{grid-column:1/-1;min-width:0;width:100%;font-size:16px}
 .pathControls button{background:var(--soft);color:var(--accent);border:1px solid var(--rule);border-radius:8px;min-height:44px;padding:5px;font-size:14px;white-space:normal}
 .studyDrawer .photo{display:block;width:100%;object-fit:contain;max-height:34dvh}
+.choiceReview{margin:10px 0;min-width:0;white-space:normal;overflow-wrap:anywhere;color:var(--ink)}
+.choiceReview summary{min-height:44px;line-height:1.5;padding-block:10px;color:var(--accent);cursor:pointer}
+.choiceReview ul{padding:0;list-style:none;margin:0}
+.choiceReview li{border-top:1px solid var(--rule);padding:10px 0;line-height:1.55}
+.choiceReview small{color:var(--accent);font-weight:600}
