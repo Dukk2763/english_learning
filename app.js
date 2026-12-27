@@ -110,7 +110,10 @@ logAnswer(n)
 if(n)miss.push(queue[pos]);else points++
 main.querySelectorAll('[data-index]').forEach(b=>{b.disabled=true;if(b.dataset.index==0)b.classList.add('good');else if(b.dataset.index==n)b.classList.add('bad')})
 document.querySelector('#feedback').innerHTML=`<div class="panel"><b>${n?'Đáp án đúng là '+lessons[id].q[queue[pos]][1].split('/')[0]:'Chính xác!'}</b>${answerContext(lessons[id].q[queue[pos]][0],lessons[id].q[queue[pos]][1].split('/')[0])}<p><b>Giải thích</b> · ${lessons[id].q[queue[pos]][2]}</p>${btn(pos+1<queue.length?'Câu tiếp theo':'Xem kết quả','advance()')}</div>`
-if(lessons[id].passage){
+const [stem,options,reason]=lessons[id].q[queue[pos]]
+ const extra=answerDetail(stem,options.split('/')[0],'',lessons[id].audio,reason)
+ el('feedback').querySelector('.primary').insertAdjacentHTML('beforebegin',extra)
+ if(lessons[id].passage){
  const [p,choices,e]=lessons[id].q[queue[pos]]
  addProof(main.querySelector('.quiz blockquote'),el('feedback').firstElementChild,{p,a:choices.split('/')[0],e})
 }
@@ -126,6 +129,13 @@ quizPath(null,true)
 let warning=''
 if(full&&record){scores[id]=Math.max(scores[id]||0,points);try{localStorage.lingoV1=JSON.stringify(scores)}catch{warning='Không lưu được khi đóng trang.'}}
 render('<div class="quiz">'+heading('Kết quả · '+lessons[id].title)+`<div class="panel"><h3>Bạn trả lời đúng ${points}/${queue.length} câu</h3>${track(4*points/queue.length)}${warning}${resultMarks(queue,miss)}${!full?'<small>Lượt ôn câu sai không thay đổi điểm toàn bài.</small>':''}${miss.length?btn('Làm lại câu sai','start(miss)'):''}${btn('Làm lại toàn bài','start()')}<br>${page===7&&!full?link('Về sổ câu sai','mistakes()'):nextId()!=null?link('Bài tiếp theo','intro(nextId())'):link('Xem tiến độ','show(3)')}</div></div>`)
+if(!lessons[id].passage){
+ const lesson=lessons[id]
+ main.querySelector('.quiz').insertAdjacentHTML('beforeend','<h3>Xem lại từng câu</h3>'+queue.map((k,j)=>{
+  const [stem,choices,reason]=lesson.q[k],a=choices.split('/')[0]
+  return '<details class="lessonReason"><summary>'+(miss.includes(k)?'✗ Sai':'✓ Đúng')+' · Câu '+(j+1)+' · '+safe(stem.replace(/^~/,''))+'</summary><p class="answerRight">'+safe(a)+'</p>'+answerContext(stem,a)+answerDetail(stem,a,'',lesson.audio,reason)+'<p>'+safe(reason)+'</p></details>'
+ }).join(''))
+}
 if(lessons[id].passage)readingRecap(main.querySelector('.quiz'),lessons[id].passage,queue.map(i=>{
  const [p,o,e]=lessons[id].q[i]
  return {p,a:o.split('/')[0],e}
@@ -522,6 +532,7 @@ function usageQuestion(saved){
  })
  if(!q.o.length)currentPlus.correct=v=>norm(v).replace(/[.,!?]+$/,'').replace(/ +/g,' ')===norm(q.a).replace(/[.,!?]+$/,'')
  currentPlus.prompt=q.p
+ if(quizGroup(g).listen)currentPlus.source=quizGroup(g).text
  currentPlus.errorKey='usage:'+g+':'+q.i
  currentPlus.resetDraft=()=>{
   const index=errors.indexOf(q.i)

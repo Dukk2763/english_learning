@@ -162,7 +162,13 @@ const desk={
    const tools=document.createElement('div')
    tools.className='studyTools'
    tools.innerHTML='<button onclick="desk.search()">Tìm bài</button><button onclick="desk.notes()">Ghim · Ghi chú</button><button onclick="document.body.classList.toggle(\'readingFocus\')">Tập trung</button>'
-   main.prepend(tools)
+   if(compact){
+    const fold=document.createElement('details')
+    fold.className='compactActions'
+    fold.innerHTML='<summary>Công cụ học</summary>'
+    fold.append(tools)
+    main.prepend(fold)
+   }else main.prepend(tools)
   }
   if(!main.querySelector('.activityGuide')){
    const guide=pageHelp(path)
@@ -283,23 +289,18 @@ const desk={
   i=Math.max(0,Math.min(Math.floor((wordData.pairs.length-1)/10),i))
   page=7;visit('/goc-hoc/reader/'+i,'Đọc song ngữ · Bộ '+(i+1))
   const a=wordData.pairs.slice(i*10,i*10+10)
-  render(link('Không gian cá nhân','desk.home()')+'<h2>Đọc và nhại giọng · Bộ '+(i+1)+'</h2><p>Chạm vào từ để tra nghĩa. Nghe từng câu rồi đọc theo.</p><div class="filters"><button onclick="desk.measure(this)">Đo tốc độ đọc</button><button onclick="desk.readLine(0,true)">Nghe cả bộ</button><button onclick="desk.currentVoice=null;window.speechSynthesis?.cancel();document.querySelectorAll(\'.playing\').forEach(x=>x.classList.remove(\'playing\'))">Dừng</button><button onclick="el(\'parallelText\').classList.toggle(\'hideVi\')">Ẩn / hiện nghĩa</button><select aria-label="Giọng đọc" id="studyAccent"><option>en-US</option><option>en-GB</option><option>en-AU</option><option>en-CA</option></select></div><div id="parallelText">'+a.map(([en,vi,at],j)=>'<section class="panel"><button class="link" onclick="desk.readLine('+j+')">▶ Câu '+(j+1)+'</button><p lang="en">'+readerWords(en)+'</p><p lang="vi">'+safe(vi)+'</p><small>'+safe(at)+'</small></section>').join('')+'</div><div class="filters">'+(i?'<button onclick="desk.reader('+(i-1)+')">Trước</button>':'')+(i*10+10<wordData.pairs.length?'<button onclick="desk.reader('+(i+1)+')">Tiếp</button>':'')+'</div>')
+  render(link('Không gian cá nhân','desk.home()')+'<h2>Đọc và nhại giọng · Bộ '+(i+1)+'</h2><p>Chạm vào từ để tra nghĩa. Nghe từng câu rồi đọc theo.</p><div class="filters"><button onclick="desk.measure(this)">Đo tốc độ đọc</button><button onclick="desk.readLine(0,true)">Nghe cả bộ</button><button onclick="desk.currentVoice=null;stopPlayback();document.querySelectorAll(\'.playing\').forEach(x=>x.classList.remove(\'playing\'))">Dừng</button><button onclick="el(\'parallelText\').classList.toggle(\'hideVi\')">Ẩn / hiện nghĩa</button><select aria-label="Giọng đọc" id="studyAccent"><option>en-US</option><option>en-GB</option><option>en-AU</option><option>en-CA</option></select></div><div id="parallelText">'+a.map(([en,vi,at],j)=>'<section class="panel"><button class="link" onclick="desk.readLine('+j+')">▶ Câu '+(j+1)+'</button><p lang="en">'+readerWords(en)+'</p><p lang="vi">'+safe(vi)+'</p><small>'+safe(at)+'</small></section>').join('')+'</div><div class="filters">'+(i?'<button onclick="desk.reader('+(i-1)+')">Trước</button>':'')+(i*10+10<wordData.pairs.length?'<button onclick="desk.reader('+(i+1)+')">Tiếp</button>':'')+'</div>')
  },
  readLine(j,all=false){
   const root=el('parallelText'),s=root?.children[j]
   if(!s)return
-  if(!window.speechSynthesis)return alert('Trình duyệt chưa hỗ trợ đọc văn bản.')
-  stopPlayback()
   root.querySelector('.playing')?.classList.remove('playing');s.classList.add('playing')
   s.scrollIntoView({block:'center',behavior:'smooth'})
-  const u=new SpeechSynthesisUtterance(s.querySelector('p').textContent)
-  u.lang=el('studyAccent').value;u.rate=.9
-  u.onend=()=>{s.classList.remove('playing');if(this.currentVoice===u&&all&&root.isConnected)this.readLine(j+1,true)}
-  u.onerror=e=>{
+  const token=this.currentVoice={}
+  loopSpeak(s.querySelector('p').textContent,.9,el('studyAccent').value,undefined,ok=>{
    s.classList.remove('playing')
-   if(!['canceled','interrupted'].includes(e.error))alert('Không phát được câu. Hãy kiểm tra giọng tiếng Anh trên thiết bị.')
-  }
-  this.currentVoice=u;speechSynthesis.speak(u)
+   if(ok!==false&&this.currentVoice===token&&all&&root.isConnected)this.readLine(j+1,true)
+  })
  },
 
  shuffle(a){a=a.slice();for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},
@@ -352,7 +353,7 @@ const desk={
    const summary=title+' · '+score+'/'+qs.length+' · '+Math.round((Date.now()-start)/1000)+'s'
    learning.history=[dayKey()+' · '+summary,...(learning.history||[])].slice(0,50)
    saveLearning(true)
-   this.modal(title,'<h3>'+safe(summary)+'</h3>'+menu+log.map((x,j)=>'<p>'+safe(x.q.p)+' · '+x.time+'s<br>'+safe(x.choice)+' '+(x.ok?'✓':'✗ → '+safe(x.q.a))+'</p>'+(x.q.e||x.q.reviewed||x.q.guide?'<details><summary>Giải thích câu '+(j+1)+'</summary>'+meaningContrast(x.q,x.choice)+answerContext(x.q.p,x.q.a)+'<p>'+safe(answerReason(x.q.p,x.q.a,x.q.e))+'</p>'+(x.q.guide?studyHub.reasons(x.q):'')+'</details>':'')).join(''))
+   this.modal(title,'<h3>'+safe(summary)+'</h3>'+menu+log.map((x,j)=>'<p>'+safe(x.q.p)+' · '+x.time+'s<br>'+safe(x.choice)+' '+(x.ok?'✓':'✗ → '+safe(x.q.a))+'</p>'+(x.q.e||x.q.reviewed||x.q.guide?'<details><summary>Giải thích câu '+(j+1)+'</summary>'+answerDetail(x.q.p,x.q.a,x.choice,x.q.listen,x.q.e,!x.ok&&!x.q.o.length)+meaningContrast(x.q,x.choice)+answerContext(x.q.p,x.q.a)+'<p>'+safe(answerReason(x.q.p,x.q.a,x.q.e))+'</p>'+(x.q.guide?studyHub.reasons(x.q):'')+'</details>':'')).join(''))
    if(log.some(x=>!x.ok)){
     const b=document.createElement('button');b.className='link';b.textContent='Làm lại câu sai';b.onclick=()=>this.quiz(log.filter(x=>!x.ok).map(x=>x.q),0,title);this.dialog.append(b)
    }
@@ -405,7 +406,7 @@ const desk={
     }
     checkpoint()
     form.hidden=true
-    el('quickResult').innerHTML='<b style="color:'+(ok?'var(--accent)':'#d44949')+'">'+(ok?'Đúng':'Sai · '+safe(choice))+' → '+safe(q.a)+'</b>'+meaningContrast(q,choice)+(q.w?answerContext(q.w.example,q.w.en,q.w.translation||pictureTranslations[q.w.photo]):answerContext(q.p,q.a))+'<p>'+safe(answerReason(q.p,q.a,q.e))+'</p><button class="link">Tiếp tục →</button>'
+    el('quickResult').innerHTML='<b style="color:'+(ok?'var(--accent)':'#d44949')+'">'+(ok?'Đúng':'Sai · '+safe(choice))+' → '+safe(q.a)+'</b>'+answerDetail(q.p,q.a,choice,q.listen,q.e,!ok&&!q.o.length)+meaningContrast(q,choice)+(q.w?answerContext(q.w.example,q.w.en,q.w.translation||pictureTranslations[q.w.photo]):answerContext(q.p,q.a))+'<p>'+safe(answerReason(q.p,q.a,q.e))+'</p><button class="link">Tiếp tục →</button>'
     if(q.guide)el('quickResult').insertAdjacentHTML('beforeend',studyHub.reasons(q))
     el('quickResult').querySelector('button').onclick=next
    }

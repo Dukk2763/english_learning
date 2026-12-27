@@ -90,7 +90,23 @@ const upgrade={
     ['Tuỳ chỉnh','studyHub.options','Điều chỉnh cách hiển thị văn bản khi học.']
    ]]
   ]
-  el('learnTools').innerHTML=groups.map(([name,items])=>
+  const tools=el('learnTools')
+  if(!el('showToolNotes')){
+   const toggle=document.createElement('button')
+   toggle.id='showToolNotes'
+   toggle.className='link'
+   toggle.setAttribute('aria-controls','learnTools')
+   const sync=()=>{
+    const visible=!!learning.showToolNotes
+    tools.classList.toggle('shortTools',!visible)
+    toggle.setAttribute('aria-expanded',String(visible))
+    toggle.textContent=visible?'Ẩn mô tả':'Xem cách dùng các công cụ'
+   }
+   toggle.onclick=()=>{learning.showToolNotes=!learning.showToolNotes;sync();saveLearning()}
+   tools.before(toggle)
+   sync()
+  }
+  tools.innerHTML=groups.map(([name,items])=>
    '<div class="toolGroup"><h4>'+name+'</h4>'+items.map(([title,action,hint])=>
     '<button type="button" onclick="'+action+'()" aria-label="'+title+'" aria-describedby="hint-'+action+'"><strong>'+title+'</strong><small id="hint-'+action+'">'+hint+'</small></button>'
    ).join('')+'</div>').join('')
@@ -142,8 +158,9 @@ const upgrade={
   this.focus(b.qs.some((q,i)=>b.start+i===session.lastQuestion)?session.lastQuestion:b.start)
   this.prev=null
   if(session.si>1)return
-  main.querySelector('.timerbar').insertAdjacentHTML('afterend','<div class="filters examTools"><button onclick="upgrade.sheet()">Phiếu trả lời</button><button onclick="upgrade.cross(this)" aria-pressed="false">Loại phương án</button><button onclick="upgrade.mark()">Tô đoạn chọn</button><button onclick="upgrade.mark(true)">Gạch dưới</button><button onclick="upgrade.clearMarks()">Bỏ đánh dấu chữ</button></div><small id="examHint" role="status">A–D chọn đáp án · ← → chuyển câu · Phần tô và gạch được lưu trong lượt thi.</small>')
+  main.querySelector('.timerbar').insertAdjacentHTML('afterend','<div class="filters examTools"><button onclick="upgrade.sheet()">Phiếu trả lời</button><button onclick="upgrade.cross(this)" aria-pressed="false">Loại phương án</button><button id="annotateToggle" aria-expanded="false" aria-controls="examNotes" onclick="upgrade.toggleNotes(this)">Ghi dấu văn bản</button><span id="examNotes" hidden><button onclick="upgrade.mark()">Tô màu</button><button onclick="upgrade.mark(true)">Gạch dưới</button><button onclick="upgrade.clearMarks()">Xóa dấu</button></span></div><small id="examHint" role="status">A–D chọn đáp án · ← → chuyển câu · Phần tô và gạch được lưu trong lượt thi.</small>')
 
+  if(!b.body)el('annotateToggle').hidden=true
   this.restorePaint()
   this.strike=false
   const hasChoices=!!main.querySelector('label.choice')
@@ -189,13 +206,20 @@ const upgrade={
   }
  },
  sheet(){const s=el('map').closest('details');s.open=true;s.scrollIntoView({block:'center'})},
+ toggleNotes(button){
+  const notes=el('examNotes')
+  notes.hidden=!notes.hidden
+  button.setAttribute('aria-expanded',String(!notes.hidden))
+  button.textContent=notes.hidden?'Ghi dấu văn bản':'Đóng công cụ'
+ },
  answerHint(){
   const hint=el('examHint')
   if(!hint)return
-  const choices=!!main.querySelector('label.choice')
-  hint.textContent=this.strike?'Đang loại phương án. Chạm để gạch hoặc bỏ gạch. Bấm Dừng loại trước khi chọn đáp án.':
-   (choices?'Chạm vào đáp án để chọn. Loại phương án chỉ gạch đáp án, không tính là trả lời.':'Nhập đáp án theo giới hạn từ của đề. Ẩn bàn phím để chuyển câu.')+
-   (matchMedia('(pointer:fine)').matches?(choices?' A–D chọn đáp án.':'')+' ← → chuyển câu.':'')
+  if(!this.strike){
+   hint.textContent=''
+   return
+  }
+  hint.textContent='Chạm để gạch hoặc bỏ gạch. Bấm Dừng loại trước khi chọn đáp án.'
  },
  cross(b){this.strike=!this.strike;b.setAttribute('aria-pressed',this.strike);b.textContent=this.strike?'Dừng loại':'Loại phương án';this.answerHint()},
  clearMarks(){
