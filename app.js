@@ -91,7 +91,7 @@ function previousPractice(){
  if(!pos)return ''
  const [p,opts,why]=lessons[id].q[queue[pos-1]]
  const choices=opts.split('/'),given=choices[question.previous]
- return `<details class="panel" id="previousPractice"><summary>Xem lại câu ${pos}</summary><p>${p.replace(/^~/,'')}</p>${given?'<p>Bạn chọn · '+given+'</p>':''}<b>Đáp án · ${choices[0]}</b>${answerContext(p,choices[0])}<p>${why}</p></details>`
+ return `<details class="panel" id="previousPractice"><summary>Xem lại câu ${pos}</summary><p>${p.replace(/^~/,'')}</p>${given?'<p>Bạn chọn · '+given+'</p>':''}<b>Đáp án · ${choices[0]}</b>${answerContext(p,choices[0])}<p>${why}</p>${choiceReview(p,choices[0],choices,given)}</details>`
 }
 function question(savedOrder){
 locked=false
@@ -111,7 +111,7 @@ if(n)miss.push(queue[pos]);else points++
 main.querySelectorAll('[data-index]').forEach(b=>{b.disabled=true;if(b.dataset.index==0)b.classList.add('good');else if(b.dataset.index==n)b.classList.add('bad')})
 document.querySelector('#feedback').innerHTML=`<div class="panel"><b>${n?'Đáp án đúng là '+lessons[id].q[queue[pos]][1].split('/')[0]:'Chính xác!'}</b>${answerContext(lessons[id].q[queue[pos]][0],lessons[id].q[queue[pos]][1].split('/')[0])}<p><b>Giải thích</b> · ${lessons[id].q[queue[pos]][2]}</p>${btn(pos+1<queue.length?'Câu tiếp theo':'Xem kết quả','advance()')}</div>`
 const [stem,options,reason]=lessons[id].q[queue[pos]]
- const extra=answerDetail(stem,options.split('/')[0],'',lessons[id].audio,reason)
+ const extra=answerDetail(stem,options.split('/')[0],'',lessons[id].audio,reason)+choiceReview(stem,options.split('/')[0],options.split('/'),options.split('/')[n])
  el('feedback').querySelector('.primary').insertAdjacentHTML('beforebegin',extra)
  if(lessons[id].passage){
  const [p,choices,e]=lessons[id].q[queue[pos]]
@@ -133,12 +133,12 @@ if(!lessons[id].passage){
  const lesson=lessons[id]
  main.querySelector('.quiz').insertAdjacentHTML('beforeend','<h3>Xem lại từng câu</h3>'+queue.map((k,j)=>{
   const [stem,choices,reason]=lesson.q[k],a=choices.split('/')[0]
-  return '<details class="lessonReason"><summary>'+(miss.includes(k)?'✗ Sai':'✓ Đúng')+' · Câu '+(j+1)+' · '+safe(stem.replace(/^~/,''))+'</summary><p class="answerRight">'+safe(a)+'</p>'+answerContext(stem,a)+answerDetail(stem,a,'',lesson.audio,reason)+'<p>'+safe(reason)+'</p></details>'
+  return '<details class="lessonReason"><summary>'+(miss.includes(k)?'✗ Sai':'✓ Đúng')+' · Câu '+(j+1)+' · '+safe(stem.replace(/^~/,''))+'</summary><p class="answerRight">'+safe(a)+'</p>'+answerContext(stem,a)+answerDetail(stem,a,'',lesson.audio,reason)+'<p>'+safe(reason)+'</p>'+choiceReview(stem,a,choices.split('/'))+'</details>'
  }).join(''))
 }
 if(lessons[id].passage)readingRecap(main.querySelector('.quiz'),lessons[id].passage,queue.map(i=>{
  const [p,o,e]=lessons[id].q[i]
- return {p,a:o.split('/')[0],e}
+ return {p,a:o.split('/')[0],e,o:o.split('/')}
 }))
 }
 function nextId(){const a=groups[lessons[id].course],n=a[a.indexOf(id)+1];return page===5&&lessons[n]?.type!==lessons[id].type?undefined:n}

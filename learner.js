@@ -302,7 +302,7 @@ function placement(){
    <summary><strong>Câu ${k+1} · ${ok?'✓ Đúng':'✗ Sai'}</strong> ${q.p}</summary>
    <p>Bạn chọn <b>${selected}</b></p>
    ${ok?'':`<p>Đáp án đúng <b class="rightChoice">${q.a}</b></p>`}
-   ${answerContext(q.p,q.a)}<p>${q.e}</p></details>`
+   ${answerContext(q.p,q.a)}<p>${q.e}</p>${choiceReview(q.p,q.a,q.o,selected)}</details>`
  }).join('')}${btn('Kiểm tra lại','resetPlacement()')}`)
  return
  }

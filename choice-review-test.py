@@ -1,0 +1,48 @@
+"""Full coverage for diagnostic and Part 5, plus a touch test after grading."""
+import sys
+sys.path.insert(0,'.test-tools')
+from playwright.sync_api import sync_playwright
+with sync_playwright() as pw:
+    b=pw.chromium.launch(channel='chrome')
+    p=b.new_page(viewport={'width':320,'height':640},is_mobile=True,has_touch=True,service_workers='block')
+    p.set_default_timeout(12000)
+    errors=[]
+    p.on('pageerror',lambda e:errors.append(str(e)))
+    p.goto(sys.argv[1],timeout=90000)
+    ev=p.evaluate
+    report=ev("""()=>{
+      const rows=tests.flatMap((t,i)=>isToe(i)?t.sections[1].blocks.filter(b=>+b.part===5).flatMap(b=>b.qs):[])
+      const broken=[]
+      for(const q of [...diagnostic,...rows]){
+        const d=document.createElement('div'),wrong=q.o.filter(x=>x!==q.a)
+        d.innerHTML=answerContext(q.p,q.a)+choiceReview(q.p,q.a,[...q.o].reverse(),wrong[0])
+        if(!d.querySelector('[lang=vi]')||d.querySelectorAll('li').length!==wrong.length||
+          !d.querySelector('small')||!wrong.every(x=>Array.from(d.querySelectorAll('li b')).some(b=>b.textContent===x)))broken.push(q.p)
+      }
+      return [diagnostic.length,rows.length,new Set(rows.map(q=>q.p)).size,broken]
+    }""")
+    print(report[:3],report[3][:6],flush=True)
+    assert report==[15,600,300,[]]
+    assert ev("""lessons.slice(0,12).every(l=>l.q.every(([p,o])=>{
+      const options=o.split('/'),a=options[0]
+      return answerContext(p,a).includes('lang="vi"')&&choiceReview(p,a,options).includes('choiceReview')
+    }))""")
+    ev('intro(0);start();answer(1)')
+    assert p.locator('#feedback .choiceReview').count()==1
+    ev("learning.placement=diagnostic.map(q=>q.o.find(x=>x!==q.a));placement()")
+    assert p.locator('.placementResult .choiceReview').count()==15
+    p.locator('.placementResult>summary').first.tap()
+    p.locator('.placementResult .choiceReview summary').first.tap()
+    assert p.locator('.placementResult .choiceReview li').first.is_visible()
+    assert ev('document.documentElement.scrollWidth<=innerWidth+1')
+    ev("desk.toe(2)")
+    p.locator('#quickForm button').first.tap()
+    p.locator('#quickResult .choiceReview summary').tap()
+    assert p.locator('#quickResult .choiceReview li').count()==3
+    assert ev('desk.dialog.scrollWidth<=desk.dialog.clientWidth+1')
+    p.locator('#quickResult button').tap()
+    assert p.locator('#quickForm').is_visible()
+    ev("desk.dialog.close();openExam(0,true);beginSection();finishSection(true);beginSection();finishSection(true);review(1)")
+    assert p.locator('#review .choiceReview').count()>=30
+    assert not errors,errors
+    print('Placement, Part 5, shuffled choices and exam feedback OK')

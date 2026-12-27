@@ -334,7 +334,7 @@ function readingRecap(parent,text,questions,article=null){
  for(const [i,q] of questions.entries()){
   const item=document.createElement('div')
   item.className='review'
-  item.innerHTML='<b>'+(i+1)+'. '+escapeText(q.p)+'</b><p class="answerRight">'+escapeText(q.a)+'</p>'+escapeText(q.e||q.note)
+  item.innerHTML='<b>'+(i+1)+'. '+escapeText(q.p)+'</b><p class="answerRight">'+escapeText(q.a)+'</p>'+answerContext(q.p,q.a)+escapeText(q.e||q.note)+choiceReview(q.p,q.a,q.o)
   box.append(item)
   addProof(article,item,q)
  }
@@ -562,7 +562,7 @@ function review(si,wrongOnly=false){
  const qs=b.qs.map((q,n)=>{
  let k=b.start+n,v=a[k]||'',ok=correct(q,v)
  if(wrongOnly&&ok)return ''
- return `<div tabindex="-1" data-question="${k+1}" data-proof-block="${j}" data-proof-q="${n}" class="review ${si>=2?'':ok?'good':'bad'}"><b>${si<2?(ok?'✓ Đúng · ':'✗ Sai · '):''}${si<2?'Câu '+(k+1+(isToe(examId)&&si===1?100:0)):si===2?'Task '+(k+1):'Part '+(k+1)} · ${q.p}</b><p>${si<2?'Bạn chọn':si===2?'Bài viết ('+wordCount(v)+' từ)':'Ghi chú'} — ${si<2&&v&&q.o.includes(v)?letters[q.o.indexOf(v)]+'. ':''}${escapeText(v)||'Để trống'}</p>${si<2?'<b class="answerRight">Đáp án · '+(q.o.length?letters[q.o.indexOf(q.a)]+'. ':'')+q.a+'</b>':''}${si<2?answerContext(q.p,q.a):""}<p>${si<2?answerReason(q.p,q.a,q.e):q.e}</p>${si<2?answerDetail(q.p,q.a,v,b.audio,q.e,!ok&&!q.o.length):''}${b.audio?'<button class="link audioReturn" onclick="reviewListenLink(this,true)">↑ Về bài nghe và lời thoại</button>':''}</div>`
+ return `<div tabindex="-1" data-question="${k+1}" data-proof-block="${j}" data-proof-q="${n}" class="review ${si>=2?'':ok?'good':'bad'}"><b>${si<2?(ok?'✓ Đúng · ':'✗ Sai · '):''}${si<2?'Câu '+(k+1+(isToe(examId)&&si===1?100:0)):si===2?'Task '+(k+1):'Part '+(k+1)} · ${q.p}</b><p>${si<2?'Bạn chọn':si===2?'Bài viết ('+wordCount(v)+' từ)':'Ghi chú'} — ${si<2&&v&&q.o.includes(v)?letters[q.o.indexOf(v)]+'. ':''}${escapeText(v)||'Để trống'}</p>${si<2?'<b class="answerRight">Đáp án · '+(q.o.length?letters[q.o.indexOf(q.a)]+'. ':'')+q.a+'</b>':''}${si<2?answerContext(q.p,q.a):""}<p>${si<2?answerReason(q.p,q.a,q.e):q.e}</p>${si<2?answerDetail(q.p,q.a,v,b.audio,q.e,!ok&&!q.o.length)+choiceReview(q.p,q.a,q.o,v):''}${b.audio?'<button class="link audioReturn" onclick="reviewListenLink(this,true)">↑ Về bài nghe và lời thoại</button>':''}</div>`
  }).join('')
  return qs?`<details class="panel"><summary>${si===2?'Task':'Part'} ${b.part} ${si<2?' · Câu '+(b.start+1+(isToe(examId)&&si===1?100:0))+'–'+(b.start+b.qs.length+(isToe(examId)&&si===1?100:0))+' · Đúng '+b.qs.filter((q,n)=>correct(q,a[b.start+n])).length+'/'+b.qs.length:''}</summary>${b.origin?'<p>Nguồn · '+escapeText(b.origin)+'</p>':''}${si<2?resultMarks(b.qs,b.qs.filter((q,n)=>!correct(q,a[b.start+n])),b.start+(isToe(examId)&&si===1?100:0)):''}${stimulus(b,si)}${b.audio?'<audio controls aria-label="Nghe lại nhóm câu" preload="none" src="audio/'+(b.scene?'photo-':'')+(b.recording||examId+'-'+j)+'.mp3"></audio><button class="link audioReturn" onclick="reviewListenLink(this,false)">Xem giải thích ↓</button><article lang="en">'+b.audio.replaceAll('|','\n')+'</article>':''}${qs}</details>`:''
  }).join('')
