@@ -131,7 +131,11 @@ const studyHub={
    crumbs.innerHTML='<button onclick="show(0)">Trang chủ</button><span aria-hidden="true">›</span><button onclick="show('+page+')">'+safe(labels[page]||'Tự học')+'</button>'
    main.prepend(crumbs)
   }
-  if(path.startsWith('/hoc/patterns/')||path==='/goc-hoc')main.querySelector('h2')?.insertAdjacentHTML('afterend','<div class="filters"><button onclick="studyHub.syntaxMenu()">600 bài vận dụng cấu trúc</button><button onclick="studyHub.frames()">600 mẫu câu mở rộng</button><button onclick="studyHub.library()">Đọc A1–C2</button><button onclick="studyHub.language(0)">Giao tiếp nghề nghiệp</button><button onclick="studyHub.language(1)">Phân biệt từ gần nghĩa</button></div>')
+  if(path.startsWith('/hoc/patterns/')||path==='/goc-hoc'){
+   const links='<div class="filters"><button onclick="studyHub.syntaxMenu()">600 bài vận dụng cấu trúc</button><button onclick="studyHub.frames()">600 mẫu câu mở rộng</button><button onclick="studyHub.library()">Đọc A1–C2</button><button onclick="studyHub.language(0)">Giao tiếp nghề nghiệp</button><button onclick="studyHub.language(1)">Phân biệt từ gần nghĩa</button></div>'
+   if(path==='/goc-hoc')main.querySelector('h2')?.insertAdjacentHTML('afterend',links)
+   else main.querySelector('.patternCourse')?.insertAdjacentHTML('beforebegin','<details class="patternExtras"><summary>Thêm bài luyện và tài liệu</summary>'+links+'</details>')
+  }
   this.restoreMarks()
  },
  progress(){const b=el('readBar');if(b)b.value=100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)},

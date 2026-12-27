@@ -56,6 +56,7 @@ const desk={
   addEventListener('scroll',updateTop,{passive:true})
   updateTop()
   document.body.appendChild(dock)
+  this.mobileViewport()
   document.addEventListener('keydown',e=>{
    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'&&!document.querySelector('dialog[open]')){e.preventDefault();this.search()}
    if(e.key==='Escape')document.body.classList.remove('readingFocus')
@@ -99,6 +100,46 @@ const desk={
  recent(){
   const r=this.data.recent?.[0]
   return r?'<button class="item continueStudy" onclick="desk.open(desk.data.recent[0])"><span><small>Tiếp tục học</small>'+safe(r.label)+'</span>'+arrow+'</button>':''
+ },
+ mobileViewport(){
+  const root=document.documentElement,viewport=window.visualViewport
+  const fields='textarea,input:not([type]),input:is([type=text],[type=search],[type=number],[type=email],[type=password],[type=tel],[type=url]),[contenteditable=true]'
+  let width=innerWidth,delay,turn=false
+  const adjust=()=>{
+   const field=document.activeElement?.matches(fields)?document.activeElement:null
+   const height=viewport?.height||innerHeight,offset=viewport?.offsetTop||0
+   const keyboard=!!field&&(!viewport||viewport.scale===1)&&(innerHeight-height>85||height<330)
+   root.classList.toggle('typingMobile',keyboard)
+   root.style.setProperty('--visibleH',height+'px')
+   root.style.setProperty('--visibleTop',offset+'px')
+   if(field&&(keyboard||turn)){
+    const rect=field.getBoundingClientRect()
+    const top=field.closest('dialog')?offset:Math.max(offset,main.querySelector('.timerbar')?.getBoundingClientRect().bottom||0)
+    if(rect.top<top+5||rect.bottom>height+offset-8){
+     field.scrollIntoView({block:rect.height>height-70?'start':'center',inline:'nearest',behavior:'instant'})
+     if(!field.closest('dialog')&&height<innerHeight-85){
+      const box=field.getBoundingClientRect()
+      const delta=box.bottom-(offset+height-8)
+      if(delta>0)window.scrollBy({top:Math.min(delta,Math.max(0,box.top-top-4)),behavior:'instant'})
+     }
+    }
+   }else if(turn&&!document.querySelector('dialog[open]')){
+    const active=main.querySelector('.timerbar')&&el('map')&&session?.end?el('q'+session.lastQuestion):null
+    const target=active||main.querySelector('.sheetRow:focus-within')||main.querySelector('#patternQuiz,#zeroChoices,#picChoices,#usageQuiz')
+    if(target&&scrollY>80)target.scrollIntoView({block:'start',behavior:'instant'})
+   }
+   turn=false
+  }
+  const update=()=>{
+   if(Math.abs(width-innerWidth)>80){turn=true;setMobileMenu(false)}
+   width=innerWidth
+   clearTimeout(delay);delay=setTimeout(adjust,110)
+  }
+  window.addEventListener('resize',update)
+  viewport?.addEventListener('resize',update)
+  document.addEventListener('focusin',update)
+  document.addEventListener('focusout',update)
+  adjust()
  },
  after(){
   if(!el('studyDock'))return
@@ -477,7 +518,7 @@ Object.assign(desk,{
   el('dropPack').onclick=async()=>{
    if(!confirm('Xóa các tệp phương tiện đã tải?'))return
    await caches.delete(name)
-   for(const n of names.filter(x=>x==='lingo-shell-v60'+name.slice('lingo-study-v3'.length)))await (await caches.open(n)).delete(name.slice('lingo-study-v3'.length)+'/pack-ready')
+   for(const n of names.filter(x=>x==='lingo-shell-v61'+name.slice('lingo-study-v3'.length)))await (await caches.open(n)).delete(name.slice('lingo-study-v3'.length)+'/pack-ready')
    this.storage()
   }
  }

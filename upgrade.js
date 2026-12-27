@@ -299,6 +299,13 @@ const upgrade={
   let start=0,end=0,local
   if(answer){
    const result=el('labResult')
+   const draftKey='lingo:lab:'+c.path
+   const input=el('labBlank')
+   try{input.value=sessionStorage.getItem(draftKey)||''}catch{}
+   const saveDraft=()=>{try{
+    if(input.value)sessionStorage.setItem(draftKey,input.value)
+    else sessionStorage.removeItem(draftKey)
+   }catch{}}
    result.insertAdjacentHTML('afterend','<div class="stepLinks" id="labSteps" hidden><button id="labAgain">Nghe lại</button><button id="labRetry">Điền lại</button><button onclick="upgrade.move(1)">Câu tiếp →</button></div>')
    const reset=()=>{result.replaceChildren();el('labSteps').hidden=true}
    el('labAgain').onclick=()=>{
@@ -307,13 +314,13 @@ const upgrade={
     a.currentTime=0
     a.play().catch(()=>el('labAgain').textContent='Thử nghe lại')
    }
-   el('labRetry').onclick=()=>{reset();el('labBlank').value='';el('labBlank').focus()}
+   el('labRetry').onclick=()=>{reset();input.value='';saveDraft();input.focus()}
    el('labCheck').onclick=()=>{
     this.labFeedback(c.text,answer,vi)
     el('labSteps').hidden=!el('labBlank').value.trim()
    }
-   el('labBlank').oninput=reset
-   el('labBlank').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();el('labCheck').click()}}
+   input.oninput=()=>{reset();saveDraft()}
+   el('labBlank').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();input.blur();el('labCheck').click()}}
   }
   el('setA').onclick=()=>{start=a.currentTime;end=0;el('setA').textContent='A · '+start.toFixed(1)}
   el('setB').onclick=()=>{if(a.currentTime>start){end=a.currentTime;a.currentTime=start;a.play().catch(()=>{})}}

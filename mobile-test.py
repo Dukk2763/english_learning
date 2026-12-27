@@ -12,7 +12,7 @@ with sync_playwright() as pw:
  for width,height in [(320,640),(375,812),(390,844),(430,932),(740,360),(768,1024),(844,390),(1280,800)]:
   p.set_viewport_size(dict(width=width,height=height))
   ev("show(0)")
-  if width<=740:
+  if width<=740 or height<=500 and width<=1024:
    assert p.locator('#mainNav').is_hidden()
    p.locator('#mobileMenu').tap()
    assert p.locator('#mainNav button').count()==8

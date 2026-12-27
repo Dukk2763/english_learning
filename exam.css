@@ -761,3 +761,65 @@ main .breadcrumbs span{opacity:.7;font-size:1.2em}
  #examTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
  #examTabs button{justify-content:center;padding:8px 2px}
 }
+
+/* Keep controls in the visual viewport when a phone keyboard covers the layout viewport. */
+@media(max-width:1024px), (pointer:coarse){
+ :is(main,dialog) :is(textarea,input:not([type]),input[type=text],input[type=search],select){font-size:max(16px,1em)}
+ body:has(:is(input:not([type]),input[type=text],input[type=search],textarea,[contenteditable=true]):focus) :is(#studyDock,#studyTop,.examTools){display:none}
+ :is(input,textarea,[contenteditable=true]){scroll-margin-block:12px}
+}
+html.typingMobile body :is(#studyDock,#studyTop,.examTools,#textActions){display:none}
+html.typingMobile dialog[open]:is(.studyDrawer,.lookup){
+ position:fixed;top:calc(var(--visibleTop) + 4px);bottom:auto;margin-block:0;
+ max-height:calc(var(--visibleH) - 8px);scroll-padding-block:6px
+}
+.typingMobile .studyDrawer .drawerTitle,.typingMobile .examJump,.typingMobile #bookBar{position:static}
+.typingMobile .studyDrawer{padding:10px}
+.typingMobile .lookup .dictHead{padding:6px 10px}
+.typingMobile .lookup .dictSearch{margin:0}
+.typingMobile .lookup .dictTitle h3{display:none}
+.typingMobile .lookup .dictHead{display:flex;align-items:center;flex-direction:row-reverse;gap:6px}
+.typingMobile .lookup .dictSearch{flex:1;min-width:0}
+.typingMobile .timerbar{min-height:40px;height:auto!important;padding-block:0}
+.typingMobile main:has(:focus){padding-bottom:calc(100dvh - var(--visibleH) + 48px)}
+.typingMobile .split>.answers{max-height:none;overflow:visible}
+.typingMobile main :is(#essayText,#transcription,textarea):focus{min-height:70px;max-height:max(76px,calc(var(--visibleH) - 88px))}
+@media(max-height:500px) and (max-width:1024px){
+ body>header .bar{min-height:50px;flex-wrap:wrap;padding:3px 0;gap:2px}
+ .bar #mobileMenu{display:grid;place-items:center;order:-1;width:44px;height:44px;color:var(--ink)}
+ .bar .brand{font-size:26px;margin-right:auto}
+ .bar #mainNav{display:none}
+ .bar #mobileMenu[aria-expanded=true]+#mainNav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;order:5;gap:4px}
+ .bar #mainNav button{min-height:44px;font-size:14px;white-space:normal}
+ main>.breadcrumbs{display:none}
+ main>.studyTools{margin-bottom:2px}
+ main .quiz>.row:has(h2){flex-wrap:wrap;gap:6px;margin:6px 0}
+ main .quiz>.row>h2{font-size:22px;margin-block:5px}
+ .timerbar{padding:2px;min-height:46px}
+ .timerbar .link{min-height:42px}
+ body:has(.timerbar) #studyDock,body.studyCompact #studyDock{position:static;display:flex;justify-content:center;border:0}
+ body:has(.timerbar) #studyTop,body.studyCompact #studyTop{display:none}
+ body:has(.timerbar),body.studyCompact{padding-bottom:env(safe-area-inset-bottom)}
+ body.oneHand .examTools{position:static;flex-wrap:wrap}
+ .timerbar .sheetMap>div{max-height:calc(100dvh - 110px)}
+ .split>.reading,.split>.answers{scroll-padding-top:0}
+ .studyDrawer{padding:12px}
+ .studyDrawer .drawerTitle{padding:2px 0;margin-bottom:8px}
+ .studyDrawer .drawerTitle h3{font-size:18px}
+ .patternModes .filters{display:none}
+ .patternModes select{display:block;max-width:100%}
+}
+
+html.typingMobile body:is(.studyCompact,.readingFocus,:not(.studyCompact)) #studyDock{display:none}
+@media(max-height:330px){
+ .typingMobile .timerbar:has(~.split .examJump){min-height:40px;height:auto}
+ .typingMobile .timerbar .link{min-height:38px}
+}
+
+.patternExtras>summary{padding-block:10px;min-height:44px;color:var(--accent)}
+@media(max-height:500px) and (max-width:1024px){
+ .patternNav select,.patternModes select{min-height:44px;width:100%;min-width:0}
+ .patternNav,.patternModes{margin-block:8px}
+ .patternNav .lessonSteps button{min-height:44px}
+ .patternNav select{max-width:100%}
+}
