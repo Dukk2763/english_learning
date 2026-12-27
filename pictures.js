@@ -568,6 +568,7 @@ function picQuestion(saved){
  const options=m===3?`<form onsubmit="event.preventDefault();picAnswer(el('picTyped').value)"><input id="picTyped" required maxlength="80" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Gõ từ tiếng Anh bạn nghe được…" aria-label="Chính tả"><div class="filters"><button class="active">Kiểm tra</button><button type="button" onclick="picAnswer('')">Chưa nhớ</button></div></form>`:
  '<div class="picOptions">'+opts.map((o,k)=>`<button class="item" data-pic="${o.id}" onclick="picAnswer(${o.id})"><b>${letters[k]}.</b>${m===1?'<span>'+picImg(o.id,o.vi)+(w.t>=30||typeof needsReview!=='undefined'&&needsReview.includes(w.id)?'<small>'+o.vi+'</small>':'')+'</span>':o.en}</button>`).join('')+'</div>'
  picShell(r.retry?'/on-loi':'/'+(w.t+1)+'/'+picSkills[m],picModes[m],`<div class="quiz"><small>${topic.title} · Câu ${r.pos+1}/${r.order.length}</small>${track(4*r.pos/r.order.length)}
+ <small class="taskHint">${['Nhìn ảnh và chọn từ tiếng Anh phù hợp.','Bấm Nghe từ, sau đó chạm vào hình tương ứng.','Dựa vào hình và nghĩa tiếng Việt để chọn từ điền vào chỗ trống.','Bấm Nghe từ rồi gõ từ tiếng Anh. Dùng Nghe chậm nếu cần.'][m]}</small>
  <section class="panel picClue">${clue}${m===1||m===3?audio:''}<div id="picChoices">${options}</div></section><div id="picFeedback" role="status"></div></div>`,r.t==null?'picHome()':'picTopic('+r.t+')',r.t==null?'Chủ đề':picTopics[r.t].title)
  if(!r.retry){
   el('picFeedback').insertAdjacentHTML('afterend','<button class="link" onclick="if(confirm(&quot;Làm lại từ đầu?&quot;))picStart('+r.t+','+r.m+',true)">Làm lại từ đầu</button>')
@@ -597,7 +598,7 @@ function picAnswer(value,replay=false){
  })
  el('picFeedback').innerHTML=`<section class="panel ${ok?'good':'bad'}"><b>${ok?'Chính xác!':'✗ Sai · Đáp án đúng'}</b><h3 class="answerRight">${w.en} · ${w.vi}</h3><span class="ipa">/${w.ipa}/</span>
  ${!ok&&m!==3?'<p>Bạn chọn '+picWords[value].en+' nghĩa là '+picWords[value].vi+'.</p>':''}
- ${picControls(id)}<p>${w.example}<br>${pictureTranslations[id]}</p>${ok?'':picGuide(w)}
+ ${picControls(id)}${answerContext(w.example,w.en,pictureTranslations[id])}${ok?'':picGuide(w)}
  ${btn(r.pos+1===r.order.length?'Xem kết quả':'Câu tiếp theo','picNext()')}</section>`
  el('picFeedback').scrollIntoView({block:'nearest'})
 }

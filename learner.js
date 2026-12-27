@@ -285,12 +285,12 @@ function placement(){
    <summary><strong>Câu ${k+1} · ${ok?'✓ Đúng':'✗ Sai'}</strong> ${q.p}</summary>
    <p>Bạn chọn <b>${selected}</b></p>
    ${ok?'':`<p>Đáp án đúng <b class="rightChoice">${q.a}</b></p>`}
-   ${q.e}</details>`
+   ${answerContext(q.p,q.a)}<p>${q.e}</p></details>`
  }).join('')}${btn('Kiểm tra lại','resetPlacement()')}`)
  return
  }
  const q=diagnostic[n]
- panelPage('/dau-vao','Kiểm tra đầu vào',`<p>15 câu từ cơ bản đến nâng cao. Hoàn thành để nhận gợi ý bài học.</p>${track(n*4/15)}<small>Câu ${n+1}/15</small><h3>${q.p}</h3>${q.o.map((o,i)=>`<button class="item placementOption" onclick="placeAnswer(${n},${i})">${letters[i]}. ${o}</button>`).join('')}`)
+ panelPage('/dau-vao','Kiểm tra đầu vào',`<p>Chọn một đáp án để tự chuyển câu. Sau 15 câu, mở từng câu để xem bản dịch, lời giải và bài học gợi ý.</p>${track(n*4/15)}<small>Câu ${n+1}/15</small><h3>${q.p}</h3>${q.o.map((o,i)=>`<button class="item placementOption" onclick="placeAnswer(${n},${i})">${letters[i]}. ${o}</button>`).join('')}`)
 }
 function retryPlacement(){
  const items=diagnostic.filter((q,k)=>learning.placement[k]!==q.a).map(q=>({q,b:{},si:1}))

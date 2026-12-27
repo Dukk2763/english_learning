@@ -203,7 +203,7 @@ function updateMap(){
  el('count').textContent=Object.values(a).filter(t=>t.trim()).length+'/'+s.n
  el('map').innerHTML=s.blocks.map((b,j)=>b.qs.map((q,n)=>{
  let k=b.start+n
- return `<button class="${a[k]?.trim()?'filled':''} ${session.bi===j?'selected':''}" onclick="jump(${j},${k})">${session.flags[session.si+'-'+k]?'★':''}${qNumber(k)}</button>`
+ return `<button class="${a[k]?.trim()?'filled':''} ${session.bi===j&&k===(session.lastQuestion??b.start)?'selected':''}" onclick="jump(${j},${k})">${session.flags[session.si+'-'+k]?'★':''}${qNumber(k)}</button>`
  }).join('')).join('')
 }
 // Keep section labels, numbered blanks and possible sentence positions distinct.
@@ -438,7 +438,7 @@ function paper(){
  render(`<section class="timerbar"><b>${s.name} · ${si===2?'Task':'Part'} ${b.part}</b><strong id="clock">…</strong><button class="link" onclick="finishSection()">Nộp phần này</button></section>
  ${sectionMenu(true)}<small id="saving">${storageFailed?'Không lưu được trên máy':tests[examId].name+' · Đồng hồ vẫn chạy khi rời trang'}</small>
  ${b.origin?'<small>Nguồn · '+escapeText(b.origin)+'</small>':''}
- ${si!==3?'<details class="panel"><summary>Phiếu trả lời · <span id="count"></span></summary><div id="map"></div></details>':'<h3 id="phase"></h3>'}
+ ${si!==3?'<details class="panel"><summary>Phiếu trả lời · <span id="count"></span></summary><small>Viền vàng là câu đang xem. Nền xanh là câu đã trả lời. Dấu sao là câu cần xem lại.</small><div id="map"></div></details>':'<h3 id="phase"></h3>'}
  ${si<2?'<button class="link" id="examBlank"></button>':''}
  <div class="${(b.body||b.audio)&&si!==2?'split':''}">
  ${(b.body||b.audio)&&si<2&&b.qs.length>1?`<div class="examJump"><button onclick="examAnchor('reading')">${b.audio?'Bài nghe':'Đoạn đọc'} ↑</button><button onclick="examAnchor('answers')">Câu hỏi ↓</button></div>`:''}
@@ -447,10 +447,21 @@ function paper(){
  <div class="answers">${b.hidden?`<label class="audioMode"><input id="audioOnly" type="checkbox" ${session.audioOnly?'checked':''} onchange="session.audioOnly=this.checked;saveAttempt()"> Chỉ nghe A–${letters[b.qs[0].o.length-1]} (ẩn chữ)</label>`:''}${b.qs.map((q,n)=>{
  const k=b.start+n,v=a[k]||''
  return `<section class="panel" tabindex="-1" id="q${k}"><div class="row"><b>${si<2?'Câu '+qNumber(k):si===2?'Task '+(k+1)+' · ít nhất '+q.min+' từ':'Speaking · Part '+(k+1)}</b>${si<2?`<button class="link" id="flag${k}" onclick="flag(${k})">${session.flags[si+'-'+k]?'★ Đã đánh dấu':'☆ Đánh dấu'}</button>`:''}</div>
- <p lang="en">${q.p}</p>${si===3?voiceControls():''}${si>=2?`<textarea rows="${si===2?15:5}" aria-label="Bài làm" placeholder="${si===2?'Write your answer here…':'Ghi chú riêng…'}" oninput="setAnswer(${k},this.value)" spellcheck="false">${escapeText(v)}</textarea><small id="wc${k}">${wordCount(v)} từ</small>`:q.o.length?q.o.map((opt,x)=>`<label class="choice"><input type="radio" name="r${k}" ${v===opt?'checked':''} onchange="setAnswer(${k},current().blocks[session.bi].qs[${n}].o[${x}])"> ${letters[x]}. ${b.hidden?`<span class="spokenOption">${escapeText(opt)}</span>`:opt}</label>`).join(''):`<input aria-label="Câu ${k+1}" autocomplete="off" spellcheck="false" value="${escapeText(v)}" oninput="setAnswer(${k},this.value)">`}
+ <p lang="en">${q.p}</p>${si===3?voiceControls():''}${si>=2?`<textarea rows="${si===2?15:5}" aria-label="Bài làm" placeholder="${si===2?'Write your answer here…':'Ghi chú riêng…'}" oninput="setAnswer(${k},this.value)" spellcheck="false">${escapeText(v)}</textarea><small id="wc${k}">${wordCount(v)} từ</small>`:q.o.length?q.o.map((opt,x)=>`<label class="choice"><input type="radio" autocomplete="off" name="r${k}" ${v===opt?'checked':''} onchange="setAnswer(${k},current().blocks[session.bi].qs[${n}].o[${x}])"> ${letters[x]}. ${b.hidden?`<span class="spokenOption">${escapeText(opt)}</span>`:opt}</label>`).join(''):`<input aria-label="Câu ${k+1}" autocomplete="off" spellcheck="false" value="${escapeText(v)}" oninput="setAnswer(${k},this.value)">`}
  ${si<2&&b.qs.length>1?`<div class="questionNav">${k>0?`<button onclick="goExamQuestion(${k-1})">← Câu trước</button>`:''}${k+1<s.n?`<button onclick="goExamQuestion(${k+1})">Câu tiếp →</button>`:''}</div>`:''}</section>`
  }).join('')}</div></div>
  ${si===3?'':`<div class="row groupNav">${j?link(si===2?'Task trước':b.qs.length>1?'Nhóm trước':'Câu trước','jump('+(j-1)+')'):'<span></span>'}<small>Nhóm ${j+1}/${s.blocks.length}</small>${j+1<s.blocks.length?btn(si===2?'Task tiếp':b.qs.length>1?'Nhóm tiếp':'Câu tiếp','jump('+(j+1)+')'):btn('Nộp '+s.name,'finishSection()')}</div>`}`)
+ // Browser history can restore native radio state after the question has rendered.
+ const answers=main.querySelector('.answers')
+ const syncRadios=()=>{
+  if(!answers?.isConnected)return
+  b.qs.forEach((q,n)=>{
+   const k=b.start+n
+   answers.querySelectorAll('input[name="r'+k+'"]').forEach((input,i)=>{input.checked=a[k]===q.o[i]})
+  })
+ }
+ syncRadios()
+ if(restoring)requestAnimationFrame(syncRadios)
  updateMap();refreshBlanks();upgrade.paper(b);timer=setInterval(tick,500);tick()
 }
 // Allow spelling variants only for typed answers. A radio selection is an exact option.

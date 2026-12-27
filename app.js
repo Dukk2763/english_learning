@@ -91,7 +91,7 @@ function previousPractice(){
  if(!pos)return ''
  const [p,opts,why]=lessons[id].q[queue[pos-1]]
  const choices=opts.split('/'),given=choices[question.previous]
- return `<details class="panel" id="previousPractice"><summary>Xem lại câu ${pos}</summary><p>${p.replace(/^~/,'')}</p>${given?'<p>Bạn chọn · '+given+'</p>':''}<b>Đáp án · ${choices[0]}</b><p>${why}</p></details>`
+ return `<details class="panel" id="previousPractice"><summary>Xem lại câu ${pos}</summary><p>${p.replace(/^~/,'')}</p>${given?'<p>Bạn chọn · '+given+'</p>':''}<b>Đáp án · ${choices[0]}</b>${answerContext(p,choices[0])}<p>${why}</p></details>`
 }
 function question(savedOrder){
 locked=false
@@ -100,7 +100,7 @@ if(Array.isArray(savedOrder)&&savedOrder.length===a.length&&new Set(savedOrder).
 else for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
 question.order=a.map(o=>o.i)
 quizPath()
-render('<div class="quiz">'+back('intro('+id+')','Về bài học')+heading(l.title)+`${l.type} · Câu ${pos+1}/${queue.length}${track(4*pos/queue.length)}${l.sound?'<audio controls src="'+l.sound+'"></audio>':''}${l.passage?'<blockquote>'+l.passage+'</blockquote>':''}${prompt.startsWith('~')?'<button class="link" onclick="speak()">▶ Nghe tiếng Anh</button><details><summary>Xem lời thoại</summary>'+prompt.slice(1)+'</details>':'<h3>'+prompt+'</h3>'}${a.map((o,j)=>`<button class="item" data-index="${o.i}" onclick="answer(${o.i})">${'ABCD'[j]}. &nbsp; ${o.s}</button>`).join('')}<div aria-live="polite" id="feedback"></div>${previousPractice()}</div>`)}
+render('<div class="quiz">'+back('intro('+id+')','Về bài học')+heading(l.title)+`${l.type} · Câu ${pos+1}/${queue.length}${track(4*pos/queue.length)}<small class="taskHint">${l.passage?'Đọc đoạn văn và chọn đáp án có dẫn chứng trong bài.':l.sound||prompt.startsWith('~')?'Bấm nghe rồi chọn một đáp án. Bạn có thể nghe lại.':prompt.includes('___')?'Chọn từ hoặc cụm từ phù hợp để hoàn thành câu.':'Chọn một đáp án để xem kết quả và lời giải.'}</small>${l.sound?'<audio controls src="'+l.sound+'"></audio>':''}${l.passage?'<blockquote>'+l.passage+'</blockquote>':''}${prompt.startsWith('~')?'<button class="link" onclick="speak()">▶ Nghe tiếng Anh</button><details><summary>Xem lời thoại</summary>'+prompt.slice(1)+'</details>':'<h3>'+prompt+'</h3>'}${a.map((o,j)=>`<button class="item" data-index="${o.i}" onclick="answer(${o.i})">${'ABCD'[j]}. &nbsp; ${o.s}</button>`).join('')}<div aria-live="polite" id="feedback"></div>${previousPractice()}</div>`)}
 function answer(n){
 if(locked)return
 locked=true
@@ -109,7 +109,7 @@ quizPath(n)
 logAnswer(n)
 if(n)miss.push(queue[pos]);else points++
 main.querySelectorAll('[data-index]').forEach(b=>{b.disabled=true;if(b.dataset.index==0)b.classList.add('good');else if(b.dataset.index==n)b.classList.add('bad')})
-document.querySelector('#feedback').innerHTML=`<div class="panel"><b>${n?'Đáp án đúng là '+lessons[id].q[queue[pos]][1].split('/')[0]:'Chính xác!'}</b><p>${lessons[id].q[queue[pos]][2]}</p>${btn(pos+1<queue.length?'Câu tiếp theo':'Xem kết quả','advance()')}</div>`
+document.querySelector('#feedback').innerHTML=`<div class="panel"><b>${n?'Đáp án đúng là '+lessons[id].q[queue[pos]][1].split('/')[0]:'Chính xác!'}</b>${answerContext(lessons[id].q[queue[pos]][0],lessons[id].q[queue[pos]][1].split('/')[0])}<p><b>Giải thích</b> · ${lessons[id].q[queue[pos]][2]}</p>${btn(pos+1<queue.length?'Câu tiếp theo':'Xem kết quả','advance()')}</div>`
 if(lessons[id].passage){
  const [p,choices,e]=lessons[id].q[queue[pos]]
  addProof(main.querySelector('.quiz blockquote'),el('feedback').firstElementChild,{p,a:choices.split('/')[0],e})
@@ -521,6 +521,7 @@ function usageQuestion(saved){
   }
  })
  if(!q.o.length)currentPlus.correct=v=>norm(v).replace(/[.,!?]+$/,'').replace(/ +/g,' ')===norm(q.a).replace(/[.,!?]+$/,'')
+ currentPlus.prompt=q.p
  currentPlus.errorKey='usage:'+g+':'+q.i
  currentPlus.resetDraft=()=>{
   const index=errors.indexOf(q.i)

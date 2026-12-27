@@ -109,6 +109,11 @@ const upgrade={
    times[key]=(times[key]||0)+Math.max(0,Math.min(session.end,now)-this.start)
   }
   this.round=session;this.si=session.si;this.k=k;this.start=now
+  const map=el('map')
+  if(map&&k!=null){
+   map.querySelector('.selected')?.classList.remove('selected')
+   map.children[k]?.classList.add('selected')
+  }
  },
  paper(b){
   this.focus(b.qs.some((q,i)=>b.start+i===session.lastQuestion)?session.lastQuestion:b.start)
