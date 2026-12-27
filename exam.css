@@ -865,3 +865,9 @@ html body #quickForm button.item:active{border-color:var(--accent)}
  .activityGuide summary{line-height:1.45;white-space:normal}
  .studyHelp li{overflow-wrap:anywhere}
 }
+.activityGuide .guideSample{border-inline-start:3px solid var(--accent);padding-inline-start:12px;margin-block:10px;overflow-wrap:anywhere}
+@media(max-width:768px),(max-height:480px),(pointer:coarse){
+ .picWord .remember{min-height:44px;padding-inline:12px}
+ #parallelText p button{min-height:44px;min-width:26px;padding-inline:2px;max-width:100%;overflow-wrap:anywhere;text-decoration:underline dotted;text-underline-offset:4px}
+ #parallelText p button:focus-visible{outline:2px solid currentColor}
+}

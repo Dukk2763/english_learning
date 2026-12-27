@@ -283,7 +283,7 @@ const desk={
   i=Math.max(0,Math.min(Math.floor((wordData.pairs.length-1)/10),i))
   page=7;visit('/goc-hoc/reader/'+i,'Đọc song ngữ · Bộ '+(i+1))
   const a=wordData.pairs.slice(i*10,i*10+10)
-  render(link('Không gian cá nhân','desk.home()')+'<h2>Đọc và nhại giọng · Bộ '+(i+1)+'</h2><p>Chạm vào từ để tra nghĩa. Nghe từng câu rồi đọc theo.</p><div class="filters"><button onclick="desk.measure(this)">Đo tốc độ đọc</button><button onclick="desk.readLine(0,true)">Nghe cả bộ</button><button onclick="desk.currentVoice=null;window.speechSynthesis?.cancel();document.querySelectorAll(\'.playing\').forEach(x=>x.classList.remove(\'playing\'))">Dừng</button><button onclick="el(\'parallelText\').classList.toggle(\'hideVi\')">Ẩn / hiện nghĩa</button><select aria-label="Giọng đọc" id="studyAccent"><option>en-US</option><option>en-GB</option><option>en-AU</option><option>en-CA</option></select></div><div id="parallelText">'+a.map(([en,vi,at],j)=>'<section class="panel"><button class="link" onclick="desk.readLine('+j+')">▶ Câu '+(j+1)+'</button><p lang="en">'+safe(en).replace(/[a-z]+/gi,w=>'<button onclick="lookupBox(this.textContent)">'+w+'</button>')+'</p><p lang="vi">'+safe(vi)+'</p><small>'+safe(at)+'</small></section>').join('')+'</div><div class="filters">'+(i?'<button onclick="desk.reader('+(i-1)+')">Trước</button>':'')+(i*10+10<wordData.pairs.length?'<button onclick="desk.reader('+(i+1)+')">Tiếp</button>':'')+'</div>')
+  render(link('Không gian cá nhân','desk.home()')+'<h2>Đọc và nhại giọng · Bộ '+(i+1)+'</h2><p>Chạm vào từ để tra nghĩa. Nghe từng câu rồi đọc theo.</p><div class="filters"><button onclick="desk.measure(this)">Đo tốc độ đọc</button><button onclick="desk.readLine(0,true)">Nghe cả bộ</button><button onclick="desk.currentVoice=null;window.speechSynthesis?.cancel();document.querySelectorAll(\'.playing\').forEach(x=>x.classList.remove(\'playing\'))">Dừng</button><button onclick="el(\'parallelText\').classList.toggle(\'hideVi\')">Ẩn / hiện nghĩa</button><select aria-label="Giọng đọc" id="studyAccent"><option>en-US</option><option>en-GB</option><option>en-AU</option><option>en-CA</option></select></div><div id="parallelText">'+a.map(([en,vi,at],j)=>'<section class="panel"><button class="link" onclick="desk.readLine('+j+')">▶ Câu '+(j+1)+'</button><p lang="en">'+readerWords(en)+'</p><p lang="vi">'+safe(vi)+'</p><small>'+safe(at)+'</small></section>').join('')+'</div><div class="filters">'+(i?'<button onclick="desk.reader('+(i-1)+')">Trước</button>':'')+(i*10+10<wordData.pairs.length?'<button onclick="desk.reader('+(i+1)+')">Tiếp</button>':'')+'</div>')
  },
  readLine(j,all=false){
   const root=el('parallelText'),s=root?.children[j]
@@ -1448,6 +1448,10 @@ Object.assign(desk,{
 })
 
 // Each guide follows the current activity. Never put answer content in the guide.
+function readerWords(text){
+ return String(text).split(/([a-z]+(?:[’'-][a-z]+)*)/gi).map((part,i)=>i%2?'<button type="button" onclick="lookupBox(this.textContent)">'+safe(part)+'</button>':safe(part)).join('')
+}
+
 function helpSteps(title,steps,inline=false){
  if(!steps)return ''
  const rows=steps.map(text=>'<li>'+safe(text)+'</li>').join('')
@@ -1472,11 +1476,11 @@ function pageHelp(path){
  const personal={
   syntax:['So sánh hai mẫu ở đầu bài. Chú ý vị trí của từ cần thay và dạng động từ theo sau.','Chạm Câu 1 để nghe. Tự dịch rồi mở Đối chiếu bản dịch.','Chọn Làm bài để luyện điền từ, nghe chép, viết lại và xếp từ. Với câu xếp từ, gõ lại câu theo đúng thứ tự.'],
   reading:['Chọn giọng đọc và bấm Nghe cả bài. Muốn nghe lại một phần, chạm số câu.','Dịch thử rồi chọn Ẩn / hiện dịch để đối chiếu.','Ở cuối bài, chọn Kiểm tra đọc hiểu hoặc Ghép câu. Hãy thử cả hai trước khi sang bài mới.'],
-  reader:['Đọc một câu rồi tự dịch trước khi đối chiếu nghĩa.','Chạm vào từ chưa biết để tra. Nghe từng câu, dừng lại và nhại theo nhịp nói.','Đọc lại cả đoạn mà không nhìn nghĩa tiếng Việt.'],
+  reader:['Đọc một câu rồi tự dịch trước khi đối chiếu nghĩa.','Chạm vào từ chưa biết để tra. Nghe từng câu, dừng lại và nhại theo nhịp nói.','Đọc lại cả đoạn mà không nhìn nghĩa tiếng Việt. Ví dụ, nghe I missed the bus, tự dịch “Tôi bị lỡ xe buýt” rồi bật lại nghĩa để kiểm tra.'],
   basic:['Nhìn ảnh và đoán từ. Chạm để nghe phát âm và ví dụ.','Đọc lại câu, tự dịch rồi kiểm tra nghĩa. Học xong một bộ mới chuyển sang bộ khác.'],
   conversation:['Nghe lượt đầu, tạm dừng và tự đóng vai người đáp.','Nghe lượt tiếp theo và mở Hiện lời đáp để đối chiếu.','Chọn Kiểm tra để trả lời câu hỏi về đoạn hội thoại.'],
-  frames:['Xem ký hiệu của mẫu rồi thử hoàn thành từng cụm.','Chạm một mẫu để xem nghĩa. Chọn Nhớ lại cụm từ để luyện nhóm này.','Khi đã quen, chọn Trộn 20 nhóm để kiểm tra khả năng phân biệt các mẫu.'],
-  speaking:['Chọn chủ đề và trả lời thành tiếng trước khi xem gợi ý.','Part 1 trả lời ngắn kèm lý do. Part 2 chuẩn bị ý rồi nói liền mạch. Part 3 nêu quan điểm và ví dụ.','Tự nghe lại, tìm một chỗ ngập ngừng và nói lại trọn câu.'],
+  frames:['Xem ký hiệu của mẫu rồi thử hoàn thành từng cụm.','Ví dụ, với động từ + danh từ, hãy thử make a mistake (mắc lỗi). Chạm một mẫu để xem nghĩa. Chọn Nhớ lại cụm từ để luyện nhóm này.','Khi đã quen, chọn Trộn 20 nhóm để kiểm tra khả năng phân biệt các mẫu.'],
+  speaking:['Chọn chủ đề và trả lời thành tiếng trước khi xem gợi ý.','Part 1 trả lời ngắn kèm lý do. Part 2 chuẩn bị ý rồi nói liền mạch. Part 3 nêu quan điểm và ví dụ.','Ví dụ, khi được hỏi Do you like cooking?, thử mở rộng câu trả lời thành Yes, I cook most evenings because it helps me relax. Tự nghe lại, tìm một chỗ ngập ngừng và nói lại trọn câu.'],
   essay:['Chọn đề, xác định câu hỏi và lập dàn ý gồm luận điểm, lý do và ví dụ.','Tự viết bài Task 2 khoảng 40 phút, ít nhất 250 từ.','Đọc lại từng đoạn và kiểm tra xem kết luận có nhất quán với mở bài không.']
  }
  const self={
@@ -1557,5 +1561,24 @@ function drawerHelp(title,d){
   'Ngoại tuyến':['Tải gói khi có kết nối ổn định. Đợi tải xong trước khi ngắt mạng.','Mở lại bài đã lưu để kiểm tra. Nếu xóa gói, bạn sẽ cần mạng để tải lại hình và âm thanh.']
  }
  const key=String(title).split(' · ')[0]
- return Object.hasOwn(byTitle,key)||Object.hasOwn(byTitle,title)?helpSteps('Hướng dẫn sử dụng',byTitle[title]||byTitle[key]):''
+ const examples={
+  "Lịch ôn FSRS": "Nếu chỉ nhớ nghĩa sau khi lật thẻ, hãy đánh giá là chưa nhớ để ôn lại sớm.",
+  "Tạo đề luyện tập": "Muốn ôn nhanh trước giờ học? Chọn một khóa, tập trung vào một kỹ năng rồi làm một lượt ngắn.",
+  "Cụm từ và giới từ": "She is interested ___ music. → in. Học cả cụm be interested in (quan tâm đến).",
+  "Họ từ": "decide (quyết định) → decision (quyết định, danh từ). We made a decision. → Chúng tôi đã quyết định.",
+  "Từ dễ nhầm khi viết": "I need your advice. → Tôi cần lời khuyên của bạn. Advice là danh từ, advise là động từ.",
+  "Cụm động từ": "Please turn down the music. → Vặn nhỏ nhạc giúp mình nhé. Tra cả turn down.",
+  "Thành ngữ và cụm cố định": "The test was a piece of cake. → Bài kiểm tra dễ ợt. Đừng dịch từng từ.",
+  "Nối âm và trọng âm": "Đọc pick it up liền mạch, nối âm /k/ sang it và /t/ sang up.",
+  "Quan hệ giữa các từ": "Với từ fast (nhanh), quick gần nghĩa, slow trái nghĩa.",
+  "Ghép từ với nghĩa": "Gặp từ receipt, hãy tìm nghĩa biên lai. Invoice là hóa đơn yêu cầu thanh toán.",
+  "400 mẫu kết hợp": "make a mistake → mắc lỗi. Đặt câu mới như I made a mistake in my report.",
+  "Vận dụng cấu trúc": "Dùng too + tính từ + to V để viết The bag is too heavy to carry. → Túi nặng quá, không xách nổi.",
+  "Đọc song ngữ A1–C2": "Với I missed the bus, thử dịch trước rồi đối chiếu với “Tôi bị lỡ xe buýt”.",
+  "Luyện điền từ dạng Part 5": "The parcel arrived ___. → safely. Cần trạng từ bổ nghĩa cho arrived (đã đến nơi an toàn)."
+}
+ const id=Object.hasOwn(byTitle,title)?title:key
+ if(!Object.hasOwn(byTitle,id))return ''
+ const steps=byTitle[id]
+ return helpSteps('Hướng dẫn sử dụng',Object.hasOwn(examples,id)?[...steps,'Ví dụ — '+examples[id]]:steps)
 }

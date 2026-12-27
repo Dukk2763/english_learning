@@ -795,6 +795,20 @@ function activityGuide(k,m){
   awl:['Học từ học thuật','Đọc nghĩa và câu ví dụ. Chú ý từ đứng trước và sau từ mới, sau đó tự đặt một câu dùng cùng cấu trúc.'],
   settings:['Tùy chỉnh cách học','Điều chỉnh tốc độ, số lần lặp và giọng đọc. Thử nghe một câu trước khi quay lại bài.']
  }
+ const examples={
+  "ipa": "ship /ʃɪp/ là tàu, sheep /ʃiːp/ là cừu. Nghe kỹ nguyên âm ở giữa.",
+  "grammar": "She go to school every day. → She goes to school every day. Nhập lại cả câu vì chủ ngữ she cần goes ở hiện tại đơn.",
+  "read": "Nếu bài ghi The shop closes at six, câu hỏi What time does the shop close? có dẫn chứng là at six.",
+  "patterns": "used to + động từ nguyên mẫu → I used to walk to school. (Trước đây tôi thường đi bộ đến trường.)",
+  "shadow": "Nghe Can I have a glass of water? rồi nhại theo từng cụm Can I have / a glass of water trước khi nói liền câu.",
+  "awl": "analyse data → phân tích dữ liệu. Thử đổi sang danh từ trong data analysis.",
+  "writing": "Khi nói về đi xe buýt, nêu ý rồi giải thích như I take the bus because parking is expensive.",
+  "dialog": "Nghe Would you like some tea? rồi thử đáp Yes, please. hoặc No, thanks.",
+  "insights": "Nếu sai nhiều câu nghe giờ giấc, hãy luyện phân biệt thirteen và thirty trước khi làm lại.",
+  "plan": "Nếu có 20 phút, dành 5 phút ôn từ, 10 phút luyện nghe và 5 phút sửa lỗi.",
+  "parts": "Nghe Where is the meeting? thì tìm địa điểm như In Room 3. At three là thời gian."
+}
+ examples.sentences=['I am hungry. → Tôi đói.','Tôi đói. → I am hungry.','Nếu nghe I am hungry, gõ I am hungry thay vì dịch sang tiếng Việt.','hungry / I / am → chạm I, am, hungry.'][m%4]
  const info=guides[k]
  const tips={
   dialog:'Khi chép lời thoại, nghe từng lượt ngắn, gõ cả câu và kiểm tra trước khi nghe lượt kế tiếp.',
@@ -809,8 +823,10 @@ function activityGuide(k,m){
   shadow:'Nếu trình duyệt không cho dùng mic, hãy nghe một câu, tạm dừng rồi tự nhắc lại. Chú ý trọng âm và chỗ nối âm.',
   writing:'Với bài viết, dành ít phút lập dàn ý và soát lỗi cuối bài. Với bài nói, trả lời thành tiếng trước khi đọc gợi ý.'
  }
- if(info&&tips[k])return helpSteps('Hướng dẫn · '+info[0],[info[1],tips[k]])
- return info?'<details class="activityGuide"><summary>Hướng dẫn · '+safe(info[0])+'</summary><p>'+safe(info[1])+'</p></details>':''
+ if(!info)return ''
+ const sample=Object.hasOwn(examples,k)?'<p class="guideSample"><strong>Ví dụ</strong> · '+safe(examples[k])+'</p>':''
+ if(tips[k])return helpSteps('Hướng dẫn · '+info[0],[info[1],tips[k]]).replace('</details>',()=>sample+'</details>')
+ return '<details class="activityGuide"><summary>Hướng dẫn · '+safe(info[0])+'</summary><p>'+safe(info[1])+'</p>'+sample+'</details>'
 }
 function lab(k='',n=k==='scores'?preferredBand():0,m=0){
  const changingPattern=k==='patterns'&&!!main.querySelector('.patternNav')
