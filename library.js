@@ -431,7 +431,7 @@ for(const t of topics){
  modes.forEach((type,m)=>{
  const q=t.words.map(([en,vi,s],j)=>{
  const opts=[0,1+m,4,7-m].map(k=>t.words[(j+k)%8][m===1?0:1])
- return [[en+' nghĩa là gì?',s.replace('_','___')+' ('+vi+')','~'+en][m],opts.join('/'),en+' — '+vi+'. '+s.replace('_',en)]
+ return [[en+' nghĩa là gì?',s.replace('_','___')+' ('+vi+')','~'+en][m],opts.join('/'),en+' — '+vi+'. '+s.replace('_',en)+(en==='cold'?' · Nước đá tạo cảm giác lạnh. Sau feels dùng tính từ cold để tả cảm giác khi chạm vào.':en==='wash'?' · I wash my hands nghĩa là tôi rửa tay. My hands là vật được rửa nên cần động từ wash sau I.':'')]
  })
  groups[t.course].push(lessons.length)
  lessons.push({...t,type,q,mode:m})
@@ -439,49 +439,49 @@ for(const t of topics){
 }
 const texts=`0|1|Lịch bơi cuối tuần|Tìm giờ mở cửa riêng cho từng nhóm. Until chỉ thời điểm kết thúc.|West Pool opens at 8 on Saturday. From 8 to 10, only children can swim. Adults can swim from 10 until 5. Bring a towel. Lockers are free, but a swimming cap costs £3.
 Who can swim at nine?|Children only/Adults only/Everyone|Khung 8–10 giờ chỉ dành cho trẻ em.
-When must adults finish swimming?|5 pm/10 am/8 am|Until 5 nghĩa là đến 5 giờ.
-What should swimmers bring?|A towel/A locker/A chair|Bring a towel là mang khăn.
-What costs £3?|A cap/A locker/A towel|Mũ bơi có giá 3 bảng.
+When must adults finish swimming?|5 pm/10 am/8 am|From 10 until 5 cho biết giờ bơi của người lớn. Finish hỏi mốc kết thúc là 5 giờ chiều. 10 giờ là lúc bắt đầu, còn 8 giờ là lúc hồ mở cửa.
+What should swimmers bring?|A towel/A locker/A chair|Bring a towel là lời dặn mang theo khăn. Lockers là tủ có sẵn ở hồ, không phải đồ người đi bơi phải đem theo.
+What costs £3?|A cap/A locker/A towel|Sau but, a swimming cap costs £3 xác định món phải trả tiền là mũ bơi. Tủ đồ miễn phí và khăn do khách tự mang.
 #0|1|Tìm thú cưng|Tách đặc điểm nhận dạng khỏi thông tin liên lạc.|Lost cat! Pepper is small and black with white feet. She was last seen outside the bakery on Tuesday evening. She is afraid of dogs. If you see her, please text Ben. Do not call after 9 pm.
-What colour are Pepper’s feet?|White/Black/Brown|White feet là chân trắng.
+What colour are Pepper’s feet?|White/Black/Brown|Pepper có bộ lông đen nhưng with white feet chỉ riêng bốn chân màu trắng. Câu hỏi hỏi feet nên không chọn Black.
 Where was Pepper last seen?|Near a bakery/In a park/At home|Outside the bakery là bên ngoài tiệm bánh.
-What scares Pepper?|Dogs/Cars/People|Be afraid of nghĩa là sợ.
-How should people contact Ben?|By text/By post/By email|Text là gửi tin nhắn.
+What scares Pepper?|Dogs/Cars/People|What scares Pepper? hỏi điều khiến Pepper sợ. She is afraid of dogs diễn đạt cùng ý bằng cấu trúc be afraid of, nên chọn Dogs.
+How should people contact Ben?|By text/By post/By email|Please text Ben yêu cầu nhắn tin điện thoại. Không có yêu cầu gửi thư hay email. Do not call after 9 pm chỉ giới hạn giờ gọi.
 #0|1|Chuyến dã ngoại|Chú ý điều kiện bắt đầu bằng if và kế hoạch thay thế.|Class 2 will visit Hill Farm on Thursday. The bus leaves school at 8:30, so arrive fifteen minutes early. Lunch is included. Bring water and boots. If it rains, we will visit the science centre instead.
 When should pupils arrive?|8:15/8:30/8:45|Đến sớm 15 phút so với 8 giờ 30.
-Where does the bus leave from?|School/The farm/The science centre|Leaves school là rời trường.
-What is provided?|Lunch/Boots/Water|Included nghĩa là đã bao gồm.
+Where does the bus leave from?|School/The farm/The science centre|The bus leaves school cho biết điểm khởi hành là trường. Hill Farm là nơi đến, còn trung tâm khoa học chỉ là phương án khi mưa.
+What is provided?|Lunch/Boots/Water|Lunch is included cho biết bữa trưa đã được chuẩn bị. Water và boots đứng sau Bring nên học sinh phải tự mang.
 Where will pupils go in wet weather?|The science centre/Hill Farm/The library|If it rains đưa ra phương án khi trời mưa.
 #1|2|Thay đổi đơn hàng|So sánh số lượng đặt với số lượng có thể giao ngay.|Dear Ms Park, we can ship 36 of the 50 chairs you ordered today. The remaining chairs will leave our warehouse next Tuesday at no extra charge. If you prefer a single delivery, email us by noon today. Regards, Oak Furniture
-How many chairs are unavailable today?|14/36/50/86|50 trừ 36 còn 14 ghế.
+How many chairs are unavailable today?|14/36/50/86|Đơn hàng có 50 ghế, hôm nay chỉ giao được 36. Unavailable hỏi phần chưa giao được nên lấy 50 trừ 36 bằng 14.
 When will the rest be dispatched?|Next Tuesday/Today at noon/This Friday/Next month|Leave our warehouse là xuất kho.
 What extra cost applies to the second shipment?|None/Half the total/A handling fee/A fixed tax|At no extra charge là không tính thêm phí.
 Why might Ms Park write back?|To combine shipments/To request assembly/To change colour/To pay a fine|Single delivery nghĩa là nhận cả đơn một lần.
 #1|2|Thông báo hội thảo|Phân biệt điều kiện đăng ký, địa điểm và đối tượng được miễn phí.|The design workshop has moved from Hall A to Studio C. Employees attend free with a staff badge. Guests pay $25 online. Registration closes on June 4, two days before the event. Laptops will be provided.
-Where will the workshop be held?|Studio C/Hall A/Online/Hall C|Moved to chỉ địa điểm mới.
-What should employees show?|An ID badge/A receipt/A laptop/A passport|Staff badge là thẻ nhân viên.
+Where will the workshop be held?|Studio C/Hall A/Online/Hall C|Moved to Studio C cho biết nơi tổ chức sau thay đổi. Phải giữ cả loại phòng Studio và chữ C, không ghép thành Hall C.
+What should employees show?|An ID badge/A receipt/A laptop/A passport|Staff badge là thẻ chứng minh tư cách nhân viên, tương đương an ID badge. Show yêu cầu xuất trình thẻ chứ không phải nộp lại.
 When is the workshop?|June 6/June 2/June 4/June 8|Ngày 4 là hai ngày trước sự kiện.
-Who must pay?|Guests/Employees/All attendees/Only designers|Guests là khách tham dự.
+Who must pay?|Guests/Employees/All attendees/Only designers|Câu hỏi hỏi nhóm phải trả tiền. Guests chỉ khách mời bên ngoài, không phải employees hay toàn bộ người dự.
 #1|2|Chính sách hoàn hàng|Đọc kỹ ngoại lệ và điểm bắt đầu tính thời hạn.|Returns are accepted within 21 days of delivery. Keep the original packaging and include your order number. Custom items cannot be returned unless damaged. For faulty goods, contact support to obtain a prepaid shipping label.
 When does the return period start?|On delivery/On payment/On dispatch/On registration|Of delivery tính từ khi nhận hàng.
-Which detail must be included?|Order number/Bank balance/Staff name/Store code|Include nghĩa là đính kèm.
+Which detail must be included?|Order number/Bank balance/Staff name/Store code|Include the order number yêu cầu ghi mã đơn hàng để tra cứu. Đây là mã giao dịch cụ thể, khác mã cửa hàng hoặc tên nhân viên.
 When can a custom item be returned?|When damaged/Whenever unwanted/Only on weekends/After 30 days|Unless damaged là ngoại lệ khi bị hư hỏng.
 What can support supply?|A prepaid label/A new box/A membership card/A receipt book|Prepaid nghĩa là cước đã trả trước.
 #2|4|Không gian xanh và trí nhớ|Phân biệt mối liên hệ quan sát được và kết luận nhân quả.|Researchers compared adults who regularly visited parks with those who rarely did. Frequent visitors scored higher on a memory task. Participants chose their own routines, so the team could not establish whether park visits caused the difference.
-Only children took part.|False/True/Not Given|Đối tượng là người lớn.
+Only children took part.|False/True/Not Given|Only children nghĩa là toàn bộ người tham gia đều là trẻ em. Việc bài nêu người lớn tham gia trực tiếp bác bỏ từ only, nên chọn False.
 Regular visitors performed better.|True/False/Not Given|Scored higher tương đương performed better.
-The study lasted a year.|Not Given/False/True|Không đề cập thời lượng.
+The study lasted a year.|Not Given/False/True|A year là một khẳng định về thời lượng. Bài không nêu thời gian nghiên cứu nên không thể xác nhận hoặc bác bỏ một năm. Chọn Not Given.
 Researchers assigned people to routines.|False/True/Not Given|Người tham gia tự chọn thói quen.
 #2|4|Thí điểm giao thông|Đừng suy rộng kết quả của một tuyến xe sang cả thành phố.|During a six-month trial, fares on Route 8 were removed on weekdays. Weekend prices remained unchanged. Passenger numbers on the route rose by a fifth. The council did not collect data on car use.
-The trial ran for half a year.|True/False/Not Given|Sáu tháng là nửa năm.
-Saturday travel became free.|False/True/Not Given|Giá cuối tuần không đổi.
-Ridership increased by 20%.|True/False/Not Given|A fifth là một phần năm.
+The trial ran for half a year.|True/False/Not Given|Half a year bằng 12 chia 2, tức 6 tháng. Cụm này diễn đạt lại six months nên thông tin là True.
+Saturday travel became free.|False/True/Not Given|Saturday thuộc cuối tuần. Giá cuối tuần giữ nguyên nên không có việc chuyển sang miễn phí vào thứ Bảy. Đây là False.
+Ridership increased by 20%.|True/False/Not Given|An increase of a fifth là tăng thêm một phần năm mức cũ. Lấy 1 chia 5 được 0,2 tức 20%, nên hai cách diễn đạt tương đương.
 Fewer people drove cars during the trial.|Not Given/False/True|Không có số liệu về ô tô để kết luận.
 #2|3|Công nghệ trong lớp học|So sánh kết quả ở từng thời điểm thay vì gộp hai lần đo.|Two classes studied the same material. One used tablets and the other used printed notes. Both achieved similar results immediately afterwards. A month later, the print group recalled more details. The authors cautioned that the small sample limited generalisation.
 What varied between groups?|Learning medium/Subject matter/Test language/School year|Khác biệt là thiết bị so với tài liệu in.
-How did initial scores compare?|They were alike/Print scored much higher/Tablets scored much higher/No test was given|Similar nghĩa là gần giống.
+How did initial scores compare?|They were alike/Print scored much higher/Tablets scored much higher/No test was given|Initial hỏi kết quả lần đầu. Similar và alike đều chỉ gần tương đương, không nên dùng chênh lệch ở lần đo sau để trả lời.
 Which group remembered more later?|Print users/Tablet users/Both equally/Neither group|A month later là thời điểm đánh giá sau.
-What limits the findings?|Few participants/Missing notes/Expensive devices/Untrained teachers|Small sample là cỡ mẫu nhỏ.`
+What limits the findings?|Few participants/Missing notes/Expensive devices/Untrained teachers|Small sample nghĩa là số người tham gia ít. Kết quả từ một nhóm nhỏ khó đại diện cho cả dân số nên đây là hạn chế của nghiên cứu.`
 for(let block of texts.split('#')){
  const [h,...rows]=block.trim().split('\n'),[c,src,title,tip,passage]=h.split('|')
  groups[c].splice(4,0,lessons.length)

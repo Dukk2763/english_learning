@@ -4,13 +4,14 @@ const desk={
  save(){saveLearning()},
  dialog:null, hits:[], timer:null,
  modal(title,html){
+  if(this.dialog?.querySelector('#quickForm'))stopPlayback()
   const d=this.dialog??=document.body.appendChild(document.createElement('dialog'))
   d.className='studyDrawer'
   d.innerHTML='<div class="drawerTitle"><h3>'+safe(title)+'</h3><button aria-label="Đóng" onclick="desk.dialog.close()">×</button></div>'+html
   d.querySelector('.drawerTitle').insertAdjacentHTML('afterend',drawerHelp(title,d))
   d.onclick=e=>{if(e.target===d){const b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()}}
   if(!d.open)d.showModal()
-  d.onclose=()=>{if(!d.open){upgrade.cleanup?.();clearInterval(this.timer);studyHub.refreshDrafts()}}
+  d.onclose=()=>{if(!d.open){if(d.querySelector("#quickForm"))stopPlayback();upgrade.cleanup?.();clearInterval(this.timer);studyHub.refreshDrafts()}}
   d.scrollTop=0
  },
  init(){
@@ -328,7 +329,8 @@ const desk={
   const wrong=this.data.retry||{}
   this.quiz(this.shuffle([...new Map(pool.map(q=>[q.p,q])).values()]).sort((a,b)=>(wrong[b.p]||0)-(wrong[a.p]||0)).slice(0,n*2),n*60,'TOEIC · Part 5')
  },
- quiz(qs,seconds,title,menu='',resume=null){
+ quiz(qs,seconds,title,menu='',resume=null,path=resume?.path){
+  if(path)menu=pathMenu(path)
   clearInterval(this.timer)
   if(!qs.length)return this.modal(title,'Chưa có câu phù hợp.')
   qs=qs.map(q=>({...q}))
@@ -337,7 +339,7 @@ const desk={
   const checkpoint=()=>{
    const drafts=this.data.quizzes??={}
    const compact=({w,...q})=>({...q,card:w?.key??q.card})
-   drafts[key]={key,title,seconds,start,qs:qs.map(compact),log:log.map(({q,...x})=>x)}
+   drafts[key]={key,title,seconds,start,path,qs:qs.map(compact),log:log.map(({q,...x})=>x)}
 
    this.save()
   }
@@ -375,10 +377,24 @@ const desk={
     }
     el('quickForm').before(tip)
    }
+   if(q.track&&q.photoPath){
+    const photo=document.createElement('img')
+    photo.alt='Ảnh dùng cho câu hỏi TOEIC'
+    photo.className='photo'
+    photo.src=q.photoPath
+    const player=document.createElement('audio')
+    player.controls=true;player.src=q.track
+    el('quickForm').before(photo,player)
+   }
    if(q.listen){
     const b=document.createElement('button')
     b.className='link';b.textContent='▶ Nghe';b.onclick=()=>speak(q.listen)
     el('quickForm').before(b)
+    if(path){
+     const slow=document.createElement('button')
+     slow.className='link';slow.textContent='Nghe chậm';slow.onclick=()=>loopSpeak(q.listen,.75)
+     b.after(slow)
+    }
     if(q.reflex)b.click()
    }
    const form=el('quickForm')
@@ -407,6 +423,11 @@ const desk={
     checkpoint()
     form.hidden=true
     el('quickResult').innerHTML='<b style="color:'+(ok?'var(--accent)':'#d44949')+'">'+(ok?'Đúng':'Sai · '+safe(choice))+' → '+safe(q.a)+'</b>'+answerDetail(q.p,q.a,choice,q.listen,q.e,!ok&&!q.o.length)+meaningContrast(q,choice)+(q.w?answerContext(q.w.example,q.w.en,q.w.translation||pictureTranslations[q.w.photo]):answerContext(q.p,q.a))+'<p>'+safe(answerReason(q.p,q.a,q.e))+'</p><button class="link">Tiếp tục →</button>'
+    if((q.script||q.listen)&&!String(q.e).includes(q.listen||q.script)){
+     const transcript=document.createElement('details')
+     transcript.innerHTML='<summary>Lời thoại</summary><p lang="en">'+safe(q.script||q.listen)+'</p>'
+     el('quickResult').insertBefore(transcript,el('quickResult').querySelector('button'))
+    }
     if(q.guide)el('quickResult').insertAdjacentHTML('beforeend',studyHub.reasons(q))
     el('quickResult').querySelector('button').onclick=next
    }
@@ -440,9 +461,10 @@ Object.assign(desk,{
   const [x,y,z]=row.children
   let start=0,end=0
   x.onclick=()=>{z.click();start=a.currentTime;x.textContent='A · '+start.toFixed(1)+'s'}
-  y.onclick=()=>{if(a.currentTime<=start+.25){y.textContent='B phải sau A';return}end=a.currentTime;y.textContent='B · '+end.toFixed(1)+'s';a.currentTime=start;a.play()}
+  y.onclick=()=>{if(a.currentTime<=start+.25){y.textContent='B phải sau A';return}end=a.currentTime;y.textContent='B · '+end.toFixed(1)+'s';a.currentTime=start;a.play().catch(()=>{y.textContent='Bấm phát để tiếp tục'})}
   z.onclick=()=>{start=end=0;x.textContent='Đặt A';y.textContent='Lặp đến B'}
-  a.addEventListener('timeupdate',()=>{if(end&&a.currentTime>=end)a.currentTime=start})
+  a.addEventListener('timeupdate',()=>{if(end&&a.currentTime>=end&&!a.ended)a.currentTime=start})
+  a.addEventListener('ended',()=>{if(end&&a.isConnected){a.currentTime=start;a.play().catch(()=>{y.textContent='Bấm phát để tiếp tục'})}})
  },
  foundation(i=-1){
   if(i<0)return this.modal('Nền tảng · 78 bộ luyện thêm','<p>Học qua ảnh, nghe ví dụ và tự dịch theo chủ đề.</p>'+picTopics.slice(0,78).map((t,k)=>'<button class="item" onclick="desk.foundation('+k+')">'+(43+k)+'. '+safe(t.title)+'</button>').join(''))
@@ -1535,7 +1557,7 @@ function drawerHelp(title,d){
   'Sổ tay':['Bấm Thêm từ rồi nhập từ tiếng Anh và nghĩa. Nên ghi kèm một câu giúp nhớ cách dùng.','Thử nhớ nghĩa trước khi xem lại. Dùng In / PDF nếu muốn ôn trên giấy.'],
   'Tiến bộ của bạn':['Xem kết quả theo từng kỹ năng. So sánh cả số câu đã làm và tỷ lệ đúng.','Bấm Xem kỹ năng yếu để chọn bài phù hợp. Làm lại sau vài ngày để so sánh.'],
   'Tuỳ chỉnh học tập':['Chọn độ giãn dòng và nền đọc dễ nhìn. Nếu muốn, đặt giờ nhắc khi đang mở web.','Bấm Lưu để áp dụng. Toàn màn hình phụ thuộc trình duyệt trên điện thoại.'],
-  'Lộ trình kỹ năng':['Chọn khóa rồi chạm vào tên một kỹ năng để mở ghi chú.','Đọc ví dụ và bấm Luyện ngay. Chọn Ôn cả chặng để thử nhiều kỹ năng cùng lúc.'],
+  'Lộ trình kỹ năng':['Chọn khóa rồi chạm vào tên một kỹ năng để mở ghi chú.','Đọc ví dụ và bấm Luyện ngay. Mỗi kỹ năng có 12 câu. Dùng Kỹ năng tiếp hoặc danh sách để đổi bài, quay lại để làm tiếp. Ôn cả chặng chọn 3 câu mỗi kỹ năng.'],
   'Đọc tài liệu':['Chọn tệp có chữ hoặc dán văn bản tiếng Anh vào ô. PDF chỉ có ảnh quét sẽ không trích được chữ.','Bấm Bắt đầu đọc, sau đó chạm từ chưa biết để tra. Thử tóm tắt mỗi đoạn bằng một câu.'],
   'Nhật ký học':['Chọn 7, 30 hoặc 365 ngày. Xem những ngày đã học và khoảng ngày bị ngắt quãng.','Chọn một khung giờ cố định để học đều hơn rồi đặt nhắc trong Tuỳ chỉnh.'],
   'Nội dung đã lưu':['Lọc theo loại rồi nhập một phần từ hoặc nội dung ghi chú.','Chọn mục muốn xem lại. Nếu chưa có dữ liệu, hãy lưu từ hoặc ghim bài trước.'],
