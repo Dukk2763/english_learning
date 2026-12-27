@@ -46,3 +46,13 @@ with sync_playwright() as pw:
     assert p.locator('#review .choiceReview').count()>=30
     assert not errors,errors
     print('Placement, Part 5, shuffled choices and exam feedback OK')
+    assert p.locator('#review .choiceReview').count()>=34
+    ev("""localStorage.setItem('lingo:/thi-thpt/2025/goc',JSON.stringify({done:true,end:Date.now(),answers:{0:'A'}}));schoolPaper(2025,false,true)""")
+    assert p.locator('.sheetNote .choiceReview').count()==5
+    assert p.locator('#item0 .choiceReview small').count()==1
+    assert p.locator('#item4 .answerContext [lang=en]').inner_text().startswith('There is evidence')
+    assert ev("""scoreBands[0].sections.slice(0,3).flatMap(s=>s.questions).every(q=>choiceReview(q.p,q.a,q.o)&&answerContext(q.p,q.a))""")
+    ev("openExam(2,true);beginSection();finishSection(true);beginSection();finishSection(true);beginSection();finishSection(true);beginSection();finishSection(true);review(1)")
+    assert p.locator('#review .choiceReview').count()>=19
+    assert not errors,errors
+    print('THPT, score drills and IELTS feedback OK')
