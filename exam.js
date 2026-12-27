@@ -562,7 +562,8 @@ function review(si,wrongOnly=false){
  const qs=b.qs.map((q,n)=>{
  let k=b.start+n,v=a[k]||'',ok=correct(q,v)
  if(wrongOnly&&ok)return ''
- return `<div tabindex="-1" data-question="${k+1}" data-proof-block="${j}" data-proof-q="${n}" class="review ${si>=2?'':ok?'good':'bad'}"><b>${si<2?(ok?'✓ Đúng · ':'✗ Sai · '):''}${si<2?'Câu '+(k+1+(isToe(examId)&&si===1?100:0)):si===2?'Task '+(k+1):'Part '+(k+1)} · ${q.p}</b><p>${si<2?'Bạn chọn':si===2?'Bài viết ('+wordCount(v)+' từ)':'Ghi chú'} — ${si<2&&v&&q.o.includes(v)?letters[q.o.indexOf(v)]+'. ':''}${escapeText(v)||'Để trống'}</p>${si<2?'<b class="answerRight">Đáp án · '+(q.o.length?letters[q.o.indexOf(q.a)]+'. ':'')+q.a+'</b>':''}${si<2?answerContext(q.p,q.a):""}<p>${si<2?answerReason(q.p,q.a,q.e):q.e}</p>${si<2?answerDetail(q.p,q.a,v,b.audio,q.e,!ok&&!q.o.length)+choiceReview(q.p,q.a,q.o,v):''}${b.audio?'<button class="link audioReturn" onclick="reviewListenLink(this,true)">↑ Về bài nghe và lời thoại</button>':''}</div>`
+ const reviewPrompt=b.body?.startsWith('Notice — Staff entrance\n')?'Staff entrance '+q.p:q.p
+ return `<div tabindex="-1" data-question="${k+1}" data-proof-block="${j}" data-proof-q="${n}" class="review ${si>=2?'':ok?'good':'bad'}"><b>${si<2?(ok?'✓ Đúng · ':'✗ Sai · '):''}${si<2?'Câu '+(k+1+(isToe(examId)&&si===1?100:0)):si===2?'Task '+(k+1):'Part '+(k+1)} · ${q.p}</b><p>${si<2?'Bạn chọn':si===2?'Bài viết ('+wordCount(v)+' từ)':'Ghi chú'} — ${si<2&&v&&q.o.includes(v)?letters[q.o.indexOf(v)]+'. ':''}${escapeText(v)||'Để trống'}</p>${si<2?'<b class="answerRight">Đáp án · '+(q.o.length?letters[q.o.indexOf(q.a)]+'. ':'')+q.a+'</b>':''}${si<2?answerContext(reviewPrompt,q.a):""}<p>${si<2?answerReason(q.p,q.a,q.e):q.e}</p>${si<2?answerDetail(q.p,q.a,v,b.audio,q.e,!ok&&!q.o.length)+choiceReview(reviewPrompt,q.a,q.o,v):''}${b.audio?'<button class="link audioReturn" onclick="reviewListenLink(this,true)">↑ Về bài nghe và lời thoại</button>':''}</div>`
  }).join('')
  return qs?`<details class="panel"><summary>${si===2?'Task':'Part'} ${b.part} ${si<2?' · Câu '+(b.start+1+(isToe(examId)&&si===1?100:0))+'–'+(b.start+b.qs.length+(isToe(examId)&&si===1?100:0))+' · Đúng '+b.qs.filter((q,n)=>correct(q,a[b.start+n])).length+'/'+b.qs.length:''}</summary>${b.origin?'<p>Nguồn · '+escapeText(b.origin)+'</p>':''}${si<2?resultMarks(b.qs,b.qs.filter((q,n)=>!correct(q,a[b.start+n])),b.start+(isToe(examId)&&si===1?100:0)):''}${stimulus(b,si)}${b.audio?'<audio controls aria-label="Nghe lại nhóm câu" preload="none" src="audio/'+(b.scene?'photo-':'')+(b.recording||examId+'-'+j)+'.mp3"></audio><button class="link audioReturn" onclick="reviewListenLink(this,false)">Xem giải thích ↓</button><article lang="en">'+b.audio.replaceAll('|','\n')+'</article>':''}${qs}</details>`:''
  }).join('')
@@ -667,6 +668,9 @@ function schoolPaper(id,vocab=false,original=false){
   if(original?detail&&!detail.includes('blank')&&!text:q.startsWith('^')||q.startsWith('>')||q.startsWith('!'))passage=-1
   if(done&&passage>=0&&!vocab)proofs.push([passage,i,{p:q,a:choices[letters.indexOf(correct)],e:note,gap:i+1,anchor:original?schoolAnchors[(id-2000)*100+i+1]:null}])
   const evidence=done&&original?paperEvidence(q,choices[letters.indexOf(correct)],passage<0?'':originalPapers[id].items[passage][3],i+1):''
+  const reviewKey='THPT-'+id+'-'+i
+  const solution=choices[letters.indexOf(correct)]
+  const reviewNotes=done&&original&&reviewedChoices.has(reviewKey)?answerContext(reviewKey,solution)+choiceReview(reviewKey,solution,choices,choices[letters.indexOf(a)]):''
   const prompt=original?(detail?'<span class="examCue">'+escapeText(detail)+'</span> ':'')+examText(q):w?escapeText(q):schoolPrompt(q,i)
   return `${text?`<article lang="en" class="sheetText" id="text${i}">${schoolReading(text,(original?originalPapers:thptPractice)[id].items,i)}</article>`:''}
   <div id="item${i}" tabindex="-1" class="sheetRow long" role="group" aria-label="Câu ${i+1}">
@@ -678,7 +682,7 @@ function schoolPaper(id,vocab=false,original=false){
    return `<button lang="en" data-row="${i}" aria-pressed="${l===a}" value="${l}" ${done?'disabled':''} class="${style}">${l}. ${examText(o)}</button>`
   }).join('')}
   <div class="questionNav">${i?`<button data-step="${i-1}">← Câu trước</button>`:''}${i+1<n?`<button data-step="${i+1}">Câu tiếp →</button>`:active?'<button id="submitBottom">Nộp bài</button>':''}</div>
-  ${done?`<div class="sheetNote"><b>${a===correct?'✓ Đúng':a?'✗ Sai · Bạn chọn '+a:'Bỏ trống'} · Đáp án ${correct}</b><br>${escapeText(note)}${evidence}</div>`:''}</div>`
+  ${done?`<div class="sheetNote"><b>${a===correct?'✓ Đúng':a?'✗ Sai · Bạn chọn '+a:'Bỏ trống'} · Đáp án ${correct}</b><br>${escapeText(note)}${reviewNotes}${evidence}</div>`:''}</div>`
  }).join('')
  render(link('← Phòng thi thử','examHome()')+heading(title)+
  `<p>${n} câu · ${minutes} phút · Chấm tự động. Đồng hồ vẫn chạy khi rời trang.</p>
