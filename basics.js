@@ -297,7 +297,12 @@ function zeroLesson(i){
  ${zeroPattern(i)}<h3>3. Tự kiểm tra</h3><p>4 câu nghe hiểu · 4 câu điền từ · 4 câu ghép từ</p>${btn('Bắt đầu luyện','zeroStart('+i+')')}`)
 }
 let zeroRun
-function zeroStart(i,ids=null){
+function zeroStart(i,ids=null,fresh=false){
+ const saved=!ids&&!fresh&&exerciseDraft('zero:'+i)
+ if(saved?.i===i&&Number.isInteger(saved.order?.[saved.pos])){
+  zeroRun={i,order:saved.order,size:saved.order.length,pos:saved.pos,miss:saved.miss,retry:false}
+  return zeroQuestion(saved)
+ }
  const size=i<36?12:4
  const order=ids|| (i<36?[0,4,8].flatMap(offset=>mix([0,1,2,3]).map(j=>j+offset)): [0,1,2,3])
  zeroRun={i,order,size,pos:0,miss:[],retry:!!ids}
@@ -314,7 +319,11 @@ function zeroMistakes(){
 }
 const zeroErrors=i=>Object.keys(zeroProgress.errors).filter(k=>k.startsWith(i+'-')).map(k=>+k.split('-')[1])
 function zeroRetry(i){zeroStart(i,zeroErrors(i))}
-function zeroQuestion(){
+function saveZeroRun(){
+ const {i,tab,retry,order,pos,miss,options,picked,locked,choice}=zeroRun
+ if(tab==null&&!retry)exerciseDraft('zero:'+i,{i,order,pos,miss,options,picked,locked,choice})
+}
+function zeroQuestion(saved){
  const r=zeroRun,{i,tab,pos,order}=r,q=order[pos],j=q%4,u=zeroUnits[i]
  let title,lead='',task,answer,options=[],why,sound,mode='choice'
  if(tab!=null){
@@ -352,17 +361,26 @@ function zeroQuestion(){
   }
  }
  Object.assign(r,{q,answer,why,sound,options:mix(options),picked:[],mode,locked:false})
+ r.choice=null
+ if(saved&&JSON.stringify([...options].sort())===JSON.stringify([...saved.options].sort())){
+  r.options=saved.options
+  r.picked=saved.picked.filter(k=>Number.isInteger(k)&&k>=0&&k<options.length)
+ }
  if(mode==='sort'&&r.options.join(' ')===answer)r.options.push(r.options.shift())
  const listen=sound==null?'':`<div class="filters"><button onclick="zeroPlay(${sound})">▶ Nghe</button><button onclick="zeroPlay(${sound},.72)">▶ Nghe chậm</button></div>`
  r.listen=listen
  zeroPage(tab!=null?'/luyen-am-'+tab:'/bai-'+(i+1)+'/luyen',title,`<small>Câu ${pos+1}/${order.length} · ${mode==='sort'?'Chọn từng từ, bấm lại để gỡ':'Chọn một đáp án'}</small>${track(4*pos/order.length)}${lead}<h3>${task}</h3>${tab!=null||q<4?listen:''}
  <div id="zeroChoices">${mode==='sort'?'<div id="zeroLine" class="filters"></div><div id="zeroBits" class="filters"></div>'+btn('Kiểm tra','zeroCheck()'):r.options.map((o,k)=>`<button class="item" onclick="zeroCheck(${k})">${letters[k]}. ${o}</button>`).join('')}</div><div aria-live="polite" id="zeroResult"></div>`)
  if(mode==='sort')zeroOrder()
+ if(saved?.locked)zeroCheck(saved.choice,true)
+ else saveZeroRun()
+ if(tab==null&&!r.retry)el('zeroResult').insertAdjacentHTML('afterend','<button class="link" onclick="if(confirm(&quot;Làm lại từ đầu?&quot;))zeroStart('+i+',null,true)">Làm lại từ đầu</button>')
 }
 function zeroOrder(k,remove=false){
  const r=zeroRun
  if(r.locked)return
  if(k!=null){if(remove)r.picked.splice(k,1);else r.picked.push(k)}
+ if(k!=null)saveZeroRun()
  el('zeroLine').innerHTML=r.picked.map((index,j)=>`<button class="active" onclick="zeroOrder(${j},true)">${r.options[index]}</button>`).join('')||'<small>Câu của bạn…</small>'
  el('zeroBits').innerHTML=r.options.map((o,k)=>`<button ${r.picked.includes(k)?'disabled':''} onclick="zeroOrder(${k})">${o}</button>`).join('')
  el('zeroChoices').querySelector('.primary').disabled=r.options.length!==r.picked.length
@@ -375,12 +393,14 @@ const zeroEvidence=[
  ['five pounds','leaves at ten','next to the station','asks for tea'],
  ['small town','needed a new bag','liked the blue one','visit my cousin']
 ]
-function zeroCheck(k){
+function zeroCheck(k,replay=false){
  const r=zeroRun
  if(r.locked)return
  r.locked=true
  const guess=r.mode==='sort'?r.picked.map(i=>r.options[i]).join(' '):r.options[k]
  const ok=guess===r.answer
+ r.choice=k
+ if(!replay){
  recordError(r.tab==null?'zero:'+r.i+':'+r.q:['drill',r.tab,r.q,r.sound].join(':'),ok)
  if(!ok)r.miss.push(r.q)
  if(r.tab==null){
@@ -389,6 +409,8 @@ function zeroCheck(k){
   zeroSave()
  }
  saveLearning(true)
+ saveZeroRun()
+ }
  el('zeroChoices').querySelectorAll('button').forEach((b,i)=>{
   b.disabled=true
   if(r.mode!=='sort'){
@@ -404,6 +426,7 @@ function zeroAdvance(){
  const r=zeroRun
  if(++r.pos<r.order.length)return zeroQuestion()
  const {i,order,miss,tab}=r,n=order.length-miss.length
+ if(tab==null&&!r.retry)exerciseDraft('zero:'+i,null)
  if(tab==null&&!r.retry)zeroProgress.best[i]=Math.max(n,zeroProgress.best[i]||0)
  const next=i===41?42:i>=36?(i-35)*6:i%6===5?36+Math.floor(i/6):i+1
  zeroPage(tab==null?'/bai-'+(i+1)+'/ket-qua':'/luyen-am-'+tab,'Kết quả · '+n+'/'+order.length,

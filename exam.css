@@ -525,7 +525,7 @@ main,.studyDrawer{font-size:var(--studySize,100%);overflow-wrap:anywhere}
 #studyResults small,.continueStudy small{display:block}
 @media(max-width:740px){
  body:has(#studyDock):not(.studyCompact){padding-bottom:calc(82px + env(safe-area-inset-bottom))}
- body:not(.studyCompact) #studyDock{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));position:fixed;bottom:0;left:0;right:0;z-index:12;background:var(--paper,#fff);border-top:1px solid #7895;padding:4px 0 calc(4px + env(safe-area-inset-bottom))}
+ body:not(.studyCompact) #studyDock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;bottom:0;left:0;right:0;z-index:12;background:var(--paper,#fff);border-top:1px solid #7895;padding:4px 0 calc(4px + env(safe-area-inset-bottom))}
  #studyDock button{display:grid;justify-items:center;gap:3px;font:600 12px/1.4 system-ui;color:inherit;padding:6px 0}
  #studyDock button[aria-current=page]{color:var(--accent,#008476);background:#239b8815;border-radius:12px}
  #studyDock svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.7}
@@ -582,21 +582,21 @@ main:has(.deskGroups)>h2{padding-top:16px}
  #studyDock button{min-width:0;white-space:nowrap;font-size:clamp(10px,2.95vw,12px)}
  body.studyCompact:has(#studyDock),body.readingFocus:has(#studyDock){padding-bottom:calc(60px + env(safe-area-inset-bottom))}
  body:is(.studyCompact,.readingFocus) #studyDock{display:flex;position:fixed;inset:auto 0 0;z-index:12;padding:0 0 env(safe-area-inset-bottom);background:var(--paper,#fff);border-top:1px solid #7895}
- body:is(.studyCompact,.readingFocus) #studyDock button:not(:first-child):not(#studyTop){display:none}
+ body:is(.studyCompact,.readingFocus) #studyDock button:not(:first-child){display:none}
  body:is(.studyCompact,.readingFocus) #studyDock button{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;min-height:46px;font-size:13px}
  body:has(:is(input,textarea,[contenteditable]):focus) #studyDock{display:none}
 }
 @media(min-width:741px){
  #studyDock.scrolled{display:grid;position:fixed;bottom:24px;right:16px;z-index:12;background:var(--paper,#fff);border:1px solid #82969255;box-shadow:0 4px 18px #12293318;border-radius:14px;overflow:hidden}
  #studyDock button{display:none}
- #studyDock button:first-child,#studyDock #studyTop{display:grid;justify-items:center;gap:4px;min-width:68px;min-height:58px;padding:9px 5px;color:inherit;font-size:12px}
- #studyDock #studyTop{border-top:1px solid #82969255}
+ #studyDock button:first-child{display:grid;justify-items:center;gap:4px;min-width:68px;min-height:58px;padding:9px 5px;color:inherit;font-size:12px}
+
  #studyDock button:first-child[aria-current=page]{display:none}
  body:has(#studyDock){padding-bottom:64px}
 }
 @media(min-width:741px) and (max-width:1320px){
  #studyDock.scrolled{display:flex;bottom:0;right:0;left:0;justify-content:center;border-radius:0}
- #studyDock button:first-child,#studyDock #studyTop{display:flex;align-items:center;justify-content:center;gap:8px;min-width:150px;min-height:44px;border:0}
+ #studyDock button:first-child{display:flex;align-items:center;justify-content:center;gap:8px;min-width:150px;min-height:44px;border:0}
  html:has(#studyDock){scroll-padding-bottom:54px}
 }
 
@@ -719,4 +719,45 @@ main :is(.filters,.row,.picGrid,.picOptions,.deskGroups)>*{min-width:0}
  .timerbar:has(.sheetMap) :is(summary,button){min-height:44px}
  .timerbar .sheetMap summary{line-height:44px}
  .sheetRow,.sheetText,#returnToQuestion{scroll-margin-top:110px}
+}
+
+#studyTop:not([hidden]){
+ position:fixed;right:max(14px,env(safe-area-inset-right));bottom:calc(92px + env(safe-area-inset-bottom));
+ display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;
+ color:var(--accent,#126557);background:var(--paper,#fff);border:1px solid var(--rule,#81999155);
+ box-shadow:0 3px 12px #08231b24;font-size:0;z-index:11
+}
+#studyTop svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+body:has(:is(input,textarea,select,[contenteditable]):focus) #studyTop,body:has(.sheetMap[open]) #studyTop{display:none}
+body.oneHand:has(.examTools) #studyTop{bottom:calc(130px + env(safe-area-inset-bottom))}
+main .breadcrumbs{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:0;margin:0 0 6px;line-height:1.25}
+main .breadcrumbs button{display:inline-flex;width:auto;min-height:40px;padding:0 2px}
+main .breadcrumbs span{opacity:.7;font-size:1.2em}
+@media(max-width:740px){
+ main:has(>.studyTools){padding-top:6px}
+ main>.studyTools{display:flex;justify-content:space-between;gap:2px;margin:0 0 8px;border-bottom:1px solid var(--rule,#81999155)}
+ main>.studyTools button{font-size:13px;padding:6px 5px;min-height:44px}
+ main>.breadcrumbs{display:none}
+ main>.studyTools+button.link,main>.breadcrumbs+button.link,main>.breadcrumbs+.quiz>button.link:first-child{margin-top:0!important}
+ main .row:has(>h2){flex-wrap:wrap;gap:6px}
+ main .row:has(>h2) h2{font-size:clamp(22px,6vw,26px);margin:8px 0;line-height:1.25}
+ main .row:has(>h2) button{justify-content:flex-start;white-space:normal;text-align:left;min-height:42px}
+ main .row:has(>h2) button svg{flex:none}
+ #studyDock button{font-size:clamp(11px,3vw,13px);min-height:50px}
+ body:not(.studyCompact) #studyDock{box-shadow:0 -2px 12px #09261c08}
+ body.studyCompact #studyTop{bottom:calc(62px + env(safe-area-inset-bottom))}
+}
+
+.examShortcuts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.examShortcuts button{background:var(--soft,#238c7412);color:var(--accent);border:1px solid var(--rule,#81999155);border-radius:10px;min-height:48px;padding:10px;justify-content:center;text-align:center;line-height:1.35}
+.examShortcuts button:is(:hover,:focus-visible){background:#26886e29}
+.examInstructions{margin:10px 0}
+.examInstructions summary{min-height:44px;padding-block:10px}
+@media(max-width:740px){
+ .examShortcuts{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .examShortcuts button{font-size:.9em;padding:10px 6px}
+ main .quiz.zero>.row:has(>h2),main>.studyTools+.row:has(>h2){margin:6px 0 12px}
+ main .quiz.zero>.row>h2{font-size:1.45em;margin:4px 0}
+ #examTabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ #examTabs button{justify-content:center;padding:8px 2px}
 }

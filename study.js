@@ -124,13 +124,13 @@ const studyHub={
    if(path==='/goc-hoc')main.querySelector('h2')?.insertAdjacentHTML('afterend',block)
    else main.insertAdjacentHTML('afterbegin',block)
   }
-  if(path==='/thi-thu')main.querySelector('h2')?.insertAdjacentHTML('afterend','<button class="link" onclick="studyHub.custom()">Tạo đề theo kỹ năng</button>')
-  if(path!=='/'){
+  if(path.split('/').length>2&&!exam){
    const crumbs=document.createElement('div');crumbs.className='breadcrumbs'
-   crumbs.innerHTML='<button onclick="show(0)">Trang chủ</button> / '+(path.split('/').length>2?'<button onclick="show('+page+')">'+safe(labels[page]||'Tự học')+'</button> / ':'')+safe(document.title.split(' · Lingo')[0])
+   crumbs.setAttribute('role','navigation')
+   crumbs.setAttribute('aria-label','Đường dẫn')
+   crumbs.innerHTML='<button onclick="show(0)">Trang chủ</button><span aria-hidden="true">›</span><button onclick="show('+page+')">'+safe(labels[page]||'Tự học')+'</button>'
    main.prepend(crumbs)
   }
-  if(path==='/thi-thu')main.querySelector('h2')?.insertAdjacentHTML('afterend','<button class="link" onclick="studyHub.school()">THPT theo chuyên đề</button>')
   if(path.startsWith('/hoc/patterns/')||path==='/goc-hoc')main.querySelector('h2')?.insertAdjacentHTML('afterend','<div class="filters"><button onclick="studyHub.syntaxMenu()">600 bài vận dụng cấu trúc</button><button onclick="studyHub.frames()">600 mẫu câu mở rộng</button><button onclick="studyHub.library()">Đọc A1–C2</button><button onclick="studyHub.language(0)">Giao tiếp nghề nghiệp</button><button onclick="studyHub.language(1)">Phân biệt từ gần nghĩa</button></div>')
   this.restoreMarks()
  },

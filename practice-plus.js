@@ -24,22 +24,23 @@ function navPlus(key,i,max,mode=0){
  return actions([['← Trước',`lab('${key}',${(i+max-1)%max},${mode})`],[(i+1)+' / '+max+' · Đổi bài',`lab('${key}',Math.floor(Math.random()*${max}),${mode})`],['Tiếp →',`lab('${key}',${(i+1)%max},${mode})`]])+
  `<label>Đến bài <input type="number" style="width:95px" min="1" max="${max}" value="${i+1}" onchange="if(this.checkValidity())lab('${key}',this.value-1,${mode})"></label>`
 }
-function taskPlus(target,explanation,options=[],manual=false){
+function taskPlus(target,explanation,options=[],manual=false,prior=null){
  currentPlus={target,explanation,manual,options:mix([...new Set(options)]),done:false}
+ if(Array.isArray(prior)&&JSON.stringify([...prior].sort())===JSON.stringify([...currentPlus.options].sort()))currentPlus.options=prior
  return `<div id="answerPlus">${options.length?currentPlus.options.map((x,i)=>`<button class="item" onclick="checkPlus(currentPlus.options[${i}])">${safe(x)}</button>`).join(''):
  `<form onsubmit="event.preventDefault();checkPlus(el('typedPlus').value)"><input id="typedPlus" aria-label="Câu trả lời" autocomplete="off" required placeholder="Nhập câu trả lời…">${btn(manual?'Đối chiếu':'Kiểm tra','void 0')}</form>`}</div><div id="resultPlus" role="status"></div>`
 }
-function checkPlus(value){
+function checkPlus(value,replay=false){
  const a=currentPlus
  if(a.done)return
  const clean=s=>String(s).toLowerCase().replaceAll('’',"'").replace(/[.,!?“”"]/g,'').trim().replace(/\s+/g,' ')
  const ok=a.correct?a.correct(value):clean(value)===clean(a.target)
  if(currentPlus.errorKey?.startsWith('sentences:'))learning.practiceDate=dayKey()
- if(!a.manual)recordError(a.errorKey,ok)
- a.done=true;saveLearning(true)
+ if(!replay&&!a.manual)recordError(a.errorKey,ok)
+ a.done=true;if(!replay)saveLearning(true)
  el('answerPlus').hidden=true
  el('resultPlus').innerHTML=`<section class="panel ${ok?'good':a.manual?'':'bad'}"><b>${ok?'Chính xác':a.manual?'Bản dịch tham khảo':'Cần xem lại'}</b><p>Bạn viết · ${safe(value)}</p><p class="${a.manual?'':'answerRight'}">${safe(a.target)}</p>${safe(a.explanation)}</section>`
- if(a.log)a.log(ok)
+ if(a.log)a.log(ok,value,replay)
  const story=el('proofStory')
  if(story)addProof(story,el('resultPlus'),{a:a.target,anchor:a.explanation.split('“')[1]?.split('”')[0]})
  else if(!ok)el('resultPlus').innerHTML+=btn(a.manual?'Thử dịch lại':'Làm lại câu sai','repeatSingle()')
@@ -1233,6 +1234,7 @@ function businessQuestions(s,n){
 buildForms()
 
 function repeatSingle(){
+ currentPlus.resetDraft?.()
  const box=el('answerPlus')
  currentPlus.done=false
  box.hidden=false

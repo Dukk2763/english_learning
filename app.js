@@ -68,8 +68,21 @@ render(heading('Tiến độ của tôi')+dashboard()+zeroBanner()+picJump()+dai
 function item(i){let l=lessons[i];return `<button class="item" onclick="intro(${i})"><span class="pill" style="background:${colors[l.course][0]}">${String(groups[l.course].indexOf(i)+1).padStart(2,'0')}</span><span>${l.title}<small>${l.type} · ${done(i)?'Tốt nhất '+scores[i]+'/'+l.q.length:l.q.length+' câu hỏi'}</small></span>${arrow}</button>`}
 function list(i){return groups[i].filter(k=>!lessons[k].words).map(item).join('')+heading(i===1?'15 chủ đề từ vựng nền tảng':'15 chủ đề từ vựng',link('Tra từ','vocabulary('+i+')'))+catalogue(i)}
 function course(i){page=1;visit('/khoa-hoc/'+slugs[i],names[i]);render(back('show(1)','Khóa học')+heading(names[i])+(i===1?link('12 lĩnh vực · 72 cụm từ · 120 câu luyện nghe, đọc và điền câu','fieldHome()'):'')+(i===0?zeroBanner()+picJump(4):picJump(picFilterForCourse(i)))+track(4*count(i)/groups[i].length)+link('Kiểm tra cuối chương và cuối khóa',`lab('tests',${i})`)+list(i))}
-function intro(i){id=i;visit(lessonPath(),lessons[i].title,{page});let l=lessons[i];render('<div class="quiz">'+(page===5?back('practicePage('+l.course+',&quot;'+l.type+'&quot;)','Luyện tập'):back('course('+l.course+')',names[l.course]))+heading(l.title)+`<section class="panel"><b>${l.type} · ${l.q.length} câu hỏi</b><p>${l.tip}</p>${theoryCard(l)}${l.words?wordList(l):''}${btn('Làm bài','start()')}</section><small>Tham khảo · ${source(l.src)}</small></div>`)}
+function continueLesson(i){
+ const r=exerciseDraft('lesson:'+i)
+ if(!r||!lessons[i]?.q[r.queue?.[r.pos]])return intro(i)
+ id=i;full=true;queue=r.queue;pos=r.pos;miss=r.miss;points=r.points
+ question.previous=r.prior
+ question(r.order)
+ if(r.choice!=null){
+  const before=restoring
+  restoring=true
+  try{answer(r.choice)}finally{restoring=before}
+ }
+}
+function intro(i){const pending=exerciseDraft('lesson:'+i);id=i;visit(lessonPath(),lessons[i].title,{page});let l=lessons[i];render('<div class="quiz">'+(page===5?back('practicePage('+l.course+',&quot;'+l.type+'&quot;)','Luyện tập'):back('course('+l.course+')',names[l.course]))+heading(l.title)+`<section class="panel"><b>${l.type} · ${l.q.length} câu hỏi</b><p>${l.tip}</p>${theoryCard(l)}${l.words?wordList(l):''}${pending?btn('Tiếp tục · Câu '+(pending.pos+1),'continueLesson('+i+')')+link('Làm lại từ đầu','restartLesson()'):btn('Làm bài','start()')}</section><small>Tham khảo · ${source(l.src)}</small></div>`)}
 let full
+function restartLesson(){if(confirm('Làm lại từ đầu và thay lượt đang làm?'))start()}
 function start(q){full=!q;queue=q||lessons[id].q.map((_,i)=>i)
 if(lessons[id].words)for(let i=queue.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}
 pos=points=0;miss=[];question()}
@@ -198,7 +211,17 @@ function visit(path,title,state={}){
  document.title=title+' · Lingo'
  history[restoring||routePath()===path?'replaceState':'pushState'](state,'',staticSite?'#'+path:path)
 }
+// Store structured exercise state only. Rebuild prompts and controls from course data.
+function exerciseDraft(key,value){
+ const name='lingo:run:1:'+key
+ try{
+  if(value===undefined)return JSON.parse(localStorage.getItem(name))
+  if(value===null)localStorage.removeItem(name)
+  else localStorage.setItem(name,JSON.stringify(value))
+ }catch{return null}
+}
 function quizPath(choice=null,result=false){
+ if(full&&(!restoring||!result))exerciseDraft('lesson:'+id,result?null:{pos,queue,points,miss,choice,order:question.order,prior:pos?question.previous:null})
  visit(lessonPath()+(result?'/ket-qua':'/cau/'+(pos+1)),lessons[id].title,{id,page,pos,queue,points,miss,full,choice,result,order:question.order,prior:pos?question.previous:null})
 }
 function route(){
@@ -468,21 +491,45 @@ function focusReference(){
  field.scrollIntoView({block:'center'})
 }
 let usageRun
-function usageQuiz(g,ids){
+function usageQuiz(g,ids,fresh=false){
  if(g>=100&&g<3000&&!listeningSet.length)return recoverSkills(()=>usageQuiz(g,ids))
  const group=quizGroup(g)
  if(!group)return show(2)
- usageRun={g,queue:ids||group.cards.map(q=>q.i),pos:0,errors:[]}
- panelPage('/ly-thuyet/'+g,group.name,(group.text?passageIntro(g,group):link('← Xem lý thuyết',`returnReference(${g})`))+'<section class="panel" id="usageQuiz">'+usageQuestion()+'</section>')
+ const saved=!ids&&!fresh&&exerciseDraft('skill:'+g)
+ usageRun={g,queue:ids||group.cards.map(q=>q.i),pos:0,errors:[],retry:!!ids}
+ const resume=saved&&Number.isInteger(saved.pos)&&group.cards[saved.pos]?.p===saved.prompt
+ if(resume){usageRun.pos=saved.pos;usageRun.errors=saved.errors}
+ panelPage('/ly-thuyet/'+g,group.name,(group.text?passageIntro(g,group):link('← Xem lý thuyết',`returnReference(${g})`))+'<section class="panel" id="usageQuiz">'+usageQuestion(resume?saved:null)+'</section>')
+ if(resume&&saved.done)checkPlus(saved.value,true)
+ if(!ids){
+  el('usageQuiz').insertAdjacentHTML('afterend','<button class="link" id="resetSkill">Làm lại từ đầu</button>')
+  el('resetSkill').onclick=()=>{if(confirm('Làm lại từ đầu?'))usageQuiz(g,null,true)}
+  if(resume&&saved.pos>0)el('usageQuiz').scrollIntoView({block:'start'})
+ }
 }
-function usageQuestion(){
+function usageQuestion(saved){
  const {g,queue,pos,errors}=usageRun
  const q=quizGroup(g).cards[queue[pos]]
- const task=taskPlus(q.a,g>=100?q.note:q.example+' — '+q.note,q.o)
+ const task=taskPlus(q.a,g>=100?q.note:q.example+' — '+q.note,q.o,false,saved?.options)
+ const persist=(value,done)=>{if(!usageRun.retry)exerciseDraft('skill:'+g,{pos,errors,prompt:q.p,options:currentPlus.options,value,done})}
+ if(!saved)persist('',false)
+ if(!q.o.length)queueMicrotask(()=>{
+  const input=el('typedPlus')
+  if(input&&el('usageQuiz')?.contains(input)&&usageRun.g===g&&usageRun.pos===pos){
+   input.value=saved?.value||''
+   input.oninput=()=>persist(input.value,false)
+  }
+ })
  if(!q.o.length)currentPlus.correct=v=>norm(v).replace(/[.,!?]+$/,'').replace(/ +/g,' ')===norm(q.a).replace(/[.,!?]+$/,'')
  currentPlus.errorKey='usage:'+g+':'+q.i
- currentPlus.log=ok=>{
-  if(!ok)errors.push(q.i)
+ currentPlus.resetDraft=()=>{
+  const index=errors.indexOf(q.i)
+  if(index>=0)errors.splice(index,1)
+  persist('',false)
+ }
+ currentPlus.log=(ok,value,replay)=>{
+  if(!ok&&!replay&&!errors.includes(q.i))errors.push(q.i)
+  persist(value,true)
   el('resultPlus').innerHTML+=btn(pos+1<queue.length?'Câu tiếp theo':'Xem kết quả','nextUsage()')
   addProof(el('passageText')?.querySelector('article'),el('resultPlus'),q)
  }
@@ -496,6 +543,7 @@ function nextUsage(){
  if(++r.pos<r.queue.length)root.innerHTML=usageQuestion()
  else root.innerHTML=heading('Đúng '+(r.queue.length-r.errors.length)+'/'+r.queue.length)+resultMarks(r.queue,r.errors)+
  (r.errors.length?btn('Làm lại câu sai','usageQuiz(usageRun.g,usageRun.errors)'):'')+link(r.g>=100?'Danh sách bài':'Về tài liệu','returnReference(usageRun.g)')
+ if(r.pos>=r.queue.length&&!r.retry)exerciseDraft('skill:'+r.g,null)
  if(r.pos>=r.queue.length&&r.g>=100){
   const group=quizGroup(r.g)
   if(group.field&&fieldQuizzes.has(r.g+1))root.innerHTML+=btn('Tiếp · '+safe(fieldQuizzes.get(r.g+1).name),'usageQuiz('+(r.g+1)+')')

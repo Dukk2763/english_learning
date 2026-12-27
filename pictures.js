@@ -526,7 +526,12 @@ function picTopic(t){
  ${next!=null?'<button onclick="picTopic('+next+')">Chủ đề tiếp theo · '+safe(picTopics[next].title)+' →</button>':''}</div>`,'returnPicList('+t+')','Danh sách chủ đề')
 }
 let picRun
-function picStart(t,m){
+function picStart(t,m,fresh=false){
+ const saved=!fresh&&exerciseDraft('picture:'+t+':'+m)
+ if(saved?.t===t&&saved.m===m&&saved.order?.[saved.pos]&&saved.order.every(([id,mode])=>picWords[id]?.t===t&&mode===m)){
+  picRun={t,m,order:saved.order,pos:saved.pos,wrong:saved.wrong}
+  return picQuestion(saved)
+ }
  picRun={t,m,order:mix(picTopics[t].words).map(w=>[w.id,m]),pos:0,wrong:[]}
  picQuestion()
 }
@@ -549,28 +554,42 @@ function picDistractors(w,topic){
  const pool=topic.words.filter(x=>x!==w&&x.vi!==w.vi&&!similar?.includes(x.en))
  return mix(pool).slice(0,3)
 }
-function picQuestion(){
+function savePicRun(){
+ const {t,m,retry,pos,order,wrong,optionIds,lock,choice}=picRun
+ if(!retry)exerciseDraft('picture:'+t+':'+m,{t,m,pos,order,wrong,optionIds,lock,choice,typed:el('picTyped')?.value})
+}
+function picQuestion(saved){
  const r=picRun,[id,m]=r.order[r.pos],w=picWords[id],topic=picTopics[w.t]
  r.lock=false
- const opts=mix([w,...picDistractors(w,topic)])
+ const opts=saved?.optionIds?.every(i=>picWords[i])?saved.optionIds.map(i=>picWords[i]):mix([w,...picDistractors(w,topic)])
+ r.optionIds=opts.map(o=>o.id);r.choice=null
  const audio=`<div class="filters"><button class="active" onclick="picListen(${id})">▶ Nghe từ</button><button onclick="picListen(${id},'en',.7)">▶ Nghe chậm</button></div>`
  const clue=[picImg(id)+(w.t>=30||typeof needsReview!=='undefined'&&needsReview.includes(w.id)?'<p>'+w.vi+'</p>':''),'',picImg(id)+'<h3 lang="en">'+w.example.replace(new RegExp('\\b'+w.en+'\\b','i'),'____')+'</h3><small>Gợi ý · '+w.vi+'</small>',''][m]
  const options=m===3?`<form onsubmit="event.preventDefault();picAnswer(el('picTyped').value)"><input id="picTyped" required maxlength="80" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Gõ từ tiếng Anh bạn nghe được…" aria-label="Chính tả"><div class="filters"><button class="active">Kiểm tra</button><button type="button" onclick="picAnswer('')">Chưa nhớ</button></div></form>`:
  '<div class="picOptions">'+opts.map((o,k)=>`<button class="item" data-pic="${o.id}" onclick="picAnswer(${o.id})"><b>${letters[k]}.</b>${m===1?'<span>'+picImg(o.id,o.vi)+(w.t>=30||typeof needsReview!=='undefined'&&needsReview.includes(w.id)?'<small>'+o.vi+'</small>':'')+'</span>':o.en}</button>`).join('')+'</div>'
  picShell(r.retry?'/on-loi':'/'+(w.t+1)+'/'+picSkills[m],picModes[m],`<div class="quiz"><small>${topic.title} · Câu ${r.pos+1}/${r.order.length}</small>${track(4*r.pos/r.order.length)}
  <section class="panel picClue">${clue}${m===1||m===3?audio:''}<div id="picChoices">${options}</div></section><div id="picFeedback" role="status"></div></div>`,r.t==null?'picHome()':'picTopic('+r.t+')',r.t==null?'Chủ đề':picTopics[r.t].title)
+ if(!r.retry){
+  el('picFeedback').insertAdjacentHTML('afterend','<button class="link" onclick="if(confirm(&quot;Làm lại từ đầu?&quot;))picStart('+r.t+','+r.m+',true)">Làm lại từ đầu</button>')
+  if(el('picTyped')){el('picTyped').value=saved?.typed||'';el('picTyped').oninput=savePicRun}
+  if(saved?.lock)picAnswer(saved.choice,true)
+  else savePicRun()
+ }
 }
-function picAnswer(value){
+function picAnswer(value,replay=false){
  const r=picRun
  if(r.lock)return
  r.lock=true
  const [id,m]=r.order[r.pos],w=picWords[id],key=id+'-'+m
  const clean=s=>s.trim().toLowerCase().replace(/\s+/g,' ')
  const ok=m===3?clean(value)===clean(w.en):value===id
+ r.choice=value
+ if(!replay){
  recordError('pic:'+id+':'+m,ok)
  if(ok)delete picProgress.errors[key]
  else{picProgress.errors[key]=true;r.wrong.push(r.order[r.pos])}
- picSave();saveLearning(true)
+ picSave();saveLearning(true);savePicRun()
+ }
  el('picChoices').querySelectorAll('button,input').forEach(b=>{
   b.disabled=true
   if(b.dataset.pic===String(id))b.classList.add('good')
@@ -585,6 +604,7 @@ function picAnswer(value){
 function picNext(){
  const r=picRun
  if(++r.pos<r.order.length)return picQuestion()
+ if(!r.retry)exerciseDraft('picture:'+r.t+':'+r.m,null)
  const next=r.t==null?null:picNextTopic(r.t)
  const browse=r.t==null?'picHome()':'returnPicList('+r.t+')'
  const score=r.order.length-r.wrong.length,key=r.t+'-'+r.m
