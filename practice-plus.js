@@ -26,6 +26,8 @@ function navPlus(key,i,max,mode=0){
 }
 function answerReason(prompt,answer,reason){
  const detail=String(reason||'')
+ const completed=String(prompt).replace('___',()=>answer)
+ if(detail.startsWith(completed+' · ')&&answerContext(prompt,answer))return detail.slice(completed.length+3)
  if(!String(prompt).includes('___')||!Object.hasOwn(partFiveVietnamese,prompt.replace(/_{3,}/,()=>answer)))return detail
  const base=detail.replace(/\s*Câu (?:đúng|hoàn chỉnh)\s*[:—].*$/u,'')
  const notes={
@@ -44,11 +46,18 @@ function answerReason(prompt,answer,reason){
  const tip=Object.hasOwn(notes,answer)?notes[answer]:''
  return (base||detail)+(tip&&base.length<135?' '+tip:'')
 }
+let deckTranslations
 function answerContext(prompt,answer,translation=''){
  const sentence=String(prompt||'').replace(/\s+\([^()]+\)$/,'').replace(/_{3,}/,()=>answer)
- const vi=translation||(Object.hasOwn(practiceVietnamese,sentence)?practiceVietnamese[sentence]:'')
+ let vi=translation||(Object.hasOwn(practiceVietnamese,sentence)?practiceVietnamese[sentence]:'')
+ if(!vi && sentence.includes(' ')){
+  deckTranslations??=new Map(deck.map(w=>[w.example,w.translation||pictureTranslations[w.photo]]))
+  vi=deckTranslations.get(sentence)
+ }
+ const automatic=!vi&&gapTranslations.has(sentence)
+ if(automatic)vi=gapTranslations.get(sentence)
  if(!vi)return ''
- return '<div class="answerContext"><p lang="en">'+safe(sentence)+'</p><p lang="vi">'+safe(vi)+'</p></div>'
+ return '<div class="answerContext"><p lang="en">'+safe(sentence)+'</p><p lang="vi">'+safe(vi)+'</p>'+(automatic?'<small>Bản dịch tự động · Tham khảo</small>':'')+'</div>'
 }
 function taskPlus(target,explanation,options=[],manual=false,prior=null){
  currentPlus={target,explanation,manual,options:mix([...new Set(options)]),done:false}

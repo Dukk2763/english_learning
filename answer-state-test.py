@@ -65,6 +65,20 @@ with sync_playwright() as pw:
           let keys=s.blocks.flatMap(b=>b.qs.map((_,j)=>b.start+j))
           return keys.length===s.n&&keys.every((k,i)=>i===k)
         }))''')
+        assert ev("""desk.makeBank().every(([a,,s,prep,r])=>{
+            const translated=(p,v)=>answerContext(p,v).includes('lang="vi"')
+            return translated(r?.p||s.replace(a,'___'),a)&&(!prep||translated(s.replace(prep,prep.split(' ')[0]+' ___'),prep.split(' ')[1]))
+        })""")
+        ev("""upgrade.daily();el('dailyStart').click()""")
+        click('#quickForm button')
+        assert p.locator('#quickResult [lang=vi]').inner_text().strip()
+        ev("""desk.dialog.close();const row=desk.makeBank().find(x=>x[2].includes('passed its fire safety'))
+        desk.quiz([{p:row[4].p,a:row[0],o:['inspect','inspection'],e:row[2]+' · '+row[4].why}],0,'Test')""")
+        click('#quickForm button')
+        assert 'phòng cháy chữa cháy' in p.locator('#quickResult [lang=vi]').inner_text()
+        click('#quickResult button')
+        assert 'phòng cháy chữa cháy' in p.locator('dialog[open] details [lang=vi]').first.text_content()
+        ev('desk.dialog.close()')
         if mobile:
             ev('''tests.forEach((t,i)=>{
               openExam(i,true)
