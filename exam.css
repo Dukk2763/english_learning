@@ -1127,3 +1127,7 @@ html.night main .sentenceCard form button.primary{background:#a5ead4;color:#1037
  .sentenceCard form button.primary{width:100%}
  .sentencePager button{padding:8px;font-size:.91rem}
 }
+.spokenReview{border:1px solid var(--edge);border-radius:14px;margin:14px 0;padding:16px;background:var(--wash);overflow-wrap:anywhere}
+.spokenReview strong{color:var(--accent);font-size:.9rem}
+.spokenReview p{margin:4px 0 14px;line-height:1.65;white-space:pre-line}
+.spokenReview p:last-child{margin-bottom:0}
