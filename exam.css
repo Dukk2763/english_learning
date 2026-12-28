@@ -1057,3 +1057,41 @@ html.night header .bar button.avatar,html.night main .front .opening button.prim
  body:not(.studyCompact):not(.readingFocus) #studyDock button{grid-auto-flow:column;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:2px 0;font-size:12px}
  body:not(.studyCompact) #studyDock{padding-top:0;padding-bottom:env(safe-area-inset-bottom)}
 }
+
+/* Keep the question and exam controls within reach. */
+.quickExam>summary{cursor:pointer;color:var(--accent);font-weight:600;padding:11px 0;min-height:44px}
+main .quickExam .examShortcuts{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));margin:6px 0 14px}
+main .quiz .item{min-height:48px;line-height:1.45;padding:12px 16px;margin:8px 0;border-radius:12px}
+main .quiz .row h2{font-size:clamp(1.22rem,2vw,1.65rem);line-height:1.3;margin:4px 0}
+main .answerMap.panel{padding:0 12px;margin:8px 0}
+main .answerMap[open]{padding-bottom:12px}
+main .switchPanel summary{padding:9px 0;min-height:44px}
+main .switchPanel{margin:0}
+main #saving{display:block;line-height:1.45;margin:3px 0}
+main .timerbar~.activityGuide.studyHelp{margin:5px 0}
+main .answerMap:not([open]):has(+#examBlank),main .answerMap:not([open])+#examBlank{display:inline-block;width:calc(50% - 4px);vertical-align:middle;font-size:.92rem;line-height:1.35;white-space:normal}
+main .answerMap:not([open])+#examBlank{text-align:center;padding-inline:3px}
+main .answerMap summary{align-content:center;min-height:46px;cursor:pointer}
+@media(max-width:760px){
+ body>header .bar{column-gap:0!important}
+ body>header .bar :is(button.tool,#mobileMenu){width:clamp(34px,10.5vw,44px);min-width:0;padding:0}
+ body>header .bar button.avatar{margin-left:0}
+ main .quiz>.row{gap:4px;align-items:center;flex-wrap:wrap}
+ main .quiz>.row h2{font-size:1.2rem}
+ main .quiz>.track{margin:8px 0}
+ main .quiz>.taskHint{margin:6px 0;line-height:1.4}
+ main .quiz>h3{margin:10px 0;line-height:1.38;font-size:1.22rem}
+ main .quiz .item{padding:10px 13px;margin:6px 0}
+ main .quiz>.link:first-child{margin-block:0}
+ main .examTools{margin-block:4px}
+ main .answerMap.panel{padding-inline:8px}
+ main .answerMap:not([open]):has(+#examBlank),main .answerMap:not([open])+#examBlank{font-size:.85rem}
+ main .quickExam .examShortcuts{grid-template-columns:1fr 1fr}
+}
+.quiz.zero .lessonJump{display:flex;gap:8px;margin:10px 0}
+.quiz.zero .lessonJump button{flex:1;justify-content:center;min-height:44px;font-size:.93rem;border-radius:10px;background:var(--wash);color:var(--accent);border:1px solid var(--edge);padding:6px}
+.quiz.zero :is(#zeroListen,#zeroCheck){scroll-margin-top:75px}
+.quiz.zero .panel:has(h3[lang=en]){margin:10px 0;padding:16px}
+.quiz.zero .panel h3[lang=en]+p{margin:4px 0 10px}
+.quiz.zero .panel h3[lang=en]~.filters{margin:0}
+.quiz.zero .panel h3[lang=en]~.filters button{min-height:44px;flex:1 1 auto;justify-content:center}

@@ -391,6 +391,7 @@ const desk={
   if(path)menu=pathMenu(path)
   clearInterval(this.timer)
   if(!qs.length)return this.modal(title,'Chưa có câu phù hợp.')
+  if(!resume?.qs&&!resume?.log?.length)qs=practiceOrder(qs,'quiz:'+title,q=>q.p+'|'+q.a)
   qs=qs.map(q=>({...q}))
   const start=resume?.start||Date.now(),log=resume?.log||[]
   const key=resume?.key||crypto.randomUUID?.()||Date.now()+"-"+Math.random()

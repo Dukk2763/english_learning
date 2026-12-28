@@ -367,11 +367,19 @@ const upgrade={
    '<br>'+safe(left)+'<mark>'+safe(answer)+'</mark>'+safe(right)+
    (gloss?'<br>'+safe(answer+' — '+gloss):'')+(vi?'<br>'+safe(vi):'')
  },
- audio(i=0){
+ audio(i){
+  this.cleanup?.()
+  const all=clips.map((_,j)=>j)
+  this.labOrder=i===undefined?practiceOrder(all,'listening'):all
+  this.labPosition=i??0
+  this.renderClip()
+ },
+ renderClip(){
+  const i=this.labOrder[this.labPosition]
   const c=clips[i],id=c.path.match(/pic-(\d+)-example/)?.[1]
   const vi=pictureTranslations[id]||wordData.pairs.find(x=>norm(x[0])===norm(c.text))?.[1]
   const answer=c.text.match(/\b[a-zA-Z]{4,}\b/g)?.sort((a,b)=>b.length-a.length)[0]
-  desk.modal('Phòng nghe · '+(i+1)+' / '+clips.length,'<p>Nhấn phát để nghe. Muốn nghe lại một đoạn, bấm Đặt A ở đầu đoạn rồi bấm Lặp đến B ở cuối đoạn.</p><div class="filters"><button onclick="upgrade.move(-1)">Trước</button><button onclick="upgrade.move(1)">Tiếp</button><button onclick="upgrade.move(200-upgrade.index)">Câu có bản dịch</button></div>'+
+  desk.modal('Phòng nghe · '+(this.labPosition+1)+' / '+clips.length,'<p>Nhấn phát để nghe. Muốn nghe lại một đoạn, bấm Đặt A ở đầu đoạn rồi bấm Lặp đến B ở cuối đoạn.</p><div class="filters"><button onclick="upgrade.move(-1)">Trước</button><button onclick="upgrade.move(1)">Tiếp</button><button onclick="upgrade.translatedClip()">Câu có bản dịch</button></div>'+
    '<audio id="sampleLab" controls></audio><canvas width="640" height="80" id="waveLab" aria-label="Dạng sóng âm thanh"></canvas><div class="filters"><button id="setA">Đặt A</button><button id="setB">Lặp đến B</button><button id="stopAB">Bỏ lặp</button><select aria-label="Tốc độ" onchange="el(\'sampleLab\').playbackRate=Number(this.value)"><option>1</option><option>0.75</option><option>0.5</option><option>1.25</option></select></div><div id="transLab">'+
    (answer?'<p>'+safe(c.text.replace(answer,' ____ '))+'</p><input id="labBlank" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Điền từ còn thiếu" placeholder="Điền từ còn thiếu"><button class="link" id="labCheck">Kiểm tra</button><p role="status" id="labResult"></p>':'')+
    '<details><summary>Lời thoại</summary>'+safe(c.text)+'<p>'+safe(vi||'')+'</p></details></div><label>Hoặc nghe tệp riêng dưới 20 MB<input type="file" accept="audio/*" id="ownSound"></label><div id="subLab"></div>'+voiceControls())
@@ -452,7 +460,19 @@ const upgrade={
   this.cleanup=()=>{a.pause();releaseVoice();if(local)URL.revokeObjectURL(local);this.cleanup=null}
   set(c.path)
  },
- move(step){this.cleanup?.();this.audio((this.index+step+clips.length)%clips.length)},
+ translatedClip(){
+  for(let step=1;step<=this.labOrder.length;step++){
+   const clip=clips[this.labOrder[(this.labPosition+step)%this.labOrder.length]]
+   const id=clip.path.match(/pic-(\d+)-example/)?.[1]
+   if(pictureTranslations[id])return this.move(step)
+  }
+  this.move(this.labOrder.indexOf(200)-this.labPosition)
+ },
+ move(step){
+  this.cleanup?.()
+  this.labPosition=(this.labPosition+step+this.labOrder.length)%this.labOrder.length
+  this.renderClip()
+ },
  course(c=0){
   const list=this.lessons.filter(x=>x[0]===c)
   desk.modal('Lộ trình kỹ năng','<div class="filters">'+names.map((n,j)=>'<button class="'+(c===j?'active':'')+'" onclick="upgrade.course('+j+')">'+safe(n)+'</button>').join('')+'</div>'+(c===0?'<button class="link" onclick="upgrade.verbPage()">40 động từ bất quy tắc · IPA và bài tập</button>':'')+list.map(([_,title,note,q,a,b,why],i)=>'<details class="panel"><summary>'+(i+1)+'. '+safe(title)+'</summary><p>'+safe(note)+'</p><button class="link" onclick="upgrade.drill('+c+','+i+')">Luyện ngay · 12 câu</button></details>').join('')+'<button class="primary" onclick="upgrade.drill('+c+')">Ôn cả chặng · '+list.length*3+' câu</button>')

@@ -83,8 +83,22 @@ function continueLesson(i){
 function intro(i){const pending=exerciseDraft('lesson:'+i);id=i;visit(lessonPath(),lessons[i].title,{page});let l=lessons[i];render('<div class="quiz">'+(page===5?back('practicePage('+l.course+',&quot;'+l.type+'&quot;)','Luyện tập'):back('course('+l.course+')',names[l.course]))+heading(l.title)+`<section class="panel"><b>${l.type} · ${l.q.length} câu hỏi</b><p>${l.tip}</p>${theoryCard(l)}${l.words?wordList(l):''}${pending?btn('Tiếp tục · Câu '+(pending.pos+1),'continueLesson('+i+')')+link('Làm lại từ đầu','restartLesson()'):btn('Làm bài','start()')}</section><small>Tham khảo · ${source(l.src)}</small></div>`)}
 let full
 function restartLesson(){if(confirm('Làm lại từ đầu và thay lượt đang làm?'))start()}
-function start(q){full=!q;queue=q||lessons[id].q.map((_,i)=>i)
-if(lessons[id].words)for(let i=queue.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[queue[i],queue[j]]=[queue[j],queue[i]]}
+function practiceOrder(items,key,identify=x=>x){
+ const order=desk.shuffle(items)
+ if(order.length<2)return order
+ try{
+  const storageKey='lingo:first:'+key
+  const previous=sessionStorage.getItem(storageKey)
+  if(String(identify(order[0]))===previous){
+   const j=order.findIndex(x=>String(identify(x))!==previous)
+   if(j>0)[order[0],order[j]]=[order[j],order[0]]
+  }
+  sessionStorage.setItem(storageKey,String(identify(order[0])))
+ }catch{}
+ return order
+}
+function start(q){full=!q;queue=practiceOrder(q||lessons[id].q.map((_,i)=>i),'lesson:'+id)
+
 pos=points=0;miss=[];question()}
 function speak(t=lessons[id].q[queue[pos]][0].slice(1)){if(typeof loopSpeak==='function')return loopSpeak(t);if(!window.speechSynthesis)return alert('Trình duyệt không hỗ trợ đọc tiếng Anh.');let u=new SpeechSynthesisUtterance(t);u.lang=learning.accent||"en-US";u.rate=learning.speed||.87;speechSynthesis.cancel();speechSynthesis.speak(u)}
 function previousPractice(){

@@ -51,13 +51,13 @@ function examHome(){
  page=6
  visit('/thi-thu','Phòng thi thử')
  render(heading('Phòng thi thử')+`
- <div class="examShortcuts">
+ <details class="quickExam"><summary>Luyện nhanh, tạo đề và ôn theo mốc điểm</summary><div class="examShortcuts">
  <button onclick="studyHub.units()">324 đề cụm từ · 3 phút</button>
  <button onclick="studyHub.school()">THPT theo chuyên đề</button>
  <button onclick="studyHub.custom()">Tạo đề theo kỹ năng</button>
  <button onclick="desk.drills()">Luyện thi nhanh</button>
  <button onclick="lab('scores')">Luyện theo mốc điểm</button>
- </div>
+ </div></details>
  <details class="examInstructions"><summary>Cấu trúc đề và cách tính giờ</summary><p>Mỗi kỳ thi có 11 đề tự luyện và 10 bộ phối lại. Đề 21 biên soạn riêng, có đủ các phần, dùng giọng tổng hợp và có thời lượng âm thanh ngắn hơn đề thi thật. Bộ 11–20 dùng lại câu hỏi, bài đọc và âm thanh của đề 1–10. Nguồn được ghi ở mỗi nhóm câu. Đề 3–10 dùng giọng tổng hợp và có một số dạng câu, cấu trúc bài đọc lặp lại. · Bạn có thể làm các kỹ năng theo thứ tự tùy chọn. Đổi kỹ năng trong đề sẽ tạm dừng phần cũ. Chuyển tab trình duyệt vẫn tính giờ. Mỗi kỹ năng bắt đầu khi bạn bấm vào thi. Bài làm gần nhất lưu trong trình duyệt này.</p></details>
  <div class="filters" id="examTabs">${['Tất cả','TOEIC','IELTS','THPT'].map((x,i)=>'<button class="'+(i?'':'active')+'" onclick="desk.examTab('+i+')">'+x+'</button>').join('')}</div><section data-paper="3">${skillPaperMenu(3)}<h3>Đề THPT độc lập</h3><div class="filters">${Object.entries(independentSheets).map(([code,p])=>`<button onclick="schoolPaper(${code})">${p.name} · 40 câu</button>`).join('')}</div><h3>Tiếng Anh THPT theo năm</h3>
  <div class="filters">${schoolPapers.map(p=>`<button onclick="schoolPaper(${p.year},false,true)">${p.year}</button>`).join('')}</div>
@@ -201,7 +201,7 @@ function refreshBlanks(){
  const a=session.answers[session.si]
  const missing=Array.from({length:current().n},(_,i)=>i).filter(i=>!a[i]?.trim())
  button.disabled=!missing.length
- button.textContent=missing.length?'Còn '+missing.length+' câu trống · Đến câu '+qNumber(missing[0]):'Đã trả lời đủ'
+ button.textContent=missing.length?'Đến câu trống '+qNumber(missing[0])+' →':'Đã trả lời đủ'
  button.onclick=()=>{if(missing.length)goExamQuestion(missing[0])}
 }
 function jump(j,k){
