@@ -22,7 +22,18 @@ with sync_playwright() as pw:
       return [diagnostic.length,rows.length,new Set(rows.map(q=>q.p)).size,broken]
     }""")
     print(report[:3],report[3][:6],flush=True)
-    assert report==[15,600,300,[]]
+    assert report==[15,630,330,[]]
+    ev("openExam(40,true);beginSection();finishSection(true);beginSection();finishSection(true);review(1)")
+    assert ev("""()=>{
+      const items=tests[40].sections[1].blocks.filter(b=>+b.part===5).flatMap(b=>b.qs)
+      return items.length===30 && items.every((q,i)=>{
+        const row=document.querySelector('#review [data-question="'+(i+1)+'"]')
+        const entry=reviewedChoices.get(q.p)
+        return entry?.[0]===q.a && row?.querySelector('.answerContext [lang=vi]')?.textContent===entry[1]
+          && row.textContent.includes(entry[4]) && row.querySelectorAll('.choiceReview li').length===3
+          && q.o.filter(x=>x!==q.a).every(x=>entry[2][x]&&row.textContent.includes(entry[2][x]))
+      })
+    }""")
     assert ev("""lessons.slice(0,12).every(l=>l.q.every(([p,o])=>{
       const options=o.split('/'),a=options[0]
       return answerContext(p,a).includes('lang="vi"')&&choiceReview(p,a,options).includes('choiceReview')
