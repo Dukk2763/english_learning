@@ -377,7 +377,7 @@ const upgrade={
  renderClip(){
   const i=this.labOrder[this.labPosition]
   const c=clips[i],id=c.path.match(/pic-(\d+)-example/)?.[1]
-  const vi=pictureTranslations[id]||wordData.pairs.find(x=>norm(x[0])===norm(c.text))?.[1]
+  const vi=pictureTranslations[id]||wordData.pairs.find(x=>norm(x[0])===norm(c.text))?.[1]||spokenTranslation(c.text)
   const answer=c.text.match(/\b[a-zA-Z]{4,}\b/g)?.sort((a,b)=>b.length-a.length)[0]
   desk.modal('Phòng nghe · '+(this.labPosition+1)+' / '+clips.length,'<p>Nhấn phát để nghe. Muốn nghe lại một đoạn, bấm Đặt A ở đầu đoạn rồi bấm Lặp đến B ở cuối đoạn.</p><div class="filters"><button onclick="upgrade.move(-1)">Trước</button><button onclick="upgrade.move(1)">Tiếp</button><button onclick="upgrade.translatedClip()">Câu có bản dịch</button></div>'+
    '<audio id="sampleLab" controls></audio><canvas width="640" height="80" id="waveLab" aria-label="Dạng sóng âm thanh"></canvas><div class="filters"><button id="setA">Đặt A</button><button id="setB">Lặp đến B</button><button id="stopAB">Bỏ lặp</button><select aria-label="Tốc độ" onchange="el(\'sampleLab\').playbackRate=Number(this.value)"><option>1</option><option>0.75</option><option>0.5</option><option>1.25</option></select></div><div id="transLab">'+
@@ -780,7 +780,7 @@ function pathQuestions(index){
    const q=block.qs[0],answer=letters[q.o.indexOf(q.a)]
    return {course,skill,body:'TOEIC · Đề '+(i+1)+' · Câu '+(j+1),photoPath:block.scene,
     track:'audio/photo-'+(block.recording||i+'-'+j)+'.mp3',p:'Nghe bốn mô tả. Chọn câu khớp với ảnh.',a:answer,o:['A','B','C','D'],
-    e:answer+'. '+q.a+' — '+q.e,script:q.o.map((x,k)=>letters[k]+'. '+x).join(' ')}
+    e:answer+'. '+q.a+' — '+q.e,script:block.audio}
   }))
   return [item,...photos.slice(0,11)]
  }

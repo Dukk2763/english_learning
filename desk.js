@@ -416,7 +416,7 @@ const desk={
    const summary=title+' · '+score+'/'+qs.length+' · '+(seconds?Math.min(seconds,elapsed):elapsed)+'s'
    learning.history=[dayKey()+' · '+summary,...(learning.history||[])].slice(0,50)
    saveLearning(true)
-   this.modal(title,'<h3>'+safe(summary)+'</h3>'+menu+log.map((x,j)=>'<p>'+safe(x.q.p)+' · '+x.time+'s<br>'+safe(x.choice)+' '+(x.ok?'✓':'✗ → '+safe(x.q.a))+'</p>'+(x.q.e||x.q.reviewed||x.q.guide?'<details><summary>Giải thích câu '+(j+1)+'</summary>'+answerDetail(x.q.p,x.q.a,x.choice,x.q.listen,x.q.e,!x.ok&&!x.q.o.length)+meaningContrast(x.q,x.choice)+answerContext(x.q.p,x.q.a)+'<p>'+safe(answerReason(x.q.p,x.q.a,x.q.e))+'</p>'+choiceReview(x.q.p,x.q.a,x.q.o,x.choice)+phraseChoices(x.q,x.choice)+(x.q.guide?studyHub.reasons(x.q):'')+'</details>':'')).join(''))
+   this.modal(title,'<h3>'+safe(summary)+'</h3>'+menu+log.map((x,j)=>'<p>'+safe(x.q.p)+' · '+x.time+'s<br>'+safe(x.choice)+' '+(x.ok?'✓':'✗ → '+safe(x.q.a))+'</p>'+spokenBlock(x.q.script||x.q.listen,x.q.listenVi,true)+(x.q.e||x.q.reviewed||x.q.guide?'<details><summary>Giải thích câu '+(j+1)+'</summary>'+answerDetail(x.q.p,x.q.a,x.choice,x.q.listen,x.q.e,!x.ok&&!x.q.o.length)+meaningContrast(x.q,x.choice)+answerContext(x.q.p,x.q.a)+'<p>'+safe(answerReason(x.q.p,x.q.a,x.q.e))+'</p>'+choiceReview(x.q.p,x.q.a,x.q.o,x.choice)+phraseChoices(x.q,x.choice)+(x.q.guide?studyHub.reasons(x.q):'')+'</details>':'')).join(''))
    if(log.some(x=>!x.ok)){
     const b=document.createElement('button');b.className='link';b.textContent='Làm lại câu sai';b.onclick=()=>this.quiz(log.filter(x=>!x.ok).map(x=>({...x.q,deferFeedback:false})),0,title);this.dialog.append(b)
    }
@@ -526,10 +526,10 @@ const desk={
     el('quickResult').setAttribute('role','status')
     el('quickResult').innerHTML='<b style="color:'+(ok?'var(--accent)':'#d44949')+'">'+(ok?'Đúng':'Sai · '+safe(choice))+' → '+safe(q.a)+'</b>'+answerDetail(q.p,q.a,choice,q.listen,q.e,!ok&&!q.o.length)+meaningContrast(q,choice)+(q.w?answerContext(q.w.example,q.w.en,q.w.translation||pictureTranslations[q.w.photo]):answerContext(q.p,q.a))+'<p>'+safe(answerReason(q.p,q.a,q.e))+'</p><button type="button" id="quickAdvance" class="link">Tiếp tục →</button>'
     el('quickAdvance').insertAdjacentHTML('beforebegin',choiceReview(q.p,q.a,q.o,choice)+phraseChoices(q,choice))
-    if((q.script||q.listen)&&!String(q.e).includes(q.listen||q.script)){
-     const transcript=document.createElement('details')
-     transcript.innerHTML='<summary>Lời thoại</summary><p lang="en">'+safe(q.script||q.listen)+'</p>'
-     el('quickResult').insertBefore(transcript,el('quickAdvance'))
+    const src=q.script||q.listen
+    if(src){
+     const pending=qs.slice(log.length).filter(x=>(x.script||x.listen)===src).map(x=>x.a)
+     el('quickAdvance').insertAdjacentHTML('beforebegin',spokenFeedback(src,q.a,pending,q.listenVi||spokenTranslation(src)))
     }
     if(q.guide)el('quickAdvance').insertAdjacentHTML('beforebegin',studyHub.reasons(q))
     this.quizNote(q,title)
@@ -862,11 +862,11 @@ Object.assign(desk,{
   if(i===-1)return this.modal('Nghe và đóng vai','<p>70 cặp hỏi đáp và 130 hội thoại trích từ đề TOEIC. Luyện ở đây sẽ tiết lộ nội dung đề.</p>'+scenes.map((s,j)=>'<button class="item" onclick="desk.conversation('+j+')"><span>'+(j+1)+'. '+safe(s.lines[0])+'<small>'+safe(s.name)+' · Part '+s.b.part+'</small></span></button>').join(''))
   const s=scenes[i]
   page=7;visit('/goc-hoc/conversation/'+i,'Hội thoại · '+(i+1))
-  render(link('Chọn cuộc hội thoại','desk.conversation()')+'<h2>Đóng vai · '+(i+1)+' / '+scenes.length+'</h2><p>'+safe(s.name)+' · Part '+s.b.part+' · Đọc vai B rồi mở lời thoại để đối chiếu.</p><div class="filters"><button onclick="speakScene(desk.scenes['+i+'].lines)">Nghe toàn bộ</button><button onclick="desk.sceneTest('+i+')">Kiểm tra</button></div>'+s.lines.map((x,j)=>'<section class="panel"><button class="link" onclick="speak(desk.scenes['+i+'].lines['+j+'])">▶ Lượt '+(j+1)+'</button>'+(j%2?'<details><summary>Hiện lời đáp</summary>'+safe(x)+'</details>':'<p>'+safe(x)+'</p>')+'</section>').join('')+(i+1<scenes.length?link('Tiếp theo','desk.conversation('+(i+1)+')'):''))
+  render(link('Chọn cuộc hội thoại','desk.conversation()')+'<h2>Đóng vai · '+(i+1)+' / '+scenes.length+'</h2><p>'+safe(s.name)+' · Part '+s.b.part+' · Đọc vai B rồi mở lời thoại để đối chiếu.</p><div class="filters"><button onclick="speakScene(desk.scenes['+i+'].lines)">Nghe toàn bộ</button><button onclick="desk.sceneTest('+i+')">Kiểm tra</button></div>'+s.lines.map((x,j)=>'<section class="panel"><button class="link" onclick="speak(desk.scenes['+i+'].lines['+j+'])">▶ Lượt '+(j+1)+'</button>'+(j%2?'<details><summary>Hiện lời đáp</summary>'+safe(x)+'</details>':'<p>'+safe(x)+'</p>')+'</section>').join('')+spokenBlock(s.b.audio,undefined,true)+(i+1<scenes.length?link('Tiếp theo','desk.conversation('+(i+1)+')'):''))
  },
  sceneTest(i){
   const s=this.scenes[i]
-  this.quiz(s.b.qs.map(q=>({...q,listen:(+s.b.part===2?s.lines[0]:s.lines.join(' '))})),0,'Hội thoại '+(i+1))
+  this.quiz(s.b.qs.map(q=>({...q,listen:(+s.b.part===2?s.lines[0]:s.lines.join(' ')),script:+s.b.part===2?s.lines[0]:s.b.audio})),0,'Hội thoại '+(i+1))
  },
  measure(b){
   const words=Array.from(el('parallelText').querySelectorAll('[lang=en]')).reduce((n,p)=>n+p.textContent.split(/\s+/).length,0)
