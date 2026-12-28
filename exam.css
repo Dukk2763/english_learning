@@ -1095,3 +1095,35 @@ main .answerMap summary{align-content:center;min-height:46px;cursor:pointer}
 .quiz.zero .panel h3[lang=en]+p{margin:4px 0 10px}
 .quiz.zero .panel h3[lang=en]~.filters{margin:0}
 .quiz.zero .panel h3[lang=en]~.filters button{min-height:44px;flex:1 1 auto;justify-content:center}
+
+/* One return path per activity. */
+main:has(>.quiz>button.link:first-child,>button.link)>.breadcrumbs{display:none}
+body:is(.studyCompact,.readingFocus) #studyDock{display:none!important}
+body:is(.studyCompact,.readingFocus):has(#studyDock){padding-bottom:env(safe-area-inset-bottom)}
+@media(min-width:741px){
+ body #studyDock{display:none!important}
+ body:has(#studyDock){padding-bottom:0}
+ body:not(.oneHand) #studyTop:not([hidden]){bottom:20px}
+}
+main .sentenceCard.panel{padding:clamp(15px,3vw,28px);border-radius:18px;margin:12px 0}
+.sentenceMode,.sentencePrompt,.sentencePager,.sentencePrompt button{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sentenceMode select{width:auto;max-width:72%;min-height:44px;margin:0;padding:6px 10px;font-size:.94rem}
+.sentencePrompt{margin:18px 0;flex-wrap:wrap}
+.sentencePrompt h3{flex:1 1 62%;margin:0;line-height:1.45;font-size:clamp(1.2rem,3vw,1.6rem);overflow-wrap:anywhere}
+.sentencePrompt button,.sentencePager button{background:var(--wash);color:var(--accent);padding:8px 12px;min-height:44px;border-radius:12px}
+.sentenceCard .taskHint,.sentenceCard form svg{display:none}
+.sentenceCard form{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0}
+.sentenceCard #typedPlus{flex:1 1 310px;margin:0;min-width:0;padding:12px;font-size:1rem}
+.sentenceCard #typedPlus:focus{outline:2px solid var(--accent);outline-offset:0}
+.sentenceCard #typedPlus::placeholder{color:inherit;opacity:.72}
+.sentenceCard form button.primary{margin:0;min-height:50px;justify-content:center}
+html.night main .sentenceCard form button.primary{background:#a5ead4;color:#10372f!important}
+.sentenceCredit{border-top:1px solid var(--edge);margin-top:18px;padding-top:6px;overflow-wrap:anywhere}
+.sentenceCredit summary,.sentencePager summary{cursor:pointer;min-height:44px;padding:11px 0;font-size:.89rem}
+.sentencePager{align-items:flex-start;gap:4px}
+.sentencePager details{min-width:0;text-align:center}
+.sentencePager input{max-width:100px}
+@media(max-width:600px){
+ .sentenceCard form button.primary{width:100%}
+ .sentencePager button{padding:8px;font-size:.91rem}
+}

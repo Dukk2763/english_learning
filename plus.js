@@ -837,6 +837,7 @@ function activityGuide(k,m){
  return '<details class="activityGuide"><summary>Hướng dẫn · '+safe(info[0])+'</summary><p>'+safe(info[1])+'</p>'+sample+'</details>'
 }
 function lab(k='',n=k==='scores'?preferredBand():0,m=0){
+ if(k==='sentences'&&arguments[1]===undefined){sentencePage.order=practiceOrder(wordData.pairs.map((_,j)=>j),'sentences');n=sentencePage.order[0]}
  const changingPattern=k==='patterns'&&!!main.querySelector('.patternNav')
  page=7
  const item=menu.find(x=>x[0]===k)

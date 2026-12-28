@@ -510,15 +510,28 @@ function checkPlus(value,replay=false){
  if(story)addProof(story,el('resultPlus'),{a:a.target,anchor:a.explanation.split('“')[1]?.split('”')[0]})
  else if(!ok)el('resultPlus').innerHTML+=btn(a.manual?'Thử dịch lại':'Làm lại câu sai','repeatSingle()')
 }
+function adjacentSentence(i,step){
+ const order=sentencePage.order
+ const n=order?.indexOf(i)??-1
+ return n<0?(i+step+wordData.pairs.length)%wordData.pairs.length:order[(n+step+order.length)%order.length]
+}
 function sentencePage(i,m){
  m%=4
  const [en,vi,at]=wordData.pairs[i]
  const modes=['Dịch sang Việt','Dịch sang Anh','Chép chính tả','Xếp câu']
  const target=m===0?vi:en
  const order=m===3?`<div class="filters">${mix(en.split(' ')).map(x=>`<button onclick="el('typedPlus').value=(el('typedPlus').value+' '+this.textContent).trim();this.disabled=true">${safe(x)}</button>`).join('')}<button onclick="lab('sentences',${i},3)">Làm lại</button></div>`:''
- return actions(modes.map((x,k)=>[x,`lab('sentences',${i},${k})`]))+`<section class="panel"><small>Mẫu ${i+1} · ${modes[m]}</small><h3>${safe(m===2?'Nghe rồi viết lại câu':m?vi:en)}</h3>${m!==1?link('▶ Nghe',`loopSpeak(wordData.pairs[${i}][0])`):''}
- ${order}${taskPlus(target,m<2?'Có thể có nhiều cách dịch đúng.':vi,[],m<2)}
- <small>${safe(at)}</small></section>`+navPlus('sentences',i,wordData.pairs.length,m)
+ const hint=['Nhập bản dịch tiếng Việt','Nhập bản dịch tiếng Anh','Viết lại câu bạn nghe được','Chọn các từ theo đúng thứ tự'][m]
+ const exercise=taskPlus(target,m<2?'Có thể có nhiều cách dịch đúng.':vi,[],m<2)
+ return `<section class="panel sentenceCard">
+ <div class="sentenceMode"><small>Mẫu ${i+1}</small><select aria-label="Cách luyện" onchange="lab('sentences',${i},+this.value)">${modes.map((x,k)=>`<option value="${k}" ${k===m?'selected':''}>${x}</option>`).join('')}</select></div>
+ <div class="sentencePrompt"><h3>${safe(m===2?'Nghe và viết lại':m?vi:en)}</h3>${m!==1?`<button onclick="loopSpeak(wordData.pairs[${i}][0])"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg>Nghe</button>`:''}</div>
+ ${order}${exercise.replace('Nhập câu trả lời…',hint+'…').replace('aria-label="Câu trả lời"','aria-label="'+hint+'"')}
+ <details class="sentenceCredit"><summary>Nguồn câu · ${/tatoeba/i.test(at)?"Tatoeba":"Lingo"}</summary><small>${safe(at)}</small></details></section>
+ <div class="sentencePager"><button onclick="lab('sentences',${(adjacentSentence(i,-1))},${m})">← Trước</button>
+ <details><summary>Đổi câu</summary><label>Đến câu <input type="number" min="1" max="${wordData.pairs.length}" value="${i+1}" onchange="if(this.value&&this.checkValidity())lab('sentences',this.value-1,${m})"></label>
+ <button onclick="lab('sentences',undefined,${m})">Ngẫu nhiên</button></details>
+ <button onclick="lab('sentences',${adjacentSentence(i,1)},${m})">Tiếp →</button></div>`
 }
 const ipaRows=`iː see sea 0|ɪ sit ship 0|e bed ten 0|æ cat bag 1|ɑː car park 1|ɒ hot dog 2|ɔː door four 2|ʊ book good 2|uː food blue 2|ʌ cup sun 1|ɜː bird nurse 3|ə about ago 3|eɪ day rain 4|aɪ my time 4|ɔɪ boy toy 4|aʊ now house 4|əʊ go home 4|ɪə here near 4|eə hair chair 4|ʊə tour pure 4|p pen park 5|b bed big 5|t tea top 6|d day dog 6|k key cat 7|ɡ go game 7|f fish food 8|v van voice 8|θ thin think 9|ð this those 9|s sun sit 10|z zoo zero 10|ʃ shoe shop 11|ʒ vision measure 11|h hat head 12|tʃ chair cheese 11|dʒ job juice 11|m man moon 5|n no nine 6|ŋ sing ring 7|l leg light 6|r red right 13|j yes yellow 0|w we water 2`.split('|').map(x=>x.split(' '))
 const mouthTips=['Môi hơi giãn, nâng phần trước lưỡi.','Hạ hàm, mở miệng và thả lỏng.','Tròn môi, đưa môi ra trước.','Thả lỏng môi, đặt lưỡi giữa miệng.','Lướt liên tục từ âm đầu sang âm sau trong một nhịp.','Khép hai môi rồi mở ra.','Đầu lưỡi chạm lợi sau răng trên.','Nâng phần sau lưỡi chạm ngạc mềm.','Răng trên chạm nhẹ môi dưới, thổi hơi.','Đưa đầu lưỡi hơi ra giữa hai hàm răng và thổi nhẹ.','Lưỡi gần lợi, cho hơi qua khe hẹp.','Môi hơi chu, lưỡi lùi về sau lợi.','Thở hơi ra nhẹ như hà hơi lên kính.','Nâng đầu lưỡi, không chạm ngạc.']
