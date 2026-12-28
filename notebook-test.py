@@ -11,6 +11,40 @@ with sync_playwright() as pw:
  ev=p.evaluate
  assert not errors,errors
  assert [3000,3000,0]==ev("""()=>{const seen=new Set(deck.map(x=>norm(x.en)));let ws=phraseUnits.flatMap(u=>u.words);return [ws.length,new Set(ws.map(w=>w.en)).size,ws.filter(w=>!w.en.includes(' ')||seen.has(norm(w.en))).length]}""")
+ assert ev("""()=>{
+  const all=phraseUnits.flatMap(u=>u.words)
+  const shapes=ws=>new Set(ws.map(w=>w.s.replace(w.en,'___')))
+  if(shapes(all).size<690||new Set(all.map(w=>w.s)).size!==3000)return false
+  if(all.some(w=>!w.s.includes(w.en)||/[~#]|undefined/.test(w.s+w.translation)||!w.translation))return false
+  if(phraseUnits.some(u=>shapes(u.words).size!==u.words.length))return false
+  const original=desk.quiz
+  let checked=0
+  try{
+   for(const u of phraseUnits){
+    desk.quiz=qs=>{
+     for(const q of qs){
+      const w=u.words.find(x=>x.en===q.a||x.vi===q.a)
+      if(!w||!q.e.includes(w.s)||!q.e.includes(w.translation))throw Error(q.p)
+      if(q.p.includes('___')&&!q.p.replace('___',q.a).endsWith(w.s))throw Error('Gap: '+q.p)
+      if(q.o.some(x=>x!==q.a&&(!q.phraseNotes[x]||q.phraseNotes[x].includes('undefined'))))throw Error(q.p)
+      if(new Set(q.o.map(norm)).size!==4)throw Error(q.p)
+      checked++
+     }
+    }
+    studyHub.unitTest(u.id)
+   }
+  }finally{desk.quiz=original}
+  return checked===3000
+ }""")
+ assert ev("""()=>{
+  const w=phraseUnits[36].words[0]
+  const old=desk.data.words
+  try{
+    desk.data.words={[w.en]:{...w,s:'old'},manual:{en:'manual',vi:'thủ công',s:'My own note'}}
+    const rows=studyHub.savedWords()
+    return rows.some(x=>x.s===w.s)&&rows.some(x=>x.s==='My own note')
+  }finally{desk.data.words=old}
+ }""")
  assert ev("""()=>{const orig=desk.quiz;let n=0;try{desk.quiz=(qs,time)=>{if(time===180&&qs.length>=6&&qs.every(q=>q.o.includes(q.a)&&new Set(q.o).size===4&&Object.keys(q.phraseNotes).length===3&&q.e&&!q.e.includes('undefined')))n++};phraseUnits.forEach(u=>studyHub.unitTest(u.id));return n===324}finally{desk.quiz=orig}}""")
  assert ev("""()=>{
   const orig=desk.quiz, questions=[]
