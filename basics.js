@@ -288,13 +288,22 @@ function zeroTools(tab){
  (tab===2?'<p>Nghe hai từ luân phiên. Bắt chước vị trí môi và lưỡi, sau đó thử nghe không nhìn chữ.</p>'+pairs.map(([a,b,va,vb,h],j)=>`<div class="panel"><div class="filters"><button onclick="zeroPlay(${199+j*2})">▶ ${a} · ${va}</button><button onclick="zeroPlay(${200+j*2})">▶ ${b} · ${vb}</button></div>${h}</div>`).join(''):
  `<p>${alphabet?'Chạm một chữ để nghe tên chữ theo giọng Mỹ. Ký hiệu trong / / là cách đọc. Năm chữ nguyên âm thường gặp được tô xanh. Thử đánh vần tên bạn.':'Nghe các số 0–20, các chục và 100. Từ 21 trở lên, ghép hàng chục trước rồi tới đơn vị. Ví dụ 42 là forty-two.'}</p><div class="zeroTiles">${(alphabet?letterNames:countWords).map((w,i)=>`<button class="${alphabet&&'AEIOU'.includes(zeroSound[base+i])?'good':''}" onclick="zeroPlay(${base+i})"><b>${alphabet?zeroSound[base+i]+' '+zeroSound[base+i].toLowerCase():i<=20?i:(i-18)*10}</b><small>${alphabet?'/'+w+'/':w.replace('-',' ')}</small></button>`).join('')}</div>`)+btn('Thử nghe và chọn','zeroDrill('+tab+')'))
 }
+function jumpLesson(id){
+ const target=el(id)
+ target.focus({preventScroll:true})
+ target.scrollIntoView({block:'start'})
+}
 function zeroLesson(i){
  const u=zeroUnits[i]
  zeroPage('/bai-'+(i+1),zeroLabel(i),`<small>CHẶNG ${Math.floor(i/6)+1} · ${zeroStages[Math.floor(i/6)]}</small>
+ <div class="lessonJump" role="group" aria-label="Đến phần">
+ <button onclick="jumpLesson('zeroListen')">Nghe và nói ↓</button>
+ <button onclick="jumpLesson('zeroCheck')">Tự kiểm tra ↓</button>
+ </div>
  <section class="panel"><h3>1. Hiểu cách dùng</h3><p>${u.rule}</p><blockquote>${u.tip}</blockquote>${i===2?link('Nghe bảng chữ cái','zeroTools(0)'):i===3||i===4?link('Nghe số đếm','zeroTools(1)'):''}</section>
- <h3>2. Nghe rồi nói theo</h3><p>Nghe chậm trước. Nhắc lại thành tiếng rồi nghe ở tốc độ thường.</p>
+ <h3 id="zeroListen" tabindex="-1">2. Nghe rồi nói theo</h3><p>Nghe chậm trước. Nhắc lại thành tiếng rồi nghe ở tốc độ thường.</p>
  ${u.examples.map(([en,vi],j)=>`<section class="panel"><h3 lang="en">${en}</h3><p>${vi}</p><div class="filters"><button onclick="zeroPlay(${4*i+j},.72)">▶ Chậm</button><button onclick="zeroPlay(${4*i+j})">▶ Bình thường</button></div></section>`).join('')}
- ${zeroPattern(i)}<h3>3. Tự kiểm tra</h3><p>4 câu nghe hiểu · 4 câu điền từ · 4 câu ghép từ</p>${btn('Bắt đầu luyện','zeroStart('+i+')')}`)
+ ${zeroPattern(i)}<h3 id="zeroCheck" tabindex="-1">3. Tự kiểm tra</h3><p>4 câu nghe hiểu · 4 câu điền từ · 4 câu ghép từ</p>${btn('Bắt đầu luyện','zeroStart('+i+')')}`)
 }
 let zeroRun
 function zeroStart(i,ids=null,fresh=false){
@@ -304,12 +313,12 @@ function zeroStart(i,ids=null,fresh=false){
   return zeroQuestion(saved)
  }
  const size=i<36?12:4
- const order=ids|| (i<36?[0,4,8].flatMap(offset=>mix([0,1,2,3]).map(j=>j+offset)): [0,1,2,3])
+ const order=practiceOrder(ids||Array.from({length:size},(_,j)=>j),'zero:'+i)
  zeroRun={i,order,size,pos:0,miss:[],retry:!!ids}
  zeroQuestion()
 }
 function zeroDrill(tab){
- const order=mix(Array.from({length:[26,29,10][tab]},(_,i)=>i)).slice(0,10)
+ const order=practiceOrder(Array.from({length:[26,29,10][tab]},(_,i)=>i),'drill:'+tab).slice(0,10)
  zeroRun={tab,order,pos:0,miss:[],size:10}
  zeroQuestion()
 }

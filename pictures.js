@@ -533,7 +533,7 @@ function picStart(t,m,fresh=false){
   picRun={t,m,order:saved.order,pos:saved.pos,wrong:saved.wrong}
   return picQuestion(saved)
  }
- picRun={t,m,order:mix(picTopics[t].words).map(w=>[w.id,m]),pos:0,wrong:[]}
+ picRun={t,m,order:practiceOrder(picTopics[t].words,'picture:'+t+':'+m,w=>w.id).map(w=>[w.id,m]),pos:0,wrong:[]}
  picQuestion()
 }
 function picReview(t){

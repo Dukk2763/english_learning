@@ -48,7 +48,7 @@ function beginCards(mode){
  const words=deck.filter(w=>mode==='due'?due(w):mode==='new'?w.topic.course===flashCourse&&!learning.cards[w.key]:mode==='saved'?learning.stars[w.key]:w.t===mode)
  if(!words.length){el('emptyCards').textContent='Chưa có thẻ trong nhóm này. Chọn một chủ đề bên dưới để bắt đầu.';return}
  flash.topic=Number.isInteger(mode)?mode:null
- cardQueue=mix(words).slice(0,mode==='new'?10:words.length);cardCount=cardQueue.length
+ cardQueue=practiceOrder(words,'cards:'+mode,w=>w.key).slice(0,mode==='new'?10:words.length);cardCount=cardQueue.length
  flash()
 }
 function deferCard(){
