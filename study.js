@@ -257,9 +257,18 @@ const studyHub={
   desk.modal('Sổ tay',`<div class="filters"><button onclick="studyHub.addWord()">Thêm từ</button><button onclick="studyHub.units()">Học cụm từ</button></div>
   <input type="search" id="bookQuery" aria-label="Tìm trong sổ tay" placeholder="Tìm từ hoặc nghĩa…" oninput="studyHub.notebookList(this.value)">
   <p id="bookCount"></p><div class="filters"><button id="bookLearn" onclick="studyHub.learnWords(true)">Ôn từ chưa nhớ</button><button id="bookReview" onclick="studyHub.learnWords(false)">Ôn tất cả</button></div>
-  <details><summary>Nhập từ, xuất CSV hoặc in</summary><div class="filters"><button onclick="studyHub.printNotes()">In / PDF</button><button onclick="studyHub.exportWords()">Xuất CSV</button></div><label>Nhập TXT, CSV hoặc XLSX · hai cột Anh và Việt, trang tính đầu<input type="file" accept=".txt,.csv,.tsv,.xlsx" onchange="studyHub.importWords(this.files[0])"></label></details><div id="importResult" role="status"></div>
-  <div id="bookList"></div><button id="bookMore">Xem thêm</button>`+'<h3>Đoạn đã lưu</h3>'+(d.excerpts||[]).map((x,j)=>'<section class="panel"><b>'+safe(x.text)+'</b><p>'+safe(x.note)+'</p><button class="link" onclick="desk.open(desk.data.excerpts['+j+'])">Về bài</button> <button class="link" onclick="studyHub.removeClip('+j+')">Xóa</button></section>').join('')+'<h3>Ghi chú bài học</h3>'+Object.values(d.notes||{}).map(t=>'<p>'+safe(t)+'</p>').join(''))
+  <details><summary>Nhập từ, xuất CSV, Anki hoặc in</summary><div class="filters"><button onclick="studyHub.printNotes()">In / PDF</button><button onclick="studyHub.exportWords()">Xuất CSV</button><button onclick="studyHub.exportAnki()">Xuất Anki (.txt)</button></div><label>Nhập TXT, CSV hoặc XLSX · hai cột Anh và Việt, trang tính đầu<input type="file" accept=".txt,.csv,.tsv,.xlsx" onchange="studyHub.importWords(this.files[0])"></label></details><div id="importResult" role="status"></div>
+  <div id="bookList"></div><button id="bookMore">Xem thêm</button>`+'<h3>Đoạn đã lưu</h3>'+(d.excerpts||[]).map((x,j)=>'<section class="panel"><b>'+safe(x.text)+'</b><p>'+safe(x.note)+'</p><button class="link" onclick="desk.open(desk.data.excerpts['+j+'])">Về bài</button> <button class="link" onclick="studyHub.removeClip('+j+')">Xóa</button></section>').join('')+this.quizNotesHTML()+'<h3>Ghi chú bài học</h3>'+Object.values(d.notes||{}).map(t=>'<p>'+safe(t)+'</p>').join(''))
   this.notebookList()
+ },
+ quizNotesHTML(){
+  const rows=Object.entries(this.data.quizNotes||{})
+  if(!rows.length)return ''
+  return '<h3>Ghi chú câu hỏi</h3>'+rows.map(([k,v],i)=>'<details><summary>'+safe(k)+'</summary><p>'+safe(v)+'</p><button onclick="studyHub.deleteNote('+i+')">Xóa ghi chú</button></details>').join('')
+ },
+ deleteNote(i){
+  const key=Object.keys(this.data.quizNotes)[i]
+  if(key&&confirm('Xóa ghi chú này?')){delete this.data.quizNotes[key];desk.save();this.notes()}
  },
  removeClip(j){if(confirm('Xóa đoạn đã lưu?')){this.data.excerpts.splice(j,1);desk.save();main.querySelectorAll('.userMark').forEach(m=>m.replaceWith(m.textContent));this.restoreMarks();this.notes()}},
  addWord(){
@@ -289,6 +298,16 @@ const studyHub={
    return match?match.slice(1).map(x=>x.replaceAll('""','"').trim()):s.split(/[\t;,]/).map(x=>x.trim())
   }))
  },
+ exportAnki(){
+  const words=this.savedWords()
+  if(!words.length){el('importResult').textContent='Hãy lưu ít nhất một từ trước khi xuất.';return}
+  const field=x=>String(x||'').replace(/[\r\n\t]+/g,' ').trim()
+  const lines=words.map(w=>field(w.en)+'\t'+[w.vi,w.s,w.translation].filter(Boolean).map(field).join(' · '))
+  const a=document.createElement('a')
+  a.href=URL.createObjectURL(new Blob(['#separator:tab\n#html:false\n'+lines.join('\n')],{type:'text/plain;charset=utf-8'}))
+  a.download='lingo-anki.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+  el('importResult').textContent='Trong Anki, chọn Nhập tệp và dùng hai cột Mặt trước và Mặt sau, phân cách bằng tab.'
+ },
  exportWords(){
   const esc=x=>'"'+x.replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"'
   const a=document.createElement('a')
@@ -296,7 +315,7 @@ const studyHub={
   a.download='lingo.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
  },
  printNotes(){
-  this.print('Sổ tay Lingo',[...this.savedWords().map(w=>w.en+' — '+w.vi),...Object.values(this.data.notes||{}),...(this.data.excerpts||[]).map(x=>x.text+' — '+x.note),...Object.keys(learning.errors).map(k=>{try{return describeError(k)?.prompt}catch{return ''}}).filter(Boolean)])
+  this.print('Sổ tay Lingo',[...this.savedWords().map(w=>w.en+' — '+w.vi),...Object.values(this.data.notes||{}),...Object.entries(this.data.quizNotes||{}).map(([k,v])=>k+" — "+v),...(this.data.excerpts||[]).map(x=>x.text+' — '+x.note),...Object.keys(learning.errors).map(k=>{try{return describeError(k)?.prompt}catch{return ''}}).filter(Boolean)])
  },
  print(title,lines){
   const win=window.open('','_blank')
@@ -888,9 +907,9 @@ What colour should we ~?|Mình nên ~ màu gì nhỉ?
 It might be cheaper to ~ than to pay for repairs.|Có khi ~ còn rẻ hơn sửa.
 A neighbour offered to ~ for us.|Một người hàng xóm ngỏ ý ~ giúp nhà mình.
 Can you help me ~? I left it here.|Bạn giúp mình ~ nhé? Mình nhớ là đã để ở đây.
-What's the safest way to ~?|Làm thế nào để ~ mà không làm hỏng đồ?
+What's the safest way to ~?|Vệ sinh # thế nào là an toàn nhất?
 Should I ~ or leave it at home?|Mình nên ~ hay để ở nhà?
-Could you ~ for a minute?|Bạn có thể ~ một lát được không?
+Could you ~ for a minute?|Bạn có thể trông # giúp mình một lát được không?
 We had to ~, so we missed the bus.|Bọn mình phải ~ nên lỡ xe buýt.
 Let me ~ before we go out.|Để mình ~ rồi mình đi nhé.
 I ~ on my way to school.|Trên đường đi học mình thường ~.
@@ -1402,7 +1421,7 @@ The team set out to ~.|Nhóm bắt tay vào việc ~.|Set out to nhấn mạnh �
 const phraseFamilies=`Quần áo|wash:giặt,iron:ủi,fold:gấp,pack:xếp vào hành lý,hang up:treo,mend:khâu lại|my denim shirt:áo sơ mi vải denim của mình,my cotton dress:váy cotton của mình,my work trousers:quần đi làm của mình,my school uniform:đồng phục học sinh của mình,my linen skirt:chân váy vải lanh của mình,my white blouse:áo kiểu trắng của mình,my striped shirt:áo sơ mi sọc của mình,my summer shorts:quần đùi mùa hè của mình,my cotton pyjamas:bộ đồ ngủ cotton của mình,my kitchen apron:tạp dề làm bếp của mình
 Trong bếp|rinse:rửa qua,peel:gọt vỏ,slice:thái lát,dice:thái hạt lựu,weigh:cân,grate:bào sợi|the carrots:cà rốt,the potatoes:khoai tây,the cucumbers:dưa chuột,the apples:táo,the radishes:củ cải,the pears:lê,the courgettes:bí ngòi,the sweet potatoes:khoai lang,the green mangoes:xoài xanh,the turnips:củ cải tròn
 Việc nhà|clean:lau sạch,move:di chuyển,measure:đo,paint:sơn,replace:thay mới,repair:sửa|the kitchen table:bàn bếp,the wooden bench:ghế băng gỗ,the garden gate:cổng vườn,the bedroom door:cửa phòng ngủ,the bookshelf:kệ sách,the shoe rack:kệ giày,the bedside table:tủ đầu giường,the dining chairs:ghế ăn,the bathroom cabinet:tủ trong phòng tắm,the window frame:khung cửa sổ
-Đồ dùng cá nhân|find:tìm,clean:vệ sinh,bring:mang theo,look after:trông nom,go back for:quay lại lấy,put away:cất|my backpack:ba lô của mình,my umbrella:ô của mình,my camera:máy ảnh của mình,my laptop:máy tính xách tay của mình,my suitcase:va li của mình,my guitar:đàn ghi-ta của mình,my skateboard:ván trượt của mình,my tablet:máy tính bảng của mình,my sleeping bag:túi ngủ của mình,my sports bag:túi thể thao của mình
+Đồ dùng cá nhân|find:tìm,clean:vệ sinh,bring:mang theo,look after:trông giúp,go back for:quay lại lấy,put away:cất|my backpack:ba lô của mình,my umbrella:ô của mình,my camera:máy ảnh của mình,my laptop:máy tính xách tay của mình,my suitcase:va li của mình,my guitar:đàn ghi-ta của mình,my skateboard:ván trượt của mình,my tablet:máy tính bảng của mình,my sleeping bag:túi ngủ của mình,my sports bag:túi thể thao của mình
 Quanh khu phố|walk past:đi bộ ngang qua,wait outside:đợi bên ngoài,meet you near:gặp bạn gần,cycle to:đạp xe đến,take a taxi to:đi taxi đến,stop by:ghé qua|the local museum:bảo tàng địa phương,the post office:bưu điện,the train station:ga tàu,the town hall:tòa thị chính,the bookshop:hiệu sách,the cinema:rạp chiếu phim,the shopping centre:trung tâm mua sắm,the bakery:tiệm bánh,the new supermarket:siêu thị mới,the art gallery:phòng tranh
 Chăm sóc cây|water:tưới,plant:trồng,prune:cắt tỉa,photograph:chụp ảnh,check on:kiểm tra tình trạng,move:chuyển chỗ cho|the rose bushes:các bụi hồng,the tomato plants:các cây cà chua,the lemon trees:các cây chanh vàng,the grapevines:các dây nho,the lavender plants:các cây oải hương,the pepper plants:các cây ớt,the apple trees:các cây táo,the blueberry bushes:các bụi việt quất,the jasmine plants:các cây hoa nhài,the young trees:các cây non
 Đón khách|greet:chào đón,pick up:đi xe đến đón,call:gọi điện cho,invite:mời,introduce you to:giới thiệu bạn với,say goodbye to:chào tạm biệt|my neighbours:hàng xóm của mình,my cousins:anh chị em họ của mình,my grandparents:ông bà của mình,my old classmates:bạn học cũ của mình,my teammates:đồng đội của mình,my aunt and uncle:cô chú của mình,our guests from Hue:khách từ Huế của chúng ta,our new neighbours:hàng xóm mới của chúng ta,the exchange students:các học sinh trao đổi,the visiting team:đội khách
@@ -1449,6 +1468,50 @@ Lao động và xã hội|investigate:khảo sát,explain:giải thích,measure:
 Bảo tồn văn hóa|record:ghi lại,study:nghiên cứu,preserve:gìn giữ,translate:dịch,interpret:diễn giải,compare:so sánh|oral histories:tư liệu lịch sử truyền miệng,ancient inscriptions:văn khắc cổ,traditional songs:bài hát truyền thống,folk narratives:truyện dân gian,historical accounts:tường thuật lịch sử,personal testimonies:lời chứng cá nhân,local legends:truyền thuyết địa phương,travel diaries:nhật ký hành trình,ceremonial texts:văn bản nghi lễ,regional sayings:tục ngữ địa phương`.split('\n')
 const skippedPairs={1:[1],2:[25,55],4:[41],11:[0,39],14:[51],17:[12,42],18:[41],20:[1,51],22:[13,37],26:[25],28:[7,10],33:[34],34:[5,50],35:[15],37:[45],45:[50],47:[20]}
 const specificScenes={
+    "put away my skateboard":["Dad asked me to ~ so nobody would trip over it.", "Bố bảo mình cất ván trượt đi để không ai vấp phải."],
+    "go back for my guitar":["We were halfway to rehearsal when I realised I'd have to ~.", "Đi được nửa đường đến chỗ tập mình mới nhận ra phải quay lại lấy đàn ghi-ta."],
+    "bring my laptop":["Do I have to ~ to the workshop?", "Mình có phải mang theo máy tính xách tay đến buổi tập huấn không?"],
+    "clean my camera":["Can you show me how to ~ after a day at the beach?", "Bạn chỉ mình cách vệ sinh máy ảnh sau một ngày ở biển nhé?"],
+    "clean my sports bag":["I need to ~. A bottle of shampoo leaked inside it.", "Mình phải giặt túi thể thao vì chai dầu gội bị rò ra trong túi."],
+    "bring my suitcase":["Is there enough room in the boot for me to ~?", "Cốp xe có đủ chỗ để mình mang theo va li không?"],
+    "put away my umbrella":["I'll ~ as soon as we get indoors.", "Vào nhà là mình sẽ cất ô ngay."],
+    "clean my suitcase":["I use a soft brush to ~ after every trip.", "Sau mỗi chuyến đi mình dùng bàn chải mềm để vệ sinh va li."],
+    "put away my sleeping bag":["I'll ~ once it's completely dry.", "Khi nào túi ngủ khô hẳn mình sẽ cất đi."],
+    "look after my skateboard":["Will you ~ while I'm in the shop?", "Bạn trông ván trượt giúp mình trong lúc mình vào cửa hàng nhé?"],
+    "put away my camera":["I'd better ~ before the sand gets in.", "Mình nên cất máy ảnh trước khi cát lọt vào."],
+    "go back for my umbrella":["It started raining, so I had to ~.", "Trời bắt đầu mưa nên mình phải quay lại lấy ô."],
+    "clean my guitar":["What should I use to ~ without scratching the finish?", "Mình nên dùng gì để lau đàn ghi-ta mà không làm xước lớp sơn?"],
+    "look after my tablet":["Mum agreed to ~ while I went swimming.", "Mẹ nhận trông máy tính bảng giúp mình trong lúc mình đi bơi."],
+    "bring my skateboard":["Should I ~ to the park today?", "Hôm nay ra công viên mình có nên mang theo ván trượt không?"],
+    "look after my umbrella":["Could you ~ while I try on this coat?", "Bạn giữ ô giúp mình trong lúc mình thử áo khoác này nhé?"],
+    "look after my sleeping bag":["Can you ~ while I put up the tent?", "Bạn trông túi ngủ giúp mình trong lúc mình dựng lều được không?"],
+    "bring my tablet":["I forgot to ~ to class this morning.", "Sáng nay mình quên mang máy tính bảng đến lớp."],
+    "find my guitar":["I can't ~ anywhere. Did you lend it to someone?", "Mình tìm mãi chẳng thấy đàn ghi-ta. Bạn cho ai mượn rồi à?"],
+    "go back for my laptop":["I left the office early but had to ~.", "Mình rời văn phòng sớm nhưng phải quay lại lấy máy tính xách tay."],
+    "clean my backpack":["Can I ~ in the washing machine?", "Mình giặt ba lô bằng máy được không?"],
+    "look after my sports bag":["Would you ~ while I get changed?", "Bạn trông túi thể thao giúp mình trong lúc mình thay đồ nhé?"],
+    "bring my sleeping bag":["Do I need to ~ on the school trip?", "Chuyến đi sắp tới của trường mình có cần mang theo túi ngủ không?"],
+    "look after my laptop":["Could you ~ while I order coffee?", "Bạn trông máy tính xách tay giúp mình trong lúc mình đi gọi cà phê nhé?"],
+    "clean my umbrella":["How do I ~ without damaging the fabric?", "Làm sao để vệ sinh ô mà không làm hỏng vải?"],
+    "move the wooden bench":["It took two of us to ~ out of the rain.", "Phải hai người bọn mình mới khiêng được ghế băng gỗ vào chỗ khô ráo."],
+    "measure the bathroom cabinet":["Could you ~? I need to know how wide the shelves are.", "Bạn đo tủ trong phòng tắm giúp mình nhé? Mình cần biết các ngăn rộng bao nhiêu."],
+    "move the kitchen table":["Let's ~ closer to the window.", "Mình kê bàn bếp gần cửa sổ hơn nhé."],
+    "measure the wooden bench":["I'll ~ to see if three people can sit on it.", "Mình sẽ đo ghế băng gỗ xem có đủ chỗ cho ba người ngồi không."],
+    "move the bedside table":["Can you help me ~ so I can plug in the lamp?", "Bạn giúp mình dịch tủ đầu giường ra để mình cắm đèn nhé?"],
+    "measure the kitchen table":["I forgot to ~ before buying the tablecloth.", "Mình quên đo bàn bếp trước khi mua khăn trải bàn."],
+    "repair the bedroom door":["The landlord sent someone to ~ because it wouldn't close.", "Chủ nhà đã cho người đến sửa cửa phòng ngủ vì cửa không đóng được."],
+    "measure the bedside table":["We should ~ before ordering a glass top.", "Mình nên đo tủ đầu giường trước khi đặt tấm kính phủ mặt tủ."],
+    "move the bookshelf":["Please take the books off before we ~.", "Bạn lấy hết sách xuống trước khi mình chuyển kệ sách nhé."],
+    "measure the shoe rack":["Let's ~ to see if it fits behind the door.", "Mình đo kệ giày xem có vừa chỗ sau cửa không nhé."],
+    "repair the bathroom cabinet":["I can ~ if you find the missing hinge.", "Nếu bạn tìm được chiếc bản lề bị mất thì mình có thể sửa tủ trong phòng tắm."],
+    "clean the window frame":["Use an old toothbrush to ~ around the edges.", "Dùng bàn chải đánh răng cũ để lau sạch các mép khung cửa sổ."],
+    "clean the garden gate":["I'll ~ once the mud dries.", "Đợi bùn khô rồi mình sẽ lau sạch cổng vườn."],
+    "move the bedroom door":["The builder wants to ~ to the other end of the wall.", "Thợ xây muốn chuyển cửa phòng ngủ sang đầu kia của bức tường."],
+    "measure the bookshelf":["Did you ~ to check whether it would fit in the lift?", "Bạn đã đo kệ sách xem có vừa thang máy không?"],
+    "move the window frame":["Could you help me ~ into the garage before it rains?", "Bạn giúp mình khiêng khung cửa sổ vào gara trước khi trời mưa nhé?"],
+    "move the garden gate":["We'll have to ~ to make room for a driveway.", "Mình sẽ phải dời cổng vườn để chừa chỗ làm lối xe vào."],
+    "repair the bedside table":["Dad used wood glue to ~.", "Bố dùng keo dán gỗ để sửa tủ đầu giường."],
+    "measure the window frame":["Can you ~ for the new blinds?", "Bạn đo khung cửa sổ để lắp rèm mới giúp mình nhé?"],
     "stop by the shopping centre":["I'll ~ to pick up your glasses.", "Mình sẽ ghé qua trung tâm mua sắm để lấy kính cho bạn."],
     "cycle to the shopping centre":["It takes me twenty minutes to ~.", "Mình mất hai mươi phút đạp xe đến trung tâm mua sắm."],
     "take a taxi to the shopping centre":["Shall we ~ and walk home?", "Mình đi taxi đến trung tâm mua sắm rồi đi bộ về nhé?"],

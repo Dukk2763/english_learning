@@ -43,7 +43,11 @@ with sync_playwright() as pw:
     keep('[usageRun.pos,usageRun.errors,currentPlus.done]')
     assert ev('usageRun.errors.length===1&&!currentPlus.done')
     ev('examHome()')
-    assert p.locator('.examShortcuts button').count()==4
+    assert p.locator('.examShortcuts button').all_text_contents()==['324 đề cụm từ · 3 phút','THPT theo chuyên đề','Tạo đề theo kỹ năng','Luyện thi nhanh','Luyện theo mốc điểm']
+    for n in range(5):
+        p.locator('.examShortcuts button').nth(n).tap()
+        assert ev("!!document.querySelector('dialog[open]')||!document.querySelector('.examShortcuts')")
+        ev("document.querySelectorAll('dialog[open]').forEach(d=>d.close());examHome()")
     for i in [0,2]:
         ev(f'openExam({i},true);switchSection(1);beginSection();jump(current().blocks.findIndex(b=>b.qs.length>1))')
         ev("goExamQuestion(current().blocks[session.bi].start+1);setAnswer(upgrade.k,'draft')")
