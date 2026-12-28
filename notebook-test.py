@@ -13,6 +13,8 @@ with sync_playwright() as pw:
  assert [3000,3000,0]==ev("""()=>{const seen=new Set(deck.map(x=>norm(x.en)));let ws=phraseUnits.flatMap(u=>u.words);return [ws.length,new Set(ws.map(w=>w.en)).size,ws.filter(w=>!w.en.includes(' ')||seen.has(norm(w.en))).length]}""")
  assert ev("""()=>{
   const all=phraseUnits.flatMap(u=>u.words)
+  if(!all.some(w=>w.en==='dice the apples'&&w.vi==='thái táo thành hạt lựu'))return false
+  if(all.some(w=>/dự phòng phòng khi|hưởng nghỉ ốm hưởng|thái lát .* thật mỏng/.test(w.translation)))return false
   const shapes=ws=>new Set(ws.map(w=>w.s.replace(w.en,'___')))
   if(shapes(all).size<690||new Set(all.map(w=>w.s)).size!==3000)return false
   if(all.some(w=>!w.s.includes(w.en)||/[~#]|undefined/.test(w.s+w.translation)||!w.translation))return false
@@ -28,6 +30,8 @@ with sync_playwright() as pw:
       if(q.p.includes('___')&&!q.p.replace('___',q.a).endsWith(w.s))throw Error('Gap: '+q.p)
       if(q.o.some(x=>x!==q.a&&(!q.phraseNotes[x]||q.phraseNotes[x].includes('undefined'))))throw Error(q.p)
       if(new Set(q.o.map(norm)).size!==4)throw Error(q.p)
+      const options=q.o.map(o=>all.find(x=>x.en===o||x.vi===o))
+      if(options.some((x,i)=>options.slice(i+1).some(y=>!distinctPhrase(x,y))))throw Error(q.p)
       checked++
      }
     }
