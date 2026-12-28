@@ -59,11 +59,11 @@ function examHome(){
  <button onclick="lab('scores')">Luyện theo mốc điểm</button>
  </div>
  <details class="examInstructions"><summary>Cấu trúc đề và cách tính giờ</summary><p>Mỗi kỳ thi có 10 đề tự luyện và 10 bộ phối lại. Bộ 11–20 dùng lại câu hỏi, bài đọc và âm thanh của đề 1–10. Nguồn được ghi ở mỗi nhóm câu. Đề 3–10 dùng giọng tổng hợp và có một số dạng câu, cấu trúc bài đọc lặp lại. · Bạn có thể làm các kỹ năng theo thứ tự tùy chọn. Đổi kỹ năng trong đề sẽ tạm dừng phần cũ. Chuyển tab trình duyệt vẫn tính giờ. Mỗi kỹ năng bắt đầu khi bạn bấm vào thi. Bài làm gần nhất lưu trong trình duyệt này.</p></details>
- <div class="filters" id="examTabs">${['Tất cả','TOEIC','IELTS','THPT'].map((x,i)=>'<button class="'+(i?'':'active')+'" onclick="desk.examTab('+i+')">'+x+'</button>').join('')}</div><section data-paper="3"><h3>Đề THPT độc lập</h3><div class="filters">${Object.entries(independentSheets).map(([code,p])=>`<button onclick="schoolPaper(${code})">${p.name} · 40 câu</button>`).join('')}</div><h3>Tiếng Anh THPT theo năm</h3>
+ <div class="filters" id="examTabs">${['Tất cả','TOEIC','IELTS','THPT'].map((x,i)=>'<button class="'+(i?'':'active')+'" onclick="desk.examTab('+i+')">'+x+'</button>').join('')}</div><section data-paper="3">${skillPaperMenu(3)}<h3>Đề THPT độc lập</h3><div class="filters">${Object.entries(independentSheets).map(([code,p])=>`<button onclick="schoolPaper(${code})">${p.name} · 40 câu</button>`).join('')}</div><h3>Tiếng Anh THPT theo năm</h3>
  <div class="filters">${schoolPapers.map(p=>`<button onclick="schoolPaper(${p.year},false,true)">${p.year}</button>`).join('')}</div>
  <details><summary>30 đề cụm từ · 5 phút mỗi đề</summary><div class="filters">${typeof flashTopics==='undefined'?'':flashTopics.slice(645,675).map((t,i)=>`<button onclick="schoolPaper(${i+1},true)">${i+1}. ${t.title.slice(10)}</button>`).join('')}</div></details>
  </section><h3 id="examGroup">TOEIC và IELTS</h3>
- <div class="filters"><button data-extra-course="1" onclick="extraPaper(0)">TOEIC Part 7 · Đề 01 · 20 câu</button><button data-extra-course="2" onclick="extraPaper(1)">IELTS Reading · Đề 01 · 13 câu</button><button data-extra-course="1" onclick="extraPaper(2)">TOEIC Part 7 · Đề 02 · 20 câu</button><button data-extra-course="2" onclick="extraPaper(3)">IELTS Reading · Đề 02 · 13 câu</button><button data-extra-course="1" onclick="extraPaper(4)">TOEIC Part 7 · Đề 03 · 10 câu</button><button data-extra-course="2" onclick="extraPaper(5)">IELTS Reading · Đề 03 · 10 câu</button></div>
+ ${skillPaperMenu(1)}${skillPaperMenu(2)}
  <div class="testgrid">${tests.map((t,i)=>{
  const a=readAttempt(i)
  return `<section data-paper="${isToe(i)?1:2}" class="panel"><small>${isToe(i)?'200 câu · 120 phút':'80 câu + 2 bài viết + 3 phần nói · 163 phút'}</small><h3>${t.name}</h3><p>${t.sections.map(s=>s.name+' '+s.min+'′').join(' · ')}</p>${a?'<b>'+ (a.done?'Đã nộp · '+summary(i,a):'Đang làm · '+t.sections[a.si].name)+'</b>':''}${btn(a?a.done?'Xem lời giải':'Tiếp tục':'Xem hướng dẫn','openExam('+i+')')}</section>`
@@ -1151,7 +1151,7 @@ function extraPaper(id){
   const score=qs.filter((q,i)=>ok(i)).length
   learning.history=[dayKey()+' · '+title+' · '+score+'/'+qs.length,...(learning.history||[])].slice(0,50)
   qs.forEach((q,i)=>{
-   const item={p:q.p,a:q.a,o:q.o,e:q.e,body:q.lines.join('\n'),course:sheet.course,skill:'Đọc hiểu',originQuiz:title}
+   const item={p:q.p,a:q.a,o:q.o,e:q.e,body:sheet.grammar?'':q.lines.join('\n'),course:sheet.course,skill:sheet.grammar?'Ngữ pháp':'Đọc hiểu',originQuiz:title}
    const key=upgrade.identity(item,title),errors=desk.data.quickErrors??={}
    studyHub.record(item,title,ok(i))
    if(ok(i))delete errors[key]
@@ -1169,25 +1169,32 @@ function extraPaper(id){
  const same=state.done&&q.a!=='Not Given'
  desk.modal(title,'<div class="filters" style="position:sticky;top:0;background:var(--paper);z-index:2"><button id="extraMap">Câu '+(i+1)+' / '+qs.length+' ▾</button><b id="extraTime">'+(state.done?'Đúng '+score+'/'+qs.length:'')+'</b><button id="extraJump">Đến câu hỏi</button></div>'+
  '<div hidden id="extraNumbers"><div class="filters">'+qs.map((x,j)=>'<button data-go="'+j+'" aria-current="'+(j===i)+'">'+(j+1)+(state.done?(ok(j)?' ✓':' ✗'):ans[j]?.trim()?' •':'')+'</button>').join('')+'</div></div>'+
- '<article lang="en"><b>'+safe(q.title)+'</b>'+q.lines.map((line,k)=>'<p id="extraLine'+k+'">'+(same&&k===q.n?'<mark>'+safe(line)+'</mark>':safe(line))+'</p>').join('')+'</article>'+
+ (sheet.grammar&&!state.done?'':'<article lang="en"><b>'+safe(q.title)+'</b>'+q.lines.map((line,k)=>'<p id="extraLine'+k+'">'+(same&&k===q.n?'<mark>'+safe(line)+'</mark>':safe(line))+'</p>').join('')+'</article>')+
  '<section id="extraPrompt" style="scroll-margin-top:110px"><b>'+safe(q.p)+'</b>'+
  (q.o.length?q.o.map((v,j)=>'<label class="item" style="display:block;padding:12px"><input type="radio" name="extraOption" value="'+j+'" '+(ans[i]===v?'checked':'')+' '+(state.done?'disabled':'')+'> '+safe(v)+'</label>').join(''):'<input id="extraInput" aria-label="Một từ" autocomplete="off" spellcheck="false" '+(state.done?'readonly':'')+'>')+
- (state.done?'<p><b class="'+(ok(i)?'answerRight':'answerWrong')+'">'+(ok(i)?'✓ Đúng':'✗ '+safe(ans[i]||'Bỏ trống'))+' · '+safe(q.a)+'</b></p><p>'+safe(q.e)+'</p><button id="extraProof">'+(same?'Xem dẫn chứng':'Đọc lại ngữ cảnh')+'</button>':'')+controls+'</section>'+
- (state.done?(score<qs.length?'<button id="retryReading">Ôn câu sai và bỏ trống</button>':'')+vocabulary:'')+'<button class="link" id="extraBack">Phòng thi</button>')
+ (state.done?'<p><b class="'+(ok(i)?'answerRight':'answerWrong')+'">'+(ok(i)?'✓ Đúng':'✗ '+safe(ans[i]||'Bỏ trống'))+' · '+safe(q.a)+'</b></p><p>'+safe(q.e)+'</p><button id="extraProof">'+(sheet.grammar?'Nghe câu hoàn chỉnh':same?'Xem dẫn chứng':'Đọc lại ngữ cảnh')+'</button>':'')+controls+'</section>'+
+ (state.done?(score<qs.length?'<button id="retryReading">Ôn câu sai và bỏ trống</button>':'')+(sheet.grammar?grammarReport(sheet,ok):'')+vocabulary:'')+'<button class="link" id="extraBack">Phòng thi</button>')
  const jump=()=>el('extraPrompt').scrollIntoView({block:'start'})
- const go=j=>{state.index=j;desk.save();extraPaper(id);if(qs[j].lines===q.lines)jump()}
+ const go=j=>{if(!qs[j])return;state.index=j;desk.save();extraPaper(id);if(qs[j].lines===q.lines&&j!==i)jump()}
  el('extraBack').onclick=back
  el('extraJump').onclick=jump
+ el('extraJump').hidden=sheet.grammar
+ if(sheet.grammar&&state.done)el('extraPrompt').querySelector('b').textContent=q.topic
  el('extraMap').onclick=()=>el('extraNumbers').hidden=!el('extraNumbers').hidden
  el('extraNumbers').querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.go))
  el('extraPrev').onclick=()=>go(i-1)
  el('extraNext').onclick=()=>go(i+1)
  if(el('extraInput'))el('extraInput').value=ans[i]||''
  if(state.done){
-  const menu='<button onclick="extraPaper('+id+')">Về kết quả đọc</button>'
+  const menu='<button onclick="extraPaper('+id+')">Về kết quả</button>'
   if(el('retryReading'))el('retryReading').onclick=()=>{
-   const missed=qs.filter((q,j)=>!ok(j)).map(q=>({p:q.p,a:q.a,o:q.o,e:q.e,body:q.lines.join('\n'),course:sheet.course,skill:'Đọc hiểu',originQuiz:title}))
+   const missed=qs.filter((q,j)=>!ok(j)).map(q=>({p:q.p,a:q.a,o:q.o,e:q.e,body:sheet.grammar?'':q.lines.join('\n'),course:sheet.course,skill:sheet.grammar?'Ngữ pháp':'Đọc hiểu',originQuiz:title}))
    desk.quiz(missed,0,title,menu)
+  }
+  if(el('focusGrammar'))el('focusGrammar').onclick=()=>{
+   const topic=el('focusGrammar').textContent.split(' · ')[1]
+   const items=qs.filter(x=>x.topic===topic).map(x=>({p:x.p,o:desk.shuffle([...x.o]),a:x.a,e:x.lines[0]+' '+x.e,course:sheet.course,skill:'Ngữ pháp'}))
+   desk.quiz(desk.shuffle(items),0,title+' · '+topic,menu)
   }
   el('extraTerms').onclick=()=>{
    const items=sheet.terms.map(([en,vi])=>{
@@ -1197,7 +1204,7 @@ function extraPaper(id){
    })
    desk.quiz(desk.shuffle(items),0,title+' · Từ vựng',menu)
   }
-  el('extraProof').onclick=()=>el('extraLine'+q.n).scrollIntoView({block:'center'})
+  el('extraProof').onclick=()=>sheet.grammar?speak(q.lines[0]):el('extraLine'+q.n).scrollIntoView({block:'center'})
   el('extraReset').onclick=()=>{if(confirm('Xóa câu trả lời để thi lại?')){delete runs[id];desk.save();intro()}}
   desk.dialog.querySelectorAll('[data-save-term]').forEach(b=>b.onclick=()=>{
    const [en,vi]=sheet.terms[b.dataset.saveTerm],words=desk.data.words??={}
@@ -1220,4 +1227,220 @@ function extraPaper(id){
  else el('extraInput').oninput=e=>save(e.target.value)
  el('extraSubmit').onclick=()=>{if(confirm('Đã làm '+count()+'/'+qs.length+' câu. Nộp bài?'))finish()}
  desk.timer=setInterval(tick,500);tick()
+}
+
+const partFiveRows=`The maintenance team will inspect the lift ___ the store opens at nine.|before/during/within/despite|Liên từ|Đội bảo trì sẽ kiểm tra thang máy trước khi cửa hàng mở lúc chín giờ.|Before nối với mệnh đề the store opens. During và within cần cụm danh từ chỉ thời gian, còn despite chỉ sự nhượng bộ.|maintenance team|đội bảo trì
+Please keep a copy of the receipt for ___ records.|your/yours/you/yourself|Đại từ|Vui lòng giữ một bản sao biên lai để lưu hồ sơ.|Trước danh từ records cần tính từ sở hữu your. Yours đứng độc lập, you là đại từ nhân xưng và yourself là đại từ phản thân.|keep a copy|giữ một bản sao
+The committee postponed ___ a chairperson until all members were present.|electing/elect/to elect/elected|Động từ|Ủy ban hoãn việc bầu chủ tịch cho đến khi mọi thành viên có mặt.|Postpone đi với danh từ hoặc V-ing. Elect và to elect không theo mẫu này, còn elected không biểu thị hành động được hoãn.|chairperson|chủ tịch
+The report provides a ___ breakdown of costs by region.|detailed/detailing/details/in detail|Từ loại|Báo cáo trình bày chi tiết các khoản chi phí theo khu vực.|Detailed là tính từ bổ nghĩa cho breakdown. Detailing chỉ hành động mô tả, details là danh từ số nhiều và in detail là cụm trạng ngữ.|breakdown of costs|bảng phân tích chi phí
+Orders placed after 5 p.m. ___ on the next business day.|will be processed/will process/have processing/are processing|Động từ|Đơn đặt sau 5 giờ chiều sẽ được xử lý vào ngày làm việc tiếp theo.|Đơn hàng nhận tác động nên cần bị động will be processed. Will process và are processing là chủ động, còn have processing không phải dạng hoàn thành.|business day|ngày làm việc
+Our technicians can usually identify the fault ___ a few minutes.|within/among/across/against|Giới từ|Kỹ thuật viên của chúng tôi thường tìm ra lỗi chỉ trong vài phút.|Within đặt giới hạn thời gian. Among chỉ trong một nhóm, across chỉ sự trải rộng và against chỉ sự đối lập hoặc tiếp xúc.|identify the fault|xác định lỗi
+Of the two proposals, the second is ___ expensive to implement.|less/least/little/few|So sánh|Trong hai đề xuất, đề xuất thứ hai ít tốn kém hơn khi triển khai.|So sánh hai phương án dùng less expensive. Least là so sánh nhất, còn little và few biểu thị lượng.|proposals|các đề xuất
+Visitors ___ badges have expired must report to reception.|whose/who/whom/which|Đại từ|Khách có thẻ hết hạn phải đến trình diện tại quầy lễ tân.|Whose badges chỉ thẻ của khách. Who và whom thay cho người chứ không chỉ sở hữu. Which cũng không thể đứng ở vị trí này để chỉ chủ thẻ.|badges|thẻ ra vào
+The bakery has seen a sharp ___ in demand for rye bread.|increase/increasing/increasingly/increased|Từ loại|Tiệm bánh ghi nhận nhu cầu bánh mì lúa mạch đen tăng mạnh.|A sharp cần một danh từ trung tâm là increase. Increasing và increased thường bổ nghĩa cho danh từ, increasingly là trạng từ.|rye bread|bánh mì lúa mạch đen
+Ms Patel has managed the Bristol branch ___ it opened in 2019.|since/for/during/while|Liên từ|Bà Patel đã quản lý chi nhánh Bristol từ khi chi nhánh mở cửa năm 2019.|Since nối mốc bắt đầu với hiện tại hoàn thành. For đi với khoảng thời gian, during đi với danh từ, while chỉ hai sự việc đồng thời.|branch|chi nhánh
+All laboratory samples must remain ___ sealed during transport.|tightly/tightness/tighten/tightening|Từ loại|Tất cả mẫu thí nghiệm phải được đậy kín trong khi vận chuyển.|Trạng từ tightly bổ nghĩa cho sealed. Tightness là danh từ, tighten là động từ và tightening là dạng V-ing.|laboratory samples|mẫu thí nghiệm
+The hotel offers a shuttle service ___ the airport and the convention centre.|between/among/along/against|Giới từ|Khách sạn cung cấp xe đưa đón giữa sân bay và trung tâm hội nghị.|Between A and B nối hai điểm cụ thể. Among chỉ một nhóm, along chỉ dọc theo và against không nối hai địa điểm.|shuttle service|dịch vụ xe đưa đón
+The supplier agreed ___ the damaged panels at no extra cost.|to replace/replacing/replaced/replace|Động từ|Nhà cung cấp đồng ý thay những tấm bị hỏng mà không tính thêm phí.|Agree to do something là đồng ý thực hiện. Không dùng trực tiếp V-ing, quá khứ phân từ hoặc nguyên mẫu thiếu to sau agreed ở đây.|at no extra cost|không tính thêm phí
+___ the heavy snowfall, all morning flights landed on time.|Despite/Although/Because/Even|Giới từ|Dù tuyết rơi dày, tất cả các chuyến bay buổi sáng đều hạ cánh đúng giờ.|Despite đi với cụm danh từ. Although và because cần mệnh đề, còn even đứng một mình không tạo quan hệ nhượng bộ phù hợp.|on time|đúng giờ
+The new scanner works twice as ___ as the old one.|quickly/quicker/quickest/quickness|So sánh|Máy quét mới hoạt động nhanh gấp đôi máy cũ.|Twice as ... as cần dạng gốc của trạng từ bổ nghĩa cho works. Quicker và quickest là các dạng so sánh, quickness là danh từ.|scanner|máy quét
+Neither the director nor her assistants ___ available for comment yesterday.|were/was/is/has been|Động từ|Hôm qua cả giám đốc lẫn các trợ lý của bà đều không thể trả lời phỏng vấn.|Sau neither ... nor, động từ hòa hợp với assistants gần nhất, số nhiều. Yesterday yêu cầu quá khứ nên chọn were.|available for comment|có thể trả lời phỏng vấn
+Please ___ the attached form and return it by Friday.|complete/completely/completion/completing|Từ loại|Vui lòng điền mẫu đính kèm và gửi lại chậm nhất vào thứ Sáu.|Câu yêu cầu dùng động từ nguyên mẫu complete song song với return. Completely là trạng từ, completion là danh từ, completing thiếu trợ động từ.|attached form|mẫu đính kèm
+Clients can reschedule their appointments ___ they give at least one day's notice.|provided that/in spite of/as well as/regardless of|Liên từ|Khách có thể đổi lịch hẹn với điều kiện báo trước ít nhất một ngày.|Provided that giới thiệu điều kiện với chủ ngữ they. In spite of và regardless of đi với cụm danh từ, as well as mang nghĩa bổ sung.|reschedule|đổi lịch
+The firm hired an interpreter to ___ negotiations with the overseas buyer.|facilitate/facility/facilitation/facilities|Từ loại|Công ty thuê phiên dịch viên để giúp việc đàm phán với khách mua nước ngoài diễn ra thuận lợi.|To chỉ mục đích cần động từ facilitate. Facility và facilities là danh từ chỉ cơ sở, facilitation là danh từ chỉ sự hỗ trợ.|interpreter|phiên dịch viên
+Each of the rental cars ___ equipped with a navigation system.|is/are/have/were|Động từ|Mỗi xe cho thuê đều được trang bị hệ thống định vị.|Chủ ngữ chính each là số ít nên dùng is equipped. Are và were dùng cho số nhiều. Have thiếu been để tạo bị động.|navigation system|hệ thống định vị
+The retailer will issue a refund upon ___ of the original receipt.|presentation/presenting/presents/presented|Từ loại|Nhà bán lẻ sẽ hoàn tiền khi khách xuất trình biên lai gốc.|Upon presentation of là cụm danh từ cố định. Presenting phải nhận tân ngữ trực tiếp, không cần of. Presents và presented không phù hợp vị trí này.|issue a refund|hoàn tiền
+The venue is large enough to accommodate ___ who registered for the seminar.|everyone/every/all of/each other|Đại từ|Địa điểm đủ rộng cho tất cả những người đã đăng ký hội thảo.|Everyone là đại từ đứng độc lập trước who. Every cần danh từ, all of cần bổ ngữ và each other biểu thị quan hệ qua lại.|accommodate|đủ chỗ cho
+The sales figures were considerably ___ than analysts had predicted.|higher/high/highest/highly|So sánh|Doanh số cao hơn đáng kể so với dự đoán của các nhà phân tích.|Than yêu cầu so sánh hơn higher. High là dạng gốc, highest là so sánh nhất và highly là trạng từ.|sales figures|số liệu bán hàng
+By the time the auditor arrived, the staff ___ all the invoices.|had filed/will file/file/are filing|Động từ|Khi kiểm toán viên đến, nhân viên đã lưu xong toàn bộ hóa đơn.|Việc lưu hóa đơn hoàn tất trước mốc arrived trong quá khứ nên dùng had filed. Các lựa chọn còn lại ở hiện tại hoặc tương lai.|invoices|hóa đơn
+The manager divided the workload ___ among the four teams.|evenly/evenness/evening/evens|Từ loại|Quản lý chia đều khối lượng công việc cho bốn nhóm.|Evenly là trạng từ chỉ cách chia. Evenness là danh từ, evening thường chỉ buổi tối và evens là động từ chia ngôi.|workload|khối lượng công việc
+A revised timetable will be posted as soon as the repairs ___ complete.|are/will be/has been/being|Động từ|Lịch mới sẽ được đăng ngay khi việc sửa chữa hoàn tất.|Mệnh đề thời gian với as soon as dùng hiện tại đơn cho tương lai. Repairs số nhiều nên dùng are. Being không làm động từ chính.|revised timetable|lịch đã điều chỉnh
+Employees may use either the online portal ___ the mobile app to submit claims.|or/nor/and/but|Liên từ|Nhân viên có thể dùng cổng trực tuyến hoặc ứng dụng điện thoại để gửi yêu cầu thanh toán.|Either đi với or để chỉ hai lựa chọn. Nor đi với neither, and với both, but biểu thị tương phản.|submit claims|gửi yêu cầu thanh toán
+The landlord is responsible ___ maintaining the shared garden.|for/of/to/with|Giới từ|Chủ nhà chịu trách nhiệm chăm sóc khu vườn dùng chung.|Responsible for đi với nhiệm vụ dạng V-ing. Responsible to thường chỉ người mà ta phải báo cáo. Of và with không tạo cụm này.|shared garden|khu vườn dùng chung
+The earlier you confirm your booking, the ___ options you will have.|more/most/much/many|So sánh|Bạn xác nhận đặt chỗ càng sớm thì càng có nhiều lựa chọn.|Cấu trúc the + so sánh hơn, the + so sánh hơn cần more. Most là so sánh nhất, much và many chỉ lượng ở dạng gốc.|confirm your booking|xác nhận đặt chỗ
+The courier left the parcel with a neighbour because ___ was at home.|nobody/no/none of/any|Đại từ|Người giao hàng gửi kiện hàng ở nhà hàng xóm vì không có ai ở nhà.|Nobody có thể làm chủ ngữ số ít. No cần danh từ, none of cần bổ ngữ, còn any không mang nghĩa phủ định ở đây.|parcel|kiện hàng`.split('\n').map(line=>line.split('|'))
+function addGrammarPaper(rows,school=false){
+lingoIndependentReading.push({
+ school,name:school?'THPT · Ngữ pháp':'TOEIC · Part 5',number:'01',course:school?0:1,minutes:school?8:15,grammar:true,
+ guide:'Chọn từ hoặc cụm từ điền vào mỗi chỗ trống. Sau khi nộp, xem bản dịch, nghe câu hoàn chỉnh và luyện lại nhóm ngữ pháp yếu nhất.',
+ terms:rows.map(x=>x.slice(5)),
+ questions:rows.map(([p,options,topic,vi,why],i)=>{
+  const o=options.split('/'),a=o.shift()
+  o.splice([2,0,3,1,3,2,1,0,2,1,3,0,1,2,0,3,1,2,3,0,3,1,0,2,0,3,2,1,0,2][i],0,a)
+  return {p,o,a,topic,lines:[p.replace('___',a)],title:'Câu '+((school?1:101)+i),n:0,e:vi+' '+why}
+ })
+})
+}
+addGrammarPaper(partFiveRows)
+addGrammarPaper(`The scholarship covers tuition fees but makes no ___ for accommodation.|provision/provide/provided/providing|Từ loại|Học bổng chi trả học phí nhưng không có khoản hỗ trợ chỗ ở.|Make provision for là dự trù hoặc dành nguồn lực cho việc gì. Sau no cần danh từ provision, các dạng động từ còn lại không phù hợp.|tuition fees|học phí
+I wish I ___ a copy of my essay before the laptop crashed yesterday.|had saved/save/will save/have saved|Động từ|Ước gì tôi đã lưu một bản bài luận trước khi máy tính gặp sự cố hôm qua.|Tiếc một việc đã qua dùng wish + quá khứ hoàn thành. Yesterday và before the laptop crashed xác định mốc đã qua.|essay|bài luận
+The students took turns ___ the younger children across the road.|guiding/guide/guided/to guiding|Động từ|Các học sinh thay phiên nhau dẫn những em nhỏ qua đường.|Take turns doing something nghĩa là lần lượt làm việc gì. Cũng có thể dùng to guide, nhưng trong bốn phương án chỉ guiding đúng dạng.|took turns|thay phiên nhau
+The film was so moving ___ several people stayed in their seats after it ended.|that/which/as/than|Liên từ|Bộ phim cảm động đến mức vài người vẫn ngồi yên sau khi phim kết thúc.|So + tính từ + that + mệnh đề diễn tả kết quả. Than dùng trong so sánh, which mở mệnh đề quan hệ, as không khép được mẫu này.|moving|gây xúc động
+The village ___ my grandparents grew up is now part of a large city.|where/which/whose/what|Đại từ|Ngôi làng nơi ông bà tôi lớn lên giờ là một phần của thành phố lớn.|Grew up cần trạng ngữ nơi chốn. Where thay cho in which, dùng which riêng lẻ sẽ thiếu giới từ in.|grew up|lớn lên
+The school trip was called ___ because the mountain road was blocked.|off/up/in/for|Cụm động từ|Chuyến đi của trường bị hủy vì đường núi bị chặn.|Call off là hủy một kế hoạch. Call up là gọi điện, call in là mời đến hỗ trợ và call for là yêu cầu.|mountain road|đường núi
+Mai came ___ an old postcard while sorting through her grandmother's books.|across/round/forward/down|Cụm động từ|Mai tình cờ tìm thấy tấm bưu thiếp cũ khi sắp xếp sách của bà.|Come across là tình cờ gặp hoặc tìm thấy. Come round là ghé qua hoặc hồi tỉnh, come forward là đứng ra và come down là đi xuống.|postcard|bưu thiếp
+Not until the final page ___ why the narrator had hidden the letter.|did I understand/I understood/I did understand/I would understand|Đảo ngữ|Mãi đến trang cuối tôi mới hiểu tại sao người kể chuyện đã giấu lá thư.|Not until đứng đầu câu buộc đảo trợ động từ. Dùng did + chủ ngữ + nguyên mẫu understand, không dùng trật tự kể thông thường.|narrator|người kể chuyện
+Rarely ___ such a clear explanation of a difficult idea.|have I heard/I have heard/I heard/I am hearing|Đảo ngữ|Hiếm khi tôi được nghe một ý tưởng khó được giải thích rõ ràng như vậy.|Rarely mang nghĩa phủ định đặt ở đầu câu nên đảo have lên trước I. Ba lựa chọn còn lại giữ trật tự câu khẳng định.|clear explanation|lời giải thích rõ ràng
+The library stayed open late ___ students could revise for their exams.|so that/despite/in order to/due to|Liên từ|Thư viện mở cửa đến muộn để học sinh có thể ôn thi.|Sau chỗ trống có chủ ngữ students và động từ could revise nên dùng so that chỉ mục đích. In order to cần nguyên mẫu, despite và due to cần cụm danh từ.|revise for|ôn tập cho
+The girl ___ painting won first prize donated it to the school.|whose/whom/which/who|Đại từ|Cô bé có bức tranh đoạt giải nhất đã tặng bức tranh đó cho trường.|Whose painting nghĩa là bức tranh của cô bé. Who và whom chỉ người nhưng không thể hiện sở hữu, which cũng không thay được whose.|first prize|giải nhất
+Regular practice made a noticeable ___ to his pronunciation.|difference/different/differ/differently|Từ loại|Việc luyện tập đều đặn đã cải thiện rõ rệt cách phát âm của cậu ấy.|Make a difference to là tạo ra thay đổi đối với điều gì. Sau a noticeable cần danh từ, không dùng tính từ different, động từ differ hay trạng từ differently.|regular practice|luyện tập đều đặn`.split('\n').map(line=>line.split('|')),true)
+function grammarReport(sheet,ok){
+ const groups={}
+ sheet.questions.forEach((q,i)=>{
+  const g=groups[q.topic]??={n:0,right:0}
+  g.n++;if(ok(i))g.right++
+ })
+ const rows=Object.entries(groups).sort(([,a],[,b])=>a.right/a.n-b.right/b.n)
+ return '<details><summary>Kết quả theo dạng câu</summary>'+rows.map(([k,g])=>'<p>'+k+' · '+g.right+'/'+g.n+'</p>').join('')+'</details>'+(rows[0][1].right<rows[0][1].n?'<button id="focusGrammar">Luyện thêm · '+rows[0][0]+'</button>':'')
+}
+const independentWriting=[
+ {prompt:'The table shows the percentage of households using four ways of buying groceries at least once a month in the town of Westmere. Households could use more than one method. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+ rows:[['Method','2010','2015','2020'],['Supermarket visit','88%','85%','79%'],['Local market','42%','40%','38%'],['Home delivery','8%','19%','36%'],['Click and collect','2%','12%','28%']],
+ tips:['Nêu hai xu hướng trái chiều và phương thức phổ biến nhất.','Đối chiếu mức tăng từ 8% lên 36% với mức tăng từ 2% lên 28%. Phân biệt điểm phần trăm và phần trăm.','Một hộ có thể chọn nhiều cách mua. Không cộng các cột để suy ra số hộ.'],
+ model:`The table compares how often households in Westmere used four different ways of shopping for groceries, giving the proportion that used each method at least monthly in three separate years.
+
+Overall, visiting a supermarket remained by far the most common choice, although its popularity declined. Both services that allowed people to order groceries in advance gained ground, with home delivery almost catching up with local markets by the end of the period.
+
+In 2010, 88% of households visited a supermarket at least once a month, compared with 42% for local markets. The supermarket figure fell to 85% in 2015 and then to 79% in 2020. Market shopping saw a smaller decline of two percentage points in each five-year interval.
+
+Home delivery, by contrast, rose from 8% to 19% in the first five years and reached 36% in 2020. This left a gap of just two percentage points between delivery and market shopping. Click and collect also grew substantially, from only 2% in 2010 to 28% a decade later, but remained the least widely used option throughout.`},
+ {prompt:'Some people believe that cities should provide free public transport for everyone. Others argue that the money would be better spent on improving services. Discuss both views and give your own opinion. Give reasons for your answer and include any relevant examples from your own knowledge or experience.',
+ tips:['Giải thích riêng lý do ủng hộ miễn phí và lý do ưu tiên cải thiện dịch vụ.','Dùng một tình huống cụ thể để cho thấy chi phí hoặc tần suất xe ảnh hưởng đến quyết định đi lại như thế nào.','Nêu lựa chọn của bạn, kiểm tra xem kết luận có nhất quán với lập luận ở phần thân bài không.'],
+ model:`When a city has money to invest in its transport system, removing fares can seem like the most direct way to help passengers. I would generally spend that money on making buses and trains more dependable, while offering free travel to people who would otherwise struggle to pay.
+
+The strongest argument for abolishing fares is that even a small daily charge can limit a person's choices. Someone looking for work may need to visit several employers in different parts of town in a single week. If every journey costs money, that person may turn down an interview for a job they have little chance of getting. A free network would remove that calculation. It would also help people whose earnings fluctuate and who might find it difficult to prove that they qualify for a discount.
+
+However, many residents cannot use public transport even when they can afford it. Consider a hospital cleaner whose shift starts at six in the morning. If the first bus arrives at the hospital at half past six, a free ticket is of little use. Paying drivers to run an earlier service could give that cleaner a reliable way to get to work and benefit other passengers along the route.
+
+I would therefore ask residents which journeys they regularly have to make by car or taxi and use their answers to identify gaps in the timetable. Once the city can offer a practical alternative for those trips, it can assess whether fares are still keeping people away.
+
+For now, improving the service and protecting passengers on low incomes seems a better use of limited funds than paying for every journey, including those that existing passengers can comfortably afford.`}
+]
+function writingPrompt(k){
+ const t=independentWriting[k]
+ return t.prompt+(t.rows?'\n'+t.rows.map(r=>r.join(' | ')).join('\n'):'')
+}
+function writingPractice(){
+ clearInterval(desk.timer)
+ const title='IELTS Academic · Writing 01'
+ const run=desk.data.writingPractice
+ if(!run){
+  desk.modal(title,'<p>60 phút cho hai bài. Dành khoảng 20 phút mô tả bảng số liệu và 40 phút viết luận. Đổi Task tùy ý. Đồng hồ vẫn chạy khi đóng cửa sổ. Bản nháp lưu trên trình duyệt này.</p><button id="startWriting">Bắt đầu viết</button>')
+  el('startWriting').onclick=()=>{
+   desk.data.writingPractice={end:Date.now()+3600000,k:0,texts:["",""]}
+   desk.save();writingPractice()
+  }
+  return
+ }
+ const finish=()=>{
+  if(run.done)return
+  run.done=true
+  learning.history=[dayKey()+' · '+title+' · '+run.texts.map(t=>wordCount(t)+' từ').join(' / '),...(learning.history||[])].slice(0,50)
+  desk.save();writingPractice()
+ }
+ if(!run.done&&Date.now()>=run.end)return finish()
+ const k=run.k,t=independentWriting[k],target=k?250:150
+ const table=t.rows?'<table style="width:100%;font-size:.87em;table-layout:fixed;text-align:center;overflow-wrap:anywhere"><caption>Westmere · Household grocery shopping</caption>'+t.rows.map((row,r)=>'<tr>'+row.map((v,j)=>!r||!j?'<th scope="'+(j?'col':'row')+'" style="'+(!j?'width:41%;text-align:left':'')+'">'+v+'</th>':'<td>'+v+'</td>').join('')+'</tr>').join('')+'</table>':''
+ const feedback=run.done?'<h4>Tự đối chiếu · Không quy đổi điểm Band</h4><p>'+ (wordCount(run.texts[k])<target?'Còn thiếu '+(target-wordCount(run.texts[k]))+' từ so với yêu cầu.':'Đã đủ số từ tối thiểu.')+'</p><ul>'+t.tips.map(x=>'<li>'+x+'</li>').join('')+'</ul><details><summary>Bài mẫu · '+wordCount(t.model)+' từ</summary><article lang="en" style="white-space:pre-line">'+safe(t.model)+'</article></details>'+aiAction('writing',k,'independent')+'<button id="resetWriting">Viết lại cả hai bài</button>':'<button id="finishWriting">Nộp cả hai bài</button>'
+ desk.modal(title,'<div class="filters"><button id="task0" aria-pressed="'+(!k)+'">Task 1</button><button id="task1" aria-pressed="'+!!k+'">Task 2</button><b id="writingTime"></b></div><b>Task '+(k+1)+' · Tối thiểu '+target+' từ</b><p lang="en">'+safe(t.prompt)+'</p>'+table+'<textarea style="width:100%;box-sizing:border-box;font-size:16px" rows="9" aria-label="Bài viết Task '+(k+1)+'" maxlength="16000" id="writingDraft" lang="en" spellcheck="false" '+(run.done?'readonly':'')+'></textarea><p id="writingCount"></p><div class="filters"><button id="switchTask">Sang Task '+(k?1:2)+'</button></div>'+feedback)
+ const area=el('writingDraft'),time=el('writingTime')
+ const draw=()=>el('writingCount').textContent=run.texts.map((x,j)=>'Task '+(j+1)+' · '+wordCount(x)+' từ').join(' / ')
+ area.value=run.texts[k];draw()
+ for(const j of [0,1])el('task'+j).onclick=()=>{run.k=j;desk.save();writingPractice()}
+ el('switchTask').onclick=()=>el('task'+(1-k)).click()
+ if(run.done){
+  time.textContent='Đã nộp'
+  el('resetWriting').onclick=()=>{if(confirm('Xóa cả hai bài viết để làm lại?')){delete desk.data.writingPractice;desk.save();writingPractice()}}
+  return
+ }
+ area.oninput=()=>{
+  if(Date.now()>=run.end)return finish()
+  run.texts[k]=area.value;desk.save();draw()
+ }
+ el('finishWriting').onclick=()=>{if(confirm(el('writingCount').textContent+'. Nộp cả hai bài?'))finish()}
+ const tick=()=>{
+  if(!time.isConnected||!desk.dialog.open)return clearInterval(desk.timer)
+  const left=Math.ceil((run.end-Date.now())/1000)
+  if(left<=0)return finish()
+  time.textContent=formatTime(left)
+ }
+ desk.timer=setInterval(tick,500);tick()
+}
+const interviewTopics=[
+ ['Học một kỹ năng','What do you enjoy learning in your free time?','When did you last ask somebody for help with a new skill?','Describe a practical skill you learnt from another person. Say who taught you, where you practised, what you found difficult and how you use the skill now.','Why do some people prefer learning from a friend to taking a class?','How should employers decide which skills to teach at work?','I learnt to mend a puncture after getting stranded on my way to college.','mend a puncture · vá săm xe','Nêu một lần bạn tự dùng kỹ năng đó sau khi được hướng dẫn.'],
+ ['Không gian công cộng','Where do you usually meet your friends?','Has your neighbourhood changed since you first lived there?','Describe a public place where you like to spend time. Say where it is, what you do there, who else uses it and why you enjoy being there.','Why might a well-designed park attract very few visitors?','Should residents have the final say on how public land is used?','There is a small courtyard behind the library where I go to clear my head.','clear my head · thư giãn đầu óc','Miêu tả một âm thanh hoặc hình ảnh cụ thể giúp người nghe hình dung nơi đó.'],
+ ['Một lần đổi kế hoạch','Do you normally plan your weekends?','How do you remember important dates?','Describe a time when you had to change your plans at short notice. Say what you had planned, what happened, how you responded and how you felt afterwards.','Which jobs require people to adjust their plans most often?','When should a company compensate customers for a change of schedule?','Our ferry was cancelled at short notice, so we took the coastal train instead.','at short notice · sát giờ, không được báo trước lâu','Kể theo trình tự kế hoạch ban đầu, sự cố, quyết định và kết quả.'],
+ ['Đồ vật được giữ lại','What do you usually keep on your desk?','Do you enjoy shopping for second-hand items?','Describe an object you have kept for a long time. Say where it came from, what it looks like, how you use it and why you have kept it.','Why are people willing to repair some possessions but replace others?','Who should bear the cost of recycling electronic goods?','The strap has worn out twice, but the watch still keeps perfect time.','wear out · mòn do sử dụng','Phân biệt giá trị sử dụng và giá trị tình cảm bằng một kỷ niệm cụ thể.'],
+ ['Một chuyến đi','How do you usually travel to school or work?','Do you like travelling alone?','Describe a journey that took longer than you expected. Say where you went, how you travelled, what caused the delay and what you did while waiting.','How do long commutes affect family life?','Should governments invest more in local transport or long-distance routes?','We missed our connection by five minutes and had to wait until dawn.','miss a connection · lỡ chuyến nối tiếp','Dùng mốc thời gian để so sánh lịch trình dự kiến và thực tế.'],
+ ['Ẩm thực','What do you usually have for breakfast?','Who did most of the cooking when you were a child?','Describe a meal you prepared for other people. Say who was there, what you made, how you prepared it and how your guests reacted.','Why do traditional recipes change from one generation to the next?','What could schools do to help students make informed food choices?','I left out the chilli so that my younger cousins could try the soup.','leave out · bỏ bớt, không cho vào','Giải thích một lựa chọn khi nấu và phản ứng cụ thể của người ăn.']
+]
+function interviewMenu(){
+ releaseVoice()
+ desk.modal('IELTS Speaking · Luyện phỏng vấn','<p>Mỗi chủ đề gồm hai câu cá nhân, một lượt nói dài và hai câu thảo luận. Bấm nghe trước khi ghi. Nghe lại trước khi chuyển câu vì bản ghi sẽ bị xóa.</p>'+interviewTopics.map(([title],i)=>'<button class="item" onclick="interview('+i+',0)">'+title+'</button>').join(''))
+}
+function interview(n,i){
+ releaseVoice()
+ stopPlayback()
+ const t=interviewTopics[n],part=i<2?1:i===2?2:3
+ desk.modal(t[0],'<b>Part '+part+' · Câu '+(i+1)+'/5</b><p lang="en" id="spokenQuestion">'+safe(t[i+1])+'</p><button id="hearQuestion">Nghe câu hỏi</button><p>'+['','Trả lời trực tiếp, giải thích ngắn và thêm một chi tiết cá nhân.','Chuẩn bị 1 phút rồi nói trong 1–2 phút. '+t[8],'Nêu quan điểm, giải thích lý do rồi đưa ví dụ hoặc một ngoại lệ.'][part]+'</p>'+voiceControls()+'<small>Chuyển câu hoặc đóng cửa sổ sẽ xóa bản ghi.</small><p id="elapsedVoice" role="timer"></p>'+aiAction('speaking',part-1,'interview')+(part===2?'<details><summary>Ví dụ và cụm từ</summary><p lang="en">'+safe(t[6])+'</p>'+safe(t[7])+'</details>':'')+'<div class="filters"><button id="prevSpeaking" '+(i?'':'disabled')+'>Trước</button><button id="nextSpeaking">'+(i===4?'Chủ đề khác':'Tiếp theo')+'</button></div>')
+ const d=desk.dialog,close=d.onclose
+ d.onclose=()=>{if(!d.open){releaseVoice();stopPlayback()}close()}
+ const hear=el('hearQuestion'),record=el('voiceButton'),elapsed=el('elapsedVoice')
+ hear.onclick=()=>speak(t[i+1])
+ record.onclick=async()=>{
+  stopPlayback()
+  clearInterval(desk.timer)
+  hear.disabled=true
+  await recordVoice()
+  if(!record.isConnected)return
+  const rec=voiceSession?.recorder
+  if(rec?.state!=='recording'){hear.disabled=false;return}
+  const start=Date.now()
+  elapsed.textContent='0:00'
+  desk.timer=setInterval(()=>{elapsed.textContent=formatTime(Math.floor((Date.now()-start)/1000))},500)
+  rec.addEventListener('stop',()=>{if(record.isConnected){clearInterval(desk.timer);hear.disabled=false;if(voiceSession?.blob)el('voiceInfo').textContent='Nghe lại và kiểm tra xem bạn đã trả lời đúng trọng tâm, có giải thích và ví dụ chưa.'}},{once:true})
+ }
+ el('prevSpeaking').onclick=()=>interview(n,i-1)
+ el('nextSpeaking').onclick=()=>i===4?interviewMenu():interview(n,i+1)
+}
+function skillPaperMenu(course){
+ const ws=learning.workspace||{}
+ const stateLabel=r=>!r?'':r.done?' · Xem kết quả':r.end<=Date.now()?' · Đã hết giờ':' · Làm tiếp'
+ let content='',active=false
+ if(course!==2){
+  const sheet=course===1?6:7
+  content='<button class="item" onclick="gapListening('+sheet+')">Nghe điền từ · '+lingoIndependentReading[sheet].questions.length+' câu</button>'
+ }
+ if(course===2){
+  const w=ws.writingPractice
+  active=!!w&&!w.done
+  content='<button class="item" onclick="writingPractice()">Writing · 2 Task'+stateLabel(w)+'</button><button class="item" onclick="interviewMenu()">Speaking · 6 chủ đề</button>'
+ }
+ for(const [id,s] of lingoIndependentReading.entries()){
+  if((s.school?3:s.course)!==course)continue
+  const run=ws.readingRuns?.[id]
+  if(run&&!run.done)active=true
+  content+='<button class="item" onclick="extraPaper('+id+')">'+s.name.split(' · ').pop()+' · Đề '+(s.number||'01')+' · '+s.questions.length+' câu'+stateLabel(run)+'</button>'
+ }
+ return '<details class="panel" data-extra-course="'+course+'" '+(active?'open':'')+'><summary>'+['','TOEIC · Ngữ pháp và đọc','IELTS · Đọc, viết và nói','THPT · Ôn ngữ pháp'][course]+(active?' · Có bài đang làm':'')+'</summary>'+content+'</details>'
+}
+function refreshSkillMenu(){
+ document.querySelectorAll('main details[data-extra-course]').forEach(node=>{
+  const temp=document.createElement('div')
+  temp.innerHTML=skillPaperMenu(Number(node.dataset.extraCourse))
+  const next=temp.firstElementChild
+  next.hidden=node.hidden
+  next.open=node.open
+  node.replaceWith(next)
+ })
+}
+
+function gapListening(id){
+ const sheet=lingoIndependentReading[id]
+ const qs=sheet.questions.map((q,i)=>{
+  const sentence=q.lines[0],term=sheet.terms[i][0]
+  const pos=sentence.toLowerCase().indexOf(term)
+  return {p:sentence.slice(0,pos)+'___'+sentence.slice(pos+term.length),listen:sentence,a:term,o:[],course:sheet.course,skill:'Nghe',e:sentence+' · '+sheet.terms[i][1]+'. '+q.e}
+ })
+ desk.quiz(qs,0,(sheet.school?'THPT':'TOEIC')+' · Nghe điền từ','<p>Nghe câu tiếng Anh rồi nhập phần còn thiếu. Có thể là một cụm từ. Dùng Nghe chậm nếu cần.</p>')
 }
