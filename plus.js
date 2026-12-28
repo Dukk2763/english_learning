@@ -2358,10 +2358,10 @@ function loopSpeak(text,rate=1,accent=learning.accent,src=recordedVoice(text),do
  else tts(true)
 }
 document.documentElement.classList.toggle('night',!!learning.night);themeState()
-let account=null
+
 function accountUI(){
  if(staticSite)return '<p>Tiến độ lưu trên máy. Bạn có thể chuyển trực tiếp sang máy khác cùng Wi-Fi. Đăng nhập, đồng bộ tự động và chấm AI cần máy chủ Lingo.</p><button onclick="desk.pairDevices()">Đồng bộ hai thiết bị</button>'
- return `<section class="panel"><h3>Đồng bộ tiến độ</h3><small>Dùng cùng máy chủ Lingo. Đồng bộ điểm, thẻ, lộ trình và lỗi đã lưu. Bài thi đang làm và bản ghi âm chỉ ở máy này. Đăng xuất vẫn giữ dữ liệu trình duyệt.</small>
+ return `<section class="panel"><h3>Đồng bộ tiến độ</h3><small>Dùng cùng máy chủ Lingo. Đồng bộ điểm, thẻ, lộ trình và lỗi đã lưu. Đồng bộ cả bài thi đang làm và hạn nộp. Bản ghi âm chỉ ở máy này. Khi bật tự động, phiên được giữ trong tab sau khi tải lại. Đăng xuất vẫn giữ dữ liệu trình duyệt.</small>
  ${account?'<p>'+safe(account.name)+' · phiên bản '+account.version+'</p>'+actions([['Lưu lên máy chủ',"syncPlus('push')"],['Khôi phục từ máy chủ',"syncPlus('pull')"],['Đăng xuất',"syncPlus('logout')"]]):
  `<input id="acct" placeholder="Tên đăng nhập · 3–32 ký tự a-z, 0-9, _ hoặc -"><input type="password" id="pwd" placeholder="Mật khẩu từ 10 ký tự">${actions([['Đăng ký',"syncPlus('signup')"],['Đăng nhập',"syncPlus('login')"]])}`}
   ${account?`<label><input type="checkbox" id="syncToggle" onchange="autoSync(this.checked)" ${autoState?'checked':''}> Đồng bộ tự động trong phiên</label><small>Kiểm tra mỗi 12 giây. Nhận bản mới ở trang chủ, bảng học tập hoặc cài đặt để tránh ngắt bài. Nếu hai bản khác nhau, hãy chọn lưu hoặc khôi phục.</small>${account.role==='admin'?link('Quản trị',"lab('admin')"):''}`:''}
@@ -2379,7 +2379,7 @@ async function syncPlus(action){
    if(!confirm('Đã có tiến độ mới trên máy chủ. Vẫn thay bằng bản máy này?'))return
    body.version=latest.version
   }
-  if(action==='push')body.data=JSON.stringify(synced.map(k=>localStorage.getItem(k)))
+  if(action==='push')body.data=snapshot()
   const res=await fetch('/api/progress',{method:'POST',headers:{'Content-Type':'application/json',Authorization:account?.token||''},body:JSON.stringify(body)})
   if(!res.ok){
    if(res.status===401&&account){account=null;lab('settings');return}
@@ -2388,7 +2388,7 @@ async function syncPlus(action){
   const result=await res.json()
   if(action==='pull'){
    if(!result.data){status.textContent='Chưa có bản lưu.';return}
-   if(!confirm('Thay tiến độ hiện tại trên trình duyệt bằng bản đã lưu?'))return
+   if(!confirm('Thay tiến độ và các bài thi đang làm trên trình duyệt bằng bản đã lưu? Hãy sao lưu trước nếu cần.'))return
    restoreProgress(result.data);account.version=result.version
    lab('settings');syncNotice('Đã khôi phục tiến độ.');return
   }
