@@ -1925,12 +1925,12 @@ Did @ remember to :give water to~?|@ có nhớ :cho~ uống nước không?|Reme
 #Dọn nhà|the round table/bàn tròn|the armchair/ghế bành|the shoe rack/kệ giày|the bookcase/tủ sách|the wooden bench/ghế dài bằng gỗ|the small desk/bàn học nhỏ|the bedside table/tủ đầu giường|the stool/ghế đẩu
 @ needs help to :move~ upstairs.|@ cần người giúp :chuyển~ lên lầu.|Need help to nêu việc cần hỗ trợ.
 @ is busy :cleaning~.|@ đang bận :lau chùi~.|Be busy đi với V-ing.
-@ plans to :paint~ white.|@ định :sơn~ màu trắng.|Paint something + màu cho biết kết quả.
+@ plans to :repaint~ white.|@ định :sơn lại~ màu trắng.|Paint something + màu cho biết kết quả.
 @ nearly :knocked over~.|@ suýt :làm đổ~.|Nearly nói việc suýt xảy ra.
 Have you seen @ :dust~ before?|Bạn đã từng thấy @ :phủi bụi~ chưa?|See someone do nhìn thấy cả hành động.
 @ decided against :replacing~.|@ quyết định không :thay~.|Decide against + V-ing nghĩa là quyết định không làm.
 @ left enough room to :fit~ by the door.|@ chừa đủ chỗ để :đặt~ cạnh cửa.|Enough đứng trước danh từ chỉ lượng.
-@ would like someone to :repair~.|@ muốn có người :sửa~.|Would like someone to diễn tả muốn ai làm gì.
+@ would like someone to :fix the damage to~.|@ muốn có người :sửa chỗ hỏng trên~.|Would like someone to diễn tả muốn ai làm gì.
 @ is strong enough to :lift~ alone.|@ đủ khỏe để tự :nhấc~ lên.|Tính từ + enough + to chỉ đủ khả năng.
 @ asked whether we could :deliver~ today.|@ hỏi hôm nay chúng tôi có thể :giao~ không.|Whether mở câu hỏi gián tiếp với trật tự kể.
 #Chọn món tráng miệng|the lemon tart/bánh tart chanh|the fruit salad/salad trái cây|the mango pudding/bánh pudding xoài|the apple pie/bánh táo|the carrot cake/bánh cà rốt|the chocolate mousse/mousse sô cô la|the banana bread/bánh chuối|the coconut jelly/thạch dừa
@@ -1978,7 +1978,7 @@ Who showed @ how to :clean~?|Ai đã chỉ @ cách :vệ sinh~?|Who là chủ ng
 @ ran into me :on the way to~.|@ tình cờ gặp mình :trên đường tới~.|Run into someone chỉ cuộc gặp bất ngờ.
 @ knows :a shortcut to~.|@ biết :một đường tắt tới~.|A shortcut to là đường đi ngắn hơn.
 #Xử lý hợp đồng|the lease/hợp đồng thuê|the service agreement/thỏa thuận dịch vụ|the licensing deal/thỏa thuận cấp phép|the supply contract/hợp đồng cung ứng|the distribution agreement/thỏa thuận phân phối|the franchise agreement/thỏa thuận nhượng quyền|the maintenance contract/hợp đồng bảo trì|the sponsorship deal/thỏa thuận tài trợ
-@ has authority to :sign~.|@ có thẩm quyền :ký~.|Have authority to nói về quyền hạn chính thức.
+@ has authority to :sign and date~.|@ có thẩm quyền :ký và ghi ngày vào~.|Have authority to nói về quyền hạn chính thức.
 @ is reluctant to :renew~.|@ ngần ngại :gia hạn~.|Reluctant to diễn tả sự không sẵn lòng.
 @ is entitled to :terminate~ early.|@ có quyền :chấm dứt~ trước hạn.|Be entitled to chỉ quyền lợi theo quy định.
 @ was asked to :review~ in full.|@ được yêu cầu :xem xét toàn bộ~.|Be asked to là dạng bị động của yêu cầu.
@@ -1993,7 +1993,7 @@ Who showed @ how to :clean~?|Ai đã chỉ @ cách :vệ sinh~?|Who là chủ ng
 @ is seeking sponsors for :next year's edition of~.|@ đang tìm nhà tài trợ cho :kỳ tổ chức năm sau của~.|Seek đi thẳng với tân ngữ, for nêu đối tượng tài trợ.
 @ took charge of :organising~.|@ đảm nhận việc :tổ chức~.|Take charge of là nhận trách nhiệm.
 @ recommended :postponing~ until June.|@ đề xuất :hoãn~ đến tháng Sáu.|Recommend + V-ing nêu phương án.
-@ confirmed that the team would :attend~.|@ xác nhận nhóm sẽ :tham dự~.|Would diễn tả tương lai nhìn từ quá khứ.
+@ confirmed that the team would :take part in~.|@ xác nhận nhóm sẽ :tham dự~.|Would diễn tả tương lai nhìn từ quá khứ.
 @ secured funding to :promote~.|@ đã huy động được kinh phí để :quảng bá~.|Secure funding to là có kinh phí cho một việc.
 @ is looking forward to :opening~.|@ mong chờ được :khai mạc~.|To là giới từ trong look forward to.
 @ has been invited to :speak at~.|@ đã được mời :phát biểu tại~.|Be invited to nêu hoạt động được mời tham gia.
@@ -2042,13 +2042,13 @@ Who showed @ how to :clean~?|Ai đã chỉ @ cách :vệ sinh~?|Who là chủ ng
 @ is waiting for permission to :release~.|@ đang đợi được phép :công bố~.|Permission to chỉ sự cho phép làm gì.
 @ confirmed having :sent~ on Monday.|@ xác nhận đã :gửi~ vào thứ Hai.|Having + phân từ nhấn mạnh việc đã làm trước khi xác nhận.
 @ found an error while :checking~.|@ phát hiện lỗi khi :rà soát~.|While rút gọn khi hai hành động cùng chủ thể.
-@ was reminded to :archive~ electronically.|@ được nhắc :lưu hồ sơ điện tử cho~.|Be reminded to là được nhắc làm việc cần thiết.
+@ was reminded to :keep a digital record of~.|@ được nhắc :lưu hồ sơ điện tử cho~.|Be reminded to là được nhắc làm việc cần thiết.
 #Bảo trì thiết bị|the conveyor belt/băng chuyền|the freight lift/thang máy chở hàng|the backup generator/máy phát điện dự phòng|the cooling unit/bộ làm mát|the air compressor/máy nén khí|the printing press/máy in công nghiệp|the loading crane/cần cẩu bốc hàng|the industrial fan/quạt công nghiệp
-@ is qualified to :operate~.|@ đủ chuyên môn để :vận hành~.|Be qualified to chỉ có chuyên môn cần thiết.
+@ is qualified to :operate~ independently.|@ đủ chuyên môn để :vận hành~ độc lập.|Be qualified to chỉ có chuyên môn cần thiết.
 @ was trained to :shut down~ safely.|@ được đào tạo cách :tắt~ an toàn.|Shut down là ngừng vận hành thiết bị.
 @ is investigating :a fault in~.|@ đang điều tra :sự cố ở~.|Investigate không cần about trước tân ngữ.
 @ arranged for :repairs to~.|@ thu xếp :việc sửa chữa~.|Arrange for + danh từ chỉ việc được bố trí.
-@ obtained a quote to :replace~.|@ đã lấy báo giá để :thay mới~.|Obtain a quote là lấy báo giá.
+@ obtained a quote to :install a replacement for~.|@ đã lấy báo giá để :lắp thiết bị thay thế cho~.|Obtain a quote là lấy báo giá.
 @ is familiar with :the controls of~.|@ quen thuộc với :bộ điều khiển của~.|Familiar with chỉ sự am hiểu.
 @ reported that we should :switch off~.|@ báo rằng chúng ta nên :ngắt điện~.|Should giữ nguyên trong mệnh đề tường thuật lời khuyên.
 @ advised against :restarting~.|@ khuyên không nên :khởi động lại~.|Advise against + V-ing là khuyên tránh.
@@ -2121,7 +2121,7 @@ Who showed @ how to :clean~?|Ai đã chỉ @ cách :vệ sinh~?|Who là chủ ng
 @ launched a campaign to :raise awareness of~.|@ mở chiến dịch để :nâng cao nhận thức về~.|Raise awareness of chỉ việc giúp công chúng hiểu vấn đề.
 @ failed to anticipate :the extent of~.|@ không lường trước :mức độ~.|Fail to anticipate là không dự liệu được.
 #Giáo dục và kết quả|student engagement/mức độ tham gia của người học|reading comprehension/khả năng đọc hiểu|class attendance/tỷ lệ đi học|learner motivation/động lực học tập|academic performance/kết quả học tập|student retention/tỷ lệ duy trì sĩ số|language proficiency/năng lực ngôn ngữ|exam performance/kết quả thi
-@ examines factors that :influence~.|@ xem xét các yếu tố :ảnh hưởng đến~.|That bổ nghĩa cho factors nên động từ ở dạng số nhiều.
+@ examines factors that :directly influence~.|@ xem xét các yếu tố :ảnh hưởng trực tiếp đến~.|That bổ nghĩa cho factors nên động từ ở dạng số nhiều.
 @ draws attention to :differences in~.|@ lưu ý người đọc về :sự khác biệt trong~.|Draw attention to làm nổi bật điểm đáng chú ý.
 @ attributes :improvements in~ to peer support.|@ cho rằng :sự cải thiện về~ là nhờ hỗ trợ từ bạn học.|Attribute kết quả to nguyên nhân.
 @ identifies :key predictors of~.|@ xác định :các yếu tố dự báo chính của~.|Predictor không nhất thiết là nguyên nhân.
@@ -2212,7 +2212,12 @@ Who showed @ how to :clean~?|Ai đã chỉ @ cách :vệ sinh~?|Who là chủ ng
     const [noun,meaning]=pair.split('/')
     const a=parts(en,subject),b=parts(vi,subjectVi)
     let phrase=a.verb+' '+noun,gloss=b.verb+' '+meaning
-    if(g===5&&r===0){phrase+=' upstairs';gloss+=' lên lầu';a.frame=a.frame.replace(' upstairs','');b.frame=b.frame.replace(' lên lầu','')}
+    const suffix={650:['upstairs','lên lầu'],760:['independently','độc lập'],761:['safely','an toàn'],768:['after lunch','sau bữa trưa'],769:['annually','hằng năm']}[topic.i]
+    if(suffix){
+     const [tail,vnTail]=suffix
+     phrase+=' '+tail;gloss+=' '+vnTail
+     a.frame=a.frame.replace('~ '+tail,'~');b.frame=b.frame.replace('~ '+vnTail,'~')
+    }
     const w={key:deck.length,t:topic.t,topic,en:phrase,vi:gloss,frame:a.frame,example:a.frame.replace('~',phrase),translation:b.frame.replace('~',gloss)}
     topic.words.push(w);deck.push(w)
    })
