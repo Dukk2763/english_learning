@@ -38,3 +38,21 @@ with sync_playwright() as pw:
             assert ev('document.documentElement.scrollWidth<=innerWidth+1'),(op,w)
             assert ev("document.querySelector('.bar .avatar').getBoundingClientRect().top<45"),w
     print('Shuffle, drafts, lesson jumps and exam layout OK')
+    for w,h in [(320,568),(640,360),(768,1024),(1440,900)]:
+        page.set_viewport_size(dict(width=w,height=h))
+        ev("document.documentElement.classList.add('night');lab('sentences')")
+        first=ev('sentencePage.order[0]')
+        page.locator('.sentencePager>button').last.click()
+        assert ev("document.querySelector('.sentenceMode small').innerText")=='Mẫu '+str(ev('sentencePage.order[1]')+1)
+        page.locator('.sentencePager>button').first.click()
+        assert ev("document.querySelector('.sentenceMode small').innerText")=='Mẫu '+str(first+1)
+        for m in range(4):
+            page.select_option('.sentenceMode select',str(m))
+            assert ev('document.documentElement.scrollWidth<=innerWidth+1')
+            assert ev("getComputedStyle(document.querySelector('.sentenceCard form button.primary')).color!='rgb(255, 255, 255)'")
+            page.fill('#typedPlus',ev('currentPlus.target'))
+            page.click('.sentenceCard form button.primary')
+            assert ev('currentPlus.done')
+        ev("lab('scores')")
+        assert not page.locator('.breadcrumbs').is_visible()
+    print('Sentence navigation, modes, submission and compact menus OK')
