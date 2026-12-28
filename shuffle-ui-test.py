@@ -65,17 +65,34 @@ with sync_playwright() as pw:
                 for(const q of s.questions){
                     const vi=q.audio?q.words?.find(w=>w.example===q.audio)?.translation:listeningTranslations[s.text]
                     if(!vi?.trim())throw Error(b.name+' '+i)
+                    if(!q.audio){
+                        const pair=bandExcerpts.get(s.text.slice(0,42)+'|'+q.p)
+                        if(!pair?.[1]||!s.text.includes(pair[0])||pair[0]===s.text)throw Error(q.p)
+                    }
                     count++
                 }
             }
         }
         return count
     }""")==480
-    for n,m in [(0,2),(0,5),(15,29)]:
-        ev(f"lab('scores',{n},{m})")
+    ev("lab('scores',0,2)")
+    for i,phrase in enumerate(['eight thirty','staff room','name tag']):
+        assert not page.locator('#bandTask .spokenReview').count()
+        ev("checkPlus('9:00')" if i<2 else "checkPlus(currentPlus.target)")
+        text=page.locator('#bandTask .spokenReview [lang=en]').inner_text()
+        assert phrase in text and 'Welcome' not in text and (i==2 or 'name tag' not in text)
+        assert page.locator('#bandTask .spokenReview [lang=vi]').inner_text()
+        ev('nextScoreQuestion()')
+    assert 'Welcome' in page.locator('#bandTask .spokenReview').inner_text()
+    assert ev("""tests.every(t=>t.sections[0].blocks.every(b=>spokenTranslation(b.audio))) &&
+        clips.every(c=>spokenTranslation(c.text)) &&
+        [0,1,2].every(c=>skillLibraryRows(c,0).every(x=>spokenTranslation(x.text)))""")
+    for t in [0,2]:
+        ev(f"openExam({t},true);beginSection()")
         assert not page.locator('.spokenReview').count()
-        ev("checkPlus('9:00')" if m==2 else "checkPlus(currentPlus.target)")
-        assert page.locator('.spokenReview [lang=en]').text_content()==ev('currentPlus.source')
-        assert page.locator('.spokenReview [lang=vi]').text_content()==ev('currentPlus.transcriptVi')
-        assert ev("document.documentElement.scrollWidth<=innerWidth+1")
-    print("480 listening items mapped, correct and incorrect feedback OK")
+        ev("finishSection(true);beginSection();finishSection(true)")
+        if t==2:
+            ev('beginSection();finishSection(true);beginSection();finishSection(true)')
+        ev('review(0)')
+        assert page.locator('#review .spokenReview [lang=vi]').count()==ev('tests[examId].sections[0].blocks.length')
+    print('Listening coverage, group protection and submitted exam reviews OK')

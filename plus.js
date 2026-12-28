@@ -1662,11 +1662,13 @@ const listeningTranslations={
 function scoreQuestion(){
  const {section,pos,n,m}=scoreRun,q=section.questions[pos]
  const text=m%3===2?link('▷ Nghe tiếng Anh','loopSpeak(scoreRun.section.questions[scoreRun.pos].audio||scoreRun.section.text)'):m%3===0?`<article id="scoreReading" style="white-space:pre-line" lang="en">${safe(section.text)}</article>`:''
- const clue=m<=3&&section.text?section.text.split(/(?<=[.!?])\s+/).find(line=>line.toLowerCase().includes(q.a.toLowerCase())):null
+ const clue=m===3&&section.text?section.text.split(/(?<=[.!?])\s+/).find(line=>line.toLowerCase().includes(q.a.toLowerCase())):null
  const task=taskPlus(q.a,q.e+(clue?' Đối chiếu “'+clue+'”':''),q.o)
  currentPlus.prompt=q.p
  if(m%3===2){
   currentPlus.source=q.audio||section.text
+  if(!q.audio)currentPlus.excerpt=bandExcerpts.get(section.text.slice(0,42)+'|'+q.p)
+  currentPlus.pending=q.audio?[]:section.questions.filter(x=>x!==q).map(x=>x.a)
   currentPlus.transcriptVi=q.audio?q.words?.find(w=>w.example===q.audio)?.translation:listeningTranslations[section.text]
  }
  currentPlus.errorKey=['band',n,m,scoreBands[n].sections[m-1].questions.indexOf(q)].join(':')
@@ -1712,7 +1714,7 @@ function nextScoreQuestion(){
  const {n,m,section,hits,errors}=run
  if(++run.pos<section.questions.length)root.innerHTML=scoreQuestion()
  else root.innerHTML=`<h3>Đúng ${hits}/${section.questions.length} câu</h3>${resultMarks(section.questions,errors)}
- ${m%3===2?'<details><summary>Lời bài nghe</summary><p>'+safe(section.text)+'</p></details>':''}
+ ${m%3===2?section.questions[0].audio?section.questions.map(q=>spokenBlock(q.audio,q.words.find(w=>w.example===q.audio)?.translation,true)).join(''):spokenBlock(section.text):''}
  ${errors.length?btn('Làm lại câu sai','repeatScoreErrors()'):''}
  ${errors.map(q=>`<p class="bad">✗ ${safe(q.p)}<br><b class="answerRight">${safe(q.a)}</b> · ${safe(q.e)}</p>`).join('')}`+
  actions([['Làm lại',`lab('scores',${n},${m})`],[m<30?(m%3?'Phần tiếp theo':'Bộ tiếp theo'):'Xem tiến độ',`lab('scores',${n},${m===30?0:m+1})`]])

@@ -504,13 +504,8 @@ function checkPlus(value,replay=false){
  const reason=a.transcriptVi?a.explanation.replace(a.source+' — '+a.transcriptVi+'\n',''):a.explanation
  const solution=context&&(!a.prompt||a.prompt===a.target)?'':`<p class="${a.manual?'':'answerRight'}">${a.manual?'Gợi ý dịch':'Đáp án'} · ${safe(a.target)}</p>`
  el('resultPlus').innerHTML=`<section class="panel ${ok?'good':a.manual?'':'bad'}"><b>${a.manual?'Bản dịch tham khảo':ok?'Chính xác':'Cần xem lại'}</b>${submitted}${solution}${context}<p>${safe(answerReason(a.prompt,a.target,reason))}</p></section>`
- if(a.transcriptVi){
-  const transcript=document.createElement('section')
-  transcript.className='spokenReview'
-  transcript.innerHTML='<strong>Lời thoại</strong><p lang="en">'+safe(a.source)+'</p><strong>Bản dịch</strong><p lang="vi">'+safe(a.transcriptVi)+'</p>'
-  el('resultPlus').querySelector('.panel').after(transcript)
- }
- if(!a.manual&&!a.transcriptVi)el('resultPlus').querySelector('.panel').insertAdjacentHTML('beforeend',answerDetail(a.prompt,a.target,value,a.source,a.explanation,!ok&&!a.options.length))
+ if(a.source)el('resultPlus').querySelector('.panel').insertAdjacentHTML('afterend',a.excerpt?spokenBlock(...a.excerpt):spokenFeedback(a.source,a.target,a.pending,a.transcriptVi))
+ if(!a.manual&&!a.transcriptVi)el('resultPlus').querySelector('.panel').insertAdjacentHTML('beforeend',answerDetail(a.prompt,a.target,value,a.pending?.length?null:a.source,a.explanation,!ok&&!a.options.length))
  if(!a.manual)el('resultPlus').querySelector('.panel').insertAdjacentHTML('beforeend',choiceReview(a.prompt,a.target,a.options,value))
  if(a.log)a.log(ok,value,replay)
  const story=el('proofStory')
@@ -1593,6 +1588,7 @@ function partQuestion(){
  const task=taskPlus(answer,q.e,labels||q.o,false,labels)
  currentPlus.prompt=q.p
  currentPlus.source=b.audio
+ currentPlus.pending=qs.slice(pos+1).filter(x=>x.b.audio===b.audio).map(x=>x.q.a)
  const traps=['Đối chiếu người, động tác và vị trí. Đừng chọn chỉ vì nghe đúng tên đồ vật.','Nghe từ hỏi và mục đích. Một câu trả lời gián tiếp vẫn có thể đúng.','Đánh dấu người nói và thông tin được sửa lại.','Phân biệt thông báo hiện tại với việc sắp làm.','Xác định từ loại còn thiếu trước khi dịch.','Đọc câu trước và sau để nhận ra từ nối và đại từ.','Tìm câu chứng minh, kiểm tra ngày giờ và đối tượng.']
  const tip=partRun.placement?'Đọc lại cấu trúc và đối chiếu với lời giải.':isToe(t)?traps[b.part-1]:si===0?'Nghe cả đoạn sửa thông tin, kiểm tra chính tả và số ít hoặc nhiều.':readingType(q)>=4?'Đọc toàn đoạn và loại phương án chỉ lặp từ khóa nhưng sai ý chính.':q.o.length?'False cần bằng chứng trái ngược. Thiếu bằng chứng thì chọn Not Given.':'Chép đúng từ trong bài và kiểm tra giới hạn từ.'
  currentPlus.errorKey=partRun.placement?'entry:'+diagnostic.indexOf(q):['exam',t,si,j,b.qs.indexOf(q)].join(':')
@@ -1605,7 +1601,7 @@ function partQuestion(){
   log.n++;if(ok)log.ok++
   saveLearning()
   }
-  el('resultPlus').innerHTML+=(b.hidden?'<p><b>'+answer+'</b> · '+safe(q.a)+'</p>':'')+(b.audio?'<details><summary>Xem lời thoại</summary><article lang="en">'+safe(b.audio.replaceAll('|',' '))+'</article></details>':'')+'<details><summary>Bẫy thường gặp</summary><p>'+tip+'</p></details>'+btn(pos+1===qs.length?'Xem kết quả':'Câu tiếp theo','nextPart()')
+  el('resultPlus').innerHTML+=(b.hidden?'<p><b>'+answer+'</b> · '+safe(q.a)+'</p>':'')+'<details><summary>Bẫy thường gặp</summary><p>'+tip+'</p></details>'+btn(pos+1===qs.length?'Xem kết quả':'Câu tiếp theo','nextPart()')
   if(si===1&&b.body)addProof(el('resultPlus').closest('section.panel').querySelector('article'),el('resultPlus'),{...q,gap:b.qs.indexOf(q)+1})
  }
  return `<section class="panel"><small>Câu ${pos+1} / ${qs.length}</small>${b.hidden?'<p class="taskHint">Nghe các phương án theo thứ tự. Chọn chữ cái tương ứng, sau đó xem lời thoại để đối chiếu.</p>':''}${stimulus(b,si)}
@@ -2626,4 +2622,32 @@ const practiceVietnamese={
  "If it rains, I will stay home.": "Nếu trời mưa, tôi sẽ ở nhà.",
  "She asked where I lived.": "Cô ấy hỏi tôi sống ở đâu.",
  "I look forward to meeting you.": "Tôi mong được gặp bạn."
+}
+function spokenTranslation(src){
+ if(!src)return ''
+ if(Object.hasOwn(listeningTranslations,src))return listeningTranslations[src]
+ const exact=spokenVi.get(src)
+ if(exact)return exact
+ const word=deck.find(w=>w.en===src||w.example===src)
+ return word?(word.en===src?word.vi:word.translation||pictureTranslations[word.photo]):''
+}
+function spokenBlock(src,vi=spokenTranslation(src),fold=false){
+ if(!src)return ''
+ const html='<section class="spokenReview"><strong>Lời thoại</strong><p lang="en">'+safe(src.replaceAll('|','\n'))+'</p>'+
+ (vi?'<strong>Bản dịch</strong><p lang="vi">'+safe(vi)+'</p>':'')+'</section>'
+ return fold?'<details><summary>Lời thoại và bản dịch</summary>'+html+'</details>':html
+}
+function spokenFeedback(src,answer,pending=[],vi){
+ if(!src)return ''
+ if(!pending.length)return spokenBlock(src,vi)
+ const clean=x=>' '+String(x).toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()+' '
+ const key=clean(answer)
+ const lines=src.split(/\||\n|(?<=[.!?])\s+/).map(x=>x.trim())
+ const matches=lines.filter(x=>clean(x).includes(key))
+ if(key.length>=5&&matches.length===1&&lines.length>1&&pending.every(x=>String(x).length>2)){
+  const line=matches[0]
+  if(!pending.some(a=>clean(line).includes(clean(a)))&&spokenVi.has(line)&&line.length<130)
+   return spokenBlock(line,spokenVi.get(line))
+ }
+ return '<small>Hoàn thành nhóm câu để xem toàn bộ lời thoại và bản dịch.</small>'
 }

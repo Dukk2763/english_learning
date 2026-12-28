@@ -114,7 +114,7 @@ if(Array.isArray(savedOrder)&&savedOrder.length===a.length&&new Set(savedOrder).
 else for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
 question.order=a.map(o=>o.i)
 quizPath()
-render('<div class="quiz">'+back('intro('+id+')','Về bài học')+heading(l.title)+`${l.type} · Câu ${pos+1}/${queue.length}${track(4*pos/queue.length)}<small class="taskHint">${l.passage?'Đọc đoạn văn và chọn đáp án có dẫn chứng trong bài.':l.sound||prompt.startsWith('~')?'Bấm nghe rồi chọn một đáp án. Bạn có thể nghe lại.':prompt.includes('___')?'Chọn từ hoặc cụm từ phù hợp để hoàn thành câu.':'Chọn một đáp án để xem kết quả và lời giải.'}</small>${l.sound?'<audio controls src="'+l.sound+'"></audio>':''}${l.passage?'<blockquote>'+l.passage+'</blockquote>':''}${prompt.startsWith('~')?'<button class="link" onclick="speak()">▶ Nghe tiếng Anh</button><details><summary>Xem lời thoại</summary>'+prompt.slice(1)+'</details>':'<h3>'+prompt+'</h3>'}${a.map((o,j)=>`<button class="item" data-index="${o.i}" onclick="answer(${o.i})">${'ABCD'[j]}. &nbsp; ${o.s}</button>`).join('')}<div aria-live="polite" id="feedback"></div>${previousPractice()}</div>`)}
+render('<div class="quiz">'+back('intro('+id+')','Về bài học')+heading(l.title)+`${l.type} · Câu ${pos+1}/${queue.length}${track(4*pos/queue.length)}<small class="taskHint">${l.passage?'Đọc đoạn văn và chọn đáp án có dẫn chứng trong bài.':l.sound||prompt.startsWith('~')?'Bấm nghe rồi chọn một đáp án. Bạn có thể nghe lại.':prompt.includes('___')?'Chọn từ hoặc cụm từ phù hợp để hoàn thành câu.':'Chọn một đáp án để xem kết quả và lời giải.'}</small>${l.sound?'<audio controls src="'+l.sound+'"></audio>':''}${l.passage?'<blockquote>'+l.passage+'</blockquote>':''}${prompt.startsWith('~')?'<button class="link" onclick="speak()">▶ Nghe tiếng Anh</button>':'<h3>'+prompt+'</h3>'}${a.map((o,j)=>`<button class="item" data-index="${o.i}" onclick="answer(${o.i})">${'ABCD'[j]}. &nbsp; ${o.s}</button>`).join('')}<div aria-live="polite" id="feedback"></div>${previousPractice()}</div>`)}
 function answer(n){
 if(locked)return
 locked=true
@@ -125,13 +125,14 @@ if(n)miss.push(queue[pos]);else points++
 main.querySelectorAll('[data-index]').forEach(b=>{b.disabled=true;if(b.dataset.index==0)b.classList.add('good');else if(b.dataset.index==n)b.classList.add('bad')})
 document.querySelector('#feedback').innerHTML=`<div class="panel"><b>${n?'Đáp án đúng là '+lessons[id].q[queue[pos]][1].split('/')[0]:'Chính xác!'}</b>${answerContext(lessons[id].q[queue[pos]][0],lessons[id].q[queue[pos]][1].split('/')[0])}<p><b>Giải thích</b> · ${lessons[id].q[queue[pos]][2]}</p>${btn(pos+1<queue.length?'Câu tiếp theo':'Xem kết quả','advance()')}</div>`
 const [stem,options,reason]=lessons[id].q[queue[pos]]
- const extra=answerDetail(stem,options.split('/')[0],'',lessons[id].audio,reason)+choiceReview(stem,options.split('/')[0],options.split('/'),options.split('/')[n])
+ const extra=answerDetail(stem,options.split('/')[0],'',null,reason)+choiceReview(stem,options.split('/')[0],options.split('/'),options.split('/')[n])
  el('feedback').querySelector('.primary').insertAdjacentHTML('beforebegin',extra)
  if(lessons[id].passage){
  const [p,choices,e]=lessons[id].q[queue[pos]]
  addProof(main.querySelector('.quiz blockquote'),el('feedback').firstElementChild,{p,a:choices.split('/')[0],e})
 }
-if(lessons[id].sound)document.querySelector('#feedback').insertAdjacentHTML('beforeend','<details><summary>Xem lời thoại</summary><p>'+lessons[id].audio.replaceAll('|',' ')+'</p></details>')
+const spoken=stem.startsWith('~')?stem.slice(1):lessons[id].audio
+ if(spoken)el('feedback').querySelector('.primary').insertAdjacentHTML('beforebegin',spokenFeedback(spoken,options.split('/')[0],stem.startsWith('~')?[]:queue.slice(pos+1).map(j=>lessons[id].q[j][1].split('/')[0])))
 document.querySelector('#feedback').scrollIntoView({block:'nearest'})}
 function advance(){
 if(!locked||pos>=queue.length)return
@@ -145,9 +146,9 @@ if(full&&record){scores[id]=Math.max(scores[id]||0,points);try{localStorage.ling
 render('<div class="quiz">'+heading('Kết quả · '+lessons[id].title)+`<div class="panel"><h3>Bạn trả lời đúng ${points}/${queue.length} câu</h3>${track(4*points/queue.length)}${warning}${resultMarks(queue,miss)}${!full?'<small>Lượt ôn câu sai không thay đổi điểm toàn bài.</small>':''}${miss.length?btn('Làm lại câu sai','start(miss)'):''}${btn('Làm lại toàn bài','start()')}<br>${page===7&&!full?link('Về sổ câu sai','mistakes()'):nextId()!=null?link('Bài tiếp theo','intro(nextId())'):link('Xem tiến độ','show(3)')}</div></div>`)
 if(!lessons[id].passage){
  const lesson=lessons[id]
- main.querySelector('.quiz').insertAdjacentHTML('beforeend','<h3>Xem lại từng câu</h3>'+queue.map((k,j)=>{
+ main.querySelector('.quiz').insertAdjacentHTML('beforeend',spokenBlock(lesson.audio)+'<h3>Xem lại từng câu</h3>'+queue.map((k,j)=>{
   const [stem,choices,reason]=lesson.q[k],a=choices.split('/')[0]
-  return '<details class="lessonReason"><summary>'+(miss.includes(k)?'✗ Sai':'✓ Đúng')+' · Câu '+(j+1)+' · '+safe(stem.replace(/^~/,''))+'</summary><p class="answerRight">'+safe(a)+'</p>'+answerContext(stem,a)+answerDetail(stem,a,'',lesson.audio,reason)+'<p>'+safe(reason)+'</p>'+choiceReview(stem,a,choices.split('/'))+'</details>'
+  return '<details class="lessonReason"><summary>'+(miss.includes(k)?'✗ Sai':'✓ Đúng')+' · Câu '+(j+1)+' · '+safe(stem.replace(/^~/,''))+'</summary>'+(stem.startsWith('~')?spokenBlock(stem.slice(1)):'')+'<p class="answerRight">'+safe(a)+'</p>'+answerContext(stem,a)+answerDetail(stem,a,'',lesson.audio,reason)+'<p>'+safe(reason)+'</p>'+choiceReview(stem,a,choices.split('/'))+'</details>'
  }).join(''))
 }
 if(lessons[id].passage)readingRecap(main.querySelector('.quiz'),lessons[id].passage,queue.map(i=>{
@@ -548,7 +549,11 @@ function usageQuestion(saved){
  })
  if(!q.o.length)currentPlus.correct=v=>norm(v).replace(/[.,!?]+$/,'').replace(/ +/g,' ')===norm(q.a).replace(/[.,!?]+$/,'')
  currentPlus.prompt=q.p
- if(quizGroup(g).listen)currentPlus.source=quizGroup(g).text
+ if(quizGroup(g).listen){
+  const group=quizGroup(g)
+  currentPlus.source=group.text
+  currentPlus.pending=queue.slice(pos+1).map(i=>group.cards[i].a)
+ }
  currentPlus.errorKey='usage:'+g+':'+q.i
  currentPlus.resetDraft=()=>{
   const index=errors.indexOf(q.i)
@@ -575,6 +580,7 @@ function nextUsage(){
  if(r.pos>=r.queue.length&&r.g>=100){
   const group=quizGroup(r.g)
   if(group.field&&fieldQuizzes.has(r.g+1))root.innerHTML+=btn('Tiếp · '+safe(fieldQuizzes.get(r.g+1).name),'usageQuiz('+(r.g+1)+')')
+  if(group.listen)root.insertAdjacentHTML('beforeend',spokenBlock(group.text))
   if(!group.field)root.insertAdjacentHTML('beforeend',skillSteps(group.course,group.listen?0:1,r.g))
   if(!group.listen)readingRecap(root,group.text,r.queue.map(k=>group.cards[k]),el('passageText')?.querySelector('article'))
  }
@@ -1138,7 +1144,7 @@ function skillsHome(c=0,k=0,pg=0){
  panelPage('/ky-nang/'+c+(k||pg?'-'+k+'-'+pg:''),'Nghe, đọc và viết','<div class="filters">'+filters+'</div><div class="filters">'+tabs+'</div><small>'+['Bài nghe ngắn dùng giọng đọc của thiết bị.','Đọc kỹ yêu cầu và đối chiếu chi tiết trước khi trả lời.','Viết trước khi mở bài mẫu. Bản nháp lưu trên thiết bị.'][k]+' Bài luyện riêng theo kỹ năng, không phải đề thi chính thức.</small>'+nav+list+nav)
 }
 function passageIntro(g,t){
- const controls=t.listen?`<div class="filters"><button onclick="loopSpeak(quizGroup(${g}).text)">▷ Nghe</button><button onclick="loopSpeak(quizGroup(${g}).text,0.8)">Nghe chậm</button><button onclick="stopPlayback()">Dừng</button></div><details><summary>Xem lời bài nghe</summary><p lang="en">${safe(t.text)}</p></details>`:`<article lang="en" style="white-space:pre-line">${readingMarkup(t.text)}</article>`
+ const controls=t.listen?`<div class="filters"><button onclick="loopSpeak(quizGroup(${g}).text)">▷ Nghe</button><button onclick="loopSpeak(quizGroup(${g}).text,0.8)">Nghe chậm</button><button onclick="stopPlayback()">Dừng</button></div>`:`<article lang="en" style="white-space:pre-line">${readingMarkup(t.text)}</article>`
  const source=t.source?`<small>Chọn đoạn và biên soạn lời giải từ <a href="https://rajpurkar.github.io/SQuAD-explorer/" target="_blank" rel="noopener">SQuAD 1.1</a> · <a href="https://en.wikipedia.org/wiki/${encodeURIComponent(t.source)}" target="_blank" rel="noopener">Wikipedia contributors</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></small>`:''
  const hint=t.source?'Short answers · Tối đa ba từ hoặc số lấy nguyên văn từ bài.':t.cards[0].o.length?'':t.listen?'Nghe ba câu, điền cụm còn thiếu theo thứ tự.':'Trả lời câu hỏi hoặc điền chỗ trống bằng một từ trong đoạn.'
  return link('← Danh sách bài','returnReference('+g+')')+'<section id="passageText" class="panel">'+controls+'<small>'+hint+'</small>'+source+'</section>'

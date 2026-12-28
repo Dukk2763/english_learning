@@ -167,7 +167,7 @@ const studyHub={
    const others=rows.slice(i+1,i+10).concat(rows.slice(0,10))
    const a=k===4?w.vi:w.en
    const dist=[...new Set(others.filter(x=>x.en!==w.en&&x.vi!==w.vi).map(x=>k===4?x.vi:x.en))].slice(0,3)
-   return {p:k===4?'Chọn nghĩa của từ vừa nghe':w.vi,listen:k===4?w.en:'',reflex:k===4,a,o:desk.shuffle([a,...dist]),e:w.example,course:c,skill:k===4?'Nghe':'Từ vựng',w}
+   return {p:k===4?'Chọn nghĩa của từ vừa nghe':w.vi,listenVi:w.vi,listen:k===4?w.en:'',reflex:k===4,a,o:desk.shuffle([a,...dist]),e:w.example,course:c,skill:k===4?'Nghe':'Từ vựng',w}
   })
  },
  generate(print=false){
@@ -478,7 +478,7 @@ Object.assign(studyHub,{
  },
  syntaxQuiz(i){
   const t=patternTopics[i]
-  desk.quiz(t.words.slice(4).map((w,j)=>({p:j===0?w.frame.replace('~','___'):j===1?'Nghe và chép lại câu':j===2?'Viết lại theo mẫu '+w.frame.replace('~','___'):desk.shuffle(w.example.split(' ')).join(' / '),a:j?w.example:w.en,o:[],course:t.course,body:j===1?'':w.translation,listen:j===1?w.example:'',full:true,skill:j===1?'Nghe':'Viết',e:t.tip+' · '+w.translation})),0,'Vận dụng '+(i+1)+' · '+t.title)
+  desk.quiz(t.words.slice(4).map((w,j)=>({p:j===0?w.frame.replace('~','___'):j===1?'Nghe và chép lại câu':j===2?'Viết lại theo mẫu '+w.frame.replace('~','___'):desk.shuffle(w.example.split(' ')).join(' / '),a:j?w.example:w.en,o:[],course:t.course,body:j===1?'':w.translation,listenVi:w.translation,listen:j===1?w.example:'',full:true,skill:j===1?'Nghe':'Viết',e:t.tip+' · '+w.translation})),0,'Vận dụng '+(i+1)+' · '+t.title)
  },
  frames(){
   const rows=patternTopics.map(t=>({t,w:t.words[0]}))
@@ -2282,7 +2282,7 @@ Object.assign(studyHub,{
     const dictate=mode===2
     return {phraseTest:true,phraseUnit:i,practiceMode:mode,course:u.course,skill:dictate?'Nghe':'Viết',
      p:dictate?'Nghe và gõ lại toàn bộ câu tiếng Anh.':w.translation+'\n'+w.s.replace(w.en,'___'),
-     listen:dictate?w.s:'',a:dictate?w.s:w.en,o:[],full:true,
+     listenVi:w.translation,listen:dictate?w.s:'',a:dictate?w.s:w.en,o:[],full:true,
      e:w.s+' — '+w.translation+' · '+w.en+' — '+w.vi}
    }
    const reverse=listening||j%2===1,a=reverse?w.vi:w.en
@@ -2300,7 +2300,7 @@ Object.assign(studyHub,{
    const phraseNotes=Object.fromEntries(others.map(x=>[reverse?x.vi:x.en,(reverse?'“'+x.en+'” · ':'')+notes[x.en]]))
    const p=reverse?'Cụm “'+w.en+'” trong câu sau nghĩa là gì?\n'+w.s:w.translation+'\n'+w.s.replace(w.en,'___')
    return {phraseTest:true,phraseUnit:i,course:u.course,skill:listening?'Nghe':'Từ vựng',
-    p:listening?'Chọn nghĩa của cụm từ vừa nghe.':p,listen:listening?w.en:'',a,
+    p:listening?'Chọn nghĩa của cụm từ vừa nghe.':p,listenVi:w.vi,listen:listening?w.en:'',a,
     o:desk.shuffle([a,...Object.keys(phraseNotes)]),e,phraseNotes}
   })
   desk.quiz(desk.shuffle(qs),mode?0:180,['Đề ','Nghe · ','Chép chính tả · ','Viết cụm · '][mode]+(i+1)+' · '+u.title,this.unitMenu(i,mode))

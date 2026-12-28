@@ -107,7 +107,7 @@ function speakScene(lines){
 }
 function shadow(i){
  i%=clips.length
- return `<section class="panel"><h3>${safe(clips[i].l.title)}</h3><p lang="en">${safe(clips[i].text)}</p>
+ return `<section class="panel"><h3>${safe(clips[i].l.title)}</h3>${spokenBlock(clips[i].text,pictureTranslations[clips[i].path.match(/pic-(\d+)-example/)?.[1]]||spokenTranslation(clips[i].text))}
  <audio controls id="clip" src="${clips[i].path}"></audio>
  ${accentMenu()}${actions([['Nghe giọng đã chọn',`speakScene([clips[${i}].text])`],['Đọc đuổi theo mẫu','shadowStart()']])}
  ${voiceControls()}${actions([['Phát mẫu rồi phát bản thu','shadowReplay()'],['So sánh nhịp và khoảng nghỉ','compareRhythm()']])}
