@@ -675,36 +675,664 @@ studyHub.language=function(mode){
 }
 
 // Keep these text lessons separate from the numbered flashcard deck and its saved progress.
+// One context per action within a topic. # allows Vietnamese object placement to differ.
+const objectScenes=`Can I ~ while you're in the shower?|Trong lúc bạn tắm mình ~ được không?
+I have just enough time to ~ before the taxi comes.|Mình còn vừa đủ thời gian để ~ trước khi taxi đến.
+I usually ~ on Sunday evenings.|Mình thường ~ vào tối Chủ nhật.
+I meant to ~ after my shift.|Mình định ~ sau ca làm.
+How should I ~ for the soup?|Nấu súp thì mình nên ~ thế nào?
+Let me ~ while the oven heats up.|Để mình ~ trong lúc chờ lò nóng.
+Do you want me to ~ for the salad?|Bạn muốn mình ~ để làm món trộn không?
+The recipe says to ~ first.|Công thức bảo phải ~ trước.
+We still have to ~ in the spare room.|Mình vẫn phải ~ trong phòng dành cho khách.
+Can we ~ without scratching the floor?|Mình có thể ~ mà không làm xước sàn không?
+I might ask my brother to ~.|Có lẽ mình sẽ nhờ anh trai ~.
+We'll have to ~ before winter.|Mình sẽ phải ~ trước mùa đông.
+I should ~ before we go to the park.|Mình nên ~ trước khi ra công viên.
+I didn't have time to ~ this morning.|Sáng nay mình không kịp ~.
+I need to ~ before our next camping trip.|Mình cần ~ trước chuyến cắm trại tới.
+Give me a second to ~.|Chờ mình một chút để mình ~.
+I usually ~ after work on Fridays.|Tan làm thứ Sáu mình thường ~.
+I'll ~ once the rain stops.|Tạnh mưa rồi mình sẽ ~.
+I might ~ on my way back from school.|Trên đường đi học về có thể mình sẽ ~.
+I'd like to ~ before lunch.|Mình muốn ~ trước bữa trưa.
+Dad showed me how to ~.|Bố đã chỉ mình cách ~.
+Could you help me ~ after breakfast?|Ăn sáng xong bạn giúp mình ~ nhé?
+I'm going to ~ before it gets dark.|Mình định ~ trước lúc trời tối.
+We'll ~ together this afternoon.|Chiều nay chúng ta sẽ cùng ~.
+I'll have just enough time to ~ before lunch.|Mình có vừa đủ thời gian để ~ trước bữa trưa.
+I was hoping to ~ this evening.|Tối nay mình muốn ~.
+We could ~ after the welcome ceremony.|Sau lễ chào mừng chúng ta có thể ~.
+I've been asked to ~ before the match.|Mình được nhờ ~ trước trận đấu.
+I'd love to ~ at the new café.|Mình rất muốn ~ tại quán cà phê mới mở.
+I stopped to ~ on the way to class.|Trên đường đến lớp mình dừng lại để ~.
+Let's ~ for the whole table.|Mình ~ cho cả bàn nhé.
+Why don't we ~ instead?|Hay là mình ~ thay vào đó?
+I'd like to ~ this summer.|Mùa hè này mình muốn ~.
+I was thinking I could ~ next weekend.|Mình đang nghĩ cuối tuần tới có thể ~.
+We could ~ during the holidays.|Mình có thể ~ trong kỳ nghỉ.
+I might ~ if I get Friday off.|Nếu được nghỉ thứ Sáu, có thể mình sẽ ~.
+I sometimes ~ before going to the market.|Đôi khi mình ~ trước khi đi chợ.
+Our teacher asked us to ~ in English.|Thầy giáo yêu cầu chúng mình ~ bằng tiếng Anh.
+I've got until Friday to ~.|Mình có hạn đến thứ Sáu để ~.
+I'd prefer to ~ in private.|Mình muốn ~ ở chỗ riêng tư hơn.
+The children are ready to ~.|Bọn trẻ đã sẵn sàng ~.
+Would you like to ~ before the parade?|Bạn có muốn ~ trước cuộc diễu hành không?
+The orchestra is going to ~ at rehearsal.|Dàn nhạc sẽ ~ trong buổi tập.
+We decided to ~ after dinner.|Chúng mình quyết định ~ sau bữa tối.
+The hotel staff can help you ~.|Nhân viên khách sạn có thể giúp bạn ~.
+Is this a good time to ~?|Giờ có phải lúc thích hợp để ~ không?
+We used the hotel Wi-Fi to ~.|Chúng tôi dùng Wi-Fi khách sạn để ~.
+I can help you ~ in the old quarter.|Mình có thể giúp bạn ~ ở khu phố cổ.
+Dad asked me to ~ for him.|Bố nhờ mình ~ hộ bố.
+I came in to ~ for my aunt.|Mình ghé vào để ~ giúp dì.
+Can I ~ here at the counter?|Mình có thể ~ ngay tại quầy này không?
+I had to ~ on my lunch break.|Mình phải ~ trong giờ nghỉ trưa.
+Can I ~ without losing my clips?|Mình có thể ~ mà không mất các đoạn phim không?
+Could you show me how to ~ on this phone?|Bạn chỉ mình cách ~ trên điện thoại này nhé?
+I was able to ~ without losing any photos.|Mình đã ~ mà không mất tấm ảnh nào.
+My sister helped me ~ last night.|Tối qua chị mình giúp mình ~.
+It's my turn to ~ at the shelter.|Hôm nay đến lượt mình ~ ở trạm cứu hộ.
+I'd better ~ while it's still light.|Mình nên ~ khi trời vẫn sáng.
+The stable owner said we could ~.|Chủ chuồng ngựa bảo chúng mình được phép ~.
+Ask an adult to help you ~.|Hãy nhờ người lớn giúp em ~.
+We've got five minutes to ~ before art class.|Mình có năm phút để ~ trước giờ mỹ thuật.
+The teacher asked Linh to ~.|Cô giáo nhờ Linh ~.
+Can we ~ before the maths lesson?|Mình ~ trước giờ toán được không?
+We need someone to ~ for the class.|Lớp mình cần một người ~ giúp cả lớp.
+Who will ~ for next quarter?|Ai sẽ ~ cho quý tới?
+We've brought in a consultant to ~.|Chúng tôi đã mời chuyên gia tư vấn ~.
+I have until Friday to ~.|Tôi có hạn đến thứ Sáu để ~.
+The finance committee meets tomorrow to ~.|Ngày mai ủy ban tài chính sẽ họp để ~.
+We've invited the new director to help us ~.|Chúng tôi đã mời giám đốc mới giúp mình ~.
+It may be necessary to ~ at short notice.|Chúng ta có thể phải ~ mà không kịp báo trước nhiều.
+The organisers have yet to decide whether to ~.|Ban tổ chức vẫn chưa quyết định có nên ~ hay không.
+Did you get permission to ~?|Bạn đã được phép ~ chưa?
+Our logistics partner will ~ for the trade fair.|Đối tác hậu cần sẽ ~ cho hội chợ thương mại.
+The hospital has a special team to ~.|Bệnh viện có một đội chuyên ~.
+How long will it take your team to ~?|Nhóm của bạn sẽ mất bao lâu để ~?
+We're waiting for clearance to ~.|Chúng tôi đang chờ được phép ~.
+The language school plans to ~ in August.|Trường ngoại ngữ dự định ~ vào tháng Tám.
+The garage needs someone to ~.|Xưởng sửa xe cần người ~.
+Can your agency ~ at short notice?|Công ty bạn có thể ~ khi được báo gấp không?
+The store manager will personally ~.|Quản lý cửa hàng sẽ đích thân ~.
+Before we sign, I'd like to ~.|Trước khi ký tôi muốn ~.
+Has anyone tried to ~ about the delay?|Đã có ai thử ~ về việc chậm trễ chưa?
+Would you prefer to ~ yourself?|Bạn có muốn tự mình ~ không?
+The chair asked me to ~ this afternoon.|Chủ tọa bảo tôi ~ chiều nay.
+Use your booking number to ~.|Hãy dùng mã đặt chỗ để ~.
+I'll ask the front desk to ~.|Tôi sẽ nhờ lễ tân ~.
+Only the group leader can ~.|Chỉ trưởng đoàn mới có thể ~.
+It's still possible to ~ online.|Hiện vẫn có thể ~ trực tuyến.
+Please ask HR to ~ today.|Vui lòng nhờ phòng nhân sự ~ trong hôm nay.
+You can use the kiosk to ~.|Bạn có thể dùng máy tự phục vụ để ~.
+We must ~ before the shipment leaves.|Chúng ta phải ~ trước khi lô hàng rời kho.
+The client has requested that we ~.|Khách hàng đã đề nghị chúng tôi ~.
+The board will decide whether to ~ abroad.|Hội đồng sẽ quyết định có nên ~ ở nước ngoài không.
+Several local firms have offered to ~.|Một số doanh nghiệp địa phương ngỏ ý ~.
+We are looking for a partner to ~.|Chúng tôi đang tìm đối tác để ~.
+The retailer hired consultants to ~.|Nhà bán lẻ đã thuê chuyên gia tư vấn ~.
+You need training to ~ safely.|Bạn cần được đào tạo để ~ an toàn.
+A technician will be here at ten to ~.|Kỹ thuật viên sẽ đến lúc mười giờ để ~.
+Do we have to ~ today?|Hôm nay chúng ta có nhất thiết phải ~ không?
+The maintenance crew will ~ this weekend.|Đội bảo trì sẽ ~ cuối tuần này.
+Management is under pressure to ~.|Ban lãnh đạo đang chịu sức ép phải ~.
+The committee plans to ~ in September.|Ủy ban dự định ~ vào tháng Chín.
+Who has the authority to ~?|Ai có thẩm quyền ~?
+The university has decided to ~.|Trường đại học đã quyết định ~.
+Our analysts ~ every six months.|Các chuyên viên phân tích của chúng tôi ~ sáu tháng một lần.
+The system can ~ by factory.|Hệ thống có thể ~ theo từng nhà máy.
+The association plans to ~ each year.|Hiệp hội dự kiến ~ mỗi năm.
+Hotels in the region ~ every month.|Các khách sạn trong vùng ~ hằng tháng.
+Did you remember to ~ for Saturday?|Bạn đã nhớ ~ cho thứ Bảy chưa?
+Our travel desk can ~ on your behalf.|Bộ phận công tác có thể thay bạn ~.
+Is there a way to ~ online?|Có cách nào để ~ trực tuyến không?
+I need the reference number to ~.|Tôi cần mã tham chiếu để ~.
+Could your team ~ before the opening session?|Nhóm bạn có thể ~ trước phiên khai mạc không?
+I'll need another day to ~.|Tôi cần thêm một ngày để ~.
+The marketing department will ~ this week.|Phòng tiếp thị sẽ ~ trong tuần này.
+Who was supposed to ~ before the drill?|Ai được giao ~ trước buổi diễn tập?
+We have a new procedure to ~.|Chúng tôi có quy trình mới để ~.
+Can I use the app to ~?|Tôi dùng ứng dụng để ~ được không?
+The handbook explains how to ~.|Sổ tay hướng dẫn cách ~.
+It only takes a moment to ~ online.|Chỉ mất một lát để ~ trực tuyến.
+The manufacturer intends to ~ next year.|Nhà sản xuất có ý định ~ vào năm tới.
+Should we ~ before the holiday season?|Chúng ta có nên ~ trước mùa lễ hội không?
+The company has signed an agreement to ~.|Công ty đã ký thỏa thuận để ~.
+There are no immediate plans to ~.|Trước mắt chưa có kế hoạch ~.
+The café manager asked me to ~.|Quản lý quán cà phê nhờ tôi ~.
+Which supplier should I contact to ~?|Tôi nên liên hệ nhà cung cấp nào để ~?
+The purchasing department will ~ for all branches.|Phòng thu mua sẽ ~ cho tất cả chi nhánh.
+I'll show you how to ~ using our website.|Tôi sẽ chỉ bạn cách ~ trên trang web của chúng tôi.
+We used census records to ~.|Chúng tôi dùng hồ sơ điều tra dân số để ~.
+Planners use these figures to ~ in the region.|Các nhà quy hoạch dùng số liệu này để ~ trong vùng.
+The study explains how to ~ for small populations.|Nghiên cứu giải thích cách ~ cho các nhóm dân số nhỏ.
+Labour economists often ~ at the district level.|Các nhà kinh tế lao động thường ~ ở cấp huyện.
+Can current models help us ~?|Các mô hình hiện tại có giúp chúng ta ~ không?
+The study combines several data sources to ~.|Nghiên cứu kết hợp nhiều nguồn dữ liệu để ~.
+Farmers and scientists work together to ~.|Nông dân và các nhà khoa học hợp tác để ~.
+Ecologists use these maps to ~.|Các nhà sinh thái học dùng những bản đồ này để ~.
+The museum employs specialists to ~.|Bảo tàng thuê chuyên gia để ~.
+Weather stations follow a common protocol to ~.|Các trạm thời tiết tuân theo một quy trình chung để ~.
+Biologists use specialised software to ~.|Các nhà sinh học dùng phần mềm chuyên dụng để ~.
+The new database lets users ~ by location.|Cơ sở dữ liệu mới cho phép người dùng ~ theo địa điểm.
+City officials sometimes ~ when drawing up budgets.|Chính quyền thành phố đôi khi ~ khi lập ngân sách.
+The debate centres on whether the council should ~.|Tranh luận xoay quanh việc hội đồng có nên ~ hay không.
+The mayor was criticised for failing to ~.|Thị trưởng bị chỉ trích vì không ~.
+How often do city councils ~?|Các hội đồng thành phố có thường xuyên ~ không?
+These figures help officials ~ in rural areas.|Những số liệu này giúp cán bộ ~ ở nông thôn.
+Employers sometimes ~ at work.|Người sử dụng lao động đôi khi ~ tại nơi làm việc.
+Public health campaigns sometimes ~ among teenagers.|Đôi khi các chiến dịch y tế công cộng ~ ở thanh thiếu niên.
+The report explains why governments ~.|Báo cáo giải thích vì sao các chính phủ ~.
+The experiment was designed to ~ in online classes.|Thí nghiệm được thiết kế để ~ trong các lớp trực tuyến.
+Can weekly quizzes help teachers ~?|Các bài kiểm tra hằng tuần có thể giúp giáo viên ~ không?
+Schools use group activities to ~.|Các trường dùng hoạt động nhóm để ~.
+The software was developed to ~ in language classes.|Phần mềm được phát triển để ~ trong giờ học ngoại ngữ.
+During nesting season, volunteers help ~.|Vào mùa làm tổ, tình nguyện viên giúp ~.
+Local councils work with ecologists to ~.|Hội đồng địa phương hợp tác với các nhà sinh thái học để ~.
+Divers have joined the effort to ~.|Các thợ lặn đã tham gia nỗ lực ~.
+The new partnership aims to ~ in the uplands.|Quan hệ hợp tác mới hướng tới việc ~ ở vùng cao.
+The report considers how trade policy can ~.|Báo cáo xem xét cách chính sách thương mại có thể ~.
+Policy advisers need to understand how to ~.|Các cố vấn chính sách cần hiểu cách ~.
+The paper examines the role of banks in efforts to ~.|Bài báo xem xét vai trò của ngân hàng trong các nỗ lực ~.
+The study looks at how tax rules can ~.|Nghiên cứu xem xét cách các quy định thuế có thể ~.
+Voters asked their representatives to ~.|Cử tri đề nghị đại biểu của mình ~.
+The decision to ~ sparked a public debate.|Quyết định ~ đã làm dấy lên tranh luận trong công chúng.
+The new administration has pledged to ~.|Chính quyền mới cam kết ~.
+Several parties have announced plans to ~.|Một số đảng đã công bố kế hoạch ~.
+The researchers drew on interviews with staff to ~.|Các nhà nghiên cứu dựa vào phỏng vấn nhân viên để ~.
+Teachers were asked to ~ towards homework.|Giáo viên được đề nghị ~ đối với bài tập về nhà.
+Journalists can use survey findings to ~.|Nhà báo có thể dùng kết quả khảo sát để ~.
+The exhibition invites visitors to ~ through the lens of art.|Triển lãm mời người xem ~ qua lăng kính nghệ thuật.
+The government is considering whether to ~.|Chính phủ đang cân nhắc có nên ~ không.
+The report recommends that coastal regions ~.|Báo cáo khuyến nghị các vùng ven biển ~.
+City officials want to ~ on public buildings.|Chính quyền thành phố muốn ~ trên các tòa nhà công cộng.
+The country is reviewing its plans to ~.|Quốc gia này đang xem xét lại kế hoạch ~.
+The research centre works with designers to ~.|Trung tâm nghiên cứu hợp tác với các nhà thiết kế để ~.
+Streaming services employ specialists to ~.|Các dịch vụ phát trực tuyến thuê chuyên gia để ~.
+The course teaches engineers how to ~.|Khóa học hướng dẫn kỹ sư cách ~.
+The team worked with journalists to ~.|Nhóm đã hợp tác với các nhà báo để ~.
+Industrial sites must have a plan to ~.|Các cơ sở công nghiệp phải có kế hoạch ~.
+The city has introduced a scheme to ~ during droughts.|Thành phố đã triển khai chương trình nhằm ~ trong mùa hạn.
+The guidelines describe how to ~ after heavy rain.|Hướng dẫn mô tả cách ~ sau mưa lớn.
+Farmers and regulators disagree on how best to ~.|Nông dân và cơ quan quản lý bất đồng về cách tốt nhất để ~.
+The reviewer asked the team to ~.|Người phản biện đề nghị nhóm ~.
+Students were encouraged to ~ in class.|Sinh viên được khuyến khích ~ trong giờ học.
+The authors use a footnote to ~.|Các tác giả dùng chú thích cuối trang để ~.
+The minister was invited to ~ at the hearing.|Bộ trưởng được mời ~ tại phiên điều trần.
+Researchers can easily ~ in small samples.|Với mẫu nhỏ, các nhà nghiên cứu có thể dễ dàng ~.
+The committee used payroll records to ~.|Ủy ban dùng hồ sơ lương để ~.
+The study was designed to ~ between rural and urban areas.|Nghiên cứu được thiết kế để ~ giữa nông thôn và thành thị.
+The authors appear to ~ across industries.|Các tác giả dường như ~ giữa các ngành.
+Schoolchildren helped ~ in their villages.|Học sinh đã giúp ~ ở làng mình.
+The library invited volunteers to ~ from the last century.|Thư viện mời tình nguyện viên ~ từ thế kỷ trước.
+Scholars work with local communities to ~.|Các học giả hợp tác với cộng đồng địa phương để ~.
+The project brings generations together to ~.|Dự án kết nối nhiều thế hệ để cùng ~.`.split('\n').map(line=>line.split('|'))
+
+const actionScenes=`I'd better ~ before that stain sets.|Mình nên ~ trước khi vết bẩn bám chặt.
+I usually ~ while the fabric is still damp.|Mình thường ~ khi vải còn ẩm.
+I like to ~ straight out of the dryer.|Mình thích ~ ngay khi lấy ra khỏi máy sấy.
+Did I remember to ~ for the trip?|Mình đã nhớ ~ cho chuyến đi chưa nhỉ?
+I need somewhere to ~.|Mình cần chỗ để treo #.
+Could you show me how to ~?|Bạn chỉ mình cách ~ được không?
+I'll ~ under cold running water.|Mình sẽ ~ dưới vòi nước lạnh.
+Do I really have to ~ for this recipe?|Làm món này có nhất thiết phải ~ không?
+Use the sharp knife to ~ as thinly as you can.|Dùng dao sắc để ~ thật mỏng nhé.
+Could you ~ while I get the bowl?|Bạn ~ trong lúc mình lấy bát được không?
+Let's ~ before we add anything else.|Mình ~ trước khi cho thêm thứ khác nhé.
+It's easier to ~ with the coarse side of the grater.|Dùng mặt lỗ to của bàn bào để ~ thì dễ hơn.
+I'll ~ with a damp cloth.|Mình sẽ dùng khăn ẩm để ~.
+It took two of us to ~.|Phải hai người bọn mình mới ~ được.
+Don't forget to ~ before you go to the hardware shop.|Nhớ ~ trước khi ra cửa hàng dụng cụ nhé.
+What colour should we ~?|Mình nên ~ màu gì nhỉ?
+It might be cheaper to ~ than to pay for repairs.|Có khi ~ còn rẻ hơn sửa.
+A neighbour offered to ~ for us.|Một người hàng xóm ngỏ ý ~ giúp nhà mình.
+Can you help me ~? I left it here.|Bạn giúp mình ~ nhé? Mình nhớ là đã để ở đây.
+What's the safest way to ~?|Làm thế nào để ~ mà không làm hỏng đồ?
+Should I ~ or leave it at home?|Mình nên ~ hay để ở nhà?
+Could you ~ for a minute?|Bạn có thể ~ một lát được không?
+We had to ~, so we missed the bus.|Bọn mình phải ~ nên lỡ xe buýt.
+Let me ~ before we go out.|Để mình ~ rồi mình đi nhé.
+I ~ on my way to school.|Trên đường đi học mình thường ~.
+It's still early. Let's ~.|Vẫn còn sớm. Mình ~ nhé.
+I'll ~ at half past five.|Mình sẽ ~ lúc năm rưỡi.
+Is it safe to ~ after dark?|Trời tối rồi thì ~ có an toàn không?
+It's pouring. Let's ~.|Mưa to quá. Mình ~ nhé.
+I can ~ on my way home.|Trên đường về mình có thể ~.
+We should ~ before the sun gets too high.|Mình nên ~ trước khi nắng gắt.
+Where should we ~ this year?|Năm nay mình nên ~ ở đâu?
+When is the best time to ~?|Khi nào thì thích hợp nhất để ~?
+I'd love to ~ in the morning light.|Mình rất muốn ~ dưới ánh nắng ban mai.
+Let's ~ after last night's storm.|Sau trận bão đêm qua, mình đi ~ nhé.
+We might need to ~ to a sunnier spot.|Có lẽ mình cần chuyển # đến chỗ nhiều nắng hơn.
+I'll go downstairs to ~.|Mình sẽ xuống tầng dưới để ~.
+I'm borrowing a van to ~ at the station.|Mình mượn xe lớn để ra ga đón #.
+I should ~ and explain the change of plan.|Mình nên ~ để giải thích việc đổi kế hoạch.
+We'd love to ~ to dinner on Sunday.|Bọn mình muốn ~ đến ăn tối Chủ nhật.
+I'd like to ~ before we sit down.|Mình muốn ~ trước khi vào bàn.
+I never got to ~ before we left.|Trước khi đi mình chưa kịp ~.
+Could we ~ to go with the cake?|Cho bọn mình gọi # để dùng kèm bánh được không?
+Do we have everything we need to ~?|Nhà mình đủ đồ để ~ chưa?
+I think I'll ~ for a change.|Chắc mình sẽ ~ để đổi vị.
+Can I ~ by card?|Mình có thể ~ bằng thẻ không?
+Wait, I want to ~ for my blog.|Khoan đã, mình muốn ~ để đăng lên blog.
+Is it too late to ~?|Giờ ~ thì có muộn quá không?
+We're trying to ~ for the school holidays.|Bọn mình đang cố ~ vào kỳ nghỉ học.
+Do I need to sign up to ~?|Muốn ~ thì mình có phải đăng ký không?
+Heavy rain forced us to ~.|Mưa lớn buộc bọn mình phải ~.
+It was my turn to ~ this year.|Năm nay đến lượt mình ~.
+Did I ever ~ we planned last summer?|Mình đã ~ mà bọn mình lên kế hoạch hè năm ngoái chưa nhỉ?
+I'd like to ~ for my birthday.|Nhân dịp sinh nhật mình muốn ~.
+Would you like me to ~ out loud?|Bạn có muốn mình đọc to # không?
+I found a quiet corner to ~.|Mình tìm được một góc yên tĩnh để ~.
+Can you help me ~ into English?|Bạn giúp mình ~ sang tiếng Anh được không?
+I used the back of an envelope to ~.|Mình dùng mặt sau phong bì để ~.
+Where can I ~ in colour?|Mình có thể ~ màu ở đâu?
+I always ~ on my phone.|Mình luôn ~ trên điện thoại.
+I need somewhere quiet to ~.|Mình cần một chỗ yên tĩnh để ~.
+Would you like to hear me ~?|Bạn có muốn nghe mình ~ không?
+We borrowed a microphone to ~.|Bọn mình mượn mic để ~.
+How long does it take to ~?|Cần bao lâu để ~?
+Let's ~ on the way home.|Trên đường về mình ~ nhé.
+The students will ~ at the school concert.|Các bạn học sinh sẽ ~ trong buổi hòa nhạc của trường.
+Can we ~ for two people?|Bọn mình có thể ~ cho hai người không?
+Could you ~ for beginners?|Bạn có thể ~ cho người mới bắt đầu không?
+I called the tourist office to ~.|Mình gọi cho văn phòng du lịch để ~.
+Let's ~ that fits our budget.|Mình ~ vừa túi tiền nhé.
+It's worth taking a few minutes to ~.|Cũng đáng dành vài phút để ~.
+I always ~ before I book.|Mình luôn ~ trước khi đặt chỗ.
+I've been saving up to ~.|Mình đã dành dụm tiền để ~.
+Can you show me how to ~ neatly?|Bạn chỉ mình cách ~ cho đẹp nhé?
+It took me ages to ~.|Mình mất rất lâu mới chọn được #.
+How much would it cost to ~ to Hanoi?|Nếu ~ đến Hà Nội thì hết bao nhiêu?
+Do I need a receipt to ~?|Muốn ~ thì mình có cần biên lai không?
+I'd like to ~ that arrived yesterday.|Mình muốn ~ vừa nhận hôm qua.
+Tap here to ~.|Chạm vào đây để ~.
+I had to ~ to get back to the home screen.|Mình phải ~ để quay lại màn hình chính.
+Make sure you're on Wi-Fi before you ~.|Nhớ kết nối Wi-Fi trước khi ~.
+Will I lose my data if I ~?|Nếu ~ thì mình có mất dữ liệu không?
+I had to ~ after resetting my phone.|Sau khi đặt lại điện thoại mình phải ~.
+Want to ~ on my phone?|Bạn muốn ~ trên điện thoại của mình không?
+How often should we ~?|Bao lâu thì mình nên cho # ăn một lần?
+It's easier to ~ after a nap.|Khi # vừa ngủ dậy thì chải lông sẽ dễ hơn.
+I'll help you ~ in the garden.|Mình sẽ giúp bạn ~ trong vườn.
+The children love to ~ after school.|Tan học, bọn trẻ rất thích ~.
+Who's going to ~ while we're away?|Ai sẽ ~ khi nhà mình đi vắng?
+Hold still! I'm trying to ~.|Đứng yên nào! Mình đang cố ~.
+May I ~ until Friday?|Cho mình ~ đến thứ Sáu được không?
+Whose turn is it to ~ tomorrow?|Ngày mai đến lượt ai ~?
+Could you ~ to the class?|Bạn ~ cho cả lớp được không?
+I'll ~ at the end of the lesson.|Cuối giờ mình sẽ ~.
+Please ~ before the bell rings.|Các em nhớ ~ trước khi chuông reo nhé.
+Let's ~ to see if we have enough for everyone.|Mình ~ xem có đủ cho cả lớp không nhé.
+Finance needs two days to ~.|Phòng tài chính cần hai ngày để ~.
+Could you ~ before I send it to the board?|Bạn có thể ~ trước khi tôi gửi cho hội đồng quản trị không?
+Only the director can ~ at this stage.|Ở giai đoạn này chỉ giám đốc mới có quyền ~.
+We'll have to ~ to reflect the new figures.|Chúng ta sẽ phải ~ cho khớp với số liệu mới.
+Use the online portal to ~.|Hãy dùng cổng trực tuyến để ~.
+We've set aside an hour to ~.|Chúng tôi đã dành riêng một giờ để ~.
+Can we ~ for the first week of May?|Chúng ta có thể ~ vào tuần đầu tháng Năm không?
+The regional director will ~ with a short speech.|Giám đốc vùng sẽ ~ bằng một bài phát biểu ngắn.
+Do branch managers have to ~ in person?|Các trưởng chi nhánh có phải trực tiếp ~ không?
+A rail strike forced us to ~.|Đình công đường sắt buộc chúng tôi phải ~.
+I'd rather not ~, even if I'm busy.|Dù bận tôi cũng không muốn ~.
+If the venue closes, we'll have to ~.|Nếu địa điểm tổ chức đóng cửa thì chúng ta sẽ phải ~.
+Use extra padding when you ~.|Hãy lót thêm vật liệu chống sốc khi ~.
+Remember to ~ with the order number.|Nhớ ~ kèm mã đơn hàng.
+We need to ~ for damage on arrival.|Khi hàng đến, chúng ta cần ~ xem có hư hỏng không.
+Can you ~ before the last collection today?|Bạn có thể ~ trước chuyến lấy hàng cuối ngày không?
+Use this reference number to ~.|Dùng mã tham chiếu này để ~.
+The driver helped us ~ at the depot.|Tài xế đã giúp chúng tôi dỡ # xuống tại kho.
+We'll ~ by video call next week.|Tuần tới chúng tôi sẽ ~ qua cuộc gọi video.
+The panel will ~ after reviewing the portfolios.|Sau khi xem hồ sơ năng lực, hội đồng sẽ đưa # vào danh sách rút gọn.
+May we ~ directly about the vacancy?|Chúng tôi có thể trực tiếp ~ về vị trí đang tuyển không?
+We use a practical task to ~.|Chúng tôi dùng một bài thực hành để ~.
+The branch has permission to ~ for the summer.|Chi nhánh được phép ~ cho mùa hè.
+Can you ~ for the new project?|Bạn có thể ~ cho dự án mới không?
+Please ~ as soon as the date changes.|Vui lòng ~ ngay khi có thay đổi về ngày.
+I'd like to ~ before we commit.|Tôi muốn ~ trước khi chúng ta cam kết.
+We've appointed Lin to ~ on our behalf.|Chúng tôi đã cử Lin thay mặt mình ~.
+I'll ~ if there's no reply by Tuesday.|Nếu đến thứ Ba vẫn chưa có phản hồi, tôi sẽ ~.
+Are you free to ~ at our office?|Bạn có rảnh để ~ tại văn phòng chúng ta không?
+Please ~ two days before the deadline.|Vui lòng ~ hai ngày trước hạn chót.
+I'm calling to ~ for next week.|Tôi gọi để ~ cho tuần tới.
+Can I still ~ without paying a fee?|Tôi vẫn có thể ~ mà không mất phí chứ?
+The guest would like to ~ after all.|Cuối cùng khách lại muốn ~.
+Could you ~ under the name Patel?|Bạn kiểm tra giúp tình trạng # đứng tên Patel được không?
+I'll ~ for the morning shift.|Tôi sẽ ~ để ca sáng nắm được.
+Please ~ to the guest by email.|Vui lòng gửi email cập nhật về # cho khách.
+Please ~ in colour and save it as a PDF.|Vui lòng ~ ở chế độ màu rồi lưu thành tệp PDF.
+We'll ~ once the case is closed.|Chúng tôi sẽ ~ sau khi xử lý xong vụ việc.
+Could you ~ for our records?|Bạn có thể ~ để chúng tôi lưu hồ sơ không?
+Please ~ under the client's name.|Hãy lưu # theo tên khách hàng.
+Where should I ~?|Tôi cần ~ ở đâu?
+Use the enclosed envelope to ~.|Hãy dùng phong bì gửi kèm để ~.
+We've hired an agency to ~ for us.|Chúng tôi đã thuê một đơn vị chuyên môn ~ cho mình.
+The company plans to ~ in April.|Công ty dự kiến ~ vào tháng Tư.
+How will you ~ after the first year?|Bạn sẽ ~ như thế nào sau năm đầu tiên?
+The board voted to ~ for another year.|Hội đồng quản trị đã biểu quyết ~ thêm một năm.
+We're using social media to ~.|Chúng tôi đang dùng mạng xã hội để ~.
+Strong demand has encouraged us to ~.|Nhu cầu lớn đã thúc đẩy chúng tôi ~.
+The technicians need a full day to ~ safely.|Đội kỹ thuật cần trọn một ngày để ~ an toàn.
+Only trained staff may ~.|Chỉ nhân viên đã qua đào tạo mới được ~.
+An engineer comes in twice a year to ~.|Mỗi năm hai lần, một kỹ sư đến ~.
+How much would it cost to ~?|Chi phí để ~ là bao nhiêu?
+Use the red switch to ~ in an emergency.|Trong trường hợp khẩn cấp, dùng công tắc màu đỏ để ~.
+Let's ~ before production resumes.|Hãy ~ trước khi sản xuất trở lại.
+HR will ~ at the induction session.|Phòng nhân sự sẽ ~ tại buổi hướng dẫn ban đầu.
+We need to ~ to reflect the new regulations.|Chúng ta cần ~ cho phù hợp với quy định mới.
+Each branch will ~ in stages.|Từng chi nhánh sẽ ~ theo từng giai đoạn.
+Could you ~ for employees who work abroad?|Bạn có thể ~ cho nhân viên làm việc ở nước ngoài không?
+Management has agreed to ~ after staff raised concerns.|Ban lãnh đạo đồng ý ~ sau khi nhân viên bày tỏ lo ngại.
+We'll use the staff newsletter to ~.|Chúng tôi sẽ dùng bản tin nội bộ để ~.
+The dashboard lets us ~ by region.|Bảng theo dõi cho phép chúng tôi ~ theo vùng.
+Use the two columns to ~ across branches.|Dùng hai cột này để ~ giữa các chi nhánh.
+We now ~ in a shared spreadsheet.|Hiện chúng tôi ~ trong một bảng tính dùng chung.
+Please ~ before the report goes out.|Vui lòng ~ trước khi phát hành báo cáo.
+We've added a chart to ~ over time.|Chúng tôi đã thêm biểu đồ để ~ theo thời gian.
+The group will ~ on its website.|Tập đoàn sẽ ~ trên trang web của mình.
+I'd like to ~ through our travel agent.|Tôi muốn ~ qua đại lý du lịch của công ty.
+Can we ~ if the meeting runs late?|Nếu cuộc họp kéo dài, chúng ta có thể ~ không?
+Please ~ before you leave the office.|Vui lòng ~ trước khi rời văn phòng.
+Can I ~ with my company card?|Tôi có thể ~ bằng thẻ công ty không?
+The trip was cancelled. How do I ~?|Chuyến đi đã bị hủy. Tôi phải làm gì để ~?
+Let me ~ before we head out.|Để tôi ~ trước khi chúng ta lên đường.
+I've been asked to ~ by Friday.|Tôi được giao ~ chậm nhất vào thứ Sáu.
+You'll need access to the original file to ~.|Bạn cần quyền truy cập tệp gốc để ~.
+Would you ~ for spelling mistakes?|Bạn vui lòng đọc soát # để tìm lỗi chính tả nhé?
+We need someone to ~ into Vietnamese.|Chúng tôi cần người ~ sang tiếng Việt.
+Can we ~ on recycled paper?|Chúng ta có thể ~ trên giấy tái chế không?
+We'll ~ at the registration desk.|Chúng tôi sẽ ~ tại quầy đăng ký.
+We aim to ~ within one working day.|Chúng tôi đặt mục tiêu ~ trong vòng một ngày làm việc.
+Please ~ to the relevant department.|Vui lòng ~ cho bộ phận phụ trách.
+I'll need the order number to ~.|Tôi cần mã đơn hàng để ~.
+Use the support portal to ~.|Hãy vào cổng hỗ trợ để ghi nhận #.
+It can take several days to ~.|Có thể mất vài ngày để ~.
+I'm calling to ~ we received last week.|Tôi gọi để ~ mà chúng tôi nhận được tuần trước.
+The company plans to ~ for five years.|Công ty dự định ~ trong năm năm.
+We've set aside funds to ~.|Chúng tôi đã dành một khoản tiền để ~.
+The tenants have until June to ~.|Bên thuê có thời hạn đến tháng Sáu để ~.
+When can we ~ in person?|Khi nào chúng tôi có thể đến tận nơi ~?
+The board has approved a loan to ~.|Hội đồng đã thông qua khoản vay để ~.
+The owners are looking to ~ this year.|Chủ sở hữu đang muốn ~ trong năm nay.
+We need to ~ before supplies run out.|Chúng ta cần ~ trước khi hết hàng.
+Can we ~ locally?|Chúng ta có thể ~ ngay tại địa phương không?
+Let's ~ ahead of the holiday rush.|Hãy ~ trước đợt cao điểm dịp lễ.
+Do we need a receipt to ~?|Chúng tôi có cần biên lai để ~ không?
+I'd like to ~ before we place a bulk order.|Tôi muốn ~ trước khi đặt số lượng lớn.
+The purchasing team will ~ from three suppliers.|Bộ phận thu mua sẽ ~ từ ba nhà cung cấp.
+The census helps demographers ~ in remote districts.|Điều tra dân số giúp các nhà nhân khẩu học ~ ở các huyện vùng sâu.
+The chart lets us ~ across districts.|Biểu đồ giúp ta ~ giữa các huyện.
+Local authorities can now ~ over several decades.|Chính quyền địa phương nay có thể ~ qua nhiều thập kỷ.
+It is difficult to ~ without knowing how the data were collected.|Khó có thể ~ nếu không biết dữ liệu được thu thập ra sao.
+Not all countries ~ in the same way.|Không phải nước nào cũng ~ theo cùng một cách.
+The team used three scenarios to ~ to 2050.|Nhóm dùng ba kịch bản để ~ đến năm 2050.
+The survey draws on local knowledge to ~.|Cuộc khảo sát dựa vào hiểu biết của người dân địa phương để ~.
+Scientists use historical data to ~ under different climate scenarios.|Các nhà khoa học dùng dữ liệu quá khứ để ~ theo các kịch bản khí hậu khác nhau.
+Long-term records help us ~ in this region.|Hồ sơ dài hạn giúp chúng ta ~ ở khu vực này.
+The institute has secured funding to ~.|Viện đã nhận được kinh phí để ~.
+A single factor cannot fully ~.|Chỉ một yếu tố thì không thể giải thích đầy đủ về #.
+Better forecasts could help communities ~.|Dự báo chính xác hơn có thể giúp cộng đồng ~.
+A shared coding system makes it easier to ~.|Hệ thống mã hóa chung giúp việc tổ chức # dễ dàng hơn.
+The software can ~ in batches.|Phần mềm có thể ~ theo từng lô.
+The authors describe how they ~ before publication.|Các tác giả mô tả cách họ ~ trước khi công bố.
+We used two independent methods to ~.|Chúng tôi dùng hai phương pháp độc lập để ~.
+The agreement sets out when researchers may ~.|Thỏa thuận quy định khi nào nhà nghiên cứu được phép ~.
+The library will ~ for future research.|Thư viện sẽ ~ để phục vụ nghiên cứu sau này.
+Which measures would do most to ~?|Biện pháp nào sẽ giúp ~ nhiều nhất?
+Residents urged the council to ~ in its next budget.|Người dân đề nghị hội đồng ưu tiên # trong ngân sách sắp tới.
+The city uses several indicators to ~.|Thành phố dùng nhiều chỉ số để ~.
+Rapid development can lead planners to ~.|Tốc độ phát triển quá nhanh có thể khiến các nhà quy hoạch ~.
+The public meeting gave residents a chance to ~.|Cuộc họp công khai cho người dân cơ hội ~.
+Population growth has forced the city to ~.|Dân số tăng buộc thành phố phải ~.
+The campaign aims to ~ among urban residents.|Chiến dịch hướng tới việc ~ trong dân cư đô thị.
+How accurately can a survey ~?|Một cuộc khảo sát có thể ~ chính xác đến mức nào?
+Public health agencies ~ at the local level.|Các cơ quan y tế công cộng ~ ở cấp địa phương.
+National averages can lead us to ~ in poorer districts.|Số liệu trung bình toàn quốc có thể khiến chúng ta ~ ở các khu vực nghèo hơn.
+The authors use a case study to ~.|Các tác giả dùng một nghiên cứu tình huống để làm nổi bật #.
+The analysis should also ~.|Phân tích này cũng cần ~.
+The researchers interviewed teachers to ~ in rural schools.|Các nhà nghiên cứu phỏng vấn giáo viên để ~ ở các trường nông thôn.
+Can a change in teaching methods ~?|Thay đổi phương pháp giảng dạy có thể giúp ~ không?
+The project will ~ over three school years.|Dự án sẽ ~ trong ba năm học.
+Early assessments do not always ~ accurately.|Các đánh giá ban đầu không phải lúc nào cũng dự đoán chính xác #.
+Family circumstances may ~ in ways that tests cannot capture.|Hoàn cảnh gia đình có thể ~ theo những cách mà bài kiểm tra không phản ánh được.
+We used the same criteria to ~ across schools.|Chúng tôi dùng cùng tiêu chí để ~ giữa các trường.
+The law gives local communities a role in efforts to ~.|Luật quy định vai trò của cộng đồng địa phương trong nỗ lực ~.
+It may take decades to ~ after severe damage.|Có thể mất hàng chục năm để ~ sau những tổn hại nghiêm trọng.
+The team combined aerial surveys with fieldwork to ~.|Nhóm kết hợp khảo sát từ trên không với thực địa để ~.
+Students visit the reserve each spring to ~.|Mỗi mùa xuân, sinh viên đến khu bảo tồn để ~.
+Who should have the authority to ~?|Ai nên có thẩm quyền ~?
+Conservationists rely on local volunteers to ~.|Các nhà bảo tồn dựa vào tình nguyện viên địa phương để ~.
+Lower borrowing costs may ~.|Chi phí vay thấp hơn có thể ~.
+A short-term subsidy alone cannot ~ indefinitely.|Chỉ một khoản trợ cấp ngắn hạn không thể duy trì # mãi được.
+A shortage of skilled labour could ~.|Thiếu lao động lành nghề có thể ~.
+Economists use several indicators to ~.|Các nhà kinh tế dùng nhiều chỉ báo để ~.
+The report attempts to ~ in the informal economy.|Báo cáo cố gắng ~ trong khu vực kinh tế phi chính thức.
+The final chapter explains how to ~ during a recession.|Chương cuối giải thích cách ~ trong thời kỳ suy thoái.
+Several lawmakers plan to ~ in the next session.|Một số nhà lập pháp dự định ~ tại kỳ họp tới.
+The government intends to ~ in stages.|Chính phủ dự định ~ theo từng giai đoạn.
+The review will ~ against the original objectives.|Đợt rà soát sẽ ~ dựa trên các mục tiêu ban đầu.
+Parliament voted to ~ after a public consultation.|Quốc hội đã biểu quyết ~ sau khi lấy ý kiến công chúng.
+Why do some voters ~?|Vì sao một số cử tri ~?
+Ministers have agreed to ~ over five years.|Các bộ trưởng đã nhất trí ~ trong vòng năm năm.
+Focus groups helped researchers ~ that shaped individual decisions.|Thảo luận nhóm giúp các nhà nghiên cứu ~ có ảnh hưởng đến quyết định cá nhân.
+The interviews offered a way to ~ in greater depth.|Các cuộc phỏng vấn giúp tìm hiểu sâu hơn về #.
+Personal accounts can ~.|Lời kể cá nhân có thể khiến người ta đặt lại vấn đề về #.
+Participants were invited to ~ in their communities.|Người tham gia được mời ~ trong cộng đồng của mình.
+A common questionnaire allowed the team to ~ across generations.|Một bảng hỏi chung giúp nhóm ~ giữa các thế hệ.
+Researchers returned each year to ~ as they evolved.|Hằng năm, các nhà nghiên cứu quay lại để ghi chép sự thay đổi của #.
+The paper shows how to ~ over a full project cycle.|Bài báo trình bày cách ~ trong suốt một chu kỳ dự án.
+Why are more countries choosing to ~?|Vì sao ngày càng nhiều quốc gia chọn ~?
+The region lacks the infrastructure needed to ~.|Khu vực này thiếu cơ sở hạ tầng cần thiết để ~.
+The new grants are intended to ~.|Các khoản tài trợ mới nhằm ~.
+National laws differ in how they ~.|Luật của mỗi nước có cách riêng để ~.
+Should governments continue to ~ as costs fall?|Các chính phủ có nên tiếp tục ~ khi chi phí giảm không?
+Smaller firms may be slower to ~.|Các công ty nhỏ hơn có thể chậm ~ hơn.
+The two universities will work together to ~.|Hai trường đại học sẽ hợp tác để ~.
+The laboratory provides a controlled setting to ~.|Phòng thí nghiệm cung cấp môi trường có kiểm soát để ~.
+User feedback helps engineers ~.|Phản hồi của người dùng giúp kỹ sư ~.
+It can be expensive to ~ into existing systems.|Việc tích hợp # vào các hệ thống hiện có có thể tốn kém.
+The benchmark lets independent reviewers ~ fairly.|Bộ tiêu chuẩn giúp người đánh giá độc lập so sánh # một cách công bằng.
+The study uses data from several sites to ~.|Nghiên cứu dùng dữ liệu từ nhiều địa điểm để ~.
+The new rules are intended to ~ near the reservoir.|Các quy định mới nhằm ~ ở khu vực gần hồ chứa.
+Researchers used a regional model to ~.|Các nhà nghiên cứu dùng mô hình cấp vùng để ~.
+Local agencies now ~ throughout the dry season.|Các cơ quan địa phương hiện ~ trong suốt mùa khô.
+Districts must ~ every quarter.|Các huyện phải ~ hằng quý.
+The debate centres on how best to ~.|Cuộc tranh luận tập trung vào cách tốt nhất để ~.
+The conflicting results led some readers to ~.|Các kết quả trái ngược khiến một số độc giả ~.
+The author draws on two examples to ~.|Tác giả dùng hai ví dụ để ~.
+Could you ~ in your own words?|Bạn có thể ~ bằng lời của mình không?
+A brief example would help ~.|Một ví dụ ngắn sẽ giúp ~.
+Please ~ in one sentence.|Hãy ~ trong một câu.
+New evidence has prompted us to ~.|Bằng chứng mới khiến chúng tôi ~.
+The survey was commissioned to ~ in the labour market.|Cuộc khảo sát được thực hiện theo yêu cầu để ~ trên thị trường lao động.
+Education alone cannot ~.|Chỉ riêng yếu tố giáo dục không thể ~.
+The choice of indicators affects how we ~.|Việc lựa chọn chỉ số ảnh hưởng đến cách chúng ta ~.
+The report uses national statistics to ~ across sectors.|Báo cáo dùng thống kê quốc gia để ~ giữa các ngành.
+Studies based on national averages can ~.|Những nghiên cứu dựa trên số liệu trung bình cả nước có thể ~.
+The union published the findings to ~.|Công đoàn công bố kết quả để ~.
+Volunteers are learning how to ~ in digital form.|Các tình nguyện viên đang học cách ~ dưới dạng số.
+Historians ~ to understand everyday life in the past.|Các nhà sử học ~ để hiểu đời sống hằng ngày trong quá khứ.
+The archive works with local families to ~.|Kho lưu trữ phối hợp với các gia đình địa phương để ~.
+Students helped ~ into English for the exhibition.|Sinh viên đã giúp ~ sang tiếng Anh cho triển lãm.
+Context matters when we ~.|Bối cảnh rất quan trọng khi chúng ta ~.
+The online collection allows visitors to ~ from different regions.|Bộ sưu tập trực tuyến cho phép khách tham quan ~ từ nhiều vùng.`.split('\n').map(line=>line.split('|'))
+const individualScenes=`I can't read this menu without my ~.|Không có ~ thì mình không đọc nổi thực đơn này.
+My keys were in my ~ all along.|Hóa ra chìa khóa ở trong ~ của mình từ đầu.
+You've left your ~ on the bus again.|Bạn lại để quên ~ trên xe buýt rồi.
+There's just enough ~ left to fry an egg.|Chỉ còn vừa đủ ~ để chiên một quả trứng.
+Do you sell ~ in smaller tubes?|Ở đây có bán ~ loại tuýp nhỏ hơn không?
+Where do we keep the spare ~?|Nhà mình để ~ dự phòng ở đâu nhỉ?
+I bought ~ to put in the tea.|Mình mua ~ để pha trà.
+We need ~ to keep the drinks cold.|Mình cần ~ để giữ lạnh đồ uống.
+How much is ~ these days?|Dạo này ~ giá bao nhiêu nhỉ?
+Use ~ if the front door is locked.|Nếu cửa chính bị khóa thì đi ~ nhé.
+You can see ~ from my balcony.|Từ ban công nhà mình có thể nhìn thấy ~.
+My aunt runs ~ opposite the station.|Dì mình trông coi ~ đối diện nhà ga.
+We saved money by ~.|Bọn mình tiết kiệm được tiền nhờ ~.
+I'm getting better at ~.|Mình ~ ngày càng thành thạo.
+Is ~ allowed here?|Ở đây có cho phép ~ không?
+I can't get this cap off without ~.|Không có ~ thì mình không bật được nắp này.
+I've brought ~ in case you come along.|Mình mang theo ~ phòng khi bạn đi cùng.
+Could you pass me ~?|Bạn đưa mình ~ được không?
+I keep a list so I can avoid ~.|Mình ghi danh sách để tránh những lần mua sắm tùy hứng.
+We spend too much on ~.|Nhà mình tốn quá nhiều tiền cho các bữa ăn mua về.
+I'm trying to avoid ~ in the evening.|Buổi tối mình cố tránh ~.
+It's safer to ~ than to cross here.|Đi qua hầm chui an toàn hơn băng qua đường ở đây.
+We had to queue for an hour to ~.|Bọn mình phải xếp hàng một tiếng để ~.
+Turn left when you ~.|Khi ~ thì rẽ trái nhé.
+Is it safe to ~ now?|Giờ ~ có an toàn không?
+It's your turn to ~ tonight.|Tối nay đến lượt bạn ~.
+I can ~ on my way out.|Lúc ra ngoài mình có thể ~.
+I'd like ~ without onions, please.|Cho tôi ~ không hành nhé.
+We had ~ at a street stall.|Bọn mình ăn ~ ở một quán ven đường.
+I'll have ~ and a glass of water.|Cho tôi ~ và một cốc nước.
+I left my bike at ~ yesterday.|Hôm qua mình để xe đạp ở ~.
+Have you tried the cakes at ~?|Bạn thử bánh ở ~ chưa?
+The bus stops right outside ~.|Xe buýt dừng ngay trước ~.
+My favourite part of Sunday is ~.|Điều mình thích nhất vào Chủ nhật là ~.
+I spent the afternoon ~.|Mình dành cả buổi chiều để ~.
+I'm thinking of ~ in the garden first.|Mình định ~ trong vườn trước.
+You'll need ~ to get through this gate.|Bạn cần ~ để qua cổng này.
+Please keep ~ until you receive your refund.|Vui lòng giữ ~ cho đến khi được hoàn tiền.
+Finance sent the claim back because it lacked ~.|Phòng tài chính trả lại hồ sơ vì thiếu ~.
+Everyone must take part in ~.|Mọi người đều phải tham gia ~.
+I'll cover the desk during ~.|Tôi sẽ trực quầy trong lúc diễn ra ~.
+Only three candidates made it to ~.|Chỉ ba ứng viên lọt vào ~.
+The receptionist starts the day by ~.|Nhân viên lễ tân bắt đầu ngày làm việc bằng việc ~.
+We found the error while ~.|Chúng tôi phát hiện lỗi khi ~.
+How much time do you spend ~?|Bạn dành bao nhiêu thời gian để ~?
+The new contract covers ~ for two years.|Hợp đồng mới bao gồm ~ trong hai năm.
+Is there a minimum order for ~?|Có yêu cầu số lượng đặt tối thiểu khi dùng ~ không?
+The invoice lists ~ separately.|Hóa đơn ghi riêng ~.
+Staff can ~ anonymously.|Nhân viên có thể ~ mà không cần nêu tên.
+You must ~ before your first shift.|Bạn phải ~ trước ca làm đầu tiên.
+All visitors should ~ at all times.|Khách đến thăm nên luôn ~.
+You'll receive ~ by email.|Bạn sẽ nhận được ~ qua email.
+Two items are missing from ~.|Có hai mặt hàng chưa được ghi trên ~.
+Could you give us ~?|Bạn có thể cho chúng tôi biết ~ không?
+I'm sorry about ~, but the meeting starts in ten minutes.|Xin lỗi vì báo gấp, nhưng mười phút nữa cuộc họp bắt đầu.
+What caused ~ last night?|Điều gì gây ra ~ đêm qua?
+We'll refund ~ within five working days.|Chúng tôi sẽ hoàn lại ~ trong vòng năm ngày làm việc.
+How much could we save by ~?|Chúng ta có thể tiết kiệm bao nhiêu nếu ~?
+We're ~ to keep the front desk staffed.|Chúng tôi đang ~ để quầy lễ tân luôn có người trực.
+The store will close early because we're ~.|Cửa hàng sẽ đóng cửa sớm vì chúng tôi đang ~.
+Please put ~ on the chairs.|Vui lòng đặt ~ lên các ghế.
+Who's bringing ~ to the workshop?|Ai sẽ mang ~ đến buổi tập huấn?
+Leave enough room for ~ near the entrance.|Hãy chừa đủ chỗ cho ~ gần lối vào.
+She earned ~ for exceeding her target.|Cô ấy được thưởng theo hiệu suất vì vượt chỉ tiêu.
+The staff canteen offers ~.|Căng tin nhân viên có ~.
+Does the plan include ~ for dependants?|Gói này có bao gồm ~ cho người phụ thuộc không?
+The electricians will ~ over the weekend.|Đội thợ điện sẽ ~ vào cuối tuần.
+We have permission to ~.|Chúng tôi được phép ~.
+How much would it cost to ~ in the kitchen?|Chi phí ~ trong bếp là bao nhiêu?
+We can release the payment after ~.|Chúng tôi có thể giải ngân sau khi kiểm tra đạt yêu cầu.
+The start date depends on ~.|Ngày bắt đầu phụ thuộc vào ~.
+I've scheduled ~ for Monday.|Tôi đã lên lịch đánh giá hiệu suất vào thứ Hai.
+The study covered only ~.|Nghiên cứu chỉ khảo sát một khoảng tuổi hẹp.
+The authors explain how they handled ~.|Các tác giả giải thích cách họ xử lý những quan sát bị thiếu.
+The survey revealed ~ across regions.|Khảo sát cho thấy mức độ tham gia không đồng đều giữa các vùng.
+The chart tracks ~ over a decade.|Biểu đồ theo dõi ~ trong một thập kỷ.
+Remote work may shorten ~.|Làm việc từ xa có thể rút ngắn ~.
+The report examines the decline in ~.|Báo cáo xem xét sự sụt giảm ~.
+Employers can ~ by offering reserved parking.|Doanh nghiệp có thể ~ bằng cách dành riêng chỗ đỗ xe.
+The city uses sensors to ~.|Thành phố sử dụng cảm biến để ~.
+Why do some employers ~?|Vì sao một số doanh nghiệp ~?
+It is too early to say that ~.|Vẫn còn quá sớm để nói rằng ~.
+The question is whether ~.|Câu hỏi đặt ra là liệu ~ hay không.
+We cannot assume that ~.|Không thể mặc nhiên cho rằng ~.
+The report links ~ to intensive farming.|Báo cáo chỉ ra mối liên hệ giữa suy giảm đa dạng sinh học và thâm canh.
+New fences can result in ~.|Hàng rào mới có thể làm gián đoạn quá trình di cư.
+Drought can cause ~.|Hạn hán có thể khiến động vật hoang dã thiếu thức ăn.
+The groups were matched on ~.|Hai nhóm được ghép sao cho có kết quả học tập trước đó tương đương.
+Interviews revealed how ~ shaped career choices.|Phỏng vấn cho thấy ~ ảnh hưởng thế nào đến lựa chọn nghề nghiệp.
+The map shows gaps in ~.|Bản đồ cho thấy những khoảng trống trong mạng lưới giao thông công cộng.
+The region faces a shortage of ~.|Khu vực này đang thiếu ~.
+The agreement encourages ~.|Thỏa thuận khuyến khích ~.
+Investors are calling for ~.|Các nhà đầu tư đang kêu gọi ~.
+The researchers measured ~ over seven nights.|Các nhà nghiên cứu đo ~ trong bảy đêm.
+The table compares ~ across districts.|Bảng so sánh ~ giữa các quận.
+The survey asked about changes in ~.|Khảo sát hỏi về những thay đổi trong ~.
+Applicants complained about ~.|Người nộp đơn phàn nàn về thủ tục đăng ký phức tạp của chương trình.
+Planning was difficult because of ~.|Chu kỳ cấp vốn ngắn của chương trình khiến việc lập kế hoạch trở nên khó khăn.
+Auditors questioned the programme because of ~.|Kiểm toán viên đặt câu hỏi về chương trình vì thiếu giám sát.
+Customers could ~ on a five-point scale.|Khách hàng có thể ~ trên thang năm điểm.
+We invited residents to ~ in detail.|Chúng tôi mời người dân mô tả chi tiết sinh hoạt hằng ngày.
+Participants had to ~ before answering the questions.|Người tham gia phải ~ trước khi trả lời câu hỏi.
+Apprenticeships are one way of ~.|Đào tạo theo hình thức học nghề là một cách ~.
+Local groups share the cost of ~.|Các nhóm địa phương cùng trang trải chi phí ~.
+Who is responsible for ~?|Ai chịu trách nhiệm ~?
+A second team tried to ~.|Một nhóm khác đã cố lặp lại nghiên cứu để xem có thu được cùng kết quả không.
+We need more data to ~.|Chúng ta cần thêm dữ liệu để ~.
+The model allows us to ~ in the forecast.|Mô hình cho phép chúng ta ~ trong dự báo.`.split('\n').map(line=>line.split('|'))
+
+const starterScenes=`I left my ~ on the kitchen table.|Mình để ~ trên bàn bếp rồi.|Could you check the car for my ~?|Bạn xem giúp mình có để quên ~ trên xe không?
+Can you add ~ to the shopping list?|Bạn thêm ~ vào danh sách mua sắm được không?|I thought we had enough ~ for the week.|Mình cứ tưởng nhà mình đủ ~ cho cả tuần.
+All we need now is ~.|Giờ mình chỉ còn thiếu ~.|I stopped at the shop for ~.|Mình ghé cửa hàng mua ~.
+I'll wait for you near ~.|Mình sẽ đợi bạn gần ~.|Text me when you get to ~.|Đến ~ thì nhắn mình nhé.
+I was nervous about ~ at first.|Ban đầu mình hơi lo về chuyện ~.|What's the best thing about ~?|Điều gì thú vị nhất khi ~?
+Do you happen to have ~ I could borrow?|Bạn có sẵn ~ cho mình mượn không?|I can lend you ~ if you like.|Nếu cần, mình có thể cho bạn mượn ~.
+I find it hard to cut back on ~.|Mình thấy khó mà giảm lượng ~.|My sister has been trying to give up ~.|Chị mình đang cố từ bỏ thói quen lướt điện thoại khuya.
+How long does it take you to ~?|Bạn mất bao lâu để ~?|I usually leave enough time to ~.|Mình thường chừa đủ thời gian để ~.
+Did you remember to ~?|Bạn có nhớ ~ không đấy?|I'd better ~ before we go.|Mình nên ~ trước khi đi.
+I'm in the mood for ~ today.|Hôm nay mình thèm ~.|Does this place serve ~?|Quán này có bán ~ không?
+Is ~ still open?|Không biết ~ còn mở cửa không nhỉ?|I wonder if ~ opens on Sundays.|Không biết Chủ nhật ~ có mở cửa không.
+I'd love to spend Sunday ~.|Mình muốn dành ngày Chủ nhật để ~.|Have you thought about ~ this weekend?|Bạn đã nghĩ đến chuyện ~ cuối tuần này chưa?
+We can't process the claim without ~.|Chúng tôi không thể xử lý hồ sơ nếu thiếu ~.|Do I need to provide ~ for this trip?|Tôi có cần nộp ~ cho chuyến đi này không?
+We've moved ~ to next Monday.|Chúng tôi đã chuyển ~ sang thứ Hai tới.|Can we bring ~ forward by a day?|Chúng ta có thể tổ chức ~ sớm hơn một ngày không?
+Who usually takes care of ~?|Ai thường phụ trách ~?|I'll be responsible for ~ this week.|Tuần này tôi sẽ chịu trách nhiệm ~.
+Does the price cover ~?|Giá này đã bao gồm ~ chưa?|The supplier charges extra for ~.|Nhà cung cấp tính thêm tiền cho ~.
+All subcontractors must also ~.|Các nhà thầu phụ cũng phải ~.|We remind all contractors to ~.|Chúng tôi nhắc tất cả nhà thầu ~.
+Could you give us an update on ~?|Bạn có thể cập nhật cho chúng tôi về ~ không?|The customer has asked for ~.|Khách hàng đã yêu cầu ~.
+We're sorry about ~.|Chúng tôi thành thật xin lỗi về ~.|Thank you for your patience as we look into ~.|Cảm ơn quý khách đã kiên nhẫn trong lúc chúng tôi kiểm tra vấn đề liên quan đến ~.
+The team is considering ~.|Nhóm đang cân nhắc ~.|What would we gain by ~?|Chúng ta sẽ được lợi gì khi ~?
+Are we still waiting for ~?|Chúng ta vẫn đang chờ ~ à?|We've arranged for ~ to arrive early.|Chúng tôi đã thu xếp để ~ được chuyển đến sớm.
+New employees can apply for ~.|Nhân viên mới có thể đăng ký hưởng ~.|Does the new contract include ~?|Hợp đồng mới có bao gồm ~ không?
+The landlord has agreed to ~.|Chủ nhà đã đồng ý ~.|How long will it take to ~?|Sẽ mất bao lâu để ~?
+We can't proceed without ~.|Chúng tôi không thể tiếp tục nếu thiếu ~.|The agreement also requires ~.|Thỏa thuận còn yêu cầu ~.
+The authors acknowledge the possibility of ~.|Các tác giả thừa nhận có thể xảy ra tình trạng ~.|The results are difficult to interpret because of ~.|Kết quả khó diễn giải do ~.
+The figures suggest a slight rise in ~.|Số liệu cho thấy ~ tăng nhẹ.|By 2020, the downward trend in ~ had slowed.|Đến năm 2020, xu hướng giảm về ~ đã chậm lại.
+Several cities have chosen to ~.|Một số thành phố đã chọn cách ~.|Would it be more effective to ~?|Liệu ~ có hiệu quả hơn không?
+The authors argue that ~.|Các tác giả cho rằng ~.|The figures alone cannot prove that ~.|Chỉ riêng những con số này chưa đủ chứng minh rằng ~.
+The study links habitat fragmentation to ~.|Nghiên cứu chỉ ra mối liên hệ giữa phân mảnh sinh cảnh và ~.|One possible consequence is ~.|Một hệ quả có thể xảy ra là ~.
+The survey also collected data on ~.|Khảo sát còn thu thập dữ liệu về ~.|The authors examined the role of ~ in university admissions.|Các tác giả xem xét vai trò của ~ trong tuyển sinh đại học.
+The report stresses the importance of ~.|Báo cáo nhấn mạnh tầm quan trọng của ~.|Progress has been slow in the absence of ~.|Tiến độ chậm vì thiếu ~.
+The researchers found no clear difference in ~.|Các nhà nghiên cứu không tìm thấy khác biệt rõ ràng về ~.|The analysis also took ~ into account.|Phân tích cũng đã tính đến ~.
+Critics have raised concerns about ~.|Những người phản biện đã bày tỏ lo ngại về ~.|The scheme has been criticised for ~.|Chương trình bị chỉ trích vì ~.
+Each participant had five minutes to ~.|Mỗi người tham gia có năm phút để ~.|The interviewer then asked volunteers to ~.|Sau đó người phỏng vấn yêu cầu các tình nguyện viên ~.
+The project focuses on ~.|Dự án tập trung vào việc ~.|Young volunteers are now involved in ~.|Các tình nguyện viên trẻ hiện tham gia ~.
+A larger study would help us ~.|Một nghiên cứu quy mô lớn hơn sẽ giúp chúng ta ~.|The next step is to ~.|Bước tiếp theo là ~.`.split('\n').map(line=>line.split('|'))
+
 const phraseUnits=`Tìm đồ thất lạc|Has anyone seen my ~?|Có ai thấy ~ của mình không?|Has anyone seen dùng để hỏi xem có ai đã thấy món đồ mình vẫn đang tìm không.|bus pass/thẻ xe buýt|spare key/chìa khóa dự phòng|phone charger/bộ sạc điện thoại|reading glasses/kính đọc sách|pencil case/hộp bút|lunch bag/túi đựng đồ ăn trưa
 Sắp hết đồ|We're running low on ~.|Nhà mình sắp hết ~ rồi.|Run low on diễn tả lượng còn lại rất ít. Run out of nghĩa là hết hẳn.|dishwasher tablets/viên rửa bát|laundry powder/bột giặt|cling film/màng bọc thực phẩm|cooking oil/dầu ăn|mint toothpaste/kem đánh răng vị bạc hà|bin bags/túi rác
 Nhờ người mua hộ|Could you pick up ~ on your way home?|Lúc về bạn mua hộ mình ~ được không?|Pick up ở đây là ghé mua. Sau could dùng động từ nguyên thể.|a loaf of rye bread/một ổ bánh mì lúa mạch đen|a carton of oat milk/một hộp sữa yến mạch|a jar of honey/một lọ mật ong|a bunch of mint/một bó bạc hà|a bag of ice/một túi đá|a dozen eggs/một tá trứng
 Hẹn gặp|Let's meet by ~ at noon.|Trưa nay mình gặp nhau cạnh ~ nhé.|By trước địa điểm nghĩa là cạnh. At noon chỉ đúng giữa trưa.|the luggage lockers/dãy tủ gửi hành lý|the fountain/đài phun nước|the bike rack/giá để xe đạp|the side entrance/lối vào bên hông|the clock tower/tháp đồng hồ|the flower stall/quầy hoa
-Lần đầu trải nghiệm|It's my first time ~.|Đây là lần đầu mình ~.|Sau my first time có thể dùng cụm V-ing để nói về trải nghiệm đang diễn ra.|travelling alone/đi du lịch một mình|making dumplings/làm bánh há cảo|riding a scooter/đi xe tay ga|staying in a hostel/ở nhà nghỉ tập thể|using chopsticks/dùng đũa|camping overnight/cắm trại qua đêm
-Mượn đồ|Would you mind lending me ~?|Bạn có phiền cho mình mượn ~ không?|Sau mind dùng V-ing. Người đưa đồ dùng lend, người nhận dùng borrow.|a raincoat/một chiếc áo mưa|a tape measure/một chiếc thước dây|a power bank/một viên pin dự phòng|a bottle opener/một cái mở nắp chai|a spare helmet/một chiếc mũ bảo hiểm dự phòng|a pair of scissors/một cái kéo
-Thay đổi thói quen|I've cut down on ~ lately.|Gần đây mình đã bớt ~.|Cut down on là giảm bớt chứ chưa hẳn từ bỏ. Lately thường đi cùng hiện tại hoàn thành.|sugary drinks/uống nước ngọt|late-night snacks/ăn khuya|late-night scrolling/lướt điện thoại khuya|impulse buys/mua đồ tùy hứng|takeaway meals/ăn đồ mua về|salty foods/ăn đồ mặn
+Lần đầu trải nghiệm|It's my first time ~.|Đây là lần đầu mình ~.|Sau my first time có thể dùng cụm V-ing để nói về trải nghiệm đang diễn ra.|travelling alone/đi du lịch một mình|making dumplings/làm há cảo|riding a scooter/đi xe tay ga|staying in a hostel/ở nhà nghỉ tập thể|using chopsticks/dùng đũa|camping overnight/cắm trại qua đêm
+Mượn đồ|Would you mind lending me ~?|Bạn có phiền cho mình mượn ~ không?|Sau mind dùng V-ing. Người đưa đồ dùng lend, người nhận dùng borrow.|a raincoat/một chiếc áo mưa|a tape measure/một chiếc thước dây|a power bank/một bộ sạc dự phòng|a bottle opener/một cái mở nắp chai|a spare helmet/một chiếc mũ bảo hiểm dự phòng|a pair of scissors/một cái kéo
+Thay đổi thói quen|I've cut down on ~ lately.|Gần đây mình uống ít đồ uống có đường hơn.|Cut down on là giảm bớt chứ chưa hẳn từ bỏ. Lately thường đi cùng hiện tại hoàn thành.|sugary drinks/đồ uống có đường|late-night snacks/đồ ăn vặt ban đêm|late-night scrolling/việc lướt điện thoại khuya|impulse buys/những món đồ mua ngẫu hứng|takeaway meals/các bữa ăn mua về|salty foods/đồ ăn mặn
 Đi lại hằng ngày|It takes me ten minutes to ~.|Mình mất mười phút để ~.|It takes + người + thời gian + to V cho biết ai mất bao lâu để làm việc gì.|walk to the pier/đi bộ ra bến tàu|cycle to campus/đạp xe đến trường|find a parking spot/tìm chỗ đỗ xe|walk through the underpass/đi bộ qua hầm chui|get through security/qua cửa kiểm tra an ninh|reach the main road/ra đến đường lớn
 Dặn nhau trước khi đi|Don't forget to ~ before you leave.|Trước khi đi nhớ ~ nhé.|Forget to V là quên việc cần làm. Forget doing là không nhớ mình từng làm việc đó.|switch off the fan/tắt quạt|water the herbs/tưới rau thơm|shut the skylight/đóng cửa sổ mái|unplug the kettle/rút phích cắm ấm đun nước|feed the kitten/cho mèo con ăn|take out the rubbish/mang rác đi đổ
-Đề nghị ăn uống|How about ~ for lunch?|Trưa nay ăn ~ nhé?|How about + danh từ gợi ý một lựa chọn. Nếu dùng động từ thì thêm ing.|grilled mackerel/cá thu nướng|pumpkin soup/súp bí đỏ|steamed rice rolls/bánh cuốn|a tuna sandwich/bánh mì kẹp cá ngừ|stir-fried noodles/mì xào|a chicken wrap/bánh cuốn thịt gà kiểu tortilla
-Hỏi giờ mở cửa|Do you know when ~ opens?|Bạn có biết mấy giờ ~ mở cửa không?|Câu hỏi gián tiếp giữ trật tự chủ ngữ trước opens. Không thêm does sau when.|the corner shop/cửa hàng ở góc phố|the village bakery/tiệm bánh trong làng|the public pool/bể bơi công cộng|the repair shop/tiệm sửa đồ|the riverside café/quán cà phê ven sông|the sports centre/trung tâm thể thao
+Đề nghị ăn uống|How about ~ for lunch?|Trưa nay ăn ~ nhé?|How about + danh từ gợi ý một lựa chọn. Nếu dùng động từ thì thêm ing.|grilled mackerel/cá thu nướng|pumpkin soup/súp bí đỏ|steamed rice rolls/bánh cuốn|a tuna sandwich/bánh mì kẹp cá ngừ|stir-fried noodles/mì xào|a chicken wrap/một phần bánh cuộn thịt gà
+Hỏi giờ mở cửa|Do you know when ~ opens?|Bạn có biết mấy giờ ~ mở cửa không?|Câu hỏi gián tiếp giữ trật tự chủ ngữ trước opens. Không thêm does sau when.|the corner shop/cửa hàng ở góc phố|the village bakery/tiệm bánh trong làng|the public pool/bể bơi công cộng|the repair shop/tiệm sửa chữa|the riverside café/quán cà phê ven sông|the sports centre/trung tâm thể thao
 Kế hoạch cuối tuần|I'm looking forward to ~ this weekend.|Mình rất mong được ~ vào cuối tuần này.|To trong look forward to là giới từ nên theo sau bằng danh từ hoặc V-ing.|sleeping in/ngủ nướng|visiting my cousins/thăm anh chị em họ|exploring the old town/khám phá phố cổ|baking with Mum/làm bánh với mẹ|catching up with friends/hàn huyên cùng bạn bè|trying out my new tent/dùng thử chiếc lều mới
 Xử lý hóa đơn|Please attach ~ to your claim.|Vui lòng đính kèm ~ vào hồ sơ đề nghị thanh toán.|Attach A to B phân biệt tài liệu gửi kèm A với hồ sơ nhận tài liệu B.|an itemised invoice/hóa đơn chi tiết từng khoản|proof of payment/bằng chứng thanh toán|a mileage log/nhật ký quãng đường đã đi|a boarding pass/thẻ lên máy bay|the original receipt/biên lai gốc|a signed approval form/phiếu phê duyệt đã ký
 Lùi lịch|We've put off ~ until Friday.|Chúng tôi đã hoãn ~ đến thứ Sáu.|Put off chỉ hoãn, không phải hủy. Until nêu mốc kết thúc thời gian hoãn.|the site inspection/việc kiểm tra hiện trường|the product launch/lễ ra mắt sản phẩm|the budget review/buổi xem xét ngân sách|the safety drill/buổi diễn tập an toàn|the staff briefing/buổi phổ biến thông tin cho nhân viên|the final interview/vòng phỏng vấn cuối
 Bàn giao ca|You're in charge of ~ today.|Hôm nay bạn phụ trách ~.|In charge of đi với danh từ hoặc V-ing để giao trách nhiệm.|counting returned items/kiểm đếm hàng trả lại|locking up the premises/khóa cửa cơ sở cuối ngày|issuing visitor badges/cấp thẻ khách|sorting incoming mail/phân loại thư đến|reconciling receipts/đối chiếu biên lai|training new hires/đào tạo nhân viên mới
 Điều khoản báo giá|The quoted price includes ~.|Giá đã báo bao gồm ~.|Quoted là phân từ bổ nghĩa cho price. Includes chia số ít theo price.|on-site assembly/lắp ráp tại chỗ|return shipping/phí gửi trả hàng|a two-year warranty/bảo hành hai năm|quarterly maintenance/bảo dưỡng hằng quý|custom packaging/bao bì theo yêu cầu|installation fees/phí lắp đặt
 Nhắc hạn|All contractors are required to ~.|Tất cả nhà thầu đều phải ~.|Be required to V nêu nghĩa vụ bắt buộc theo quy định.|log their arrival time/ghi giờ đến|wear protective eyewear/đeo kính bảo hộ|submit a risk assessment/nộp bản đánh giá rủi ro|report safety hazards/báo cáo các mối nguy về an toàn|attend an induction/tham dự buổi hướng dẫn ban đầu|carry valid identification/mang giấy tờ tùy thân còn hiệu lực
-Tình trạng đơn hàng|We're still waiting for ~.|Chúng tôi vẫn đang chờ ~.|Wait for cần giới từ for trước đối tượng được chờ. Still cho thấy việc chờ chưa kết thúc.|an import permit/giấy phép nhập khẩu|a tracking number/mã theo dõi đơn hàng|a replacement part/linh kiện thay thế|dispatch confirmation/xác nhận gửi hàng|the packing list/phiếu đóng gói|an updated delivery date/ngày giao hàng mới
+Tình trạng đơn hàng|We're still waiting for ~.|Chúng tôi vẫn đang chờ ~.|Wait for cần giới từ for trước đối tượng được chờ. Still cho thấy việc chờ chưa kết thúc.|an import permit/giấy phép nhập khẩu|a tracking number/mã theo dõi đơn hàng|a replacement part/linh kiện thay thế|dispatch confirmation/xác nhận đã gửi hàng|the packing list/phiếu đóng gói|an updated delivery date/ngày giao hàng đã điều chỉnh
 Phản hồi khách hàng|We apologise for ~.|Chúng tôi xin lỗi vì ~.|Apologise to chỉ người nhận lời xin lỗi. Apologise for chỉ lý do.|the billing error/sai sót khi tính tiền|the long wait/thời gian chờ lâu|the missing attachment/tệp đính kèm bị thiếu|the short notice/thông báo quá gấp|the service interruption/sự gián đoạn dịch vụ|the duplicate charge/khoản tiền bị tính hai lần
 Đề xuất cải tiến|The manager suggested ~.|Quản lý đề xuất ~.|Suggest + V-ing trình bày ý tưởng. Không dùng suggest to do.|extending opening hours/kéo dài giờ mở cửa|merging the two teams/sáp nhập hai nhóm|revising the dress code/sửa quy định trang phục|outsourcing payroll/thuê ngoài dịch vụ tính lương|staggering lunch breaks/bố trí giờ nghỉ trưa lệch nhau|upgrading the checkout system/nâng cấp hệ thống thanh toán
 Phòng họp|Could you arrange for ~ to be delivered by noon?|Bạn có thể thu xếp để ~ được giao trước hoặc đúng trưa không?|Arrange for + vật + to be delivered nhấn mạnh hàng cần giao. By nêu hạn chót.|the spare projector/máy chiếu dự phòng|the nameplates/bảng tên để bàn|the folding chairs/ghế gấp|the printed agendas/chương trình họp đã in|the refreshments/đồ ăn nhẹ và nước uống|the display stands/kệ trưng bày
-Quyền lợi nhân viên|Part-time staff are eligible for ~.|Nhân viên bán thời gian đủ điều kiện hưởng ~.|Eligible for nêu quyền đủ điều kiện nhận, chưa chắc đã nhận.|paid sick leave/nghỉ ốm hưởng lương|a travel allowance/phụ cấp đi lại|tuition reimbursement/hoàn trả học phí|a performance bonus/thưởng theo hiệu suất|subsidised meals/bữa ăn được trợ giá|dental coverage/bảo hiểm nha khoa
+Quyền lợi nhân viên|Part-time staff are eligible for ~.|Nhân viên bán thời gian đủ điều kiện hưởng ~.|Eligible for nêu quyền đủ điều kiện nhận, chưa chắc đã nhận.|paid sick leave/nghỉ ốm hưởng lương|a travel allowance/phụ cấp đi lại|tuition reimbursement/hoàn trả học phí|a performance bonus/một khoản thưởng theo hiệu suất|subsidised meals/bữa ăn được trợ giá|dental coverage/bảo hiểm nha khoa
 Thay đổi cơ sở|The branch will remain closed while we ~.|Chi nhánh sẽ tiếp tục đóng cửa trong lúc chúng tôi ~.|Remain + tính từ chỉ trạng thái kéo dài. While trong mệnh đề thời gian tương lai dùng hiện tại đơn.|replace the flooring/thay sàn|repair the lift/sửa thang máy|install smoke detectors/lắp đầu báo khói|rewire the building/đi lại hệ thống điện|repaint the lobby/sơn lại sảnh|upgrade the ventilation/nâng cấp hệ thống thông gió
 Hợp đồng|Renewal is subject to ~.|Việc gia hạn phụ thuộc vào ~.|Subject to báo hiệu điều kiện phải đáp ứng, không phải cam kết chắc chắn.|board approval/sự phê duyệt của hội đồng quản trị|a credit check/việc kiểm tra tín dụng|mutual consent/sự đồng thuận của hai bên|a satisfactory inspection/kết quả kiểm tra đạt yêu cầu|funding availability/khả năng bố trí kinh phí|a performance review/đợt đánh giá hiệu suất
-Giới hạn nghiên cứu|The findings may be affected by ~.|Kết quả nghiên cứu có thể bị ảnh hưởng bởi ~.|May be affected by nêu khả năng có tác động mà chưa khẳng định quan hệ nhân quả.|nonresponse bias/sai lệch do không phản hồi|instrument drift/độ trôi của thiết bị đo|seasonal variation/biến động theo mùa|a narrow age range/phạm vi độ tuổi hẹp|missing observations/các quan sát bị thiếu|uneven participation/mức độ tham gia không đồng đều
+Giới hạn nghiên cứu|The findings may be affected by ~.|Kết quả nghiên cứu có thể bị ảnh hưởng bởi ~.|May be affected by nêu khả năng có tác động mà chưa khẳng định quan hệ nhân quả.|nonresponse bias/sai lệch do không phản hồi|instrument drift/độ trôi của thiết bị đo theo thời gian|seasonal variation/biến động theo mùa|a narrow age range/phạm vi độ tuổi hẹp|missing observations/các quan sát bị thiếu|uneven participation/mức độ tham gia không đồng đều
 Diễn giải biểu đồ|The chart shows a gradual decline in ~.|Biểu đồ cho thấy ~ giảm dần.|A decline in đi với chỉ số thay đổi. A decline of đi với mức giảm.|household spending/chi tiêu hộ gia đình|neonatal mortality/tỷ lệ tử vong ở trẻ sơ sinh|domestic gas use/lượng khí đốt dùng trong gia đình|school enrolment/số học sinh nhập học|average commute times/thời gian đi làm trung bình|rural employment/số việc làm ở nông thôn
 Chính sách đô thị|One way to ease congestion is to ~.|Một cách giảm ùn tắc là ~.|One way to V is to V nối mục tiêu với một biện pháp cụ thể.|expand bus lanes/mở rộng làn xe buýt|introduce road pricing/áp dụng thu phí sử dụng đường|subsidise rail travel/trợ giá đi tàu|encourage car sharing/khuyến khích đi chung ô tô|coordinate traffic signals/đồng bộ đèn giao thông|promote flexible working/khuyến khích làm việc linh hoạt
-Đánh giá bằng chứng|There is little evidence that ~.|Có rất ít bằng chứng cho thấy ~.|Little evidence thể hiện bằng chứng hạn chế, không đồng nghĩa với kết luận sai.|the effect persists over time/tác động kéo dài theo thời gian|the gap is narrowing/khoảng cách đang thu hẹp|the policy saves money/chính sách giúp tiết kiệm tiền|the trend has reversed/xu hướng đã đảo chiều|the gains justify the expense/lợi ích thu được tương xứng với chi phí|the results apply nationwide/kết quả áp dụng được trên cả nước
-Môi trường sống|Habitat loss can lead to ~.|Mất sinh cảnh có thể dẫn đến ~.|Lead to + danh từ chỉ hệ quả. Can thể hiện khả năng thay vì tất yếu.|local extinction/tuyệt chủng cục bộ|genetic isolation/cô lập di truyền|pollinator decline/suy giảm số lượng sinh vật thụ phấn|declining biodiversity/suy giảm đa dạng sinh học|disrupted migration/gián đoạn quá trình di cư|food shortages for wildlife/thiếu thức ăn cho động vật hoang dã
-Bình đẳng giáo dục|Access to higher education depends partly on ~.|Khả năng tiếp cận giáo dục đại học phụ thuộc một phần vào ~.|Partly giới hạn mức độ khẳng định, tránh quy mọi kết quả cho một yếu tố.|parental earnings/thu nhập của cha mẹ|proximity to a campus/khoảng cách đến cơ sở đại học|scholarship provision/việc cấp học bổng|prior attainment/kết quả học tập trước đó|family expectations/kỳ vọng của gia đình|public transit coverage/độ phủ của mạng lưới giao thông công cộng
+Đánh giá bằng chứng|There is little evidence that ~.|Có rất ít bằng chứng cho thấy ~.|Little evidence thể hiện bằng chứng hạn chế, không đồng nghĩa với kết luận sai.|the effect persists over time/tác động vẫn kéo dài|the gap is narrowing/khoảng cách đang thu hẹp|the policy saves money/chính sách giúp tiết kiệm tiền|the trend has reversed/xu hướng đã đảo chiều|the gains justify the expense/lợi ích thu được tương xứng với chi phí|the results apply nationwide/kết quả áp dụng được trên cả nước
+Môi trường sống|Habitat loss can lead to ~.|Mất sinh cảnh có thể dẫn đến ~.|Lead to + danh từ chỉ hệ quả. Can thể hiện khả năng thay vì tất yếu.|local extinction/tuyệt chủng cục bộ|genetic isolation/cô lập di truyền|pollinator decline/suy giảm số lượng sinh vật thụ phấn|declining biodiversity/suy giảm đa dạng sinh học|disrupted migration/sự gián đoạn quá trình di cư|food shortages for wildlife/tình trạng thiếu thức ăn ở động vật hoang dã
+Bình đẳng giáo dục|Access to higher education depends partly on ~.|Khả năng tiếp cận giáo dục đại học phụ thuộc một phần vào ~.|Partly giới hạn mức độ khẳng định, tránh quy mọi kết quả cho một yếu tố.|parental earnings/thu nhập của cha mẹ|proximity to a campus/mức độ gần trường đại học|scholarship provision/việc cấp học bổng|prior attainment/kết quả học tập trước đó|family expectations/kỳ vọng của gia đình|public transit coverage/độ phủ của mạng lưới giao thông công cộng
 Năng lượng sạch|The transition to renewable energy calls for ~.|Quá trình chuyển sang năng lượng tái tạo đòi hỏi ~.|Call for nghĩa là đòi hỏi. Động từ thêm s theo chủ ngữ số ít transition.|grid upgrades/nâng cấp lưới điện|long-term investment/đầu tư dài hạn|reliable storage/khả năng lưu trữ đáng tin cậy|skilled technicians/kỹ thuật viên lành nghề|cross-border cooperation/hợp tác xuyên biên giới|regulatory reform/cải cách quy định
 So sánh hai nhóm|The two groups differed significantly in ~.|Hai nhóm khác biệt đáng kể về ~.|Differ in nêu khía cạnh khác biệt. Differ from chỉ đối tượng so sánh.|age distribution/phân bố độ tuổi|response times/thời gian phản ứng|reading fluency/độ trôi chảy khi đọc|sleep duration/thời lượng ngủ|income levels/mức thu nhập|dietary habits/thói quen ăn uống
 Nêu hạn chế|A major drawback of the scheme is ~.|Một nhược điểm lớn của chương trình là ~.|Drawback of giới thiệu đối tượng được đánh giá. Sau is nêu hạn chế cụ thể.|its high upfront cost/chi phí ban đầu cao|its limited reach/phạm vi tiếp cận hạn chế|its reliance on volunteers/sự phụ thuộc vào tình nguyện viên|its complex application process/thủ tục đăng ký phức tạp|its short funding cycle/chu kỳ cấp vốn ngắn|its lack of oversight/việc thiếu giám sát
@@ -714,7 +1342,8 @@ Bảo tồn di sản|Local residents play a key role in ~.|Người dân địa 
  const [title,frame,vn,tip,...pairs]=line.split('|')
  const words=pairs.map((pair,j)=>{
   const [en,vi]=pair.split('/')
-  return {en,vi,unit:id,slot:j,s:frame.replace('~',en),translation:vn.replace('~',vi)}
+  const [scene,translated]=j>=3?individualScenes[id*3+j-3]:j?starterScenes[id].slice((j-1)*2):[frame,vn]
+  return {en,vi,unit:id,slot:j,s:scene.replace('~',en),translation:translated.replace('~',vi)}
  })
  return {id,title,frame,vn,tip,words,course:Math.floor(id/12)}
 })
@@ -724,19 +1353,19 @@ Bảo tồn di sản|Local residents play a key role in ~.|Người dân địa 
 const phraseFrames=`I still need to ~.|Mình vẫn cần ~.|Need to + động từ nguyên thể nêu việc cần làm. Still cho biết việc đó vẫn còn phải làm.
 Shall I ~?|Để mình ~ nhé?|Shall I + động từ nguyên thể là lời đề nghị giúp hoặc xin ý kiến về việc mình định làm.
 I was about to ~ when you called.|Lúc bạn gọi thì mình vừa định ~.|Was about to diễn tả hành động sắp xảy ra ở một thời điểm trong quá khứ. When giới thiệu sự việc xen vào.
-I finally managed to ~.|Cuối cùng mình cũng đã thành công trong việc ~.|Manage to nhấn mạnh đã làm được sau khi gặp khó khăn. Dấu hiệu finally củng cố ý này.
+I finally managed to ~.|Cuối cùng mình cũng đã ~.|Manage to nhấn mạnh đã làm được sau khi gặp khó khăn. Dấu hiệu finally củng cố ý này.
 I promised to ~.|Mình đã hứa sẽ ~.|Promise to dùng khi chính người hứa sẽ thực hiện việc sau to. Động từ sau to giữ nguyên dạng.
 I won't have time to ~ today.|Hôm nay mình sẽ không có thời gian để ~.|Won’t là will not. To sau time dẫn vào việc người nói không có thời gian làm.
 I almost forgot to ~.|Mình suýt quên ~.|Almost forgot to thường ngụ ý đã kịp nhớ việc cần làm. Forgot doing lại nói về ký ức của một việc đã làm.
-I'd rather ~ tomorrow.|Mình muốn để đến mai mới ~.|Would rather theo sau trực tiếp bằng động từ nguyên thể không có to. Tomorrow chỉ lựa chọn về thời điểm.
+I'd rather ~ tomorrow.|Mai mình thích ~ hơn.|Would rather theo sau trực tiếp bằng động từ nguyên thể không có to. Tomorrow chỉ lựa chọn về thời điểm.
 Do I have to ~ now?|Mình có phải ~ ngay bây giờ không?|Do I have to hỏi về nghĩa vụ hoặc sự cần thiết. Sau trợ động từ do dùng have ở dạng gốc.
 I might ~ after lunch.|Có thể sau bữa trưa mình sẽ ~.|Might chỉ khả năng chưa chắc chắn. Động từ ngay sau might không thêm to.
 Let me ~ first.|Để mình ~ trước đã.|Let + tân ngữ + động từ nguyên thể không to. First cho biết thứ tự ưu tiên.
-I was hoping to ~ today.|Hôm nay mình đã định ~.|Was hoping to diễn đạt mong muốn đã có từ trước, thường dùng để mở lời nhẹ nhàng về một dự định.
-I didn't get a chance to ~.|Mình chưa có dịp ~.|Didn't get a chance to diễn tả thiếu cơ hội, không có nghĩa người nói từ chối làm.
+I was hoping to ~ today.|Hôm nay mình đang tính ~.|Was hoping to diễn đạt mong muốn đã có từ trước, thường dùng để mở lời nhẹ nhàng về một dự định.
+I didn't get a chance to ~.|Mình không có dịp ~.|Didn't get a chance to diễn tả thiếu cơ hội, không có nghĩa người nói từ chối làm.
 I'll try to ~ before dinner.|Mình sẽ cố ~ trước bữa tối.|Try to nhấn mạnh nỗ lực làm việc gì. Try doing thường là thử một cách để xem kết quả.
 Can I ~ later?|Lát nữa mình ~ được không?|Can I dùng để xin phép. Later diễn tả thời điểm sau hiện tại chứ không phải đến muộn.
-I just remembered to ~.|Mình vừa nhớ ra phải ~.|Remember to nói về việc nhớ thực hiện một nhiệm vụ. Remember doing nói về việc nhớ lại trải nghiệm.
+I just remembered to ~.|Mình vừa nhớ ra và đã kịp ~.|Remember to nói về việc nhớ thực hiện một nhiệm vụ. Remember doing nói về việc nhớ lại trải nghiệm.
 Our team has been asked to ~.|Nhóm chúng tôi được yêu cầu ~.|Has been asked là hiện tại hoàn thành bị động. Sau ask someone to vẫn dùng nguyên thể khi chuyển sang bị động.
 Please allow enough time to ~.|Vui lòng dành đủ thời gian để ~.|Allow time to nghĩa là dự trù thời gian cho một việc. Enough đứng trước danh từ time.
 We have yet to ~.|Chúng tôi vẫn chưa ~.|Have yet to diễn tả một việc được chờ đợi nhưng chưa xảy ra tính đến hiện tại. Không cần thêm not.
@@ -757,7 +1386,7 @@ Researchers often seek to ~.|Các nhà nghiên cứu thường tìm cách ~.|See
 It is difficult to ~ without reliable data.|Khó có thể ~ nếu thiếu dữ liệu đáng tin cậy.|It is difficult to đánh giá độ khó. Without + cụm danh từ nêu điều kiện còn thiếu.
 The study aims to ~.|Nghiên cứu hướng tới việc ~.|Aim to trình bày mục tiêu, không phải kết quả. Study là số ít nên aim thêm s.
 One challenge is how to ~.|Một thách thức là làm thế nào để ~.|How to V nêu vấn đề về phương pháp. Không dùng trật tự câu hỏi trực tiếp sau is.
-Policymakers need to ~.|Những người hoạch định chính sách cần ~.|Need to đưa ra khuyến nghị có tính cần thiết. Chủ ngữ số nhiều dùng need.
+Policymakers need to ~.|Các nhà hoạch định chính sách cần ~.|Need to đưa ra khuyến nghị có tính cần thiết. Chủ ngữ số nhiều dùng need.
 We need better ways to ~.|Chúng ta cần những cách tốt hơn để ~.|Better là dạng so sánh hơn của good. To V sau ways cho biết phương pháp được dùng để làm gì.
 The authors argue that we should ~.|Các tác giả cho rằng chúng ta nên ~.|Argue that dẫn vào luận điểm. Should đưa ra đề xuất nên không thể dịch như một kết quả chắc chắn.
 The project was designed to ~.|Dự án được thiết kế nhằm ~.|Was designed là bị động quá khứ. To V chỉ mục đích của dự án, không xác nhận hiệu quả.
@@ -769,7 +1398,7 @@ The report outlines how to ~.|Báo cáo trình bày khái quát cách ~.|Outline
 There is a growing need to ~.|Nhu cầu ~ ngày càng tăng.|There is đi với a growing need số ít. Growing mô tả xu hướng gia tăng của nhu cầu.
 A broader approach would help us ~.|Một cách tiếp cận rộng hơn sẽ giúp chúng ta ~.|Would cho thấy hệ quả giả định. Sau help us có thể dùng động từ nguyên thể không to như trong câu này.
 The team set out to ~.|Nhóm bắt tay vào việc ~.|Set out to nhấn mạnh ý định khi bắt đầu. Dạng quá khứ của set vẫn là set.`.split('\n').map(x=>x.split('|'))
-const phraseFamilies=`Quần áo|wash:giặt,iron:là,fold:gấp,pack:xếp vào hành lý,hang up:treo lên,mend:vá|my denim shirt:áo sơ mi bò của mình,my cotton dress:váy cotton của mình,my work trousers:quần đi làm của mình,my school uniform:đồng phục học sinh của mình,my linen skirt:chân váy vải lanh của mình,my white blouse:áo kiểu trắng của mình,my striped shirt:áo sơ mi sọc của mình,my summer shorts:quần đùi mùa hè của mình,my cotton pyjamas:bộ đồ ngủ cotton của mình,my kitchen apron:tạp dề làm bếp của mình
+const phraseFamilies=`Quần áo|wash:giặt,iron:là,fold:gấp,pack:xếp vào hành lý,hang up:treo,mend:vá|my denim shirt:áo sơ mi vải denim của mình,my cotton dress:váy cotton của mình,my work trousers:quần đi làm của mình,my school uniform:đồng phục học sinh của mình,my linen skirt:chân váy vải lanh của mình,my white blouse:áo kiểu trắng của mình,my striped shirt:áo sơ mi sọc của mình,my summer shorts:quần đùi mùa hè của mình,my cotton pyjamas:bộ đồ ngủ cotton của mình,my kitchen apron:tạp dề làm bếp của mình
 Trong bếp|rinse:rửa qua,peel:gọt vỏ,slice:thái lát,dice:thái hạt lựu,weigh:cân,grate:bào sợi|the carrots:cà rốt,the potatoes:khoai tây,the cucumbers:dưa chuột,the apples:táo,the radishes:củ cải,the pears:lê,the courgettes:bí ngòi,the sweet potatoes:khoai lang,the green mangoes:xoài xanh,the turnips:củ cải tròn
 Việc nhà|clean:lau sạch,move:di chuyển,measure:đo,paint:sơn,replace:thay mới,repair:sửa|the kitchen table:bàn bếp,the wooden bench:ghế băng gỗ,the garden gate:cổng vườn,the bedroom door:cửa phòng ngủ,the bookshelf:kệ sách,the shoe rack:kệ giày,the bedside table:tủ đầu giường,the dining chairs:ghế ăn,the bathroom cabinet:tủ trong phòng tắm,the window frame:khung cửa sổ
 Đồ dùng cá nhân|find:tìm,clean:lau sạch,bring:mang theo,look after:trông giúp,go back for:quay lại lấy,put away:cất|my backpack:ba lô của mình,my umbrella:ô của mình,my camera:máy ảnh của mình,my laptop:máy tính xách tay của mình,my suitcase:va li của mình,my guitar:đàn ghi-ta của mình,my skateboard:ván trượt của mình,my tablet:máy tính bảng của mình,my sleeping bag:túi ngủ của mình,my sports bag:túi thể thao của mình
@@ -777,24 +1406,24 @@ Quanh khu phố|walk past:đi bộ ngang qua,wait outside:đợi bên ngoài,mee
 Chăm sóc cây|water:tưới,plant:trồng,prune:cắt tỉa,photograph:chụp ảnh,check on:kiểm tra tình trạng,move:chuyển chỗ cho|the rose bushes:các bụi hồng,the tomato plants:các cây cà chua,the lemon trees:các cây chanh vàng,the grapevines:các dây nho,the lavender plants:các cây oải hương,the pepper plants:các cây ớt,the apple trees:các cây táo,the blueberry bushes:các bụi việt quất,the jasmine plants:các cây hoa nhài,the young trees:các cây non
 Đón khách|greet:chào đón,pick up:đón bằng xe,call:gọi điện cho,invite:mời,introduce you to:giới thiệu bạn với,say goodbye to:chào tạm biệt|my neighbours:hàng xóm của mình,my cousins:anh chị em họ của mình,my grandparents:ông bà của mình,my old classmates:bạn học cũ của mình,my teammates:đồng đội của mình,my aunt and uncle:cô chú của mình,our guests from Hue:khách từ Huế của chúng ta,our new neighbours:hàng xóm mới của chúng ta,the exchange students:các học sinh trao đổi,the visiting team:đội khách
 Đồ uống|order:gọi,make:pha,try:uống thử,pay for:trả tiền cho,take a photo of:chụp ảnh,ask for:xin|a pot of green tea:một ấm trà xanh,a jug of lemonade:một bình nước chanh,a mango smoothie:một ly sinh tố xoài,a chocolate milkshake:một ly sữa lắc sô-cô-la,a large iced coffee:một ly cà phê đá lớn,a pot of ginger tea:một ấm trà gừng,a strawberry smoothie:một ly sinh tố dâu,a glass of orange juice:một ly nước cam,a jug of fruit punch:một bình nước trái cây pha,a vanilla shake:một ly sữa lắc vani
-Đi chơi cuối tuần|plan:lên kế hoạch cho,join:tham gia,postpone:hoãn,organise:tổ chức,tell you about:kể cho bạn về,invite friends to:mời bạn bè tham gia|a family picnic:một buổi dã ngoại gia đình,a camping trip:một chuyến cắm trại,a bike ride:một buổi đạp xe,a beach outing:một chuyến đi biển,a walking tour:một chuyến tham quan đi bộ,a boat trip:một chuyến đi thuyền,a fishing trip:một chuyến đi câu,a group hike:một buổi đi bộ đường dài theo nhóm,a day trip:một chuyến đi trong ngày,a weekend getaway:một chuyến nghỉ ngắn cuối tuần
-Đọc và viết|read:đọc,write:viết,translate:dịch,copy:chép lại,print:in,save a copy of:lưu một bản sao của|a short poem:một bài thơ ngắn,a fairy tale:một truyện cổ tích,a birthday message:một lời chúc sinh nhật,a thank-you note:một lời cảm ơn viết tay,a short story:một truyện ngắn,a diary entry:một trang nhật ký,a shopping list:một danh sách mua sắm,a film review:một bài đánh giá phim,a book report:một bài thu hoạch về sách,a letter of apology:một lá thư xin lỗi
-Học nhạc|practise:luyện tập,play:chơi,record:thu âm,learn:học,listen to:nghe,perform:biểu diễn|a jazz piece:một bản nhạc jazz,a folk song:một bài dân ca,a piano duet:một bản song tấu piano,a simple tune:một giai điệu đơn giản,a traditional lullaby:một bài hát ru truyền thống,a guitar solo:một đoạn độc tấu ghi-ta,a short melody:một giai điệu ngắn,a lively march:một bản hành khúc sôi nổi,a new arrangement:một bản phối mới,a slow waltz:một bản van chậm
-Kỳ nghỉ|book:đặt,recommend:giới thiệu,ask about:hỏi về,look for:tìm,compare prices for:so sánh giá cho,read reviews of:đọc nhận xét về|a guided tour:một chuyến tham quan có hướng dẫn,a river cruise:một chuyến du ngoạn trên sông,a cooking course:một khóa nấu ăn,a diving course:một khóa lặn,a sunset cruise:một chuyến ngắm hoàng hôn trên tàu,a bus tour:một chuyến tham quan bằng xe buýt,a photography tour:một chuyến du lịch chụp ảnh,a sailing course:một khóa lái thuyền buồm,a wildlife tour:một chuyến tham quan động vật hoang dã,a city tour:một chuyến tham quan thành phố
+Đi chơi cuối tuần|plan:lên kế hoạch cho,join:tham gia,postpone:hoãn,organise:tổ chức,tell you about:kể cho bạn về,invite friends to:mời bạn bè tham gia|a family picnic:một buổi dã ngoại gia đình,a camping trip:một chuyến cắm trại,a bike ride:một buổi đạp xe,a beach outing:một chuyến đi biển,a walking tour:một chuyến đi bộ tham quan,a boat trip:một chuyến đi thuyền,a fishing trip:một chuyến đi câu,a group hike:một buổi đi bộ đường dài theo nhóm,a day trip:một chuyến đi trong ngày,a weekend getaway:một chuyến nghỉ ngắn cuối tuần
+Đọc và viết|read:đọc,write:viết,translate:dịch,copy:chép lại,print:in,save a copy of:lưu một bản sao của|a short poem:một bài thơ ngắn,a fairy tale:một truyện cổ tích,a birthday message:một lời chúc sinh nhật,a thank-you note:một mẩu thư cảm ơn,a short story:một truyện ngắn,a diary entry:một trang nhật ký,a shopping list:một danh sách mua sắm,a film review:một bài đánh giá phim,a book report:một bài thu hoạch về sách,a letter of apology:một lá thư xin lỗi
+Học nhạc|practise:luyện tập,play:chơi,record:thu âm,learn:học,listen to:nghe,perform:biểu diễn|a jazz piece:một bản nhạc jazz,a folk song:một bài dân ca,a piano duet:một bản song tấu piano,a simple tune:một giai điệu đơn giản,a traditional lullaby:một khúc hát ru truyền thống,a guitar solo:một đoạn độc tấu ghi-ta,a short melody:một giai điệu ngắn,a lively march:một bản hành khúc sôi nổi,a new arrangement:một bản phối mới,a slow waltz:một bản van chậm
+Kỳ nghỉ|book:đặt,recommend:giới thiệu,ask about:hỏi về,look for:tìm,compare prices for:so sánh giá của,read reviews of:đọc nhận xét về|a guided tour:một chuyến tham quan có hướng dẫn,a river cruise:một chuyến du ngoạn trên sông,a cooking course:một khóa nấu ăn,a diving course:một khóa lặn,a sunset cruise:một chuyến ngắm hoàng hôn trên tàu,a bus tour:một chuyến tham quan bằng xe buýt,a photography tour:một chuyến du lịch chụp ảnh,a sailing course:một khóa lái thuyền buồm,a wildlife tour:một chuyến tham quan động vật hoang dã,a city tour:một chuyến tham quan thành phố
 Mua quà|buy:mua,wrap:gói,choose:chọn,send:gửi,exchange:đổi,return:trả lại|a cotton scarf:một chiếc khăn cotton,a wooden puzzle:một bộ xếp hình gỗ,a leather belt:một chiếc thắt lưng da,a pearl necklace:một chuỗi ngọc trai,a box of chocolates:một hộp sô-cô-la,a ceramic mug:một chiếc cốc gốm,a toy train:một chiếc tàu hỏa đồ chơi,a scented candle:một cây nến thơm,a woolly hat:một chiếc mũ len,a pair of earrings:một đôi hoa tai
 Điện thoại|open:mở,close:đóng,update:cập nhật,delete:xóa,reinstall:cài lại,try out:dùng thử|the weather app:ứng dụng thời tiết,the map app:ứng dụng bản đồ,the music app:ứng dụng nghe nhạc,the banking app:ứng dụng ngân hàng,the shopping app:ứng dụng mua sắm,the fitness app:ứng dụng tập luyện,the video editor:ứng dụng chỉnh video,the translation app:ứng dụng dịch,the photo editor:ứng dụng chỉnh ảnh,the messaging app:ứng dụng nhắn tin
 Chăm thú cưng|feed:cho ăn,brush:chải lông cho,look for:tìm,play with:chơi với,look after:chăm sóc,take a picture of:chụp ảnh|the puppy:chú chó con,the kitten:chú mèo con,the rabbit:con thỏ,the family dog:chú chó của gia đình,the grey cat:con mèo xám,the terrier:chú chó sục,the golden retriever:chú chó golden,the long-haired cat:con mèo lông dài,the brown pony:chú ngựa nhỏ màu nâu,the stray dog:chú chó đi lạc
 Ở lớp|borrow:mượn,bring:mang theo,hand out:phát,collect:thu lại,put away:cất,count:đếm|the textbooks:sách giáo khoa,the worksheets:phiếu bài tập,the coloured pencils:bút chì màu,the notebooks:vở ghi,the rulers:thước kẻ,the flashcards:thẻ học,the paintbrushes:cọ vẽ,the glue sticks:hồ dán khô,the calculators:máy tính cầm tay,the dictionaries:từ điển
 Tài chính|prepare:lập,review:xem xét,approve:phê duyệt,revise:chỉnh sửa,submit:trình,discuss:thảo luận về|the annual budget:ngân sách năm,the spending plan:kế hoạch chi tiêu,the cash flow forecast:dự báo dòng tiền,the cost estimate:bản dự toán chi phí,the investment plan:kế hoạch đầu tư,the quarterly report:báo cáo quý,the revenue forecast:dự báo doanh thu,the grant proposal:đề xuất xin tài trợ,the monthly expense report:báo cáo chi phí hằng tháng,the financial statement:báo cáo tài chính
 Lên lịch họp|schedule:lên lịch cho,open:khai mạc,attend:tham dự,postpone:hoãn,skip:bỏ qua,cancel:hủy|the board meeting:cuộc họp hội đồng quản trị,the planning session:buổi lập kế hoạch,the panel discussion:buổi tọa đàm,the staff meeting:cuộc họp nhân viên,the committee meeting:cuộc họp ủy ban,the strategy session:buổi thảo luận chiến lược,the annual conference:hội nghị thường niên,the project review:buổi đánh giá dự án,the regional summit:hội nghị thượng đỉnh khu vực,the monthly briefing:buổi thông tin hằng tháng
-Kho vận|pack:đóng gói,label:dán nhãn cho,inspect:kiểm tra,dispatch:gửi đi,track:theo dõi hành trình,unload:dỡ xuống|the sample boxes:các hộp hàng mẫu,the spare parts:phụ tùng,the export goods:hàng xuất khẩu,the replacement units:các thiết bị thay thế,the office supplies:vật tư văn phòng,the electronic components:linh kiện điện tử,the exhibition materials:vật liệu triển lãm,the medical supplies:vật tư y tế,the promotional items:vật phẩm quảng cáo,the kitchen equipment:thiết bị nhà bếp
+Kho vận|pack:đóng gói,label:dán nhãn cho,inspect:kiểm tra,dispatch:gửi,track:theo dõi hành trình,unload:dỡ|the sample boxes:các hộp hàng mẫu,the spare parts:phụ tùng,the export goods:hàng xuất khẩu,the replacement units:các thiết bị thay thế,the office supplies:vật tư văn phòng,the electronic components:linh kiện điện tử,the exhibition materials:vật liệu triển lãm,the medical supplies:vật tư y tế,the promotional items:vật phẩm quảng cáo,the kitchen equipment:thiết bị nhà bếp
 Tuyển dụng|interview:phỏng vấn,shortlist:đưa vào danh sách rút gọn,contact:liên hệ với,assess:đánh giá,hire:tuyển,recommend:tiến cử|qualified applicants:ứng viên đủ tiêu chuẩn,experienced engineers:kỹ sư giàu kinh nghiệm,local candidates:ứng viên địa phương,seasonal workers:lao động thời vụ,bilingual assistants:trợ lý song ngữ,graduate trainees:nhân viên tập sự mới tốt nghiệp,part-time tutors:gia sư bán thời gian,skilled mechanics:thợ máy lành nghề,freelance designers:nhà thiết kế tự do,retail associates:nhân viên bán lẻ
-Liên lạc đối tác|notify:thông báo cho,consult:tham khảo ý kiến,negotiate with:đàm phán với,follow up with:liên hệ lại với,meet with:gặp mặt,send a reminder to:gửi lời nhắc cho|the main supplier:nhà cung cấp chính,the account manager:quản lý khách hàng,the legal representative:đại diện pháp lý,the building owner:chủ tòa nhà,the event organiser:đơn vị tổ chức sự kiện,the insurance broker:môi giới bảo hiểm,the regional distributor:nhà phân phối khu vực,the shipping agent:đại lý vận chuyển,the property manager:quản lý bất động sản,the union representative:đại diện công đoàn
-Dịch vụ khách sạn|confirm:xác nhận,amend:điều chỉnh,cancel:hủy,check the status of:kiểm tra tình trạng,make a note of:ghi chú lại,send an update on:gửi thông tin cập nhật về|the group booking:đơn đặt chỗ cho đoàn,the room reservation:đơn đặt phòng,the airport transfer:lịch đưa đón sân bay,the catering order:đơn đặt tiệc,the late checkout request:yêu cầu trả phòng muộn,the banquet booking:đơn đặt tiệc lớn,the shuttle reservation:đơn đặt xe trung chuyển,the breakfast order:đơn đặt bữa sáng,the tour reservation:đơn đặt chuyến tham quan,the conference booking:đơn đặt hội nghị
-Tài liệu|scan:quét,archive:lưu trữ,photocopy:sao chụp,file:lưu hồ sơ,sign:ký,return:gửi trả|the lease agreement:hợp đồng thuê,the purchase order:đơn đặt hàng,the audit report:báo cáo kiểm toán,the consent form:phiếu đồng ý,the delivery receipt:biên nhận giao hàng,the warranty certificate:giấy chứng nhận bảo hành,the employment contract:hợp đồng lao động,the application form:đơn đăng ký,the customs declaration:tờ khai hải quan,the service agreement:hợp đồng dịch vụ
+Liên lạc đối tác|notify:thông báo cho,consult:tham khảo ý kiến,negotiate with:đàm phán với,follow up with:liên hệ lại với,meet with:gặp mặt,send a reminder to:gửi lời nhắc cho|the main supplier:nhà cung cấp chính,the account manager:người phụ trách tài khoản khách hàng,the legal representative:đại diện pháp lý,the building owner:chủ tòa nhà,the event organiser:đơn vị tổ chức sự kiện,the insurance broker:môi giới bảo hiểm,the regional distributor:nhà phân phối trong khu vực,the shipping agent:đại lý vận chuyển,the property manager:quản lý bất động sản,the union representative:đại diện công đoàn
+Dịch vụ khách sạn|confirm:xác nhận,amend:điều chỉnh,cancel:hủy,check the status of:kiểm tra tình trạng,make a note of:ghi chú lại,send an update on:gửi thông tin cập nhật về|the group booking:đơn đặt chỗ cho đoàn,the room reservation:đơn đặt phòng,the airport transfer:lịch đưa đón sân bay,the catering order:đơn đặt tiệc,the late checkout request:yêu cầu trả phòng trễ,the banquet booking:đơn đặt tiệc lớn,the shuttle reservation:đơn đặt xe trung chuyển,the breakfast order:đơn đặt bữa sáng,the tour reservation:đơn đặt chuyến tham quan,the conference booking:đơn đặt hội nghị
+Tài liệu|scan:quét,archive:lưu trữ,photocopy:sao chụp,file:lưu,sign:ký,return:gửi trả|the lease agreement:hợp đồng thuê,the purchase order:đơn đặt hàng,the audit report:báo cáo kiểm toán,the consent form:phiếu đồng ý,the delivery receipt:biên nhận giao hàng,the warranty certificate:giấy chứng nhận bảo hành,the employment contract:hợp đồng lao động,the application form:đơn đăng ký,the customs declaration:tờ khai hải quan,the service agreement:hợp đồng dịch vụ
 Quảng bá|design:thiết kế,launch:triển khai,evaluate:đánh giá,fund:tài trợ cho,promote:quảng bá,expand:mở rộng|a loyalty programme:chương trình khách hàng thân thiết,a referral scheme:chương trình giới thiệu khách hàng,a marketing campaign:chiến dịch tiếp thị,a recycling initiative:sáng kiến tái chế,a training programme:chương trình đào tạo,a discount scheme:chương trình giảm giá,a pilot project:dự án thí điểm,a community initiative:sáng kiến cộng đồng,a mentoring scheme:chương trình cố vấn,a rewards programme:chương trình tích điểm thưởng
 Vận hành thiết bị|dismantle:tháo dỡ,operate:vận hành,service:bảo dưỡng,replace:thay thế,shut down:tắt,test:chạy thử|the backup generator:máy phát điện dự phòng,the printing press:máy in công nghiệp,the air compressor:máy nén khí,the assembly line:dây chuyền lắp ráp,the conveyor belt:băng chuyền,the cooling system:hệ thống làm mát,the packaging machine:máy đóng gói,the water pump:máy bơm nước,the industrial dryer:máy sấy công nghiệp,the ventilation system:hệ thống thông gió
-Nhân sự|explain:giải thích,update:cập nhật,implement:áp dụng,clarify:làm rõ,withdraw:thu hồi,publicise:phổ biến|the leave policy:chính sách nghỉ phép,the dress code:quy định trang phục,the attendance policy:quy định chuyên cần,the travel policy:chính sách công tác,the overtime policy:chính sách làm thêm giờ,the reimbursement policy:chính sách hoàn phí,the remote work policy:chính sách làm việc từ xa,the code of conduct:bộ quy tắc ứng xử,the safety policy:chính sách an toàn,the privacy policy:chính sách quyền riêng tư
+Nhân sự|explain:giải thích,update:cập nhật,implement:áp dụng,clarify:làm rõ,withdraw:thu hồi,publicise:công bố|the leave policy:chính sách nghỉ phép,the dress code:quy định trang phục,the attendance policy:quy định chuyên cần,the travel policy:chính sách công tác,the overtime policy:chính sách làm thêm giờ,the reimbursement policy:chính sách hoàn phí,the remote work policy:chính sách làm việc từ xa,the code of conduct:bộ quy tắc ứng xử,the safety policy:chính sách an toàn,the privacy policy:chính sách quyền riêng tư
 Báo cáo kinh doanh|analyse:phân tích,compare:so sánh,record:ghi nhận,verify:xác minh,monitor:theo dõi,publish:công bố|monthly sales figures:số liệu bán hàng hằng tháng,customer satisfaction scores:điểm hài lòng của khách,operating costs:chi phí vận hành,quarterly earnings:lợi nhuận hằng quý,inventory levels:mức tồn kho,delivery times:thời gian giao hàng,staff turnover rates:tỷ lệ nhân viên nghỉ việc,production volumes:sản lượng,regional price differences:chênh lệch giá giữa các vùng,occupancy rates:tỷ lệ lấp đầy
 Kế hoạch công tác|book:đặt,change:thay đổi,confirm:xác nhận,pay for:thanh toán cho,request a refund for:yêu cầu hoàn tiền cho,check the details of:kiểm tra chi tiết|the return flight:chuyến bay về,the connecting flight:chuyến bay nối chuyến,the overnight stay:đêm lưu trú,the rental car:xe thuê,the airport taxi:taxi sân bay,the express train ticket:vé tàu tốc hành,the ferry crossing:chuyến phà,the hotel room:phòng khách sạn,the extra baggage allowance:suất hành lý bổ sung,the business class seat:ghế hạng thương gia
 Phát hành ấn phẩm|draft:soạn thảo,edit:biên tập,proofread:đọc soát lỗi,translate:biên dịch,print:in,distribute:phân phát|the company newsletter:bản tin công ty,the employee handbook:sổ tay nhân viên,the product catalogue:danh mục sản phẩm,the instruction manual:sách hướng dẫn,the welcome letter:thư chào mừng,the press release:thông cáo báo chí,the conference programme:chương trình hội nghị,the training guide:tài liệu đào tạo,the sales brochure:tờ giới thiệu bán hàng,the safety checklist:danh sách kiểm tra an toàn
@@ -806,22 +1435,33 @@ Biến đổi khí hậu|assess:đánh giá,model:lập mô hình về,document:
 Phương pháp khoa học|organise:sắp xếp,process:xử lý,validate:kiểm định,analyse:phân tích,share:chia sẻ,archive:lưu trữ|survey responses:câu trả lời khảo sát,satellite images:ảnh vệ tinh,field observations:ghi chép quan sát thực địa,experimental data:dữ liệu thực nghiệm,clinical records:hồ sơ lâm sàng,interview transcripts:bản chép phỏng vấn,historical records:tư liệu lịch sử,temperature readings:số đo nhiệt độ,genetic sequences:trình tự di truyền,sensor measurements:số liệu từ cảm biến
 Phát triển đô thị|improve:cải thiện,prioritise:ưu tiên,evaluate:đánh giá,neglect:xem nhẹ,discuss:thảo luận về,rethink:xem xét lại|public transport:giao thông công cộng,waste management:quản lý chất thải,urban drainage:thoát nước đô thị,pedestrian safety:an toàn cho người đi bộ,access to parks:khả năng tiếp cận công viên,housing affordability:khả năng chi trả nhà ở,street lighting:chiếu sáng đường phố,traffic management:quản lý giao thông,land use planning:quy hoạch sử dụng đất,public space design:thiết kế không gian công cộng
 Sức khỏe cộng đồng|reduce:giảm,measure:đo lường,monitor:theo dõi,underestimate:đánh giá thấp,highlight:nhấn mạnh,account for:tính đến|exposure to air pollution:mức phơi nhiễm ô nhiễm không khí,the risk of infection:nguy cơ nhiễm bệnh,childhood obesity rates:tỷ lệ béo phì ở trẻ em,workplace stress:căng thẳng tại nơi làm việc,excessive salt intake:lượng muối tiêu thụ quá mức,health inequalities:bất bình đẳng sức khỏe,preventable deaths:số ca tử vong có thể phòng tránh,noise exposure:mức phơi nhiễm tiếng ồn,physical inactivity:tình trạng thiếu vận động,smoking rates:tỷ lệ hút thuốc
-Đánh giá giáo dục|examine:xem xét,enhance:nâng cao,track changes in:theo dõi thay đổi về,predict:dự đoán,influence:tác động đến,compare:so sánh|academic performance:kết quả học tập,student engagement:mức độ tham gia của sinh viên,reading comprehension:khả năng đọc hiểu,language proficiency:trình độ ngôn ngữ,learning outcomes:kết quả đầu ra của việc học,school attendance:tỷ lệ đi học,learner motivation:động lực học tập,knowledge retention:khả năng ghi nhớ kiến thức,problem-solving skills:kỹ năng giải quyết vấn đề,writing accuracy:độ chính xác khi viết
+Đánh giá giáo dục|examine:xem xét,enhance:cải thiện,track changes in:theo dõi thay đổi về,predict:dự đoán,influence:tác động đến,compare:so sánh|academic performance:kết quả học tập,student engagement:mức độ tham gia của sinh viên,reading comprehension:khả năng đọc hiểu,language proficiency:trình độ ngôn ngữ,learning outcomes:kết quả đầu ra của việc học,school attendance:tỷ lệ đi học,learner motivation:động lực học tập,knowledge retention:khả năng ghi nhớ kiến thức,problem-solving skills:kỹ năng giải quyết vấn đề,writing accuracy:độ chính xác khi viết
 Bảo tồn thiên nhiên|protect:bảo vệ,restore:phục hồi,map:lập bản đồ,study:nghiên cứu,manage:quản lý,monitor:theo dõi|coastal wetlands:vùng đất ngập nước ven biển,mangrove forests:rừng ngập mặn,coral reefs:rạn san hô,wildlife corridors:hành lang sinh thái,river ecosystems:hệ sinh thái sông,native grasslands:đồng cỏ bản địa,breeding grounds:khu vực sinh sản,urban woodlands:rừng trong đô thị,marine habitats:sinh cảnh biển,peat bogs:đầm lầy than bùn
-Kinh tế phát triển|stimulate:thúc đẩy,sustain:duy trì,constrain:hạn chế,forecast:dự báo,quantify:định lượng,analyse:phân tích|economic growth:tăng trưởng kinh tế,domestic demand:nhu cầu trong nước,consumer spending:chi tiêu tiêu dùng,private investment:đầu tư tư nhân,export growth:tăng trưởng xuất khẩu,job creation:việc làm mới được tạo ra,industrial expansion:sự mở rộng công nghiệp,productivity growth:tăng trưởng năng suất,regional development:phát triển vùng,foreign investment:đầu tư nước ngoài
+Kinh tế phát triển|stimulate:thúc đẩy,sustain:duy trì,constrain:hạn chế,forecast:dự báo,quantify:định lượng,analyse:phân tích|economic growth:tăng trưởng kinh tế,domestic demand:nhu cầu trong nước,consumer spending:chi tiêu tiêu dùng,private investment:đầu tư tư nhân,export growth:tăng trưởng xuất khẩu,job creation:việc tạo thêm việc làm,industrial expansion:sự mở rộng công nghiệp,productivity growth:tăng trưởng năng suất,regional development:phát triển vùng,foreign investment:đầu tư nước ngoài
 Chính sách xã hội|propose:đề xuất,introduce:đưa vào áp dụng,evaluate:đánh giá,modify:điều chỉnh,oppose:phản đối,phase out:loại bỏ dần|housing subsidies:trợ cấp nhà ở,tax incentives:ưu đãi thuế,price controls:các biện pháp kiểm soát giá,employment quotas:hạn ngạch tuyển dụng,import restrictions:hạn chế nhập khẩu,tuition fees:học phí,fuel subsidies:trợ giá nhiên liệu,rent caps:trần giá thuê,childcare vouchers:phiếu hỗ trợ chăm sóc trẻ,carbon taxes:thuế carbon
-Nghiên cứu định tính|identify:nhận diện,explore:tìm hiểu,challenge:đặt vấn đề về,describe:mô tả,compare:so sánh,document:ghi chép|cultural norms:chuẩn mực văn hóa,social expectations:kỳ vọng xã hội,gender stereotypes:định kiến giới,dominant narratives:quan điểm chi phối,common assumptions:các giả định phổ biến,traditional beliefs:niềm tin truyền thống,workplace practices:thông lệ tại nơi làm việc,parental attitudes:thái độ của cha mẹ,public perceptions:nhận thức của công chúng,prevailing values:hệ giá trị thịnh hành
+Nghiên cứu định tính|identify:nhận diện,explore:tìm hiểu,challenge:đặt vấn đề về,describe:mô tả,compare:so sánh,document:ghi chép|cultural norms:chuẩn mực văn hóa,social expectations:kỳ vọng xã hội,gender stereotypes:định kiến giới,dominant narratives:quan điểm chi phối,common assumptions:các giả định phổ biến,traditional beliefs:niềm tin truyền thống,workplace practices:thông lệ nơi làm việc,parental attitudes:thái độ của cha mẹ,public perceptions:nhận thức của công chúng,prevailing values:hệ giá trị thịnh hành
 Năng lượng|assess the cost of:đánh giá chi phí,invest in:đầu tư vào,expand:mở rộng,promote:khuyến khích,regulate:quản lý bằng quy định,subsidise:trợ cấp cho|offshore wind power:điện gió ngoài khơi,solar power generation:sản xuất điện mặt trời,battery storage:lưu trữ bằng pin,hydrogen production:sản xuất hydro,district heating:sưởi ấm tập trung theo khu vực,geothermal power:điện địa nhiệt,biofuel production:sản xuất nhiên liệu sinh học,wave energy projects:các dự án năng lượng sóng,rooftop solar installations:hệ thống điện mặt trời áp mái,hydroelectric generation:sản xuất thủy điện
 Công nghệ số|adopt:áp dụng,develop:phát triển,test:thử nghiệm,refine:tinh chỉnh,integrate:tích hợp,compare:so sánh|translation tools:công cụ dịch,search algorithms:thuật toán tìm kiếm,predictive models:mô hình dự đoán,learning platforms:nền tảng học tập,recognition systems:hệ thống nhận dạng,diagnostic tools:công cụ chẩn đoán,adaptive interfaces:giao diện thích ứng,recommendation systems:hệ thống gợi ý,simulation techniques:kỹ thuật mô phỏng,data visualisation tools:công cụ trực quan hóa dữ liệu
 Tài nguyên nước|measure:đo lường,reduce:cắt giảm,estimate:ước tính,monitor:giám sát,report:báo cáo,regulate:kiểm soát bằng quy định|groundwater extraction:khai thác nước ngầm,agricultural water use:lượng nước dùng trong nông nghiệp,industrial discharge:lượng xả thải công nghiệp,nutrient runoff:lượng dinh dưỡng bị rửa trôi,water consumption:lượng nước tiêu thụ,pesticide use:việc dùng thuốc trừ sâu,wastewater discharge:lượng nước thải xả ra,household water use:lượng nước sinh hoạt,surface runoff:dòng chảy mặt,fertiliser use:việc sử dụng phân bón
 Phân tích lập luận|question:đặt nghi vấn về,defend:bảo vệ,explain:giải thích,clarify:làm rõ,summarise:tóm lược,reconsider:xem xét lại|the central claim:luận điểm trung tâm,the underlying assumption:giả định nền tảng,the author's position:lập trường của tác giả,the main argument:lập luận chính,the proposed solution:giải pháp đề xuất,the theoretical framework:khung lý thuyết,the research strategy:chiến lược nghiên cứu,the initial hypothesis:giả thuyết ban đầu,the working definition:định nghĩa dùng trong nghiên cứu,the policy rationale:cơ sở lý luận của chính sách
-Lao động và xã hội|investigate:khảo sát,explain:giải thích,measure:đo lường,compare:so sánh,overlook:bỏ sót,highlight:nhấn mạnh|wage disparities:chênh lệch tiền lương,regional differences:khác biệt giữa các vùng,barriers to employment:rào cản tìm việc,skills gaps:khoảng cách kỹ năng,patterns of migration:mô hình di cư,changes in working hours:thay đổi giờ làm,gender differences:khác biệt giới,variations in pay:biến thiên thu nhập,inequalities in access:bất bình đẳng về khả năng tiếp cận,differences in job security:khác biệt về mức ổn định việc làm
+Lao động và xã hội|investigate:khảo sát,explain:giải thích,measure:đo lường,compare:so sánh,overlook:bỏ qua,highlight:nhấn mạnh|wage disparities:chênh lệch tiền lương,regional differences:khác biệt giữa các vùng,barriers to employment:rào cản tìm việc,skills gaps:khoảng cách kỹ năng,patterns of migration:mô hình di cư,changes in working hours:thay đổi giờ làm,gender differences:khác biệt giới,variations in pay:biến thiên thu nhập,inequalities in access:bất bình đẳng về khả năng tiếp cận,differences in job security:khác biệt về mức ổn định việc làm
 Bảo tồn văn hóa|record:ghi lại,study:nghiên cứu,preserve:gìn giữ,translate:dịch,interpret:diễn giải,compare:so sánh|oral histories:lời kể lịch sử,ancient inscriptions:văn khắc cổ,traditional songs:bài hát truyền thống,folk narratives:truyện dân gian,historical accounts:tường thuật lịch sử,personal testimonies:lời chứng cá nhân,local legends:truyền thuyết địa phương,travel diaries:nhật ký hành trình,ceremonial texts:văn bản nghi lễ,regional sayings:tục ngữ địa phương`.split('\n')
 const skippedPairs={1:[1],2:[25,55],4:[41],11:[0,39],14:[51],17:[12,42],18:[41],20:[1,51],22:[13,37],26:[25],28:[7,10],33:[34],34:[5,50],35:[15],37:[45],45:[50],47:[20]}
+const specificScenes={
+    'neglect land use planning':['Poorly coordinated agencies may ~.','Các cơ quan phối hợp không tốt có thể ~.'],
+    'neglect traffic management':['A council focused only on housing may ~.','Nếu chỉ quan tâm đến nhà ở, hội đồng có thể ~.'],
+    'overlook inequalities in access':['A survey conducted entirely online may ~.','Một khảo sát hoàn toàn trực tuyến có thể ~.'],
+    'overlook variations in pay':['A single average can lead us to ~.','Chỉ nhìn vào một số trung bình có thể khiến ta ~.'],
+    'underestimate preventable deaths':['Incomplete records can lead officials to ~.','Hồ sơ không đầy đủ có thể khiến cơ quan chức năng đánh giá thấp số ca tử vong có thể phòng tránh.'],
+    'underestimate smoking rates':['People who rely on self-reported data may ~.','Người chỉ dựa vào dữ liệu tự khai có thể ~.'],
+    'shortlist qualified applicants':['Our first task is to ~ for interview.','Việc đầu tiên của chúng tôi là đưa những ứng viên đủ tiêu chuẩn vào danh sách phỏng vấn.'],
+    'compare regional price differences':['The report lets us ~ across product categories.','Báo cáo giúp chúng tôi so sánh mức chênh lệch giá giữa các vùng theo từng nhóm sản phẩm.']
+}
 phraseFamilies.forEach((line,index)=>{
  const [family,verbs,objects]=line.split('|')
  const parts=s=>s.split(',').map(pair=>pair.split(':'))
  const actions=parts(verbs),nouns=parts(objects),course=Math.floor(index/16)
+ const actionsForTopic=actionScenes.slice(6*index,6*index+6)
  const skip=skippedPairs[index]?.slice()||[]
  for(const k of [59,48,37])if(skip.length<2&&!skip.includes(k))skip.push(k)
  for(let round=0;round<6;round++){
@@ -830,14 +1470,68 @@ phraseFamilies.forEach((line,index)=>{
   const words=[]
   nouns.forEach(([noun,meaning],k)=>{
    if(skip.includes(round*10+k))return
-   const [verb,action]=actions[(round+k)%actions.length]
-   const en=verb+' '+noun,vi=action+' '+meaning
-   words.push({en,vi,verb,action,noun,meaning,unit:id,slot:words.length,s:frame.replace('~',en),translation:vn.replace('~',vi)})
+   const v=(round+k)%actions.length
+   const [verb,action]=actions[v]
+   const en=verb+' '+noun
+   const vi=verb==='feed'?'cho '+meaning+' ăn':verb==='shortlist'?'đưa '+meaning+' vào danh sách rút gọn':verb==='pack'&&index===0?'xếp '+meaning+' vào hành lý':action+' '+meaning
+   const [scene,translated]=k<6?actionsForTopic[v]:objectScenes[index*4+k-6]
+   const natural=specificScenes[en]
+   const rendered=(natural?.[1]||translated).replace('~',vi).replace('#',meaning)
+   const translation=/\bmình /i.test(rendered)?rendered.replace(' của mình',''):rendered
+   words.push({en,vi,verb,action,noun,meaning,unit:id,slot:words.length,s:(natural?.[0]||scene).replace('~',en),translation})
   })
   phraseUnits.push({id,course,title:family+' · '+(round+1),family,frame,vn,tip,words})
  }
 })
 
+const grammarExamples=`wash my denim shirt
+slice the cucumbers
+measure the garden gate
+find my camera
+call my grandparents
+water the rose bushes
+pack my work trousers
+take a taxi to the train station
+collect the notebooks
+stop by the bakery
+introduce you to my cousins
+book a river cruise
+say goodbye to my teammates
+dice the carrots
+borrow the dictionaries
+bring my laptop
+prepare the annual budget
+review the quarterly report
+inspect the export goods
+approve the spending plan
+attend the planning session
+print the company newsletter
+notify the main supplier
+schedule the committee meeting
+lease the downtown office
+postpone the staff meeting
+verify monthly sales figures
+dispatch the spare parts
+explain the leave policy
+replace the printing press
+shut down the conveyor belt
+launch a pilot project
+estimate birth rates
+model sea level rise
+compare learning outcomes
+protect coastal wetlands
+prioritise pedestrian safety
+measure workplace stress
+phase out fuel subsidies
+assess coastal erosion
+reconsider the initial hypothesis
+estimate life expectancy
+reduce the risk of infection
+compare employment rates
+validate experimental data
+restore mangrove forests
+investigate barriers to employment
+document changes in rainfall`.split('\n')
 const frameQuestions=`need to|need|needs to|needing to
 Shall I|Shall me|Do I shall|Shall I to
 was about to|was about|were about to|was about for
@@ -934,15 +1628,20 @@ The report số ít cần outlines.|Sau outlines không đảo can lên trước
 A growing need là số ít.|For cần danh từ hoặc V-ing sau nó.|Thiếu mạo từ a trước growing need trong cụm danh từ này.
 Sau would phải dùng help nguyên thể.|Help cần tân ngữ us, không phải chủ ngữ we.|Không dùng helping trực tiếp sau would.
 Set out for thường đi với đích đến, không đi với động từ gốc.|Setting out thiếu trợ động từ để tạo vị ngữ.|Thiếu to trước hành động mà nhóm dự định thực hiện.`.split('\n')
+const grammarWords=(()=>{
+ const lookup=new Map(phraseUnits.flatMap(u=>u.words).map(w=>[w.en,w]))
+ return grammarExamples.map(en=>lookup.get(en))
+})()
 function frameTest(course,part){
  const start=course*16+part*4
  const questions=frameQuestions.slice(start,start+4).map((raw,j)=>{
   const id=start+j,[a,...wrong]=raw.split('|')
   const [frame,vn,tip]=phraseFrames[id]
-  const u=phraseUnits.find(x=>x.course===course&&x.family&&x.frame===frame)
-  const w=u.words[(part+j)%u.words.length]
+  const w=grammarWords[id]
+  const sentence=frame.replace('~',w.en)
+  const translated=id===3?'Cuối cùng mình cũng tìm được máy ảnh rồi.':vn.replace('~',w.vi).replace(' của mình','')
   const reasons=frameReasons[id].split('|')
-  return {phraseTest:true,p:frame.replace(a,'___').replace('~',w.en)+'\n'+w.translation,a,o:desk.shuffle([a,...wrong]),phraseNotes:Object.fromEntries(wrong.map((x,k)=>[x,reasons[k]])),e:w.s+' — '+w.translation+' · '+tip}
+  return {phraseTest:true,p:frame.replace(a,'___').replace('~',w.en)+'\n'+translated,a,o:desk.shuffle([a,...wrong]),phraseNotes:Object.fromEntries(wrong.map((x,k)=>[x,reasons[k]])),e:sentence+' — '+translated+' · '+tip}
  })
  desk.quiz(desk.shuffle(questions),120,names[course]+' · Cấu trúc '+(part+1),'<button onclick="studyHub.units('+course+')">Chọn đề khác</button>')
 }
@@ -950,9 +1649,10 @@ function phraseExplanation(w,other,u){
  const stem=w.verb?'“'+w.verb+'” diễn đạt hành động “'+w.action+'”, còn “'+w.noun+'” là “'+w.meaning+'”.':'Cụm “'+w.en+'” có nghĩa là “'+w.vi+'”.'
  const notes=Object.create(null)
  for(const x of other){
-  notes[x.en]=x.verb===w.verb&&x.verb?'Cùng hành động “'+w.action+'” nhưng “'+x.noun+'” chỉ “'+x.meaning+'”, không khớp “'+w.meaning+'”.':x.verb?'“'+x.verb+'” là “'+x.action+'”, khác với “'+w.action+'”. Cả cụm có nghĩa là “'+x.vi+'”.':'“'+x.en+'” nghĩa là “'+x.vi+'”. Câu này cần nghĩa “'+w.vi+'”.'
+  notes[x.en]=x.noun&&x.noun===w.noun?'Cả hai đều nhắc đến “'+w.meaning+'”, nhưng “'+x.verb+'” nghĩa là “'+x.action+'”. Ở đây cần “'+w.action+'”.':x.verb===w.verb&&x.verb?'Cùng hành động “'+w.action+'” nhưng “'+x.noun+'” chỉ “'+x.meaning+'”, không khớp “'+w.meaning+'”.':x.verb?'“'+x.verb+'” là “'+x.action+'”, khác với “'+w.action+'”. Cả cụm có nghĩa là “'+x.vi+'”.':'“'+x.en+'” nghĩa là “'+x.vi+'”. Câu này cần nghĩa “'+w.vi+'”.'
  }
- return {e:w.s+' — '+w.translation+' · '+stem+' '+u.tip,notes}
+ const hint=w.s===u.frame.replace('~',w.en)?u.tip:''
+ return {e:w.s+' — '+w.translation+' · '+stem+(hint?' '+hint:''),notes}
 }
 function phraseChoices(q,choice){
  if(!q.phraseNotes)return ''
@@ -961,7 +1661,10 @@ function phraseChoices(q,choice){
 
 Object.assign(studyHub,{
  savedWords(){
-  const list=Object.values(this.data.words||{}).map(w=>({...w,personal:true}))
+  const list=Object.values(this.data.words||{}).map(w=>{
+   const current=phraseUnits[w.unit]?.words[w.slot]
+   return {...w,...(current?.en===w.en?current:{}),personal:true}
+  })
   for(const [id,on] of Object.entries(learning.stars||{})){
    const w=deck[id]
    if(on&&w)list.push({en:w.en,vi:w.vi,s:w.example,translation:w.translation||pictureTranslations[w.photo],star:+id})
@@ -1018,16 +1721,28 @@ Object.assign(studyHub,{
  },
  unit(i){
   const u=phraseUnits[i],list=phraseUnits.filter(x=>x.course===u.course),pos=list.indexOf(u)
-  desk.modal(u.title,'<div class="filters"><button onclick="studyHub.backToUnits('+u.course+')">← Chủ đề</button><button onclick="studyHub.notes()">Sổ tay</button><button onclick="studyHub.unitTest('+i+')">Làm đề</button></div><section class="panel"><b>'+safe(u.frame.replace('~','…'))+'</b><p>'+safe(u.vn.replace('~','…'))+'</p>'+safe(u.tip)+'</section>'+u.words.map(w=>this.phraseRow(w)).join('')+'<div class="filters"><button onclick="studyHub.unit('+list[(pos+list.length-1)%list.length].id+')">← Bài trước</button><button onclick="studyHub.unit('+list[(pos+1)%list.length].id+')">Bài tiếp →</button></div>')
+  const frameId=phraseFrames.findIndex(([frame])=>frame===u.frame)
+  const sample=grammarWords[frameId]
+  const illustrated=sample?'<p lang="en">'+safe(u.frame.replace('~',sample.en))+'</p><small>'+safe(frameId===3?'Cuối cùng mình cũng tìm được máy ảnh rồi.':u.vn.replace('~',sample.vi).replace(' của mình',''))+'</small>':''
+  desk.modal(u.title,'<div class="filters"><button onclick="studyHub.backToUnits('+u.course+')">← Chủ đề</button><button onclick="studyHub.notes()">Sổ tay</button><button onclick="studyHub.unitTest('+i+')">Làm đề</button></div><section class="panel"><b>'+safe(u.frame.replace('~','…'))+'</b><p>'+safe(u.vn.replace('~','…'))+'</p>'+safe(u.tip)+illustrated+'</section><h3>Cụm từ theo ngữ cảnh</h3>'+u.words.map(w=>this.phraseRow(w)).join('')+'<div class="filters"><button onclick="studyHub.unit('+list[(pos+list.length-1)%list.length].id+')">← Bài trước</button><button onclick="studyHub.unit('+list[(pos+1)%list.length].id+')">Bài tiếp →</button></div>')
  },
  unitTest(i){
   const u=phraseUnits[i]
   const qs=u.words.map((w,j)=>{
    const reverse=j%2===1,a=reverse?w.vi:w.en
-   const others=desk.shuffle(u.words.filter(x=>x!==w)).slice(0,3)
+   const pool=desk.shuffle(u.words.filter(x=>x!==w))
+   const others=[]
+   if(u.family){
+    const related=phraseUnits.filter(x=>x.family===u.family).flatMap(x=>x.words).filter(x=>x.en!==w.en)
+    for(const match of [x=>x.verb===w.verb,x=>x.noun===w.noun]){
+     const pick=desk.shuffle(related.filter(match))[0]
+     if(pick)others.push(pick)
+    }
+   }
+   for(const x of pool)if(others.length<3&&!others.some(y=>x.en===y.en||x.vi===y.vi))others.push(x)
    const {e,notes}=phraseExplanation(w,others,u)
    const phraseNotes=Object.fromEntries(others.map(x=>[reverse?x.vi:x.en,(reverse?'“'+x.en+'” · ':'')+notes[x.en]]))
-   const p=reverse?'Cụm “'+w.en+'” trong câu sau nghĩa là gì?\n'+w.s:w.translation+'\n'+u.frame.replace('~','___')
+   const p=reverse?'Cụm “'+w.en+'” trong câu sau nghĩa là gì?\n'+w.s:w.translation+'\n'+w.s.replace(w.en,'___')
    return {phraseTest:true,p,a,o:desk.shuffle([a,...Object.keys(phraseNotes)]),e,phraseNotes}
   })
   desk.quiz(desk.shuffle(qs),180,'Đề '+(i+1)+' · '+u.title,'<div class="filters"><button onclick="studyHub.unit('+i+')">Xem bài</button><button onclick="studyHub.backToUnits('+u.course+')">Chọn đề khác</button></div>')
