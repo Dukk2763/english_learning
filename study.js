@@ -123,6 +123,7 @@ const studyHub={
    const resume=this.draftHTML()
    const block='<section class="panel studyToday"><h3>Hôm nay · '+Math.floor((d.time?.[dayKey()]||0)/60)+' phút học</h3><div id="pendingPractice">'+resume+'</div><div id="learnTools"></div></section>'
    if(path==='/goc-hoc')main.querySelector('h2')?.insertAdjacentHTML('afterend',block)
+   else if(path==='/'&&main.querySelector('.opening'))main.querySelector('.opening').insertAdjacentHTML('afterend',block)
    else main.insertAdjacentHTML('afterbegin',block)
   }
   if(path.split('/').length>2&&!exam){

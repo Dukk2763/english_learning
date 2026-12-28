@@ -100,15 +100,30 @@ const upgrade={
     const visible=!!learning.showToolNotes
     tools.classList.toggle('shortTools',!visible)
     toggle.setAttribute('aria-expanded',String(visible))
-    toggle.textContent=visible?'Ẩn mô tả':'Xem cách dùng các công cụ'
+    toggle.textContent=visible?'Ẩn hướng dẫn':'Cách dùng'
    }
    toggle.onclick=()=>{learning.showToolNotes=!learning.showToolNotes;sync();saveLearning()}
    tools.before(toggle)
    sync()
   }
+  const toolIcons=[
+ 'M8 3h8v5a4 4 0 0 1-8 0zM8 5H4v2q0 4 5 4m7-6h4v2q0 4-5 4m-3 1v7m-4 1h8',
+ 'M12 6a8 8 0 1 0 .01 0M10 2h4m-2 0v4m0 4v4l3 1m2-7 2-2',
+ 'M6 3h12v18H6zM9 8h6m-6 4h6m-6 4h3',
+ 'M6 8a2 2 0 1 0 0-4 2 2 0 1 0 0 4m12 12a2 2 0 1 0 0-4 2 2 0 1 0 0 4M8 6h8a3 3 0 0 1 0 6H8a3 3 0 0 0 0 6h8',
+ 'M3 16v-4a9 9 0 1 1 18 0v4M3 13h4v7H5q-2 0-2-2zM21 13h-4v7h2q2 0 2-2z',
+ 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
+ 'M6 3h13v18H6q-2 0-2-2V5q0-2 2-2M8 3v18m3-13h5m-5 4h4',
+ 'M4 5h16v16H4zM4 10h16M8 3v4m8-4v4m-8 8 3 3 5-5',
+ 'M4 19h16M6 15v-4m6 4V5m6 10V8',
+ 'M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l3 2',
+ 'M6 3h12v18l-6-4-6 4z',
+ 'M3 7h4m4 0h10M3 17h10m4 0h4M9 5a2 2 0 1 0 .01 0M15 15a2 2 0 1 0 .01 0'
+]
+  let toolIndex=0
   tools.innerHTML=groups.map(([name,items])=>
    '<div class="toolGroup"><h4>'+name+'</h4>'+items.map(([title,action,hint])=>
-    '<button type="button" onclick="'+action+'()" aria-label="'+title+'" aria-describedby="hint-'+action+'"><strong>'+title+'</strong><small id="hint-'+action+'">'+hint+'</small></button>'
+    '<button type="button" onclick="'+action+'()" aria-label="'+title+'" aria-describedby="hint-'+action+'"><span class="toolSymbol" aria-hidden="true"><svg width="19" height="19" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+toolIcons[toolIndex++]+'"/></svg></span><strong>'+title+'</strong><small id="hint-'+action+'">'+hint+'</small></button>'
    ).join('')+'</div>').join('')
  },
  memory(){
