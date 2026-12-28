@@ -261,6 +261,34 @@ const desk={
    location.reload()
   }catch{alert('Không thể khôi phục. Kiểm tra định dạng tệp và dung lượng trình duyệt.')}
  },
+ practiceStats(){
+  const stats=this.data.practiceDays||{}
+  return '<details><summary>Hiệu quả luyện nhanh · 7 và 30 ngày</summary><p>Tính cả lượt làm lại. Câu chưa trả lời không tính vào độ chính xác.</p>'+[7,30].map(n=>{
+   const period=offset=>Object.entries(stats).filter(([date])=>date>=dayKey(1-n-offset)&&date<=dayKey(-offset)).reduce((r,[,x])=>({total:r.total+x.total,correct:r.correct+x.correct,time:r.time+x.time}),{total:0,correct:0,time:0})
+   const now=period(0),last=period(n)
+   const rate=x=>Math.round(100*x.correct/x.total)
+   const delta=last.total?rate(now)-rate(last):null
+   return '<p><b>'+n+' ngày qua</b><br>'+(now.total?now.correct+'/'+now.total+' lượt đúng · '+rate(now)+'% · '+Math.round(now.time/now.total)+' giây/câu'+(delta===null?'':'<br>So với '+n+' ngày trước đó, '+(delta===0?'tỷ lệ đúng không đổi':(delta>0?'tăng ':'giảm ')+Math.abs(delta)+' điểm phần trăm')):'Chưa có lượt trả lời.')+'</p>'
+  }).join('')+'</details>'
+ },
+ quizNote(q,title){
+  const wrap=document.createElement('details')
+  wrap.innerHTML='<summary>Ghi chú hoặc báo lỗi câu này</summary><label>Nội dung<textarea rows="3" maxlength="1500"></textarea></label><div class="filters"><button type="button">Lưu ghi chú</button><button type="button">Báo lỗi</button></div><small role="status">Lưu trên thiết bị này và trong bản sao lưu.</small>'
+  const input=wrap.querySelector('textarea'),status=wrap.querySelector('small')
+  const key=title+' · '+q.p
+  input.value=this.data.quizNotes?.[key]||''
+  wrap.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
+   const note=input.value.trim()
+   if(!note){status.textContent='Hãy nhập nội dung trước khi lưu.';input.focus();return}
+   if(i){
+    ;(this.data.issues??=[]).push({date:dayKey(),path:location.hash,note,question:key})
+    b.disabled=true
+   }else (this.data.quizNotes??={})[key]=note
+   this.save()
+   status.textContent=i?'Đã lưu báo lỗi trên thiết bị.':'Đã lưu vào sổ tay.'
+  })
+  el('quickResult').after(wrap)
+ },
  home(k='',i=0){
   if(k==='conversation')return this.conversation(Math.min(199,Math.max(0,Math.floor(i))))
   if(k==='reading')return studyHub.reading(i)
@@ -277,7 +305,7 @@ const desk={
   const list=rows=>rows.map((r,i)=>'<button class="item" onclick="desk.open(desk.items['+(this.items.push(r)-1)+'])"><span>'+safe(r.label)+'<small>'+safe(d.notes?.[r.path]||'')+'</small></span></button>').join('')||'<p>Chưa có bài.</p>'
   this.items=[]
   const remaining=Math.round((Date.parse(d.date)-Date.parse(dayKey()))/86400000)
-  render('<h2>Không gian cá nhân</h2>'+this.hub()+
+  render('<h2>Không gian cá nhân</h2>'+this.hub()+this.practiceStats()+
    '<section class="panel deskGoal"><h3>Mục tiêu '+(remaining>=0?'· Còn '+remaining+' ngày':'')+'</h3><label>Ngày thi <input type="date" value="'+safe(d.date||'')+'" onchange="desk.data.date=this.value;desk.save();desk.home()"></label><div class="testgrid">'+[7,30,365].map(n=>{
     const a=days.filter(([day])=>day>=dayKey(1-n)&&day<=dayKey())
     return '<p><b>'+n+' ngày qua</b><br>'+a.length+' ngày học · '+a.reduce((s,x)=>s+Number(x[1]),0)+' lượt</p>'
@@ -347,13 +375,14 @@ const desk={
   const finish=()=>{
    clearInterval(this.timer)
    delete this.data.quizzes[key]
-   if(qs[0].phraseTest)for(const q of qs.slice(log.length))log.push({q,choice:'Bỏ trống',time:0,ok:false})
+   for(const q of qs.slice(log.length))log.push({q,choice:'Bỏ trống',time:0,ok:false})
    const score=log.filter(x=>x.ok).length
    if(key.startsWith('daily-')){
     const date=key.slice(6)
     if(!this.data.dailyScore||this.data.dailyScore.date<date)this.data.dailyScore={date,score}
    }
-   const summary=title+' · '+score+'/'+qs.length+' · '+Math.round((Date.now()-start)/1000)+'s'
+   const elapsed=Math.max(0,Math.round((Date.now()-start)/1000))
+   const summary=title+' · '+score+'/'+qs.length+' · '+(seconds?Math.min(seconds,elapsed):elapsed)+'s'
    learning.history=[dayKey()+' · '+summary,...(learning.history||[])].slice(0,50)
    saveLearning(true)
    this.modal(title,'<h3>'+safe(summary)+'</h3>'+menu+log.map((x,j)=>'<p>'+safe(x.q.p)+' · '+x.time+'s<br>'+safe(x.choice)+' '+(x.ok?'✓':'✗ → '+safe(x.q.a))+'</p>'+(x.q.e||x.q.reviewed||x.q.guide?'<details><summary>Giải thích câu '+(j+1)+'</summary>'+answerDetail(x.q.p,x.q.a,x.choice,x.q.listen,x.q.e,!x.ok&&!x.q.o.length)+meaningContrast(x.q,x.choice)+answerContext(x.q.p,x.q.a)+'<p>'+safe(answerReason(x.q.p,x.q.a,x.q.e))+'</p>'+choiceReview(x.q.p,x.q.a,x.q.o,x.choice)+phraseChoices(x.q,x.choice)+(x.q.guide?studyHub.reasons(x.q):'')+'</details>':'')).join(''))
@@ -364,7 +393,10 @@ const desk={
   const next=()=>{
    const q=qs[log.length]
    if(!q)return finish()
-   const t=Date.now()
+   const t=resume?.questionStart||Date.now()
+   const draft=this.data.quizzes[key]
+   draft.questionStart=t
+   this.save()
    const showText=x=>q.school?examText(x):safe(x)
    this.modal(title,(qs[0].phraseTest?'':menu)+'<small class="taskHint">'+(q.listen?'Nghe trước khi trả lời. ':'' )+(q.o.length?'Chọn một đáp án, xem lời giải rồi bấm Tiếp tục.':'Nhập câu trả lời rồi bấm Kiểm tra.')+'</small><small>Câu '+(log.length+1)+' / '+qs.length+' · <span id="quickClock"></span></small>'+(q.body?'<article style="white-space:pre-line">'+showText(q.body)+'</article>':'')+'<h3 style="white-space:pre-line">'+showText(q.p)+'</h3><form id="quickForm">'+(q.o.length?q.o.map((v,i)=>'<button type="button" class="item">'+showText(v)+'</button>').join(''):'<input required autocomplete="off" id="quickAnswer"><button>Kiểm tra</button>')+'</form><div id="quickResult"></div>')
    if(q.guide){
@@ -403,11 +435,20 @@ const desk={
     const input=el('quickAnswer')
     input.value=resume?.typed||''
     this.data.quizzes[key].typed=input.value
-    resume=null
+    input.setAttribute("aria-label","Câu trả lời")
     input.oninput=()=>{this.data.quizzes[key].typed=input.value;this.save()}
    }
+   if(resume&&log.length){
+    const {q:prev,choice,ok}=log.at(-1)
+    const panel=document.createElement('details')
+    panel.id='previousFeedback'
+    panel.innerHTML='<summary>Xem lại câu '+log.length+(ok?' · Đúng':' · Sai')+'</summary><p>'+safe(prev.p)+'</p><p>Bạn chọn '+safe(choice)+' · Đáp án '+safe(prev.a)+'</p><p>'+safe(prev.e||answerReason(prev.p,prev.a,prev.e))+'</p>'+phraseChoices(prev,choice)
+    form.after(panel)
+   }
+   resume=null
    const check=choice=>{
-    if(form.hidden)return
+    if(form.hidden||!form.isConnected)return
+    el('previousFeedback')?.remove()
     if(seconds&&Date.now()-start>=seconds*1000)return finish()
     const ok=(q.full?patternText(choice)===patternText(q.a):norm(choice)===norm(q.a))||!!q.accept?.some(x=>norm(x)===norm(choice))
     studyHub.record(q,title,ok)
@@ -415,6 +456,11 @@ const desk={
     const mark=upgrade.identity(q,title)
     if(ok)delete saved[mark];else{const {w,...item}=q;saved[mark]={item,count:(saved[mark]?.count||0)+1}}
     log.push({q,ok,choice,time:Math.ceil((Date.now()-t)/1000)})
+    const stats=this.data.practiceDays??={}
+    const day=stats[dayKey()]??={total:0,correct:0,time:0}
+    day.total++
+    day.correct+=Number(ok)
+    day.time+=Math.max(0,log.at(-1).time)
     const retry=this.data.retry??={}
     if(q.originQuiz==='TOEIC · Part 5'){if(ok)delete retry[q.p];else retry[q.p]=(retry[q.p]||0)+1}
     if(q.w){
@@ -423,28 +469,37 @@ const desk={
     }
     checkpoint()
     form.hidden=true
-    el('quickResult').innerHTML='<b style="color:'+(ok?'var(--accent)':'#d44949')+'">'+(ok?'Đúng':'Sai · '+safe(choice))+' → '+safe(q.a)+'</b>'+answerDetail(q.p,q.a,choice,q.listen,q.e,!ok&&!q.o.length)+meaningContrast(q,choice)+(q.w?answerContext(q.w.example,q.w.en,q.w.translation||pictureTranslations[q.w.photo]):answerContext(q.p,q.a))+'<p>'+safe(answerReason(q.p,q.a,q.e))+'</p><button class="link">Tiếp tục →</button>'
-    el('quickResult').querySelector('button').insertAdjacentHTML('beforebegin',choiceReview(q.p,q.a,q.o,choice)+phraseChoices(q,choice))
+    el('quickResult').setAttribute('role','status')
+    el('quickResult').innerHTML='<b style="color:'+(ok?'var(--accent)':'#d44949')+'">'+(ok?'Đúng':'Sai · '+safe(choice))+' → '+safe(q.a)+'</b>'+answerDetail(q.p,q.a,choice,q.listen,q.e,!ok&&!q.o.length)+meaningContrast(q,choice)+(q.w?answerContext(q.w.example,q.w.en,q.w.translation||pictureTranslations[q.w.photo]):answerContext(q.p,q.a))+'<p>'+safe(answerReason(q.p,q.a,q.e))+'</p><button type="button" id="quickAdvance" class="link">Tiếp tục →</button>'
+    el('quickAdvance').insertAdjacentHTML('beforebegin',choiceReview(q.p,q.a,q.o,choice)+phraseChoices(q,choice))
     if((q.script||q.listen)&&!String(q.e).includes(q.listen||q.script)){
      const transcript=document.createElement('details')
      transcript.innerHTML='<summary>Lời thoại</summary><p lang="en">'+safe(q.script||q.listen)+'</p>'
-     el('quickResult').insertBefore(transcript,el('quickResult').querySelector('button'))
+     el('quickResult').insertBefore(transcript,el('quickAdvance'))
     }
     if(q.guide)el('quickResult').insertAdjacentHTML('beforeend',studyHub.reasons(q))
-    el('quickResult').querySelector('button').onclick=next
+    this.quizNote(q,title)
+    el('quickAdvance').onclick=next
+    requestAnimationFrame(()=>{
+     const result=el('quickResult')
+     if(form.isConnected&&form.hidden&&result&&result.getBoundingClientRect().bottom>this.dialog.getBoundingClientRect().bottom)
+      result.scrollIntoView({block:'start'})
+    })
    }
    form.onsubmit=e=>{e.preventDefault();check(el('quickAnswer').value)}
    if(q.o.length)Array.from(form.children).forEach((b,i)=>b.onclick=()=>check(q.o[i]))
   }
   if(log.length>=qs.length||seconds&&Date.now()-start>=seconds*1000)return finish()
   next()
-  if(qs.length)this.timer=setInterval(()=>{
+  const tick=()=>{
    if(!this.dialog.open||!el('quickClock'))return clearInterval(this.timer)
    const n=Math.floor((Date.now()-start)/1000)
    const left=Math.max(0,seconds-n)
    el('quickClock').textContent=seconds?Math.floor(left/60)+':'+String(left%60).padStart(2,'0'):n+'s'
    if(seconds&&n>=seconds)finish()
-  },300)
+  }
+  this.timer=setInterval(tick,300)
+  tick()
  }
 }
 
