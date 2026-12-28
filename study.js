@@ -66,7 +66,7 @@ const studyHub={
   if(!r)return
   const qs=r.qs.map(q=>({...q,w:deck.find(w=>w.key===q.card)}))
   const first=qs[0]
-  const menu=Number.isInteger(first?.phraseUnit)?this.unitMenu(first.phraseUnit,!!first.listen):''
+  const menu=Number.isInteger(first?.phraseUnit)?this.unitMenu(first.phraseUnit,first.practiceMode??Number(!!first.listen)):''
   desk.quiz(qs,r.seconds,r.title,menu,{...r,log:r.log.map((x,j)=>({...x,q:qs[j]}))})
  },
  explainGap(p,a,s,word,vi,preps){
@@ -187,10 +187,34 @@ const studyHub={
   if(el("practiceFeedback").selectedIndex)for(const q of qs)q.deferFeedback=true
   desk.quiz(qs,sec,title)
  },
+ targetSummary(c){
+  if(!c)return ''
+  const toe=c===1,d=this.data
+  const targets=scoreBands.map((b,i)=>({i,b})).filter(x=>!!x.b.toe===toe)
+  const target=targets.find(x=>x.i===d.bandGoals?.[c])
+  const attempts=(d.results||[]).filter(r=>tests[r.i]&&!tests[r.i].remix&&!r.repeat&&isToe(r.i)===toe).slice(0,5)
+  let range='Hoàn thành ít nhất 3 đề gốc khác nhau để xem khoảng kết quả gần đây.'
+  if(attempts.length>=3){
+   const span=a=>Math.min(...a)+'–'+Math.max(...a)
+   const scores=attempts.map(x=>x.v)
+   range='Trong '+attempts.length+' đề gốc gần nhất, '+(toe?'chỉ số luyện tập '+span(scores.map(v=>v.reduce((sum,x)=>sum+5+5*Math.round(.98*x),0)))+'/990 (nội suy tuyến tính).':scores[0].map((_,i)=>(i?'Đọc ':'Nghe ')+span(scores.map(v=>v[i]))+'/40').join(' · ')+'.')+' Đây là khoảng kết quả đã ghi nhận, không phải dự đoán điểm thi chính thức.'
+  }
+  return '<details class="panel"><summary>Mục tiêu '+safe(target?.b.name||names[c])+'</summary><label>Mốc luyện tập<select id="scoreGoal"><option value="">Chưa chọn</option>'+targets.map(x=>'<option value="'+x.i+'" '+(target===x?'selected':'')+'>'+safe(x.b.name)+'</option>').join('')+'</select></label><label>Ngày thi<input id="goalDate" type="date" value="'+safe(d.date||'')+'"></label><button onclick="studyHub.setGoal('+c+')">Lưu mục tiêu</button><p>'+range+'</p>'+(target?'<button onclick="desk.dialog.close();lab(\'scores\','+target.i+')">Luyện theo mốc '+safe(target.b.name)+'</button>':'')+'</details>'
+ },
+ setGoal(c){
+  const value=el('scoreGoal').value
+  const goals=this.data.bandGoals??={}
+  if(value==='')delete goals[c]
+  else goals[c]=Number(value)
+  this.data.date=el('goalDate').value
+  delete (this.data.challenge??={})[dayKey()+'-'+c]
+  desk.save()
+  this.daily(c)
+ },
  daily(c=this.data.course||0){
   const d=this.data
   d.course=c
-  const day=dayKey(),miss=Object.values(d.quickErrors||{}).filter(r=>r.item.course===c)
+  const day=dayKey(),miss=Object.values(d.quickErrors||{}).filter(r=>r.item.course===c).sort((a,b)=>b.count-a.count)
   const due=deck.filter(w=>w.topic.course===c&&learning.cards[w.key]?.day<=dayKey(1))
   const stats={}
   for(const [id,counts] of Object.entries(learning.skillStats||{})){
@@ -205,12 +229,13 @@ const studyHub={
   const recent=Array.from({length:7},(_,i)=>d.practiceDays?.[dayKey(-i)]?.courses?.[c]).filter(Boolean)
   const attempts=recent.reduce((n,x)=>n+x.total,0)
   const pace=attempts?Math.max(5,recent.reduce((n,x)=>n+x.time,0)/attempts):0
-  const n=days>=0&&days<=7?15:10
+  const limit=days>=0&&days<=7?15:10
+  const n=pace?Math.min(limit,Math.max(5,Math.floor(900/pace))):limit
   const pool=this.pool(c,type)
   const accuracy=weak?1-weak[1][1]/weak[1][0]:0.6
   const ranked=pool.sort((a,b)=>(a.body||a.listen||a.p).length-(b.body||b.listen||b.p).length)
   const cap=Math.max(n,Math.ceil(pool.length*.6))
-  const rows=!pool.length?this.pool(c,2):accuracy<.5?ranked.slice(0,cap):accuracy>.8?ranked.slice(-cap):ranked
+  const rows=pool.length<n?[...pool,...this.pool(c,2)]:accuracy<.5?ranked.slice(0,cap):accuracy>.8?ranked.slice(-cap):ranked
   const rank=q=>[...day+q.p+q.a].reduce((n,s)=>(n*31+s.charCodeAt(0))>>>0,11)
   const risk=new Set(due.map(w=>w.key))
   rows.sort((a,b)=>Number(risk.has(b.w?.key))-Number(risk.has(a.w?.key))||rank(a)-rank(b))
@@ -224,7 +249,7 @@ const studyHub={
   const estimate=attempts>=5?'Khoảng '+Math.ceil(pace*this.dailyQs.length/60)+' phút theo tốc độ 7 ngày qua. ':''
   const today=d.practiceDays?.[day]?.courses?.[c]
   const summary=today?'Hôm nay bạn đã trả lời đúng '+today.correct+'/'+today.total+' lượt luyện nhanh trong khóa này. ':''
-  desk.modal('Thử thách hôm nay','<div class="filters">'+names.map((t,j)=>'<button class="'+(j===c?'active':'')+'" onclick="studyHub.daily('+j+')">'+t+'</button>').join('')+'</div><p>'+safe(weak?.[0]||'Từ vựng')+' · '+due.length+' thẻ đến hạn trước ngày kia · '+miss.length+' lỗi luyện nhanh</p><p>'+(days>=0?'Còn '+days+' ngày đến kỳ thi. ':'')+summary+estimate+'Ưu tiên câu sai và kỹ năng có tỷ lệ lỗi cao. Tuần cuối tăng từ 10 lên 15 câu.</p><div class="filters"><button onclick="desk.quiz(studyHub.dailyQs,0,studyHub.dailyTitle)">Luyện '+this.dailyQs.length+' câu</button><button onclick="lab(\'plan\')">Lịch học</button></div>')
+  desk.modal('Thử thách hôm nay','<div class="filters">'+names.map((t,j)=>'<button class="'+(j===c?'active':'')+'" onclick="studyHub.daily('+j+')">'+t+'</button>').join('')+'</div><p>'+safe(weak?.[0]||'Từ vựng')+' · '+due.length+' thẻ đến hạn trước ngày kia · '+miss.length+' lỗi luyện nhanh</p><p>'+(days>=0?'Còn '+days+' ngày đến kỳ thi. ':'')+summary+estimate+'Ưu tiên câu sai và kỹ năng yếu. Khi đủ dữ liệu, số câu được điều chỉnh theo tốc độ làm bài, tối đa 10 câu hoặc 15 câu trong tuần cuối.</p>'+this.targetSummary(c)+'<div class="filters"><button onclick="desk.quiz(studyHub.dailyQs,0,studyHub.dailyTitle)">Luyện '+this.dailyQs.length+' câu</button><button onclick="lab(\'plan\')">Lịch học</button></div>')
   desk.save()
  },
  selection(){
@@ -240,6 +265,13 @@ const studyHub={
   }
   action('Dịch / Tra',()=>this.translate(txt))
   action('Nghe',()=>speak(txt))
+  action('Lưu từ / cụm',()=>{
+   const match=phraseUnits.flatMap(u=>u.words).find(w=>norm(w.en)===norm(txt))
+   if(match)return desk.modal('Lưu vào sổ tay',this.phraseRow(match))
+   const known=deck.find(w=>norm(w.en)===norm(txt))
+   const vi=prompt('Nghĩa tiếng Việt của “'+txt+'”',known?.vi||'')
+   if(vi?.trim())this.keep([[txt,vi.trim()]])
+  })
   action('Lưu đoạn',()=>{
    const note=prompt('Ghi chú hoặc bản dịch của bạn','')
    if(note===null)return
@@ -550,7 +582,55 @@ The arithmetic was impeccable. The confidence it inspired was harder to justify.
 C2|A carefully staged retreat|Chính sách|What happened to the disputed policy?|It survived under a different description.|It was abolished immediately.|Its funding was withdrawn.|Giữ nguyên ngân sách và người thực hiện cho thấy chính sách vẫn tiếp diễn dù tên gọi thay đổi.
 The minister’s apparent concession drew applause even from critics who had spent months demanding a reversal.|Lời nhượng bộ bề ngoài của bộ trưởng nhận được tràng pháo tay ngay cả từ những người đã suốt nhiều tháng đòi đảo ngược quyết định.
 Buried in the annex was a provision retaining both the original budget and the officials charged with implementation.|Ẩn trong phụ lục là điều khoản giữ nguyên cả ngân sách ban đầu lẫn những người phụ trách thực hiện.
-The initiative, it transpired, had been relieved chiefly of its unpopular name.|Hóa ra điều chủ yếu mà sáng kiến này trút bỏ được là cái tên không được lòng dân.`.split('\n').reduce((a,line,i)=>{
+The initiative, it transpired, had been relieved chiefly of its unpopular name.|Hóa ra điều chủ yếu mà sáng kiến này trút bỏ được là cái tên không được lòng dân.
+A1|A new bus stop|Bản tin mô phỏng · Đi lại|Where can people catch the bus today?|By the park|Outside the school|At the market|Câu 2 nói xe dừng cạnh công viên hôm nay. Trường là điểm dừng cũ, còn chợ là điểm đến.
+The bus to the market usually stops outside the school.|Xe buýt đi chợ thường dừng trước cổng trường.
+Today it stops by the park.|Hôm nay xe dừng cạnh công viên.
+Workers are fixing the road near the school.|Công nhân đang sửa đường gần trường.
+A1|A home for Pip|Bản tin mô phỏng · Thú cưng|Who has Pip now?|A family near the river|A shop owner|A teacher|Câu cuối cho biết gia đình sống gần sông đã đón Pip về. Chủ cửa hàng chỉ tìm thấy chú chó. Bài không nhắc đến giáo viên.
+A shop owner found a small dog on Friday.|Hôm thứ Sáu, một chủ cửa hàng tìm thấy một chú chó nhỏ.
+The name on the dog's collar was Pip.|Tên ghi trên vòng cổ của chú chó là Pip.
+On Sunday a family near the river took Pip home.|Chủ nhật, một gia đình sống gần sông đã đón Pip về nhà.
+A2|Books on wheels|Bản tin mô phỏng · Thư viện|Why is the van visiting the village?|The library is closed for repairs|The school needs a new van|The village has no books|Câu đầu nêu lý do thư viện tạm đóng cửa. Trường chỉ là nơi xe đỗ. Không có thông tin làng thiếu sách.
+The village library is closed while builders repair its roof.|Thư viện làng đang đóng cửa để thợ sửa mái.
+Until it opens again, a van full of books will park outside the school every Wednesday.|Trong thời gian chờ thư viện mở lại, thứ Tư hằng tuần sẽ có một chiếc xe chở đầy sách đỗ trước trường.
+Readers can return books there too.|Bạn đọc cũng có thể trả sách tại đó.
+A2|A quieter morning|Bản tin mô phỏng · Mua sắm|What will be different during the first hour?|There will be no music|The shop will open later|Shoppers will get a discount|Câu 2 nói cửa hàng tắt nhạc trong giờ đầu. Câu 3 loại cả thay đổi giờ mở cửa và giảm giá.
+Some shoppers told the manager that the music was too loud.|Một số khách hàng phàn nàn với quản lý rằng nhạc quá to.
+From Monday the store will turn off the music for the first hour of each day.|Từ thứ Hai, cửa hàng sẽ tắt nhạc trong giờ đầu tiên mỗi ngày.
+Prices and opening hours will stay the same.|Giá bán và giờ mở cửa vẫn như cũ.
+B1|A shorter queue|Bản tin mô phỏng · Dịch vụ|What made the lunch queue shorter?|Students ordered before noon|The school hired more cooks|The café served fewer lunches|Câu 1 và 2 nối việc đặt món trước với thay đổi ở quầy. Câu 3 xác nhận số đầu bếp và suất ăn không đổi.
+Students at Hill Street School can now order lunch during the morning break.|Học sinh trường Hill Street giờ có thể đặt bữa trưa trong giờ nghỉ buổi sáng.
+At noon they simply give their names and pick up their meals.|Đến trưa các em chỉ cần đọc tên rồi nhận phần ăn.
+The queue has shrunk even though the same three cooks still serve 200 meals a day.|Hàng chờ đã ngắn đi dù vẫn là ba đầu bếp ấy phục vụ 200 suất mỗi ngày.
+B1|The second show|Bản tin mô phỏng · Sự kiện|What should Friday ticket holders do if they want to attend on Saturday?|Exchange their tickets|Buy a second ticket|Use the same ticket without notice|Câu cuối yêu cầu đổi vé miễn phí. Không cần mua thêm nhưng cũng không thể tự dùng vé cũ vào ngày khác.
+Tickets for Friday's concert sold out within an hour.|Vé buổi hòa nhạc tối thứ Sáu bán hết trong vòng một giờ.
+The band has agreed to play again on Saturday afternoon.|Ban nhạc đã đồng ý diễn thêm vào chiều thứ Bảy.
+Anyone wishing to switch dates must exchange their ticket at the box office at no extra cost.|Ai muốn đổi ngày phải đổi vé tại phòng vé và không phải trả thêm phí.
+B2|The last delivery|Bản tin mô phỏng · Kho vận|Why did the depot introduce evening deliveries?|To reach customers after work|To lower drivers' wages|To replace weekend routes|Câu 1 chỉ ra khách vắng nhà trong giờ làm. Câu 2 mô tả ca tối. Ca tối được trả thêm và lịch cuối tuần giữ nguyên theo câu 3.
+Nearly a third of the depot's failed deliveries involved customers who were still at work.|Gần một phần ba số lần giao hàng không thành công của kho là do khách vẫn đang đi làm.
+A trial now allows those customers to request a slot between six and nine in the evening.|Trong đợt thử nghiệm, những khách này có thể yêu cầu giao hàng từ sáu đến chín giờ tối.
+Drivers receive a shift premium, and weekend routes remain unchanged.|Tài xế được hưởng phụ cấp ca tối và các tuyến cuối tuần vẫn được giữ nguyên.
+B2|The refill experiment|Bản tin mô phỏng · Môi trường|What does the comparison suggest?|Convenience mattered more than the discount in this trial|Customers wanted larger bottles|Refills were less popular near the entrance|Câu 1 và 2 so sánh cùng mức giảm giá nhưng khác vị trí. Lượt dùng tăng khi trạm dễ tiếp cận hơn. Bài không đề cập dung tích chai.
+A discount persuaded few shoppers to use the refill station at the back of the supermarket.|Dù được giảm giá, ít khách chịu dùng trạm chiết rót ở cuối siêu thị.
+When staff moved it to the entrance, daily use doubled without any change in price.|Khi nhân viên chuyển trạm ra cửa vào, số lượt dùng mỗi ngày tăng gấp đôi dù giá không đổi.
+The retailer will test the new layout at two more branches.|Nhà bán lẻ sẽ thử cách bố trí mới tại hai chi nhánh nữa.
+C1|The missing passengers|Bản tin mô phỏng · Giao thông|What explains the apparent drop in ridership?|A change in how journeys were counted|A reduction in train frequency|An increase in fares|Theo câu 2, vé tháng không còn được tính ở cổng. Câu 3 cho thấy sai lệch biến mất khi bổ sung dữ liệu. Giá vé và tần suất tàu không được nêu.
+A sharp decline in recorded journeys prompted calls to reconsider the new rail timetable.|Số lượt đi được ghi nhận giảm mạnh khiến nhiều người kêu gọi xem xét lại lịch tàu mới.
+An audit revealed that the replacement barriers no longer logged monthly pass holders.|Kết quả kiểm tra cho thấy cổng soát vé mới không còn ghi nhận người dùng vé tháng.
+Once those journeys were reinstated, the supposed decline disappeared.|Khi các lượt đi đó được tính lại, mức sụt giảm tưởng như có thật đã biến mất.
+C1|Where the grants went|Bản tin mô phỏng · Chính sách|Which barrier remained after the reform?|Applicants needed money upfront|Applicants had to submit longer forms|Small venues were formally excluded|Câu 2 nêu điều kiện hoàn tiền sau khi thanh toán. Câu 1 loại phương án biểu mẫu dài hơn. Thiếu tiền ứng trước khác với bị loại theo quy định.
+Simplifying the application form did little to diversify the arts fund's recipients.|Việc đơn giản hóa mẫu đơn hầu như không giúp mở rộng thành phần người nhận tài trợ nghệ thuật.
+The fund still reimbursed expenses only after applicants had paid their suppliers.|Quỹ vẫn chỉ hoàn chi phí sau khi người nộp đơn đã thanh toán cho nhà cung cấp.
+Small venues without cash reserves therefore remained at a disadvantage.|Vì vậy, các địa điểm biểu diễn nhỏ không có tiền dự phòng vẫn gặp bất lợi.
+C2|An elusive saving|Bản tin mô phỏng · Kinh tế|What does the writer question?|Whether the reported saving represents a net gain|Whether the office moved|Whether rent was paid on time|Câu cuối đối chiếu khoản tiết kiệm của một đơn vị với chi phí toàn hệ thống. Việc chuyển văn phòng là dữ kiện và bài không bàn hạn trả tiền.
+Moving the licensing office to the outskirts halved its rent, a figure prominently displayed in the annual report.|Việc chuyển văn phòng cấp phép ra ngoại ô giúp giảm một nửa tiền thuê, con số được nêu bật trong báo cáo thường niên.
+Less conspicuous was the shuttle service that another department had been obliged to commission.|Ít được chú ý hơn là dịch vụ xe đưa đón mà một phòng ban khác buộc phải thuê.
+What passed for thrift in one ledger barely registered as a saving when the accounts were consolidated.|Khoản tưởng là tiết kiệm trong sổ sách của một đơn vị hầu như không còn đáng kể khi hợp nhất các tài khoản.
+C2|A selective archive|Bản tin mô phỏng · Văn hóa|What is the central caution?|Surviving records may distort the picture of public opinion|Every letter was anonymous|The editors deliberately altered the letters|Câu 2 chỉ ra thư phản đối có khả năng được lưu cao hơn. Đây là thiên lệch lưu trữ, chưa đủ để kết luận thư bị sửa hoặc người gửi đều ẩn danh.
+The newly digitised letters appear to show overwhelming opposition to the redevelopment scheme.|Những lá thư mới được số hóa dường như cho thấy sự phản đối áp đảo đối với kế hoạch tái thiết.
+Complaints, however, were routinely filed, whereas endorsements were often discarded once acknowledged.|Tuy nhiên, thư khiếu nại thường được lưu hồ sơ, còn thư ủng hộ hay bị bỏ đi sau khi đã có hồi âm.
+The imbalance may tell us as much about clerical practice as about the mood of the town.|Sự chênh lệch ấy có thể phản ánh cách lưu hồ sơ chẳng kém gì tâm trạng của người dân thị trấn.`.split('\n').reduce((a,line,i)=>{
  const parts=line.split('|')
  if(i%4===0)a.push({meta:parts,lines:[]})
  else a.at(-1).lines.push(parts)
@@ -558,8 +638,8 @@ The initiative, it transpired, had been relieved chiefly of its unpopular name.|
 },[])
 
 Object.assign(studyHub,{
- library(){
-  desk.modal('Đọc song ngữ A1–C2','<p>Cấp độ gợi ý · Nghe từng câu, tự dịch rồi đối chiếu.</p>'+this.readings.map(({meta:[level,title,field]},i)=>'<button class="item" onclick="studyHub.reading('+i+')">'+level+' · '+title+'<small>'+field+'</small></button>').join(''))
+ library(news=false){
+  desk.modal('Đọc song ngữ A1–C2','<div class="filters"><button aria-pressed="'+!news+'" onclick="studyHub.library()">Tất cả</button><button aria-pressed="'+news+'" onclick="studyHub.library(true)">Bản tin mô phỏng</button></div><p>Cấp độ gợi ý · Nghe từng câu, tự dịch rồi đối chiếu.</p>'+this.readings.map(({meta:[level,title,field]},i)=>news&&!field.startsWith('Bản tin')?'':'<button class="item" onclick="studyHub.reading('+i+')">'+level+' · '+title+'<small>'+field+'</small></button>').join(''))
  },
  reading(i){
   const r=this.readings[i]
@@ -2185,16 +2265,25 @@ Object.assign(studyHub,{
   const frameId=phraseFrames.findIndex(([frame])=>frame===u.frame)
   const sample=grammarWords[frameId]
   const illustrated=sample?'<p lang="en">'+safe(u.frame.replace('~',sample.en))+'</p><small>'+safe(frameId===3?'Cuối cùng mình cũng tìm được máy ảnh rồi.':u.vn.replace('~',sample.vi).replace(' của mình',''))+'</small>':''
-  desk.modal(u.title,'<div class="filters"><button onclick="studyHub.backToUnits('+u.course+')">← Chủ đề</button><button onclick="studyHub.notes()">Sổ tay</button><button onclick="studyHub.unitTest('+i+')">Làm đề</button><button onclick="studyHub.unitTest('+i+',true)">Nghe chọn nghĩa</button></div><section class="panel"><b>'+safe(u.frame.replace('~','…'))+'</b><p>'+safe(u.vn.replace('~','…'))+'</p>'+safe(u.tip)+illustrated+'</section><h3>Cụm từ theo ngữ cảnh</h3>'+u.words.map(w=>this.phraseRow(w)).join('')+'<div class="filters"><button onclick="studyHub.unit('+list[(pos+list.length-1)%list.length].id+')">← Bài trước</button><button onclick="studyHub.unit('+list[(pos+1)%list.length].id+')">Bài tiếp →</button></div>')
+  desk.modal(u.title,'<div class="filters"><button onclick="studyHub.backToUnits('+u.course+')">← Chủ đề</button><button onclick="studyHub.notes()">Sổ tay</button><button onclick="studyHub.unitTest('+i+')">Làm đề</button><button onclick="studyHub.unitTest('+i+',true)">Nghe chọn nghĩa</button></div><details><summary>Tự viết và nghe chép</summary><p>Gõ lại câu tiếng Anh sau khi nghe hoặc điền cụm từ dựa vào bản dịch. Không giới hạn thời gian.</p><div class="filters"><button onclick="studyHub.unitTest('+i+',2)">Chép chính tả</button><button onclick="studyHub.unitTest('+i+',3)">Viết cụm từ</button></div></details><section class="panel"><b>'+safe(u.frame.replace('~','…'))+'</b><p>'+safe(u.vn.replace('~','…'))+'</p>'+safe(u.tip)+illustrated+'</section><h3>Cụm từ theo ngữ cảnh</h3>'+u.words.map(w=>this.phraseRow(w)).join('')+'<div class="filters"><button onclick="studyHub.unit('+list[(pos+list.length-1)%list.length].id+')">← Bài trước</button><button onclick="studyHub.unit('+list[(pos+1)%list.length].id+')">Bài tiếp →</button></div>')
  },
  unitMenu(i,listening){
   const u=phraseUnits[i]
   const next=phraseUnits.slice(i+1).find(x=>x.course===u.course)
   return '<div class="filters"><button onclick="studyHub.unit('+i+')">Xem bài</button><button onclick="studyHub.backToUnits('+u.course+')">Chọn đề khác</button>'+(next?'<button onclick="studyHub.unitTest('+next.id+','+listening+')">Đề tiếp theo →</button>':'')+'</div>'
  },
- unitTest(i,listening=false){
+ unitTest(i,mode=0){
+  mode=Number(mode)
+  const listening=mode===1
   const u=phraseUnits[i]
   const qs=u.words.map((w,j)=>{
+   if(mode===2||mode===3){
+    const dictate=mode===2
+    return {phraseTest:true,phraseUnit:i,practiceMode:mode,course:u.course,skill:dictate?'Nghe':'Viết',
+     p:dictate?'Nghe và gõ lại toàn bộ câu tiếng Anh.':w.translation+'\n'+w.s.replace(w.en,'___'),
+     listen:dictate?w.s:'',a:dictate?w.s:w.en,o:[],full:true,
+     e:w.s+' — '+w.translation+' · '+w.en+' — '+w.vi}
+   }
    const reverse=listening||j%2===1,a=reverse?w.vi:w.en
    const pool=desk.shuffle(u.words.filter(x=>distinctPhrase(x,w)))
    const others=[]
@@ -2213,7 +2302,7 @@ Object.assign(studyHub,{
     p:listening?'Chọn nghĩa của cụm từ vừa nghe.':p,listen:listening?w.en:'',a,
     o:desk.shuffle([a,...Object.keys(phraseNotes)]),e,phraseNotes}
   })
-  desk.quiz(desk.shuffle(qs),listening?0:180,(listening?'Nghe · ':'Đề ')+(i+1)+' · '+u.title,this.unitMenu(i,listening))
+  desk.quiz(desk.shuffle(qs),mode?0:180,['Đề ','Nghe · ','Chép chính tả · ','Viết cụm · '][mode]+(i+1)+' · '+u.title,this.unitMenu(i,mode))
  },
  notebookList(query=''){
   const words=this.savedWords().filter(w=>norm(w.en+' '+w.vi).includes(norm(query)))

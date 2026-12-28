@@ -8,6 +8,9 @@ with sync_playwright() as pw:
     p=browser.new_page(viewport={'width':360,'height':760})
     errors=[]
     p.on('pageerror',lambda e:errors.append(str(e)))
+    p.goto(base)
+    if p.evaluate("staticSite") and '#/' not in base:
+        base+='#/'
     p.goto(base+'hoc/scores/0/0')
     p.evaluate("""()=>{
       if(scoreBands.length!==16)throw Error('bands')
@@ -55,6 +58,8 @@ with sync_playwright() as pw:
     p.evaluate('intro(4)')
     p.get_by_text('Làm bài',exact=True).first.click()
     p.get_by_text('Về bài học',exact=False).first.click()
-    assert p.evaluate('id===4') and p.get_by_text('Làm bài',exact=True).count()==1
+    assert p.evaluate('id===4') and p.locator('button[onclick="continueLesson(4)"]').count()==1
+    p.locator('button[onclick="continueLesson(4)"]').click()
+    assert p.evaluate('id===4&&pos===0')
     assert not errors,errors
     print('Scores OK',base)

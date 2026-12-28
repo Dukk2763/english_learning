@@ -583,15 +583,94 @@ function review(si,wrongOnly=false){
   const group=audio.closest('details.panel')
   group.addEventListener('toggle',()=>{if(!group.open)audio.pause()})
  }
+ el('review').querySelectorAll('.review[data-question]').forEach(row=>{
+  const index=Number(row.dataset.question)-1
+  const question=s.blocks[row.dataset.proofBlock].qs[row.dataset.proofQ]
+  const tools=document.createElement('div')
+  tools.className='filters'
+  const elapsed=session.times?.[si+'-'+index]
+  if(elapsed>0){
+   const duration=document.createElement('small')
+   duration.textContent='Thời gian ghi nhận · '+Math.round(elapsed/1000)+' giây'
+   tools.append(duration)
+  }
+  const label=tests[examId].name+' · '+s.name+' · '+(index+1+(si===1&&isToe(examId)?100:0))
+  const key=label+' · '+question.p
+  const note=document.createElement('button')
+  note.textContent=desk.data.quizNotes?.[key]?'Xem ghi chú':'Ghi chú'
+  note.onclick=()=>{
+   const text=prompt('Ghi chú riêng cho '+label,desk.data.quizNotes?.[key]||'')
+   if(text?.trim()){
+    ;(desk.data.quizNotes??={})[key]=text.trim().slice(0,1500)
+    desk.save();note.textContent='Xem ghi chú'
+   }
+  }
+  const issue=document.createElement('button')
+  issue.textContent='Báo lỗi'
+  issue.onclick=()=>{
+   const text=prompt('Mô tả lỗi để lưu trên thiết bị. Bạn có thể xuất danh sách trong Không gian cá nhân.')
+   if(text?.trim()){
+    ;(desk.data.issues??=[]).push({date:dayKey(),path:location.hash,note:text.trim().slice(0,1500),question:key})
+    desk.save();issue.textContent='Đã lưu báo lỗi';issue.disabled=true
+   }
+  }
+  tools.append(note,issue)
+  row.append(tools)
+ })
  if(si===1)el('review').querySelectorAll('[data-proof-block]').forEach(row=>{
   const b=s.blocks[row.dataset.proofBlock],n=+row.dataset.proofQ
   if(b.body)addProof(row.closest('details.panel').querySelector('article'),row,{...b.qs[n],gap:n+1})
  })
 }
+// Use the same block indices for reports and targeted retries, even for mixed papers.
+function examGroups(){
+ const groups=[]
+ tests[examId].sections.slice(0,2).forEach((s,si)=>{
+  const byPart=new Map()
+  s.blocks.forEach((b,j)=>{
+   const label=s.name+' · '+(b.part?(si===1&&!isToe(examId)?'Bài ':'Part ')+b.part:'Nhóm '+(j+1))
+   if(!byPart.has(label))byPart.set(label,{label,si,items:[],wrong:[],empty:[],ms:0,tracked:0})
+   const row=byPart.get(label)
+   b.qs.forEach((q,n)=>{
+    const k=b.start+n,answer=session.answers[si]?.[k],ms=session.times?.[si+'-'+k]
+    const item={t:examId,si,b,j,q}
+    row.items.push(item)
+    if(!String(answer??'').trim())row.empty.push(item)
+    else if(!correct(q,answer))row.wrong.push(item)
+    if(ms>0){row.ms+=ms;row.tracked++}
+   })
+  })
+  groups.push(...byPart.values())
+ })
+ return groups
+}
+function retryGroup(index,mode){
+ const group=examGroups()[index]
+ const items=mode==='miss'?[...group.wrong,...group.empty]:group.items
+ beginRemediation(items,'report()')
+ if(mode!=='miss')main.querySelector('h3').textContent=group.label
+}
+function groupSummary(){
+ const groups=examGroups()
+ const rate=g=>(g.empty.length+g.wrong.length)/g.items.length
+ const weak=groups.slice().sort((a,b)=>rate(b)-rate(a))[0]
+ return '<details id="sectionBreakdown"><summary>Phân tích từng phần và luyện lại</summary>'+
+ (weak&&rate(weak)?'<p>Ưu tiên '+safe(weak.label)+' vì có tỷ lệ sai và bỏ trống cao nhất.</p>':'')+
+ '<p>Thời gian là tổng thời gian ghi nhận khi chọn câu, có thể bao gồm lúc đọc đề hoặc rời trang. Luyện lại không thay đổi điểm đã nộp.</p>'+
+ groups.map((g,i)=>{
+  const n=g.items.length,bad=g.wrong.length,skip=g.empty.length
+  return '<section class="panel"><b>'+safe(g.label)+'</b><p>Đúng '+(n-bad-skip)+'/'+n+' · Sai '+bad+' · Trống '+skip+
+  (g.tracked?'<br>Đã ghi nhận '+Math.round(g.ms/1000)+' giây trên '+g.tracked+' câu.':'')+'</p>'+
+  (skip&&session.timedOut?.[g.si]?'<p>Phần này hết giờ khi còn câu trống. Hãy thử làm các câu đó trước.</p>':'')+
+  '<div class="filters">'+(skip+bad?'<button onclick="retryGroup('+i+',\'miss\')">Ôn '+(skip+bad)+' câu sai và trống</button>':'')+
+  '<button onclick="retryGroup('+i+')">Luyện cả phần</button></div></section>'
+ }).join('')+'</details>'
+}
 function report(part,group){
  const t=tests[examId]
  render(back('examHome()','Phòng thi')+heading('Kết quả · '+t.name)+`<div class="panel"><h3>${summary(examId,session)}</h3><small>Điểm thô · Đúng 1 điểm mỗi câu, không trừ điểm sai</small>${typeof scoreDetails==='function'?scoreDetails(examId,session)+(isToe(examId)?'':bandTool()):''}${!isToe(examId)?'<details><summary>Mốc điểm IELTS tham khảo</summary><table><tr><td>Band</td><td>5</td><td>6</td><td>7</td><td>8</td></tr><tr><td>Listening</td><td>16</td><td>23</td><td>30</td><td>35</td></tr><tr><td>Academic Reading</td><td>15</td><td>23</td><td>30</td><td>35</td></tr></table><p>Số câu đúng trung bình trên 40 câu theo '+source(14)+'. Ngưỡng thay đổi theo từng đề. Đề mô phỏng chưa được hiệu chuẩn nên chỉ dùng để tham khảo.</p></details>':''}</div>
  ${!isToe(examId)?[0,1,2].map(rubric).join('')+'<b id="rating"></b>':''}
+ ${groupSummary()}
  ${examMisses().length?btn('Làm lại câu sai và bỏ trống ('+examMisses().length+')','retryExamMisses()'):''}
  <div class="filters">${t.sections.map((s,i)=>`<button onclick="review(${i})">Giải thích · ${s.name}</button>`).join('')}</div><div id="combinedAI"></div><div id="examCoach"></div><div id="review"></div>
  ${btn('Thi lại','retryExam()')}`)
