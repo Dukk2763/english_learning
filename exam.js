@@ -59,10 +59,11 @@ function examHome(){
  <button onclick="lab('scores')">Luyện theo mốc điểm</button>
  </div>
  <details class="examInstructions"><summary>Cấu trúc đề và cách tính giờ</summary><p>Mỗi kỳ thi có 10 đề tự luyện và 10 bộ phối lại. Bộ 11–20 dùng lại câu hỏi, bài đọc và âm thanh của đề 1–10. Nguồn được ghi ở mỗi nhóm câu. Đề 3–10 dùng giọng tổng hợp và có một số dạng câu, cấu trúc bài đọc lặp lại. · Bạn có thể làm các kỹ năng theo thứ tự tùy chọn. Đổi kỹ năng trong đề sẽ tạm dừng phần cũ. Chuyển tab trình duyệt vẫn tính giờ. Mỗi kỹ năng bắt đầu khi bạn bấm vào thi. Bài làm gần nhất lưu trong trình duyệt này.</p></details>
- <div class="filters" id="examTabs">${['Tất cả','TOEIC','IELTS','THPT'].map((x,i)=>'<button class="'+(i?'':'active')+'" onclick="desk.examTab('+i+')">'+x+'</button>').join('')}</div><section data-paper="3"><h3>Tiếng Anh THPT theo năm</h3>
+ <div class="filters" id="examTabs">${['Tất cả','TOEIC','IELTS','THPT'].map((x,i)=>'<button class="'+(i?'':'active')+'" onclick="desk.examTab('+i+')">'+x+'</button>').join('')}</div><section data-paper="3"><h3>Đề THPT độc lập</h3><div class="filters">${Object.entries(independentSheets).map(([code,p])=>`<button onclick="schoolPaper(${code})">${p.name} · 40 câu</button>`).join('')}</div><h3>Tiếng Anh THPT theo năm</h3>
  <div class="filters">${schoolPapers.map(p=>`<button onclick="schoolPaper(${p.year},false,true)">${p.year}</button>`).join('')}</div>
  <details><summary>30 đề cụm từ · 5 phút mỗi đề</summary><div class="filters">${typeof flashTopics==='undefined'?'':flashTopics.slice(645,675).map((t,i)=>`<button onclick="schoolPaper(${i+1},true)">${i+1}. ${t.title.slice(10)}</button>`).join('')}</div></details>
  </section><h3 id="examGroup">TOEIC và IELTS</h3>
+ <div class="filters"><button data-extra-course="1" onclick="extraPaper(0)">TOEIC Part 7 · 20 câu mới</button><button data-extra-course="2" onclick="extraPaper(1)">IELTS Reading · 13 câu mới</button></div>
  <div class="testgrid">${tests.map((t,i)=>{
  const a=readAttempt(i)
  return `<section data-paper="${isToe(i)?1:2}" class="panel"><small>${isToe(i)?'200 câu · 120 phút':'80 câu + 2 bài viết + 3 phần nói · 163 phút'}</small><h3>${t.name}</h3><p>${t.sections.map(s=>s.name+' '+s.min+'′').join(' · ')}</p>${a?'<b>'+ (a.done?'Đã nộp · '+summary(i,a):'Đang làm · '+t.sections[a.si].name)+'</b>':''}${btn(a?a.done?'Xem lời giải':'Tiếp tục':'Xem hướng dẫn','openExam('+i+')')}</section>`
@@ -682,6 +683,48 @@ function retryExam(){
 }
 
 const schoolPapers=Array.from({length:10},(_,i)=>({year:2026-i}))
+const independentSheets={9001:{name:'THPT · Đề độc lập 01',key:'ADCDDCCCAABBABBADAAABCDBCBDDCCCABBDDDBAC',items:[
+["#", ["after", "beside", "despite", "during"], "Sau khi vị khách cuối cùng rời đi. After nối với mệnh đề có chủ ngữ và động từ. During, despite và beside thường đi với cụm danh từ.", "Read the announcement and choose the best option for each gap.\nTHE NIGHT SHIFT AT THE MUSEUM\nEver wondered what happens (1) ______ the last visitor leaves? Our new evening tour takes you behind the scenes. A guide will show you how fragile objects (2) ______ for the journey between exhibitions. You will also meet a photographer (3) ______ job is to record every scratch on a painting. As numbers are (4) ______ to twelve per tour, we recommend (5) ______ early. Please wear comfortable shoes and bring a jacket. The store rooms are kept cool to protect the (6) ______."],
+["#", ["have packed", "pack", "are packing", "are packed"], "Đồ dễ vỡ được đóng gói. Chủ ngữ số nhiều nhận tác động nên dùng are + quá khứ phân từ. Ba dạng còn lại đều chủ động.", null],
+["#", ["whom", "which", "whose", "who"], "Nhiệm vụ của nhiếp ảnh gia là ghi lại từng vết xước. Whose đứng trước job để chỉ sở hữu. Who và whom không thể hiện sở hữu, which không thay cho người ở đây.", null],
+["#", ["shortened", "closed", "attached", "limited"], "Be limited to twelve nghĩa là giới hạn ở 12 người. Attached chỉ việc gắn kèm. Shortened nói về độ dài, closed nói về đóng cửa.", null],
+["#", ["to book", "book", "booked", "booking"], "Bảo tàng khuyên đặt chỗ sớm. Khi không nêu người nhận lời khuyên, recommend đi với V-ing. Ba dạng kia không đứng trực tiếp ở đây.", null],
+["#", ["collecting", "collective", "collection", "collector"], "Phòng kho được giữ mát để bảo vệ bộ sưu tập. Collector là người sưu tầm, collective là tập thể, collecting là hoạt động thu thập.", null],
+["#", ["As a result of", "In spite of", "Instead of", "In addition to"], "Tờ hướng dẫn khuyên đi đường ven kênh thay vì vội vã đi đường lớn. Instead of chỉ sự thay thế, ba cụm kia lần lượt chỉ nhượng bộ, bổ sung và kết quả.", "Read the leaflet and choose the best option for each gap.\nA COOLER WALK HOME\nA short route is not always the coolest one. (7) ______ rushing down the main road, try the path beside the canal. Its trees (8) ______ shade throughout the afternoon. A map at the entrance shows the (9) ______ of drinking fountains. Some are beside benches, while (10) ______ are just inside the park gates. Bring a bottle so you can fill it (11) ______ on the way. The path is open every day, (12) ______ the section under the railway bridge, which is closed for repairs."],
+["#", ["perform", "deliver", "provide", "serve"], "Trees provide shade nghĩa là cây tỏa bóng mát. Perform đi với hoạt động, deliver thường chỉ giao hàng, serve không kết hợp tự nhiên với shade theo nghĩa này.", null],
+["#", ["locations", "occasions", "directions", "distances"], "Bản đồ đánh dấu vị trí các vòi nước. Occasions là dịp, directions là chỉ dẫn, distances cần mốc để so khoảng cách.", null],
+["#", ["others", "other", "another", "the other"], "Một số vòi đặt cạnh ghế, những vòi khác ở gần cổng. Others là đại từ số nhiều. Another và the other ở đây là số ít, còn other cần danh từ.", null],
+["#", ["away", "up", "over", "off"], "Fill it up là đổ đầy chai. Over, away và off không tạo cụm có nghĩa làm đầy vật chứa.", null],
+["#", ["due to", "except for", "as well as", "in favour of"], "Đường mở cửa trừ đoạn dưới cầu. Except for loại trừ phần đang sửa, trong khi ba cụm kia chỉ nguyên nhân, bổ sung hoặc ủng hộ.", null],
+["^a. Bao: Great. I'll bring a lock then.~b. Lin: Yes, there are racks beside the ticket office.~c. Bao: Can we leave our bikes at the pier?", ["c-b-a", "c-a-b", "a-b-c", "b-a-c"], "Bao hỏi chỗ để xe, Lin xác nhận có giá xe rồi Bao mới quyết định mang khóa. Then ở a cần thông tin trong b.", "Choose the order that makes each exchange or text coherent."],
+["^a. Jay: Then could you send me the link?~b. Kim: Not at all. It's open to beginners.~c. Jay: Do I need experience to join your class?~d. Kim: Sure. Check your messages in a minute.~e. Jay: Thanks. I'll sign up tonight.", ["a-d-c-e-b", "c-b-a-d-e", "b-c-a-d-e", "c-a-b-e-d"], "Câu c hỏi điều kiện, b đáp không cần kinh nghiệm. Sau đó Jay xin liên kết, Kim hứa gửi, Jay mới cảm ơn và nói sẽ đăng ký.", null],
+["^Dear Sam,~a. Would Saturday morning work instead?~b. I am sorry, but I cannot help you move on Friday.~c. If so, I can borrow my dad's van for the entire morning.~d. My manager has just asked me to cover a late shift that day.~e. Let me know before I give him a call.~Best, Jo", ["b-a-e-d-c", "b-d-a-c-e", "a-b-d-e-c", "d-b-c-a-e"], "Thư mở bằng lời xin lỗi b. That day ở d chỉ thứ Sáu. A đề xuất thứ Bảy, if so ở c dựa vào đề xuất đó, him ở e chỉ bố của Jo.", null],
+["^a. By noon, the white sheet was covered in tiny dots of colour.~b. At sunrise, we hung a white sheet between two trees.~c. That evening, we used the photographs to identify six species.~d. Soon the first butterflies landed on it.~e. We photographed each insect before it flew away.", ["b-d-e-a-c", "a-b-d-e-c", "d-e-b-c-a", "b-a-c-d-e"], "B giới thiệu tấm vải lúc bình minh. It ở d chỉ tấm vải, e nói cách chụp ảnh. A đánh dấu giữa trưa và c kết thúc vào tối hôm đó.", null],
+["^a. This makes it hard for people without cars to accept evening shifts.~b. A later bus would therefore benefit both workers and employers.~c. The last bus from the industrial estate leaves at six.~d. Employers, in turn, struggle to fill these posts.~e. Yet many shops there stay open until nine.", ["e-a-c-b-d", "c-b-e-d-a", "a-d-c-e-b", "c-e-a-d-b"], "C nêu giờ xe cuối, e đối chiếu giờ đóng cửa. This chỉ sự lệch giờ đó. A và d nêu hai bên chịu ảnh hưởng, therefore ở b dẫn tới giải pháp.", null],
+["#", ["which had once held queues of filmgoers", "where had once held queues of filmgoers", "it once held queues of filmgoers", "whose once held queues of filmgoers"], "Mệnh đề phụ bổ sung thông tin về sảnh từng là nơi khán giả xếp hàng. Which làm chủ ngữ của had held. Where không làm chủ ngữ, it tạo hai mệnh đề thiếu liên từ, whose cần danh từ.", "Choose the option that best completes each gap.\nWhen the town library moved to a former cinema, its staff inherited a problem. The huge entrance hall, (18) ______, made even a quiet conversation sound loud. Rather than put up signs asking people to whisper, (19) ______. They invited a local theatre company to run a simple experiment.\nFirst, an actor read the same paragraph in three different corners of the hall. (20) ______. By comparing the recordings, the team discovered that most of the echo came from a single wall.\nThe cheapest solution was also the most popular. Residents brought in old curtains, (21) ______. Now, visitors often stop to admire the colourful fabric. (22) ______, the library has gained a small exhibition space as well."],
+["#", ["the librarians decided to investigate the noise", "the entrance hall needed an investigation", "there was a decision about the noise", "the noise was investigated by the librarians"], "Chủ thể định đặt biển cũng phải là người quyết định tìm nguyên nhân. Chỉ the librarians phù hợp với hành động put up signs. Tiếng ồn, there và sảnh không thể tự đặt biển.", null],
+["#", ["A volunteer recorded each reading from the same seat", "A volunteer then deleted every sound file", "The actors refused to read the paragraph aloud", "The library immediately cancelled the experiment"], "Câu sau so sánh các bản ghi nên phải có người ghi âm. Tình nguyện viên giữ nguyên vị trí giúp so sánh. Xóa tệp, hủy thử nghiệm hoặc từ chối đọc đều mâu thuẫn.", null],
+["#", ["whose walls were taken down by the staff", "which the staff hung along the bare wall", "the staff hanging it on an empty shelf", "that the staff had never seen a wall"], "Which thay cho rèm và làm tân ngữ của hung. That không mở mệnh đề không xác định sau dấu phẩy. It sai số, còn rèm không có tường để tháo dỡ.", null],
+["#", ["Before the cinema was even built", "Without changing anything in the hall", "In addition to solving the noise problem", "Despite making the echo considerably worse"], "Thư viện vừa giảm tiếng vang vừa có chỗ trưng bày. As well báo hiệu lợi ích bổ sung. Những phương án kia trái với thời gian và việc treo rèm đã kể.", null],
+["What did the original board show?", ["The number of boats in port", "The opening hours of the office", "The price of a fishing permit", "The time of the next high tide"], "Đoạn 1 câu 2 ghi rõ giờ thủy triều cao kế tiếp. Giá giấy phép, số tàu và giờ làm việc đều không xuất hiện trên bảng.", "For years the fishing village of North Bay kept a wooden board outside the harbour office. Every morning the harbour master wrote down the time of the next high tide. When a phone app replaced the board, the council expected few objections. The app was free and could show a whole week of predictions rather than a single figure.\nA month later, a group of residents asked for the board back. Surprisingly, most of them had already downloaded the app. What they missed was the walk to the harbour. People who stopped to check the tide often exchanged news about broken steps or slippery paths. These informal conversations had helped the harbour master learn about minor problems before anyone filed a report.\nThe council agreed to a trial. It put up a smaller board beside a bench and left space below the tide times for short messages. Anyone could write a note, but the harbour master checked it before it went on display. A notice about a loose handrail, for instance, was removed as soon as the repair was complete.\nThe board and the app now operate side by side. A survey found that visitors tended to rely on their phones to plan a trip, while residents regularly checked both sources. The council has decided against adding a public chat room to the app. In its view, a second online service would do little to bring neighbours together at the waterfront."],
+["Which advantage of the app is mentioned in paragraph 1?", ["It could repair inaccurate records", "It provided predictions for several days", "It worked without electricity", "It translated messages for tourists"], "Câu cuối đoạn 1 cho biết ứng dụng dự báo cả tuần. Bài không nói đến điện, chỉnh số liệu hay dịch tin nhắn.", null],
+["The word “they” in “What they missed” refers to whom?", ["Council members", "Visiting tourists", "Residents who wanted the board restored", "Phone designers"], "Đoạn 2 câu 1 giới thiệu nhóm cư dân muốn dựng lại bảng. Them rồi they đều chỉ nhóm này, không chuyển chủ thể sang hội đồng, khách hoặc nhà thiết kế.", null],
+["The word “minor” in paragraph 2 is closest in meaning to _____.", ["permanent", "small", "urgent", "expensive"], "Minor problems là các trục trặc nhỏ. Urgent là khẩn cấp, expensive là tốn kém, permanent là lâu dài.", null],
+["Why were conversations at the harbour useful?", ["They replaced the need for tide forecasts", "They helped the council sell the app", "They allowed residents to avoid all repairs", "They alerted an official to local hazards early"], "Hai câu cuối đoạn 2 nói chuyện trò giúp người quản lý cảng sớm biết chỗ nguy hiểm. Ứng dụng miễn phí, việc sửa chữa và dự báo vẫn cần thiết.", null],
+["Which statement is TRUE about the trial?", ["The new board was larger than the original", "Only tourists could leave a note", "Old repair notices stayed up permanently", "Notes were checked before being displayed"], "Đoạn 3 câu 3 nêu bước duyệt tin. Ai cũng có thể viết, tin cũ được gỡ khi sửa xong và bảng mới nhỏ hơn.", null],
+["Which paragraph describes a difference between visitors and residents?", ["Paragraph 3", "Paragraph 2", "Paragraph 4", "Paragraph 1"], "Đoạn 4 câu 2 so sánh khách thường dùng điện thoại với cư dân dùng cả hai nguồn. Ba đoạn trước lần lượt kể thay đổi, phản ứng và thử nghiệm.", null],
+["Which title best fits the passage?", ["How to predict high tides", "The rising cost of harbour repairs", "More than a tide timetable", "A village abandons digital forecasts"], "Tấm bảng còn là nơi gặp gỡ và báo tin. Làng vẫn dùng ứng dụng. Bài không dạy dự báo thủy triều hay phân tích chi phí.", null],
+["Where in paragraph 2 does the following sentence best fit? “There was little opportunity for the owners to ask how the work had been done.”", ["[IV]", "[II]", "[III]", "[I]"], "Chèn ở [III] ngay sau cảnh tình nguyện viên làm trong im lặng. [I] và [II] chưa có hành động để giải thích. [IV] theo sau cảnh đối thoại nên trái nghĩa.", "At a repair café, a visitor with a faulty lamp might reasonably expect to leave with a working one. The team at East Street had a second ambition: to make sure that, next time, the visitor would know where to start. For a long time, however, the only number the organisers published was the percentage of objects repaired. On paper, their busiest volunteers looked like their best teachers.\n[I] A student observing the sessions noticed a curious pattern. [II] The volunteers who fixed the most objects often worked in silence, handing each item back as soon as it was ready. [III] At the slower tables, visitors were asked to predict what might be wrong and explain why they thought so. [IV] A single conversation could take as long as three straightforward repairs.\nThe team decided to test whether the extra time made a lasting difference. Six weeks after a visit, a researcher called participants and described a problem involving a different household object. Rather than asking for a technical solution, she asked what information they would collect before seeking help. Those who had talked through a repair generally offered more specific answers, such as noting exactly when a fault occurred.\nIt was tempting to credit the conversations alone. Yet visitors had chosen their own tables, and people who were already curious about how things worked might have preferred a longer discussion. To address this concern, the organisers began assigning newcomers to the next available table. They also started asking everyone the same short question on arrival, giving them a baseline against which later answers could be compared.\nThe café still counts successful repairs. After all, a visitor who needs a lamp for work cannot necessarily afford to wait through a lesson. But its monthly report now lists two outcomes separately, and visitors can request a quick repair or a guided session. What counts as a success, the organisers have concluded, depends partly on what brought someone through the door."],
+["What was the team's second ambition?", ["Helping visitors approach future problems", "Attracting more professional electricians", "Selling refurbished lamps", "Publishing a weekly repair guide"], "Đoạn 1 câu 2 nói đến việc khách biết bắt đầu từ đâu trong lần tới. Tuyển thợ, bán đèn và xuất bản cẩm nang không phải mục tiêu được nêu.", null],
+["What made the original measure inadequate for judging teaching?", ["It excluded the fastest volunteers", "It tracked repaired objects rather than what visitors learned", "It counted only lamps", "It relied on interviews conducted years later"], "Đoạn 1 đối chiếu mục tiêu dạy với tỷ lệ vật được sửa thành công. Thước đo không giới hạn ở đèn, không loại thợ nhanh và không dựa vào phỏng vấn.", null],
+["What did the researcher ask participants to do?", ["Repair the same lamp again", "Describe what they would find out before asking for help", "Name the volunteer who helped them", "Calculate the cost of replacement parts"], "Đoạn 3 câu 3 hỏi họ sẽ thu thập thông tin gì. Tình huống dùng vật khác và không yêu cầu sửa, nhớ tên thợ hay tính giá.", null],
+["The phrase “talked through” in paragraph 3 is closest in meaning to _____.", ["written down secretly", "paid for in advance", "interrupted repeatedly", "discussed step by step"], "Talk through a repair là trao đổi lần lượt các bước sửa chữa. Các lựa chọn kia mang nghĩa ngắt lời, trả trước hoặc bí mật ghi chép.", null],
+["Which detail illustrates a more specific answer?", ["The repairer's qualifications", "The age of the building", "The number of visitors waiting", "The moment a problem appeared"], "Cuối đoạn 3 nêu ví dụ ghi chính xác khi nào lỗi xảy ra. Tuổi tòa nhà, số người chờ và bằng cấp không được dùng làm ví dụ.", null],
+["Why might the first comparison have been misleading?", ["All visitors received identical guidance", "The researcher interviewed only volunteers", "The objects had all been replaced", "The groups may have differed before the sessions"], "Đoạn 4 câu 2 chỉ ra người vốn tò mò có thể tự chọn bàn thảo luận lâu hơn. Hai nhóm được hướng dẫn khác nhau, người được hỏi là khách và bài không nói mọi vật đều được thay.", null],
+["The word “baseline” in paragraph 4 refers to _____.", ["A minimum price for repairs", "A starting point for comparison", "A limit on the length of a visit", "A list of available tables"], "Câu hỏi lúc khách mới đến tạo mốc ban đầu để so với câu trả lời sau này. Không phải mức giá, giới hạn thời gian hay danh sách bàn.", null],
+["What can be inferred about the two changes in paragraph 4?", ["They aim to separate the effect of teaching from existing differences", "They prove the first comparison was completely wrong", "They prevent visitors from attending twice", "They guarantee that every repair will succeed"], "Phân bàn theo lượt và đo trước khi học giúp kiểm soát khác biệt ban đầu. Đây là cải tiến phương pháp, không bảo đảm kết quả, cấm quay lại hay phủ nhận hoàn toàn dữ liệu cũ.", null],
+["Which statement best summarises the passage?", ["A repair café decided that speed was the only fair measure", "A research team proved that visitors should fix all their belongings alone", "A repair café revised its measures to reflect both practical help and learning", "A volunteer shortage forced a café to stop teaching"], "Đoạn cuối giữ cả số vật sửa thành công và kết quả học tập vì khách có nhu cầu khác nhau. Không có kết luận chỉ coi trọng tốc độ, buộc khách tự sửa hoặc ngừng dạy.", null]
+]}}
 const schoolKeys=typeof thptPractice==='undefined'?{}:Object.fromEntries(Object.entries(thptPractice).map(([year,p])=>[year,p.key]))
 function schoolPrompt(q,i){
  const prefix=q[0],body=escapeText(q.slice(1))
@@ -720,14 +763,15 @@ function paperEvidence(question,answer,passage,number){
  return '<div class="examProof" lang="en">'+examText(example).replace('______',()=>'<strong>'+examText(fill)+'</strong>')+'</div>'
 }
 function schoolPaper(id,vocab=false,original=false){
- const paper=schoolPapers.find(p=>p.year===id)
+ const independent=!vocab&&!original&&independentSheets[id]
+ const paper=independent||schoolPapers.find(p=>p.year===id)
  const topic=vocab&&Number.isInteger(id)&&id>0&&id<=30&&flashTopics[644+id]
  if(vocab?!topic:!paper)return examHome()
  page=6
  const path=(vocab?'/de-cum-tu/':'/thi-thpt/')+id+(original?'/goc':'')
- const title=vocab?topic.title:original?'THPT '+id+' · Mã '+(id>=2025?'1101':'401'):'Luyện thi THPT · '+id
+ const title=vocab?topic.title:independent?independent.name:original?'THPT '+id+' · Mã '+(id>=2025?'1101':'401'):'Luyện thi THPT · '+id
  visit(path,title)
- if(!vocab&&(!schoolKeys[id]||(original&&typeof originalPapers==='undefined')))return render(heading(title)+'<p>Chưa tải được đề luyện. Hãy kiểm tra kết nối rồi thử lại.</p><button onclick="location.reload()">Tải lại đề</button>')
+ if(!vocab&&!independent&&(!schoolKeys[id]||(original&&typeof originalPapers==='undefined')))return render(heading(title)+'<p>Chưa tải được đề luyện. Hãy kiểm tra kết nối rồi thử lại.</p><button onclick="location.reload()">Tải lại đề</button>')
  const storage='lingo:'+path+(vocab||original?'':':practice1')
  let state
  try{state=JSON.parse(localStorage.getItem(storage))}catch{}
@@ -739,19 +783,19 @@ function schoolPaper(id,vocab=false,original=false){
   choices.splice((id*3+i*7+Math.floor(i/3))%4,0,w.vi)
   return choices
  })
- const key=vocab?options.map((o,i)=>letters[o.indexOf(topic.words[i].vi)]).join(''):original?originalPapers[id].key:schoolKeys[id]
+ const key=vocab?options.map((o,i)=>letters[o.indexOf(topic.words[i].vi)]).join(''):original?originalPapers[id].key:independent?independent.key:schoolKeys[id]
  const save=()=>localStorage.setItem(storage,JSON.stringify(state))
  const redraw=()=>schoolPaper(id,vocab,original)
  const done=state.done,active=state.end&&!done
  const score=Array.from(key).filter((a,i)=>state.answers[i]===a).length
- const source=vocab?'':`<div class="filters"><button class="${original?'active':''}" onclick="schoolPaper(${id},false,true)">Đề gốc</button><button class="${!original?'active':''}" onclick="schoolPaper(${id})">Đề luyện</button></div>
+ const source=independent?'<p>Đề tự biên soạn · Điền từ, sắp xếp câu, hoàn thành đoạn văn và đọc hiểu. [I]–[IV] là vị trí chèn câu ở câu 31.</p>':vocab?'':`<div class="filters"><button class="${original?'active':''}" onclick="schoolPaper(${id},false,true)">Đề gốc</button><button class="${!original?'active':''}" onclick="schoolPaper(${id})">Đề luyện</button></div>
  <small>${original?'Đề gốc dạng chữ · Chọn trực tiếp vào phương án A–D. Điểm theo đáp án tham khảo.':'Câu hỏi và các phương án đã được biên soạn lại theo cấu trúc đề năm '+id+'.'} Hai chế độ lưu bài riêng, chuyển chế độ vẫn tính giờ.</small>`
  const map=!state.end?'':`<details class="sheetMap"><summary>Đi đến câu</summary><div>${Array.from(key,(k,i)=>`<button type="button" data-jump="${i}" class="${done?state.answers[i]===k?'right':'wrong':state.answers[i]?'chosen':''}">${i+1}</button>`).join('')}</div></details>`
  let passage=-1
  const proofs=[]
  const rows=Array.from({length:n},(_,i)=>{
   const a=state.answers[i],correct=key[i],w=topic&&topic.words[i]
-  const [q,choices,detail,text]=w?[w.en,options[i],w.example]:original?originalPapers[id].items[i]:thptPractice[id].items[i]
+  const [q,choices,detail,text]=w?[w.en,options[i],w.example]:original?originalPapers[id].items[i]:(independent||thptPractice[id]).items[i]
   const note=original?originalPapers[id].items[i][4]:detail
   if(text)passage=i
   if(original?detail&&!detail.includes('blank')&&!text:q.startsWith('^')||q.startsWith('>')||q.startsWith('!'))passage=-1
@@ -761,7 +805,7 @@ function schoolPaper(id,vocab=false,original=false){
   const solution=choices[letters.indexOf(correct)]
   const reviewNotes=done&&original&&reviewedChoices.has(reviewKey)?answerContext(reviewKey,solution)+choiceReview(reviewKey,solution,choices,choices[letters.indexOf(a)]):''
   const prompt=original?(detail?'<span class="examCue">'+escapeText(detail)+'</span> ':'')+examText(q):w?escapeText(q):schoolPrompt(q,i)
-  return `${text?`<article lang="en" class="sheetText" id="text${i}">${schoolReading(text,(original?originalPapers:thptPractice)[id].items,i)}</article>`:''}
+  return `${text?`<article lang="en" class="sheetText" id="text${i}">${schoolReading(text,(independent||(original?originalPapers:thptPractice)[id]).items,i)}</article>`:''}
   <div id="item${i}" tabindex="-1" class="sheetRow long" role="group" aria-label="Câu ${i+1}">
   ${passage>=0&&passage!==i?`<button class="link textJump" data-passage="${passage}" data-return="${i}">↑ Đoạn văn</button>`:''}
   <b lang="en">${i+1}. ${prompt}</b>
@@ -848,4 +892,233 @@ function schoolPaper(id,vocab=false,original=false){
   timer=setInterval(tickSheet,500)
   if(tickSheet()&&Number.isInteger(state.lastQuestion))showRow(state.lastQuestion)
  }
+}
+const lingoIndependentReading=[
+ {name:'TOEIC · Part 7',minutes:22,course:1,text:`@Questions 1–3 refer to the following notice.
+HARBOR PRINT • CUSTOMER PICKUP
+From May 6 through May 17, our front entrance will be closed while the steps are replaced. Please collect all orders from the loading bay on Canal Street. Show the attendant the six-digit number in your confirmation email. A printed receipt is unnecessary. For orders of more than ten boxes, call us half an hour before you arrive so we can have a cart ready. Our regular weekday hours will not change.
+?Why is the pickup location changing?|The entrance is being repaired/A lease has expired/The business is moving/Staff are attending training|1|The steps are replaced cho biết bậc thềm đang được thay. Đây là thay đổi tạm thời, không có thông tin hết hợp đồng thuê, chuyển trụ sở hay tập huấn.
+?What must all customers present?|A confirmation number/A printed receipt/A photo ID/A parking ticket|1|Show the attendant the six-digit number nghĩa là đưa mã sáu chữ số cho nhân viên. Biên lai giấy không cần thiết, còn thẻ và vé không được yêu cầu.
+?What should someone collecting twelve boxes do?|Call before arriving/Bring a personal cart/Arrive after closing/Pay a handling charge|1|Từ 11 hộp trở lên phải gọi trước nửa giờ để cửa hàng chuẩn bị xe đẩy. Người nhận không cần tự mang xe, tới sau giờ hay trả phụ phí.
+@Questions 4–6 refer to the following exchange.
+9:05 Marta: The floor plans for tomorrow's property tour show a roof terrace. Is it still open to visitors?
+9:08 Eli: The painters have finished, but the new railing won't be inspected until Friday. We should leave it off the route.
+9:10 Marta: I'll update the plans. Can we still use the top-floor meeting room for refreshments?
+9:12 Eli: Yes. I'll ask reception to direct late arrivals there. Do you need me to contact the caterer?
+9:14 Marta: I've already taken care of that. Please make sure the projector works.
+?Why will visitors miss the terrace?|A safety check is pending/The painters need more time/The terrace has been removed/There is a private meeting|2|Lan can chưa được kiểm tra. Thợ sơn đã xong và sân thượng chỉ bị loại khỏi lộ trình tham quan, không bị phá bỏ hay đặt riêng.
+?Where will late visitors be sent?|To a meeting room/To a paint shop/To a reception desk on the roof/To the caterer's office|3|There ở tin 9:12 thay cho phòng họp tầng cao nhất trong câu hỏi của Marta. Lễ tân chỉ làm nhiệm vụ chỉ đường.
+?What does Marta mean by “I've already taken care of that”?|She has contacted the food supplier/She has inspected the railing/She has tested the projector/She has cancelled the tour|5|That trả lời câu hỏi về việc liên hệ đơn vị cung cấp đồ ăn. Máy chiếu là việc tiếp theo Marta nhờ Eli, không phải việc đã làm.
+@Questions 7–9 refer to the following article.
+Mason Instruments has brought an unusual benefit to its evening shift. Since January, a mobile bicycle workshop has visited the plant every other Thursday. Employees leave their bicycles at the gate before clocking in and collect them during their meal break.
+The idea came from a staff survey. Several workers had switched to driving because the nearest repair shop closed before their shifts ended. Mason pays the mechanic a fixed fee for each visit. Workers cover the cost of replacement parts only.
+The arrangement was originally due to end in March. With every available appointment booked for the next six weeks, management has extended it through September. Office staff at the company's second site have asked for a similar arrangement, but no decision has been made.
+?How frequently does the mechanic visit?|Once every two weeks/Twice every Thursday/Once a month/Every weekday|1|Every other Thursday là cách một thứ Năm lại đến một lần, tức hai tuần một lần.
+?What are employees responsible for paying for?|Parts used in repairs/The mechanic's travel time/The full service fee/Parking permits|2|Workers cover the cost of replacement parts only nghĩa là nhân viên chỉ trả tiền phụ tùng. Công ty trả phí cho thợ, không nhắc tới giấy phép đỗ xe.
+?What is indicated about the second site?|A request is awaiting a decision/Its workshop opened in March/It has fewer employees/Its appointments are fully booked|3|Nhân viên cơ sở thứ hai mới đề nghị áp dụng. Thông tin kín lịch và gia hạn là của cơ sở đầu tiên. Không có số liệu nhân sự.
+@Questions 10–14 refer to the following price list and email.
+NORTHLINE STUDIOS • Half-day rates (four hours)
+Studio A: $120, up to 8 people, daylight only. Studio B: $180, up to 16 people, blackout blinds. Studio C: $240, up to 30 people, blackout blinds and a dressing room.
+All bookings include basic lighting. A sound technician costs $45 per session. Registered charities receive 20 percent off the room rate only. Please give at least 48 hours' notice to change a reservation without a fee.
+From: Lee Park, Green Street Trust • To: Northline Studios • Subject: June 12
+Our registered charity is making a short training video. There will be twelve of us, including the camera operator. We need to block out sunlight but have no use for a dressing room. Please book the least expensive suitable space for one morning and add a sound technician.
+We have our own microphones. Could you confirm whether we can leave them with you the previous evening? I will forward our registration certificate today.
+?What is included in every room rate?|Basic lighting/Sound recording staff/A dressing room/Storage overnight|3|All bookings include basic lighting. Kỹ thuật viên tính phí riêng, phòng thay đồ chỉ có ở C. Gửi đồ qua đêm vẫn đang được hỏi.
+?Which studio will most likely be assigned to the Trust?|Studio B/Studio A/Studio C/Two separate studios|2|Đoàn 12 người cần rèm cản sáng nên A không đạt. C cũng đạt nhưng đắt hơn B và phòng thay đồ không cần thiết.
+?How much should the Trust expect to pay in total?|$189/$144/$180/$225|3|Giảm 20% trên giá phòng B còn 144 đô. Cộng đủ 45 đô tiền kỹ thuật viên thành 189 đô. Không áp dụng giảm giá cho dịch vụ bổ sung.
+?What does Lee ask about in the last paragraph?|Storing equipment before the booking/Renting additional microphones/Extending the session/Changing the date without charge|6|Leave them with you the previous evening là gửi micro từ tối hôm trước. Họ đã có micro và không đề nghị kéo dài hay đổi ngày.
+?Why is Lee sending a certificate?|To establish eligibility for a discount/To apply for a technical job/To prove ownership of cameras/To insure a dressing room|5|Giấy chứng nhận đăng ký chứng minh tư cách tổ chức từ thiện để hưởng ưu đãi nêu ở bảng giá. Nội dung không liên quan tuyển dụng, quyền sở hữu hay bảo hiểm.
+@Questions 15–20 refer to the following three documents.
+SERVICE AGREEMENT • Hilltop Offices and Fern Care • 1 July–31 December
+Fern Care will water indoor plants on Mondays and inspect them for pests on the first Monday of each month. Replacement plants are billed separately unless damage is caused by Fern Care staff. Changes to the number of plants require written approval from the facilities manager.
+EMAIL • 8 August • From: Noor, Facilities Manager • To: Fern Care
+Thank you for reporting the damaged pot in reception. Our security recording shows that a courier knocked it over. Please charge us for a replacement plant and pot. I also approve the addition of three plants to the conference suite, starting next Monday. Please use the west lift while the main one is out of service.
+WORK LOG • Monday, 12 August • Technician: J. Bell
+Watered 24 existing plants and delivered three new ones to the conference suite. The replacement pot was too tall for the shelf at reception, so I took it back to the nursery. The plant itself is in a temporary container. I will bring a shorter pot on my next visit.
+?Which service occurs less frequently than watering?|Inspecting for pests/Cleaning the west lift/Reviewing security footage/Delivering office supplies|2|Tưới cây vào mỗi thứ Hai, kiểm tra sâu bệnh chỉ vào thứ Hai đầu tháng. Ba việc kia không được liệt kê trong hợp đồng.
+?Why does Noor agree to pay for the replacement?|The damage was caused by a courier/The contract has expired/The technician requested a bonus/The plants were never watered|4|Camera ghi lại người giao hàng làm đổ chậu. Hợp đồng chỉ miễn phí thay cây khi nhân viên Fern Care gây thiệt hại.
+?What authority does Noor exercise in the email?|Approving an increase in the plant count/Changing the length of the contract/Hiring a security guard/Selecting a new maintenance company|4|Noor phê duyệt thêm ba cây với tư cách người quản lý cơ sở. Đây là quyền nêu ở dòng cuối của hợp đồng.
+?What is implied about the lift normally used by Fern Care?|It was unavailable on August 8/It was too small for the pot/It was reserved for couriers/It had been removed permanently|4|Out of service cho biết thang chính tạm ngừng hoạt động vào ngày gửi thư. Lý do chậu bị trả lại là chiều cao so với kệ.
+?What did Bell take back to the nursery?|A pot/A security camera/A plant from the conference suite/A damaged shelf|6|It trong took it back chỉ replacement pot. Cây vẫn ở quầy lễ tân trong chậu tạm.
+?Which request had been completed by August 12?|Adding plants to the conference suite/Fitting a shorter pot at reception/Repairing the main lift/Replacing the reception shelf|6|Nhật ký xác nhận đã giao ba cây mới. Chậu thấp hơn phải chờ chuyến sau. Không có yêu cầu sửa thang hay thay kệ.`,words:`loading bay|khu bốc dỡ hàng
+attendant|nhân viên trực
+printed receipt|biên lai giấy
+weekday hours|giờ làm việc ngày thường
+floor plans|sơ đồ mặt bằng
+roof terrace|sân thượng
+railing|lan can
+refreshments|đồ ăn nhẹ và thức uống
+late arrivals|những người đến muộn
+caterer|đơn vị cung cấp suất ăn
+evening shift|ca tối
+every other Thursday|hai tuần một lần vào thứ Năm
+clocking in|chấm công vào ca
+fixed fee|phí cố định
+replacement parts|phụ tùng thay thế
+blackout blinds|rèm cản sáng
+dressing room|phòng thay đồ
+room rate|giá thuê phòng
+registered charity|tổ chức từ thiện đã đăng ký
+sound technician|kỹ thuật viên âm thanh
+service agreement|hợp đồng dịch vụ
+inspect them for pests|kiểm tra xem chúng có sâu bệnh không
+billed separately|tính phí riêng
+written approval|văn bản chấp thuận
+facilities manager|quản lý cơ sở vật chất
+out of service|tạm ngừng hoạt động
+work log|nhật ký công việc
+temporary container|vật chứa tạm thời`},
+ {name:'IELTS Academic · Reading',minutes:20,course:2,text:`@The maps that forgot the night
+A. When the planning team in the fictional city of Linton drew up its first map of pedestrian access, almost every street in the centre appeared within a ten-minute walk of a public transport stop. The map was based on a network of publicly accessible routes rather than straight-line distances. It even allowed extra time for crossing major roads. Yet the result seemed oddly generous to hospital staff who regularly finished work after midnight. Several reported walking nearly half an hour to catch a bus whose stop, according to the map, was just eight minutes away.
+B. The explanation lay in a property of the network that had never been recorded. A pedestrian arcade connected two parallel streets, but its gates were locked when the shops closed. The same was true of a passage through a university courtyard. Both routes were perfectly real, and both were available to the general public for much of the day. Treating them as permanently open was nevertheless enough to distort the picture of access across an entire district.
+C. Researchers recruited volunteers to walk a sample of routes in pairs. One person followed the original map while the other noted barriers, the time of arrival and the length of any diversion. The pairs repeated their walks at midday and shortly after midnight, always on a weekday. They were asked to leave their phones in their pockets except to record times. A navigation application might otherwise have quietly redirected them, concealing the very discrepancy the researchers were trying to measure.
+D. The revised map represented each link as a line with an attached timetable. When a user selected a departure time, the software calculated when the walker would actually reach each gate. This distinction mattered. A route beginning at 9.55 pm could still be impractical if a gate ten minutes away closed at ten. Where a closing time was uncertain, the map displayed two estimates rather than assuming the more convenient one was correct.
+E. One result surprised the transport authority. Moving a bus stop just forty metres, from one side of a junction to the other, would put it on the accessible side of a locked gate. For residents of two streets this would cut the night walk by eleven minutes, even though the distance to the stop measured in a straight line would increase. No additional buses would be needed. The authority agreed to a temporary relocation, subject to a review of road safety.
+F. The researchers were careful about the limits of their findings. A physically open path may remain practically unusable for someone who cannot manage steps, and a poorly lit alley may be avoided even when it offers the shortest journey. Volunteers had also walked in pairs, a condition that might affect their willingness to take particular routes. The next survey will invite individual walkers to explain their decisions, rather than treating every departure from the recommended path as a mistake.
+G. For the team, the chief lesson was that a map is also a claim about when its information holds. A single diagram can be accurate at noon and misleading twelve hours later. Publishing opening times alongside a route is a modest change, but it makes an assumption visible and allows the people most affected by it to point out errors.
+?The original map took account of time spent crossing major roads.|True/False/Not Given|1|Đoạn A câu 3 nói rõ đã cộng thời gian qua đường lớn. Đây là thông tin được xác nhận.
+?Members of the public were prohibited from using the university courtyard at all times.|False/True/Not Given|2|Đoạn B nói cả hai lối đều mở cho công chúng trong phần lớn thời gian ban ngày. At all times khiến nhận định trái bài.
+?The volunteers were paid for their night walks.|Not Given/True/False|3|Đoạn C nêu cách tuyển và nhiệm vụ. Không có thông tin về thù lao. Từ volunteers không đủ để kết luận về khoản hỗ trợ.
+?The researchers included weekend walks in their initial sample.|False/True/Not Given|3|Always on a weekday loại trừ cuối tuần. Bài nêu trực tiếp điều ngược lại.
+?The road safety review will be carried out by an independent company.|Not Given/True/False|5|Đoạn E nêu điều kiện xem xét an toàn cho phương án di dời. Bài không nói ai sẽ tiến hành đánh giá.
+?Which paragraph explains how digital assistance could hide a problem?|C/A/B/D/E/F/G|3|Cuối đoạn C giải thích ứng dụng có thể âm thầm chuyển hướng nên người đi không gặp chướng ngại cần khảo sát.
+?Which paragraph gives an example of a longer direct distance producing a shorter journey?|E/A/B/C/D/F/G|5|Đoạn E nêu khoảng cách đường thẳng tăng nhưng thời gian đi bộ ban đêm lại giảm 11 phút.
+?Which paragraph discusses how the presence of another walker might affect behaviour?|F/A/B/C/D/E/G|6|Đoạn C mô tả đi theo cặp, còn đoạn F mới nêu khả năng bạn đồng hành làm thay đổi lựa chọn lộ trình.
+?Which paragraph describes a way of communicating uncertainty to users?|D/A/B/C/E/F/G|4|Cuối đoạn D cho hai ước tính nếu giờ đóng cổng chưa rõ. Đây là cách thể hiện sự bất định.
+?ONE WORD ONLY · The shopping arcade was closed at night by locking its ______.|gates|2|Đoạn B nói rõ cổng của khu mua sắm bị khóa khi các cửa hàng đóng cửa. Cần danh từ số nhiều.
+?ONE WORD ONLY · Each link on the revised map was given a ______.|timetable|4|Câu đầu đoạn D có an attached timetable. Điền một danh từ sau a.
+?ONE WORD ONLY · The proposed move would place the stop on the opposite side of a ______.|junction|5|Đoạn E mô tả di chuyển từ phía này sang phía kia của nút giao. Junction là từ trong bài.
+?ONE WORD ONLY · An open path can still exclude people unable to manage ______.|steps|6|Đoạn F nêu người không đi được bậc thang có thể không dùng được lối mở. Dùng nguyên từ steps.`,words:`pedestrian access|khả năng tiếp cận bằng đường đi bộ
+publicly accessible routes|lối đi mở cho công chúng
+straight-line distances|khoảng cách đường thẳng
+after midnight|sau nửa đêm
+parallel streets|các phố song song
+courtyard|sân trong
+distort the picture|làm sai lệch cách nhìn
+a sample of routes|một số tuyến đường được chọn để khảo sát
+in pairs|theo cặp
+barriers|các chướng ngại vật
+diversion|đường vòng
+on a weekday|vào ngày trong tuần từ thứ Hai đến thứ Sáu
+navigation application|ứng dụng chỉ đường
+discrepancy|sự chênh lệch
+revised map|bản đồ đã chỉnh sửa
+departure time|giờ khởi hành
+impractical|không khả thi
+estimates|các giá trị ước tính
+transport authority|cơ quan quản lý giao thông
+junction|nút giao
+temporary relocation|việc di dời tạm thời
+subject to|với điều kiện phải qua
+road safety|an toàn giao thông đường bộ
+poorly lit alley|ngõ thiếu ánh sáng
+willingness|sự sẵn lòng
+recommended path|lối đi được đề xuất
+misleading|gây hiểu lầm
+point out errors|chỉ ra lỗi`}
+].map((sheet,id)=>{
+ const questions=[]
+ let lines,title
+ for(const line of sheet.text.split('\n')){
+  if(line.startsWith('@')){title=line.slice(1);lines=[]}
+  else if(line.startsWith('?')){
+   const [p,opts,n,e]=line.slice(1).split('|'),o=opts.split('/')
+   const a=o[0]
+   if(o.includes('Not Given'))o.splice(0,o.length,'True','False','Not Given')
+   else if(o.length===7)o.sort()
+   else if(o.length>1)o.unshift(...o.splice(-(questions.length*7+Math.floor(questions.length/3))%4))
+   questions.push({p,o:o.length===1?[]:o,a,e,lines,title,n:+n-1})
+  }else lines.push(line)
+ }
+ return {...sheet,id,questions,terms:sheet.words.split('\n').map(x=>x.split('|'))}
+})
+function extraPaper(id){
+ const sheet=lingoIndependentReading[id],qs=sheet.questions
+ const runs=desk.data.readingRuns??={}
+ const state=runs[id]
+ clearInterval(desk.timer)
+ const title=sheet.name+' · Đề độc lập 01'
+ const back=()=>{desk.dialog.close();examHome()}
+ const intro=()=>{
+  desk.modal(title,'<p>'+qs.length+' câu · '+sheet.minutes+' phút. Đồng hồ vẫn chạy khi rời bài. Bạn có thể đổi đáp án trước khi nộp.</p><p>'+(id?'Đọc các đoạn A–G. Với Not Given, chọn khi bài thiếu thông tin để kết luận. Các câu điền chỉ dùng một từ trong bài.':'Đọc 5 nhóm tài liệu. Một số câu cần kết hợp thông tin từ nhiều tài liệu.')+'</p><button id="extraStart">Bắt đầu làm bài</button>')
+  el('extraStart').onclick=()=>{runs[id]={index:0,end:Date.now()+sheet.minutes*60000,answers:{}};desk.save();extraPaper(id)}
+ }
+ if(!state)return intro()
+ const ans=state.answers
+ const ok=i=>norm(ans[i]||'')===norm(qs[i].a)
+ const finish=()=>{
+  if(state.done)return
+  state.done=true
+  const score=qs.filter((q,i)=>ok(i)).length
+  learning.history=[dayKey()+' · '+title+' · '+score+'/'+qs.length,...(learning.history||[])].slice(0,50)
+  qs.forEach((q,i)=>{
+   const item={p:q.p,a:q.a,o:q.o,e:q.e,body:q.lines.join('\n'),course:sheet.course,skill:'Đọc hiểu',originQuiz:title}
+   const key=upgrade.identity(item,title),errors=desk.data.quickErrors??={}
+   studyHub.record(item,title,ok(i))
+   if(ok(i))delete errors[key]
+   else errors[key]={item,count:(errors[key]?.count||0)+1}
+  })
+  saveLearning(true)
+  extraPaper(id)
+ }
+ if(!state.done&&Date.now()>=state.end)return finish()
+ const i=state.index,q=qs[i]
+ const count=()=>Object.values(ans).filter(v=>v.trim()).length
+ const score=qs.filter((x,j)=>ok(j)).length
+ const controls='<div class="filters"><button id="extraPrev" '+(!i?'disabled':'')+'>← Trước</button><button id="extraNext" '+(i===qs.length-1?'disabled':'')+'>Tiếp →</button>'+(state.done?'<button id="extraReset">Làm lại</button>':'<button id="extraSubmit">Nộp bài</button>')+'</div>'
+ const vocabulary='<details><summary>Từ và cụm từ trong bài</summary><button id="extraTerms">Luyện '+sheet.terms.length+' mục</button>'+sheet.terms.map(([en,vi],j)=>'<p><button class="link" onclick="speak(lingoIndependentReading['+id+'].terms['+j+'][0])">'+safe(en)+'</button> · '+safe(vi)+' <button data-save-term="'+j+'">Lưu</button></p>').join('')+'</details>'
+ const same=state.done&&q.a!=='Not Given'
+ desk.modal(title,'<div class="filters" style="position:sticky;top:0;background:var(--paper);z-index:2"><button id="extraMap">Câu '+(i+1)+' / '+qs.length+' ▾</button><b id="extraTime">'+(state.done?'Đúng '+score+'/'+qs.length:'')+'</b><button id="extraJump">Đến câu hỏi</button></div>'+
+ '<div hidden id="extraNumbers"><div class="filters">'+qs.map((x,j)=>'<button data-go="'+j+'" aria-current="'+(j===i)+'">'+(j+1)+(state.done?(ok(j)?' ✓':' ✗'):ans[j]?.trim()?' •':'')+'</button>').join('')+'</div></div>'+
+ '<article lang="en"><b>'+safe(q.title)+'</b>'+q.lines.map((line,k)=>'<p id="extraLine'+k+'">'+(same&&k===q.n?'<mark>'+safe(line)+'</mark>':safe(line))+'</p>').join('')+'</article>'+
+ '<section id="extraPrompt" style="scroll-margin-top:110px"><b>'+safe(q.p)+'</b>'+
+ (q.o.length?q.o.map((v,j)=>'<label class="item" style="display:block;padding:12px"><input type="radio" name="extraOption" value="'+j+'" '+(ans[i]===v?'checked':'')+' '+(state.done?'disabled':'')+'> '+safe(v)+'</label>').join(''):'<input id="extraInput" aria-label="Một từ" autocomplete="off" spellcheck="false" '+(state.done?'readonly':'')+'>')+
+ (state.done?'<p><b class="'+(ok(i)?'answerRight':'answerWrong')+'">'+(ok(i)?'✓ Đúng':'✗ '+safe(ans[i]||'Bỏ trống'))+' · '+safe(q.a)+'</b></p><p>'+safe(q.e)+'</p><button id="extraProof">'+(same?'Xem dẫn chứng':'Đọc lại ngữ cảnh')+'</button>':'')+controls+'</section>'+
+ (state.done?(score<qs.length?'<button id="retryReading">Ôn câu sai và bỏ trống</button>':'')+vocabulary:'')+'<button class="link" id="extraBack">Phòng thi</button>')
+ const jump=()=>el('extraPrompt').scrollIntoView({block:'start'})
+ const go=j=>{state.index=j;desk.save();extraPaper(id);if(qs[j].lines===q.lines)jump()}
+ el('extraBack').onclick=back
+ el('extraJump').onclick=jump
+ el('extraMap').onclick=()=>el('extraNumbers').hidden=!el('extraNumbers').hidden
+ el('extraNumbers').querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.go))
+ el('extraPrev').onclick=()=>go(i-1)
+ el('extraNext').onclick=()=>go(i+1)
+ if(el('extraInput'))el('extraInput').value=ans[i]||''
+ if(state.done){
+  const menu='<button onclick="extraPaper('+id+')">Về kết quả đọc</button>'
+  if(el('retryReading'))el('retryReading').onclick=()=>{
+   const missed=qs.filter((q,j)=>!ok(j)).map(q=>({p:q.p,a:q.a,o:q.o,e:q.e,body:q.lines.join('\n'),course:sheet.course,skill:'Đọc hiểu',originQuiz:title}))
+   desk.quiz(missed,0,title,menu)
+  }
+  el('extraTerms').onclick=()=>{
+   const items=sheet.terms.map(([en,vi])=>{
+    const sentence=qs.flatMap(x=>x.lines).find(x=>x.toLowerCase().includes(en.toLowerCase()))||''
+    const others=desk.shuffle(sheet.terms.filter(x=>x[1]!==vi)).slice(0,3).map(x=>x[1])
+    return {p:'Chọn nghĩa của “'+en+'” trong bài.',a:vi,o:desk.shuffle([vi,...others]),body:sentence,e:en+' — '+vi,course:sheet.course,skill:'Từ vựng'}
+   })
+   desk.quiz(desk.shuffle(items),0,title+' · Từ vựng',menu)
+  }
+  el('extraProof').onclick=()=>el('extraLine'+q.n).scrollIntoView({block:'center'})
+  el('extraReset').onclick=()=>{if(confirm('Xóa câu trả lời để thi lại?')){delete runs[id];desk.save();intro()}}
+  desk.dialog.querySelectorAll('[data-save-term]').forEach(b=>b.onclick=()=>{
+   const [en,vi]=sheet.terms[b.dataset.saveTerm],words=desk.data.words??={}
+   words[en]??={en,vi,s:qs.flatMap(x=>x.lines).find(x=>x.toLowerCase().includes(en.toLowerCase()))||en,p:'___'}
+   desk.save();b.textContent='Đã lưu'
+  })
+  return
+ }
+ const tick=()=>{if(!el('extraTime')||!desk.dialog.open)return clearInterval(desk.timer)
+  const remaining=Math.ceil((state.end-Date.now())/1000)
+  if(remaining<=0)return finish()
+  el('extraTime').textContent=formatTime(remaining)
+ }
+ const save=v=>{
+  if(Date.now()>=state.end)return finish()
+  ans[i]=v;desk.save()
+  el('extraNumbers').querySelector('[data-go="'+i+'"]').textContent=(i+1)+(v.trim()?' •':'')
+ }
+ if(q.o.length)desk.dialog.querySelectorAll('[name=extraOption]').forEach(node=>node.onchange=()=>save(q.o[+node.value]))
+ else el('extraInput').oninput=e=>save(e.target.value)
+ el('extraSubmit').onclick=()=>{if(confirm('Đã làm '+count()+'/'+qs.length+' câu. Nộp bài?'))finish()}
+ desk.timer=setInterval(tick,500);tick()
 }
