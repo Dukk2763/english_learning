@@ -237,7 +237,7 @@ const desk={
   a.href=URL.createObjectURL(new Blob([this.backupText()],{type:'application/json'}))
   a.download='lingo-'+dayKey()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
  },
- async restore(f){
+ async restore(f,merge=false){
   if(!f)return
   try{
    if(f.size>12000000)throw Error()
@@ -254,6 +254,31 @@ const desk={
    for(const [k,v] of pairs){
     if(!synced.includes(k)&&!/^lingo(?:\.exam\.\d+\.\d+|:\/(?:thi-thpt\/\d{4}(?:\/goc|:practice1)|de-cum-tu\/\d+))$/.test(k))throw Error()
     if(!v||typeof v!=='object')throw Error()
+   }
+   if(merge){
+    const next={},counts=[],ws=profile.workspace||{}
+    let conflicts=0
+    for(const field of ['words','quizNotes']){
+     const incoming=ws[field]??{},dest=next[field]={...this.data[field]}
+     if(typeof incoming!=='object'||Array.isArray(incoming))throw Error()
+     let n=0
+     for(const [k,v] of Object.entries(incoming)){
+      if(field==='words'?v?.en!==k||typeof v.vi!=='string'||['s','p','translation'].some(a=>v[a]!=null&&typeof v[a]!=='string'):typeof v!=='string')throw Error()
+      if(Object.hasOwn(dest,k)){if(JSON.stringify(dest[k])!==JSON.stringify(v))conflicts++;continue}
+      dest[k]=v;n++
+     }
+     counts.push(n)
+    }
+    const msg='Thêm '+counts[0]+' từ và '+counts[1]+' ghi chú bài tập. Giữ bản trên máy này cho '+conflicts+' mục khác nội dung. Điểm và bài đang làm giữ nguyên.'
+    if(!counts.some(Boolean))return alert(msg)
+    if(!confirm(msg+' Tiếp tục gộp từ bản sao của bạn?'))return
+    const before=[this.data.words,this.data.quizNotes]
+    Object.assign(this.data,next)
+    try{this.save()
+     const saved=JSON.parse(localStorage.lingoPractice1).workspace
+     for(const k in next)if(JSON.stringify(saved[k])!==JSON.stringify(next[k]))throw Error()
+    }catch(e){[this.data.words,this.data.quizNotes]=before;throw e}
+    return alert('Đã gộp sổ tay và ghi chú bài tập.')
    }
    if(!confirm('Khôi phục '+pairs.length+' mục? Tiến độ hiện tại trên trình duyệt này sẽ bị thay thế. Chỉ dùng tệp do bạn tự xuất.'))return
    const old=this.keys().map(k=>[k,localStorage[k]])
@@ -1783,7 +1808,9 @@ Object.assign(desk,{
    <section id="pairOut" hidden><label>Mã của máy này<textarea readonly rows="3" autocomplete="off"></textarea></label><button id="pairCopy">Sao chép mã</button></section>
    <section id="pairIn" hidden><label>Mã từ máy kia<textarea rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea></label><button id="pairConnect">Dùng mã</button></section>
    <button id="pairPush" hidden>Gửi tiến độ hiện tại</button>
-   <button id="pairApply" hidden>Xem và khôi phục</button>
+   <button id="pairMerge" hidden>Gộp từ đã lưu và ghi chú bài tập</button>
+   <button id="pairApply" hidden>Thay toàn bộ tiến độ</button>
+   <details><summary>Gộp sổ tay từ tệp JSON</summary><p>Chỉ thêm từ và ghi chú bài tập còn thiếu. Nếu trùng, giữ bản trên máy này.</p><input type="file" accept=".json" onchange="desk.restore(this.files[0],true);this.value=''"></details>
    <button id="pairRestart" hidden onclick="desk.pairDevices()">Ngắt kết nối và ghép lại</button>
    <details><summary>Nếu hai máy không kết nối được</summary><p>Thử cùng mạng gia đình, cho phép trình duyệt truy cập mạng nội bộ. Mạng khách có thể chặn kết nối. Bạn cũng có thể chuyển bản sao JSON bằng cách chia sẻ tệp riêng.</p><label>Nhập bản sao trên máy nhận<input type="file" accept=".json" onchange="desk.restore(this.files[0])"></label></details>`)
   const status=el('pairStatus'),out=el('pairOut'),input=el('pairIn'),code=input.querySelector('textarea')
@@ -1827,13 +1854,14 @@ Object.assign(desk,{
     }
     if(data==='end'&&total){
      complete=true;file=new Blob(chunks,{type:'application/json'});chunks=[]
-     ch.send('received');apply.hidden=false
+     ch.send('received');apply.hidden=el('pairMerge').hidden=false
      say('Đã nhận '+Math.ceil(total/1024)+' KB. Sao lưu máy này trước khi khôi phục nếu cần.')
     }else if(data instanceof ArrayBuffer&&(total+=data.byteLength)<=12000000)chunks.push(data)
     else fail()
    }
   }
   apply.onclick=()=>this.restore(file)
+  el('pairMerge').onclick=()=>this.restore(file,true)
   send.onclick=async()=>{
    try{
     const bytes=new TextEncoder().encode(this.backupText())
