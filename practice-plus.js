@@ -501,9 +501,16 @@ function checkPlus(value,replay=false){
  el('answerPlus').hidden=true
  const context=answerContext(a.prompt||a.target,a.target)
  const submitted=ok&&!a.manual?'':`<p>${a.options.length?'Bạn chọn':'Bạn viết'} · ${safe(value)}</p>`
+ const reason=a.transcriptVi?a.explanation.replace(a.source+' — '+a.transcriptVi+'\n',''):a.explanation
  const solution=context&&(!a.prompt||a.prompt===a.target)?'':`<p class="${a.manual?'':'answerRight'}">${a.manual?'Gợi ý dịch':'Đáp án'} · ${safe(a.target)}</p>`
- el('resultPlus').innerHTML=`<section class="panel ${ok?'good':a.manual?'':'bad'}"><b>${a.manual?'Bản dịch tham khảo':ok?'Chính xác':'Cần xem lại'}</b>${submitted}${solution}${context}<p>${safe(answerReason(a.prompt,a.target,a.explanation))}</p></section>`
- if(!a.manual)el('resultPlus').querySelector('.panel').insertAdjacentHTML('beforeend',answerDetail(a.prompt,a.target,value,a.source,a.explanation,!ok&&!a.options.length))
+ el('resultPlus').innerHTML=`<section class="panel ${ok?'good':a.manual?'':'bad'}"><b>${a.manual?'Bản dịch tham khảo':ok?'Chính xác':'Cần xem lại'}</b>${submitted}${solution}${context}<p>${safe(answerReason(a.prompt,a.target,reason))}</p></section>`
+ if(a.transcriptVi){
+  const transcript=document.createElement('section')
+  transcript.className='spokenReview'
+  transcript.innerHTML='<strong>Lời thoại</strong><p lang="en">'+safe(a.source)+'</p><strong>Bản dịch</strong><p lang="vi">'+safe(a.transcriptVi)+'</p>'
+  el('resultPlus').querySelector('.panel').after(transcript)
+ }
+ if(!a.manual&&!a.transcriptVi)el('resultPlus').querySelector('.panel').insertAdjacentHTML('beforeend',answerDetail(a.prompt,a.target,value,a.source,a.explanation,!ok&&!a.options.length))
  if(!a.manual)el('resultPlus').querySelector('.panel').insertAdjacentHTML('beforeend',choiceReview(a.prompt,a.target,a.options,value))
  if(a.log)a.log(ok,value,replay)
  const story=el('proofStory')

@@ -56,3 +56,26 @@ with sync_playwright() as pw:
         ev("lab('scores')")
         assert not page.locator('.breadcrumbs').is_visible()
     print('Sentence navigation, modes, submission and compact menus OK')
+    page.set_viewport_size(dict(width=360,height=720))
+    assert ev("""()=>{
+        let count=0
+        for(const [n,b] of scoreBands.entries()){
+            for(const [i,s] of b.sections.entries()){
+                if(i%3!==1)continue
+                for(const q of s.questions){
+                    const vi=q.audio?q.words?.find(w=>w.example===q.audio)?.translation:listeningTranslations[s.text]
+                    if(!vi?.trim())throw Error(b.name+' '+i)
+                    count++
+                }
+            }
+        }
+        return count
+    }""")==480
+    for n,m in [(0,2),(0,5),(15,29)]:
+        ev(f"lab('scores',{n},{m})")
+        assert not page.locator('.spokenReview').count()
+        ev("checkPlus('9:00')" if m==2 else "checkPlus(currentPlus.target)")
+        assert page.locator('.spokenReview [lang=en]').text_content()==ev('currentPlus.source')
+        assert page.locator('.spokenReview [lang=vi]').text_content()==ev('currentPlus.transcriptVi')
+        assert ev("document.documentElement.scrollWidth<=innerWidth+1")
+    print("480 listening items mapped, correct and incorrect feedback OK")
