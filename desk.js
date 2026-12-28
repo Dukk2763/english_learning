@@ -365,7 +365,7 @@ const desk={
    if(!q)return finish()
    const t=Date.now()
    const showText=x=>q.school?examText(x):safe(x)
-   this.modal(title,menu+'<small class="taskHint">'+(q.listen?'Nghe trước khi trả lời. ':'' )+(q.o.length?'Chọn một đáp án, xem lời giải rồi bấm Tiếp tục.':'Nhập câu trả lời rồi bấm Kiểm tra.')+'</small><small>Câu '+(log.length+1)+' / '+qs.length+' · <span id="quickClock"></span></small>'+(q.body?'<article style="white-space:pre-line">'+showText(q.body)+'</article>':'')+'<h3 style="white-space:pre-line">'+showText(q.p)+'</h3><form id="quickForm">'+(q.o.length?q.o.map((v,i)=>'<button type="button" class="item">'+showText(v)+'</button>').join(''):'<input required autocomplete="off" id="quickAnswer"><button>Kiểm tra</button>')+'</form><div id="quickResult"></div>')
+   this.modal(title,(qs[0].phraseTest?'':menu)+'<small class="taskHint">'+(q.listen?'Nghe trước khi trả lời. ':'' )+(q.o.length?'Chọn một đáp án, xem lời giải rồi bấm Tiếp tục.':'Nhập câu trả lời rồi bấm Kiểm tra.')+'</small><small>Câu '+(log.length+1)+' / '+qs.length+' · <span id="quickClock"></span></small>'+(q.body?'<article style="white-space:pre-line">'+showText(q.body)+'</article>':'')+'<h3 style="white-space:pre-line">'+showText(q.p)+'</h3><form id="quickForm">'+(q.o.length?q.o.map((v,i)=>'<button type="button" class="item">'+showText(v)+'</button>').join(''):'<input required autocomplete="off" id="quickAnswer"><button>Kiểm tra</button>')+'</form><div id="quickResult"></div>')
    if(q.guide){
     const tip=document.createElement('button')
     tip.className='link';tip.textContent='Gợi ý chính tả nếu có nhiều cách điền'
@@ -718,7 +718,7 @@ Object.assign(desk,{
   ]
   const icon=path=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>'
   const mobile=matchMedia('(max-width: 620px)').matches
-  const actions='<div class="deskShortcuts"><button onclick="desk.search()">'+icon('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6')+'Tìm học liệu</button><button onclick="desk.gaps(true,Object.values(desk.data.words||{}))">'+icon('M6 3h12v18l-6-4-6 4z')+'Ôn bộ từ cá nhân</button><button onclick="desk.retry()">'+icon('M4 11a8 8 0 1 1 2 7M4 5v6h6')+'Ôn lỗi luyện nhanh</button></div>'
+  const actions='<div class="deskShortcuts"><button onclick="desk.search()">'+icon('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6')+'Tìm học liệu</button><button onclick="studyHub.notes()">'+icon('M6 3h12v18l-6-4-6 4z')+'Sổ tay · Ôn từ</button><button onclick="desk.retry()">'+icon('M4 11a8 8 0 1 1 2 7M4 5v6h6')+'Ôn lỗi luyện nhanh</button></div>'
   return actions+'<div class="deskGroups">'+groups.map(([title,path,items],i)=>
    '<details class="deskGroup"'+(!mobile||i===0?' open':'')+'><summary><span>'+icon(path)+'</span>'+title+icon('M6 9l6 6 6-6')+'</summary>'+
    items.map(([name,run])=>'<button onclick="desk.'+run+'"><span>'+name+'</span>'+icon('M9 6l6 6-6 6')+'</button>').join('')+'</details>'
@@ -1555,7 +1555,7 @@ function drawerHelp(title,d){
   'Ghi chú bài học':['Ghi lại quy tắc hoặc ví dụ cần nhớ. Đánh dấu ghim nếu muốn quay lại nhanh.','Lưu thay đổi rồi vào Không gian cá nhân để xem lại.'],
   'Thử thách hôm nay':['Chọn khóa muốn ôn. Đọc tên kỹ năng được ưu tiên rồi bấm Luyện.','Làm từng câu, đọc lời giải trước khi tiếp tục. Mở Lịch học nếu muốn quay về kế hoạch trong ngày.'],
   'Tạo đề luyện tập':['Chọn khóa và kỹ năng trước, sau đó chọn độ khó, số câu và thời gian.','Bắt đầu để làm trên web. Với câu nghe, phát âm thanh trước khi chọn đáp án.','Chọn Tiếp tục sau khi xem lời giải. Xem kết quả khi hoàn tất hoặc hết giờ.'],
-  'Sổ tay':['Bấm Thêm từ rồi nhập từ tiếng Anh và nghĩa. Nên ghi kèm một câu giúp nhớ cách dùng.','Thử nhớ nghĩa trước khi xem lại. Dùng In / PDF nếu muốn ôn trên giấy.'],
+  'Sổ tay':['Lưu từ bằng nút sao trong Kho từ vựng hoặc tự nhập bằng Thêm từ. Tìm kiếm để lọc nhóm muốn ôn.','Mỗi lượt ôn tối đa 20 mục. Đoán nghĩa, lật thẻ và chọn Đã nhớ hoặc Chưa nhớ. Ôn lại các mục còn khó ở cuối lượt.'],
   'Tiến bộ của bạn':['Xem kết quả theo từng kỹ năng. So sánh cả số câu đã làm và tỷ lệ đúng.','Bấm Xem kỹ năng yếu để chọn bài phù hợp. Làm lại sau vài ngày để so sánh.'],
   'Tuỳ chỉnh học tập':['Chọn độ giãn dòng và nền đọc dễ nhìn. Nếu muốn, đặt giờ nhắc khi đang mở web.','Bấm Lưu để áp dụng. Toàn màn hình phụ thuộc trình duyệt trên điện thoại.'],
   'Lộ trình kỹ năng':['Chọn khóa rồi chạm vào tên một kỹ năng để mở ghi chú.','Đọc ví dụ và bấm Luyện ngay. Mỗi kỹ năng có 12 câu. Dùng Kỹ năng tiếp hoặc danh sách để đổi bài, quay lại để làm tiếp. Ôn cả chặng chọn 3 câu mỗi kỹ năng.'],
