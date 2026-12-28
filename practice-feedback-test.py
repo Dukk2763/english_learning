@@ -52,5 +52,43 @@ with sync_playwright() as pw:
     p.tap('#quickForm button')
     p.tap('#quickAdvance')
     assert p.input_value('#quickAnswer')==''
+    p.fill('#quickAnswer','   ')
+    p.tap('#quickForm button')
+    assert ev("!el('quickForm').hidden&&!el('quickAnswer').validity.valid")
+    p.fill('#quickAnswer','night')
+    p.press('#quickAnswer','Enter')
+    assert p.inner_text('#quickAdvance')=='Xem kết quả'
+    p.tap('#quickAdvance')
+    ev('studyHub.unit(78)')
+    p.get_by_role('button',name='Nghe chọn nghĩa').tap()
+    assert p.locator('#quickForm button').count()==4
+    assert p.get_by_role('button',name='Nghe chậm').is_visible()
+    assert ev("desk.dialog.scrollWidth<=desk.dialog.clientWidth+1")
+    assert ev("""()=>{
+     const quiz=desk.quiz
+     let count=0
+     try{
+      for(const u of phraseUnits){
+       desk.quiz=(qs,time)=>{
+        if(time!==0||qs.some(q=>q.course!==u.course||q.skill!=='Nghe'||new Set(q.o).size!==4||
+         !q.o.includes(q.a)||!u.words.some(w=>w.en===q.listen&&w.vi===q.a&&q.e.includes(w.translation))))throw Error(u.title)
+        count+=qs.length
+       }
+       studyHub.unitTest(u.id,true)
+      }
+      return count===3000
+     }finally{desk.quiz=quiz}
+    }""")
+    p.tap('#quickForm button')
+    ev("desk.dialog.close()")
+    p.reload(timeout=90000)
+    ev("studyHub.resume(1)")
+    assert ev("!!el('previousFeedback')")
+    for _ in range(9):
+        p.tap('#quickForm button')
+        p.tap('#quickAdvance')
+    p.get_by_role('button',name='Đề tiếp theo →').tap()
+    assert ev("Object.values(desk.data.quizzes).at(-1).qs.every(q=>q.phraseUnit===79&&q.listen)")
+    assert ev("desk.dialog.scrollWidth<=desk.dialog.clientWidth+1")
     assert not errors,errors
     print('Feedback, saved notes, daily statistics and Anki export OK')

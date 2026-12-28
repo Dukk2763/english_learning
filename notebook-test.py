@@ -10,6 +10,17 @@ with sync_playwright() as pw:
  p.goto(sys.argv[1],timeout=90000)
  ev=p.evaluate
  assert not errors,errors
+ assert ev("desk.shuffle([]).length===0&&desk.shuffle(['a'])[0]==='a'")
+ assert ev("""()=>{
+  const old=desk.data.words
+  try{
+   const w=phraseUnits[85].words[4]
+   const en='invite friends to a walking tour'
+   desk.data.words={[en]:{en,unit:85,slot:4}}
+   studyHub.refreshSavedPhrases()
+   return w.en==='invite friends to join us on a walking tour'&&desk.data.words[w.en]?.s===w.s&&!desk.data.words[en]
+  }finally{desk.data.words=old}
+ }""")
  assert [3000,3000,0]==ev("""()=>{const seen=new Set(deck.map(x=>norm(x.en)));let ws=phraseUnits.flatMap(u=>u.words);return [ws.length,new Set(ws.map(w=>w.en)).size,ws.filter(w=>!w.en.includes(' ')||seen.has(norm(w.en))).length]}""")
  assert ev("""()=>{
   const all=phraseUnits.flatMap(u=>u.words)

@@ -9,6 +9,7 @@ const studyHub={
   }
   this.style()
   this.data.seq??=0
+  this.refreshSavedPhrases()
   for(const {item} of Object.values(this.data.quickErrors||{}))if(!item.quickId)this.record(item,'Luyện nhanh',false)
   let active=Date.now(),last=active
   for(const e of ['pointerdown','keydown','scroll','input'])addEventListener(e,()=>active=Date.now(),{passive:true})
@@ -64,7 +65,9 @@ const studyHub={
   const r=Object.values(this.data.quizzes||{})[i]
   if(!r)return
   const qs=r.qs.map(q=>({...q,w:deck.find(w=>w.key===q.card)}))
-  desk.quiz(qs,r.seconds,r.title,'',{...r,log:r.log.map((x,j)=>({...x,q:qs[j]}))})
+  const first=qs[0]
+  const menu=Number.isInteger(first?.phraseUnit)?this.unitMenu(first.phraseUnit,!!first.listen):''
+  desk.quiz(qs,r.seconds,r.title,menu,{...r,log:r.log.map((x,j)=>({...x,q:qs[j]}))})
  },
  explainGap(p,a,s,word,vi,preps){
   const [left,right]=p.split('___')
@@ -1433,9 +1436,9 @@ Việc nhà|clean:lau sạch,move:di chuyển,measure:đo,paint:sơn,replace:tha
 Quanh khu phố|walk past:đi bộ ngang qua,wait outside:đợi bên ngoài,meet you near:gặp bạn gần,cycle to:đạp xe đến,take a taxi to:đi taxi đến,stop by:ghé qua|the local museum:bảo tàng địa phương,the post office:bưu điện,the train station:ga tàu,the town hall:tòa thị chính,the bookshop:hiệu sách,the cinema:rạp chiếu phim,the shopping centre:trung tâm mua sắm,the bakery:tiệm bánh,the new supermarket:siêu thị mới,the art gallery:phòng tranh
 Chăm sóc cây|water:tưới,plant:trồng,prune:cắt tỉa,photograph:chụp ảnh,check on:kiểm tra tình trạng,move:chuyển chỗ cho|the rose bushes:các bụi hồng,the tomato plants:các cây cà chua,the lemon trees:các cây chanh vàng,the grapevines:các cây nho,the lavender plants:các cây oải hương,the pepper plants:các cây ớt,the apple trees:các cây táo,the blueberry bushes:các bụi việt quất,the jasmine plants:các cây hoa nhài,the young trees:các cây non
 Đón khách|greet:chào đón,pick up:đi xe đến đón,call:gọi điện cho,invite:mời,introduce you to:giới thiệu bạn với,say goodbye to:chào tạm biệt|my neighbours:hàng xóm của mình,my cousins:anh chị em họ của mình,my grandparents:ông bà của mình,my old classmates:bạn học cũ của mình,my teammates:đồng đội của mình,my aunt and uncle:cô chú của mình,our guests from Hue:khách từ Huế của chúng ta,our new neighbours:hàng xóm mới của chúng ta,the exchange students:các học sinh trao đổi,the visiting team:đội khách
-Đồ uống|order:gọi,make:pha,try:uống thử,pay for:trả tiền cho,take a photo of:chụp ảnh,ask for:xin|a pot of green tea:một ấm trà xanh,a jug of lemonade:một bình nước chanh,a mango smoothie:một ly sinh tố xoài,a chocolate milkshake:một ly sữa lắc sô-cô-la,a large iced coffee:một ly cà phê đá lớn,a pot of ginger tea:một ấm trà gừng,a strawberry smoothie:một ly sinh tố dâu,a glass of orange juice:một ly nước cam,a jug of fruit punch:một bình nước trái cây pha,a vanilla shake:một ly sữa lắc vani
+Đồ uống|order:gọi,make:pha,try:uống thử,pay for:trả tiền cho,take a photo of:chụp ảnh,ask for:yêu cầu phục vụ|a pot of green tea:một ấm trà xanh,a jug of lemonade:một bình nước chanh,a mango smoothie:một ly sinh tố xoài,a chocolate milkshake:một ly sữa lắc sô-cô-la,a large iced coffee:một ly cà phê đá lớn,a pot of ginger tea:một ấm trà gừng,a strawberry smoothie:một ly sinh tố dâu,a glass of orange juice:một ly nước cam,a jug of fruit punch:một bình nước trái cây pha,a vanilla shake:một ly sữa lắc vani
 Đi chơi cuối tuần|plan:lên kế hoạch cho,join:tham gia,postpone:hoãn,organise:tổ chức,tell you about:kể cho bạn về,invite friends to:mời bạn bè tham gia|a family picnic:một buổi dã ngoại gia đình,a camping trip:một chuyến cắm trại,a bike ride:một buổi đạp xe,a beach outing:một chuyến đi biển,a walking tour:một chuyến đi bộ tham quan,a boat trip:một chuyến đi thuyền,a fishing trip:một chuyến đi câu,a group hike:một buổi đi bộ đường dài theo nhóm,a day trip:một chuyến đi trong ngày,a weekend getaway:một chuyến nghỉ ngắn cuối tuần
-Đọc và viết|read:đọc,write:viết,translate:dịch,copy:chép lại,print:in,save a copy of:lưu một bản sao của|a short poem:một bài thơ ngắn,a fairy tale:một truyện cổ tích,a birthday message:một lời chúc sinh nhật,a thank-you note:một mẩu thư cảm ơn,a short story:một truyện ngắn,a diary entry:một trang nhật ký,a shopping list:một danh sách mua sắm,a film review:một bài đánh giá phim,a book report:một bài thu hoạch về sách,a letter of apology:một lá thư xin lỗi
+Đọc và viết|read:đọc,write:viết,translate:dịch,copy:chép lại,print:in,save a copy of:lưu một bản sao của|a short poem:một bài thơ ngắn,a fairy tale:một truyện cổ tích,a birthday message:một lời chúc sinh nhật,a thank-you note:một lá thư cảm ơn ngắn,a short story:một truyện ngắn,a diary entry:một trang nhật ký,a shopping list:một danh sách mua sắm,a film review:một bài đánh giá phim,a book report:một bài thu hoạch về sách,a letter of apology:một lá thư xin lỗi
 Học nhạc|practise:luyện tập,play:chơi,record:thu âm,learn:học,listen to:nghe,perform:biểu diễn|a jazz piece:một bản nhạc jazz,a folk song:một bài dân ca,a piano duet:một bản song tấu piano,a simple tune:một giai điệu đơn giản,a traditional lullaby:một khúc hát ru truyền thống,a guitar solo:một đoạn độc tấu ghi-ta,a short melody:một giai điệu ngắn,a lively march:một bản hành khúc sôi nổi,a new arrangement:một bản phối mới,a slow waltz:một bản van chậm
 Kỳ nghỉ|book:đặt,recommend:giới thiệu,ask about:hỏi về,look for:tìm,compare prices for:so sánh giá của,read reviews of:đọc nhận xét về|a guided tour:một chuyến tham quan có hướng dẫn,a river cruise:một chuyến du ngoạn trên sông,a cooking course:một khóa nấu ăn,a diving course:một khóa lặn,a sunset cruise:một chuyến ngắm hoàng hôn trên tàu,a bus tour:một chuyến tham quan bằng xe buýt,a photography tour:một chuyến du lịch chụp ảnh,a sailing course:một khóa lái thuyền buồm,a wildlife tour:một chuyến tham quan động vật hoang dã,a city tour:một chuyến tham quan thành phố
 Mua quà|buy:mua,wrap:gói,choose:chọn,send:gửi,exchange:đổi,return:trả lại|a cotton scarf:một chiếc khăn cotton,a wooden puzzle:một bộ xếp hình gỗ,a leather belt:một chiếc thắt lưng da,a pearl necklace:một chuỗi ngọc trai,a box of chocolates:một hộp sô-cô-la,a ceramic mug:một chiếc cốc gốm,a toy train:một chiếc tàu hỏa đồ chơi,a scented candle:một cây nến thơm,a woolly hat:một chiếc mũ len,a pair of earrings:một đôi hoa tai
@@ -1476,6 +1479,184 @@ Lao động và xã hội|investigate:khảo sát,explain:giải thích,measure:
 Bảo tồn văn hóa|record:ghi lại,study:nghiên cứu,preserve:gìn giữ,translate:dịch,interpret:diễn giải,compare:so sánh|oral histories:tư liệu lịch sử truyền miệng,ancient inscriptions:văn khắc cổ,traditional songs:bài hát truyền thống,folk narratives:truyện dân gian,historical accounts:tường thuật lịch sử,personal testimonies:lời chứng cá nhân,local legends:truyền thuyết địa phương,travel diaries:nhật ký hành trình,ceremonial texts:văn bản nghi lễ,regional sayings:tục ngữ địa phương`.split('\n')
 const skippedPairs={1:[1],2:[25,55],4:[41],11:[0,39],14:[51],17:[12,42],18:[41],20:[1,51],22:[13,37],26:[25],28:[7,10],33:[34],34:[5,50],35:[15],37:[45],45:[50],47:[20]}
 const specificScenes={
+    "perform a guitar solo":["Mai will ~ at the school concert.", "Mai sẽ biểu diễn một đoạn độc tấu ghi-ta trong buổi hòa nhạc của trường."],
+    "learn a slow waltz":["We're going to ~ for our first dance.", "Bọn mình sẽ học một điệu van chậm cho điệu nhảy đầu tiên của hai đứa."],
+    "play a jazz piece":["Can you ~ on a flute?", "Bạn có thể chơi một bản nhạc jazz bằng sáo không?"],
+    "record a folk song":["We went to the village to ~ in the local dialect.", "Bọn mình đến làng để thu âm một bài dân ca bằng tiếng địa phương."],
+    "learn a piano duet":["My sister and I want to ~ together.", "Hai chị em mình muốn cùng tập một bản song tấu piano."],
+    "listen to a simple tune":["First, ~ and clap along.", "Trước hết, hãy nghe một giai điệu đơn giản và vỗ tay theo."],
+    "practise a guitar solo":["I use headphones when I ~ at night.", "Buổi tối mình đeo tai nghe khi tập một đoạn độc tấu ghi-ta."],
+    "play a short melody":["My son can already ~ with both hands.", "Con trai mình đã chơi được một giai điệu ngắn bằng cả hai tay."],
+    "record a lively march":["The band agreed to ~ for our school's sports day.", "Ban nhạc đồng ý thu âm một bản hành khúc sôi nổi cho ngày hội thể thao của trường."],
+    "learn a new arrangement":["We had just two days to ~ of the song.", "Bọn mình chỉ có hai ngày để tập bản phối mới của bài hát."],
+    "record a jazz piece":["Can we ~ in your studio on Friday?", "Thứ Sáu bọn mình thu âm một bản nhạc jazz ở phòng thu của bạn được không?"],
+    "learn a folk song":["I used to ~ each time I visited Grandma.", "Trước đây mỗi lần về thăm bà mình lại học một bài dân ca."],
+    "listen to a piano duet":["Put on your headphones and ~ by two young musicians.", "Hãy đeo tai nghe và thưởng thức một bản song tấu piano do hai nhạc công trẻ trình bày."],
+    "perform a simple tune":["Each child will ~ on the recorder.", "Mỗi em sẽ chơi một giai điệu đơn giản trên sáo dọc."],
+    "practise a traditional lullaby":["The choir stayed behind to ~.", "Dàn hợp xướng ở lại tập một bài hát ru truyền thống."],
+    "play a guitar solo":["Our singer asked me to ~ between the verses.", "Ca sĩ của nhóm nhờ mình chơi một đoạn độc tấu ghi-ta giữa các khổ hát."],
+    "record a short melody":["Use your phone to ~ before you forget it.", "Dùng điện thoại thu lại giai điệu ngắn ấy trước khi bạn quên nhé."],
+    "learn a lively march":["The new players had a week to ~.", "Các nhạc công mới có một tuần để tập một bản hành khúc sôi nổi."],
+    "perform a slow waltz":["The dancers chose to ~ in the final round.", "Các vũ công chọn biểu diễn một điệu van chậm ở vòng chung kết."],
+    "learn a jazz piece":["I'm trying to ~ by ear.", "Mình đang cố tập một bản nhạc jazz bằng cách nghe rồi chơi lại."],
+    "listen to a folk song":["Let's ~ from the north of Vietnam.", "Mình cùng nghe một bài dân ca miền Bắc Việt Nam nhé."],
+    "perform a piano duet":["The twins will ~ at the end of the show.", "Cặp song sinh sẽ biểu diễn một bản song tấu piano cuối chương trình."],
+    "practise a simple tune":["I asked the class to ~ at three different speeds.", "Mình yêu cầu cả lớp tập một giai điệu đơn giản ở ba tốc độ khác nhau."],
+    "play a traditional lullaby":["My father used to ~ on the violin at bedtime.", "Buổi tối trước giờ đi ngủ bố thường chơi một khúc hát ru truyền thống bằng đàn vĩ cầm."],
+    "record a guitar solo":["How many takes did you need to ~ for that track?", "Bạn phải thu mấy lần mới xong đoạn độc tấu ghi-ta cho bản nhạc ấy?"],
+    "learn a short melody":["Can you ~ after hearing it just once?", "Bạn có thể học thuộc một giai điệu ngắn sau khi nghe đúng một lần không?"],
+    "listen to a lively march":["As you ~, try to keep time with your feet.", "Khi nghe một bản hành khúc sôi nổi, hãy thử nhịp chân theo."],
+    "perform a new arrangement":["The orchestra will ~ of a familiar song tonight.", "Tối nay dàn nhạc sẽ biểu diễn bản phối mới của một bài hát quen thuộc."],
+    "practise a slow waltz":["We moved the chairs aside to ~.", "Bọn mình dẹp ghế sang một bên để tập điệu van chậm."],
+    "listen to a jazz piece":["I like to ~ while I make breakfast.", "Mình thích nghe một bản nhạc jazz trong lúc chuẩn bị bữa sáng."],
+    "perform a folk song":["The choir will ~ without any instruments.", "Dàn hợp xướng sẽ trình bày một bài dân ca không có nhạc đệm."],
+    "practise a piano duet":["Can we use the music room to ~ during lunch?", "Giờ nghỉ trưa bọn mình dùng phòng nhạc để tập một bản song tấu piano được không?"],
+    "play a simple tune":["My first goal was to ~ without looking at the keys.", "Mục tiêu đầu tiên của mình là chơi được một giai điệu đơn giản mà không nhìn bàn phím."],
+    "record a traditional lullaby":["Grandma let us ~ in her kitchen.", "Bà cho phép bọn mình thu âm một bài hát ru truyền thống trong bếp nhà bà."],
+    "learn a guitar solo":["I slowed the video down to ~.", "Mình giảm tốc độ video để tập một đoạn độc tấu ghi-ta."],
+    "listen to a short melody":["You'll ~ twice and then sing it back.", "Bạn sẽ nghe một giai điệu ngắn hai lần rồi hát lại."],
+    "perform a lively march":["The brass band will ~ as the teams enter the stadium.", "Đội kèn đồng sẽ chơi một bản hành khúc sôi nổi khi các đội tiến vào sân vận động."],
+    "play a slow waltz":["The couple asked the band to ~ for them.", "Đôi uyên ương đề nghị ban nhạc chơi tặng họ một bản van chậm."],
+    "perform a jazz piece":["Three students will ~ they wrote themselves.", "Ba học sinh sẽ biểu diễn một bản nhạc jazz do chính các em sáng tác."],
+    "practise a folk song":["We met after school to ~ for the festival.", "Tan học, bọn mình gặp nhau để tập một bài dân ca cho lễ hội."],
+    "play a piano duet":["Would you like to hear my sister and me ~?", "Bạn có muốn nghe hai chị em mình song tấu piano không?"],
+    "record a simple tune":["I used a free app to ~ on my phone.", "Mình dùng một ứng dụng miễn phí trên điện thoại để thu âm một giai điệu đơn giản."],
+    "learn a traditional lullaby":["I'd like to ~ in my mother's language.", "Mình muốn học một bài hát ru truyền thống bằng ngôn ngữ mẹ mình nói từ nhỏ."],
+    "listen to a guitar solo":["Close your eyes and ~ from the live album.", "Hãy nhắm mắt lại và nghe một đoạn độc tấu ghi-ta trong album thu trực tiếp."],
+    "perform a short melody":["The teacher invited each pair to ~ for the class.", "Giáo viên mời từng cặp biểu diễn một giai điệu ngắn trước lớp."],
+    "practise a lively march":["The band needs more space to ~ outdoors.", "Ban nhạc cần thêm không gian để tập một bản hành khúc sôi nổi ngoài trời."],
+    "play a new arrangement":["Tonight the quartet will ~ for strings.", "Tối nay nhóm tứ tấu sẽ chơi một bản phối mới dành cho nhạc cụ dây."],
+    "copy a thank-you note":["I helped my little brother ~ onto a card.", "Mình giúp em trai chép lời cảm ơn lên một tấm thiệp."],
+    "print a short story":["Can I ~ on both sides of the paper?", "Mình có thể in truyện ngắn trên cả hai mặt giấy không?"],
+    "save a copy of a diary entry":["The app lets you ~ as a PDF.", "Ứng dụng cho phép bạn lưu bản sao một trang nhật ký dưới dạng PDF."],
+    "read a shopping list":["I need my glasses just to ~ these days.", "Dạo này đến đọc danh sách mua sắm mình cũng cần đeo kính."],
+    "copy a letter of apology":["We had to ~ from the board and correct the mistakes.", "Bọn mình phải chép lại một lá thư xin lỗi trên bảng rồi sửa lỗi."],
+    "write a short poem":["I wanted to ~ for my sister's wedding.", "Mình muốn viết một bài thơ ngắn tặng chị gái nhân ngày cưới."],
+    "translate a fairy tale":["It took us a week to ~ from Vietnamese into French.", "Bọn mình mất một tuần để dịch một truyện cổ tích từ tiếng Việt sang tiếng Pháp."],
+    "copy a birthday message":["How do I ~ from my phone to my laptop?", "Làm sao chép lời chúc sinh nhật từ điện thoại sang máy tính xách tay nhỉ?"],
+    "print a thank-you note":["Could you ~ on this cream paper?", "Bạn in giúp mình một lá thư cảm ơn ngắn trên giấy màu kem này nhé?"],
+    "save a copy of a short story":["I forgot to ~ before I edited it.", "Mình quên lưu bản sao truyện ngắn trước khi chỉnh sửa."],
+    "read a diary entry":["We got to ~ from a sailor who lived two centuries ago.", "Bọn mình được đọc một trang nhật ký của một thủy thủ sống cách đây hai thế kỷ."],
+    "copy a book report":["You can't ~ from a website and hand it in as your own.", "Bạn không thể chép bài thu hoạch về sách trên mạng rồi nộp như thể mình tự viết."],
+    "translate a short poem":["Is it harder to ~ if it rhymes?", "Dịch một bài thơ ngắn có khó hơn nếu bài thơ ấy có vần không?"],
+    "print a birthday message":["Can you ~ on a T-shirt?", "Bạn có thể in lời chúc sinh nhật lên áo phông không?"],
+    "save a copy of a thank-you note":["I like to ~ when it means a lot to me.", "Khi nhận được lời cảm ơn đặc biệt ý nghĩa, mình thích lưu lại một bản."],
+    "read a short story":["We have ten minutes to ~ and discuss the ending.", "Bọn mình có mười phút để đọc một truyện ngắn và thảo luận về đoạn kết."],
+    "translate a shopping list":["My host family helped me ~ on my first day in Spain.", "Ngày đầu ở Tây Ban Nha, gia đình đón mình ở cùng đã giúp mình dịch danh sách mua sắm."],
+    "copy a film review":["You can ~ into your notes for reference.", "Bạn có thể chép lại một bài đánh giá phim vào vở để tham khảo."],
+    "print a book report":["Where can I ~ before class starts?", "Mình có thể in bài thu hoạch về sách ở đâu trước giờ học?"],
+    "save a copy of a letter of apology":["Always ~ before you send it.", "Hãy luôn lưu một bản sao thư xin lỗi trước khi gửi."],
+    "copy a short poem":["May I ~ into your guest book?", "Mình chép một bài thơ ngắn vào sổ lưu niệm của bạn được không?"],
+    "print a fairy tale":["We want to ~ with drawings by the children.", "Bọn mình muốn in một truyện cổ tích có tranh minh họa do các em nhỏ vẽ."],
+    "save a copy of a birthday message":["Can I ~ before I change phones?", "Mình lưu lại một bản tin nhắn chúc mừng sinh nhật trước khi đổi điện thoại được không?"],
+    "read a thank-you note":["I was asked to ~ from the bride at the reception.", "Mình được nhờ đọc lời cảm ơn của cô dâu trong tiệc cưới."],
+    "write a short story":["I'm trying to ~ in just a hundred words.", "Mình đang thử viết một truyện ngắn chỉ trong một trăm từ."],
+    "translate a diary entry":["Grandma asked me to ~ for my cousins abroad.", "Bà nhờ mình dịch một trang nhật ký cho các anh chị em họ ở nước ngoài."],
+    "copy a shopping list":["I can ~ from the fridge onto my phone in seconds.", "Mình chỉ mất vài giây để chép danh sách mua sắm dán trên tủ lạnh vào điện thoại."],
+    "print a film review":["Could you ~ for each member of the class?", "Bạn có thể in cho mỗi bạn trong lớp một bản đánh giá phim không?"],
+    "save a copy of a book report":["It's a good idea to ~ before uploading it.", "Bạn nên lưu một bản sao bài thu hoạch về sách trước khi tải bài lên."],
+    "print a short poem":["I'd like to ~ inside the wedding invitation.", "Mình muốn in một bài thơ ngắn bên trong thiệp cưới."],
+    "save a copy of a fairy tale":["Let's ~ to read on the plane.", "Mình lưu một bản truyện cổ tích để đọc trên máy bay nhé."],
+    "read a birthday message":["The presenter offered to ~ from my family on the radio.", "Người dẫn chương trình ngỏ ý đọc lời chúc sinh nhật của gia đình mình trên sóng phát thanh."],
+    "write a thank-you note":["I sat down to ~ to the nurse who looked after me.", "Mình ngồi xuống viết vài dòng cảm ơn cô điều dưỡng đã chăm sóc mình."],
+    "translate a short story":["We're working together to ~ for the school magazine.", "Bọn mình đang cùng dịch một truyện ngắn cho tạp chí của trường."],
+    "copy a diary entry":["The museum let us ~ by hand but wouldn't allow photos.", "Bảo tàng cho bọn mình chép tay một trang nhật ký nhưng không cho chụp ảnh."],
+    "print a shopping list":["Can this recipe app ~ for the whole week?", "Ứng dụng nấu ăn này có in được danh sách mua sắm cho cả tuần không?"],
+    "save a copy of a film review":["I wanted to ~ before the site closed down.", "Mình muốn lưu lại một bài đánh giá phim trước khi trang web đóng cửa."],
+    "write a letter of apology":["It's hard to ~ when you're still angry.", "Thật khó viết thư xin lỗi khi mình vẫn còn giận."],
+    "save a copy of a short poem":["I managed to ~ that my father had posted online.", "Mình đã lưu được một bản bài thơ ngắn mà bố đăng trên mạng."],
+    "read a fairy tale":["My daughter asks me to ~ every night.", "Tối nào con gái mình cũng đòi mình đọc truyện cổ tích."],
+    "write a birthday message":["There's just enough space to ~ below the photo.", "Bên dưới bức ảnh còn vừa đủ chỗ để viết lời chúc sinh nhật."],
+    "translate a thank-you note":["Could you ~ for our Japanese hosts?", "Bạn dịch giúp một lá thư cảm ơn ngắn gửi những người chủ nhà Nhật Bản của chúng mình nhé?"],
+    "print a diary entry":["Is there a way to ~ without showing the date?", "Có cách nào in một trang nhật ký mà không hiện ngày tháng không?"],
+    "save a copy of a shopping list":["I often ~ so I can reuse it next week.", "Mình thường lưu lại danh sách mua sắm để tuần sau dùng tiếp."],
+    "read a film review":["I never ~ before seeing the film.", "Mình không bao giờ đọc bài đánh giá phim trước khi xem phim."],
+    "make a glass of orange juice":["Let me ~ before you leave.", "Để mình vắt cho bạn một ly nước cam trước khi bạn đi nhé."],
+    "try a jug of fruit punch":["Shall we ~ and share it?", "Mình gọi thử một bình nước trái cây pha rồi cùng uống nhé?"],
+    "pay for a vanilla shake":["Is this enough money to ~?", "Chừng này tiền có đủ trả cho một ly sữa lắc vani không?"],
+    "make a pot of green tea":["I'll ~ while you cut the cake.", "Bạn cắt bánh đi, mình pha một ấm trà xanh."],
+    "try a jug of lemonade":["It's hot. Shall we ~ with fresh mint?", "Trời nóng quá. Mình thử một bình nước chanh có bạc hà tươi nhé?"],
+    "pay for a mango smoothie":["Can I use these points to ~?", "Mình dùng số điểm này để thanh toán một ly sinh tố xoài được không?"],
+    "take a photo of a chocolate milkshake":["My first job was to ~ for a poster.", "Việc đầu tiên của mình là chụp ảnh một ly sữa lắc sô-cô-la để làm áp phích."],
+    "ask for a large iced coffee":["If you ~ here, you get a cup full of ice and hardly any coffee.", "Ở đây mà gọi một ly cà phê đá lớn thì bạn sẽ nhận được một cốc đầy đá mà chẳng có mấy cà phê."],
+    "order a pot of ginger tea":["Could we ~ for two, please?", "Cho bọn mình gọi một ấm trà gừng cho hai người nhé."],
+    "make a strawberry smoothie":["You can ~ with frozen berries.", "Bạn có thể dùng dâu đông lạnh để làm một ly sinh tố dâu."],
+    "try a glass of orange juice":["Would you like to ~ from our own trees?", "Bạn muốn uống thử một ly nước cam vắt từ cam nhà mình trồng không?"],
+    "pay for a jug of fruit punch":["I'll ~ if you get the snacks.", "Bạn mua đồ ăn nhẹ thì mình trả tiền một bình nước trái cây pha nhé."],
+    "try a pot of green tea":["We decided to ~ instead of our usual coffee.", "Bọn mình quyết định thử một ấm trà xanh thay vì uống cà phê như mọi khi."],
+    "pay for a jug of lemonade":["How much did you ~ at the fair?", "Ở hội chợ bạn trả bao nhiêu tiền cho một bình nước chanh?"],
+    "take a photo of a mango smoothie":["I need to ~ before the ice melts.", "Mình cần chụp ảnh một ly sinh tố xoài trước khi đá tan."],
+    "ask for a chocolate milkshake":["Did you ~ or a vanilla one?", "Bạn gọi một ly sữa lắc sô-cô-la hay vani nhỉ?"],
+    "order a large iced coffee":["Can I ~ without sugar?", "Cho mình gọi một ly cà phê đá lớn không đường được không?"],
+    "make a pot of ginger tea":["Is there enough ginger left to ~?", "Chỗ gừng còn lại có đủ pha một ấm trà gừng không?"],
+    "pay for a glass of orange juice":["Do I have to ~ separately, or is it included in breakfast?", "Một ly nước cam đã tính trong giá bữa sáng chưa hay mình phải trả riêng?"],
+    "pay for a pot of green tea":["I'll ~ if you share it with me.", "Nếu bạn uống cùng thì mình sẽ trả tiền một ấm trà xanh."],
+    "take a photo of a jug of lemonade":["Let's ~ out in the sunshine.", "Mình ra ngoài nắng chụp ảnh một bình nước chanh nhé."],
+    "ask for a mango smoothie":["I heard you ~ with no added sugar.", "Mình nghe bạn gọi một ly sinh tố xoài không thêm đường."],
+    "order a chocolate milkshake":["Can we ~ with two straws?", "Mình gọi một ly sữa lắc sô-cô-la kèm hai ống hút được không?"],
+    "make a large iced coffee":["I use the leftover coffee to ~.", "Mình dùng phần cà phê còn lại để pha một ly cà phê đá lớn."],
+    "try a pot of ginger tea":["Why not ~ on a cold evening?", "Tối lạnh thế này sao không thử một ấm trà gừng nhỉ?"],
+    "take a photo of a glass of orange juice":["For today's photography lesson, we had to ~ by a window.", "Trong buổi học nhiếp ảnh hôm nay, bọn mình phải chụp một ly nước cam cạnh cửa sổ."],
+    "take a photo of a pot of green tea":["Could you ~ next to these cups?", "Bạn chụp giúp mình một ấm trà xanh đặt cạnh mấy chiếc tách này nhé?"],
+    "ask for a jug of lemonade":["Let's ~ with the ice on the side.", "Mình gọi một bình nước chanh và nhờ họ để đá riêng nhé."],
+    "order a mango smoothie":["You can ~ from your phone.", "Bạn có thể đặt một ly sinh tố xoài ngay trên điện thoại."],
+    "make a chocolate milkshake":["My brother taught me to ~ without a blender.", "Anh trai chỉ mình cách làm một ly sữa lắc sô-cô-la mà không cần máy xay."],
+    "try a large iced coffee":["I'll ~ today. The small one was gone in a minute.", "Hôm nay mình sẽ thử một ly cà phê đá lớn. Lần trước ly nhỏ uống một phút đã hết."],
+    "pay for a pot of ginger tea":["Where do I ~ if I sit outside?", "Nếu ngồi ngoài trời thì mình thanh toán tiền một ấm trà gừng ở đâu?"],
+    "take a photo of a strawberry smoothie":["I'd like to ~ against a white background.", "Mình muốn chụp một ly sinh tố dâu trên nền trắng."],
+    "ask for a pot of green tea":["Could you ~ when the waiter comes back?", "Khi phục vụ quay lại, bạn gọi giúp một ấm trà xanh nhé?"],
+    "order a jug of lemonade":["Let's ~ for the kids.", "Mình gọi một bình nước chanh cho bọn trẻ nhé."],
+    "make a mango smoothie":["One ripe mango is enough to ~.", "Một quả xoài chín là đủ để làm một ly sinh tố xoài."],
+    "try a chocolate milkshake":["Would you like to ~ made with oat milk?", "Bạn có muốn thử một ly sữa lắc sô-cô-la làm từ sữa yến mạch không?"],
+    "pay for a large iced coffee":["I only had enough cash to ~.", "Mình chỉ có đủ tiền mặt để trả cho một ly cà phê đá lớn."],
+    "take a photo of a pot of ginger tea":["How do you ~ so the steam shows up?", "Làm sao chụp ảnh một ấm trà gừng mà vẫn thấy hơi nước bốc lên?"],
+    "ask for a strawberry smoothie":["Can I ~ instead of the banana one that comes with lunch?", "Mình có thể xin một ly sinh tố dâu thay cho ly sinh tố chuối đi kèm bữa trưa không?"],
+    "plan a family picnic":["Let's ~ while the kids are off school.", "Mình lên kế hoạch cho cả nhà đi dã ngoại dịp bọn trẻ được nghỉ học nhé."],
+    "tell you about a walking tour":["Did I ~ we took through the old town?", "Mình kể bạn nghe về chuyến đi bộ tham quan phố cổ của bọn mình chưa?"],
+    "postpone a camping trip":["We had to ~ because our tent leaked.", "Bọn mình phải hoãn chuyến cắm trại vì lều bị dột."],
+    "organise a bike ride":["Our club wants to ~ along the river.", "Câu lạc bộ của mình muốn tổ chức một buổi đạp xe dọc bờ sông."],
+    "tell you about a beach outing":["Let me ~ that ended in a thunderstorm.", "Để mình kể bạn nghe về chuyến đi biển kết thúc bằng một trận giông."],
+    "invite friends to join us on a walking tour":["Can I ~ if there are still places left?", "Nếu còn chỗ thì mình mời bạn bè đi bộ tham quan cùng được không?"],
+    "plan a boat trip":["We used a map of the islands to ~.", "Bọn mình dùng bản đồ các đảo để lên kế hoạch đi thuyền."],
+    "join a fishing trip":["You don't need your own rod to ~.", "Bạn không cần có cần câu riêng mới được tham gia chuyến đi câu."],
+    "postpone a group hike":["The guide decided to ~ until the trail reopened.", "Hướng dẫn viên quyết định hoãn chuyến đi bộ đường dài của cả nhóm cho đến khi đường mòn mở lại."],
+    "organise a day trip":["Could we ~ to the coast by train?", "Mình tổ chức một chuyến đi tàu ra biển rồi về trong ngày được không?"],
+    "postpone a family picnic":["We hate having to ~ at the last minute.", "Nhà mình rất ngại phải hoãn buổi dã ngoại gia đình vào phút chót."],
+    "organise a camping trip":["Two parents offered to ~ for the class.", "Hai phụ huynh ngỏ ý tổ chức một chuyến cắm trại cho cả lớp."],
+    "tell you about a bike ride":["Did I ever ~ I took across the border?", "Mình đã kể bạn nghe về lần mình đạp xe qua biên giới chưa?"],
+    "invite friends to join us on a beach outing":["The school lets us ~ once a year.", "Mỗi năm trường cho phép bọn mình mời bạn bè đi biển cùng một lần."],
+    "plan a walking tour":["This app helps you ~ around the city.", "Ứng dụng này giúp bạn lên kế hoạch đi bộ tham quan thành phố."],
+    "join a boat trip":["Can children ~ without their parents?", "Trẻ em có thể tham gia chuyến đi thuyền mà không có bố mẹ đi cùng không?"],
+    "postpone a fishing trip":["Strong winds made us ~ until Sunday.", "Gió lớn khiến bọn mình phải hoãn chuyến đi câu đến Chủ nhật."],
+    "organise a group hike":["Would you help me ~ for beginners?", "Bạn giúp mình tổ chức một chuyến đi bộ đường dài theo nhóm cho người mới bắt đầu nhé?"],
+    "tell you about a day trip":["I'd like to ~ that cost us less than ten pounds each.", "Mình muốn kể bạn nghe về một chuyến đi trong ngày mà mỗi người chỉ tốn chưa đến mười bảng."],
+    "invite friends to join us on a weekend getaway":["We sometimes ~ in the mountains.", "Thỉnh thoảng bọn mình mời bạn bè lên núi nghỉ cuối tuần cùng."],
+    "tell you about a camping trip":["Let me ~ where we forgot the tent.", "Để mình kể bạn nghe về lần đi cắm trại mà bọn mình quên mang lều."],
+    "invite friends to join us on a bike ride":["You can ~ through the club's app.", "Bạn có thể dùng ứng dụng của câu lạc bộ để mời bạn bè cùng đi đạp xe."],
+    "plan a beach outing":["Check the tide times before you ~.", "Nhớ xem giờ thủy triều lên xuống trước khi lên kế hoạch đi biển."],
+    "join a walking tour":["Where can I ~ of the old market?", "Mình có thể tham gia chuyến đi bộ tham quan khu chợ cổ ở đâu?"],
+    "postpone a boat trip":["Fog forced the captain to ~.", "Sương mù buộc thuyền trưởng phải hoãn một chuyến đi thuyền."],
+    "organise a fishing trip":["My brother asked me to ~ for his birthday.", "Anh trai nhờ mình tổ chức một chuyến đi câu nhân dịp sinh nhật anh ấy."],
+    "tell you about a group hike":["Did I ~ we went on last weekend?", "Mình đã kể bạn nghe về chuyến đi bộ đường dài cùng nhóm cuối tuần trước chưa?"],
+    "invite friends to join us on a day trip":["There's room on the coach to ~ to Bath.", "Xe khách còn chỗ nên mình có thể mời bạn bè cùng đi Bath trong ngày."],
+    "plan a weekend getaway":["Help me ~ as a surprise for Mum.", "Giúp mình lên kế hoạch cho một kỳ nghỉ cuối tuần để tạo bất ngờ cho mẹ nhé."],
+    "tell you about a family picnic":["I have to ~ where a goat ate our sandwiches.", "Mình phải kể bạn nghe về buổi dã ngoại gia đình hôm bọn mình bị một con dê ăn mất bánh mì kẹp."],
+    "invite friends to join us on a camping trip":["We usually ~ at the start of summer.", "Đầu hè bọn mình thường mời bạn bè đi cắm trại cùng."],
+    "plan a bike ride":["Can we ~ that avoids the main road?", "Mình lên kế hoạch đạp xe theo một lộ trình tránh đường lớn được không?"],
+    "join a beach outing":["New students can ~ on Saturday.", "Học sinh mới có thể tham gia chuyến đi biển vào thứ Bảy."],
+    "postpone a walking tour":["The guide had to ~ because of the heat.", "Trời nóng quá nên hướng dẫn viên phải hoãn chuyến đi bộ tham quan."],
+    "organise a boat trip":["Our hotel can ~ at sunset.", "Khách sạn của chúng tôi có thể tổ chức chuyến đi thuyền lúc hoàng hôn."],
+    "tell you about a fishing trip":["Did Dad ~ he took with Grandpa?", "Bố đã kể bạn nghe về lần bố đi câu cùng ông chưa?"],
+    "invite friends to join us on a group hike":["Please ask the guide before you ~.", "Bạn nhớ hỏi hướng dẫn viên trước khi mời bạn bè cùng tham gia chuyến đi bộ đường dài theo nhóm nhé."],
+    "invite friends to a family picnic":["Is it all right to ~?", "Mời bạn bè đến buổi dã ngoại của gia đình có được không?"],
+    "plan a camping trip":["How far ahead should we ~ in a national park?", "Nên lên kế hoạch cắm trại trong vườn quốc gia trước bao lâu?"],
+    "join a bike ride":["I was nervous about asking to ~ with the club.", "Mình thấy hồi hộp khi xin tham gia một buổi đạp xe cùng câu lạc bộ."],
+    "postpone a beach outing":["The school decided to ~ until the water was safe for swimming.", "Trường quyết định hoãn chuyến đi biển cho đến khi có thể bơi an toàn."],
+    "organise a walking tour":["Local students helped us ~ of the village.", "Các bạn học sinh địa phương giúp bọn mình tổ chức chuyến đi bộ tham quan làng."],
+    "tell you about a boat trip":["Did she ~ she took down the Mekong?", "Cô ấy đã kể bạn nghe về chuyến đi thuyền xuôi dòng Mê Kông chưa?"],
+    "invite friends to join us on a fishing trip":["I want to ~ on the lake next month.", "Mình muốn mời bạn bè cùng đi câu trên hồ vào tháng tới."],
+    "plan a group hike":["We're meeting tonight to ~ for next weekend.", "Tối nay bọn mình gặp nhau để lên kế hoạch đi bộ đường dài theo nhóm vào cuối tuần tới."],
+    "join a day trip":["For an extra ten euros, you can ~ to the island.", "Trả thêm mười euro là bạn có thể tham gia chuyến đi ra đảo và về trong ngày."],
     "pick up my cousins":["I'm borrowing a van to ~ at the station.", "Mình mượn xe chở khách để ra ga đón mấy anh chị em họ."],
     "greet our guests from Hue":["Let's ~ with some hot tea.", "Mình pha trà nóng đón các vị khách từ Huế nhé."],
     "pick up our new neighbours":["Could you ~ on your way to the party?", "Trên đường đến bữa tiệc, bạn ghé đón mấy người hàng xóm mới của chúng ta nhé?"],
@@ -1731,7 +1912,8 @@ phraseFamilies.forEach((line,index)=>{
   nouns.forEach(([noun,meaning],k)=>{
    if(skip.includes(round*10+k))return
    const v=(round+k)%actions.length
-   const [verb,action]=actions[v]
+   const [baseVerb,action]=actions[v]
+   const verb=baseVerb==='invite friends to'&&noun!=='a family picnic'?'invite friends to join us on':baseVerb
    const en=verb+' '+noun
    const vi=verb==='log'?'ghi nhận '+meaning+' vào hệ thống':en==='file the application form'?'nộp đơn đăng ký':verb==='slice'?'thái '+meaning+' thành lát':verb==='dice'?'thái '+meaning+' thành hạt lựu':verb==='grate'?'bào '+meaning+' thành sợi':verb==='feed'?'cho '+meaning+' ăn':verb==='shortlist'?'đưa '+meaning+' vào danh sách rút gọn':verb==='pack'&&index===0?'xếp '+meaning+' vào hành lý':action+' '+meaning
    const [scene,translated]=k<6?actionsForTopic[v]:objectScenes[index*4+k-6]
@@ -1901,12 +2083,12 @@ function frameTest(course,part){
   const sentence=frame.replace('~',w.en)
   const translated=id===3?'Cuối cùng mình cũng tìm được máy ảnh rồi.':vn.replace('~',w.vi).replace(' của mình','')
   const reasons=frameReasons[id].split('|')
-  return {phraseTest:true,p:frame.replace(a,'___').replace('~',w.en)+'\n'+translated,a,o:desk.shuffle([a,...wrong]),phraseNotes:Object.fromEntries(wrong.map((x,k)=>[x,reasons[k]])),e:sentence+' — '+translated+' · '+tip}
+  return {phraseTest:true,course,skill:'Ngữ pháp',p:frame.replace(a,'___').replace('~',w.en)+'\n'+translated,a,o:desk.shuffle([a,...wrong]),phraseNotes:Object.fromEntries(wrong.map((x,k)=>[x,reasons[k]])),e:sentence+' — '+translated+' · '+tip}
  })
  desk.quiz(desk.shuffle(questions),120,names[course]+' · Cấu trúc '+(part+1),'<button onclick="studyHub.units('+course+')">Chọn đề khác</button>')
 }
 // Keep near-synonyms out of the same question, including pairs of distractors.
-const overlappingActions=[['file','archive'],['explain','clarify'],['greet','pick up'],['return','exchange'],['examine','assess'],['book','confirm'],['monitor','track'],['analyse','interpret'],['study','interpret'],['measure','estimate'],['explain','interpret'],['review','revise'],['assess','investigate']]
+const overlappingActions=[['order','ask for'],['play','perform'],['file','archive'],['explain','clarify'],['greet','pick up'],['return','exchange'],['examine','assess'],['book','confirm'],['monitor','track'],['analyse','interpret'],['study','interpret'],['measure','estimate'],['explain','interpret'],['review','revise'],['assess','investigate']]
 function distinctPhrase(x,y){
  if(x.en===y.en||x.vi===y.vi)return false
  if(!x.noun||!y.noun)return true
@@ -1929,6 +2111,16 @@ function phraseChoices(q,choice){
 }
 
 Object.assign(studyHub,{
+ refreshSavedPhrases(){
+  const words=this.data.words||{}
+  for(const [old,w] of Object.entries(words)){
+   if(!old.startsWith('invite friends to a '))continue
+   const current=phraseUnits[w.unit]?.words[w.slot]
+   if(!current||current.en!==old.replace('invite friends to ','invite friends to join us on ')||Object.hasOwn(words,current.en))continue
+   words[current.en]={...w,...current,p:current.s.replace(current.en,'___')}
+   delete words[old]
+  }
+ },
  savedWords(){
   const list=Object.values(this.data.words||{}).map(w=>{
    const current=phraseUnits[w.unit]?.words[w.slot]
@@ -1993,12 +2185,17 @@ Object.assign(studyHub,{
   const frameId=phraseFrames.findIndex(([frame])=>frame===u.frame)
   const sample=grammarWords[frameId]
   const illustrated=sample?'<p lang="en">'+safe(u.frame.replace('~',sample.en))+'</p><small>'+safe(frameId===3?'Cuối cùng mình cũng tìm được máy ảnh rồi.':u.vn.replace('~',sample.vi).replace(' của mình',''))+'</small>':''
-  desk.modal(u.title,'<div class="filters"><button onclick="studyHub.backToUnits('+u.course+')">← Chủ đề</button><button onclick="studyHub.notes()">Sổ tay</button><button onclick="studyHub.unitTest('+i+')">Làm đề</button></div><section class="panel"><b>'+safe(u.frame.replace('~','…'))+'</b><p>'+safe(u.vn.replace('~','…'))+'</p>'+safe(u.tip)+illustrated+'</section><h3>Cụm từ theo ngữ cảnh</h3>'+u.words.map(w=>this.phraseRow(w)).join('')+'<div class="filters"><button onclick="studyHub.unit('+list[(pos+list.length-1)%list.length].id+')">← Bài trước</button><button onclick="studyHub.unit('+list[(pos+1)%list.length].id+')">Bài tiếp →</button></div>')
+  desk.modal(u.title,'<div class="filters"><button onclick="studyHub.backToUnits('+u.course+')">← Chủ đề</button><button onclick="studyHub.notes()">Sổ tay</button><button onclick="studyHub.unitTest('+i+')">Làm đề</button><button onclick="studyHub.unitTest('+i+',true)">Nghe chọn nghĩa</button></div><section class="panel"><b>'+safe(u.frame.replace('~','…'))+'</b><p>'+safe(u.vn.replace('~','…'))+'</p>'+safe(u.tip)+illustrated+'</section><h3>Cụm từ theo ngữ cảnh</h3>'+u.words.map(w=>this.phraseRow(w)).join('')+'<div class="filters"><button onclick="studyHub.unit('+list[(pos+list.length-1)%list.length].id+')">← Bài trước</button><button onclick="studyHub.unit('+list[(pos+1)%list.length].id+')">Bài tiếp →</button></div>')
  },
- unitTest(i){
+ unitMenu(i,listening){
+  const u=phraseUnits[i]
+  const next=phraseUnits.slice(i+1).find(x=>x.course===u.course)
+  return '<div class="filters"><button onclick="studyHub.unit('+i+')">Xem bài</button><button onclick="studyHub.backToUnits('+u.course+')">Chọn đề khác</button>'+(next?'<button onclick="studyHub.unitTest('+next.id+','+listening+')">Đề tiếp theo →</button>':'')+'</div>'
+ },
+ unitTest(i,listening=false){
   const u=phraseUnits[i]
   const qs=u.words.map((w,j)=>{
-   const reverse=j%2===1,a=reverse?w.vi:w.en
+   const reverse=listening||j%2===1,a=reverse?w.vi:w.en
    const pool=desk.shuffle(u.words.filter(x=>distinctPhrase(x,w)))
    const others=[]
    if(u.family){
@@ -2012,9 +2209,11 @@ Object.assign(studyHub,{
    const {e,notes}=phraseExplanation(w,others,u)
    const phraseNotes=Object.fromEntries(others.map(x=>[reverse?x.vi:x.en,(reverse?'“'+x.en+'” · ':'')+notes[x.en]]))
    const p=reverse?'Cụm “'+w.en+'” trong câu sau nghĩa là gì?\n'+w.s:w.translation+'\n'+w.s.replace(w.en,'___')
-   return {phraseTest:true,p,a,o:desk.shuffle([a,...Object.keys(phraseNotes)]),e,phraseNotes}
+   return {phraseTest:true,phraseUnit:i,course:u.course,skill:listening?'Nghe':'Từ vựng',
+    p:listening?'Chọn nghĩa của cụm từ vừa nghe.':p,listen:listening?w.en:'',a,
+    o:desk.shuffle([a,...Object.keys(phraseNotes)]),e,phraseNotes}
   })
-  desk.quiz(desk.shuffle(qs),180,'Đề '+(i+1)+' · '+u.title,'<div class="filters"><button onclick="studyHub.unit('+i+')">Xem bài</button><button onclick="studyHub.backToUnits('+u.course+')">Chọn đề khác</button></div>')
+  desk.quiz(desk.shuffle(qs),listening?0:180,(listening?'Nghe · ':'Đề ')+(i+1)+' · '+u.title,this.unitMenu(i,listening))
  },
  notebookList(query=''){
   const words=this.savedWords().filter(w=>norm(w.en+' '+w.vi).includes(norm(query)))

@@ -840,7 +840,19 @@ html body #quickForm button.item:active{border-color:var(--accent)}
 .answerContext p[lang=en]{font-weight:600;line-height:1.5;margin:0;color:var(--ink)}
 .answerContext p[lang=vi]{font-weight:400;line-height:1.55;margin:5px 0 0;color:var(--muted)}
 #quickForm .item{min-height:48px;text-align:left}
-#quickResult,#resultPlus{overflow-wrap:anywhere}
+#quickResult,#resultPlus,#previousFeedback,#quizNotePanel{overflow-wrap:anywhere}
+@media(max-width:720px),(max-height:500px){
+ .studyDrawer #quickForm:has(#quickAnswer){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+ .studyDrawer #quickAnswer{width:100%;box-sizing:border-box;margin:0;min-height:46px}
+ .studyDrawer #quickForm button,.studyDrawer #quickAdvance{min-height:46px}
+ .studyDrawer #quickAdvance{display:block;width:100%;justify-content:center;text-align:center;margin:12px 0 4px}
+ .studyDrawer #quizNotePanel textarea{box-sizing:border-box;width:100%;resize:vertical}
+ .studyDrawer :is(#previousFeedback,#quizNotePanel) summary{padding:12px 0;line-height:1.45}
+ .studyDrawer #quickResult{scroll-margin-top:64px}
+}
+@media(max-width:380px){
+ .studyDrawer #quickForm:has(#quickAnswer){grid-template-columns:minmax(0,1fr)}
+}
 
 #learnTools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:16px 24px;margin-top:14px}
 .toolGroup{min-width:0}

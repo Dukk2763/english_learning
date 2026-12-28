@@ -273,6 +273,7 @@ const desk={
  },
  quizNote(q,title){
   const wrap=document.createElement('details')
+  wrap.id='quizNotePanel'
   wrap.innerHTML='<summary>Ghi chú hoặc báo lỗi câu này</summary><label>Nội dung<textarea rows="3" maxlength="1500"></textarea></label><div class="filters"><button type="button">Lưu ghi chú</button><button type="button">Báo lỗi</button></div><small role="status">Lưu trên thiết bị này và trong bản sao lưu.</small>'
   const input=wrap.querySelector('textarea'),status=wrap.querySelector('small')
   const key=title+' · '+q.p+(q.listen?' · '+(q.reflex?q.listen:q.a):'')
@@ -332,7 +333,7 @@ const desk={
   })
  },
 
- shuffle(a){a=a.slice();for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},
+ shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},
  play(mode=0,due=false){
   const rows=this.shuffle(deck.filter(w=>!due||learning.cards[w.key]?.day<=dayKey()))
   if(!rows.length)return this.modal('Ôn tập','Chưa có thẻ đến hạn.')
@@ -435,10 +436,17 @@ const desk={
    if(el('quickAnswer')){
     if(q.deferFeedback)form.querySelector('button').textContent='Gửi đáp án'
     const input=el('quickAnswer')
-    input.value=resume?.typed||''
+    input.value=draft.typed
     this.data.quizzes[key].typed=input.value
     input.setAttribute("aria-label","Câu trả lời")
-    input.oninput=()=>{this.data.quizzes[key].typed=input.value;this.save()}
+    input.enterKeyHint='done'
+    input.spellcheck=false
+    input.setAttribute('autocorrect','off')
+    input.setAttribute('autocapitalize','none')
+    input.oninput=()=>{
+     input.setCustomValidity('')
+     if(this.data.quizzes[key]&&!form.hidden){this.data.quizzes[key].typed=input.value;this.save()}
+    }
    }
    if(resume&&log.length&&!q.deferFeedback){
     const {q:prev,choice,ok}=log.at(-1)
@@ -493,16 +501,29 @@ const desk={
      transcript.innerHTML='<summary>Lời thoại</summary><p lang="en">'+safe(q.script||q.listen)+'</p>'
      el('quickResult').insertBefore(transcript,el('quickAdvance'))
     }
-    if(q.guide)el('quickResult').insertAdjacentHTML('beforeend',studyHub.reasons(q))
+    if(q.guide)el('quickAdvance').insertAdjacentHTML('beforebegin',studyHub.reasons(q))
     this.quizNote(q,title)
-    el('quickAdvance').onclick=next
+    const advance=el('quickAdvance')
+    if(log.length===qs.length)advance.textContent='Xem kết quả'
+    advance.onclick=next
     requestAnimationFrame(()=>{
      const result=el('quickResult')
      if(form.isConnected&&form.hidden&&result&&result.getBoundingClientRect().bottom>this.dialog.getBoundingClientRect().bottom)
       result.scrollIntoView({block:'start'})
     })
    }
-   form.onsubmit=e=>{e.preventDefault();check(el('quickAnswer').value)}
+   form.onsubmit=e=>{
+    e.preventDefault()
+    const answer=el('quickAnswer')
+    if(!answer||form.hidden)return
+    if(!answer.value.trim()){
+     answer.setCustomValidity('Hãy nhập câu trả lời trước khi gửi.')
+     answer.reportValidity()
+     return
+    }
+    answer.blur()
+    check(answer.value.trim())
+   }
    if(q.o.length)Array.from(form.children).forEach((b,i)=>b.onclick=()=>check(q.o[i]))
   }
   if(log.length>=qs.length||seconds&&Date.now()-start>=seconds*1000)return finish()
