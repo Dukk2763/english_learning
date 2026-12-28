@@ -155,7 +155,7 @@ function wordList(t){return '<details><summary>Học 8 từ và nghe phát âm</
 let filter=-1
 function vocabulary(c=-1,query='',pg=0){
 page=4;filter=c
-render(heading('Kho từ vựng',link('Ôn thẻ','flashHome()'))+picJump()+`<input id="search" type="search" placeholder="Tìm từ, nghĩa hoặc chủ đề…" aria-label="Tra từ" oninput="lookup()"><div class="filters">${['Tất cả',...names].map((n,i)=>`<button onclick="lookup(${i-1})">${n}</button>`).join('')}</div><div id="results"></div>`)
+render(heading('Kho từ vựng',link('Ôn thẻ','flashHome()'))+`<div class="filters"><button onclick="studyHub.notes()">Sổ tay của tôi</button><button onclick="studyHub.units(${c<0?0:c})">36 chủ đề mới</button></div>`+picJump()+`<input id="search" type="search" placeholder="Tìm từ, nghĩa hoặc chủ đề…" aria-label="Tra từ" oninput="lookup()"><div class="filters">${['Tất cả',...names].map((n,i)=>`<button onclick="lookup(${i-1})">${n}</button>`).join('')}</div><div id="results"></div>`)
 el('search').value=query
 lookup(c,pg)
 }
@@ -168,12 +168,13 @@ function vocabularyIndex(){
   const group=groupsByTopic[w.t]
   group.words.push({w,en:norm(w.en),vi:norm(w.vi)})
  }
+ for(const u of phraseUnits)groupsByTopic.push({t:u,i:-1,words:u.words.map(w=>({w,en:norm(w.en),vi:norm(w.vi)}))})
  wordIndex=groupsByTopic.map(g=>({...g,title:norm(g.t.title)}))
  return wordIndex
 }
 function vocabularyRow(w){
  const audio=w.photo!=null?'picListen('+w.photo+')':'speak(deck['+w.key+'].en)'
- return `<div class="word">${starButton(w.key)}<button onclick="${audio}">▷ ${safe(w.en)}</button> ${safe(w.vi)}<p lang="en">${safe(w.example)}</p></div>`
+ return `<div class="word">${starButton(w.key)}<button onclick="${audio}">▷ ${safe(w.en)}</button> ${safe(w.vi)}<p lang="en">${safe(w.example)}</p>${w.translation?'<small>'+safe(w.translation)+'</small>':''}</div>`
 }
 function lookup(c=filter,pg=0){
  filter=c
@@ -195,6 +196,7 @@ function lookup(c=filter,pg=0){
  const pictureCount=query?picWords.filter(w=>picIn(w.t,picFilterForCourse(c))&&picMatches(w,query)).length:0
  const pictures=pictureCount?'<button class="item" onclick="picHome(picFilterForCourse(filter),el(&quot;search&quot;).value)">'+pictureCount+' thẻ hình có IPA và âm thanh '+arrow+'</button>':''
  const html=groups.slice(pg*12,pg*12+12).map(({t,i,matches,rank})=>{
+  if(i===-1)return `<details class="panel" ${query&&rank<=1?'open':''}><summary>${safe(t.title)}<small>${names[t.course]} · ${matches.length} mục</small></summary><p>${safe(t.tip)}</p>${matches.map(({w})=>studyHub.phraseRow(w)).join('')}<button onclick="studyHub.unitTest(${t.id})">Làm đề 3 phút</button></details>`
   const practice=i<topics.length?modes.map((m,k)=>`<button onclick="intro(${t.first+k})">${m}</button>`).join(''):i<345?`<button onclick="picTopic(${i-45})">Xem thẻ hình</button>`:t.i!=null?`<button onclick="lab('patterns',${t.i},1)">Luyện cấu trúc</button>`:t.field?`<button onclick="fieldHome(${t.field})">Luyện 10 câu</button>`:i>=645?`<button onclick="schoolPaper(${i-644},true)">Luyện 10 câu</button>`:''
   return `<details class="panel" ${query&&rank<=1?'open':''}><summary>${safe(t.title)}<small>${names[t.course]} · ${matches.length} mục</small></summary>${t.tip?'<p>'+safe(t.tip)+'</p>':''}${matches.map(({w})=>vocabularyRow(w)).join('')}<div class="filters"><button onclick="beginCards(${i})">Ôn thẻ</button>${practice}</div></details>`
  }).join('')

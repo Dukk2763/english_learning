@@ -52,6 +52,7 @@ function examHome(){
  visit('/thi-thu','Phòng thi thử')
  render(heading('Phòng thi thử')+`
  <div class="examShortcuts">
+ <button onclick="studyHub.units()">36 đề cụm từ · 3 phút</button>
  <button onclick="studyHub.school()">THPT theo chuyên đề</button>
  <button onclick="studyHub.custom()">Tạo đề theo kỹ năng</button>
  <button onclick="desk.drills()">Luyện thi nhanh</button>

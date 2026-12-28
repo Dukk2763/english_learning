@@ -254,7 +254,12 @@ const studyHub={
  },
  notes(){
   const d=this.data
-  desk.modal('Sổ tay','<div class="filters"><button onclick="studyHub.addWord()">Thêm từ</button><button onclick="studyHub.printNotes()">In / PDF</button><button onclick="studyHub.exportWords()">Xuất CSV</button></div><label>Nhập TXT, CSV hoặc XLSX · hai cột Anh và Việt, trang tính đầu<input type="file" accept=".txt,.csv,.tsv,.xlsx" onchange="studyHub.importWords(this.files[0])"></label><div id="importResult"></div><h3>Đoạn đã lưu</h3>'+(d.excerpts||[]).map((x,j)=>'<section class="panel"><b>'+safe(x.text)+'</b><p>'+safe(x.note)+'</p><button class="link" onclick="desk.open(desk.data.excerpts['+j+'])">Về bài</button> <button class="link" onclick="studyHub.removeClip('+j+')">Xóa</button></section>').join('')+'<h3>Từ cá nhân</h3>'+Object.values(d.words||{}).map(w=>'<p>'+safe(w.en)+' · '+safe(w.vi)+'</p>').join('')+'<h3>Ghi chú bài học</h3>'+Object.values(d.notes||{}).map(t=>'<p>'+safe(t)+'</p>').join(''))
+  desk.modal('Sổ tay',`<div class="filters"><button onclick="studyHub.addWord()">Thêm từ</button><button onclick="studyHub.units()">Học cụm từ</button></div>
+  <input type="search" id="bookQuery" aria-label="Tìm trong sổ tay" placeholder="Tìm từ hoặc nghĩa…" oninput="studyHub.notebookList(this.value)">
+  <p id="bookCount"></p><div class="filters"><button id="bookLearn" onclick="studyHub.learnWords(true)">Ôn từ chưa nhớ</button><button id="bookReview" onclick="studyHub.learnWords(false)">Ôn tất cả</button></div>
+  <details><summary>Nhập từ, xuất CSV hoặc in</summary><div class="filters"><button onclick="studyHub.printNotes()">In / PDF</button><button onclick="studyHub.exportWords()">Xuất CSV</button></div><label>Nhập TXT, CSV hoặc XLSX · hai cột Anh và Việt, trang tính đầu<input type="file" accept=".txt,.csv,.tsv,.xlsx" onchange="studyHub.importWords(this.files[0])"></label></details><div id="importResult" role="status"></div>
+  <div id="bookList"></div><button id="bookMore">Xem thêm</button>`+'<h3>Đoạn đã lưu</h3>'+(d.excerpts||[]).map((x,j)=>'<section class="panel"><b>'+safe(x.text)+'</b><p>'+safe(x.note)+'</p><button class="link" onclick="desk.open(desk.data.excerpts['+j+'])">Về bài</button> <button class="link" onclick="studyHub.removeClip('+j+')">Xóa</button></section>').join('')+'<h3>Ghi chú bài học</h3>'+Object.values(d.notes||{}).map(t=>'<p>'+safe(t)+'</p>').join(''))
+  this.notebookList()
  },
  removeClip(j){if(confirm('Xóa đoạn đã lưu?')){this.data.excerpts.splice(j,1);desk.save();main.querySelectorAll('.userMark').forEach(m=>m.replaceWith(m.textContent));this.restoreMarks();this.notes()}},
  addWord(){
@@ -287,11 +292,11 @@ const studyHub={
  exportWords(){
   const esc=x=>'"'+x.replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"'
   const a=document.createElement('a')
-  a.href=URL.createObjectURL(new Blob(['\ufeff'+Object.values(this.data.words||{}).map(w=>esc(w.en)+','+esc(w.vi)).join('\r\n')],{type:'text/csv'}))
+  a.href=URL.createObjectURL(new Blob(['\ufeff'+this.savedWords().map(w=>esc(w.en)+','+esc(w.vi)).join('\r\n')],{type:'text/csv'}))
   a.download='lingo.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
  },
  printNotes(){
-  this.print('Sổ tay Lingo',[...Object.values(this.data.words||{}).map(w=>w.en+' — '+w.vi),...Object.values(this.data.notes||{}),...(this.data.excerpts||[]).map(x=>x.text+' — '+x.note),...Object.keys(learning.errors).map(k=>{try{return describeError(k)?.prompt}catch{return ''}}).filter(Boolean)])
+  this.print('Sổ tay Lingo',[...this.savedWords().map(w=>w.en+' — '+w.vi),...Object.values(this.data.notes||{}),...(this.data.excerpts||[]).map(x=>x.text+' — '+x.note),...Object.keys(learning.errors).map(k=>{try{return describeError(k)?.prompt}catch{return ''}}).filter(Boolean)])
  },
  print(title,lines){
   const win=window.open('','_blank')
@@ -668,3 +673,153 @@ studyHub.language=function(mode){
  const qs=mode?pairs.map(([body,p,a,b,e])=>({body,p,a,o:desk.shuffle([a,b]),e,skill:'Từ vựng'})):scenes.map(([body,listen,a,b,c,e])=>({body,listen,p:'Chọn lời đáp phù hợp',a,o:desk.shuffle([a,b,c]),e:listen+' · '+e,reflex:true,skill:'Nghe',course:1}))
  desk.quiz(desk.shuffle(qs),mode?0:160,mode?'Phân biệt nghĩa và cách dùng':'Phản xạ nghề nghiệp')
 }
+
+// Keep these text lessons separate from the numbered flashcard deck and its saved progress.
+const phraseUnits=`Tìm đồ thất lạc|Has anyone seen my ~?|Có ai thấy ~ của mình không?|Has anyone seen dùng để hỏi xem có ai đã thấy món đồ mình vẫn đang tìm không.|bus pass/thẻ xe buýt|spare key/chìa khóa dự phòng|phone charger/bộ sạc điện thoại|reading glasses/kính đọc sách|pencil case/hộp bút|lunch bag/túi đựng đồ ăn trưa
+Sắp hết đồ|We're running low on ~.|Nhà mình sắp hết ~ rồi.|Run low on diễn tả lượng còn lại rất ít. Run out of nghĩa là hết hẳn.|dishwasher tablets/viên rửa bát|laundry powder/bột giặt|cling film/màng bọc thực phẩm|cooking oil/dầu ăn|toothpaste/kem đánh răng|bin bags/túi rác
+Nhờ người mua hộ|Could you pick up ~ on your way home?|Lúc về bạn mua hộ mình ~ được không?|Pick up ở đây là ghé mua. Sau could dùng động từ nguyên thể.|a loaf of rye bread/một ổ bánh mì lúa mạch đen|a carton of oat milk/một hộp sữa yến mạch|a jar of honey/một lọ mật ong|a bunch of mint/một bó bạc hà|a bag of ice/một túi đá|a dozen eggs/một tá trứng
+Hẹn gặp|Let's meet by ~ at noon.|Trưa nay mình gặp nhau cạnh ~ nhé.|By trước địa điểm nghĩa là cạnh. At noon chỉ đúng giữa trưa.|the luggage lockers/dãy tủ gửi hành lý|the fountain/đài phun nước|the bike rack/giá để xe đạp|the side entrance/lối vào bên hông|the clock tower/tháp đồng hồ|the flower stall/quầy hoa
+Lần đầu trải nghiệm|It's my first time ~.|Đây là lần đầu mình ~.|Sau my first time có thể dùng cụm V-ing để nói về trải nghiệm đang diễn ra.|travelling alone/đi du lịch một mình|making dumplings/làm bánh há cảo|riding a scooter/đi xe tay ga|staying in a hostel/ở nhà nghỉ tập thể|using chopsticks/dùng đũa|camping overnight/cắm trại qua đêm
+Mượn đồ|Would you mind lending me ~?|Bạn có phiền cho mình mượn ~ không?|Sau mind dùng V-ing. Người đưa đồ dùng lend, người nhận dùng borrow.|a raincoat/một chiếc áo mưa|a tape measure/một chiếc thước dây|a power bank/một viên pin dự phòng|a bottle opener/một cái mở nắp chai|a spare helmet/một chiếc mũ bảo hiểm dự phòng|a pair of scissors/một cái kéo
+Thay đổi thói quen|I've cut down on ~ lately.|Gần đây mình đã bớt ~.|Cut down on là giảm bớt chứ chưa hẳn từ bỏ. Lately thường đi cùng hiện tại hoàn thành.|sugary drinks/uống nước ngọt|late-night snacks/ăn khuya|late-night scrolling/lướt điện thoại khuya|impulse buys/mua đồ tùy hứng|takeaway meals/ăn đồ mua về|salty foods/ăn đồ mặn
+Đi lại hằng ngày|It takes me ten minutes to ~.|Mình mất mười phút để ~.|It takes + người + thời gian + to V cho biết ai mất bao lâu để làm việc gì.|walk to the pier/đi bộ ra bến tàu|cycle to campus/đạp xe đến trường|find a parking spot/tìm chỗ đỗ xe|walk through the underpass/đi bộ qua hầm chui|get through security/qua cửa kiểm tra an ninh|reach the main road/ra đến đường lớn
+Dặn nhau trước khi đi|Don't forget to ~ before you leave.|Trước khi đi nhớ ~ nhé.|Forget to V là quên việc cần làm. Forget doing là không nhớ mình từng làm việc đó.|switch off the fan/tắt quạt|water the herbs/tưới rau thơm|shut the skylight/đóng cửa sổ mái|unplug the kettle/rút phích cắm ấm đun nước|feed the kitten/cho mèo con ăn|take out the rubbish/mang rác đi đổ
+Đề nghị ăn uống|How about ~ for lunch?|Trưa nay ăn ~ nhé?|How about + danh từ gợi ý một lựa chọn. Nếu dùng động từ thì thêm ing.|grilled mackerel/cá thu nướng|pumpkin soup/súp bí đỏ|steamed rice rolls/bánh cuốn|a tuna sandwich/bánh mì kẹp cá ngừ|stir-fried noodles/mì xào|a chicken wrap/bánh cuốn thịt gà kiểu tortilla
+Hỏi giờ mở cửa|Do you know when ~ opens?|Bạn có biết mấy giờ ~ mở cửa không?|Câu hỏi gián tiếp giữ trật tự chủ ngữ trước opens. Không thêm does sau when.|the corner shop/cửa hàng ở góc phố|the village bakery/tiệm bánh trong làng|the public pool/bể bơi công cộng|the repair shop/tiệm sửa đồ|the riverside café/quán cà phê ven sông|the sports centre/trung tâm thể thao
+Kế hoạch cuối tuần|I'm looking forward to ~ this weekend.|Mình rất mong được ~ vào cuối tuần này.|To trong look forward to là giới từ nên theo sau bằng danh từ hoặc V-ing.|sleeping in/ngủ nướng|visiting my cousins/thăm anh chị em họ|exploring the old town/khám phá phố cổ|baking with Mum/làm bánh với mẹ|catching up with friends/hàn huyên cùng bạn bè|trying out my new tent/dùng thử chiếc lều mới
+Xử lý hóa đơn|Please attach ~ to your claim.|Vui lòng đính kèm ~ vào hồ sơ đề nghị thanh toán.|Attach A to B phân biệt tài liệu gửi kèm A với hồ sơ nhận tài liệu B.|an itemised invoice/hóa đơn chi tiết từng khoản|proof of payment/bằng chứng thanh toán|a mileage log/nhật ký quãng đường đã đi|a boarding pass/thẻ lên máy bay|the original receipt/biên lai gốc|a signed approval form/phiếu phê duyệt đã ký
+Lùi lịch|We've put off ~ until Friday.|Chúng tôi đã hoãn ~ đến thứ Sáu.|Put off chỉ hoãn, không phải hủy. Until nêu mốc kết thúc thời gian hoãn.|the site inspection/việc kiểm tra hiện trường|the product launch/lễ ra mắt sản phẩm|the budget review/buổi xem xét ngân sách|the safety drill/buổi diễn tập an toàn|the staff briefing/buổi phổ biến thông tin cho nhân viên|the final interview/vòng phỏng vấn cuối
+Bàn giao ca|You're in charge of ~ today.|Hôm nay bạn phụ trách ~.|In charge of đi với danh từ hoặc V-ing để giao trách nhiệm.|counting returned items/kiểm đếm hàng trả lại|locking up the premises/khóa cửa cơ sở cuối ngày|issuing visitor badges/cấp thẻ khách|sorting incoming mail/phân loại thư đến|reconciling receipts/đối chiếu biên lai|training new hires/đào tạo nhân viên mới
+Điều khoản báo giá|The quoted price includes ~.|Giá đã báo bao gồm ~.|Quoted là phân từ bổ nghĩa cho price. Includes chia số ít theo price.|on-site assembly/lắp ráp tại chỗ|return shipping/phí gửi trả hàng|a two-year warranty/bảo hành hai năm|quarterly maintenance/bảo dưỡng hằng quý|custom packaging/bao bì theo yêu cầu|installation fees/phí lắp đặt
+Nhắc hạn|All contractors are required to ~.|Tất cả nhà thầu đều phải ~.|Be required to V nêu nghĩa vụ bắt buộc theo quy định.|log their arrival time/ghi giờ đến|wear protective eyewear/đeo kính bảo hộ|submit a risk assessment/nộp bản đánh giá rủi ro|report safety hazards/báo cáo các mối nguy về an toàn|attend an induction/tham dự buổi hướng dẫn ban đầu|carry valid identification/mang giấy tờ tùy thân còn hiệu lực
+Tình trạng đơn hàng|We're still waiting for ~.|Chúng tôi vẫn đang chờ ~.|Wait for cần giới từ for trước đối tượng được chờ. Still cho thấy việc chờ chưa kết thúc.|an import permit/giấy phép nhập khẩu|a tracking number/mã theo dõi đơn hàng|a replacement part/linh kiện thay thế|dispatch confirmation/xác nhận gửi hàng|the packing list/phiếu đóng gói|an updated delivery date/ngày giao hàng mới
+Phản hồi khách hàng|We apologise for ~.|Chúng tôi xin lỗi vì ~.|Apologise to chỉ người nhận lời xin lỗi. Apologise for chỉ lý do.|the billing error/sai sót khi tính tiền|the long wait/thời gian chờ lâu|the missing attachment/tệp đính kèm bị thiếu|the short notice/thông báo quá gấp|the service interruption/sự gián đoạn dịch vụ|the duplicate charge/khoản tiền bị tính hai lần
+Đề xuất cải tiến|The manager suggested ~.|Quản lý đề xuất ~.|Suggest + V-ing trình bày ý tưởng. Không dùng suggest to do.|extending opening hours/kéo dài giờ mở cửa|merging the two teams/sáp nhập hai nhóm|revising the dress code/sửa quy định trang phục|outsourcing payroll/thuê ngoài dịch vụ tính lương|staggering lunch breaks/bố trí giờ nghỉ trưa lệch nhau|upgrading the checkout system/nâng cấp hệ thống thanh toán
+Phòng họp|Could you arrange for ~ to be delivered by noon?|Bạn có thể thu xếp để ~ được giao trước hoặc đúng trưa không?|Arrange for + vật + to be delivered nhấn mạnh hàng cần giao. By nêu hạn chót.|the spare projector/máy chiếu dự phòng|the nameplates/bảng tên để bàn|the folding chairs/ghế gấp|the printed agendas/chương trình họp đã in|the refreshments/đồ ăn nhẹ và nước uống|the display stands/kệ trưng bày
+Quyền lợi nhân viên|Part-time staff are eligible for ~.|Nhân viên bán thời gian đủ điều kiện hưởng ~.|Eligible for nêu quyền đủ điều kiện nhận, chưa chắc đã nhận.|paid sick leave/nghỉ ốm hưởng lương|a travel allowance/phụ cấp đi lại|tuition reimbursement/hoàn trả học phí|a performance bonus/thưởng theo hiệu suất|subsidised meals/bữa ăn được trợ giá|dental coverage/bảo hiểm nha khoa
+Thay đổi cơ sở|The branch will remain closed while we ~.|Chi nhánh sẽ tiếp tục đóng cửa trong lúc chúng tôi ~.|Remain + tính từ chỉ trạng thái kéo dài. While trong mệnh đề thời gian tương lai dùng hiện tại đơn.|replace the flooring/thay sàn|repair the lift/sửa thang máy|install smoke detectors/lắp đầu báo khói|rewire the building/đi lại hệ thống điện|repaint the lobby/sơn lại sảnh|upgrade the ventilation/nâng cấp hệ thống thông gió
+Hợp đồng|Renewal is subject to ~.|Việc gia hạn phụ thuộc vào ~.|Subject to báo hiệu điều kiện phải đáp ứng, không phải cam kết chắc chắn.|board approval/sự phê duyệt của hội đồng quản trị|a credit check/việc kiểm tra tín dụng|mutual consent/sự đồng thuận của hai bên|a satisfactory inspection/kết quả kiểm tra đạt yêu cầu|funding availability/khả năng bố trí kinh phí|a performance review/đợt đánh giá hiệu suất
+Giới hạn nghiên cứu|The findings may be affected by ~.|Kết quả nghiên cứu có thể bị ảnh hưởng bởi ~.|May be affected by nêu khả năng có tác động mà chưa khẳng định quan hệ nhân quả.|nonresponse bias/sai lệch do không phản hồi|instrument drift/độ trôi của thiết bị đo|seasonal variation/biến động theo mùa|a narrow age range/phạm vi độ tuổi hẹp|missing observations/các quan sát bị thiếu|uneven participation/mức độ tham gia không đồng đều
+Diễn giải biểu đồ|The chart shows a gradual decline in ~.|Biểu đồ cho thấy ~ giảm dần.|A decline in đi với chỉ số thay đổi. A decline of đi với mức giảm.|household spending/chi tiêu hộ gia đình|neonatal mortality/tỷ lệ tử vong ở trẻ sơ sinh|domestic gas use/lượng khí đốt dùng trong gia đình|school enrolment/số học sinh nhập học|average commute times/thời gian đi làm trung bình|rural employment/số việc làm ở nông thôn
+Chính sách đô thị|One way to ease congestion is to ~.|Một cách giảm ùn tắc là ~.|One way to V is to V nối mục tiêu với một biện pháp cụ thể.|expand bus lanes/mở rộng làn xe buýt|introduce road pricing/áp dụng thu phí sử dụng đường|subsidise rail travel/trợ giá đi tàu|encourage car sharing/khuyến khích đi chung ô tô|coordinate traffic signals/đồng bộ đèn giao thông|promote flexible working/khuyến khích làm việc linh hoạt
+Đánh giá bằng chứng|There is little evidence that ~.|Có rất ít bằng chứng cho thấy ~.|Little evidence thể hiện bằng chứng hạn chế, không đồng nghĩa với kết luận sai.|the effect persists over time/tác động kéo dài theo thời gian|the gap is narrowing/khoảng cách đang thu hẹp|the policy saves money/chính sách giúp tiết kiệm tiền|the trend has reversed/xu hướng đã đảo chiều|the gains justify the expense/lợi ích thu được tương xứng với chi phí|the results apply nationwide/kết quả áp dụng được trên cả nước
+Môi trường sống|Habitat loss can lead to ~.|Mất sinh cảnh có thể dẫn đến ~.|Lead to + danh từ chỉ hệ quả. Can thể hiện khả năng thay vì tất yếu.|local extinction/tuyệt chủng cục bộ|genetic isolation/cô lập di truyền|pollinator decline/suy giảm số lượng sinh vật thụ phấn|declining biodiversity/suy giảm đa dạng sinh học|disrupted migration/gián đoạn quá trình di cư|food shortages for wildlife/thiếu thức ăn cho động vật hoang dã
+Bình đẳng giáo dục|Access to higher education depends partly on ~.|Khả năng tiếp cận giáo dục đại học phụ thuộc một phần vào ~.|Partly giới hạn mức độ khẳng định, tránh quy mọi kết quả cho một yếu tố.|parental earnings/thu nhập của cha mẹ|proximity to a campus/khoảng cách đến cơ sở đại học|scholarship provision/việc cấp học bổng|prior attainment/kết quả học tập trước đó|family expectations/kỳ vọng của gia đình|public transit coverage/độ phủ của mạng lưới giao thông công cộng
+Năng lượng sạch|The transition to renewable energy calls for ~.|Quá trình chuyển sang năng lượng tái tạo đòi hỏi ~.|Call for nghĩa là đòi hỏi. Động từ thêm s theo chủ ngữ số ít transition.|grid upgrades/nâng cấp lưới điện|long-term investment/đầu tư dài hạn|reliable storage/khả năng lưu trữ đáng tin cậy|skilled technicians/kỹ thuật viên lành nghề|cross-border cooperation/hợp tác xuyên biên giới|regulatory reform/cải cách quy định
+So sánh hai nhóm|The two groups differed significantly in ~.|Hai nhóm khác biệt đáng kể về ~.|Differ in nêu khía cạnh khác biệt. Differ from chỉ đối tượng so sánh.|age distribution/phân bố độ tuổi|response times/thời gian phản ứng|reading fluency/độ trôi chảy khi đọc|sleep duration/thời lượng ngủ|income levels/mức thu nhập|dietary habits/thói quen ăn uống
+Nêu hạn chế|A major drawback of the scheme is ~.|Một nhược điểm lớn của chương trình là ~.|Drawback of giới thiệu đối tượng được đánh giá. Sau is nêu hạn chế cụ thể.|its high upfront cost/chi phí ban đầu cao|its limited reach/phạm vi tiếp cận hạn chế|its reliance on volunteers/sự phụ thuộc vào tình nguyện viên|its complex application process/thủ tục đăng ký phức tạp|its short funding cycle/chu kỳ cấp vốn ngắn|its lack of oversight/việc thiếu giám sát
+Phương pháp khảo sát|Respondents were asked to ~.|Người tham gia khảo sát được yêu cầu ~.|Were asked to là dạng bị động của ask someone to do something.|rank their priorities/xếp hạng các ưu tiên|estimate their weekly expenses/ước tính chi phí hằng tuần|keep a food diary/ghi nhật ký ăn uống|rate their satisfaction/đánh giá mức độ hài lòng|describe their daily routine/mô tả sinh hoạt hằng ngày|recall a recent purchase/nhớ lại một lần mua hàng gần đây
+Bảo tồn di sản|Local residents play a key role in ~.|Người dân địa phương giữ vai trò then chốt trong việc ~.|Play a role in + V-ing nêu đóng góp của một chủ thể vào hoạt động.|preserving oral traditions/gìn giữ truyền thống truyền miệng|restoring historic buildings/trùng tu công trình lịch sử|documenting local dialects/ghi chép phương ngữ địa phương|passing on craft skills/truyền nghề thủ công|maintaining sacred sites/chăm sóc các địa điểm linh thiêng|organising cultural festivals/tổ chức lễ hội văn hóa
+Đề xuất nghiên cứu|Further research is needed to ~.|Cần nghiên cứu thêm để ~.|Research là danh từ không đếm được dùng với is. To V nêu mục đích.|establish causality/xác lập quan hệ nhân quả|assess long-term outcomes/đánh giá kết quả dài hạn|identify underlying mechanisms/xác định cơ chế nền tảng|replicate the findings/kiểm chứng lại kết quả bằng nghiên cứu lặp lại|test alternative explanations/kiểm tra các cách lý giải khác|quantify the uncertainty/định lượng mức độ bất định`.split('\n').map((line,id)=>{
+ const [title,frame,vn,tip,...pairs]=line.split('|')
+ const words=pairs.map((pair,j)=>{
+  const [en,vi]=pair.split('/')
+  return {en,vi,unit:id,slot:j,s:frame.replace('~',en),translation:vn.replace('~',vi)}
+ })
+ return {id,title,frame,vn,tip,words,course:Math.floor(id/12)}
+})
+
+Object.assign(studyHub,{
+ savedWords(){
+  const list=Object.values(this.data.words||{}).map(w=>({...w,personal:true}))
+  for(const [id,on] of Object.entries(learning.stars||{})){
+   const w=deck[id]
+   if(on&&w)list.push({en:w.en,vi:w.vi,s:w.example,translation:w.translation||pictureTranslations[w.photo],star:+id})
+  }
+  return list
+ },
+ phraseButton(w){
+  const saved=Object.hasOwn(this.data.words||{},w.en)
+  return '<button class="link" aria-pressed="'+saved+'" onclick="studyHub.togglePhrase('+w.unit+','+w.slot+')">'+(saved?'★ Đã lưu':'☆ Lưu từ')+'</button>'
+ },
+ togglePhrase(i,j){
+  const w=phraseUnits[i].words[j],words=this.data.words??={}
+  if(Object.hasOwn(words,w.en)){
+   if(words[w.en].unit!==i){this.notes();return}
+   delete words[w.en]
+  }else words[w.en]={...w,p:w.s.replace(w.en,'___')}
+  desk.save()
+  this.syncPhrase(w)
+ },
+ syncPhrase(w){
+  if(w.unit==null)return
+  document.querySelectorAll('[data-phrase="'+w.unit+'-'+w.slot+'"]').forEach(node=>node.innerHTML=this.phraseButton(w))
+ },
+ phraseRow(w){
+  const ref='phraseUnits['+w.unit+'].words['+w.slot+']'
+  return '<section class="phraseRow"><div class="row"><button class="link" onclick="speak('+ref+'.en)">▷ '+safe(w.en)+'</button><span data-phrase="'+w.unit+'-'+w.slot+'">'+this.phraseButton(w)+'</span></div>'+safe(w.vi)+'<p lang="en">'+safe(w.s)+'</p><small>'+safe(w.translation)+'</small><button class="link" onclick="speak('+ref+'.s)">Nghe câu</button></section>'
+ },
+ units(c=0){
+  desk.modal('Cấu trúc theo tình huống','<div class="filters">'+names.map((n,j)=>'<button class="'+(j===c?'active':'')+'" onclick="studyHub.units('+j+')">'+safe(n)+'</button>').join('')+'</div><p>Chọn một chủ đề để học 6 cụm từ hoặc làm đề 6 câu trong 3 phút.</p>'+phraseUnits.filter(u=>u.course===c).map(u=>'<section class="phraseRow"><b>'+safe(u.title)+'</b><p>'+safe(u.frame.replace('~','…'))+'</p><div class="filters"><button onclick="studyHub.unit('+u.id+')">Học và lưu từ</button><button onclick="studyHub.unitTest('+u.id+')">Làm đề</button></div></section>').join(''))
+ },
+ unit(i){
+  const u=phraseUnits[i]
+  desk.modal(u.title,'<div class="filters"><button onclick="studyHub.units('+u.course+')">← Chủ đề</button><button onclick="studyHub.notes()">Sổ tay</button><button onclick="studyHub.unitTest('+i+')">Làm đề</button></div><section class="panel"><b>'+safe(u.frame.replace('~','…'))+'</b><p>'+safe(u.vn.replace('~','…'))+'</p>'+safe(u.tip)+'</section>'+u.words.map(w=>this.phraseRow(w)).join('')+'<button onclick="studyHub.unit('+(12*u.course+(i+1)%12)+')">Chủ đề tiếp theo →</button>')
+ },
+ unitTest(i){
+  const u=phraseUnits[i]
+  const qs=u.words.map((w,j)=>{
+   const a=j%2?w.vi:w.en
+   const others=desk.shuffle(u.words.filter(x=>x!==w)).slice(0,3).map(x=>j%2?x.vi:x.en)
+   return {phraseTest:true,p:j%2?'Cụm “'+w.en+'” trong câu sau nghĩa là gì?\n'+w.s:w.translation+'\n'+u.frame.replace('~','___'),a,o:desk.shuffle([a,...others]),e:w.s+' — '+w.translation+' · '+w.en+' = '+w.vi+'. '+u.tip}
+  })
+  desk.quiz(desk.shuffle(qs),180,'Đề '+(i+1)+' · '+u.title,'<div class="filters"><button onclick="studyHub.unit('+i+')">Xem bài</button><button onclick="studyHub.units('+u.course+')">Chọn đề khác</button></div>')
+ },
+ notebookList(query=''){
+  const words=this.savedWords().filter(w=>norm(w.en+' '+w.vi).includes(norm(query)))
+  this.bookRows=words
+  const key=w=>JSON.stringify([w.en,w.vi])
+  const known=this.data.knownWords||{}
+  this.unseen=words.filter(w=>!known[key(w)])
+  el('bookCount').textContent=words.length+' mục · '+this.unseen.length+' chưa nhớ'
+  el('bookReview').disabled=!words.length
+  el('bookLearn').disabled=!this.unseen.length
+  el('bookList').innerHTML=words.length?'':'<p>'+(query?'Không tìm thấy từ phù hợp.':'Chọn Lưu từ trong Kho từ vựng hoặc bấm Thêm từ để bắt đầu.')+'</p>'
+  const page=(start)=>{
+   const end=Math.min(start+20,words.length)
+   el('bookList').insertAdjacentHTML('beforeend',words.slice(start,end).map((w,j)=>{
+    const i=start+j
+    return '<section class="phraseRow"><div class="row"><button class="link" onclick="speak(studyHub.bookRows['+i+'].en)">▷ '+safe(w.en)+'</button><button class="link" onclick="studyHub.forgetWord('+i+')">Bỏ lưu</button></div>'+safe(w.vi)+(known[key(w)]?' · ✓ Đã nhớ':'')+(w.s&&w.s!==w.en?'<p>'+safe(w.s)+'</p><small>'+safe(w.translation||'')+'</small>':'')+'</section>'
+   }).join(''))
+   el('bookMore').hidden=end>=words.length
+   el('bookMore').onclick=()=>page(end)
+  }
+  page(0)
+ },
+ forgetWord(i){
+  const w=this.bookRows[i]
+  if(!confirm('Bỏ lưu “'+w.en+'” khỏi Sổ tay?'))return
+  if(w.personal){delete this.data.words[w.en];this.syncPhrase(w)}
+  else{
+   delete learning.stars[w.star]
+   document.querySelectorAll('button[onclick="toggleStar('+w.star+',this)"]').forEach(b=>b.outerHTML=starButton(w.star))
+  }
+  delete (this.data.knownWords||{})[JSON.stringify([w.en,w.vi])]
+  desk.save()
+  this.notebookList(el('bookQuery').value)
+ },
+ learnWords(only){
+  const words=desk.shuffle([...(only?this.unseen:this.bookRows)]).slice(0,20)
+  let pos=0,again=[]
+  const draw=()=>{
+   const w=words[pos]
+   if(!w){
+    desk.modal('Kết quả ôn từ','<p>Đã nhớ '+(pos-again.length)+' / '+pos+' mục trong lượt này.</p><div class="filters">'+(again.length?'<button id="againWords">Ôn lại '+again.length+' mục</button>':'')+'<button onclick="studyHub.notes()">Về Sổ tay</button></div>')
+    if(again.length)el('againWords').onclick=()=>{words.splice(0,words.length,...again);pos=0;again=[];draw()}
+    return
+   }
+   desk.modal('Ôn Sổ tay','<p>'+(pos+1)+' / '+words.length+' · Đoán nghĩa rồi lật thẻ.</p><section class="panel"><h3>'+safe(w.en)+'</h3><button id="bookAudio">Nghe từ</button><button id="bookFlip">Lật thẻ</button><div hidden id="bookBack"><p>'+safe(w.vi)+'</p>'+(w.s&&w.s!==w.en?'<p>'+safe(w.s)+'</p><small>'+safe(w.translation||'')+'</small>':'')+'<div class="filters"><button id="bookAgain">Chưa nhớ</button><button id="bookYes">Đã nhớ</button></div></div></section><button class="link" onclick="studyHub.notes()">← Sổ tay</button>')
+   el('bookAudio').onclick=()=>speak(w.en)
+   el('bookFlip').onclick=()=>{el('bookFlip').hidden=true;el('bookBack').hidden=false}
+   const rate=ok=>{
+    const map=this.data.knownWords??={},id=JSON.stringify([w.en,w.vi])
+    if(ok)map[id]=true
+    else{delete map[id];again.push(w)}
+    saveLearning(true);pos++;draw()
+   }
+   el('bookAgain').onclick=()=>rate(false)
+   el('bookYes').onclick=()=>rate(true)
+  }
+  draw()
+ }
+})

@@ -1824,9 +1824,27 @@ function lookupBox(s=''){
  findPlus(s)
  if(!s)el('quick').focus()
 }
+function saveGloss(button){
+ const area=button.closest('li')||button.closest('.entry')
+ const en=button.closest('.entry').querySelector('h2').textContent.trim()
+ const vi=area.querySelector('strong').textContent.trim()
+ const s=area.querySelector('.sentenceBlock button')?.textContent||en
+ if(!en||!vi)return
+ const words=desk.data.words??={}
+ if(!Object.hasOwn(words,en)){
+  Object.defineProperty(words,en,{value:{en,vi,s,p:s.replace(en,'___')},enumerable:true,configurable:true,writable:true})
+  desk.save()
+ }else if(words[en].vi!==vi){
+  if(!confirm('Thay nghĩa đã lưu của “'+en+'” bằng nghĩa này?'))return
+  words[en]={en,vi,s,p:s.replace(en,'___')}
+  desk.save()
+ }
+ button.textContent='★ Đã lưu vào Sổ tay'
+}
 function entryHTML(w){
+ if(w.unit!=null&&w.local)return '<section class="entry">'+studyHub.phraseRow(w)+'</section>'
  if(w.local)return `<section class="entry"><div class="entryTop"><div><h2 lang="en">${safe(w.en)}</h2><strong>${safe(w.vi)}</strong></div></div>
- <div class="wordActions"><button onclick="speak(this.closest('.entry').querySelector('h2').textContent)">▷ Nghe từ</button></div>
+ <div class="wordActions"><button onclick="speak(this.closest('.entry').querySelector('h2').textContent)">▷ Nghe từ</button><button onclick="saveGloss(this)">☆ Lưu từ</button></div>
  ${w.example?`<div class="sentenceBlock"><button lang="en" onclick="speak(this.textContent)">${safe(w.example)}</button></div>`:''}
  ${lexDetails(w.en,true)}</section>`
  const id=w.photo
@@ -2096,7 +2114,7 @@ let dictionaryIndex
 function getDictionary(){
  if(!dictionaryIndex){
   const phrases=usageGroups.flatMap(g=>g.cards.map(c=>({local:true,en:c.title,vi:c.form,example:c.example})))
-  dictionaryIndex=[...deck,...commonDictionary,...phrases].map(w=>({w,en:norm(w.en),vi:norm(w.vi)}))
+  dictionaryIndex=[...deck,...commonDictionary,...phrases,...phraseUnits.flatMap(u=>u.words.map(w=>({...w,local:true})))].map(w=>({w,en:norm(w.en),vi:norm(w.vi)}))
  }
  return dictionaryIndex
 }
@@ -2125,7 +2143,7 @@ async function expandedLookup(node,key,hasHead){
    const [en,ipa,senses]=group[word]
    const body=`<section class="entry"><div class="entryTop"><div>${word===key?'':'<small>Dạng gốc có thể phù hợp</small>'}<h2 lang="en">${safe(en)}</h2><div class="phonetic">${safe(ipa)}</div></div></div>
     <div class="wordActions"><button onclick="speak(this.closest('.entry').querySelector('h2').textContent)">▷ Nghe từ</button></div>
-    <ol>${senses.map(([vi,ex])=>`<li><strong>${safe(vi)}</strong>${ex?`<div class="sentenceBlock"><button lang="en" onclick="speak(this.textContent)">${safe(ex)}</button></div>`:''}</li>`).join('')}</ol>${dictionaryCredit}</section>`
+    <ol>${senses.map(([vi,ex])=>`<li><strong>${safe(vi)}</strong> <button class="link" onclick="saveGloss(this)">Lưu nghĩa này</button>${ex?`<div class="sentenceBlock"><button lang="en" onclick="speak(this.textContent)">${safe(ex)}</button></div>`:''}</li>`).join('')}</ol>${dictionaryCredit}</section>`
    node.innerHTML=hasHead?`<details><summary>Thêm nghĩa và ví dụ · ${senses.length}</summary>${body}</details>`:body
    node.parentElement.querySelector('.dictMiss')?.remove()
   }else{
