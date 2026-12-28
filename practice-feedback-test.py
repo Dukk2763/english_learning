@@ -27,5 +27,30 @@ with sync_playwright() as pw:
     with p.expect_download() as dl:
         ev('studyHub.exportAnki()')
     assert 'rain coat\táo mưa' in Path(dl.value.path()).read_text(encoding='utf8')
+    ev("""desk.dialog.close();studyHub.custom();el('practiceFeedback').selectedIndex=1;
+       el('practiceType').selectedIndex=3;el('practiceN').value=2;studyHub.generate()""")
+    p.tap('#quickForm button')
+    assert 'Đã ghi nhận' in p.inner_text('#quickResult')
+    assert not p.locator('#quickResult details').count()
+    ev('desk.dialog.close()')
+    p.reload(timeout=90000)
+    ev('studyHub.resume(1)')
+    assert not p.locator('#previousFeedback').count()
+    p.tap('#quickForm button')
+    p.tap('#quickAdvance')
+    assert p.locator('dialog summary').filter(has_text='Giải thích câu').count()==2
+    ev("""desk.dialog.close();desk.quiz([{p:'Spell it',a:'morning',o:[],listen:'morning'},
+       {p:'Second',a:'night',o:[]}],0,'Nhập thử')""")
+    p.fill('#quickAnswer','morn')
+    for size in [(620,320),(320,580)]:
+        p.set_viewport_size(dict(zip(['width','height'],size)))
+        p.reload(timeout=90000)
+        ev('studyHub.resume(1)')
+        assert p.input_value('#quickAnswer')=='morn'
+        assert ev("desk.dialog.scrollWidth<=desk.dialog.clientWidth+1")
+    p.fill('#quickAnswer','morning')
+    p.tap('#quickForm button')
+    p.tap('#quickAdvance')
+    assert p.input_value('#quickAnswer')==''
     assert not errors,errors
     print('Feedback, saved notes, daily statistics and Anki export OK')

@@ -150,7 +150,7 @@ const studyHub={
  },
 
  custom(){
-  desk.modal('Tạo đề luyện tập','<div class="studioForm"><label>Khóa<select id="practiceCourse">'+names.map((n,i)=>'<option value="'+i+'">'+n+'</option>').join('')+'</select></label><label>Kỹ năng<select id="practiceType"><option>Đọc hiểu</option><option>Nghe</option><option>Từ vựng</option><option>Ngữ pháp</option><option>Phản xạ nghe</option></select></label><label>Số câu<input type="number" min="1" max="50" value="10" id="practiceN"></label><label>Số phút (0 để tự do)<input type="number" min="0" max="120" value="15" id="practiceMin"></label><label>Độ khó<select id="practiceLevel"><option>Thích ứng</option><option>Cơ bản</option><option>Nâng cao</option></select></label></div><div class="filters"><button onclick="studyHub.generate()">Bắt đầu</button><button onclick="studyHub.generate(true)">In / PDF</button></div><p id="poolInfo">Độ khó ước lượng theo độ dài văn bản và dạng câu hỏi. Phản xạ nghe dùng giọng của thiết bị.</p>')
+  desk.modal('Tạo đề luyện tập','<div class="studioForm"><label>Khóa<select id="practiceCourse">'+names.map((n,i)=>'<option value="'+i+'">'+n+'</option>').join('')+'</select></label><label>Kỹ năng<select id="practiceType"><option>Đọc hiểu</option><option>Nghe</option><option>Từ vựng</option><option>Ngữ pháp</option><option>Phản xạ nghe</option></select></label><label>Số câu<input type="number" min="1" max="50" value="10" id="practiceN"></label><label>Số phút (0 để tự do)<input type="number" min="0" max="120" value="15" id="practiceMin"></label><label>Độ khó<select id="practiceLevel"><option>Thích ứng</option><option>Cơ bản</option><option>Nâng cao</option></select></label><label>Hiện lời giải<select id="practiceFeedback"><option>Sau mỗi câu</option><option>Khi kết thúc bài</option></select></label></div><div class="filters"><button onclick="studyHub.generate()">Bắt đầu</button><button onclick="studyHub.generate(true)">In / PDF</button></div><p id="poolInfo">Độ khó ước lượng theo độ dài văn bản và dạng câu hỏi. Phản xạ nghe dùng giọng của thiết bị.</p>')
  },
  pool(c,k){
   if(k===0||k===1)return skillLibraryRows(c,k?0:1).flatMap(x=>{
@@ -174,12 +174,14 @@ const studyHub={
   const ordered=desk.shuffle(pool).sort((a,b)=>length(a)-length(b))
   const count=Math.max(n,Math.ceil(ordered.length/2))
   const selected=desk.shuffle(level===1?ordered.slice(0,count):level===2?ordered.slice(-count):ordered)
-  const missed=new Set(Object.values(this.data.quickErrors||{}).map(x=>x.item.p))
-  if(!level)selected.sort((a,b)=>Number(missed.has(b.p))-Number(missed.has(a.p)))
+  const identity=q=>JSON.stringify([q.course,q.p,q.a,q.listen||'',q.body||''])
+  const missed=new Set(Object.values(this.data.quickErrors||{}).map(x=>identity(x.item)))
+  if(!level)selected.sort((a,b)=>Number(missed.has(identity(b)))-Number(missed.has(identity(a))))
   const qs=selected.slice(0,n)
   if(qs.length<n){el('poolInfo').textContent='Kho này có '+qs.length+' câu. Hãy giảm số câu hoặc chọn kỹ năng khác.';return}
   const title=names[c]+' · '+el('practiceType').value+' · '+n+' câu'
   if(print)return this.print(title,qs.map((q,j)=>[j+1,q.body,q.p,...q.o].filter(Boolean).join('\n')).concat(['ĐÁP ÁN VÀ LỜI THOẠI'],qs.map((q,j)=>(j+1)+'. '+q.a+' · '+(q.listen||q.e))))
+  if(el("practiceFeedback").selectedIndex)for(const q of qs)q.deferFeedback=true
   desk.quiz(qs,sec,title)
  },
  daily(c=this.data.course||0){
@@ -197,6 +199,9 @@ const studyHub={
   const days=Math.ceil((Date.parse(d.date)-Date.parse(day))/86400000)
   const weak=Object.entries(stats).filter(x=>x[1][0]>=3).sort((a,b)=>b[1][1]/b[1][0]-a[1][1]/a[1][0])[0]
   const type=({'Nghe':1,'Đọc hiểu':0,'Ngữ pháp':3,'Từ vựng':2})[weak?.[0]]??2
+  const recent=Array.from({length:7},(_,i)=>d.practiceDays?.[dayKey(-i)]?.courses?.[c]).filter(Boolean)
+  const attempts=recent.reduce((n,x)=>n+x.total,0)
+  const pace=attempts?Math.max(5,recent.reduce((n,x)=>n+x.time,0)/attempts):0
   const n=days>=0&&days<=7?15:10
   const pool=this.pool(c,type)
   const accuracy=weak?1-weak[1][1]/weak[1][0]:0.6
@@ -211,9 +216,12 @@ const studyHub={
   const cache=d.challenge??={}
   for(const k of Object.keys(cache))if(!k.startsWith(day))delete cache[k]
   cache[dateKey]??=this.dailyQs.map(({w,...q})=>({...q,card:w?.key}))
-  this.dailyQs=cache[dateKey].map(q=>({...q,w:q.card==null?undefined:deck[q.card]}))
+  this.dailyQs=cache[dateKey].map(q=>({...q,deferFeedback:false,w:q.card==null?undefined:deck.find(w=>w.key===q.card)}))
   this.dailyTitle=names[c]+' · '+day
-  desk.modal('Thử thách hôm nay','<div class="filters">'+names.map((t,j)=>'<button class="'+(j===c?'active':'')+'" onclick="studyHub.daily('+j+')">'+t+'</button>').join('')+'</div><p>'+safe(weak?.[0]||'Từ vựng')+' · '+due.length+' thẻ đến hạn trước ngày kia · '+miss.length+' lỗi luyện nhanh</p><p>'+(days>=0?'Còn '+days+' ngày đến kỳ thi. ':'')+'Ưu tiên câu sai và kỹ năng có tỷ lệ lỗi cao. Tuần cuối tăng từ 10 lên 15 câu.</p><div class="filters"><button onclick="desk.quiz(studyHub.dailyQs,0,studyHub.dailyTitle)">Luyện '+this.dailyQs.length+' câu</button><button onclick="lab(\'plan\')">Lịch học</button></div>')
+  const estimate=attempts>=5?'Khoảng '+Math.ceil(pace*this.dailyQs.length/60)+' phút theo tốc độ 7 ngày qua. ':''
+  const today=d.practiceDays?.[day]?.courses?.[c]
+  const summary=today?'Hôm nay bạn đã trả lời đúng '+today.correct+'/'+today.total+' lượt luyện nhanh trong khóa này. ':''
+  desk.modal('Thử thách hôm nay','<div class="filters">'+names.map((t,j)=>'<button class="'+(j===c?'active':'')+'" onclick="studyHub.daily('+j+')">'+t+'</button>').join('')+'</div><p>'+safe(weak?.[0]||'Từ vựng')+' · '+due.length+' thẻ đến hạn trước ngày kia · '+miss.length+' lỗi luyện nhanh</p><p>'+(days>=0?'Còn '+days+' ngày đến kỳ thi. ':'')+summary+estimate+'Ưu tiên câu sai và kỹ năng có tỷ lệ lỗi cao. Tuần cuối tăng từ 10 lên 15 câu.</p><div class="filters"><button onclick="desk.quiz(studyHub.dailyQs,0,studyHub.dailyTitle)">Luyện '+this.dailyQs.length+' câu</button><button onclick="lab(\'plan\')">Lịch học</button></div>')
   desk.save()
  },
  selection(){
@@ -1423,7 +1431,7 @@ Trong bếp|rinse:rửa qua,peel:gọt vỏ,slice:thái lát,dice:thái hạt l�
 Việc nhà|clean:lau sạch,move:di chuyển,measure:đo,paint:sơn,replace:thay mới,repair:sửa|the kitchen table:bàn bếp,the wooden bench:ghế băng gỗ,the garden gate:cổng vườn,the bedroom door:cửa phòng ngủ,the bookshelf:kệ sách,the shoe rack:kệ giày,the bedside table:tủ đầu giường,the dining chairs:ghế ăn,the bathroom cabinet:tủ trong phòng tắm,the window frame:khung cửa sổ
 Đồ dùng cá nhân|find:tìm,clean:vệ sinh,bring:mang theo,look after:trông giúp,go back for:quay lại lấy,put away:cất|my backpack:ba lô của mình,my umbrella:ô của mình,my camera:máy ảnh của mình,my laptop:máy tính xách tay của mình,my suitcase:va li của mình,my guitar:đàn ghi-ta của mình,my skateboard:ván trượt của mình,my tablet:máy tính bảng của mình,my sleeping bag:túi ngủ của mình,my sports bag:túi thể thao của mình
 Quanh khu phố|walk past:đi bộ ngang qua,wait outside:đợi bên ngoài,meet you near:gặp bạn gần,cycle to:đạp xe đến,take a taxi to:đi taxi đến,stop by:ghé qua|the local museum:bảo tàng địa phương,the post office:bưu điện,the train station:ga tàu,the town hall:tòa thị chính,the bookshop:hiệu sách,the cinema:rạp chiếu phim,the shopping centre:trung tâm mua sắm,the bakery:tiệm bánh,the new supermarket:siêu thị mới,the art gallery:phòng tranh
-Chăm sóc cây|water:tưới,plant:trồng,prune:cắt tỉa,photograph:chụp ảnh,check on:kiểm tra tình trạng,move:chuyển chỗ cho|the rose bushes:các bụi hồng,the tomato plants:các cây cà chua,the lemon trees:các cây chanh vàng,the grapevines:các dây nho,the lavender plants:các cây oải hương,the pepper plants:các cây ớt,the apple trees:các cây táo,the blueberry bushes:các bụi việt quất,the jasmine plants:các cây hoa nhài,the young trees:các cây non
+Chăm sóc cây|water:tưới,plant:trồng,prune:cắt tỉa,photograph:chụp ảnh,check on:kiểm tra tình trạng,move:chuyển chỗ cho|the rose bushes:các bụi hồng,the tomato plants:các cây cà chua,the lemon trees:các cây chanh vàng,the grapevines:các cây nho,the lavender plants:các cây oải hương,the pepper plants:các cây ớt,the apple trees:các cây táo,the blueberry bushes:các bụi việt quất,the jasmine plants:các cây hoa nhài,the young trees:các cây non
 Đón khách|greet:chào đón,pick up:đi xe đến đón,call:gọi điện cho,invite:mời,introduce you to:giới thiệu bạn với,say goodbye to:chào tạm biệt|my neighbours:hàng xóm của mình,my cousins:anh chị em họ của mình,my grandparents:ông bà của mình,my old classmates:bạn học cũ của mình,my teammates:đồng đội của mình,my aunt and uncle:cô chú của mình,our guests from Hue:khách từ Huế của chúng ta,our new neighbours:hàng xóm mới của chúng ta,the exchange students:các học sinh trao đổi,the visiting team:đội khách
 Đồ uống|order:gọi,make:pha,try:uống thử,pay for:trả tiền cho,take a photo of:chụp ảnh,ask for:xin|a pot of green tea:một ấm trà xanh,a jug of lemonade:một bình nước chanh,a mango smoothie:một ly sinh tố xoài,a chocolate milkshake:một ly sữa lắc sô-cô-la,a large iced coffee:một ly cà phê đá lớn,a pot of ginger tea:một ấm trà gừng,a strawberry smoothie:một ly sinh tố dâu,a glass of orange juice:một ly nước cam,a jug of fruit punch:một bình nước trái cây pha,a vanilla shake:một ly sữa lắc vani
 Đi chơi cuối tuần|plan:lên kế hoạch cho,join:tham gia,postpone:hoãn,organise:tổ chức,tell you about:kể cho bạn về,invite friends to:mời bạn bè tham gia|a family picnic:một buổi dã ngoại gia đình,a camping trip:một chuyến cắm trại,a bike ride:một buổi đạp xe,a beach outing:một chuyến đi biển,a walking tour:một chuyến đi bộ tham quan,a boat trip:một chuyến đi thuyền,a fishing trip:một chuyến đi câu,a group hike:một buổi đi bộ đường dài theo nhóm,a day trip:một chuyến đi trong ngày,a weekend getaway:một chuyến nghỉ ngắn cuối tuần
@@ -1468,6 +1476,132 @@ Lao động và xã hội|investigate:khảo sát,explain:giải thích,measure:
 Bảo tồn văn hóa|record:ghi lại,study:nghiên cứu,preserve:gìn giữ,translate:dịch,interpret:diễn giải,compare:so sánh|oral histories:tư liệu lịch sử truyền miệng,ancient inscriptions:văn khắc cổ,traditional songs:bài hát truyền thống,folk narratives:truyện dân gian,historical accounts:tường thuật lịch sử,personal testimonies:lời chứng cá nhân,local legends:truyền thuyết địa phương,travel diaries:nhật ký hành trình,ceremonial texts:văn bản nghi lễ,regional sayings:tục ngữ địa phương`.split('\n')
 const skippedPairs={1:[1],2:[25,55],4:[41],11:[0,39],14:[51],17:[12,42],18:[41],20:[1,51],22:[13,37],26:[25],28:[7,10],33:[34],34:[5,50],35:[15],37:[45],45:[50],47:[20]}
 const specificScenes={
+    "pick up my cousins":["I'm borrowing a van to ~ at the station.", "Mình mượn xe chở khách để ra ga đón mấy anh chị em họ."],
+    "greet our guests from Hue":["Let's ~ with some hot tea.", "Mình pha trà nóng đón các vị khách từ Huế nhé."],
+    "pick up our new neighbours":["Could you ~ on your way to the party?", "Trên đường đến bữa tiệc, bạn ghé đón mấy người hàng xóm mới của chúng ta nhé?"],
+    "call the exchange students":["I'll ~ to check their flight times.", "Mình sẽ gọi cho các bạn học sinh trao đổi để xác nhận giờ bay."],
+    "pick up my neighbours":["I promised to ~ from the airport tonight.", "Mình đã hứa tối nay sẽ ra sân bay đón mấy người hàng xóm."],
+    "call my cousins":["I usually ~ on their birthdays.", "Mình thường gọi điện cho các anh chị em họ vào ngày sinh nhật của họ."],
+    "introduce you to my old classmates":["Come to the reunion and I'll ~.", "Bạn đến buổi họp lớp nhé, mình sẽ giới thiệu bạn với các bạn học cũ của mình."],
+    "say goodbye to my teammates":["I stayed after practice to ~.", "Mình nán lại sau buổi tập để chào tạm biệt đồng đội."],
+    "greet my aunt and uncle":["I ran to the door to ~.", "Mình chạy ra cửa đón cô chú."],
+    "pick up our guests from Hue":["Whose car can we use to ~?", "Mình có thể dùng xe của ai để đi đón các vị khách từ Huế?"],
+    "call our new neighbours":["I'll ~ to ask if they need a hand.", "Mình sẽ gọi cho hàng xóm mới xem họ có cần giúp gì không."],
+    "invite the exchange students":["Why don't we ~ to our picnic?", "Sao mình không mời các bạn học sinh trao đổi đi dã ngoại cùng nhỉ?"],
+    "call my neighbours":["I should ~ about the noise upstairs.", "Mình nên gọi cho hàng xóm để nói chuyện về tiếng ồn trên tầng."],
+    "invite my cousins":["Can I ~ to the wedding too?", "Mình mời cả anh chị em họ đến dự đám cưới được không?"],
+    "introduce you to my grandparents":["I'd love to ~ when they come to visit.", "Khi ông bà đến chơi, mình rất muốn giới thiệu bạn với ông bà."],
+    "say goodbye to my old classmates":["I went back to school to ~.", "Mình quay lại trường để chào tạm biệt các bạn học cũ."],
+    "greet my teammates":["I took off my headphones to ~.", "Mình tháo tai nghe ra để chào đồng đội."],
+    "pick up my aunt and uncle":["Can I borrow your car to ~?", "Cho mình mượn xe đi đón cô chú được không?"],
+    "call our guests from Hue":["Please ~ and let them know dinner is ready.", "Bạn gọi điện báo cho các vị khách từ Huế biết bữa tối đã sẵn sàng nhé."],
+    "invite our new neighbours":["Let's ~ over for coffee.", "Mình mời hàng xóm mới sang uống cà phê nhé."],
+    "introduce you to the exchange students":["I can ~ at lunch.", "Bữa trưa mình có thể giới thiệu bạn với các bạn học sinh trao đổi."],
+    "invite my neighbours":["I always ~ to our street party.", "Mình luôn mời hàng xóm đến dự tiệc của khu phố."],
+    "introduce you to my cousins":["Let me ~ before they leave.", "Để mình giới thiệu bạn với mấy anh chị em họ trước khi họ về."],
+    "say goodbye to my grandparents":["I woke up early to ~ before their trip.", "Mình dậy sớm để chào tạm biệt ông bà trước khi ông bà lên đường."],
+    "greet my old classmates":["I stood by the school gate to ~.", "Mình đứng bên cổng trường để đón các bạn học cũ."],
+    "pick up my teammates":["The coach asked me to ~ at six.", "Huấn luyện viên nhờ mình đi đón đồng đội lúc sáu giờ."],
+    "call my aunt and uncle":["Remind me to ~ when we arrive.", "Đến nơi bạn nhớ nhắc mình gọi điện cho cô chú nhé."],
+    "invite our guests from Hue":["Shall we ~ to join us for lunch?", "Mình mời các vị khách từ Huế cùng ăn trưa nhé?"],
+    "introduce you to our new neighbours":["I'd like to ~. They have a son your age.", "Mình muốn giới thiệu bạn với hàng xóm mới. Họ có một cậu con trai bằng tuổi bạn."],
+    "say goodbye to the exchange students":["We went to the airport to ~ at the end of term.", "Cuối học kỳ, bọn mình ra sân bay chào tạm biệt các bạn học sinh trao đổi."],
+    "introduce you to my neighbours":["I'll ~ at the barbecue.", "Mình sẽ giới thiệu bạn với hàng xóm ở buổi tiệc nướng."],
+    "say goodbye to my cousins":["I barely had time to ~ before the bus left.", "Mình chỉ vừa kịp chào tạm biệt mấy anh chị em họ trước khi xe buýt chạy."],
+    "greet my grandparents":["I put down my book to ~.", "Mình đặt sách xuống để chào ông bà."],
+    "pick up my old classmates":["I offered to ~ on the way to the reunion.", "Mình ngỏ ý ghé đón các bạn học cũ trên đường đi họp lớp."],
+    "call my teammates":["I need to ~ about tomorrow's match.", "Mình cần gọi cho đồng đội để bàn về trận đấu ngày mai."],
+    "invite my aunt and uncle":["We decided to ~ to stay for the weekend.", "Bọn mình quyết định mời cô chú đến ở chơi dịp cuối tuần."],
+    "introduce you to our guests from Hue":["Before we start, let me ~.", "Trước khi bắt đầu, cho mình giới thiệu bạn với các vị khách từ Huế."],
+    "say goodbye to our new neighbours":["Let's ~ before we head off on holiday.", "Mình chào tạm biệt hàng xóm mới trước khi đi nghỉ nhé."],
+    "pick up the visiting team":["The club hired a bus to ~ from their hotel.", "Câu lạc bộ thuê xe buýt đến khách sạn đón đội khách."],
+    "say goodbye to my neighbours":["I stopped next door to ~ before moving out.", "Trước khi chuyển đi, mình ghé nhà bên chào tạm biệt hàng xóm."],
+    "greet my cousins":["I went out to ~ as their car pulled up.", "Thấy xe dừng lại, mình ra đón các anh chị em họ."],
+    "pick up my grandparents":["It's my turn to ~ from the clinic.", "Đến lượt mình đi đón ông bà ở phòng khám."],
+    "call my old classmates":["I'm going to ~ about a reunion.", "Mình định gọi cho các bạn học cũ để bàn chuyện họp lớp."],
+    "invite my teammates":["I'd like to ~ to my birthday party.", "Mình muốn mời đồng đội đến dự tiệc sinh nhật."],
+    "introduce you to my aunt and uncle":["Have we got time for me to ~?", "Mình còn đủ thời gian để giới thiệu bạn với cô chú không?"],
+    "say goodbye to our guests from Hue":["I stepped outside to ~ as they got into the taxi.", "Mình bước ra ngoài chào tạm biệt các vị khách từ Huế khi họ lên taxi."],
+    "greet our new neighbours":["We baked a cake to ~.", "Bọn mình nướng bánh để chào đón hàng xóm mới."],
+    "pick up the exchange students":["Where should the driver ~ after the ceremony?", "Sau buổi lễ, tài xế nên đón các bạn học sinh trao đổi ở đâu?"],
+    "wait outside the bakery":["I'll ~ with the dog.", "Mình sẽ đợi bên ngoài tiệm bánh cùng chú chó."],
+    "meet you near the new supermarket":["Can I ~ after school instead?", "Tan học mình gặp bạn gần siêu thị mới thay vì chỗ cũ được không?"],
+    "wait outside the local museum":["The doors open at ten. We can ~ until then.", "Mười giờ mới mở cửa. Trong lúc chờ, mình có thể đợi bên ngoài bảo tàng địa phương."],
+    "meet you near the post office":["I'll ~ as soon as I finish work.", "Tan làm là mình sẽ gặp bạn gần bưu điện ngay."],
+    "take a taxi to the town hall":["We're running late. Let's ~.", "Mình sắp muộn rồi. Đi taxi đến tòa thị chính nhé."],
+    "stop by the bookshop":["Could you ~ and pick up my order?", "Bạn ghé qua hiệu sách lấy đơn hàng giúp mình được không?"],
+    "walk past the cinema":["We always ~ on our evening walk.", "Tối nào đi dạo chúng mình cũng đi ngang qua rạp chiếu phim."],
+    "take a taxi to the art gallery":["How much would it cost to ~ from here?", "Đi taxi từ đây đến phòng tranh thì hết bao nhiêu tiền?"],
+    "meet you near the local museum":["Shall I ~ or at the hotel?", "Mình gặp bạn gần bảo tàng địa phương hay ở khách sạn nhé?"],
+    "cycle to the post office":["It's quicker to ~ than to drive.", "Đạp xe đến bưu điện còn nhanh hơn đi ô tô."],
+    "stop by the town hall":["I need to ~ to collect a form.", "Mình cần ghé qua tòa thị chính lấy một mẫu đơn."],
+    "walk past the bookshop":["I always slow down when I ~.", "Lần nào đi bộ ngang qua hiệu sách mình cũng đi chậm lại."],
+    "wait outside the cinema":["Let's ~ so Mai can find us.", "Mình đợi bên ngoài rạp chiếu phim cho Mai dễ tìm nhé."],
+    "take a taxi to the new supermarket":["We could ~ and get the bus back.", "Mình có thể đi taxi đến siêu thị mới rồi về bằng xe buýt."],
+    "cycle to the local museum":["Can we ~ along the river?", "Mình có thể đạp xe dọc bờ sông đến bảo tàng địa phương không?"],
+    "take a taxi to the post office":["This box is heavy. Let's ~.", "Thùng này nặng quá. Mình đi taxi đến bưu điện nhé."],
+    "stop by the train station":["I'll ~ to check the train times.", "Mình sẽ ghé qua ga tàu xem giờ tàu chạy."],
+    "walk past the town hall":["You'll ~ just before you reach the river.", "Bạn sẽ đi bộ ngang qua tòa thị chính ngay trước khi tới bờ sông."],
+    "wait outside the bookshop":["Please ~ while I pay for these books.", "Bạn đợi bên ngoài hiệu sách trong lúc mình thanh toán mấy cuốn này nhé."],
+    "meet you near the cinema":["I'll ~ an hour before the film starts.", "Mình hẹn gặp bạn gần rạp chiếu phim một tiếng trước giờ chiếu nhé."],
+    "take a taxi to the bakery":["We had to ~ to pick up the wedding cake.", "Bọn mình phải đi taxi đến tiệm bánh lấy bánh cưới."],
+    "walk past the art gallery":["If you ~, you'll see a mural on the left.", "Nếu đi bộ ngang qua phòng tranh, bạn sẽ thấy một bức tranh tường bên trái."],
+    "take a taxi to the local museum":["Is it worth paying to ~ when the bus is free?", "Xe buýt miễn phí rồi thì có đáng bỏ tiền đi taxi đến bảo tàng địa phương không?"],
+    "walk past the train station":["Do you ~ on your way to work?", "Trên đường đi làm bạn có đi bộ ngang qua ga tàu không?"],
+    "wait outside the town hall":["We'll ~ until the ceremony ends.", "Bọn mình sẽ đợi bên ngoài tòa thị chính đến khi buổi lễ kết thúc."],
+    "meet you near the bookshop":["My bus is late. Can I ~ at six instead?", "Xe buýt của mình đến muộn. Mình dời giờ gặp bạn gần hiệu sách sang sáu giờ được không?"],
+    "cycle to the cinema":["Do you ever ~ with your friends?", "Có bao giờ bạn đạp xe đến rạp chiếu phim cùng bạn bè không?"],
+    "stop by the bakery":["Could we ~ for some fresh bread?", "Mình ghé qua tiệm bánh mua ít bánh mì mới ra lò nhé?"],
+    "walk past the new supermarket":["I ~ every morning, but I've never been inside.", "Sáng nào mình cũng đi bộ ngang qua siêu thị mới mà chưa vào lần nào."],
+    "wait outside the art gallery":["Where can our group ~ without blocking the entrance?", "Nhóm mình có thể đợi ở đâu bên ngoài phòng tranh để khỏi chắn lối vào?"],
+    "stop by the local museum":["We have time to ~ before our train leaves.", "Trước giờ tàu chạy mình vẫn kịp ghé qua bảo tàng địa phương."],
+    "walk past the post office":["When you ~, look for a blue gate.", "Khi đi bộ ngang qua bưu điện, bạn để ý tìm một cánh cổng màu xanh nhé."],
+    "wait outside the train station":["I'll ~ so you can spot me from the bus.", "Mình sẽ đợi bên ngoài ga tàu để bạn dễ thấy mình từ trên xe buýt."],
+    "meet you near the town hall":["I'd rather ~ than in the crowded square.", "Mình thích gặp bạn gần tòa thị chính hơn là ở quảng trường đông đúc."],
+    "cycle to the bookshop":["It only takes five minutes to ~ from my flat.", "Từ căn hộ của mình đạp xe đến hiệu sách chỉ mất năm phút."],
+    "take a taxi to the cinema":["If we miss the bus, we'll ~.", "Nếu lỡ xe buýt thì mình sẽ đi taxi đến rạp chiếu phim."],
+    "walk past the bakery":["I can smell fresh bread whenever I ~.", "Lần nào đi bộ ngang qua tiệm bánh mình cũng ngửi thấy mùi bánh mì mới nướng."],
+    "wait outside the new supermarket":["I'll ~ while you look for a parking space.", "Mình sẽ đợi bên ngoài siêu thị mới trong lúc bạn tìm chỗ đỗ xe."],
+    "plant the rose bushes":["Let's ~ along the fence.", "Mình trồng mấy bụi hồng dọc hàng rào nhé."],
+    "prune the tomato plants":["Do you use scissors to ~?", "Bạn có dùng kéo để tỉa cây cà chua không?"],
+    "photograph the lemon trees":["I went back to ~ in bloom.", "Mình quay lại chụp ảnh những cây chanh vàng đang ra hoa."],
+    "check on the grapevines":["Could you ~ while I'm away?", "Trong lúc mình đi vắng, bạn xem giúp mấy cây nho có ổn không nhé?"],
+    "move the lavender plants":["Can we ~ away from the path?", "Mình chuyển mấy cây oải hương ra xa lối đi được không?"],
+    "water the pepper plants":["Did anyone remember to ~ today?", "Hôm nay có ai nhớ tưới cây ớt không?"],
+    "plant the apple trees":["We dug three holes to ~.", "Bọn mình đào ba hố để trồng mấy cây táo."],
+    "prune the blueberry bushes":["I need thicker gloves to ~.", "Mình cần găng tay dày hơn để tỉa các bụi việt quất."],
+    "photograph the jasmine plants":["Can I ~ for my school project?", "Mình chụp ảnh mấy cây hoa nhài để làm dự án ở trường được không?"],
+    "check on the young trees":["Let's ~ to see if they survived the frost.", "Mình đi xem mấy cây non có sống sót qua đợt sương giá không nhé."],
+    "prune the rose bushes":["Mum taught me to ~ without scratching my hands.", "Mẹ dạy mình cách tỉa bụi hồng sao cho tay không bị xước."],
+    "photograph the tomato plants":["I ~ every week to see how fast they grow.", "Tuần nào mình cũng chụp ảnh mấy cây cà chua để xem chúng lớn nhanh đến đâu."],
+    "check on the lemon trees":["I'll ~ as soon as I get home.", "Về đến nhà mình sẽ đi xem tình hình mấy cây chanh vàng ngay."],
+    "move the grapevines":["Will we have to ~ when we rebuild the fence?", "Khi làm lại hàng rào, mình có phải chuyển mấy cây nho đi không?"],
+    "water the lavender plants":["Should I ~ if the soil is still damp?", "Đất còn ẩm thì mình có nên tưới cây oải hương không?"],
+    "plant the pepper plants":["There's room to ~ by the shed.", "Cạnh nhà kho còn chỗ để trồng mấy cây ớt."],
+    "photograph the blueberry bushes":["Could you ~ from above?", "Bạn chụp ảnh các bụi việt quất từ trên xuống giúp mình nhé?"],
+    "check on the jasmine plants":["I went outside to ~ after the heavy rain.", "Sau trận mưa lớn mình ra ngoài xem mấy cây hoa nhài có sao không."],
+    "photograph the rose bushes":["A visitor asked if she could ~.", "Một vị khách nữ hỏi liệu cô ấy có thể chụp ảnh các bụi hồng không."],
+    "check on the tomato plants":["I'll ~ before we leave for the weekend.", "Mình sẽ kiểm tra mấy cây cà chua trước khi đi chơi cuối tuần."],
+    "move the lemon trees":["It's getting cold. Let's ~ indoors.", "Trời bắt đầu lạnh rồi. Mình chuyển mấy cây chanh vàng vào nhà nhé."],
+    "water the grapevines":["We use rainwater to ~.", "Nhà mình dùng nước mưa để tưới nho."],
+    "plant the lavender plants":["I'd like to ~ under the kitchen window.", "Mình muốn trồng oải hương dưới cửa sổ bếp."],
+    "prune the pepper plants":["Can you show me how to ~?", "Bạn chỉ mình cách tỉa cây ớt nhé?"],
+    "photograph the apple trees":["People come here in spring to ~.", "Mùa xuân mọi người đến đây để chụp ảnh những cây táo."],
+    "check on the blueberry bushes":["On my way to the gate, I stopped to ~.", "Trên đường ra cổng, mình dừng lại kiểm tra các bụi việt quất."],
+    "move the jasmine plants":["Help me ~ onto the balcony, please.", "Bạn giúp mình chuyển mấy cây hoa nhài ra ban công nhé."],
+    "check on the rose bushes":["I always ~ after a windy night.", "Sau những đêm gió lớn mình luôn kiểm tra các bụi hồng."],
+    "water the lemon trees":["This hose is too short to ~.", "Vòi này ngắn quá, không với tới chỗ mấy cây chanh vàng để tưới."],
+    "plant the grapevines":["Grandpa wants to ~ beside the old wall.", "Ông muốn trồng nho cạnh bức tường cũ."],
+    "prune the lavender plants":["I forgot to ~ last year.", "Năm ngoái mình quên tỉa oải hương."],
+    "photograph the pepper plants":["Wait until the peppers turn red to ~.", "Đợi đến khi quả ớt chuyển đỏ rồi hãy chụp ảnh cây nhé."],
+    "check on the apple trees":["Who will ~ while we're on holiday?", "Ai sẽ trông chừng mấy cây táo khi nhà mình đi nghỉ?"],
+    "move the rose bushes":["We had to ~ to make room for a swing.", "Nhà mình phải dời những bụi hồng để lấy chỗ lắp xích đu."],
+    "water the tomato plants":["It's your turn to ~ tonight.", "Tối nay đến lượt bạn tưới cây cà chua."],
+    "plant the lemon trees":["Is it too late to ~ this spring?", "Giờ mới trồng chanh vàng thì có muộn quá cho mùa xuân này không?"],
+    "prune the grapevines":["They hired two workers to ~.", "Họ thuê hai người cắt tỉa cây nho."],
+    "photograph the lavender plants":["I got up early to ~ before the crowds arrived.", "Mình dậy sớm để chụp ảnh oải hương trước khi đông người."],
+    "check on the pepper plants":["Could you ~ and tell me if they need water?", "Bạn xem giúp mấy cây ớt có cần tưới không rồi báo mình nhé."],
+    "move the apple trees":["We'll need a truck to ~ to the new orchard.", "Mình cần xe tải để chuyển mấy cây táo sang vườn mới."],
     "put away my skateboard":["Dad asked me to ~ so nobody would trip over it.", "Bố bảo mình cất ván trượt đi để không ai vấp phải."],
     "go back for my guitar":["We were halfway to rehearsal when I realised I'd have to ~.", "Đi được nửa đường đến chỗ tập mình mới nhận ra phải quay lại lấy đàn ghi-ta."],
     "bring my laptop":["Do I have to ~ to the workshop?", "Mình có phải mang theo máy tính xách tay đến buổi tập huấn không?"],
