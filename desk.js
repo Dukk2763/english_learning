@@ -4,6 +4,7 @@ const desk={
  save(){saveLearning()},
  dialog:null, hits:[], timer:null,
  modal(title,html){
+  this.endPair?.()
   if(this.dialog?.querySelector('#quickForm'))stopPlayback()
   const d=this.dialog??=document.body.appendChild(document.createElement('dialog'))
   d.className='studyDrawer'
@@ -11,7 +12,7 @@ const desk={
   d.querySelector('.drawerTitle').insertAdjacentHTML('afterend',drawerHelp(title,d))
   d.onclick=e=>{if(e.target===d){const b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()}}
   if(!d.open)d.showModal()
-  d.onclose=()=>{if(!d.open){if(d.querySelector("#quickForm"))stopPlayback();upgrade.cleanup?.();clearInterval(this.timer);studyHub.refreshDrafts()}}
+  d.onclose=()=>{if(!d.open){this.endPair?.();if(d.querySelector("#quickForm"))stopPlayback();upgrade.cleanup?.();clearInterval(this.timer);studyHub.refreshDrafts()}}
   d.scrollTop=0
  },
  init(){
@@ -226,11 +227,14 @@ const desk={
  },
 
  keys(){return Object.keys(localStorage).filter(k=>synced.includes(k)||/^lingo(?:\.exam\.\d+\.\d+|:\/(?:thi-thpt\/\d{4}(?:\/goc|:practice1)|de-cum-tu\/\d+))$/.test(k))},
- backup(){
+ backupText(){
   this.save()
   const records=Object.fromEntries(this.keys().map(k=>[k,JSON.parse(localStorage[k])]))
+  return JSON.stringify({format:'lingo-1',records})
+ },
+ backup(){
   const a=document.createElement('a')
-  a.href=URL.createObjectURL(new Blob([JSON.stringify({format:'lingo-1',records})],{type:'application/json'}))
+  a.href=URL.createObjectURL(new Blob([this.backupText()],{type:'application/json'}))
   a.download='lingo-'+dayKey()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
  },
  async restore(f){
@@ -313,7 +317,7 @@ const desk={
    }).join('')+'</div><p>'+due.length+' thẻ đến hạn · '+due.filter(w=>learning.cards[w.key].day<dayKey(-3)).length+' thẻ trễ hơn 3 ngày</p>'+link('Ôn thẻ đến hạn','desk.play(0,true)')+'</section>'+
    '<div class="testgrid"><section><h3>Đã ghim và ghi chú</h3>'+list(Object.values({...Object.fromEntries(Object.keys(d.notes||{}).map(path=>[path,{path,label:path}])),...d.pins}))+'</section><section><h3>Học gần đây</h3>'+list(d.recent||[])+'</section></div>'+
    '<details><summary>Tốc độ đọc</summary>'+(d.speeds||[]).map(x=>'<p>'+safe(x.date)+' · '+Number(x.speed)+' từ/phút</p>').join('')+'</details><details><summary>Lịch sử thi</summary>'+(learning.history||[]).map(x=>'<p>'+safe(x)+'</p>').join('')+'</details>'+
-   '<section class="panel"><h3>Hiển thị và dữ liệu</h3><button onclick="desk.issueBoard()">Quản lý báo lỗi</button><label>Cỡ chữ <input type="range" min="90" max="130" step="5" value="'+d.size+'" oninput="desk.font(this.value)" onchange="desk.save()"></label><button class="link" onclick="desk.storage()">Quản lý lưu trữ ngoại tuyến</button><p>Tệp chứa dữ liệu học cá nhân, gồm cả bài viết. Hãy giữ riêng tư.</p><div class="filters"><button onclick="desk.backup()">Tải bản sao JSON</button><label>Khôi phục <input type="file" accept=".json" onchange="desk.restore(this.files[0]);this.value=\'\'"></label></div></section>')
+   '<section class="panel"><h3>Hiển thị và dữ liệu</h3><button onclick="desk.pairDevices()">Đồng bộ hai thiết bị</button><button onclick="desk.issueBoard()">Quản lý báo lỗi</button><label>Cỡ chữ <input type="range" min="90" max="130" step="5" value="'+d.size+'" oninput="desk.font(this.value)" onchange="desk.save()"></label><button class="link" onclick="desk.storage()">Quản lý lưu trữ ngoại tuyến</button><p>Tệp chứa dữ liệu học cá nhân, gồm cả bài viết. Hãy giữ riêng tư.</p><div class="filters"><button onclick="desk.backup()">Tải bản sao JSON</button><label>Khôi phục <input type="file" accept=".json" onchange="desk.restore(this.files[0]);this.value=\'\'"></label></div></section>')
  },
  reader(i){
   i=Math.max(0,Math.min(Math.floor((wordData.pairs.length-1)/10),i))
@@ -542,6 +546,7 @@ const desk={
 
 Object.assign(desk,{
  examTab(i){
+  main.querySelectorAll('[data-extra-course]').forEach(b=>b.hidden=!!i&&+b.dataset.extraCourse!==i)
   main.querySelectorAll('[data-paper]').forEach(s=>s.hidden=!!i&&+s.dataset.paper!==i)
   Array.from(el('examTabs').children).forEach((b,k)=>b.classList.toggle('active',k===i))
   el('examGroup').textContent=['TOEIC và IELTS','TOEIC','IELTS',''][i]
@@ -1767,3 +1772,122 @@ function drawerHelp(title,d){
  const steps=byTitle[id]
  return helpSteps('Hướng dẫn sử dụng',Object.hasOwn(examples,id)?[...steps,'Ví dụ — '+examples[id]]:steps)
 }
+// Local WebRTC pairing. No external signalling, analytics or relay.
+Object.assign(desk,{
+ pairDevices(){
+  this.endPair?.()
+  this.modal('Đồng bộ hai thiết bị',`<p>Mở Lingo trên hai máy cùng mạng Wi-Fi. Chỉ trao đổi mã trực tiếp giữa các máy của bạn. Mã chứa thông tin kết nối mạng, không đăng công khai.</p>
+   <p>Chuyển một bản tiến độ, sổ tay và bài làm. Không gộp hai bản. Máy nhận sẽ hỏi trước khi thay dữ liệu.</p>
+   <div class="filters"><button id="pairSend">Máy gửi</button><button id="pairReceive">Máy nhận</button><button onclick="desk.backup()">Sao lưu trước</button><button id="pairShare">Chia sẻ tệp riêng</button></div>
+   <p id="pairStatus" role="status">Chọn vai trò trên mỗi máy và giữ cả hai cửa sổ mở.</p>
+   <section id="pairOut" hidden><label>Mã của máy này<textarea readonly rows="3" autocomplete="off"></textarea></label><button id="pairCopy">Sao chép mã</button></section>
+   <section id="pairIn" hidden><label>Mã từ máy kia<textarea rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea></label><button id="pairConnect">Dùng mã</button></section>
+   <button id="pairPush" hidden>Gửi tiến độ hiện tại</button>
+   <button id="pairApply" hidden>Xem và khôi phục</button>
+   <button id="pairRestart" hidden onclick="desk.pairDevices()">Ngắt kết nối và ghép lại</button>
+   <details><summary>Nếu hai máy không kết nối được</summary><p>Thử cùng mạng gia đình, cho phép trình duyệt truy cập mạng nội bộ. Mạng khách có thể chặn kết nối. Bạn cũng có thể chuyển bản sao JSON bằng cách chia sẻ tệp riêng.</p><label>Nhập bản sao trên máy nhận<input type="file" accept=".json" onchange="desk.restore(this.files[0])"></label></details>`)
+  const status=el('pairStatus'),out=el('pairOut'),input=el('pairIn'),code=input.querySelector('textarea')
+  const send=el('pairPush'),apply=el('pairApply')
+  el('pairShare').onclick=async()=>{
+   const files=[new File([this.backupText()],'lingo-'+dayKey()+'.json',{type:'application/json'})]
+   if(!navigator.canShare?.({files}))return this.backup()
+   try{await navigator.share({files})}catch(e){if(e.name!=='AbortError')this.backup()}
+  }
+  let pc,channel,sender,closed=false,timeout,total=0,chunks=[],file,complete=false
+  const say=t=>status.textContent=t
+  const stop=()=>{
+   closed=true;clearTimeout(timeout)
+   if(channel)channel.close()
+   pc?.close()
+   this.endPair=null
+  }
+  this.endPair=stop
+  const fail=()=>{if(closed)return;stop();send.hidden=input.hidden=out.hidden=true;say('Không thể kết nối hoặc dữ liệu không hợp lệ. Hãy ghép lại hai máy hoặc chuyển bằng tệp JSON.')}
+  el('pairCopy').onclick=async()=>{
+   const field=out.querySelector('textarea')
+   try{await navigator.clipboard.writeText(field.value);el('pairCopy').textContent='Đã sao chép'}
+   catch{field.select();say('Hãy sao chép mã đã chọn và gửi riêng sang máy kia.')}
+  }
+  const attach=ch=>{
+   channel=ch;ch.binaryType='arraybuffer'
+   ch.onopen=()=>{
+    if(closed)return
+    clearTimeout(timeout)
+    input.hidden=out.hidden=true
+    send.hidden=!sender
+    say(sender?'Đã kết nối. Chỉ gửi khi máy nhận là thiết bị của bạn.':'Đã kết nối. Đợi máy kia gửi dữ liệu.')
+   }
+   ch.onclose=()=>{if(!closed&&!complete){send.hidden=true;say('Đã ngắt kết nối. Hãy ghép lại.')} }
+   ch.onerror=fail
+   ch.onmessage=({data})=>{
+    if(closed||complete)return
+    if(sender){
+     if(data==='received'){complete=true;say('Máy nhận đã nhận đủ dữ liệu. Hãy xác nhận khôi phục trên máy đó.')}
+     return
+    }
+    if(data==='end'&&total){
+     complete=true;file=new Blob(chunks,{type:'application/json'});chunks=[]
+     ch.send('received');apply.hidden=false
+     say('Đã nhận '+Math.ceil(total/1024)+' KB. Sao lưu máy này trước khi khôi phục nếu cần.')
+    }else if(data instanceof ArrayBuffer&&(total+=data.byteLength)<=12000000)chunks.push(data)
+    else fail()
+   }
+  }
+  apply.onclick=()=>this.restore(file)
+  send.onclick=async()=>{
+   try{
+    const bytes=new TextEncoder().encode(this.backupText())
+    if(bytes.length>12000000)return say('Dữ liệu vượt giới hạn 12 MB.')
+    send.disabled=true
+    for(let i=0;i<bytes.length;i+=16384){
+     while(channel.readyState==='open'&&channel.bufferedAmount>262144)await new Promise(r=>setTimeout(r,40))
+     if(channel.readyState!=='open')return fail()
+     channel.send(bytes.slice(i,i+16384))
+     say('Đang gửi '+Math.min(100,Math.ceil((i+16384)*100/bytes.length))+'%')
+    }
+    channel.send('end')
+   }catch{fail()}
+  }
+  const local=async desc=>{
+   await pc.setLocalDescription(desc)
+   for(let i=0;i<80&&!closed&&pc.iceGatheringState!=='complete';i++)await new Promise(r=>setTimeout(r,100))
+   if(closed||channel?.readyState==='open')return
+   out.querySelector('textarea').value=btoa(JSON.stringify(pc.localDescription))
+   out.hidden=false;input.hidden=!sender
+   say(sender?'Chuyển mã này sang máy nhận. Dán mã phản hồi vào ô bên dưới.':'Chuyển mã phản hồi này sang máy gửi để hoàn tất ghép nối.')
+  }
+  el('pairConnect').onclick=async()=>{
+   try{
+    const value=code.value.trim()
+    if(!value||value.length>64000)throw Error()
+    const desc=JSON.parse(atob(value))
+    if(desc.type!==(sender?'answer':'offer')||typeof desc.sdp!=='string'||/^m=(audio|video)/m.test(desc.sdp))throw Error()
+    input.hidden=true;say('Đang kết nối…')
+    setTimeout(()=>{
+     if(!closed&&channel?.readyState!=='open'&&!complete)say('Kết nối đang chậm. Nếu mạng chặn ghép nối, chọn Chia sẻ tệp riêng rồi nhập tệp ở máy nhận.')
+    },12000)
+    await pc.setRemoteDescription(desc)
+    if(!sender)await local(await pc.createAnswer())
+   }catch{fail()}
+  }
+  const start=async role=>{
+   sender=role
+   el('pairRestart').hidden=false
+   el('pairSend').disabled=el('pairReceive').disabled=true
+   try{
+    pc=new RTCPeerConnection({iceServers:[]})
+    timeout=setTimeout(fail,300000)
+    if(sender){
+     say('Đang tạo mã…')
+     attach(pc.createDataChannel('lingo'))
+     await local(await pc.createOffer())
+    }else{
+     pc.ondatachannel=e=>attach(e.channel)
+     input.hidden=false;say('Dán mã của máy gửi vào đây.')
+    }
+   }catch{fail()}
+  }
+  el('pairSend').onclick=()=>start(true)
+  el('pairReceive').onclick=()=>start(false)
+ }
+})

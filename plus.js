@@ -2360,7 +2360,7 @@ function loopSpeak(text,rate=1,accent=learning.accent,src=recordedVoice(text),do
 document.documentElement.classList.toggle('night',!!learning.night);themeState()
 let account=null
 function accountUI(){
- if(staticSite)return '<p>Bản GitHub Pages lưu tiến độ trong trình duyệt này. Đăng nhập, đồng bộ và chấm AI cần máy chủ Lingo.</p>'
+ if(staticSite)return '<p>Tiến độ lưu trên máy. Bạn có thể chuyển trực tiếp sang máy khác cùng Wi-Fi. Đăng nhập, đồng bộ tự động và chấm AI cần máy chủ Lingo.</p><button onclick="desk.pairDevices()">Đồng bộ hai thiết bị</button>'
  return `<section class="panel"><h3>Đồng bộ tiến độ</h3><small>Dùng cùng máy chủ Lingo. Đồng bộ điểm, thẻ, lộ trình và lỗi đã lưu. Bài thi đang làm và bản ghi âm chỉ ở máy này. Đăng xuất vẫn giữ dữ liệu trình duyệt.</small>
  ${account?'<p>'+safe(account.name)+' · phiên bản '+account.version+'</p>'+actions([['Lưu lên máy chủ',"syncPlus('push')"],['Khôi phục từ máy chủ',"syncPlus('pull')"],['Đăng xuất',"syncPlus('logout')"]]):
  `<input id="acct" placeholder="Tên đăng nhập · 3–32 ký tự a-z, 0-9, _ hoặc -"><input type="password" id="pwd" placeholder="Mật khẩu từ 10 ký tự">${actions([['Đăng ký',"syncPlus('signup')"],['Đăng nhập',"syncPlus('login')"]])}`}

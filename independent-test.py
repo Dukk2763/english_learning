@@ -1,0 +1,62 @@
+import sys
+sys.path.insert(0,'.test-tools')
+from playwright.sync_api import sync_playwright
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(channel='chrome')
+    p=browser.new_page(viewport={'width':340,'height':680},is_mobile=True,has_touch=True,service_workers='block')
+    p.set_default_timeout(6500)
+    errors=[]
+    p.on('pageerror',lambda e:errors.append(str(e)))
+    p.goto(sys.argv[1],timeout=90000)
+    ev=p.evaluate
+    ev("examHome()")
+    p.tap('button[onclick="schoolPaper(9001)"]')
+    p.tap('#startSheet')
+    assert p.locator('.sheetRow').count()==40
+    assert p.locator('#text30 .readLabel').count()==5
+    assert p.locator('#text22 .readLabel').count()==4
+    ev("document.querySelector('[data-row]').click()")
+    start=ev("JSON.parse(localStorage['lingo:/thi-thpt/9001:practice1']).end")
+    p.reload(timeout=90000)
+    assert p.locator('#item0 .chosen').count()==1
+    assert ev("JSON.parse(localStorage['lingo:/thi-thpt/9001:practice1']).end")==start
+    ev("""()=>{window.confirm=()=>true
+     Array.from(independentSheets[9001].key).forEach((a,i)=>document.querySelector('[data-row="'+i+'"][value="'+a+'"]').click())
+     el('submitSheet').click()
+    }""")
+    assert '40/40' in p.inner_text('main')
+    assert p.locator('.sheetNote').count()==40
+    assert ev("document.documentElement.scrollWidth<=innerWidth+1")
+    assert not errors,errors
+    print('THPT 01 40/40, 9 paragraphs, reload, timing and feedback OK')
+    for i,n in [(0,20),(1,13)]:
+        ev(f'examHome();extraPaper({i})')
+        p.tap('#extraStart')
+        assert ev(f'lingoIndependentReading[{i}].questions.every(q=>q.lines[q.n]&&q.e&&(!q.o.length||q.o.includes(q.a)))')
+        ev("document.querySelector('[name=extraOption]').click();el('extraNext').click();desk.dialog.close()")
+        p.reload(timeout=90000)
+        ev(f'extraPaper({i})')
+        assert ev(f'desk.data.readingRuns[{i}].index===1&&!!desk.data.readingRuns[{i}].answers[0]')
+        ev(f"""()=>{{
+          const qs=lingoIndependentReading[{i}].questions
+          el('extraPrev').click()
+          for(const [j,q] of qs.entries()){{
+           if(q.o.length)document.querySelectorAll('[name=extraOption]')[q.o.indexOf(q.a)].click()
+           else{{el('extraInput').value=q.a;el('extraInput').dispatchEvent(new Event('input'))}}
+           if(j+1<qs.length)el('extraNext').click()
+          }}
+          window.confirm=()=>true;el('extraSubmit').click()
+        }}""")
+        assert p.inner_text('#extraTime')==f'Đúng {n}/{n}'
+        assert ev("desk.dialog.scrollWidth<=desk.dialog.clientWidth+1")
+        ev("desk.dialog.querySelector('[data-save-term]').click();desk.dialog.close()")
+        assert ev(f'!!desk.data.words[lingoIndependentReading[{i}].terms[0][0]]')
+    assert not errors,errors
+    ev("desk.data.readingRuns[0]={end:Date.now()-1,answers:{},index:0};extraPaper(0)")
+    assert p.inner_text('#extraTime')=='Đúng 0/20'
+    p.tap('#retryReading')
+    assert ev("Object.values(desk.data.quizzes).at(-1).qs.length===20")
+    ev("extraPaper(1);el('extraTerms').click()")
+    assert ev("Object.values(desk.data.quizzes).at(-1).qs.length===28")
+    assert not errors,errors
+    print('TOEIC 20/20 and IELTS 13/13, drafts, review and vocabulary OK')
