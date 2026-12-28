@@ -46,7 +46,7 @@ with sync_playwright() as pw:
     assert p.locator('#review .choiceReview').count()>=30
     assert not errors,errors
     print('Placement, Part 5, shuffled choices and exam feedback OK')
-    assert p.locator('#review .choiceReview').count()>=62
+    assert p.locator('#review .choiceReview').count()>=68
     for n,word in [(148,'tiểu thuyết'),(149,'trang phục'),(152,'giày'),(155,'thẻ bạn đọc')]:
         assert word in p.locator(f'#review [data-question="{n-100}"] .answerContext [lang=vi]').text_content()
     ev("""localStorage.setItem('lingo:/thi-thpt/2025/goc',JSON.stringify({done:true,end:Date.now(),answers:{0:'A'}}));schoolPaper(2025,false,true)""")
@@ -56,7 +56,10 @@ with sync_playwright() as pw:
     assert all('___' not in x for x in p.locator('.sheetNote .answerContext [lang=en]').all_text_contents())
     assert p.locator('#item0 .choiceReview small').count()==1
     assert p.locator('#item4 .answerContext [lang=en]').inner_text().startswith('There is evidence')
-    assert ev("""scoreBands.slice(0,4).flatMap(b=>b.sections.slice(0,3).flatMap(s=>s.questions)).every(q=>choiceReview(q.p,q.a,q.o)&&answerContext(q.p,q.a))""")
+    ev("localStorage.setItem('lingo:/thi-thpt/2026/goc',JSON.stringify({done:true,end:Date.now(),answers:{}}));schoolPaper(2026,false,true)")
+    assert p.locator('.sheetNote .answerContext [lang=vi]').count()>=16
+    assert p.locator('.sheetNote .choiceReview li').count()>=48
+    assert ev("""scoreBands.slice(0,5).flatMap(b=>b.sections.slice(0,3).flatMap(s=>s.questions)).every(q=>choiceReview(q.p,q.a,q.o)&&answerContext(q.p,q.a))""")
     ev("openExam(2,true);beginSection();finishSection(true);beginSection();finishSection(true);beginSection();finishSection(true);beginSection();finishSection(true);review(1)")
     assert p.locator('#review .choiceReview').count()>=19
     assert p.locator('#review .answerContext [lang=vi]').count()>=40
@@ -68,8 +71,8 @@ with sync_playwright() as pw:
       return evidenceMatch(lines,q).line.body.includes(reviewedChoices.get(q.p)[3].slice(0,-1))
     })''')
     ev('review(0)')
-    assert p.locator('#review .answerContext [lang=vi]').count()>=20
-    assert p.locator('#review .choiceReview').count()>=6
+    assert p.locator('#review .answerContext [lang=vi]').count()>=30
+    assert p.locator('#review .choiceReview').count()>=9
     assert p.locator('#review .answerContext').filter(has_text='Bennett').count()==1
     assert not errors,errors
     print('THPT, score drills and IELTS feedback OK')
