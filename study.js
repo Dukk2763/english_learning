@@ -676,7 +676,7 @@ studyHub.language=function(mode){
 
 // Keep these text lessons separate from the numbered flashcard deck and its saved progress.
 const phraseUnits=`Tìm đồ thất lạc|Has anyone seen my ~?|Có ai thấy ~ của mình không?|Has anyone seen dùng để hỏi xem có ai đã thấy món đồ mình vẫn đang tìm không.|bus pass/thẻ xe buýt|spare key/chìa khóa dự phòng|phone charger/bộ sạc điện thoại|reading glasses/kính đọc sách|pencil case/hộp bút|lunch bag/túi đựng đồ ăn trưa
-Sắp hết đồ|We're running low on ~.|Nhà mình sắp hết ~ rồi.|Run low on diễn tả lượng còn lại rất ít. Run out of nghĩa là hết hẳn.|dishwasher tablets/viên rửa bát|laundry powder/bột giặt|cling film/màng bọc thực phẩm|cooking oil/dầu ăn|toothpaste/kem đánh răng|bin bags/túi rác
+Sắp hết đồ|We're running low on ~.|Nhà mình sắp hết ~ rồi.|Run low on diễn tả lượng còn lại rất ít. Run out of nghĩa là hết hẳn.|dishwasher tablets/viên rửa bát|laundry powder/bột giặt|cling film/màng bọc thực phẩm|cooking oil/dầu ăn|mint toothpaste/kem đánh răng vị bạc hà|bin bags/túi rác
 Nhờ người mua hộ|Could you pick up ~ on your way home?|Lúc về bạn mua hộ mình ~ được không?|Pick up ở đây là ghé mua. Sau could dùng động từ nguyên thể.|a loaf of rye bread/một ổ bánh mì lúa mạch đen|a carton of oat milk/một hộp sữa yến mạch|a jar of honey/một lọ mật ong|a bunch of mint/một bó bạc hà|a bag of ice/một túi đá|a dozen eggs/một tá trứng
 Hẹn gặp|Let's meet by ~ at noon.|Trưa nay mình gặp nhau cạnh ~ nhé.|By trước địa điểm nghĩa là cạnh. At noon chỉ đúng giữa trưa.|the luggage lockers/dãy tủ gửi hành lý|the fountain/đài phun nước|the bike rack/giá để xe đạp|the side entrance/lối vào bên hông|the clock tower/tháp đồng hồ|the flower stall/quầy hoa
 Lần đầu trải nghiệm|It's my first time ~.|Đây là lần đầu mình ~.|Sau my first time có thể dùng cụm V-ing để nói về trải nghiệm đang diễn ra.|travelling alone/đi du lịch một mình|making dumplings/làm bánh há cảo|riding a scooter/đi xe tay ga|staying in a hostel/ở nhà nghỉ tập thể|using chopsticks/dùng đũa|camping overnight/cắm trại qua đêm
@@ -719,6 +719,246 @@ Bảo tồn di sản|Local residents play a key role in ~.|Người dân địa 
  return {id,title,frame,vn,tip,words,course:Math.floor(id/12)}
 })
 
+
+// IDs are persistent notebook references. Append new units after these batches.
+const phraseFrames=`I still need to ~.|Mình vẫn cần ~.|Need to + động từ nguyên thể nêu việc cần làm. Still cho biết việc đó vẫn còn phải làm.
+Shall I ~?|Để mình ~ nhé?|Shall I + động từ nguyên thể là lời đề nghị giúp hoặc xin ý kiến về việc mình định làm.
+I was about to ~ when you called.|Lúc bạn gọi thì mình vừa định ~.|Was about to diễn tả hành động sắp xảy ra ở một thời điểm trong quá khứ. When giới thiệu sự việc xen vào.
+I finally managed to ~.|Cuối cùng mình cũng đã thành công trong việc ~.|Manage to nhấn mạnh đã làm được sau khi gặp khó khăn. Dấu hiệu finally củng cố ý này.
+I promised to ~.|Mình đã hứa sẽ ~.|Promise to dùng khi chính người hứa sẽ thực hiện việc sau to. Động từ sau to giữ nguyên dạng.
+I won't have time to ~ today.|Hôm nay mình sẽ không có thời gian để ~.|Won’t là will not. To sau time dẫn vào việc người nói không có thời gian làm.
+I almost forgot to ~.|Mình suýt quên ~.|Almost forgot to thường ngụ ý đã kịp nhớ việc cần làm. Forgot doing lại nói về ký ức của một việc đã làm.
+I'd rather ~ tomorrow.|Mình muốn để đến mai mới ~.|Would rather theo sau trực tiếp bằng động từ nguyên thể không có to. Tomorrow chỉ lựa chọn về thời điểm.
+Do I have to ~ now?|Mình có phải ~ ngay bây giờ không?|Do I have to hỏi về nghĩa vụ hoặc sự cần thiết. Sau trợ động từ do dùng have ở dạng gốc.
+I might ~ after lunch.|Có thể sau bữa trưa mình sẽ ~.|Might chỉ khả năng chưa chắc chắn. Động từ ngay sau might không thêm to.
+Let me ~ first.|Để mình ~ trước đã.|Let + tân ngữ + động từ nguyên thể không to. First cho biết thứ tự ưu tiên.
+I was hoping to ~ today.|Hôm nay mình đã định ~.|Was hoping to diễn đạt mong muốn đã có từ trước, thường dùng để mở lời nhẹ nhàng về một dự định.
+I didn't get a chance to ~.|Mình chưa có dịp ~.|Didn't get a chance to diễn tả thiếu cơ hội, không có nghĩa người nói từ chối làm.
+I'll try to ~ before dinner.|Mình sẽ cố ~ trước bữa tối.|Try to nhấn mạnh nỗ lực làm việc gì. Try doing thường là thử một cách để xem kết quả.
+Can I ~ later?|Lát nữa mình ~ được không?|Can I dùng để xin phép. Later diễn tả thời điểm sau hiện tại chứ không phải đến muộn.
+I just remembered to ~.|Mình vừa nhớ ra phải ~.|Remember to nói về việc nhớ thực hiện một nhiệm vụ. Remember doing nói về việc nhớ lại trải nghiệm.
+Our team has been asked to ~.|Nhóm chúng tôi được yêu cầu ~.|Has been asked là hiện tại hoàn thành bị động. Sau ask someone to vẫn dùng nguyên thể khi chuyển sang bị động.
+Please allow enough time to ~.|Vui lòng dành đủ thời gian để ~.|Allow time to nghĩa là dự trù thời gian cho một việc. Enough đứng trước danh từ time.
+We have yet to ~.|Chúng tôi vẫn chưa ~.|Have yet to diễn tả một việc được chờ đợi nhưng chưa xảy ra tính đến hiện tại. Không cần thêm not.
+Who is authorised to ~?|Ai được phép ~?|Be authorised to nhấn mạnh thẩm quyền chính thức, khác với khả năng thực hiện công việc.
+The supervisor agreed to ~.|Người giám sát đã đồng ý ~.|Agree to + động từ nghĩa là nhận làm việc gì. Agree with thường dùng khi đồng tình với một người hoặc ý kiến.
+We may have to ~ again.|Có thể chúng ta sẽ phải ~ lần nữa.|May chỉ khả năng, have to chỉ sự cần thiết. Sau may dùng have bất kể chủ ngữ.
+The next step is to ~.|Bước tiếp theo là ~.|To + động từ sau is nêu nội dung cụ thể của bước tiếp theo. Step là danh từ số ít nên dùng is.
+We should be able to ~ by Monday.|Dự kiến chậm nhất vào thứ Hai chúng tôi có thể ~.|Should be able to diễn tả khả năng dự kiến. By Monday là hạn cuối, không nhất thiết phải đúng thứ Hai.
+We've decided not to ~.|Chúng tôi đã quyết định không ~.|Phủ định của to V là not to V. Người nói đã đưa ra quyết định và nội dung quyết định là không thực hiện.
+Would it be possible to ~ this week?|Liệu có thể ~ trong tuần này không?|Would it be possible to là cách hỏi lịch sự về tính khả thi. It là chủ ngữ hình thức.
+The director wants us to ~.|Giám đốc muốn chúng tôi ~.|Want + tân ngữ + to V xác định người thực hiện là us, không phải giám đốc.
+We were supposed to ~ yesterday.|Lẽ ra hôm qua chúng tôi phải ~.|Were supposed to diễn tả lịch hoặc nhiệm vụ đã định. Câu có thể hàm ý công việc chưa hoàn thành.
+It's our responsibility to ~.|Chúng tôi có trách nhiệm ~.|Our bổ nghĩa cho danh từ responsibility. Cụm to V giải thích trách nhiệm cụ thể.
+We can't afford to ~ twice.|Chúng tôi không đủ nguồn lực để ~ hai lần.|Can't afford to không chỉ nói đến tiền mà còn có thể nói đến giới hạn thời gian và nguồn lực.
+Please let us know when to ~.|Vui lòng cho chúng tôi biết khi nào cần ~.|When to + động từ rút gọn ý when we should. Không đảo trợ động từ trong câu hỏi gián tiếp.
+We intend to ~ next quarter.|Chúng tôi dự định ~ trong quý tới.|Intend to nêu ý định. Next quarter là mốc tương lai nên không cần giới từ trước next.
+Researchers often seek to ~.|Các nhà nghiên cứu thường tìm cách ~.|Seek to là cách viết trang trọng của try to, nhấn mạnh mục tiêu thay vì khẳng định đã đạt kết quả.
+It is difficult to ~ without reliable data.|Khó có thể ~ nếu thiếu dữ liệu đáng tin cậy.|It is difficult to đánh giá độ khó. Without + cụm danh từ nêu điều kiện còn thiếu.
+The study aims to ~.|Nghiên cứu hướng tới việc ~.|Aim to trình bày mục tiêu, không phải kết quả. Study là số ít nên aim thêm s.
+One challenge is how to ~.|Một thách thức là làm thế nào để ~.|How to V nêu vấn đề về phương pháp. Không dùng trật tự câu hỏi trực tiếp sau is.
+Policymakers need to ~.|Những người hoạch định chính sách cần ~.|Need to đưa ra khuyến nghị có tính cần thiết. Chủ ngữ số nhiều dùng need.
+We need better ways to ~.|Chúng ta cần những cách tốt hơn để ~.|Better là dạng so sánh hơn của good. To V sau ways cho biết phương pháp được dùng để làm gì.
+The authors argue that we should ~.|Các tác giả cho rằng chúng ta nên ~.|Argue that dẫn vào luận điểm. Should đưa ra đề xuất nên không thể dịch như một kết quả chắc chắn.
+The project was designed to ~.|Dự án được thiết kế nhằm ~.|Was designed là bị động quá khứ. To V chỉ mục đích của dự án, không xác nhận hiệu quả.
+It may be necessary to ~.|Có thể cần phải ~.|May làm nhẹ mức độ khẳng định. Necessary thể hiện tính cần thiết trong điều kiện nhất định.
+There are several ways to ~.|Có một số cách để ~.|There are giới thiệu danh từ số nhiều ways. Phần to V chỉ mục tiêu chung của các cách này.
+The first priority should be to ~.|Ưu tiên hàng đầu nên là ~.|Should be to V đưa ra thứ tự ưu tiên dưới dạng khuyến nghị thay vì mô tả sự thật.
+We cannot simply ~ and ignore the wider context.|Ta không thể chỉ ~ mà bỏ qua bối cảnh rộng hơn.|Sau cannot, hai động từ nối bằng and đều ở dạng nguyên thể. Simply giới hạn phạm vi hành động đầu tiên.
+The report outlines how to ~.|Báo cáo trình bày khái quát cách ~.|Outline là trình bày các nét chính. How to V nhấn mạnh phương pháp thực hiện.
+There is a growing need to ~.|Nhu cầu ~ ngày càng tăng.|There is đi với a growing need số ít. Growing mô tả xu hướng gia tăng của nhu cầu.
+A broader approach would help us ~.|Một cách tiếp cận rộng hơn sẽ giúp chúng ta ~.|Would cho thấy hệ quả giả định. Sau help us có thể dùng động từ nguyên thể không to như trong câu này.
+The team set out to ~.|Nhóm bắt tay vào việc ~.|Set out to nhấn mạnh ý định khi bắt đầu. Dạng quá khứ của set vẫn là set.`.split('\n').map(x=>x.split('|'))
+const phraseFamilies=`Quần áo|wash:giặt,iron:là,fold:gấp,pack:xếp vào hành lý,hang up:treo lên,mend:vá|my denim shirt:áo sơ mi bò của mình,my cotton dress:váy cotton của mình,my work trousers:quần đi làm của mình,my school uniform:đồng phục học sinh của mình,my linen skirt:chân váy vải lanh của mình,my white blouse:áo kiểu trắng của mình,my striped shirt:áo sơ mi sọc của mình,my summer shorts:quần đùi mùa hè của mình,my cotton pyjamas:bộ đồ ngủ cotton của mình,my kitchen apron:tạp dề làm bếp của mình
+Trong bếp|rinse:rửa qua,peel:gọt vỏ,slice:thái lát,dice:thái hạt lựu,weigh:cân,grate:bào sợi|the carrots:cà rốt,the potatoes:khoai tây,the cucumbers:dưa chuột,the apples:táo,the radishes:củ cải,the pears:lê,the courgettes:bí ngòi,the sweet potatoes:khoai lang,the green mangoes:xoài xanh,the turnips:củ cải tròn
+Việc nhà|clean:lau sạch,move:di chuyển,measure:đo,paint:sơn,replace:thay mới,repair:sửa|the kitchen table:bàn bếp,the wooden bench:ghế băng gỗ,the garden gate:cổng vườn,the bedroom door:cửa phòng ngủ,the bookshelf:kệ sách,the shoe rack:kệ giày,the bedside table:tủ đầu giường,the dining chairs:ghế ăn,the bathroom cabinet:tủ trong phòng tắm,the window frame:khung cửa sổ
+Đồ dùng cá nhân|find:tìm,clean:lau sạch,bring:mang theo,look after:trông giúp,go back for:quay lại lấy,put away:cất|my backpack:ba lô của mình,my umbrella:ô của mình,my camera:máy ảnh của mình,my laptop:máy tính xách tay của mình,my suitcase:va li của mình,my guitar:đàn ghi-ta của mình,my skateboard:ván trượt của mình,my tablet:máy tính bảng của mình,my sleeping bag:túi ngủ của mình,my sports bag:túi thể thao của mình
+Quanh khu phố|walk past:đi bộ ngang qua,wait outside:đợi bên ngoài,meet you near:gặp bạn gần,cycle to:đạp xe đến,take a taxi to:đi taxi đến,stop by:ghé qua|the local museum:bảo tàng địa phương,the post office:bưu điện,the train station:ga tàu,the town hall:tòa thị chính,the bookshop:hiệu sách,the cinema:rạp chiếu phim,the shopping centre:trung tâm mua sắm,the bakery:tiệm bánh,the new supermarket:siêu thị mới,the art gallery:phòng tranh
+Chăm sóc cây|water:tưới,plant:trồng,prune:cắt tỉa,photograph:chụp ảnh,check on:kiểm tra tình trạng,move:chuyển chỗ cho|the rose bushes:các bụi hồng,the tomato plants:các cây cà chua,the lemon trees:các cây chanh vàng,the grapevines:các dây nho,the lavender plants:các cây oải hương,the pepper plants:các cây ớt,the apple trees:các cây táo,the blueberry bushes:các bụi việt quất,the jasmine plants:các cây hoa nhài,the young trees:các cây non
+Đón khách|greet:chào đón,pick up:đón bằng xe,call:gọi điện cho,invite:mời,introduce you to:giới thiệu bạn với,say goodbye to:chào tạm biệt|my neighbours:hàng xóm của mình,my cousins:anh chị em họ của mình,my grandparents:ông bà của mình,my old classmates:bạn học cũ của mình,my teammates:đồng đội của mình,my aunt and uncle:cô chú của mình,our guests from Hue:khách từ Huế của chúng ta,our new neighbours:hàng xóm mới của chúng ta,the exchange students:các học sinh trao đổi,the visiting team:đội khách
+Đồ uống|order:gọi,make:pha,try:uống thử,pay for:trả tiền cho,take a photo of:chụp ảnh,ask for:xin|a pot of green tea:một ấm trà xanh,a jug of lemonade:một bình nước chanh,a mango smoothie:một ly sinh tố xoài,a chocolate milkshake:một ly sữa lắc sô-cô-la,a large iced coffee:một ly cà phê đá lớn,a pot of ginger tea:một ấm trà gừng,a strawberry smoothie:một ly sinh tố dâu,a glass of orange juice:một ly nước cam,a jug of fruit punch:một bình nước trái cây pha,a vanilla shake:một ly sữa lắc vani
+Đi chơi cuối tuần|plan:lên kế hoạch cho,join:tham gia,postpone:hoãn,organise:tổ chức,tell you about:kể cho bạn về,invite friends to:mời bạn bè tham gia|a family picnic:một buổi dã ngoại gia đình,a camping trip:một chuyến cắm trại,a bike ride:một buổi đạp xe,a beach outing:một chuyến đi biển,a walking tour:một chuyến tham quan đi bộ,a boat trip:một chuyến đi thuyền,a fishing trip:một chuyến đi câu,a group hike:một buổi đi bộ đường dài theo nhóm,a day trip:một chuyến đi trong ngày,a weekend getaway:một chuyến nghỉ ngắn cuối tuần
+Đọc và viết|read:đọc,write:viết,translate:dịch,copy:chép lại,print:in,save a copy of:lưu một bản sao của|a short poem:một bài thơ ngắn,a fairy tale:một truyện cổ tích,a birthday message:một lời chúc sinh nhật,a thank-you note:một lời cảm ơn viết tay,a short story:một truyện ngắn,a diary entry:một trang nhật ký,a shopping list:một danh sách mua sắm,a film review:một bài đánh giá phim,a book report:một bài thu hoạch về sách,a letter of apology:một lá thư xin lỗi
+Học nhạc|practise:luyện tập,play:chơi,record:thu âm,learn:học,listen to:nghe,perform:biểu diễn|a jazz piece:một bản nhạc jazz,a folk song:một bài dân ca,a piano duet:một bản song tấu piano,a simple tune:một giai điệu đơn giản,a traditional lullaby:một bài hát ru truyền thống,a guitar solo:một đoạn độc tấu ghi-ta,a short melody:một giai điệu ngắn,a lively march:một bản hành khúc sôi nổi,a new arrangement:một bản phối mới,a slow waltz:một bản van chậm
+Kỳ nghỉ|book:đặt,recommend:giới thiệu,ask about:hỏi về,look for:tìm,compare prices for:so sánh giá cho,read reviews of:đọc nhận xét về|a guided tour:một chuyến tham quan có hướng dẫn,a river cruise:một chuyến du ngoạn trên sông,a cooking course:một khóa nấu ăn,a diving course:một khóa lặn,a sunset cruise:một chuyến ngắm hoàng hôn trên tàu,a bus tour:một chuyến tham quan bằng xe buýt,a photography tour:một chuyến du lịch chụp ảnh,a sailing course:một khóa lái thuyền buồm,a wildlife tour:một chuyến tham quan động vật hoang dã,a city tour:một chuyến tham quan thành phố
+Mua quà|buy:mua,wrap:gói,choose:chọn,send:gửi,exchange:đổi,return:trả lại|a cotton scarf:một chiếc khăn cotton,a wooden puzzle:một bộ xếp hình gỗ,a leather belt:một chiếc thắt lưng da,a pearl necklace:một chuỗi ngọc trai,a box of chocolates:một hộp sô-cô-la,a ceramic mug:một chiếc cốc gốm,a toy train:một chiếc tàu hỏa đồ chơi,a scented candle:một cây nến thơm,a woolly hat:một chiếc mũ len,a pair of earrings:một đôi hoa tai
+Điện thoại|open:mở,close:đóng,update:cập nhật,delete:xóa,reinstall:cài lại,try out:dùng thử|the weather app:ứng dụng thời tiết,the map app:ứng dụng bản đồ,the music app:ứng dụng nghe nhạc,the banking app:ứng dụng ngân hàng,the shopping app:ứng dụng mua sắm,the fitness app:ứng dụng tập luyện,the video editor:ứng dụng chỉnh video,the translation app:ứng dụng dịch,the photo editor:ứng dụng chỉnh ảnh,the messaging app:ứng dụng nhắn tin
+Chăm thú cưng|feed:cho ăn,brush:chải lông cho,look for:tìm,play with:chơi với,look after:chăm sóc,take a picture of:chụp ảnh|the puppy:chú chó con,the kitten:chú mèo con,the rabbit:con thỏ,the family dog:chú chó của gia đình,the grey cat:con mèo xám,the terrier:chú chó sục,the golden retriever:chú chó golden,the long-haired cat:con mèo lông dài,the brown pony:chú ngựa nhỏ màu nâu,the stray dog:chú chó đi lạc
+Ở lớp|borrow:mượn,bring:mang theo,hand out:phát,collect:thu lại,put away:cất,count:đếm|the textbooks:sách giáo khoa,the worksheets:phiếu bài tập,the coloured pencils:bút chì màu,the notebooks:vở ghi,the rulers:thước kẻ,the flashcards:thẻ học,the paintbrushes:cọ vẽ,the glue sticks:hồ dán khô,the calculators:máy tính cầm tay,the dictionaries:từ điển
+Tài chính|prepare:lập,review:xem xét,approve:phê duyệt,revise:chỉnh sửa,submit:trình,discuss:thảo luận về|the annual budget:ngân sách năm,the spending plan:kế hoạch chi tiêu,the cash flow forecast:dự báo dòng tiền,the cost estimate:bản dự toán chi phí,the investment plan:kế hoạch đầu tư,the quarterly report:báo cáo quý,the revenue forecast:dự báo doanh thu,the grant proposal:đề xuất xin tài trợ,the monthly expense report:báo cáo chi phí hằng tháng,the financial statement:báo cáo tài chính
+Lên lịch họp|schedule:lên lịch cho,open:khai mạc,attend:tham dự,postpone:hoãn,skip:bỏ qua,cancel:hủy|the board meeting:cuộc họp hội đồng quản trị,the planning session:buổi lập kế hoạch,the panel discussion:buổi tọa đàm,the staff meeting:cuộc họp nhân viên,the committee meeting:cuộc họp ủy ban,the strategy session:buổi thảo luận chiến lược,the annual conference:hội nghị thường niên,the project review:buổi đánh giá dự án,the regional summit:hội nghị thượng đỉnh khu vực,the monthly briefing:buổi thông tin hằng tháng
+Kho vận|pack:đóng gói,label:dán nhãn cho,inspect:kiểm tra,dispatch:gửi đi,track:theo dõi hành trình,unload:dỡ xuống|the sample boxes:các hộp hàng mẫu,the spare parts:phụ tùng,the export goods:hàng xuất khẩu,the replacement units:các thiết bị thay thế,the office supplies:vật tư văn phòng,the electronic components:linh kiện điện tử,the exhibition materials:vật liệu triển lãm,the medical supplies:vật tư y tế,the promotional items:vật phẩm quảng cáo,the kitchen equipment:thiết bị nhà bếp
+Tuyển dụng|interview:phỏng vấn,shortlist:đưa vào danh sách rút gọn,contact:liên hệ với,assess:đánh giá,hire:tuyển,recommend:tiến cử|qualified applicants:ứng viên đủ tiêu chuẩn,experienced engineers:kỹ sư giàu kinh nghiệm,local candidates:ứng viên địa phương,seasonal workers:lao động thời vụ,bilingual assistants:trợ lý song ngữ,graduate trainees:nhân viên tập sự mới tốt nghiệp,part-time tutors:gia sư bán thời gian,skilled mechanics:thợ máy lành nghề,freelance designers:nhà thiết kế tự do,retail associates:nhân viên bán lẻ
+Liên lạc đối tác|notify:thông báo cho,consult:tham khảo ý kiến,negotiate with:đàm phán với,follow up with:liên hệ lại với,meet with:gặp mặt,send a reminder to:gửi lời nhắc cho|the main supplier:nhà cung cấp chính,the account manager:quản lý khách hàng,the legal representative:đại diện pháp lý,the building owner:chủ tòa nhà,the event organiser:đơn vị tổ chức sự kiện,the insurance broker:môi giới bảo hiểm,the regional distributor:nhà phân phối khu vực,the shipping agent:đại lý vận chuyển,the property manager:quản lý bất động sản,the union representative:đại diện công đoàn
+Dịch vụ khách sạn|confirm:xác nhận,amend:điều chỉnh,cancel:hủy,check the status of:kiểm tra tình trạng,make a note of:ghi chú lại,send an update on:gửi thông tin cập nhật về|the group booking:đơn đặt chỗ cho đoàn,the room reservation:đơn đặt phòng,the airport transfer:lịch đưa đón sân bay,the catering order:đơn đặt tiệc,the late checkout request:yêu cầu trả phòng muộn,the banquet booking:đơn đặt tiệc lớn,the shuttle reservation:đơn đặt xe trung chuyển,the breakfast order:đơn đặt bữa sáng,the tour reservation:đơn đặt chuyến tham quan,the conference booking:đơn đặt hội nghị
+Tài liệu|scan:quét,archive:lưu trữ,photocopy:sao chụp,file:lưu hồ sơ,sign:ký,return:gửi trả|the lease agreement:hợp đồng thuê,the purchase order:đơn đặt hàng,the audit report:báo cáo kiểm toán,the consent form:phiếu đồng ý,the delivery receipt:biên nhận giao hàng,the warranty certificate:giấy chứng nhận bảo hành,the employment contract:hợp đồng lao động,the application form:đơn đăng ký,the customs declaration:tờ khai hải quan,the service agreement:hợp đồng dịch vụ
+Quảng bá|design:thiết kế,launch:triển khai,evaluate:đánh giá,fund:tài trợ cho,promote:quảng bá,expand:mở rộng|a loyalty programme:chương trình khách hàng thân thiết,a referral scheme:chương trình giới thiệu khách hàng,a marketing campaign:chiến dịch tiếp thị,a recycling initiative:sáng kiến tái chế,a training programme:chương trình đào tạo,a discount scheme:chương trình giảm giá,a pilot project:dự án thí điểm,a community initiative:sáng kiến cộng đồng,a mentoring scheme:chương trình cố vấn,a rewards programme:chương trình tích điểm thưởng
+Vận hành thiết bị|dismantle:tháo dỡ,operate:vận hành,service:bảo dưỡng,replace:thay thế,shut down:tắt,test:chạy thử|the backup generator:máy phát điện dự phòng,the printing press:máy in công nghiệp,the air compressor:máy nén khí,the assembly line:dây chuyền lắp ráp,the conveyor belt:băng chuyền,the cooling system:hệ thống làm mát,the packaging machine:máy đóng gói,the water pump:máy bơm nước,the industrial dryer:máy sấy công nghiệp,the ventilation system:hệ thống thông gió
+Nhân sự|explain:giải thích,update:cập nhật,implement:áp dụng,clarify:làm rõ,withdraw:thu hồi,publicise:phổ biến|the leave policy:chính sách nghỉ phép,the dress code:quy định trang phục,the attendance policy:quy định chuyên cần,the travel policy:chính sách công tác,the overtime policy:chính sách làm thêm giờ,the reimbursement policy:chính sách hoàn phí,the remote work policy:chính sách làm việc từ xa,the code of conduct:bộ quy tắc ứng xử,the safety policy:chính sách an toàn,the privacy policy:chính sách quyền riêng tư
+Báo cáo kinh doanh|analyse:phân tích,compare:so sánh,record:ghi nhận,verify:xác minh,monitor:theo dõi,publish:công bố|monthly sales figures:số liệu bán hàng hằng tháng,customer satisfaction scores:điểm hài lòng của khách,operating costs:chi phí vận hành,quarterly earnings:lợi nhuận hằng quý,inventory levels:mức tồn kho,delivery times:thời gian giao hàng,staff turnover rates:tỷ lệ nhân viên nghỉ việc,production volumes:sản lượng,regional price differences:chênh lệch giá giữa các vùng,occupancy rates:tỷ lệ lấp đầy
+Kế hoạch công tác|book:đặt,change:thay đổi,confirm:xác nhận,pay for:thanh toán cho,request a refund for:yêu cầu hoàn tiền cho,check the details of:kiểm tra chi tiết|the return flight:chuyến bay về,the connecting flight:chuyến bay nối chuyến,the overnight stay:đêm lưu trú,the rental car:xe thuê,the airport taxi:taxi sân bay,the express train ticket:vé tàu tốc hành,the ferry crossing:chuyến phà,the hotel room:phòng khách sạn,the extra baggage allowance:suất hành lý bổ sung,the business class seat:ghế hạng thương gia
+Phát hành ấn phẩm|draft:soạn thảo,edit:biên tập,proofread:đọc soát lỗi,translate:biên dịch,print:in,distribute:phân phát|the company newsletter:bản tin công ty,the employee handbook:sổ tay nhân viên,the product catalogue:danh mục sản phẩm,the instruction manual:sách hướng dẫn,the welcome letter:thư chào mừng,the press release:thông cáo báo chí,the conference programme:chương trình hội nghị,the training guide:tài liệu đào tạo,the sales brochure:tờ giới thiệu bán hàng,the safety checklist:danh sách kiểm tra an toàn
+Chăm sóc khách hàng|acknowledge:xác nhận đã nhận,forward:chuyển tiếp,respond to:phản hồi,log:ghi vào hệ thống,investigate:xem xét kỹ,follow up on:theo sát việc xử lý|a billing complaint:khiếu nại về tính phí,a refund request:yêu cầu hoàn tiền,a warranty claim:yêu cầu bảo hành,a delivery complaint:khiếu nại giao hàng,a service enquiry:thắc mắc về dịch vụ,a cancellation request:yêu cầu hủy,a damage report:báo cáo hư hỏng,a support ticket:phiếu yêu cầu hỗ trợ,a formal grievance:đơn khiếu nại chính thức,a customer query:thắc mắc của khách hàng
+Mặt bằng kinh doanh|lease:thuê dài hạn,renovate:cải tạo,vacate:dọn khỏi,inspect:khảo sát,purchase:mua,sell:bán|the downtown office:văn phòng trung tâm,the storage facility:cơ sở lưu trữ,the corner shop unit:mặt bằng cửa hàng ở góc phố,the distribution centre:trung tâm phân phối,the old warehouse:nhà kho cũ,the retail space:mặt bằng bán lẻ,the factory building:tòa nhà xưởng,the showroom:phòng trưng bày,the riverside property:bất động sản ven sông,the office complex:khu văn phòng
+Mua sắm doanh nghiệp|order:đặt mua,source:tìm nguồn cung cho,stock up on:dự trữ,return:trả lại,request samples of:yêu cầu mẫu,compare prices for:so sánh giá|printer cartridges:hộp mực máy in,shipping labels:nhãn vận chuyển,protective gloves:găng tay bảo hộ,packing materials:vật liệu đóng gói,cleaning products:sản phẩm vệ sinh,recycled envelopes:phong bì tái chế,disposable cups:cốc dùng một lần,adhesive tape:băng dính,delivery bags:túi giao hàng,thermal paper rolls:cuộn giấy in nhiệt
+Dữ liệu dân số|estimate:ước tính,compare:so sánh,track:theo dõi,interpret:diễn giải,report:báo cáo,project:dự báo|birth rates:tỷ suất sinh,migration flows:luồng di cư,population densities:mật độ dân số,life expectancy:tuổi thọ kỳ vọng,fertility rates:tỷ suất sinh sản,death rates:tỷ suất tử,household sizes:quy mô hộ gia đình,urban growth rates:tốc độ tăng trưởng đô thị,age profiles:cơ cấu tuổi,employment rates:tỷ lệ có việc làm
+Biến đổi khí hậu|assess:đánh giá,model:lập mô hình về,document:ghi nhận,investigate:nghiên cứu,explain:giải thích,anticipate:dự liệu|changes in rainfall:thay đổi lượng mưa,sea level rise:mực nước biển dâng,shifts in vegetation:sự thay đổi thảm thực vật,glacial retreat:sự thu hẹp của sông băng,coastal erosion:xói lở bờ biển,extreme weather events:các hiện tượng thời tiết cực đoan,ocean warming:sự ấm lên của đại dương,changes in snow cover:thay đổi độ phủ tuyết,prolonged droughts:các đợt hạn hán kéo dài,habitat shifts:sự dịch chuyển sinh cảnh
+Phương pháp khoa học|organise:sắp xếp,process:xử lý,validate:kiểm định,analyse:phân tích,share:chia sẻ,archive:lưu trữ|survey responses:câu trả lời khảo sát,satellite images:ảnh vệ tinh,field observations:ghi chép quan sát thực địa,experimental data:dữ liệu thực nghiệm,clinical records:hồ sơ lâm sàng,interview transcripts:bản chép phỏng vấn,historical records:tư liệu lịch sử,temperature readings:số đo nhiệt độ,genetic sequences:trình tự di truyền,sensor measurements:số liệu từ cảm biến
+Phát triển đô thị|improve:cải thiện,prioritise:ưu tiên,evaluate:đánh giá,neglect:xem nhẹ,discuss:thảo luận về,rethink:xem xét lại|public transport:giao thông công cộng,waste management:quản lý chất thải,urban drainage:thoát nước đô thị,pedestrian safety:an toàn cho người đi bộ,access to parks:khả năng tiếp cận công viên,housing affordability:khả năng chi trả nhà ở,street lighting:chiếu sáng đường phố,traffic management:quản lý giao thông,land use planning:quy hoạch sử dụng đất,public space design:thiết kế không gian công cộng
+Sức khỏe cộng đồng|reduce:giảm,measure:đo lường,monitor:theo dõi,underestimate:đánh giá thấp,highlight:nhấn mạnh,account for:tính đến|exposure to air pollution:mức phơi nhiễm ô nhiễm không khí,the risk of infection:nguy cơ nhiễm bệnh,childhood obesity rates:tỷ lệ béo phì ở trẻ em,workplace stress:căng thẳng tại nơi làm việc,excessive salt intake:lượng muối tiêu thụ quá mức,health inequalities:bất bình đẳng sức khỏe,preventable deaths:số ca tử vong có thể phòng tránh,noise exposure:mức phơi nhiễm tiếng ồn,physical inactivity:tình trạng thiếu vận động,smoking rates:tỷ lệ hút thuốc
+Đánh giá giáo dục|examine:xem xét,enhance:nâng cao,track changes in:theo dõi thay đổi về,predict:dự đoán,influence:tác động đến,compare:so sánh|academic performance:kết quả học tập,student engagement:mức độ tham gia của sinh viên,reading comprehension:khả năng đọc hiểu,language proficiency:trình độ ngôn ngữ,learning outcomes:kết quả đầu ra của việc học,school attendance:tỷ lệ đi học,learner motivation:động lực học tập,knowledge retention:khả năng ghi nhớ kiến thức,problem-solving skills:kỹ năng giải quyết vấn đề,writing accuracy:độ chính xác khi viết
+Bảo tồn thiên nhiên|protect:bảo vệ,restore:phục hồi,map:lập bản đồ,study:nghiên cứu,manage:quản lý,monitor:theo dõi|coastal wetlands:vùng đất ngập nước ven biển,mangrove forests:rừng ngập mặn,coral reefs:rạn san hô,wildlife corridors:hành lang sinh thái,river ecosystems:hệ sinh thái sông,native grasslands:đồng cỏ bản địa,breeding grounds:khu vực sinh sản,urban woodlands:rừng trong đô thị,marine habitats:sinh cảnh biển,peat bogs:đầm lầy than bùn
+Kinh tế phát triển|stimulate:thúc đẩy,sustain:duy trì,constrain:hạn chế,forecast:dự báo,quantify:định lượng,analyse:phân tích|economic growth:tăng trưởng kinh tế,domestic demand:nhu cầu trong nước,consumer spending:chi tiêu tiêu dùng,private investment:đầu tư tư nhân,export growth:tăng trưởng xuất khẩu,job creation:việc làm mới được tạo ra,industrial expansion:sự mở rộng công nghiệp,productivity growth:tăng trưởng năng suất,regional development:phát triển vùng,foreign investment:đầu tư nước ngoài
+Chính sách xã hội|propose:đề xuất,introduce:đưa vào áp dụng,evaluate:đánh giá,modify:điều chỉnh,oppose:phản đối,phase out:loại bỏ dần|housing subsidies:trợ cấp nhà ở,tax incentives:ưu đãi thuế,price controls:các biện pháp kiểm soát giá,employment quotas:hạn ngạch tuyển dụng,import restrictions:hạn chế nhập khẩu,tuition fees:học phí,fuel subsidies:trợ giá nhiên liệu,rent caps:trần giá thuê,childcare vouchers:phiếu hỗ trợ chăm sóc trẻ,carbon taxes:thuế carbon
+Nghiên cứu định tính|identify:nhận diện,explore:tìm hiểu,challenge:đặt vấn đề về,describe:mô tả,compare:so sánh,document:ghi chép|cultural norms:chuẩn mực văn hóa,social expectations:kỳ vọng xã hội,gender stereotypes:định kiến giới,dominant narratives:quan điểm chi phối,common assumptions:các giả định phổ biến,traditional beliefs:niềm tin truyền thống,workplace practices:thông lệ tại nơi làm việc,parental attitudes:thái độ của cha mẹ,public perceptions:nhận thức của công chúng,prevailing values:hệ giá trị thịnh hành
+Năng lượng|assess the cost of:đánh giá chi phí,invest in:đầu tư vào,expand:mở rộng,promote:khuyến khích,regulate:quản lý bằng quy định,subsidise:trợ cấp cho|offshore wind power:điện gió ngoài khơi,solar power generation:sản xuất điện mặt trời,battery storage:lưu trữ bằng pin,hydrogen production:sản xuất hydro,district heating:sưởi ấm tập trung theo khu vực,geothermal power:điện địa nhiệt,biofuel production:sản xuất nhiên liệu sinh học,wave energy projects:các dự án năng lượng sóng,rooftop solar installations:hệ thống điện mặt trời áp mái,hydroelectric generation:sản xuất thủy điện
+Công nghệ số|adopt:áp dụng,develop:phát triển,test:thử nghiệm,refine:tinh chỉnh,integrate:tích hợp,compare:so sánh|translation tools:công cụ dịch,search algorithms:thuật toán tìm kiếm,predictive models:mô hình dự đoán,learning platforms:nền tảng học tập,recognition systems:hệ thống nhận dạng,diagnostic tools:công cụ chẩn đoán,adaptive interfaces:giao diện thích ứng,recommendation systems:hệ thống gợi ý,simulation techniques:kỹ thuật mô phỏng,data visualisation tools:công cụ trực quan hóa dữ liệu
+Tài nguyên nước|measure:đo lường,reduce:cắt giảm,estimate:ước tính,monitor:giám sát,report:báo cáo,regulate:kiểm soát bằng quy định|groundwater extraction:khai thác nước ngầm,agricultural water use:lượng nước dùng trong nông nghiệp,industrial discharge:lượng xả thải công nghiệp,nutrient runoff:lượng dinh dưỡng bị rửa trôi,water consumption:lượng nước tiêu thụ,pesticide use:việc dùng thuốc trừ sâu,wastewater discharge:lượng nước thải xả ra,household water use:lượng nước sinh hoạt,surface runoff:dòng chảy mặt,fertiliser use:việc sử dụng phân bón
+Phân tích lập luận|question:đặt nghi vấn về,defend:bảo vệ,explain:giải thích,clarify:làm rõ,summarise:tóm lược,reconsider:xem xét lại|the central claim:luận điểm trung tâm,the underlying assumption:giả định nền tảng,the author's position:lập trường của tác giả,the main argument:lập luận chính,the proposed solution:giải pháp đề xuất,the theoretical framework:khung lý thuyết,the research strategy:chiến lược nghiên cứu,the initial hypothesis:giả thuyết ban đầu,the working definition:định nghĩa dùng trong nghiên cứu,the policy rationale:cơ sở lý luận của chính sách
+Lao động và xã hội|investigate:khảo sát,explain:giải thích,measure:đo lường,compare:so sánh,overlook:bỏ sót,highlight:nhấn mạnh|wage disparities:chênh lệch tiền lương,regional differences:khác biệt giữa các vùng,barriers to employment:rào cản tìm việc,skills gaps:khoảng cách kỹ năng,patterns of migration:mô hình di cư,changes in working hours:thay đổi giờ làm,gender differences:khác biệt giới,variations in pay:biến thiên thu nhập,inequalities in access:bất bình đẳng về khả năng tiếp cận,differences in job security:khác biệt về mức ổn định việc làm
+Bảo tồn văn hóa|record:ghi lại,study:nghiên cứu,preserve:gìn giữ,translate:dịch,interpret:diễn giải,compare:so sánh|oral histories:lời kể lịch sử,ancient inscriptions:văn khắc cổ,traditional songs:bài hát truyền thống,folk narratives:truyện dân gian,historical accounts:tường thuật lịch sử,personal testimonies:lời chứng cá nhân,local legends:truyền thuyết địa phương,travel diaries:nhật ký hành trình,ceremonial texts:văn bản nghi lễ,regional sayings:tục ngữ địa phương`.split('\n')
+const skippedPairs={1:[1],2:[25,55],4:[41],11:[0,39],14:[51],17:[12,42],18:[41],20:[1,51],22:[13,37],26:[25],28:[7,10],33:[34],34:[5,50],35:[15],37:[45],45:[50],47:[20]}
+phraseFamilies.forEach((line,index)=>{
+ const [family,verbs,objects]=line.split('|')
+ const parts=s=>s.split(',').map(pair=>pair.split(':'))
+ const actions=parts(verbs),nouns=parts(objects),course=Math.floor(index/16)
+ const skip=skippedPairs[index]?.slice()||[]
+ for(const k of [59,48,37])if(skip.length<2&&!skip.includes(k))skip.push(k)
+ for(let round=0;round<6;round++){
+  const id=phraseUnits.length
+  const [frame,vn,tip]=phraseFrames[course*16+(index+round*3)%16]
+  const words=[]
+  nouns.forEach(([noun,meaning],k)=>{
+   if(skip.includes(round*10+k))return
+   const [verb,action]=actions[(round+k)%actions.length]
+   const en=verb+' '+noun,vi=action+' '+meaning
+   words.push({en,vi,verb,action,noun,meaning,unit:id,slot:words.length,s:frame.replace('~',en),translation:vn.replace('~',vi)})
+  })
+  phraseUnits.push({id,course,title:family+' · '+(round+1),family,frame,vn,tip,words})
+ }
+})
+
+const frameQuestions=`need to|need|needs to|needing to
+Shall I|Shall me|Do I shall|Shall I to
+was about to|was about|were about to|was about for
+managed to|managed|managing to|managed for
+promised to|promised|promising to|promise for
+won't have|won't has|won't having|don't will have
+forgot to|forgot for|forgot|forgetting to
+I'd rather|I'd rather to|I'd rather than|I'd rather for
+Do I have to|Does I have to|Do I has to|Do I having to
+might|might to|might for|mights
+Let me|Let we|Let me to|Lets me to
+was hoping to|was hoping|were hoping to|was hope to
+didn't get|didn't got|didn't getting|not got
+I'll try to|I'll try|I'll tries to|I'll tried to
+Can I|Can me|Do I can|Can I to
+remembered to|remembered|remembered for|remembering to
+has been asked to|has been ask to|has asked for|has been asking for
+allow|allows|allowing|allowed
+have yet to|has yet to|have yet|have yet for
+is authorised to|is authorise to|is authorised|is authorising to
+agreed to|agreed with|agreed|agreeing to
+may have to|may has to|may having to|may to have
+is to|are to|is for|is going for
+should be able to|should able to|should be able|should being able to
+decided not to|decide not to|decided not|decided no to
+Would it be possible to|Would it possible to|Would it be possible|Would it is possible to
+wants us to|wants we to|wants us|want us to
+were supposed to|were suppose to|was supposed to|were supposed
+our responsibility to|ours responsibility to|our responsible to|our responsibility
+can't afford to|can't afford|can't afforded to|can't affording to
+when to|when should we|when we to|when for
+intend to|intend|intends to|intending to
+seek to|seeks to|seeking to|seek for
+is difficult to|is difficulty to|is difficult|are difficult to
+aims to|aim to|aims at|aiming to
+how to|how can we|how we to|how for
+need to|needs to|needing to|need for
+better ways to|better ways for|more better ways to|better ways of
+should|should to|should for|shoulds
+was designed to|were designed to|was design to|was designed for
+may be necessary to|may necessary to|may be necessity to|may is necessary to
+are several ways to|is several ways to|are several way to|are several ways for
+should be to|should is to|should being to|should be for
+cannot simply|cannot simply to|cannot simple|cannot simply for
+outlines how to|outline how to|outlines how can we|outlines how for
+is a growing need to|are a growing need to|is a growing need for|is growing need to
+would help us|would helps us|would help we|would helping us
+set out to|set out for|setting out to|set out`.split('\n')
+const frameReasons=`Need đi với to trước động từ thường khi diễn tả việc cần làm.|Chủ ngữ I không thêm s vào need.|Needing thiếu trợ động từ để tạo vị ngữ.
+Me là tân ngữ, còn câu hỏi cần chủ ngữ I.|Shall tự đảo lên đầu nên không thêm do.|Không đặt to giữa shall và động từ chính.
+Thiếu to sau about trước động từ.|I dùng was trong câu kể quá khứ này.|For không thay được to trong be about to.
+Thiếu to trước việc đã làm được.|Managing không tự làm vị ngữ của I.|For không nối manage với hành động sau đó.
+Thiếu to trước hành động hứa sẽ làm.|Promising chưa được chia theo chủ ngữ.|For không đứng trước động từ nguyên thể trong mẫu hứa làm việc gì.
+Will trong won’t yêu cầu have nguyên thể.|Having là dạng V-ing, không theo ngay sau will.|Để phủ định will dùng will not, không thêm do.
+For không nối forgot với động từ nguyên thể.|Thiếu to trước việc suýt quên.|Forgetting thiếu trợ động từ trong câu trần thuật.
+Would rather đi thẳng với động từ gốc.|Than chỉ đưa vào phương án thứ hai khi so sánh hai lựa chọn.|For không giới thiệu động từ sau would rather.
+I dùng do, không dùng does.|Sau do, have phải ở dạng nguyên thể.|Sau do không dùng having làm động từ chính.
+Might không cần to trước động từ.|For không nối động từ khuyết thiếu với động từ gốc.|Might không biến đổi theo ngôi.
+Sau let cần tân ngữ me để chỉ người nói.|Sau let me không thêm to.|Câu mệnh lệnh dùng let nguyên thể và bỏ to.
+Hope cần to trước động từ chỉ dự định.|Câu kể với I dùng was.|Sau was cần hoping để tạo quá khứ tiếp diễn.
+Did đã mang dấu quá khứ nên không dùng got.|Sau didn’t cần động từ gốc get.|Câu phủ định quá khứ cần trợ động từ did.
+Try cần to khi nói cố làm việc gì.|Will đi với try, không thêm s.|Will đi với động từ gốc, không dùng tried.
+Can cần chủ ngữ I chứ không phải tân ngữ me.|Can tự đảo lên đầu khi đặt câu hỏi.|Sau can không thêm to.
+Remember cần to để nhắc việc cần làm.|For không thay được to trước động từ chỉ việc cần nhớ.|Remembering đứng một mình không tạo được vị ngữ.
+Sau has been cần phân từ asked trong câu bị động.|Ask for dùng khi xin một thứ, không nêu việc nhóm được giao.|Has been asking diễn tả nhóm chủ động yêu cầu, còn for cũng không đi với nguyên thể.
+Please mở đầu câu yêu cầu nên không thêm s.|Allowing không phải dạng mệnh lệnh.|Không chia quá khứ sau please trong lời yêu cầu.
+We đi với have.|Thiếu to sau yet trong mẫu have yet to.|For không giới thiệu động từ gốc trong cấu trúc này.
+Sau is phải dùng phân từ authorised để chỉ người được phép.|Thiếu to trước hành động được phép thực hiện.|Authorising chỉ người đang cấp phép, không diễn đạt người được cấp phép.
+Agree with thường thêm người hoặc ý kiến, không thêm động từ gốc.|Thiếu to trước hành động đã nhận làm.|Agreeing thiếu trợ động từ nên câu chưa có vị ngữ hoàn chỉnh.
+May đi với have ngay cả khi chủ ngữ số ít.|Sau may không dùng having trực tiếp.|Không đặt to ngay sau may.
+Step số ít cần is.|For cần danh từ hoặc V-ing, không dùng trực tiếp với động từ gốc ở đây.|Going for không tạo mẫu chỉ bước tiếp theo.
+Thiếu be trước tính từ able.|Able cần to trước động từ theo sau.|Sau should phải dùng be nguyên thể.
+Sau have cần phân từ decided.|Not phủ định cả cụm to V nên vẫn cần to.|No thường bổ nghĩa cho danh từ. Dùng not để phủ định hành động.
+Thiếu be trước tính từ possible.|Possible cần to trước động từ.|Sau would dùng be, không chia is.
+Sau wants cần tân ngữ us.|Cấu trúc want someone to do cần to.|The director số ít nên dùng wants.
+Sau were cần dạng phân từ supposed.|We đi với were trong câu kể này.|Thiếu to trước việc được giao.
+Ours đứng độc lập, không đứng trước responsibility.|Responsible là tính từ, không phải danh từ đứng sau our.|Cần to để nêu nội dung trách nhiệm.
+Afford cần to trước hành động.|Sau can’t dùng afford nguyên thể.|Sau can’t không dùng dạng V-ing.
+Câu hỏi gián tiếp không đảo should lên trước we.|Có chủ ngữ we thì cần động từ chia như we should, không dùng we to.|For không tạo cấu trúc từ hỏi cộng nguyên thể.
+Intend cần to trước động từ.|We đi với intend không thêm s.|Intending thiếu trợ động từ.
+Researchers là chủ ngữ số nhiều.|Seeking cần trợ động từ để làm vị ngữ.|Seek for không đi với động từ nguyên thể theo cách này.
+Difficulty là danh từ. Sau is trong mẫu này cần tính từ difficult.|Thiếu to trước động từ chỉ việc khó làm.|It là số ít nên đi với is.
+The study số ít cần aims.|Aim at phải theo sau bằng danh từ hoặc V-ing.|Aiming thiếu động từ chia thì.
+Không đảo can lên trước we trong câu hỏi gián tiếp.|How we cần một mệnh đề có động từ chia thì, không dùng we to.|For không thay được to trong how to.
+Policymakers là số nhiều nên không thêm s.|Needing không tự làm vị ngữ ở đây.|Need for cần danh từ sau for, không phải dạng gốc.
+For không đứng trước động từ nguyên thể ở đây.|Better đã là so sánh hơn nên không thêm more.|Ways of cần V-ing, khác với động từ nguyên thể trong câu.
+Không thêm to ngay sau should.|For không đứng giữa should và động từ gốc.|Should không chia theo ngôi.
+Project số ít nên đi với was.|Bị động cần phân từ designed.|Designed for cần danh từ hoặc V-ing.
+Thiếu be trước tính từ necessary.|Necessity là danh từ. Ở đây cần tính từ necessary.|Sau may dùng be, không dùng is.
+Several ways là số nhiều, phải dùng are.|Several yêu cầu danh từ số nhiều ways.|For không đi với động từ gốc trong mẫu này.
+Sau should dùng be nguyên thể.|Being không theo trực tiếp sau should.|For không giới thiệu động từ nguyên thể.
+Sau cannot không thêm to dù có trạng từ xen giữa.|Simple là tính từ, còn câu này cần trạng từ simply.|Không đặt for giữa cannot và động từ.
+The report số ít cần outlines.|Sau outlines không đảo can lên trước we.|How kết hợp với to chứ không phải for trước động từ.
+A growing need là số ít.|For cần danh từ hoặc V-ing sau nó.|Thiếu mạo từ a trước growing need trong cụm danh từ này.
+Sau would phải dùng help nguyên thể.|Help cần tân ngữ us, không phải chủ ngữ we.|Không dùng helping trực tiếp sau would.
+Set out for thường đi với đích đến, không đi với động từ gốc.|Setting out thiếu trợ động từ để tạo vị ngữ.|Thiếu to trước hành động mà nhóm dự định thực hiện.`.split('\n')
+function frameTest(course,part){
+ const start=course*16+part*4
+ const questions=frameQuestions.slice(start,start+4).map((raw,j)=>{
+  const id=start+j,[a,...wrong]=raw.split('|')
+  const [frame,vn,tip]=phraseFrames[id]
+  const u=phraseUnits.find(x=>x.course===course&&x.family&&x.frame===frame)
+  const w=u.words[(part+j)%u.words.length]
+  const reasons=frameReasons[id].split('|')
+  return {phraseTest:true,p:frame.replace(a,'___').replace('~',w.en)+'\n'+w.translation,a,o:desk.shuffle([a,...wrong]),phraseNotes:Object.fromEntries(wrong.map((x,k)=>[x,reasons[k]])),e:w.s+' — '+w.translation+' · '+tip}
+ })
+ desk.quiz(desk.shuffle(questions),120,names[course]+' · Cấu trúc '+(part+1),'<button onclick="studyHub.units('+course+')">Chọn đề khác</button>')
+}
+function phraseExplanation(w,other,u){
+ const stem=w.verb?'“'+w.verb+'” diễn đạt hành động “'+w.action+'”, còn “'+w.noun+'” là “'+w.meaning+'”.':'Cụm “'+w.en+'” có nghĩa là “'+w.vi+'”.'
+ const notes=Object.create(null)
+ for(const x of other){
+  notes[x.en]=x.verb===w.verb&&x.verb?'Cùng hành động “'+w.action+'” nhưng “'+x.noun+'” chỉ “'+x.meaning+'”, không khớp “'+w.meaning+'”.':x.verb?'“'+x.verb+'” là “'+x.action+'”, khác với “'+w.action+'”. Cả cụm có nghĩa là “'+x.vi+'”.':'“'+x.en+'” nghĩa là “'+x.vi+'”. Câu này cần nghĩa “'+w.vi+'”.'
+ }
+ return {e:w.s+' — '+w.translation+' · '+stem+' '+u.tip,notes}
+}
+function phraseChoices(q,choice){
+ if(!q.phraseNotes)return ''
+ return '<details class="choiceReview"><summary>Phân biệt các lựa chọn</summary><ul>'+q.o.filter(x=>x!==q.a).map(x=>'<li><b>'+safe(x)+'</b>'+(x===choice?' · Bạn chọn':'')+'<br>'+safe(q.phraseNotes[x])+'</li>').join('')+'</ul></details>'
+}
+
 Object.assign(studyHub,{
  savedWords(){
   const list=Object.values(this.data.words||{}).map(w=>({...w,personal:true}))
@@ -742,28 +982,55 @@ Object.assign(studyHub,{
   this.syncPhrase(w)
  },
  syncPhrase(w){
-  if(w.unit==null)return
+  if(w.unit==null||phraseUnits[w.unit]?.words[w.slot]?.en!==w.en)return
   document.querySelectorAll('[data-phrase="'+w.unit+'-'+w.slot+'"]').forEach(node=>node.innerHTML=this.phraseButton(w))
  },
  phraseRow(w){
   const ref='phraseUnits['+w.unit+'].words['+w.slot+']'
   return '<section class="phraseRow"><div class="row"><button class="link" onclick="speak('+ref+'.en)">▷ '+safe(w.en)+'</button><span data-phrase="'+w.unit+'-'+w.slot+'">'+this.phraseButton(w)+'</span></div>'+safe(w.vi)+'<p lang="en">'+safe(w.s)+'</p><small>'+safe(w.translation)+'</small><button class="link" onclick="speak('+ref+'.s)">Nghe câu</button></section>'
  },
- units(c=0){
-  desk.modal('Cấu trúc theo tình huống','<div class="filters">'+names.map((n,j)=>'<button class="'+(j===c?'active':'')+'" onclick="studyHub.units('+j+')">'+safe(n)+'</button>').join('')+'</div><p>Chọn một chủ đề để học 6 cụm từ hoặc làm đề 6 câu trong 3 phút.</p>'+phraseUnits.filter(u=>u.course===c).map(u=>'<section class="phraseRow"><b>'+safe(u.title)+'</b><p>'+safe(u.frame.replace('~','…'))+'</p><div class="filters"><button onclick="studyHub.unit('+u.id+')">Học và lưu từ</button><button onclick="studyHub.unitTest('+u.id+')">Làm đề</button></div></section>').join(''))
+ units(c=0,group='',query='',initialPage=0){
+  const list=phraseUnits.filter(u=>u.course===c)
+  const topics=[...new Set(list.map(u=>u.family||'Làm quen'))]
+  desk.modal('Cấu trúc theo tình huống','<div class="filters">'+names.map((n,j)=>'<button class="'+(j===c?'active':'')+'" onclick="studyHub.units('+j+')">'+safe(n)+'</button>').join('')+'</div><p>'+list.reduce((sum,u)=>sum+u.words.length,0)+' cụm · '+list.length+' đề ngắn · 3 phút mỗi đề</p><details><summary>Luyện cấu trúc · 4 đề riêng</summary><p>Chọn phần còn thiếu để hoàn thành câu. Mỗi đề có 4 câu trong 2 phút.</p><div class="filters">'+[0,1,2,3].map(k=>'<button onclick="frameTest('+c+','+k+')">Đề '+(k+1)+'</button>').join('')+'</div></details><div class="filters"><select id="phraseTopic" aria-label="Chủ đề"><option value="">Tất cả chủ đề</option>'+topics.map(x=>'<option>'+safe(x)+'</option>').join('')+'</select><button onclick="studyHub.notes()">Sổ tay</button></div><input id="phraseSearch" type="search" placeholder="Tìm cụm từ, nghĩa hoặc cấu trúc…" aria-label="Tìm cụm từ"><p id="phraseCount" role="status"></p><div id="phraseList"></div><div class="filters"><button id="phrasePrev">← Trước</button><button id="phraseNext">Tiếp →</button></div>')
+  const select=el('phraseTopic'),input=el('phraseSearch')
+  select.value=group;input.value=query
+  const draw=(page=0)=>{
+   const term=norm(input.value)
+   const results=list.filter(u=>(!select.value||(u.family||'Làm quen')===select.value)&&(!term||norm([u.title,u.frame,u.vn,...u.words.flatMap(w=>[w.en,w.vi])].join(' ')).includes(term)))
+   this.unitFilter=[c,select.value,input.value,page]
+   const start=page*8
+   el('phraseCount').textContent=results.length?'Bài '+(start+1)+'–'+Math.min(start+8,results.length)+' trong '+results.length:'Chưa tìm thấy bài. Thử từ ngắn hơn hoặc chọn tất cả chủ đề.'
+   el('phraseList').innerHTML=results.slice(start,start+8).map(u=>{
+    const match=term&&u.words.find(w=>norm(w.en+' '+w.vi).includes(term))
+    return '<section class="phraseRow"><b>'+safe(u.title)+'</b><p>'+safe(u.frame.replace('~','…'))+'</p>'+(match?'<small>'+safe(match.en+' — '+match.vi)+'</small>':'')+'<div class="filters"><button onclick="studyHub.unit('+u.id+')">Học và lưu từ</button><button onclick="studyHub.unitTest('+u.id+')">Làm đề · '+u.words.length+' câu</button></div></section>'
+   }).join('')
+   for(const [id,delta,disabled] of [['phrasePrev',-1,!page],['phraseNext',1,start+8>=results.length]]){
+    el(id).disabled=disabled
+    el(id).onclick=()=>{draw(page+delta);desk.dialog.scrollTop=0}
+   }
+  }
+  input.oninput=select.onchange=()=>draw()
+  draw(initialPage)
+ },
+ backToUnits(c){
+  this.units(...(this.unitFilter?.[0]===c?this.unitFilter:[c]))
  },
  unit(i){
-  const u=phraseUnits[i]
-  desk.modal(u.title,'<div class="filters"><button onclick="studyHub.units('+u.course+')">← Chủ đề</button><button onclick="studyHub.notes()">Sổ tay</button><button onclick="studyHub.unitTest('+i+')">Làm đề</button></div><section class="panel"><b>'+safe(u.frame.replace('~','…'))+'</b><p>'+safe(u.vn.replace('~','…'))+'</p>'+safe(u.tip)+'</section>'+u.words.map(w=>this.phraseRow(w)).join('')+'<button onclick="studyHub.unit('+(12*u.course+(i+1)%12)+')">Chủ đề tiếp theo →</button>')
+  const u=phraseUnits[i],list=phraseUnits.filter(x=>x.course===u.course),pos=list.indexOf(u)
+  desk.modal(u.title,'<div class="filters"><button onclick="studyHub.backToUnits('+u.course+')">← Chủ đề</button><button onclick="studyHub.notes()">Sổ tay</button><button onclick="studyHub.unitTest('+i+')">Làm đề</button></div><section class="panel"><b>'+safe(u.frame.replace('~','…'))+'</b><p>'+safe(u.vn.replace('~','…'))+'</p>'+safe(u.tip)+'</section>'+u.words.map(w=>this.phraseRow(w)).join('')+'<div class="filters"><button onclick="studyHub.unit('+list[(pos+list.length-1)%list.length].id+')">← Bài trước</button><button onclick="studyHub.unit('+list[(pos+1)%list.length].id+')">Bài tiếp →</button></div>')
  },
  unitTest(i){
   const u=phraseUnits[i]
   const qs=u.words.map((w,j)=>{
-   const a=j%2?w.vi:w.en
-   const others=desk.shuffle(u.words.filter(x=>x!==w)).slice(0,3).map(x=>j%2?x.vi:x.en)
-   return {phraseTest:true,p:j%2?'Cụm “'+w.en+'” trong câu sau nghĩa là gì?\n'+w.s:w.translation+'\n'+u.frame.replace('~','___'),a,o:desk.shuffle([a,...others]),e:w.s+' — '+w.translation+' · '+w.en+' = '+w.vi+'. '+u.tip}
+   const reverse=j%2===1,a=reverse?w.vi:w.en
+   const others=desk.shuffle(u.words.filter(x=>x!==w)).slice(0,3)
+   const {e,notes}=phraseExplanation(w,others,u)
+   const phraseNotes=Object.fromEntries(others.map(x=>[reverse?x.vi:x.en,(reverse?'“'+x.en+'” · ':'')+notes[x.en]]))
+   const p=reverse?'Cụm “'+w.en+'” trong câu sau nghĩa là gì?\n'+w.s:w.translation+'\n'+u.frame.replace('~','___')
+   return {phraseTest:true,p,a,o:desk.shuffle([a,...Object.keys(phraseNotes)]),e,phraseNotes}
   })
-  desk.quiz(desk.shuffle(qs),180,'Đề '+(i+1)+' · '+u.title,'<div class="filters"><button onclick="studyHub.unit('+i+')">Xem bài</button><button onclick="studyHub.units('+u.course+')">Chọn đề khác</button></div>')
+  desk.quiz(desk.shuffle(qs),180,'Đề '+(i+1)+' · '+u.title,'<div class="filters"><button onclick="studyHub.unit('+i+')">Xem bài</button><button onclick="studyHub.backToUnits('+u.course+')">Chọn đề khác</button></div>')
  },
  notebookList(query=''){
   const words=this.savedWords().filter(w=>norm(w.en+' '+w.vi).includes(norm(query)))

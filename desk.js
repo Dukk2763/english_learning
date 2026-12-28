@@ -347,6 +347,7 @@ const desk={
   const finish=()=>{
    clearInterval(this.timer)
    delete this.data.quizzes[key]
+   if(qs[0].phraseTest)for(const q of qs.slice(log.length))log.push({q,choice:'Bỏ trống',time:0,ok:false})
    const score=log.filter(x=>x.ok).length
    if(key.startsWith('daily-')){
     const date=key.slice(6)
@@ -355,7 +356,7 @@ const desk={
    const summary=title+' · '+score+'/'+qs.length+' · '+Math.round((Date.now()-start)/1000)+'s'
    learning.history=[dayKey()+' · '+summary,...(learning.history||[])].slice(0,50)
    saveLearning(true)
-   this.modal(title,'<h3>'+safe(summary)+'</h3>'+menu+log.map((x,j)=>'<p>'+safe(x.q.p)+' · '+x.time+'s<br>'+safe(x.choice)+' '+(x.ok?'✓':'✗ → '+safe(x.q.a))+'</p>'+(x.q.e||x.q.reviewed||x.q.guide?'<details><summary>Giải thích câu '+(j+1)+'</summary>'+answerDetail(x.q.p,x.q.a,x.choice,x.q.listen,x.q.e,!x.ok&&!x.q.o.length)+meaningContrast(x.q,x.choice)+answerContext(x.q.p,x.q.a)+'<p>'+safe(answerReason(x.q.p,x.q.a,x.q.e))+'</p>'+choiceReview(x.q.p,x.q.a,x.q.o,x.choice)+(x.q.guide?studyHub.reasons(x.q):'')+'</details>':'')).join(''))
+   this.modal(title,'<h3>'+safe(summary)+'</h3>'+menu+log.map((x,j)=>'<p>'+safe(x.q.p)+' · '+x.time+'s<br>'+safe(x.choice)+' '+(x.ok?'✓':'✗ → '+safe(x.q.a))+'</p>'+(x.q.e||x.q.reviewed||x.q.guide?'<details><summary>Giải thích câu '+(j+1)+'</summary>'+answerDetail(x.q.p,x.q.a,x.choice,x.q.listen,x.q.e,!x.ok&&!x.q.o.length)+meaningContrast(x.q,x.choice)+answerContext(x.q.p,x.q.a)+'<p>'+safe(answerReason(x.q.p,x.q.a,x.q.e))+'</p>'+choiceReview(x.q.p,x.q.a,x.q.o,x.choice)+phraseChoices(x.q,x.choice)+(x.q.guide?studyHub.reasons(x.q):'')+'</details>':'')).join(''))
    if(log.some(x=>!x.ok)){
     const b=document.createElement('button');b.className='link';b.textContent='Làm lại câu sai';b.onclick=()=>this.quiz(log.filter(x=>!x.ok).map(x=>x.q),0,title);this.dialog.append(b)
    }
@@ -423,7 +424,7 @@ const desk={
     checkpoint()
     form.hidden=true
     el('quickResult').innerHTML='<b style="color:'+(ok?'var(--accent)':'#d44949')+'">'+(ok?'Đúng':'Sai · '+safe(choice))+' → '+safe(q.a)+'</b>'+answerDetail(q.p,q.a,choice,q.listen,q.e,!ok&&!q.o.length)+meaningContrast(q,choice)+(q.w?answerContext(q.w.example,q.w.en,q.w.translation||pictureTranslations[q.w.photo]):answerContext(q.p,q.a))+'<p>'+safe(answerReason(q.p,q.a,q.e))+'</p><button class="link">Tiếp tục →</button>'
-    el('quickResult').querySelector('button').insertAdjacentHTML('beforebegin',choiceReview(q.p,q.a,q.o,choice))
+    el('quickResult').querySelector('button').insertAdjacentHTML('beforebegin',choiceReview(q.p,q.a,q.o,choice)+phraseChoices(q,choice))
     if((q.script||q.listen)&&!String(q.e).includes(q.listen||q.script)){
      const transcript=document.createElement('details')
      transcript.innerHTML='<summary>Lời thoại</summary><p lang="en">'+safe(q.script||q.listen)+'</p>'
