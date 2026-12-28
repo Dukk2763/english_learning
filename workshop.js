@@ -223,6 +223,7 @@ async function schoolAPI(action,extra={},user=account){
  if(staticSite)throw Error('Tính năng này cần máy chủ Lingo.')
  const res=await fetch('/api/progress',{method:'POST',headers:{'Content-Type':'application/json',Authorization:user?.token||''},body:JSON.stringify({action,...extra})})
  const r=await res.json()
+ if(res.status===401&&user===account){account=null;autoState=null;rememberSync();if(el('syncStatus'))lab('settings')}
  if(!res.ok)throw Error(r.error||({401:'Phiên đã hết. Hãy đăng nhập lại.',409:'Đã có phiên bản khác. Chọn bản muốn giữ trong Cài đặt.'})[res.status]||'Không hoàn thành được yêu cầu.')
  return r
 }
@@ -344,14 +345,28 @@ async function changeAccess(target,role){
  if(!confirm('Thay đổi quyền truy cập của '+target+'?'))return
  try{await schoolAPI('setAccess',{target,role});await adminRefresh()}catch(e){alert(e.message)}
 }
-function snapshot(){return JSON.stringify(synced.map(k=>localStorage.getItem(k)))}
+function examStorageKey(k){
+ return /^lingo(?:\.exam\.\d+\.\d+|:\/(?:thi-thpt\/\d{4}(?:\/goc|:practice1)|de-cum-tu\/\d+))$/.test(k)
+}
+function snapshot(){
+ const values=synced.map(k=>localStorage.getItem(k))
+ const keys=Object.keys(localStorage).filter(examStorageKey).sort()
+ values.push(Object.fromEntries(keys.map(k=>[k,localStorage[k]])))
+ return JSON.stringify(values)
+}
 function restoreProgress(data){
  const values=JSON.parse(data)
- if(!Array.isArray(values)||values.length!==4)throw Error('Sai định dạng tiến độ.')
- const parsed=values.map(x=>x===null?{}:JSON.parse(x))
- if(!parsed.every(v=>v&&typeof v==='object'&&!Array.isArray(v)&&!Object.hasOwn(v,'__proto__')))throw Error('Không đọc được tiến độ.')
+ if(!Array.isArray(values)||![4,5].includes(values.length))throw Error('Sai định dạng tiến độ.')
+ const parsed=values.slice(0,4).map(x=>x===null?{}:JSON.parse(x))
+ const valid=v=>v&&typeof v==='object'&&!Array.isArray(v)&&!Object.hasOwn(v,'__proto__')
+ if(!parsed.every(valid)||values.length===5&&(!valid(values[4])||Object.entries(values[4]).some(([k,v])=>!examStorageKey(k)||typeof v!=='string'||!valid(JSON.parse(v)))))throw Error('Không đọc được tiến độ.')
  const old=JSON.parse(snapshot())
- const apply=arr=>synced.forEach((k,i)=>arr[i]===null?localStorage.removeItem(k):localStorage.setItem(k,arr[i]))
+ const apply=arr=>{
+  const exams=arr[4]||{}
+  if(arr.length===5)for(const k of Object.keys(localStorage).filter(examStorageKey))if(!Object.hasOwn(exams,k))localStorage.removeItem(k)
+  synced.forEach((k,i)=>arr[i]===null?localStorage.removeItem(k):localStorage.setItem(k,arr[i]))
+  for(const [k,v] of Object.entries(exams))localStorage.setItem(k,v)
+ }
  try{apply(values)}catch(e){apply(old);throw e}
  const defaults=[{stars:{},cards:{},errors:{},dict:{},days:{},goal:10,placement:[]},{best:{},errors:{},known:{}},{best:{},errors:{}},{}]
  ;[learning,picProgress,zeroProgress,scores].forEach((obj,i)=>{
@@ -363,38 +378,55 @@ function restoreProgress(data){
  document.documentElement.classList.toggle('night',!!learning.night)
  themeState()
 }
-let autoState=null
+let account=null,autoState=null
+function rememberSync(){
+ try{
+  sessionStorage.removeItem('lingoAuto')
+  if(autoState&&account)sessionStorage.setItem('lingoAuto',JSON.stringify({account,baseline:autoState.baseline}))
+ }catch{syncNotice('Bộ nhớ tab đầy. Hãy bật lại đồng bộ nếu tải lại trang.')}
+}
+if(!staticSite)try{
+ const saved=JSON.parse(sessionStorage.getItem('lingoAuto'))
+ if(saved?.account?.token){
+  account=saved.account
+  autoState={user:account,busy:false,baseline:saved.baseline}
+  window.addEventListener('load',()=>{if(autoState)autoSync()},{once:true})
+ }
+}catch{}
+window.addEventListener('online',()=>{if(autoState)autoSync()})
+document.addEventListener('visibilitychange',()=>{if(autoState&&!document.hidden)autoSync()})
 function syncNotice(text){
  if(el('syncStatus'))el('syncStatus').textContent=text
  if(el('syncToggle'))el('syncToggle').checked=!!autoState
 }
 async function autoSync(enable=true){
- if(!enable){autoState=null;syncNotice('Đã tắt tự động.');return}
+ if(!enable){autoState=null;rememberSync();syncNotice('Đã tắt tự động.');return}
  if(!account||autoState?.busy)return
- if(!navigator.onLine){syncNotice('Chưa kết nối mạng.');return}
  const state=autoState??={user:account,busy:false,baseline:null}
+ if(!navigator.onLine){rememberSync();syncNotice('Sẽ đồng bộ khi có mạng.');return}
  state.busy=true
  try{
   const result=await schoolAPI('pull',{},state.user)
   if(state!==autoState||account!==state.user)return
   const local=snapshot()
-  if(state.baseline===null&&result.data&&result.data!==local){
+  if(state.baseline===null&&result.data&&result.data!==local&&JSON.stringify([...JSON.parse(result.data),{}])!==local){
    autoState=null
    syncNotice('Hai bản khác nhau. Chọn Lưu hoặc Khôi phục trước khi bật tự động.')
    return
   }
   const remoteChanged=result.version!==account.version
   const localChanged=state.baseline!==null&&local!==state.baseline
-  if(remoteChanged&&localChanged){
+  if(remoteChanged&&localChanged&&local!==result.data){
    autoState=null
    const msg='Cả hai máy đều thay đổi. Đồng bộ đã tạm dừng. Vào Cài đặt để chọn bản cần giữ.'
    syncNotice(msg)
    if(!el('syncStatus'))alert(msg)
    return
   }
-  if(remoteChanged&&result.data&&state.baseline!==null){
+  if(local===result.data){account.version=result.version;state.baseline=local}
+  else if(remoteChanged&&result.data&&state.baseline!==null){
    if(!el('syncStatus')&&location.pathname!=='/hoc'&&location.pathname!=='/')return
-   if(session?.end)return
+   if(session?.end||desk.dialog?.open||location.hash.startsWith('#/thi-'))return
    restoreProgress(result.data)
    account.version=result.version;state.baseline=snapshot()
    if(el('syncStatus'))lab('settings')
@@ -407,7 +439,7 @@ async function autoSync(enable=true){
   }else{account.version=result.version;state.baseline=local}
   syncNotice('Đã đồng bộ · '+new Date().toLocaleTimeString('vi-VN'))
  }catch(e){if(state===autoState)syncNotice(e.message)}
- finally{state.busy=false}
+ finally{state.busy=false;rememberSync()}
 }
 setInterval(()=>{if(autoState&&!document.hidden)autoSync()},12000)
 
