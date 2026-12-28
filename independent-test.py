@@ -75,10 +75,13 @@ with sync_playwright() as pw:
     p.tap('#schoolTerms')
     assert ev("()=>{const qs=Object.values(desk.data.quizzes).at(-1).qs;return qs.length===20&&qs.every(q=>q.body&&q.o.includes(q.a))}")
     print('THPT 03 40/40, 9 paragraphs, reload, timing and feedback OK')
-    assert ev("lingoIndependentReading.slice(2).every(s=>s.terms.every(([w,v])=>w&&v&&s.text.toLowerCase().includes(w.toLowerCase())))")
-    for i,n in [(0,20),(1,13),(2,20),(3,13),(4,10),(5,10)]:
+    assert ev("lingoIndependentReading.slice(2,6).every(s=>s.terms.every(([w,v])=>w&&v&&s.text.toLowerCase().includes(w.toLowerCase())))")
+    for i,n in [(0,20),(1,13),(2,20),(3,13),(4,10),(5,10),(6,30),(7,12)]:
         ev(f'examHome();extraPaper({i})')
         p.tap('#extraStart')
+        if i==6:
+            assert not p.locator('#extraLine0').count()
+            assert ev("lingoIndependentReading[6].questions.every((q,i)=>q.o.length===4&&q.lines[0].toLowerCase().includes(partFiveRows[i][5]))")
         assert ev(f'lingoIndependentReading[{i}].questions.every(q=>q.lines[q.n]&&q.e&&(!q.o.length||q.o.includes(q.a)))')
         ev("document.querySelector('[name=extraOption]').click();el('extraNext').click();desk.dialog.close()")
         p.reload(timeout=90000)
@@ -106,4 +109,4 @@ with sync_playwright() as pw:
     ev("extraPaper(1);el('extraTerms').click()")
     assert ev("Object.values(desk.data.quizzes).at(-1).qs.length===28")
     assert not errors,errors
-    print('TOEIC 50/50 and IELTS 36/36, drafts, review and vocabulary OK')
+    print('TOEIC 80/80, THPT grammar 12/12 and IELTS 36/36, drafts, review and vocabulary OK')

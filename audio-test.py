@@ -13,10 +13,11 @@ with sync_playwright() as pw:
     page.goto(sys.argv[1],timeout=90000)
     page.set_default_timeout(6000)
     ev=page.evaluate
+    ev('show(2)')
     paths=ev("""()=>{
       const refs=[...document.querySelectorAll('#reference article p[lang=en]')]
       if(refs.length!==216)throw Error('reference list')
-      return [...new Set([...refs.map(x=>spokenPath(x.textContent)),...deck.flatMap(w=>['en','example'].map(f=>w.photo!=null?'audio/pic-'+w.photo+'-'+f+'.mp3':spokenPath(w[f]))),...clips.map(c=>c.path)])]
+      return [...new Set([...refs.map(x=>spokenPath(x.textContent)),...deck.flatMap(w=>['en','example'].map(f=>w.photo!=null?'audio/pic-'+w.photo+'-'+f+'.mp3':spokenPath(w[f]))),...clips.map(c=>c.path),...interviewTopics.flatMap(t=>t.slice(1,7).map(recordedVoice)),...lingoIndependentReading.slice(6,8).flatMap(s=>[...s.questions.map(q=>recordedVoice(q.lines[0])),...s.terms.map(t=>recordedVoice(t[0]))])])]
     }""")
     files=set(json.loads(Path('offline-list.json').read_text('utf8')))
     missing=[path for path in paths if not path or '/'+path not in files or not Path(path).is_file()]
@@ -48,5 +49,14 @@ with sync_playwright() as pw:
     assert not page.get_by_text('Chủ đề tiếp theo',exact=False).count()
     page.get_by_text('Chọn chủ đề khác',exact=True).tap()
     assert ev("!!el('picResults')")
+    for i in (6,7):
+        ev(f'examHome();gapListening({i})')
+        play('dialog button:has-text("Nghe chậm")','say-')
+        page.fill('#quickAnswer',ev(f'lingoIndependentReading[{i}].terms[0][0]'))
+        page.tap('#quickForm button')
+        assert 'Đúng' in page.inner_text('#quickResult')
+        ev('desk.dialog.close()')
+    ev('interview(1,1)')
+    play('#hearQuestion','say-')
     assert not errors,errors
     print('Verified paths',len(paths),'and mobile playback')

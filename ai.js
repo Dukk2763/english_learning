@@ -94,13 +94,15 @@ async function sendGrade(button,kind,k,source){
  try{
   if(location.protocol==='file:')throw Error('Mở http://localhost:4388 để sử dụng AI.')
   const d={kind,part:kind==='pronunciation'?1:k+1}
-  if(kind==='pronunciation')d.prompt=clips[k].text
+  if(source==='interview')d.prompt=el('spokenQuestion').textContent
+  else if(source==='independent')d.prompt=writingPrompt(k)
+  else if(kind==='pronunciation')d.prompt=clips[k].text
   else{
    const b=tests[t].sections[si].blocks[k]
    d.prompt=b.qs[0].p+'\n'+b.body
   }
   if(si===2){
-   d.text=attempt?attempt.answers[2][k]:el('essay').value
+   d.text=source==='independent'?desk.data.writingPractice.texts[k]:attempt?attempt.answers[2][k]:el('essay').value
    if(!d.text?.trim())throw Error('Hãy nhập bài viết trước khi chấm.')
   }else{
    if(!attempt&&voiceSession?.recorder?.state==='recording')throw Error('Dừng ghi âm trước khi chấm.')

@@ -405,7 +405,7 @@ async function recordVoice(){
  releaseVoice()
  const v=voiceSession={},control=el('voiceButton'),notice=el('voiceInfo')
  el('clip')?.pause()
- const test=page===6&&session?.si===3?session:null
+ const test=!el('spokenQuestion')&&page===6&&session?.si===3?session:null
  const part=test?.bi
  const seconds=test?(part===1?120:300):el('clip')?60:300
  v.test=test

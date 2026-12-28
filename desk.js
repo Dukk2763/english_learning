@@ -12,7 +12,7 @@ const desk={
   d.querySelector('.drawerTitle').insertAdjacentHTML('afterend',drawerHelp(title,d))
   d.onclick=e=>{if(e.target===d){const b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()}}
   if(!d.open)d.showModal()
-  d.onclose=()=>{if(!d.open){this.endPair?.();if(d.querySelector("#quickForm"))stopPlayback();upgrade.cleanup?.();clearInterval(this.timer);studyHub.refreshDrafts()}}
+  d.onclose=()=>{if(!d.open){this.endPair?.();if(d.querySelector("#quickForm"))stopPlayback();upgrade.cleanup?.();clearInterval(this.timer);studyHub.refreshDrafts();refreshSkillMenu()}}
   d.scrollTop=0
  },
  init(){
