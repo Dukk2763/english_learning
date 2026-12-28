@@ -313,7 +313,7 @@ const desk={
    }).join('')+'</div><p>'+due.length+' thẻ đến hạn · '+due.filter(w=>learning.cards[w.key].day<dayKey(-3)).length+' thẻ trễ hơn 3 ngày</p>'+link('Ôn thẻ đến hạn','desk.play(0,true)')+'</section>'+
    '<div class="testgrid"><section><h3>Đã ghim và ghi chú</h3>'+list(Object.values({...Object.fromEntries(Object.keys(d.notes||{}).map(path=>[path,{path,label:path}])),...d.pins}))+'</section><section><h3>Học gần đây</h3>'+list(d.recent||[])+'</section></div>'+
    '<details><summary>Tốc độ đọc</summary>'+(d.speeds||[]).map(x=>'<p>'+safe(x.date)+' · '+Number(x.speed)+' từ/phút</p>').join('')+'</details><details><summary>Lịch sử thi</summary>'+(learning.history||[]).map(x=>'<p>'+safe(x)+'</p>').join('')+'</details>'+
-   '<section class="panel"><h3>Hiển thị và dữ liệu</h3><label>Cỡ chữ <input type="range" min="90" max="130" step="5" value="'+d.size+'" oninput="desk.font(this.value)" onchange="desk.save()"></label><button class="link" onclick="desk.storage()">Quản lý lưu trữ ngoại tuyến</button><p>Tệp chứa dữ liệu học cá nhân, gồm cả bài viết. Hãy giữ riêng tư.</p><div class="filters"><button onclick="desk.backup()">Tải bản sao JSON</button><label>Khôi phục <input type="file" accept=".json" onchange="desk.restore(this.files[0]);this.value=\'\'"></label></div></section>')
+   '<section class="panel"><h3>Hiển thị và dữ liệu</h3><button onclick="desk.issueBoard()">Quản lý báo lỗi</button><label>Cỡ chữ <input type="range" min="90" max="130" step="5" value="'+d.size+'" oninput="desk.font(this.value)" onchange="desk.save()"></label><button class="link" onclick="desk.storage()">Quản lý lưu trữ ngoại tuyến</button><p>Tệp chứa dữ liệu học cá nhân, gồm cả bài viết. Hãy giữ riêng tư.</p><div class="filters"><button onclick="desk.backup()">Tải bản sao JSON</button><label>Khôi phục <input type="file" accept=".json" onchange="desk.restore(this.files[0]);this.value=\'\'"></label></div></section>')
  },
  reader(i){
   i=Math.max(0,Math.min(Math.floor((wordData.pairs.length-1)/10),i))
@@ -639,15 +639,77 @@ Object.assign(desk,{
   const count=()=>el('chartCount').textContent=(t.value.match(/\S+/g)||[]).length+' / 150 từ'
   t.oninput=()=>{this.data.chart=t.value;this.save();count()};count()
  },
+ issueBoard(){
+  const rows=this.data.issues||[]
+  const render=()=>{
+   this.modal('Báo lỗi đã lưu','<p>Danh sách riêng trên thiết bị. Xuất tệp để tự gửi cho người biên soạn. Hãy kiểm tra thông tin cá nhân trước khi chia sẻ.</p>'+
+    (rows.length?'<div class="filters"><button id="issueExport">Xuất JSON</button><label><input id="onlyOpen" type="checkbox"> Chỉ hiện lỗi chưa xử lý</label></div>':'Chưa có báo lỗi.')+
+    rows.map((r,i)=>'<section class="panel" data-ticket="'+i+'"><small>'+safe(r.date)+' · '+(r.resolved?'Đã xử lý':'Chờ xử lý')+'</small><p>'+safe(r.question||r.path||'')+'</p><p>'+safe(r.note)+'</p><div class="filters"><button data-toggle>'+ (r.resolved?'Mở lại':'Đánh dấu đã xử lý')+'</button><button data-remove>Xóa</button></div></section>').reverse().join(''))
+   if(!rows.length)return
+   const filter=el('onlyOpen')
+   filter.checked=openOnly
+   filter.onchange=()=>{openOnly=filter.checked;this.dialog.querySelectorAll('[data-ticket]').forEach(t=>t.hidden=openOnly&&!!rows[t.dataset.ticket].resolved)}
+   filter.onchange()
+   this.dialog.querySelectorAll('[data-ticket]').forEach(t=>{
+    const i=+t.dataset.ticket
+    t.querySelector('[data-toggle]').onclick=()=>{rows[i].resolved=!rows[i].resolved;this.save();render()}
+    t.querySelector('[data-remove]').onclick=()=>{if(confirm('Xóa báo lỗi này?')){rows.splice(i,1);this.save();render()}}
+   })
+   el('issueExport').onclick=()=>{
+    const a=document.createElement('a')
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(rows.filter(r=>!openOnly||!r.resolved),null,2)],{type:'application/json'}))
+    a.download='lingo-feedback-'+dayKey()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+   }
+  }
+  let openOnly=false
+  render()
+ },
+ mediaFiles(course){
+  const files=new Set()
+  for(const w of deck){
+   if(w.topic.course!==course||w.photo==null)continue
+   const art=pictureArt[w.photo]
+   if(art?.startsWith('photos/'))files.add('/'+art)
+   for(const field of ['en','example'])files.add('/audio/pic-'+w.photo+'-'+field+'.mp3')
+  }
+  return [...files]
+ },
+ async downloadCourse(course){
+  const target=el('courseStatus')
+  const worker=navigator.serviceWorker?.controller
+  if(!worker){target.textContent='Cần HTTPS hoặc localhost và trình duyệt có hỗ trợ ngoại tuyến. Nếu mới mở lần đầu, hãy tải lại trang.';return}
+  const urls=this.mediaFiles(course)
+  if(!urls.length){target.textContent='Không tìm thấy học liệu.';return}
+  const channel=new MessageChannel()
+  const buttons=this.dialog.querySelectorAll('[data-pack],#dropPack')
+  buttons.forEach(b=>b.disabled=true)
+  target.textContent='Đang kiểm tra '+urls.length+' tệp…'
+  const stop=el('stopCourse')
+  stop.hidden=false
+  stop.onclick=()=>channel.port1.postMessage('stop')
+  channel.port1.onmessage=({data})=>{
+   target.textContent=data.label
+   if(data.done){
+    buttons.forEach(b=>b.disabled=false)
+    channel.port1.close()
+    stop.hidden=true
+   }
+  }
+  worker.postMessage({kind:'course',urls},[channel.port2])
+ },
  async storage(){
   if(!window.caches)return this.modal('Ngoại tuyến','Trình duyệt chưa hỗ trợ bộ nhớ đệm.')
-  const names=await caches.keys(),name='lingo-study-v3'+(staticSite?location.pathname.replace(/\/(index.html)?$/,''):'')
-  const count=names.includes(name)?(await (await caches.open(name)).keys()).length:0
-  this.modal('Ngoại tuyến','<p>'+count+' tệp phương tiện đã lưu. Xóa gói sẽ cần mạng để tải lại âm thanh và hình ảnh. Tiến độ học vẫn được giữ.</p><button id="dropPack" class="link">Xóa gói phương tiện</button>')
+  const scope=new URL('.',document.baseURI).pathname.slice(0,-1)
+  const cacheNames=await caches.keys(),name='lingo-study-v3'+scope
+  const count=cacheNames.includes(name)?(await (await caches.open(name)).keys()).length:0
+  this.modal('Ngoại tuyến','<p>'+count+' tệp phương tiện đã lưu. Xóa gói sẽ cần mạng để tải lại âm thanh và hình ảnh. Tiến độ học vẫn được giữ.</p><h3>Tải thẻ hình theo khóa</h3><p>Gồm ảnh, phát âm và câu ví dụ. Nên dùng Wi-Fi. Có thể dừng và tải tiếp.</p><div class="filters">'+names.map((n,c)=>'<button data-pack onclick="desk.downloadCourse('+c+')">'+safe(n)+'</button>').join('')+'</div><p id="courseStatus" role="status"></p><button id="stopCourse" hidden>Dừng tải</button><button id="dropPack" class="link">Xóa gói phương tiện</button>')
   el('dropPack').onclick=async()=>{
    if(!confirm('Xóa các tệp phương tiện đã tải?'))return
    await caches.delete(name)
-   for(const n of names.filter(x=>x==='lingo-shell-v62'+name.slice('lingo-study-v3'.length)))await (await caches.open(n)).delete(name.slice('lingo-study-v3'.length)+'/pack-ready')
+   for(const n of cacheNames){
+    const match=/^lingo-shell-v[0-9]+(.*)$/.exec(n)
+    if(match&&match[1]===scope)await (await caches.open(n)).delete(scope+'/pack-ready')
+   }
    this.storage()
   }
  }
