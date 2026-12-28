@@ -273,7 +273,7 @@ function setMaterials(edits){
  for(const {id,meaning,photo} of edits){
   if(!Number.isInteger(id)||!Number.isInteger(photo)||!picWords[id]||!picWords[photo]||typeof meaning!=='string'||/[<>&"]/.test(meaning))continue
   picWords[id].vi=meaning
-  deck[360+id].vi=meaning
+  deck[picDeckKey(id)].vi=meaning
   pictureArt[id]=originalPhotos[photo]
   displayCredits[id]=originalCredits[photo]
  }
@@ -288,7 +288,7 @@ async function loadMaterials(){
   if(next===cache)return
   localStorage.setItem('lingoMaterials',next)
   for(let i=0;i<picWords.length;i++){
-   picWords[i].vi=deck[360+i].vi=originalMeanings[i]
+   picWords[i].vi=deck[picDeckKey(i)].vi=originalMeanings[i]
    pictureArt[i]=originalPhotos[i];displayCredits[i]=originalCredits[i]
   }
   applyArt();setMaterials(edits)

@@ -1772,7 +1772,7 @@ function drawerHelp(title,d){
   'Cụm từ theo ngữ cảnh':['Gõ một từ khóa rồi chọn cụm phù hợp.','Ghi lại những từ thường đi cùng nhau và đặt câu mới với cả cụm.'],
   '40 động từ bất quy tắc':['Chạm từng dạng để nghe rồi nhắc lại theo thứ tự nguyên mẫu, quá khứ, phân từ.','Tự đặt một câu ở quá khứ đơn và một câu ở hiện tại hoàn thành.'],
   'Vận dụng cấu trúc':['Đọc ý cần diễn đạt và xác định mẫu câu phù hợp.','Thử tạo câu trước khi đối chiếu. Chú ý dạng động từ theo sau cấu trúc.'],
-  '600 mẫu câu mở rộng':['Tìm theo mẫu, từ hoặc nghĩa rồi chạm mở một câu. Đọc ví dụ và chọn Vận dụng để làm bài.','Che câu tiếng Anh, nhìn nghĩa và thử nói lại.'],
+  '900 mẫu câu mở rộng':['Tìm theo mẫu, từ hoặc nghĩa rồi chạm mở một câu. Đọc ví dụ và chọn Vận dụng để làm bài.','Che câu tiếng Anh, nhìn nghĩa và thử nói lại.'],
   'Ngoại tuyến':['Tải gói khi có kết nối ổn định. Đợi tải xong trước khi ngắt mạng.','Mở lại bài đã lưu để kiểm tra. Nếu xóa gói, bạn sẽ cần mạng để tải lại hình và âm thanh.']
  }
  const key=String(title).split(' · ')[0]

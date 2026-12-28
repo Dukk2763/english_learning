@@ -133,7 +133,7 @@ const studyHub={
    main.prepend(crumbs)
   }
   if(path.startsWith('/hoc/patterns/')||path==='/goc-hoc'){
-   const links='<div class="filters"><button onclick="studyHub.syntaxMenu()">600 bài vận dụng cấu trúc</button><button onclick="studyHub.frames()">600 mẫu câu mở rộng</button><button onclick="studyHub.library()">Đọc A1–C2</button><button onclick="studyHub.language(0)">Giao tiếp nghề nghiệp</button><button onclick="studyHub.language(1)">Phân biệt từ gần nghĩa</button></div>'
+   const links='<div class="filters"><button onclick="studyHub.syntaxMenu()">900 bài vận dụng cấu trúc</button><button onclick="studyHub.frames()">900 mẫu câu mở rộng</button><button onclick="studyHub.library()">Đọc A1–C2</button><button onclick="studyHub.language(0)">Giao tiếp nghề nghiệp</button><button onclick="studyHub.language(1)">Phân biệt từ gần nghĩa</button></div>'
    if(path==='/goc-hoc')main.querySelector('h2')?.insertAdjacentHTML('afterend',links)
    else main.querySelector('.patternCourse')?.insertAdjacentHTML('beforebegin','<details class="patternExtras"><summary>Thêm bài luyện và tài liệu</summary>'+links+'</details>')
   }
@@ -481,7 +481,7 @@ Object.assign(studyHub,{
  },
  frames(){
   const rows=patternTopics.map(t=>({t,w:t.words[0]}))
-  desk.modal('600 mẫu câu mở rộng','<input id="frameQ" placeholder="Tìm theo mẫu, từ hoặc nghĩa"><div id="moreFrames"></div>')
+  desk.modal('900 mẫu câu mở rộng','<input id="frameQ" placeholder="Tìm theo mẫu, từ hoặc nghĩa"><div id="moreFrames"></div>')
   const draw=()=>el('moreFrames').innerHTML=rows.filter(({t,w})=>norm(w.example+' '+w.translation+' '+t.title).includes(norm(el('frameQ').value))).map(({t,w})=>'<details class="panel"><summary>'+safe(w.frame.replace('~','___'))+'</summary><p>'+safe(w.example)+'</p>'+safe(w.translation)+'<p>'+safe(t.tip)+'</p><button class="link" onclick="studyHub.syntax('+t.i+')">Vận dụng</button></details>').join('')
   el('frameQ').oninput=draw;draw()
  }

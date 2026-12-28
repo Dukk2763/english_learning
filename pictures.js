@@ -344,11 +344,12 @@ const picWords=picTopics.flatMap(t=>t.words)
 basicExamples.forEach(([example],i)=>{picWords[i].example=example})
 const picLevels=['Mất gốc','Cơ bản','TOEIC','IELTS']
 const picPaths=['mat-goc','co-ban','toeic','ielts','nen-tang']
-const picLevel=t=>t>=210?3:t>=120?2:t>=110?3:t>=100?2:t<15||t>=30&&t<65?0:1
+const picDeckKey=id=>id<3000?360+id:10932+id-3000
+const picLevel=t=>t>=300?1+Math.floor((t-300)/2):t>=210?3:t>=120?2:t>=110?3:t>=100?2:t<15||t>=30&&t<65?0:1
 const picCourses=picLevels.map((_,level)=>picTopics.map((_,t)=>t).filter(t=>picLevel(t)===level))
 const picNumber=t=>picCourses[picLevel(t)].indexOf(t)+1
 const picNextTopic=t=>picCourses[picLevel(t)][picNumber(t)]
-const picIn=(t,f)=>f===4?t<100:f<0||picLevel(t)===f
+const picIn=(t,f)=>f===4?picLevel(t)<2:f<0||picLevel(t)===f
 const picFilterForCourse=c=>[4,2,3][c]??-1
 const picModes=['Nhìn hình chọn từ','Nghe chọn hình','Điền từ vào câu','Nghe và viết']
 const picSkills=['nhin','nghe','dien-tu','viet']
@@ -497,14 +498,14 @@ function picCard(w,search=false){
  <button class="picSentence" lang="en" onclick="picListen(${id},'example')">▶ ${example}</button><small>${pictureTranslations[id]}</small>
  <details><summary>Cách phát âm</summary>${picGuide(w)}</details>
  <details ontoggle="if(this.open&&!this.lastElementChild.innerHTML)this.lastElementChild.innerHTML=lexDetails(picWords[${id}].en)"><summary>Ví dụ khác và từ liên quan</summary><div></div></details>
- ${starButton(360+id)} <button class="link" onclick="lookupBox(picWords[${id}].en)">Tra sâu</button>
+ ${starButton(picDeckKey(id))} <button class="link" onclick="lookupBox(picWords[${id}].en)">Tra sâu</button>
  <details class="reportCard"><summary>Báo lỗi thẻ</summary><div class="filters"><button onclick="flagPic(${id},0,this)">Ảnh sai nghĩa</button><button onclick="flagPic(${id},1,this)">Bản dịch chưa chuẩn</button></div><small>Lưu trên thiết bị. Xem và xuất trong Cài đặt.</small></details>
  <small>${pictureArt[id].startsWith('data:')?'Sơ đồ minh họa · Lingo':`<a href="https://www.pexels.com/photo/${typeof displayCredits==='undefined'?photoSources[id]:displayCredits[id]}/" target="_blank" rel="noopener">Ảnh gợi ngữ cảnh · Pexels</a>`}</small>
  </div>${search?link(picTopics[t].title,'openPicResult('+t+',this)'):''}</section></section>`
 }
 function picRemember(id,b){
  if(picProgress.known[id])delete picProgress.known[id];else picProgress.known[id]=true
- const k=360+id
+ const k=picDeckKey(id)
  if(picProgress.known[id])learning.cards[k]={stage:1,day:dayKey(1)}
  else learning.cards[k]={stage:0,day:dayKey()}
  saveLearning()

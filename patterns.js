@@ -1855,3 +1855,368 @@ function retryPatterns(){
  bindPattern();persistPattern()
  el('patternQuiz').scrollIntoView({block:'start'})
 }
+
+// Append only. Existing deck keys are used by saved cards and review history.
+function addAppliedPatterns(){
+ const people=['Mai','Tom','Linh','Ben','Anna','Sam','Minh','Alex']
+ const places=['Westford','Southmere','Eastford','Northbridge','Fairhaven','Westport','Lakeford','Elmbridge']
+ const sources=['The paper/bài báo','The review/bài tổng quan','The study/nghiên cứu','The article/bài viết','The report/báo cáo','The analysis/phân tích','The chapter/chương sách','The survey/bản khảo sát']
+ const upper=s=>s[0].toUpperCase()+s.slice(1)
+ const parts=(s,actor)=>{
+  const [left,right]=s.replace('@',actor).split(':')
+  const [verb,end]=right.split('~')
+  return {frame:upper(left+'~'+end),verb}
+ }
+ const groups=`#Đồ dùng đi học|the blue ruler/thước màu xanh|the pencil case/hộp bút|the maths book/sách toán|the red marker/bút dạ đỏ|the glue stick/thỏi hồ dán|the sketchbook/sổ vẽ|the calculator/máy tính bỏ túi|the eraser/cục tẩy
+Can @ :borrow~ until lunch?|@ có thể :mượn~ đến giờ ăn trưa không?|Can + người + động từ nguyên mẫu để xin phép.
+Did @ :bring~ along?|@ có :mang theo~ không?|Sau did dùng bring, không dùng brought.
+Where did @ :leave~?|@ đã :để quên~ ở đâu?|Where đứng trước did để hỏi địa điểm.
+Has @ :found~ yet?|@ đã :tìm thấy~ chưa?|Yet ở cuối câu hỏi hiện tại hoàn thành.
+Why does @ :need~ today?|Sao hôm nay @ lại :cần~?|Does đi với chủ ngữ số ít, need giữ nguyên.
+Will @ :share~ with me?|@ sẽ :dùng chung~ với mình chứ?|Share something with someone là cùng dùng một vật.
+Could @ :pass me~ please?|@ có thể :chuyển cho mình~ được không?|Pass me something đặt người nhận trước vật.
+How did @ :lose~ this time?|Lần này sao @ lại :làm mất~ thế?|How did hỏi sự việc đã xảy ra như thế nào.
+Does @ still :use~?|@ vẫn :dùng~ à?|Still đứng trước động từ thường.
+Tell @ to :put~ back.|Nhắc @ :cất~ về chỗ cũ nhé.|Tell someone to do something là bảo ai làm gì.
+#Nấu bữa tối|the carrots/cà rốt|the potatoes/khoai tây|the mushrooms/nấm|the onions/hành tây|the peppers/ớt chuông|the tomatoes/cà chua|the courgettes/bí ngòi|the green beans/đậu cô ve
+@ always :washes~ first.|@ luôn :rửa~ trước.|Always đứng trước động từ thường, wash thêm es.
+Let @ :chop~ for you.|Để @ :thái~ giúp bạn.|Let someone đi với nguyên mẫu không to.
+@ likes to :roast~ with garlic.|@ thích :nướng~ với tỏi.|Like to diễn tả sở thích hoặc thói quen.
+@ forgot to :buy~ on the way home.|@ quên :mua~ trên đường về.|Forget to làm gì nghĩa là quên mất việc cần làm.
+@ is about to :add~ to the soup.|@ sắp :cho~ vào súp.|Be about to chỉ việc sắp xảy ra ngay.
+@ prefers to :cook~ separately.|@ thích :nấu riêng~ hơn.|Prefer to diễn tả cách làm được ưa thích.
+Ask @ not to :throw away~.|Dặn @ đừng :vứt~ đi.|Phủ định yêu cầu bằng ask someone not to.
+@ has already :weighed~.|@ đã :cân~ rồi.|Already đặt giữa has và quá khứ phân từ.
+Should @ :thinly slice~?|@ có nên :thái mỏng~ không?|Thinly là trạng từ chỉ cách thái.
+@ promised to :save some of~ for us.|@ hứa sẽ :để dành một ít~ cho chúng mình.|Promise to theo sau là hành động đã hứa.
+#Quần áo mùa đông|the wool coat/áo khoác len|the striped shirt/áo sơ mi sọc|the green jumper/áo len xanh|the denim jacket/áo khoác bò|the grey hoodie/áo nỉ xám có mũ|the long skirt/chân váy dài|the silk blouse/áo lụa|the black cardigan/áo len cài khuy đen
+@ wants to :try on~.|@ muốn :thử~.|Try on nghĩa là mặc thử để xem có vừa không.
+I saw @ :wearing~ yesterday.|Hôm qua tôi thấy @ :mặc~.|See someone doing nhấn mạnh cảnh đang diễn ra.
+@ is thinking of :selling~ online.|@ đang tính :bán~ trên mạng.|Sau giới từ of dùng V-ing.
+@ managed to :mend~ by hand.|@ đã tự :vá~ bằng tay được rồi.|Manage to nhấn mạnh làm được việc sau nỗ lực.
+@ had to :return~ to the shop.|@ đã phải :trả lại~ cho cửa hàng.|Had to chỉ sự bắt buộc trong quá khứ.
+@ would rather :keep~.|@ muốn :giữ lại~ hơn.|Would rather đi thẳng với động từ nguyên mẫu.
+@ is looking for a place to :hang~.|@ đang tìm chỗ để :treo~.|A place to chỉ nơi thực hiện hành động.
+@ was the first to :notice a stain on~.|@ là người đầu tiên :thấy vết bẩn trên~.|The first to chỉ người đầu tiên làm việc gì.
+I've asked @ to :pack~.|Tôi đã nhờ @ :xếp~ vào hành lý.|Ask someone to là nhờ ai làm việc gì.
+How much did @ :pay for~?|@ đã :mua~ hết bao nhiêu tiền?|How much hỏi giá, pay for đi với món hàng.
+#Đi chơi cuối tuần|the rose garden/vườn hồng|the harbour/bến cảng|the old fort/pháo đài cổ|the lighthouse/ngọn hải đăng|the town square/quảng trường thị trấn|the lake/hồ nước|the stone bridge/cầu đá|the waterfall/thác nước
+@ has never :visited~ before.|@ chưa từng :đến thăm~.|Never diễn tả chưa có trải nghiệm tính đến hiện tại.
+Can @ :walk to~ from here?|Từ đây @ :đi bộ đến~ được không?|From chỉ điểm xuất phát, to chỉ đích đến.
+@ hopes to :photograph~ at sunrise.|@ hy vọng :chụp ảnh~ lúc bình minh.|Hope to diễn tả mong muốn trong tương lai.
+How long did it take @ to :reach~?|@ mất bao lâu để :đến được~?|It takes someone thời gian to do là mất bao lâu làm gì.
+@ was on the way to :see~ when it started raining.|@ đang trên đường đi :xem~ thì trời đổ mưa.|When nối hành động đang diễn ra với sự việc xen vào.
+Is @ going to :meet us near~?|@ định :gặp chúng mình gần~ à?|Be going to hỏi về dự định.
+@ knows how to :get to~ by bus.|@ biết cách :đi đến~ bằng xe buýt.|How to chỉ cách thực hiện.
+@ stopped to :take a picture of~.|@ dừng lại để :chụp một bức ảnh~.|Stop to là dừng việc đang làm để làm việc khác.
+@ can't wait to :show us~.|@ nóng lòng muốn :dẫn chúng mình đi xem~.|Can't wait to thể hiện sự háo hức.
+@ suggested :cycling to~ instead.|@ đề nghị :đạp xe đến~ thay vì đi cách cũ.|Sau suggest dùng V-ing khi đề xuất hoạt động.
+#Chăm sóc thú cưng|the little rabbit/chú thỏ nhỏ|the tabby cat/chú mèo mướp|the brown puppy/chú cún nâu|the white kitten/chú mèo con trắng|the old dog/chú chó già|the hamster/chú chuột hamster|the guinea pig/chú chuột lang|the black poodle/chú chó xù đen
+It's @'s turn to :take care of feeding~.|Đến lượt @ :lo bữa ăn cho~ rồi.|It's someone's turn to diễn tả đến lượt ai.
+@ is afraid to :pick up~.|@ ngại :bế~ lên.|Be afraid to nói về sự e ngại làm một hành động.
+Would @ like to :adopt~?|@ có muốn :nhận nuôi~ không?|Would like to hỏi mong muốn một cách nhẹ nhàng.
+@ spends an hour a day :looking after~.|Mỗi ngày @ dành một tiếng :chăm sóc~.|Spend + thời gian + V-ing.
+@ was trying to :catch~.|@ đang cố :bắt~.|Try to chỉ nỗ lực thực hiện việc khó.
+Did @ remember to :give water to~?|@ có nhớ :cho~ uống nước không?|Remember to chỉ việc cần nhớ làm.
+@ often :sits beside~ after school.|Tan học @ thường :ngồi cạnh~.|Often diễn tả tần suất, sits chia theo tên riêng.
+@ helped me :find~.|@ đã giúp mình :tìm thấy~.|Help someone do dùng nguyên mẫu không to.
+@ is learning to :handle~ gently.|@ đang học cách :giữ~ nhẹ nhàng.|Learn to diễn tả quá trình học kỹ năng.
+@ took a video while :playing with~.|@ quay video trong lúc :chơi với~.|While + V-ing khi hai hành động cùng chủ ngữ.
+#Dọn nhà|the round table/bàn tròn|the armchair/ghế bành|the shoe rack/kệ giày|the bookcase/tủ sách|the wooden bench/ghế dài bằng gỗ|the small desk/bàn học nhỏ|the bedside table/tủ đầu giường|the stool/ghế đẩu
+@ needs help to :move~ upstairs.|@ cần người giúp :chuyển~ lên lầu.|Need help to nêu việc cần hỗ trợ.
+@ is busy :cleaning~.|@ đang bận :lau chùi~.|Be busy đi với V-ing.
+@ plans to :paint~ white.|@ định :sơn~ màu trắng.|Paint something + màu cho biết kết quả.
+@ nearly :knocked over~.|@ suýt :làm đổ~.|Nearly nói việc suýt xảy ra.
+Have you seen @ :dust~ before?|Bạn đã từng thấy @ :phủi bụi~ chưa?|See someone do nhìn thấy cả hành động.
+@ decided against :replacing~.|@ quyết định không :thay~.|Decide against + V-ing nghĩa là quyết định không làm.
+@ left enough room to :fit~ by the door.|@ chừa đủ chỗ để :đặt~ cạnh cửa.|Enough đứng trước danh từ chỉ lượng.
+@ would like someone to :repair~.|@ muốn có người :sửa~.|Would like someone to diễn tả muốn ai làm gì.
+@ is strong enough to :lift~ alone.|@ đủ khỏe để tự :nhấc~ lên.|Tính từ + enough + to chỉ đủ khả năng.
+@ asked whether we could :deliver~ today.|@ hỏi hôm nay chúng tôi có thể :giao~ không.|Whether mở câu hỏi gián tiếp với trật tự kể.
+#Chọn món tráng miệng|the lemon tart/bánh tart chanh|the fruit salad/salad trái cây|the mango pudding/bánh pudding xoài|the apple pie/bánh táo|the carrot cake/bánh cà rốt|the chocolate mousse/mousse sô cô la|the banana bread/bánh chuối|the coconut jelly/thạch dừa
+@ would love to :taste~.|@ rất muốn :nếm thử~.|Would love to diễn tả rất muốn.
+@ chose to :place an order for~.|@ chọn :gọi~.|Choose to nêu quyết định.
+@ taught me how to :make~.|@ dạy mình cách :làm~.|Teach someone how to chỉ dạy ai cách làm.
+@ insisted on :paying for~.|@ nhất quyết :trả tiền cho~.|Insist on + V-ing diễn tả sự kiên quyết.
+@ couldn't finish :eating~.|@ không thể :ăn hết~.|Finish đi với V-ing.
+@ offered to :bring~ to the party.|@ đề nghị sẽ :mang~ đến bữa tiệc.|Offer to là chủ động đề nghị giúp.
+@ is in charge of :serving~.|@ phụ trách :dọn món~.|In charge of đi với danh từ hoặc V-ing.
+@ was happy to :split~ with me.|@ vui vẻ :chia đôi~ với mình.|Happy to diễn tả vui lòng làm gì.
+@ saved room for :a portion of~.|@ dành bụng cho :một phần~.|Save room for là dành bụng ăn thêm.
+What does @ :think of~?|@ :nhận xét gì về~?|What do you think of hỏi ý kiến.
+#Âm nhạc tại nhà|the violin/đàn vĩ cầm|the keyboard/đàn phím điện tử|the flute/sáo ngang|the trumpet/kèn trumpet|the cello/đàn cello|the guitar/đàn ghi ta|the clarinet/kèn clarinet|the accordion/đàn accordion
+@ used to :play~ at school.|@ từng :chơi~ ở trường.|Used to nói thói quen cũ khác hiện tại.
+@ is getting used to :practising~ every day.|@ đang dần quen với việc :tập~ mỗi ngày.|Get used to + V-ing là dần quen.
+@ dreams of :owning~ in the shop window.|@ mơ được :sở hữu~ trong tủ kính cửa hàng.|Dream of + V-ing chỉ ước mơ.
+@ grew up :listening to~.|@ lớn lên cùng :tiếng~.|Grow up doing chỉ hoạt động gắn với tuổi thơ.
+@ is keen to :learn~.|@ rất muốn :học chơi~.|Keen to nghĩa là háo hức làm việc gì.
+@ gave up :studying~ last year.|Năm ngoái @ đã :bỏ học chơi~.|Give up + V-ing là từ bỏ hoạt động.
+@ is saving up to :buy~.|@ đang tiết kiệm tiền để :mua~.|To nêu mục đích của việc dành dụm.
+Who showed @ how to :clean~?|Ai đã chỉ @ cách :vệ sinh~?|Who là chủ ngữ nên không dùng did.
+@ would prefer to :rent~ for now.|Trước mắt @ thích :thuê~ hơn.|Would prefer to diễn tả lựa chọn trong hoàn cảnh hiện tại.
+@ asked me to :record the sound of~.|@ nhờ mình :thu lại tiếng~.|Ask me to đặt người thực hiện sau ask.
+#Giấy tờ cá nhân|the train ticket/vé tàu|the class photo/ảnh lớp|the invitation/thiệp mời|the map/tấm bản đồ|the postcard/bưu thiếp|the certificate/giấy chứng nhận|the boarding pass/thẻ lên máy bay|the concert ticket/vé hòa nhạc
+@ put :a copy of~ in a folder.|@ cho :một bản sao của~ vào bìa hồ sơ.|A copy of chỉ bản sao.
+@ wants me to :scan~.|@ muốn mình :quét~.|Want someone to dùng khi mong người khác làm.
+@ accidentally :tore~ in half.|@ vô tình :xé đôi~.|In half nói kết quả chia làm hai phần.
+@ went back to :collect~.|@ quay lại để :lấy~.|Go back to do là quay lại nhằm làm việc gì.
+@ was careful not to :bend~.|@ cẩn thận để không :làm cong~.|Not đặt trước to để phủ định mục đích.
+@ seems to have :misplaced~.|Có vẻ @ đã :để lạc~.|Seem to have + phân từ diễn tả suy đoán về quá khứ.
+@ reminded me to :print~.|@ nhắc mình :in~.|Remind someone to nhắc việc chưa làm.
+@ asked if I could :email~ to Dad.|@ hỏi mình có thể :gửi~ cho bố qua email không.|If mở câu hỏi gián tiếp có hoặc không.
+@ has just :picked up~.|@ vừa :đến nhận~.|Just đứng giữa has và phân từ.
+@ knows where to :store~ safely.|@ biết nơi :cất~ an toàn.|Where to diễn tả nơi phù hợp để làm gì.
+#Việc trong khu phố|the bakery/tiệm bánh|the sports centre/trung tâm thể thao|the flower shop/cửa hàng hoa|the pharmacy/hiệu thuốc|the post office/bưu điện|the cinema/rạp phim|the library/thư viện|the station/nhà ga
+@ lives :next door to~.|@ sống :ngay cạnh~.|Next door to chỉ vị trí sát bên.
+@ works :opposite~.|@ làm việc :đối diện~.|Opposite có thể đứng trực tiếp trước địa điểm.
+@ parked :in front of~.|@ đỗ xe :trước cửa~.|In front of là ở phía trước.
+@ lives :within walking distance of~.|Nhà @ :gần đến mức đi bộ được tới~.|Within walking distance of chỉ khoảng cách có thể đi bộ.
+@ came :straight from~.|@ :đi thẳng từ~ đến đây.|Straight from nghĩa là từ nơi đó đến thẳng đây.
+@ is waiting :just outside~.|@ đang đợi :ngay bên ngoài~.|Just bổ nghĩa vị trí, nhấn mạnh ở ngay đó.
+@ can see :the entrance to~ from here.|Từ đây @ nhìn thấy :lối vào~.|Entrance to chỉ lối dẫn vào một nơi.
+@ turned left :just past~.|@ rẽ trái :ngay sau khi đi qua~.|Past chỉ vị trí vừa vượt qua một mốc.
+@ ran into me :on the way to~.|@ tình cờ gặp mình :trên đường tới~.|Run into someone chỉ cuộc gặp bất ngờ.
+@ knows :a shortcut to~.|@ biết :một đường tắt tới~.|A shortcut to là đường đi ngắn hơn.
+#Xử lý hợp đồng|the lease/hợp đồng thuê|the service agreement/thỏa thuận dịch vụ|the licensing deal/thỏa thuận cấp phép|the supply contract/hợp đồng cung ứng|the distribution agreement/thỏa thuận phân phối|the franchise agreement/thỏa thuận nhượng quyền|the maintenance contract/hợp đồng bảo trì|the sponsorship deal/thỏa thuận tài trợ
+@ has authority to :sign~.|@ có thẩm quyền :ký~.|Have authority to nói về quyền hạn chính thức.
+@ is reluctant to :renew~.|@ ngần ngại :gia hạn~.|Reluctant to diễn tả sự không sẵn lòng.
+@ is entitled to :terminate~ early.|@ có quyền :chấm dứt~ trước hạn.|Be entitled to chỉ quyền lợi theo quy định.
+@ was asked to :review~ in full.|@ được yêu cầu :xem xét toàn bộ~.|Be asked to là dạng bị động của yêu cầu.
+@ objected to :extending~ without a vote.|@ phản đối việc :gia hạn thêm~ mà không bỏ phiếu.|To trong object to là giới từ nên theo sau là V-ing.
+@ is responsible for :drafting~.|@ chịu trách nhiệm :soạn thảo~.|Responsible for + V-ing chỉ nhiệm vụ.
+@ arranged for a lawyer to :examine~.|@ bố trí luật sư :kiểm tra~.|Arrange for someone to nêu người được sắp xếp thực hiện.
+@ succeeded in :renegotiating~.|@ đã thành công trong việc :đàm phán lại~.|Succeed in đi với V-ing.
+@ requested :a certified copy of~.|@ yêu cầu :bản sao có chứng thực của~.|Request là ngoại động từ nên không thêm for.
+@ warned us against :breaching~.|@ cảnh báo chúng tôi không được :vi phạm~.|Warn someone against + V-ing khuyên tránh rủi ro.
+#Sắp xếp sự kiện|the trade fair/hội chợ thương mại|the annual conference/hội nghị thường niên|the product launch/lễ ra mắt sản phẩm|the awards dinner/tiệc trao giải|the recruitment fair/ngày hội tuyển dụng|the fundraising gala/đêm hội gây quỹ|the industry summit/hội nghị thượng đỉnh ngành|the design exhibition/triển lãm thiết kế
+@ has been selected to :host~.|@ được chọn :chủ trì~.|Has been selected nhấn mạnh kết quả tuyển chọn.
+@ is seeking sponsors for :next year's edition of~.|@ đang tìm nhà tài trợ cho :kỳ tổ chức năm sau của~.|Seek đi thẳng với tân ngữ, for nêu đối tượng tài trợ.
+@ took charge of :organising~.|@ đảm nhận việc :tổ chức~.|Take charge of là nhận trách nhiệm.
+@ recommended :postponing~ until June.|@ đề xuất :hoãn~ đến tháng Sáu.|Recommend + V-ing nêu phương án.
+@ confirmed that the team would :attend~.|@ xác nhận nhóm sẽ :tham dự~.|Would diễn tả tương lai nhìn từ quá khứ.
+@ secured funding to :promote~.|@ đã huy động được kinh phí để :quảng bá~.|Secure funding to là có kinh phí cho một việc.
+@ is looking forward to :opening~.|@ mong chờ được :khai mạc~.|To là giới từ trong look forward to.
+@ has been invited to :speak at~.|@ đã được mời :phát biểu tại~.|Be invited to nêu hoạt động được mời tham gia.
+@ volunteered to :coordinate~.|@ tình nguyện :điều phối~.|Volunteer to dùng khi tự nguyện nhận việc.
+@ is in talks to :sponsor~.|@ đang đàm phán để :tài trợ cho~.|Be in talks to diễn tả đang thương lượng.
+#Kiểm soát chi phí|the travel budget/ngân sách đi lại|the advertising budget/ngân sách quảng cáo|the training budget/ngân sách đào tạo|the research budget/ngân sách nghiên cứu|the maintenance budget/ngân sách bảo trì|the marketing budget/ngân sách tiếp thị|the hiring budget/ngân sách tuyển dụng|the catering budget/ngân sách ăn uống
+@ is under pressure to :cut~.|@ chịu áp lực phải :cắt giảm~.|Under pressure to nêu việc buộc phải làm.
+@ called for :an increase in~.|@ kêu gọi :tăng~.|An increase in chỉ khoản được tăng.
+@ is expected to :approve~ today.|Dự kiến hôm nay @ sẽ :phê duyệt~.|Be expected to nêu kỳ vọng mà không chỉ người dự đoán.
+@ refused to :exceed~.|@ từ chối :chi vượt~.|Refuse to diễn tả quyết định không thực hiện.
+@ proposed :doubling~ next year.|@ đề xuất :tăng gấp đôi~ vào năm sau.|Propose doing là đưa ra đề xuất.
+@ advised us to :revise~.|@ khuyên chúng tôi :điều chỉnh~.|Advise someone to nêu người nhận lời khuyên.
+@ was able to :stay within~.|@ đã có thể :giữ mức chi trong phạm vi~.|Was able to diễn tả hoàn thành việc cụ thể.
+@ set aside :a quarter of~ for emergencies.|@ để riêng :một phần tư~ cho tình huống khẩn cấp.|Set aside ... for là dành riêng một khoản.
+@ raised concerns about :reductions in~.|@ bày tỏ lo ngại về :việc cắt giảm~.|Raise concerns about nêu vấn đề gây lo.
+@ must account for :every dollar in~.|@ phải giải trình :từng đô la trong~.|Account for là giải trình việc sử dụng tiền.
+#Kho vận|the replacement parts/linh kiện thay thế|the display stands/kệ trưng bày|the sample kits/bộ hàng mẫu|the office chairs/ghế văn phòng|the spare monitors/màn hình dự phòng|the toolboxes/hộp dụng cụ|the packing materials/vật liệu đóng gói|the safety helmets/mũ bảo hộ
+@ is due to :receive~ tomorrow.|Theo lịch, ngày mai @ sẽ :nhận~.|Due to + động từ chỉ lịch dự kiến.
+@ checked that we had :enough space for~.|@ đã kiểm tra xem chúng ta có :đủ chỗ cho~ không.|Enough space for nói về sức chứa.
+@ instructed the crew to :unload~ first.|@ chỉ thị nhóm nhân công :dỡ~ xuống trước.|Instruct someone to là chỉ thị chính thức.
+@ had trouble :locating~.|@ gặp khó khăn khi :xác định vị trí của~.|Have trouble đi với V-ing.
+@ made sure to :label~ clearly.|@ đã cẩn thận :dán nhãn~ rõ ràng.|Make sure to là đảm bảo thực hiện việc cần thiết.
+@ arranged to :transport~ by rail.|@ sắp xếp :gửi~ bằng đường sắt.|By rail chỉ phương thức vận chuyển.
+@ wants us to :check the condition of~ on arrival.|@ muốn chúng ta :kiểm tra tình trạng của~ ngay khi hàng đến.|On arrival nghĩa là ngay khi đến.
+@ has yet to :place an order for~.|@ vẫn chưa :đặt mua~.|Have yet to nói việc còn chưa thực hiện.
+@ authorised the team to :dispose of~.|@ cho phép nhóm :thải bỏ~.|Dispose of cần giới từ of.
+@ apologised for :miscounting~.|@ xin lỗi vì :đếm sai số lượng~.|Apologise for + V-ing nêu lỗi đã mắc.
+#Nhân sự nội bộ|the new receptionist/nhân viên lễ tân mới|the night supervisor/giám sát ca đêm|the finance intern/thực tập sinh tài chính|the shift leader/trưởng ca|the junior analyst/chuyên viên phân tích cấp dưới|the sales assistant/nhân viên bán hàng|the warehouse clerk/nhân viên kho|the new cashier/thu ngân mới
+@ is scheduled to :interview~ at noon.|@ có lịch :phỏng vấn~ lúc trưa.|Be scheduled to dùng cho lịch công việc.
+@ agreed to :cover for~ on Friday.|@ đồng ý :làm thay cho~ vào thứ Sáu.|Cover for là làm thay người vắng mặt.
+@ took the time to :brief~ on safety.|@ dành thời gian :phổ biến cho~ về an toàn.|Brief someone on something là thông báo tóm tắt.
+@ praised :the work of~.|@ khen :kết quả làm việc của~.|Praise đi trực tiếp với nội dung được khen.
+@ offered :extra training to~.|@ đề nghị :đào tạo thêm cho~.|Offer something to someone đặt nội dung trước người nhận.
+@ was appointed to :supervise~.|@ được chỉ định :giám sát~.|Be appointed to dùng khi được giao trách nhiệm chính thức.
+@ has arranged a meeting to :introduce~.|@ đã bố trí cuộc họp để :giới thiệu~.|Động từ nguyên mẫu có to nêu mục đích cuộc họp.
+@ depends on :daily updates from~.|@ dựa vào :thông tin cập nhật hằng ngày từ~.|Depend on chỉ nguồn cần dựa vào.
+@ sent a reminder to :the manager of~.|@ gửi lời nhắc tới :người quản lý của~.|Send something to someone nêu người nhận.
+@ has confidence in :the judgement of~.|@ tin vào :khả năng phán đoán của~.|Have confidence in là tin tưởng vào năng lực.
+#Thư tín doanh nghiệp|the revised quotation/báo giá đã sửa|the purchase order/đơn đặt mua|the tax invoice/hóa đơn thuế|the delivery note/phiếu giao hàng|the expense report/báo cáo chi phí|the audit summary/bản tóm tắt kiểm toán|the price list/bảng giá|the return form/phiếu trả hàng
+@ neglected to :attach~.|@ sơ suất quên :đính kèm~.|Neglect to chỉ bỏ sót việc cần làm.
+@ acknowledged :receipt of~.|@ xác nhận :đã nhận được~.|Acknowledge receipt of dùng trong thư xác nhận.
+@ asked for :clarification of~.|@ yêu cầu :làm rõ nội dung~.|Ask for + danh từ chỉ điều được yêu cầu.
+@ would appreciate :a digital copy of~.|@ rất mong nhận được :bản điện tử của~.|Would appreciate đi cùng một cụm danh từ để yêu cầu lịch sự.
+@ accidentally :forwarded~ to a client.|@ vô tình :chuyển tiếp~ cho khách hàng.|Forward something to someone chỉ chuyển tiếp tài liệu.
+@ instructed me not to :distribute~ yet.|@ dặn tôi chưa được :phát hành~.|Not to đứng trước hành động bị ngăn lại.
+@ is waiting for permission to :release~.|@ đang đợi được phép :công bố~.|Permission to chỉ sự cho phép làm gì.
+@ confirmed having :sent~ on Monday.|@ xác nhận đã :gửi~ vào thứ Hai.|Having + phân từ nhấn mạnh việc đã làm trước khi xác nhận.
+@ found an error while :checking~.|@ phát hiện lỗi khi :rà soát~.|While rút gọn khi hai hành động cùng chủ thể.
+@ was reminded to :archive~ electronically.|@ được nhắc :lưu hồ sơ điện tử cho~.|Be reminded to là được nhắc làm việc cần thiết.
+#Bảo trì thiết bị|the conveyor belt/băng chuyền|the freight lift/thang máy chở hàng|the backup generator/máy phát điện dự phòng|the cooling unit/bộ làm mát|the air compressor/máy nén khí|the printing press/máy in công nghiệp|the loading crane/cần cẩu bốc hàng|the industrial fan/quạt công nghiệp
+@ is qualified to :operate~.|@ đủ chuyên môn để :vận hành~.|Be qualified to chỉ có chuyên môn cần thiết.
+@ was trained to :shut down~ safely.|@ được đào tạo cách :tắt~ an toàn.|Shut down là ngừng vận hành thiết bị.
+@ is investigating :a fault in~.|@ đang điều tra :sự cố ở~.|Investigate không cần about trước tân ngữ.
+@ arranged for :repairs to~.|@ thu xếp :việc sửa chữa~.|Arrange for + danh từ chỉ việc được bố trí.
+@ obtained a quote to :replace~.|@ đã lấy báo giá để :thay mới~.|Obtain a quote là lấy báo giá.
+@ is familiar with :the controls of~.|@ quen thuộc với :bộ điều khiển của~.|Familiar with chỉ sự am hiểu.
+@ reported that we should :switch off~.|@ báo rằng chúng ta nên :ngắt điện~.|Should giữ nguyên trong mệnh đề tường thuật lời khuyên.
+@ advised against :restarting~.|@ khuyên không nên :khởi động lại~.|Advise against + V-ing là khuyên tránh.
+@ made a note to :test~ after lunch.|@ ghi chú để nhớ :chạy thử~ sau bữa trưa.|Make a note to giúp ghi nhớ nhiệm vụ.
+@ has been assigned to :service~ annually.|@ được giao :bảo dưỡng~ hằng năm.|Service là động từ bảo dưỡng trong ngữ cảnh máy móc.
+#Dịch vụ lưu trú|the corner suite/phòng suite ở góc|the family room/phòng gia đình|the penthouse/căn hộ áp mái|the garden villa/biệt thự sân vườn|the executive suite/phòng suite hạng thương gia|the studio apartment/căn hộ studio|the lakeside cabin/căn nhà gỗ ven hồ|the double room/phòng giường đôi
+@ would like to know whether we can :reserve~.|@ muốn biết liệu chúng ta có thể :đặt trước~ không.|Would like to know whether mở lời hỏi lịch sự.
+@ is considering :booking~ for a week.|@ đang cân nhắc :đặt~ trong một tuần.|Consider đi với V-ing.
+@ requested :a late checkout for~.|@ yêu cầu :trả phòng muộn đối với~.|Late checkout là trả phòng sau giờ quy định.
+@ was shown how to :unlock~.|@ được hướng dẫn cách :mở khóa~.|Be shown how to diễn tả được chỉ cách làm.
+@ was unable to :access~.|@ không thể :vào~.|Access là động từ nên không thêm to.
+@ asked us to :prepare~ for two guests.|@ yêu cầu chúng tôi :chuẩn bị~ cho hai khách.|Prepare something for someone nêu người sử dụng.
+@ has complained about :the noise outside~.|@ đã phàn nàn về :tiếng ồn bên ngoài~.|Complain about nêu điều không hài lòng.
+@ checked out of :the hotel that offers~.|@ đã trả phòng tại :khách sạn có~.|Check out of là trả phòng và rời khách sạn.
+@ left instructions to :clean~ last.|@ để lại chỉ dẫn :dọn~ sau cùng.|Leave instructions to là để lại hướng dẫn.
+@ was charged extra for :a second key to~.|@ bị tính thêm phí cho :chìa khóa thứ hai của~.|Be charged extra for chỉ khoản phụ thu.
+#Dự án kỹ thuật số|the payroll system/hệ thống tính lương|the booking platform/nền tảng đặt chỗ|the customer portal/cổng khách hàng|the inventory app/ứng dụng quản lý tồn kho|the billing software/phần mềm lập hóa đơn|the scheduling tool/công cụ xếp lịch|the mobile site/trang web di động|the reporting dashboard/bảng báo cáo
+@ oversaw :the rollout of~.|@ giám sát :việc triển khai~.|Oversee đi với hoạt động được giám sát.
+@ is working on :an update to~.|@ đang thực hiện :bản cập nhật cho~.|Work on + danh từ là đang làm một dự án.
+@ has been authorised to :modify~.|@ đã được cấp phép :chỉnh sửa~.|Be authorised to là được phép chính thức.
+@ is evaluating :the performance of~.|@ đang đánh giá :hiệu năng của~.|Evaluate là đánh giá theo tiêu chí.
+@ gave a demonstration of :new features in~.|@ trình diễn :các tính năng mới trong~.|Give a demonstration of chỉ trình diễn cách hoạt động.
+@ identified :a limitation of~.|@ xác định được :một hạn chế của~.|A limitation of nêu điểm còn hạn chế.
+@ is exploring ways to :improve~.|@ đang tìm cách :cải thiện~.|Ways to chỉ các phương án hành động.
+@ warned that the outage might :affect~.|@ cảnh báo sự cố gián đoạn có thể :ảnh hưởng đến~.|Affect là động từ, theo sau trực tiếp là đối tượng.
+@ is collecting feedback on :the design of~.|@ đang thu thập phản hồi về :thiết kế của~.|Feedback on nêu vấn đề được góp ý.
+@ set a deadline for :upgrading~.|@ ấn định hạn chót :nâng cấp~.|Set a deadline for + V-ing là đặt thời hạn.
+#Phân tích khách hàng|the loyalty scheme/chương trình khách hàng thân thiết|the discount campaign/chiến dịch giảm giá|the referral programme/chương trình giới thiệu khách|the trial offer/ưu đãi dùng thử|the rewards plan/chương trình tích điểm|the student promotion/khuyến mãi sinh viên|the membership scheme/chương trình hội viên|the seasonal promotion/khuyến mãi theo mùa
+@ wants to measure :the impact of~.|@ muốn đo lường :tác động của~.|Measure the impact of là đo tác động.
+@ attributed the rise in sales to :the success of~.|@ cho rằng doanh số tăng nhờ :thành công của~.|Attribute A to B nghĩa là quy A cho nguyên nhân B.
+@ is gathering data on :participation in~.|@ đang thu thập dữ liệu về :mức độ tham gia~.|Participation đi với in để chỉ hoạt động.
+@ sees potential in :expanding~.|@ nhận thấy tiềm năng trong việc :mở rộng~.|See potential in đi với V-ing.
+@ questioned :the value of~.|@ đặt nghi vấn về :giá trị của~.|Question dùng như động từ mang nghĩa nghi ngờ.
+@ suggested that we :redesign~.|@ đề nghị chúng ta :thiết kế lại~.|Suggest that + chủ ngữ + động từ nguyên mẫu.
+@ was instrumental in :developing~.|@ giữ vai trò quan trọng trong việc :xây dựng~.|Instrumental in nhấn mạnh đóng góp then chốt.
+@ expressed interest in :joining~.|@ bày tỏ mong muốn :tham gia~.|Express interest in + V-ing.
+@ stressed the importance of :monitoring~.|@ nhấn mạnh tầm quan trọng của việc :theo dõi~.|The importance of đi với danh từ hoặc V-ing.
+@ expects demand to grow following :the launch of~.|@ dự đoán nhu cầu sẽ tăng sau :đợt ra mắt~.|Expect + tân ngữ + to diễn tả điều dự tính.
+#Số liệu theo thời gian|rail use/mức sử dụng đường sắt|household spending/chi tiêu hộ gia đình|electricity consumption/lượng điện tiêu thụ|car ownership/tỷ lệ sở hữu ô tô|water demand/nhu cầu nước|tourist arrivals/lượng khách du lịch đến|food prices/giá thực phẩm|rental costs/chi phí thuê nhà
+@ recorded :a gradual rise in~.|@ ghi nhận :mức tăng từ từ về~.|Rise là danh từ sau a gradual.
+@ reported :a sharp fall in~.|@ ghi nhận :mức giảm mạnh về~.|Sharp diễn tả thay đổi nhanh và rõ.
+@ predicted :a recovery in~.|@ dự báo :sự phục hồi của~.|Predict nêu dự báo, không phải kết quả đã quan sát.
+@ experienced :a period of stable~.|@ trải qua :giai đoạn ổn định về~.|A period of nhấn mạnh khoảng thời gian.
+@ saw :a temporary dip in~.|@ chứng kiến :sự sụt giảm tạm thời về~.|Dip thường là giảm nhẹ trong thời gian ngắn.
+@ registered :a new peak in~.|@ ghi nhận :đỉnh mới về~.|Peak là mức cao nhất trong chuỗi quan sát.
+@ revised :its forecast for~.|@ điều chỉnh :dự báo về~.|Forecast for nêu đại lượng được dự báo.
+@ reported :yearly fluctuations in~.|@ ghi nhận :biến động hằng năm về~.|Fluctuations chỉ sự lên xuống nhiều lần.
+@ published :monthly figures for~.|@ công bố :số liệu hằng tháng về~.|Figures for giới thiệu số liệu của chỉ tiêu.
+@ saw :a reversal of the trend in~.|@ chứng kiến :sự đảo chiều xu hướng về~.|Reversal nghĩa là đổi hướng so với trước.
+#Tiếp cận dịch vụ|primary care/chăm sóc sức khỏe ban đầu|public transport/giao thông công cộng|childcare/dịch vụ trông trẻ|higher education/giáo dục đại học|clean water/nước sạch|legal advice/tư vấn pháp lý|affordable housing/nhà ở vừa túi tiền|vocational training/đào tạo nghề
+@ aims to :widen access to~.|@ đặt mục tiêu :mở rộng khả năng tiếp cận~.|Aim to nhấn mạnh mục tiêu.
+@ could benefit from :better access to~.|@ có thể hưởng lợi từ :việc tiếp cận tốt hơn với~.|Benefit from chỉ nguồn lợi ích.
+@ is struggling to :provide~ for all.|@ đang gặp khó khăn khi :cung cấp~ cho mọi người.|Struggle to nêu khó khăn đang diễn ra.
+@ relies heavily on :government subsidies for~.|@ phụ thuộc nhiều vào :trợ cấp của chính phủ cho~.|Heavily bổ nghĩa mức độ phụ thuộc.
+@ faces :a shortage of~.|@ đối mặt với :tình trạng thiếu~.|A shortage of chỉ nguồn cung không đủ.
+@ is committed to :improving access to~.|@ cam kết :cải thiện khả năng tiếp cận~.|Committed to + V-ing chỉ cam kết.
+@ has removed :financial barriers to~.|@ đã loại bỏ :rào cản tài chính đối với~.|Barriers to nêu trở ngại tiếp cận.
+@ needs to address :inequalities in access to~.|@ cần giải quyết :bất bình đẳng trong tiếp cận~.|Address là động từ xử lý vấn đề.
+@ has invested in :the provision of~.|@ đã đầu tư vào :việc cung cấp~.|Invest in chỉ đối tượng nhận đầu tư.
+@ has introduced subsidies to :reduce the cost of~.|@ áp dụng trợ cấp để :giảm chi phí~.|To + nguyên mẫu giải thích mục đích trợ cấp.
+#Chính sách môi trường|plastic waste/rác thải nhựa|traffic noise/tiếng ồn giao thông|water pollution/ô nhiễm nước|air pollution/ô nhiễm không khí|soil erosion/xói mòn đất|food waste/lãng phí thực phẩm|light pollution/ô nhiễm ánh sáng|carbon emissions/khí thải carbon
+@ adopted measures to :curb~.|@ áp dụng biện pháp nhằm :giảm~.|Adopt measures to là triển khai biện pháp.
+@ introduced incentives to :help minimise~.|@ đưa ra ưu đãi nhằm :hạn chế~.|Incentives to khuyến khích hành vi mong muốn.
+@ is attempting to :quantify~.|@ đang cố gắng :định lượng~.|Quantify nghĩa là biểu diễn bằng số.
+@ has underestimated :the scale of~.|@ đã đánh giá thấp :quy mô của tình trạng~.|Underestimate chỉ đánh giá thấp hơn thực tế.
+@ lacks the resources to :control~.|@ thiếu nguồn lực để :kiểm soát~.|Lack là động từ có tân ngữ trực tiếp.
+@ commissioned a study to :assess the effects of~.|@ đặt hàng nghiên cứu để :đánh giá tác động của~.|Commission a study là giao thực hiện nghiên cứu.
+@ set targets for :cutting~.|@ đặt mục tiêu :cắt giảm~.|Targets for + V-ing nói về mục tiêu cụ thể.
+@ is making progress towards :tackling~.|@ đang đạt tiến bộ trong việc :xử lý~.|Towards là giới từ trước V-ing.
+@ launched a campaign to :raise awareness of~.|@ mở chiến dịch để :nâng cao nhận thức về~.|Raise awareness of chỉ việc giúp công chúng hiểu vấn đề.
+@ failed to anticipate :the extent of~.|@ không lường trước :mức độ~.|Fail to anticipate là không dự liệu được.
+#Giáo dục và kết quả|student engagement/mức độ tham gia của người học|reading comprehension/khả năng đọc hiểu|class attendance/tỷ lệ đi học|learner motivation/động lực học tập|academic performance/kết quả học tập|student retention/tỷ lệ duy trì sĩ số|language proficiency/năng lực ngôn ngữ|exam performance/kết quả thi
+@ examines factors that :influence~.|@ xem xét các yếu tố :ảnh hưởng đến~.|That bổ nghĩa cho factors nên động từ ở dạng số nhiều.
+@ draws attention to :differences in~.|@ lưu ý người đọc về :sự khác biệt trong~.|Draw attention to làm nổi bật điểm đáng chú ý.
+@ attributes :improvements in~ to peer support.|@ cho rằng :sự cải thiện về~ là nhờ hỗ trợ từ bạn học.|Attribute kết quả to nguyên nhân.
+@ identifies :key predictors of~.|@ xác định :các yếu tố dự báo chính của~.|Predictor không nhất thiết là nguyên nhân.
+@ highlights the role of feedback in :enhancing~.|@ nhấn mạnh vai trò của phản hồi trong việc :nâng cao~.|Role in đi với hoạt động.
+@ finds little evidence of :a decline in~.|@ tìm thấy rất ít bằng chứng về :sự suy giảm về~.|Little evidence thể hiện bằng chứng hạn chế.
+@ questions the reliability of :current measures of~.|@ nghi ngờ độ tin cậy của :các thước đo hiện tại về~.|Reliability chỉ tính nhất quán của phép đo.
+@ distinguishes between effort and :measurable gains in~.|@ phân biệt nỗ lực với :tiến bộ đo được về~.|Distinguish between A and B nêu hai khái niệm khác nhau.
+@ explores whether smaller classes can :boost~.|@ tìm hiểu liệu lớp ít học sinh có thể :cải thiện~ không.|Whether mở vấn đề nghiên cứu chưa có kết luận.
+@ offers a framework for :evaluating~.|@ đưa ra khung để :đánh giá~.|A framework for nêu mục đích của khung phân tích.
+#Phân tích nguyên nhân|urban growth/tăng trưởng đô thị|income inequality/bất bình đẳng thu nhập|population ageing/già hóa dân số|rural migration/di cư ở nông thôn|job insecurity/tình trạng việc làm bấp bênh|housing demand/nhu cầu nhà ở|youth unemployment/thất nghiệp ở thanh niên|social isolation/sự cô lập xã hội
+@ provides insight into :the causes of~.|@ giúp hiểu rõ :nguyên nhân của~.|Insight into là sự hiểu biết sâu về vấn đề.
+@ links :regional differences in~ to economic conditions.|@ liên hệ :khác biệt vùng miền về~ với điều kiện kinh tế.|Link A to B chỉ liên hệ, không khẳng định nhân quả.
+@ challenges :common assumptions about~.|@ đặt lại vấn đề về :các giả định phổ biến liên quan đến~.|Challenge dùng để chất vấn một giả định.
+@ traces :the origins of~ back to the last century.|@ truy tìm :nguồn gốc của~ từ thế kỷ trước.|Trace back to chỉ mốc xuất phát.
+@ sheds light on :the consequences of~.|@ làm sáng tỏ :hệ quả của~.|Shed light on giúp giải thích điều chưa rõ.
+@ takes account of :local variations in~.|@ tính đến :khác biệt giữa các địa phương về~.|Take account of nghĩa là xét đến.
+@ points to a connection between policy and :changes in~.|@ chỉ ra mối liên hệ giữa chính sách và :biến động về~.|A connection between nêu hai phía của liên hệ.
+@ treats :the issue of~ as a policy priority.|@ xem :vấn đề~ là ưu tiên chính sách.|Treat A as B là xem A như B.
+@ describes how economic shocks can :intensify~.|@ mô tả cách các cú sốc kinh tế có thể :làm gia tăng~.|How mở mệnh đề diễn tả cơ chế.
+@ offers an alternative explanation for :recent trends in~.|@ đưa ra cách giải thích khác cho :xu hướng gần đây về~.|Explanation for chỉ hiện tượng cần lý giải.
+#Giới hạn nghiên cứu|employment history/quá trình làm việc|participant age/tuổi người tham gia|household income/thu nhập hộ gia đình|prior experience/kinh nghiệm trước đó|education level/trình độ học vấn|employment status/tình trạng việc làm|place of residence/nơi cư trú|family size/quy mô gia đình
+@ does not specify :the distribution of~ across groups.|@ không nêu rõ :phân bố của~ giữa các nhóm.|Specify là cung cấp thông tin cụ thể.
+@ calls for closer attention to :variation in~.|@ đề nghị chú ý hơn tới :sự biến thiên về~.|Call for chỉ yêu cầu hoặc đề nghị.
+@ emphasises the need to :account for~.|@ nhấn mạnh sự cần thiết phải :tính đến~.|The need to chỉ việc cần thực hiện.
+@ includes :a comparison based on~.|@ bao gồm :phép so sánh dựa trên~.|Based on giới thiệu căn cứ.
+@ is limited by :incomplete data on~.|@ bị hạn chế bởi :dữ liệu chưa đầy đủ về~.|Limited by nêu nguyên nhân hạn chế.
+@ makes no reference to :differences in~ between regions.|@ không đề cập đến :chênh lệch về~ giữa các vùng.|Make no reference to chỉ việc không đề cập.
+@ uses :a classification based on~.|@ sử dụng :cách phân loại dựa trên~.|Classification based on là phân loại theo tiêu chí.
+@ notes that the results may depend on :how researchers define~.|@ lưu ý kết quả có thể phụ thuộc vào :cách nhóm nghiên cứu định nghĩa~.|How researchers define là mệnh đề danh từ.
+@ raises questions about :the accuracy of data on~.|@ đặt câu hỏi về :độ chính xác của dữ liệu về~.|Raise questions about nêu nghi vấn cần kiểm tra.
+@ recommends that future studies :report~ consistently.|@ khuyến nghị các nghiên cứu sau :báo cáo~ một cách nhất quán.|Recommend that đi với động từ nguyên mẫu trong lời đề xuất.
+#Thay đổi công nghệ|remote work/làm việc từ xa|online learning/học trực tuyến|digital banking/ngân hàng số|automated translation/dịch tự động|electronic voting/bỏ phiếu điện tử|video conferencing/họp trực tuyến|cloud computing/điện toán đám mây|online shopping/mua sắm trực tuyến
+@ weighs :the benefits of~ against the risks.|@ cân nhắc :lợi ích của~ so với rủi ro.|Weigh A against B là cân nhắc hai mặt.
+@ argues in favour of :wider adoption of~.|@ ủng hộ :việc áp dụng rộng rãi hơn hình thức~.|In favour of thể hiện lập trường ủng hộ.
+@ describes a shift towards :greater reliance on~.|@ mô tả xu hướng chuyển sang :phụ thuộc nhiều hơn vào~.|A shift towards chỉ hướng thay đổi.
+@ considers :the implications of~ for older adults.|@ xem xét :tác động của~ đối với người cao tuổi.|Implications of A for B chỉ hệ quả với một nhóm.
+@ cautions against :overreliance on~.|@ cảnh báo về :sự phụ thuộc quá mức vào~.|Caution against khuyên thận trọng.
+@ illustrates how infrastructure can :support~.|@ minh họa cách hạ tầng có thể :hỗ trợ~.|Illustrate how thường đi với ví dụ cụ thể.
+@ predicts a surge in :demand for~.|@ dự đoán sự tăng vọt về :nhu cầu đối với~.|A surge in là mức tăng mạnh đột ngột.
+@ outlines the steps needed to :facilitate~.|@ phác thảo các bước cần thiết để :tạo thuận lợi cho~.|Needed to rút gọn that are needed to.
+@ documents :the rapid adoption of~ over two decades.|@ ghi lại :việc nhanh chóng áp dụng~ trong hai thập kỷ.|Over chỉ khoảng thời gian diễn ra xu hướng.
+@ examines attitudes towards :the introduction of~.|@ khảo sát thái độ đối với :việc đưa vào sử dụng hình thức~.|Attitudes towards chỉ thái độ đối với hiện tượng.
+#Quy hoạch đô thị|cycle lanes/làn đường xe đạp|pedestrian zones/khu đi bộ|public parks/công viên công cộng|bus shelters/nhà chờ xe buýt|community gardens/vườn cộng đồng|sports facilities/cơ sở thể thao|charging stations/trạm sạc|playgrounds/sân chơi
+@ plans to :increase the number of~.|@ dự định :tăng số lượng~.|The number of đi với danh từ đếm được số nhiều.
+@ has allocated land for :additional~.|@ phân bổ đất cho :việc bổ sung~.|Allocate land for nêu mục đích sử dụng đất.
+@ invited residents to :suggest locations for~.|@ mời cư dân :đề xuất vị trí cho~.|Invite someone to là mời tham gia.
+@ faces opposition to :the removal of~.|@ vấp phải phản đối về :việc loại bỏ~.|Opposition to nêu đối tượng bị phản đối.
+@ intends to :improve the design of~.|@ dự định :cải thiện thiết kế của~.|Intend to nêu ý định.
+@ has imposed restrictions on :the use of~.|@ đặt hạn chế đối với :việc sử dụng~.|Impose restrictions on là áp đặt giới hạn.
+@ is considering alternative sites for :new~.|@ cân nhắc vị trí khác để :xây mới~.|Alternative sites for nói đến vị trí thay thế.
+@ has committed funds to :maintaining~.|@ cam kết cấp kinh phí để :duy tu~.|Commit funds to + V-ing chỉ phân bổ nguồn lực.
+@ is responding to calls for :safety improvements to~.|@ đang đáp lại yêu cầu về :việc nâng cao độ an toàn cho~.|Respond to calls for là đáp lại yêu cầu.
+@ has mapped :the distribution of~ across neighbourhoods.|@ đã lập bản đồ :sự phân bố của~ giữa các khu dân cư.|Distribution across nêu phân bố không gian.
+#Bảo tồn thiên nhiên|coastal wetlands/đất ngập nước ven biển|coral reefs/rạn san hô|native forests/rừng bản địa|river ecosystems/hệ sinh thái sông|wildlife habitats/sinh cảnh động vật hoang dã|mangrove forests/rừng ngập mặn|seagrass beds/thảm cỏ biển|mountain grasslands/đồng cỏ vùng núi
+@ stresses the urgency of :protecting~.|@ nhấn mạnh tính cấp thiết của việc :bảo vệ~.|Urgency of chỉ mức độ cần hành động ngay.
+@ warns of :irreversible damage to~.|@ cảnh báo về :tổn hại không thể đảo ngược đối với~.|Damage to chỉ đối tượng chịu tổn hại.
+@ proposes a strategy for :restoring~.|@ đề xuất chiến lược :phục hồi~.|Strategy for + V-ing nêu cách đạt mục tiêu.
+@ recognises :the ecological value of~.|@ ghi nhận :giá trị sinh thái của~.|Recognise the value of là công nhận giá trị.
+@ assesses the risks posed by tourism to :vulnerable~.|@ đánh giá rủi ro do du lịch gây ra cho :các vùng dễ tổn thương thuộc~.|Posed by rút gọn mệnh đề bị động.
+@ presents evidence of :the loss of~.|@ trình bày bằng chứng về :sự suy giảm diện tích~.|Evidence of nêu hiện tượng được chứng minh.
+@ estimates the cost of :preserving~.|@ ước tính chi phí :bảo tồn~.|Cost of + V-ing chỉ chi phí hành động.
+@ advocates a long-term approach to :managing~.|@ ủng hộ cách tiếp cận dài hạn trong việc :quản lý~.|Approach to đi với danh từ hoặc V-ing.
+@ compares methods of :monitoring the health of~.|@ so sánh các phương pháp :theo dõi tình trạng của~.|Methods of nêu cách thực hiện.
+@ suggests that regulations could :prevent further damage to~.|@ cho rằng quy định có thể :ngăn thiệt hại thêm cho~.|Could chỉ khả năng, không đảm bảo kết quả.
+#Thói quen và sức khỏe|sleep quality/chất lượng giấc ngủ|physical activity/hoạt động thể chất|screen time/thời gian nhìn màn hình|dietary habits/thói quen ăn uống|stress levels/mức độ căng thẳng|social contact/giao tiếp xã hội|daily exercise/việc tập thể dục hằng ngày|time spent outdoors/thời gian ở ngoài trời
+@ investigates the relationship between :changes in~ and mood.|@ khảo sát mối quan hệ giữa :thay đổi về~ và tâm trạng.|Relationship between A and B cần đủ hai đối tượng.
+@ considers the possibility that age may :influence patterns of~.|@ xem xét khả năng tuổi tác có thể :ảnh hưởng đến đặc điểm của~.|Possibility that mở giả thuyết.
+@ draws on :self-reported data about~.|@ dựa vào :dữ liệu tự khai về~.|Draw on là sử dụng một nguồn thông tin.
+@ examines the extent to which work schedules :affect~.|@ xem xét mức độ lịch làm việc :ảnh hưởng tới~.|The extent to which nêu mức độ tác động.
+@ compares :patterns of~ across age groups.|@ so sánh :đặc điểm về~ giữa các nhóm tuổi.|Across age groups chỉ phạm vi so sánh.
+@ offers little guidance on :how to measure~.|@ ít hướng dẫn về :cách đo lường~.|Little guidance là ít hướng dẫn, guidance không đếm được.
+@ focuses primarily on :individual differences in~.|@ chủ yếu tập trung vào :khác biệt cá nhân về~.|Primarily giới hạn trọng tâm.
+@ finds no clear association between :levels of anxiety and~.|@ không tìm thấy liên hệ rõ ràng giữa :mức độ lo âu và~.|No clear association không khẳng định tuyệt đối không có liên hệ.
+@ provides an overview of :recent research on~.|@ cung cấp cái nhìn tổng quan về :nghiên cứu gần đây về~.|Overview of là phần tổng quan.
+@ calls into question :earlier findings on~.|@ đặt nghi vấn về :những phát hiện trước đây về~.|Call into question là chất vấn tính đúng đắn.`.split('#').slice(1)
+ groups.forEach((group,g)=>{
+  const course=Math.floor(g/10)
+  const actors=g<20?people:[20,21,22,27].includes(g)?places:sources
+  const [header,...rows]=group.trim().split('\n')
+  const [title,...nouns]=header.split('|')
+  rows.forEach((line,r)=>{
+   const [en,vi,tip]=line.split('|')
+   const actor=j=>actors[(j+r)%8].split('/')
+   const expand=(s,who)=>upper(s.replace('@',who).replace(':','').replace('~',' ~'))
+   const topic={course,title,en:expand(en,actor(0)[0]),vi:expand(vi,actor(0)[1]||actor(0)[0]),tip,words:[],i:patternTopics.length,t:flashTopics.length}
+   nouns.forEach((pair,j)=>{
+    const [subject,subjectVi=subject]=actor(j)
+    const [noun,meaning]=pair.split('/')
+    const a=parts(en,subject),b=parts(vi,subjectVi)
+    let phrase=a.verb+' '+noun,gloss=b.verb+' '+meaning
+    if(g===5&&r===0){phrase+=' upstairs';gloss+=' lên lầu';a.frame=a.frame.replace(' upstairs','');b.frame=b.frame.replace(' lên lầu','')}
+    const w={key:deck.length,t:topic.t,topic,en:phrase,vi:gloss,frame:a.frame,example:a.frame.replace('~',phrase),translation:b.frame.replace('~',gloss)}
+    topic.words.push(w);deck.push(w)
+   })
+   patternTopics.push(topic);flashTopics.push(topic)
+  })
+ })
+}
