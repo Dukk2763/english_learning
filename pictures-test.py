@@ -3,10 +3,10 @@ import sys
 sys.path.insert(0,'.test-tools')
 from playwright.sync_api import sync_playwright
 import hashlib,json
-photos=[Path(f'photos/{10000+i}.jpg') for i in range(3000)]
-assert len({hashlib.sha256(p.read_bytes()).digest() for p in photos})==3000
+photos=[Path(f'photos/{10000+i}.jpg') for i in range(3060)]
+assert len({hashlib.sha256(p.read_bytes()).digest() for p in photos})==3060
 sources=json.loads(Path('photo-sources.json').read_text('utf8'))
-assert len(sources)==3000 and len({url for _,url,_ in sources})==3000
+assert len(sources)==3060 and len({url for _,url,_ in sources})==3060
 for i,(pid,url,_) in enumerate(sources):
  assert url.startswith(f'https://images.pexels.com/photos/{pid}/'),i
  assert Path(f'audio/pic-{i}-example.mp3').stat().st_size>2000,i
@@ -17,7 +17,7 @@ with sync_playwright() as pw:
  errors=[]
  page.on("pageerror",lambda ex: errors.append(str(ex)))
  page.on("dialog",lambda d:d.accept())
- page.goto('http://localhost:4388/')
+ page.goto(sys.argv[1] if len(sys.argv)>1 else 'http://localhost:4388/')
  ev=page.evaluate
  print(errors)
  def fit():
@@ -32,7 +32,7 @@ with sync_playwright() as pw:
  assert page.locator('.picWord').count()>=1
  page.fill('#picSearch','')
  fit()
- assert page.locator('.picTopic').count()==24 and ev('picResultsList.length')==300
+ assert page.locator('.picTopic').count()==24 and ev('picResultsList.length')==306
  page.fill('#picSearch','qua tao')
  page.fill('#picSearch','apple')
  page.locator('.picWord').first.locator('.remember').click()
@@ -50,19 +50,21 @@ with sync_playwright() as pw:
  ev('picAnswer(picRun.order[0][0]);picNext()')
  assert ev('picErrors().length')==0
  ev('''async()=>{
- if(photoSources.length!==3000||new Set(photoSources).size!==3000)throw Error('photo sources')
- if(new Set(picWords.map(w=>w.example.toLowerCase())).size!==3000)throw Error('duplicate sentences')
+ exerciseDraft('picture:0:0',null)
+ if(picWords.some(w=>deck[picDeckKey(w.id)]?.photo!==w.id))throw Error('picture id')
+ if(photoSources.length!==3060||new Set(photoSources).size!==3060)throw Error('photo sources')
+ if(new Set(picWords.map(w=>w.example.toLowerCase())).size!==3060)throw Error('duplicate sentences')
  if(picWords.some(w=>!w.example.toLowerCase().includes(w.en.toLowerCase())))throw Error('missing target')
- if(pictureTranslations.length!==3000)throw Error('translations')
- for(let start=0;start<3000;start+=20)await Promise.all(pictureArt.slice(start,start+20).map(async src=>{const img=new Image();img.src=src;await img.decode()}))
- if(new Set(picWords.map(w=>w.en.toLowerCase())).size!==3000)throw Error('duplicates')
- if(picCourses.map(c=>c.length).join()!=='50,50,100,100')throw Error('course counts')
- if(picNextTopic(109)!==120||picNextTopic(119)!==210||picNextTopic(209)!=null)throw Error('navigation')
+ if(pictureTranslations.length!==3060)throw Error('translations')
+ for(let start=0;start<3060;start+=20)await Promise.all(pictureArt.slice(start,start+20).map(async src=>{const img=new Image();img.src=src;await img.decode()}))
+ if(new Set(picWords.map(w=>w.en.toLowerCase())).size!==3060)throw Error('duplicates')
+ if(picCourses.map(c=>c.length).join()!=='50,52,102,102')throw Error('course counts')
+ if(picNextTopic(109)!==120||picNextTopic(119)!==210||picNextTopic(209)!==302||picNextTopic(303)!=null)throw Error('navigation')
  // Keep the bulk scoring loop independent of browser navigation throttling.
  const originalVisit=visit, originalScroll=Element.prototype.scrollIntoView
  visit=()=>{}
  Element.prototype.scrollIntoView=()=>{}
- for(let t=0;t<300;t++){
+ for(let t=0;t<306;t++){
  if(t%5===0)await new Promise(resolve=>setTimeout(resolve,5))
  if(new Set(picTopics[t].words.map(w=>pictureArt[w.id])).size!==10)throw Error('duplicate images '+t)
  for(let m=0;m<4;m++){
@@ -75,20 +77,20 @@ with sync_playwright() as pw:
  picAnswer(m===3?w.en:id)
  picNext()
  }
- if(picProgress.best[t+'-'+m]!==10)throw Error('score')
+ if(picProgress.best[t+'-'+m]!==10)throw Error('score '+t+' '+m)
  }
  }
  visit=originalVisit
  Element.prototype.scrollIntoView=originalScroll
  }''')
  for course,first in [('toeic',121),('ielts',211)]:
-  page.goto('http://localhost:4388/tu-vung-tranh/'+course,timeout=90000)
-  assert page.locator('.picTopic').count()==24 and ev('picResultsList.length')==100
+  page.goto((sys.argv[1]+'#/' if len(sys.argv)>1 else 'http://localhost:4388/')+'tu-vung-tranh/'+course,timeout=90000)
+  assert page.locator('.picTopic').count()==24 and ev('picResultsList.length')==102
   page.locator('.picTopic').nth(9).click()
   page.get_by_text('Chủ đề tiếp theo',exact=False).last.click()
   assert page.url.endswith('/'+str(first))
   assert page.locator('.picWord').count()==10
- assert ev('Object.keys(picProgress.best).length')==1200
+ assert ev('Object.keys(picProgress.best).length')==1224
  for w in (360,768,1152):
   page.set_viewport_size({'width':w,'height':810})
   for cmd in ['picHome()','picTopic(29)','picTopic(120)','picTopic(210)','picTopic(299)','picStart(29,1)','picStart(1,3)','zeroHome()','show(4)']:

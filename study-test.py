@@ -11,15 +11,15 @@ with sync_playwright() as pw:
  p.on('requestfailed',lambda r:errors.append(r.url+' '+str(r.failure)))
  p.goto(sys.argv[1],timeout=60000)
  ev=p.evaluate
- assert ev('tests.length===40 && examSlugs.length===40'),(errors,ev('[tests.length,examSlugs.length]'))
- files=ev("""()=>tests.slice(20).flatMap(t=>t.sections.flatMap((s,si)=>s.blocks.map((b,j)=>{
+ assert ev('tests.length===42 && examSlugs.length===42'),(errors,ev('[tests.length,examSlugs.length]'))
+ files=ev("""()=>tests.slice(20,40).flatMap(t=>t.sections.flatMap((s,si)=>s.blocks.map((b,j)=>{
  if(!b.origin||b.originId>=20)throw Error('Missing source')
  const source=tests[b.originId].sections[si].blocks[j]
  if(source.body!==b.body||source.qs!==b.qs||source.audio!==b.audio)throw Error('Source changed')
  return b.audio?'audio/'+(b.scene?'photo-':'')+b.recording+'.mp3':''
  })))""")
  assert all(Path(x).is_file() for x in files if x)
- assert ev("studyHub.readings.length===36 && studyHub.readings.every(r=>r.lines.length===3&&r.meta.length===8) && new Set(patternTopics.flatMap(t=>[t.words[0].frame,t.words[1].frame])).size===1200")
+ assert ev("studyHub.readings.length===36 && studyHub.readings.every(r=>r.lines.length===3&&r.meta.length===8) && new Set(patternTopics.slice(0,600).flatMap(t=>[t.words[0].frame,t.words[1].frame])).size===1200")
  assert ev("desk.bank=desk.makeBank();desk.bank.length===5000&&desk.bank.slice(0,1100).every(x=>x[4])&&upgrade.edits.size+practiceReviews.size===1100")
  ev("""()=>{const original=desk.quiz;let count=0,reviewed=0;const prompts=new Set();desk.quiz=(qs)=>{for(const q of qs){
  if(q.o.length!==4||new Set(q.o).size!==4||!q.p.includes('___')||!q.o.includes(q.a))throw Error(q.p)
@@ -58,5 +58,5 @@ with sync_playwright() as pw:
   ev(cmd)
   assert ev('document.documentElement.scrollWidth<=innerWidth'),cmd
  assert not errors,errors
- print('OK study tools, answer keys, 40 papers, quick review, XLSX, mobile and recovery')
+ print('OK study tools, answer keys, 42 papers, quick review, XLSX, mobile and recovery')
  b.close()

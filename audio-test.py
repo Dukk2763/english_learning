@@ -45,7 +45,7 @@ with sync_playwright() as pw:
     ev('picStart(0,1);picRun.wrong=[picRun.order[0]];picRepeat();picNext()')
     page.locator('button[onclick="picStart(1,1)"]').tap()
     assert ev('picRun.t===1 && picRun.m===1')
-    ev('picStart(209,1);picRun.pos=9;picNext()')
+    ev('picStart(303,1);picRun.pos=9;picNext()')
     assert not page.get_by_text('Chủ đề tiếp theo',exact=False).count()
     page.get_by_text('Chọn chủ đề khác',exact=True).tap()
     assert ev("!!el('picResults')")
