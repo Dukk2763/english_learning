@@ -11,6 +11,8 @@ with sync_playwright() as pw:
         p.goto(sys.argv[1],timeout=90000)
         p.evaluate('desk.pairDevices()')
     a.evaluate("desk.data.quizNotes={test:'Sổ tay của mình'};desk.data.sample='abc'.repeat(35000)")
+    a.evaluate("desk.data.words={pier:{en:'pier',vi:'cầu tàu',s:'At the pier',p:'At the ___'}}")
+    c.evaluate("desk.data.quizNotes={test:'Giữ lại'};desk.data.words={bay:{en:'bay',vi:'vịnh'}}")
     a.tap('#pairSend')
     c.tap('#pairReceive')
     for x,y in [(a,c),(c,a)]:
@@ -26,6 +28,10 @@ with sync_playwright() as pw:
     assert c.evaluate('!desk.data.sample')
     c.wait_for_function('window.declined')
     c.evaluate('()=>{window.confirm=()=>true}')
+    c.evaluate("window.alert=m=>window.lastMessage=m")
+    c.tap('#pairMerge')
+    c.wait_for_function("window.lastMessage?.startsWith('Đã gộp')")
+    assert c.evaluate("()=>{const d=JSON.parse(localStorage.lingoPractice1).workspace;return d.words.pier&&d.words.bay&&d.quizNotes.test==='Giữ lại'&&!d.sample}")
     with c.expect_navigation(timeout=60000):
         c.tap('#pairApply')
     assert c.evaluate("desk.data.sample.length===105000&&desk.data.quizNotes.test==='Sổ tay của mình'")
