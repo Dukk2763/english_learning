@@ -45,7 +45,7 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),handler) as server:
     threading.Thread(target=server.serve_forever,daemon=True).start()
     url=f'http://127.0.0.1:{server.server_port}/{site.name}/'
     try:
-        for test in ('features-test.py','shuffle-ui-test.py','desk-test.py','layout-test.py','rotation-test.py','navigation-test.py','resume-test.py','exam-navigation-test.py','study-test.py','section-test.py','upgrade-test.py'):
+        for test in ('collections-test.py','independent-test.py','features-test.py','shuffle-ui-test.py','desk-test.py','layout-test.py','rotation-test.py','navigation-test.py','resume-test.py','exam-navigation-test.py','study-test.py','section-test.py','upgrade-test.py'):
             subprocess.run([sys.executable,'-X','utf8',test,url],check=True)
         subprocess.run([sys.executable,'-X','utf8','audio-test.py',url+'#/tai-lieu'],check=True)
     finally:

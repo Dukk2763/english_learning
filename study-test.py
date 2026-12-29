@@ -43,10 +43,17 @@ with sync_playwright() as pw:
  p.reload(timeout=60000)
  ev('studyHub.resume(0)')
  assert '2 / 10' in p.locator('.studyDrawer').inner_text()
- ev("desk.dialog.close();desk.truth();el('quickForm').children[1].click();desk.dialog.close();mistakes()")
- ev("openError(bookKeys.findIndex(k=>k.startsWith('quick:')&&describeError(k).prompt.includes('Readers can')))")
- p.locator('#quickForm button').first.click()
- assert ev("!Object.keys(learning.errors).some(k=>describeError(k).prompt.includes('Readers can'))")
+ # Exercise the current shuffled question, not a fixed prompt or answer position.
+ ev("desk.dialog.close();desk.truth()")
+ q=ev("Object.values(desk.data.quizzes).at(-1).qs[0]")
+ wrong=next(i for i,v in enumerate(q['o']) if v!=q['a'])
+ p.locator('#quickForm button').nth(wrong).click()
+ ev('desk.dialog.close();mistakes()')
+ index=ev("prompt=>bookKeys.findIndex(k=>k.startsWith('quick:')&&describeError(k).prompt.includes(prompt))",q['p'])
+ assert index>=0
+ ev(f"openError({index})")
+ p.locator('#quickForm button').filter(has_text=q['a']).first.click()
+ assert ev("prompt=>!Object.keys(learning.errors).some(k=>describeError(k).prompt.includes(prompt))",q['p'])
  ev("desk.dialog.close();studyHub.notes()")
  buf=io.BytesIO()
  with zipfile.ZipFile(buf,'w',zipfile.ZIP_DEFLATED) as z:

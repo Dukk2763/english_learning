@@ -1208,3 +1208,12 @@ html.night .hm1{background:#1d4239}html.night .hm2{background:#286858}html.night
 .featCard textarea,.featCard input[type=file]{max-width:100%;width:100%;font-size:16px}
 .updateLingo{position:fixed;bottom:calc(80px + env(safe-area-inset-bottom));right:12px;z-index:100;max-width:90vw}
 @media(max-width:600px){.studyToday{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.studyToday div{grid-column:1/-1}.featCard .filters>*{min-width:0;max-width:100%}}
+
+.sceneCard {display:flex; align-items:center; gap:1rem; margin:.75rem 0}
+.sceneCard img {width:min(34%,155px); height:auto; max-height:145px; object-fit:contain; border-radius:12px}
+.sceneCard .numericPhoto {flex:0 0 30%}
+.sceneCard .numericPhoto img {width:100%}
+.studyDrawer [data-add],.studyDrawer [data-undo] {min-height:44px; padding:.45rem .75rem}
+.studyDrawer [data-undo] {text-decoration:underline; text-underline-offset:4px}
+
+.detailPhoto img{display:block;max-width:100%;width:100%;height:min(32dvh,310px);object-fit:contain;border-radius:10px}

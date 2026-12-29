@@ -384,8 +384,10 @@ function picMatches(w,s){
 }
 function picHome(filter=-1,query='',limit=24,anchor=-1){
  const errors=picErrors().length
- picShell(filter<0?'':'/'+picPaths[filter],'Từ vựng bằng hình ảnh',`<p>Học từng nhóm 10 từ. Nghe từ, đọc ví dụ rồi thử bốn dạng bài tập trong mỗi chủ đề.</p>
+ picShell(filter<0?'':'/'+picPaths[filter],'Từ vựng bằng hình ảnh',`<p>Chọn chủ đề để học từng nhóm 10 từ. Hai bài luyện dưới đây dùng lại ảnh để học thêm chi tiết và ghép câu.</p>
  <div class="filters">${['Tất cả',...picLevels,'Mất gốc + Cơ bản'].map((v,j)=>`<button class="${j-1===filter?'active':''}" onclick="picHome(${j-1},el(&quot;picSearch&quot;).value)">${v}</button>`).join('')}<button onclick="picReview()" ${errors?'':'disabled'}>Ôn câu sai · ${errors}</button></div>
+ <button class="item" onclick="photoDetails()">300 từ và cụm từ mới · Chi tiết trong ảnh ${arrow}</button>
+ <button class="item" onclick="pictureScenes(${filter})">Ghép câu theo ảnh · ${picWords.filter(w=>picIn(w.t,filter)).length} thẻ câu ${arrow}</button>
  <input id="picSearch" type="search" placeholder="Tìm chủ đề, từ tiếng Anh hoặc nghĩa tiếng Việt…" aria-label="Tìm từ bằng hình" oninput="picSearchFor(this.value,${filter})">
  <section id="picResults"></section>`)
  el('picSearch').value=query;picSearchFor(query,filter,limit)
@@ -633,3 +635,92 @@ function picRoute(key,part){
  picTopic(t)
 }
 const pictureTranslations=basicExamples.map(pair=>pair[1]).concat(extraWords.map(w=>w.translation))
+
+// Use the same photo as the headword, but practise producing a whole sentence.
+function pictureScenes(filter=-1,reset=false){
+ const pool=picWords.filter(w=>picIn(w.t,filter)&&pictureTranslations[w.id])
+ const sessions=desk.data.sceneRuns??={}
+ let run=sessions[filter]
+ if(reset||!run||!pool.some(w=>w.id===run.ids?.[run.index])){
+  run=sessions[filter]={ids:desk.shuffle(pool.map(w=>w.id)),index:0,picks:[],checked:false,points:0}
+ }
+ const draw=()=>{
+  const w=picWords[run.ids[run.index]],words=w.example.trim().split(/\s+/)
+  if(!run.order){
+   run.order=desk.shuffle(words.map((_,i)=>i))
+   if(words.length>1&&run.order.every((v,i)=>v===i))run.order.push(run.order.shift())
+  }
+  const answer=run.picks.map(i=>words[i]).join(' ')
+  const exact=answer===words.join(' ')
+  const last=run.index===run.ids.length-1
+  const scroll=desk.dialog?.querySelector('#sceneCheck')&&!run.checked?desk.dialog.scrollTop:0
+  const tile=(i,undo=false)=>'<button type="button" '+(undo?'data-undo':'data-add')+'="'+i+'">'+safe(words[i])+'</button>'
+  desk.modal('Ghép câu theo ảnh · '+(run.index+1)+' / '+pool.length,
+   '<div class="sceneCard">'+picImg(w.id)+'<p>'+safe(pictureTranslations[w.id])+'</p></div>'+
+   (run.checked?'<p><b>'+(exact?'Đúng theo mẫu':'Đối chiếu với câu mẫu')+'</b></p><p>'+safe(answer)+'</p><div class="panel"><p lang="en">'+safe(w.example)+'</p><button id="sceneListen">▶ Nghe câu</button> '+starButton(picDeckKey(w.id))+'</div><button class="btn" id="sceneNext">'+(last?'Tổng kết':'Câu tiếp theo →')+'</button>':
+   '<small>Chạm các từ theo thứ tự để dịch câu. Chạm từ đã chọn để gỡ.</small><div class="filters panel" aria-live="polite">'+(run.picks.map(i=>tile(i,true)).join('')||'Câu của bạn')+'</div><div class="filters">'+run.order.filter(i=>!run.picks.includes(i)).map(i=>tile(i)).join('')+'</div><div class="filters"><button id="sceneCheck" '+(run.picks.length===words.length?'':'disabled')+'>Đối chiếu</button><button id="sceneHint">Nghe gợi ý</button><button id="sceneReveal">Xem câu mẫu</button></div>'))
+  desk.save()
+  if(scroll)desk.dialog.scrollTop=scroll
+  const change=()=>{stopPlayback();draw()}
+  if(run.checked){
+   el('sceneListen').onclick=()=>picListen(w.id,'example')
+   el('sceneNext').onclick=()=>{
+    if(last){
+     stopPlayback()
+     delete sessions[filter];desk.save()
+     desk.modal('Hoàn thành','<p>Đúng theo mẫu '+run.points+' / '+pool.length+' câu.</p><button id="sceneAgain">Luyện lại</button>')
+     el('sceneAgain').onclick=()=>pictureScenes(filter,true)
+    }else{run.index++;run.checked=false;run.picks=[];delete run.order;change()}
+   }
+   return
+  }
+  desk.dialog.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{run.picks.push(+b.dataset.add);draw()})
+  desk.dialog.querySelectorAll('[data-undo]').forEach(b=>b.onclick=()=>{run.picks=run.picks.filter(i=>i!==+b.dataset.undo);draw()})
+  el('sceneHint').onclick=()=>picListen(w.id,'example')
+  el('sceneCheck').onclick=el('sceneReveal').onclick=()=>{run.checked=true;if(exact)run.points++;change()}
+ }
+ draw()
+}
+
+const photoDetailsList=[[0,"half","một nửa"],[2,"splash","nước bắn tóe"],[3,"holding","đang cầm"],[8,"touching","đang chạm vào"],[10,"peeling","đang gọt vỏ"],[11,"wedges","miếng bổ múi cau"],[11,"seasonings","các loại gia vị"],[12,"ceramic","bằng gốm"],[18,"colorful","nhiều màu sắc"],[20,"spreading","đang phết"],[22,"cracked","đã đập vỡ"],[22,"cooking","đang nấu ăn"],[25,"cappuccino","cà phê cappuccino"],[28,"wonton","hoành thánh"],[29,"wooden","bằng gỗ"],[29,"wooden board","tấm ván gỗ"],[29,"burger","bánh mì kẹp thịt"],[30,"blurred","bị làm mờ"],[31,"cezve","ấm pha cà phê Thổ Nhĩ Kỳ"],[34,"dipper","dụng cụ lấy mật ong"],[34,"saucer","đĩa kê tách"],[37,"burning","đang cháy"],[41,"tabby","mèo mướp"],[43,"sitting","đang ngồi"],[45,"snout","mõm"],[47,"standing","đang đứng"],[55,"hairy","nhiều lông"],[61,"jumping","đang nhảy"],[62,"grayscale","thang độ xám"],[63,"underwater","dưới nước"],[64,"emerges","nhô ra"],[66,"sesame","vừng, mè"],[76,"insect","côn trùng"],[77,"feeding","đang ăn"],[77,"ground","mặt đất"],[81,"whispering","đang thì thầm"],[82,"chain","dây xích nhỏ"],[84,"puddle","vũng nước"],[88,"tattoos","những hình xăm"],[89,"skull","hộp sọ"],[90,"cuddling","đang ôm âu yếm"],[91,"crying","đang khóc"],[92,"shouting","đang hét"],[93,"resting","đang nghỉ ngơi"],[94,"muzzle","mõm động vật"],[95,"hijab","khăn trùm đầu hijab"],[97,"covering","đang che"],[98,"sweating","đang đổ mồ hôi"],[99,"bearded","có râu"],[101,"denim","vải bò"],[102,"clothes","quần áo"],[102,"rack","giá treo"],[104,"jumper","áo len chui đầu"],[104,"hanging","đang được treo"],[104,"wire","dây kim loại"],[104,"drying","đang phơi khô"],[106,"checkered","có họa tiết ca rô"],[107,"fabric","vải"],[108,"belts","thắt lưng"],[119,"tying","đang buộc"],[121,"fluffy","mềm xù"],[127,"meowing","đang kêu meo meo"],[131,"toddler","trẻ mới biết đi"],[134,"smiling","đang mỉm cười"],[135,"blowing","đang thổi"],[135,"dandelion","bồ công anh"],[138,"newborn","trẻ sơ sinh"],[138,"sleeping","đang ngủ"],[139,"groom","chú rể"],[141,"closed","đã đóng"],[142,"pajamas","bộ đồ ngủ"],[143,"cushioned","có đệm"],[145,"interior","không gian bên trong"],[146,"bulb","bóng đèn"],[146,"drawer","ngăn kéo"],[150,"faucet","vòi nước"],[155,"soap dispenser","bình đựng xà phòng có vòi nhấn"],[156,"detergent","chất tẩy rửa"],[156,"washing","đang rửa"],[156,"sink","bồn rửa"],[159,"trash","rác"],[161,"sharpening","đang mài sắc"],[162,"eating","đang ăn"],[163,"figs","những quả sung"],[164,"blueberries","những quả việt quất"],[168,"stack","chồng đồ"],[168,"canned","đóng hộp"],[179,"multicolored light","ánh sáng nhiều màu"],[174,"measuring triangle","thước ê ke"],[176,"paperclips","kẹp giấy"],[177,"drawing","đang vẽ"],[179,"multicolored","nhiều màu"],[192,"rusty","bị gỉ sét"],[193,"riding","đang đi xe"],[196,"wing","cánh"],[197,"dock","bến tàu"],[201,"schoolgirls","các nữ sinh"],[204,"concrete","bê tông"],[204,"balconies","các ban công"],[205,"overcast","trời u ám"],[215,"cabin","buồng lái"],[216,"wheel","bánh xe"],[219,"shield","tấm khiên"],[219,"protest","cuộc biểu tình"],[222,"star trail","vệt sao trên bầu trời"],[239,"smoke","khói"],[241,"hoop","vòng rổ"],[243,"racket","vợt"],[243,"court","sân thi đấu"],[246,"kicking","đang đá"],[253,"dancing","đang nhảy múa"],[254,"sleeve","tay áo"],[262,"crowd","đám đông"],[262,"nightclub","hộp đêm"],[263,"writing","đang viết"],[264,"waving","đang vẫy tay"],[265,"clapping","đang vỗ tay"],[266,"handshake","cái bắt tay"],[269,"climbing","đang leo"],[270,"asphalt","nhựa đường"],[271,"carrying","đang mang"],[281,"pliers","kìm"],[283,"circular","hình tròn"],[284,"stump","gốc cây"],[287,"fridge magnets","nam châm dán tủ lạnh"],[288,"padlock","ổ khóa rời"],[294,"tourists","khách du lịch"],[309,"cluster","chùm"],[313,"grains of salt","các hạt muối"],[314,"sourdough waffles","bánh waffle làm từ bột lên men tự nhiên"],[317,"oven","lò nướng"],[320,"ginger","gừng"],[322,"grilled","được nướng trên vỉ"],[322,"tortilla","bánh dẹt tortilla"],[323,"fried","được chiên"],[324,"peppers","những quả ớt"],[324,"leaves","lá cây"],[326,"couple","cặp đôi"],[334,"sauces","các loại nước sốt"],[337,"tray","khay"],[342,"drinking","đang uống"],[347,"marshmallows","kẹo dẻo xốp"],[356,"earthworm","giun đất"],[356,"crawling","đang bò"],[387,"pathway","lối đi"],[390,"florist","người bán hoa"],[394,"branches","cành cây"],[394,"pine","cây thông"],[395,"potted","trồng trong chậu"],[395,"greenhouse","nhà kính"],[397,"blooming","đang nở hoa"],[400,"landscape","phong cảnh"],[404,"forested","phủ rừng"],[407,"turbine","tua-bin"],[408,"winding","uốn lượn"],[413,"starry","đầy sao"],[423,"protesters","người biểu tình"],[425,"illuminated","được chiếu sáng"],[426,"aircraft","máy bay"],[430,"stopwatch","đồng hồ bấm giờ"],[431,"timer","thiết bị hẹn giờ"],[437,"packing","đang đóng gói"],[440,"geyser","mạch nước phun"],[442,"alley","ngõ nhỏ"],[451,"raining","trời đang mưa"],[453,"terrain","địa hình"],[454,"lush","xanh tốt"],[457,"bonfire","đống lửa ngoài trời"],[457,"twilight","chạng vạng"],[461,"embracing","đang ôm nhau"],[468,"biscuit","bánh quy"],[471,"squeezing oranges","đang vắt cam"],[479,"workbook","sách bài tập"],[486,"laboratory","phòng thí nghiệm"],[489,"businesswoman","nữ doanh nhân"],[491,"curls","những lọn tóc xoăn"],[505,"arm wrestling","vật tay"],[508,"massage","xoa bóp"],[513,"corridor","hành lang"],[517,"paramedic","nhân viên cấp cứu"],[519,"crutches","nạng"],[530,"hugging","đang ôm"],[533,"laughing","đang cười"],[542,"portrait","ảnh chân dung"],[544,"reading","đang đọc"],[554,"shopper","người mua hàng"],[558,"swivel","xoay được"],[560,"wicker","đan bằng mây hoặc liễu"],[675,"sliced cake","bánh đã cắt lát"],[567,"ashtray","gạt tàn"],[570,"pendant","mặt dây chuyền"],[570,"seashell","vỏ sò"],[573,"lapel","ve áo"],[811,"steel barrier","rào chắn bằng thép"],[576,"pushing","đang đẩy"],[576,"garbage","rác thải"],[578,"heels","gót giày"],[604,"extinguisher","bình chữa cháy"],[606,"rainbow flag","cờ cầu vồng"],[607,"sweater","áo len"],[610,"pitcher","bình có quai"],[611,"pouring","đang rót"],[616,"clay","đất sét"],[618,"smoothie","sinh tố"],[618,"carafe","bình đựng nước"],[619,"schoolboy","nam sinh"],[623,"planner","sổ kế hoạch"],[623,"decorations","đồ trang trí"],[637,"bookshelf","kệ sách"],[646,"crumpled","bị vò nhàu"],[653,"sweatshirt","áo nỉ"],[668,"brushing her teeth","đang đánh răng"],[671,"chopping","đang thái"],[674,"boiling","đang sôi"],[675,"sliced","đã thái lát"],[675,"baking tray","khay nướng bánh"],[677,"mixing","đang trộn"],[678,"ingredients","nguyên liệu"],[686,"counting","đang đếm"],[695,"kneeling","đang quỳ"],[695,"statue","tượng"],[697,"stretching","đang giãn cơ"],[698,"drone","thiết bị bay không người lái"],[699,"ice skating","trượt băng"],[704,"lifting","đang nâng"],[704,"barbell","tạ đòn"],[713,"winking","đang nháy mắt"],[715,"yawning","đang ngáp"],[719,"pointing","đang chỉ tay"],[720,"sweeping","đang quét"],[722,"scrubbing","đang cọ rửa"],[725,"watering","đang tưới"],[726,"sorting","đang phân loại"],[727,"dishes","bát đĩa"],[751,"ceremony","buổi lễ"],[758,"cellphone","điện thoại di động"],[773,"stool","ghế đẩu"],[782,"doorway","lối cửa ra vào"],[2955,"palace","cung điện"],[797,"railroad","đường sắt"],[808,"airstrip","đường băng nhỏ"],[811,"steel","thép"],[1229,"cargo ship","tàu chở hàng"],[818,"footpath","đường đi bộ"],[1053,"banknotes","tiền giấy"],[1064,"pier","cầu tàu"],[1068,"paperwork","giấy tờ"],[2238,"skyscraper","nhà chọc trời"],[1070,"salon","tiệm làm tóc"],[1081,"color palette","bảng màu"],[1089,"workspace","không gian làm việc"],[1873,"vehicle","phương tiện"],[1093,"electric vehicle charger","bộ sạc xe điện"],[1095,"exterior","mặt ngoài"],[1096,"athlete","vận động viên"],[1106,"flames","ngọn lửa"],[1108,"riverbank","bờ sông"],[1116,"sword","thanh kiếm"],[1121,"silhouette","bóng đen in trên nền sáng"],[1121,"skyline","đường chân trời của thành phố"],[1125,"dense","dày đặc"],[1133,"microscope","kính hiển vi"],[1137,"willows","cây liễu"],[1143,"spherical","hình cầu"],[1145,"chalkboard","bảng phấn"],[1150,"specimen","mẫu vật"],[1158,"pills","thuốc viên"],[1159,"syringes","ống tiêm"],[2564,"wireless","không dây"],[1168,"cheese barrel","khối phô mai hình thùng"],[1170,"solar","thuộc năng lượng mặt trời"],[1173,"poles","cột trụ"],[2048,"smoke trail","vệt khói"],[1182,"flock","đàn chim"],[1182,"geese","những con ngỗng"],[1182,"soaring","bay vút lên"],[1185,"facade","mặt tiền"],[1189,"paved","được lát"],[1189,"cathedrals","nhà thờ chính tòa"],[1193,"strolling","đang đi dạo"],[1198,"wagons","toa xe"],[1199,"ornament","vật trang trí"],[1217,"vacuum cleaner","máy hút bụi"],[1222,"cabbages","những cây bắp cải"],[1222,"plantation","đồn điền"],[1224,"seller","người bán"],[1226,"shore","bờ nước"],[1227,"brownies","bánh sô cô la nướng"],[1229,"unloading","đang dỡ hàng"],[1230,"audience","khán giả"],[1231,"priest","linh mục"],[1232,"university","trường đại học"],[1233,"interviewed","được phỏng vấn"],[1245,"weightlifting","môn cử tạ"],[1249,"makeup specialist","chuyên viên trang điểm"],[1253,"diploma","bằng tốt nghiệp"],[1254,"programming","lập trình"],[1257,"armchairs","ghế bành"],[1258,"coach","huấn luyện viên"],[1262,"attire","trang phục"]]
+// These targets describe other details in the source photographs.
+// Keep word strings stable: they are the keys of the learner's progress.
+function photoDetails(newRound=false){
+ const data=desk.data
+ const known=data.photoDetailsKnown??=[]
+ if(newRound||!Array.isArray(data.detailOrder)||!photoDetailsList.some(r=>r[1]===data.detailOrder[data.detailIndex])){
+  const fresh=photoDetailsList.filter(([,en])=>!known.includes(en))
+  data.detailOrder=desk.shuffle(fresh.length?fresh:photoDetailsList).map(r=>r[1])
+  data.detailIndex=0
+ }
+ const order=data.detailOrder
+ const draw=()=>{
+  const i=data.detailIndex
+  const [id,en,vi]=photoDetailsList.find(r=>r[1]===order[i])
+  const last=i===order.length-1
+  const done=known.includes(en)
+  desk.modal('Chi tiết trong ảnh · '+(i+1)+' / '+order.length,
+   '<div class="detailPhoto">'+picImg(id,'Ảnh minh họa')+'</div><h3 lang="en">'+safe(en)+'</h3>'+
+   '<p>Hãy tìm chi tiết này trong ảnh và đoán nghĩa.</p>'+
+   '<details><summary>Lật thẻ xem nghĩa</summary><p>'+safe(vi)+'</p><button id="detailFind">Tra từ điển</button></details>'+
+   '<div class="filters"><button id="detailSound">▶ Nghe</button><button id="detailKnown" aria-pressed="'+done+'">'+(done?'✓ Đã nhớ':'Đánh dấu đã nhớ')+'</button></div>'+
+   '<div class="filters"><button id="detailPrev" '+(!i?'disabled':'')+'>← Trước</button><button id="detailNext">'+(last?'Trộn lại':'Tiếp →')+'</button><button id="detailQuiz">Luyện 10 câu</button></div>'+
+   '<small>Đã nhớ '+known.length+' / '+photoDetailsList.length+' · Ảnh dùng lại từ bộ từ vựng. <a href="https://www.pexels.com/photo/'+photoSources[id]+'/" target="_blank" rel="noopener">Nguồn ảnh</a></small>')
+  el('detailFind').onclick=()=>{desk.dialog.close();lookupBox(en)}
+  el('detailSound').onclick=()=>speak(en)
+  el('detailKnown').onclick=()=>{if(done)known.splice(known.indexOf(en),1);else known.push(en);draw()}
+  el('detailPrev').onclick=()=>{stopPlayback();data.detailIndex--;draw()}
+  el('detailNext').onclick=()=>{stopPlayback();if(last)return photoDetails(true);data.detailIndex++;draw()}
+  el('detailQuiz').onclick=()=>{
+   const targets=Array.from({length:10},(_,j)=>order[(i+j)%order.length])
+   const qs=targets.map(key=>{
+    const [photo,a,meaning]=photoDetailsList.find(r=>r[1]===key)
+    const distractors=desk.shuffle(photoDetailsList.filter(r=>r[0]!==photo&&r[2]!==meaning)).slice(0,3).map(r=>r[1])
+    return {p:'Từ hoặc cụm từ nào có nghĩa “'+meaning+'”?',o:desk.shuffle([a,...distractors]),a,e:a+' — '+meaning,skill:'Từ vựng'}
+   })
+   desk.quiz(qs,0,'Chi tiết trong ảnh')
+  }
+  desk.save()
+ }
+ draw()
+}
