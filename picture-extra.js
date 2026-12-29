@@ -38290,4 +38290,126 @@ const extraWords=[
   "t": 371,
   "i": 9
  }
+,
+
+ {
+  "id": 3720,
+  "en": "sea lion pup",
+  "vi": "sư tử biển con",
+  "ipa": "ˈsiː ˌlaɪən pʌp",
+  "example": "A sea lion pup rested on the sand beside its mother.",
+  "translation": "Một con sư tử biển con nằm nghỉ trên cát cạnh mẹ.",
+  "level": 3,
+  "title": "IELTS · Quan sát tự nhiên",
+  "t": 372,
+  "i": 0
+ },
+ {
+  "id": 3721,
+  "en": "crater lake",
+  "vi": "hồ miệng núi lửa",
+  "ipa": "ˈkreɪtər leɪk",
+  "example": "By February, snow had covered the frozen crater lake.",
+  "translation": "Đến tháng Hai, tuyết đã phủ kín mặt hồ đóng băng trong miệng núi lửa.",
+  "level": 3,
+  "title": "IELTS · Quan sát tự nhiên",
+  "t": 372,
+  "i": 1
+ },
+ {
+  "id": 3722,
+  "en": "prairie dog",
+  "vi": "sóc chó thảo nguyên",
+  "ipa": "ˈprɛri dɔɡ",
+  "example": "The prairie dog stood upright near its burrow.",
+  "translation": "Con sóc chó thảo nguyên đứng thẳng gần hang.",
+  "level": 3,
+  "title": "IELTS · Quan sát tự nhiên",
+  "t": 372,
+  "i": 2
+ },
+ {
+  "id": 3723,
+  "en": "mantis shrimp",
+  "vi": "tôm tít",
+  "ipa": "ˈmæntɪs ʃrɪmp",
+  "example": "The diver spotted a mantis shrimp hiding among the rocks.",
+  "translation": "Thợ lặn phát hiện một con tôm tít đang ẩn giữa các tảng đá.",
+  "level": 3,
+  "title": "IELTS · Quan sát tự nhiên",
+  "t": 372,
+  "i": 3
+ },
+ {
+  "id": 3724,
+  "en": "axolotl",
+  "vi": "kỳ giông Mexico",
+  "ipa": "ˈæksəlɑtəl",
+  "example": "We watched an axolotl move slowly across the bottom of the tank.",
+  "translation": "Chúng tôi quan sát một con kỳ giông Mexico di chuyển chậm dưới đáy bể.",
+  "level": 3,
+  "title": "IELTS · Quan sát tự nhiên",
+  "t": 372,
+  "i": 4
+ },
+ {
+  "id": 3725,
+  "en": "nebula",
+  "vi": "tinh vân",
+  "ipa": "ˈnɛbjələ",
+  "example": "The image shows a pink nebula surrounding a group of stars.",
+  "translation": "Bức ảnh cho thấy một tinh vân màu hồng bao quanh một nhóm sao.",
+  "level": 3,
+  "title": "IELTS · Quan sát tự nhiên",
+  "t": 372,
+  "i": 5
+ },
+ {
+  "id": 3726,
+  "en": "crescent moon",
+  "vi": "trăng lưỡi liềm",
+  "ipa": "ˈkrɛsənt muːn",
+  "example": "A thin crescent moon appeared above the rooftops.",
+  "translation": "Vầng trăng lưỡi liềm mảnh hiện lên phía trên những mái nhà.",
+  "level": 3,
+  "title": "IELTS · Quan sát tự nhiên",
+  "t": 372,
+  "i": 6
+ },
+ {
+  "id": 3727,
+  "en": "Milky Way",
+  "vi": "dải Ngân Hà",
+  "ipa": "ˌmɪlki ˈweɪ",
+  "example": "Far from the city lights, we could see the Milky Way clearly.",
+  "translation": "Ở xa ánh đèn thành phố, chúng tôi thấy rõ dải Ngân Hà.",
+  "level": 3,
+  "title": "IELTS · Quan sát tự nhiên",
+  "t": 372,
+  "i": 7
+ },
+ {
+  "id": 3728,
+  "en": "star cluster",
+  "vi": "cụm sao",
+  "ipa": "stɑr ˈklʌstər",
+  "example": "Through binoculars, the star cluster looked like a handful of diamonds.",
+  "translation": "Nhìn qua ống nhòm, cụm sao trông như một nắm kim cương.",
+  "level": 3,
+  "title": "IELTS · Quan sát tự nhiên",
+  "t": 372,
+  "i": 8
+ },
+ {
+  "id": 3729,
+  "en": "viewing telescope",
+  "vi": "ống kính viễn vọng ngắm cảnh",
+  "ipa": "ˈvjuːɪŋ ˈtɛləˌskoʊp",
+  "example": "Frost covered the viewing telescope on the summit.",
+  "translation": "Sương giá phủ kín ống kính viễn vọng ngắm cảnh trên đỉnh núi.",
+  "level": 3,
+  "title": "IELTS · Quan sát tự nhiên",
+  "t": 372,
+  "i": 9
+ }
 ]

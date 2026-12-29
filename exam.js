@@ -166,12 +166,12 @@ function examHome(){
  <button onclick="desk.drills()">Luyện thi nhanh</button>
  <button onclick="lab('scores')">Luyện theo mốc điểm</button>
  </div></details>
- <details class="examInstructions"><summary>Cấu trúc đề và cách tính giờ</summary><p>TOEIC có 12 đề tự luyện, IELTS có 14 đề. Mỗi kỳ thi có thêm 10 bộ phối lại. Đề từ 21 trở đi biên soạn riêng, có đủ các phần, dùng giọng tổng hợp và có thời lượng âm thanh ngắn hơn đề thi thật. Bộ 11–20 dùng lại câu hỏi, bài đọc và âm thanh của đề 1–10. Nguồn được ghi ở mỗi nhóm câu. Đề 3–10 dùng giọng tổng hợp và có một số dạng câu, cấu trúc bài đọc lặp lại. · Bạn có thể làm các kỹ năng theo thứ tự tùy chọn. Đổi kỹ năng trong đề sẽ tạm dừng phần cũ. Chuyển tab trình duyệt vẫn tính giờ. Mỗi kỹ năng bắt đầu khi bạn bấm vào thi. Bài làm gần nhất lưu trong trình duyệt này.</p></details>
+ <details class="examInstructions"><summary>Cấu trúc đề và cách tính giờ</summary><p>TOEIC có 13 đề tự luyện, IELTS có 14 đề. Mỗi kỳ thi có thêm 10 bộ phối lại. Đề từ 21 trở đi biên soạn riêng, có đủ các phần, dùng giọng tổng hợp và có thời lượng âm thanh ngắn hơn đề thi thật. Bộ 11–20 dùng lại câu hỏi, bài đọc và âm thanh của đề 1–10. Nguồn được ghi ở mỗi nhóm câu. Đề 3–10 dùng giọng tổng hợp và có một số dạng câu, cấu trúc bài đọc lặp lại. · Bạn có thể làm các kỹ năng theo thứ tự tùy chọn. Đổi kỹ năng trong đề sẽ tạm dừng phần cũ. Chuyển tab trình duyệt vẫn tính giờ. Mỗi kỹ năng bắt đầu khi bạn bấm vào thi. Bài làm gần nhất lưu trong trình duyệt này.</p></details>
  <div class="filters" id="examTabs">${['Tất cả','TOEIC','IELTS','THPT'].map((x,i)=>'<button class="'+(i?'':'active')+'" onclick="desk.examTab('+i+')">'+x+'</button>').join('')}</div><section data-paper="3">${skillPaperMenu(3)}<h3>Đề THPT độc lập</h3><div class="filters">${Object.entries(independentSheets).map(([code,p])=>`<button onclick="schoolPaper(${code})">${p.name} · 40 câu</button>`).join('')}</div><h3>Tiếng Anh THPT theo năm</h3>
  <div class="filters">${schoolPapers.map(p=>`<button onclick="schoolPaper(${p.year},false,true)">${p.year}</button>`).join('')}</div>
  <details><summary>30 đề cụm từ · 5 phút mỗi đề</summary><div class="filters">${typeof flashTopics==='undefined'?'':flashTopics.slice(645,675).map((t,i)=>`<button onclick="schoolPaper(${i+1},true)">${i+1}. ${t.title.slice(10)}</button>`).join('')}</div></details>
  </section><h3 id="examGroup">TOEIC và IELTS</h3>
- <div class="filters"><button data-extra-course="2" onclick="openExam(45)">IELTS 24 · 4 kỹ năng</button><button data-extra-course="2" onclick="openExam(44)">IELTS 23 · 4 kỹ năng</button><button data-extra-course="1" onclick="openExam(42)">TOEIC 22 · 200 câu</button><button data-extra-course="2" onclick="openExam(43)">IELTS 22 · 4 kỹ năng</button><button data-extra-course="1" onclick="openExam(40)">TOEIC 21 · 200 câu</button><button data-extra-course="2" onclick="openExam(41)">IELTS 21 · 4 kỹ năng</button></div>
+ <div class="filters"><button data-extra-course="1" onclick="openExam(46)">TOEIC 23 · 200 câu</button><button data-extra-course="2" onclick="openExam(45)">IELTS 24 · 4 kỹ năng</button><button data-extra-course="2" onclick="openExam(44)">IELTS 23 · 4 kỹ năng</button><button data-extra-course="1" onclick="openExam(42)">TOEIC 22 · 200 câu</button><button data-extra-course="2" onclick="openExam(43)">IELTS 22 · 4 kỹ năng</button><button data-extra-course="1" onclick="openExam(40)">TOEIC 21 · 200 câu</button><button data-extra-course="2" onclick="openExam(41)">IELTS 21 · 4 kỹ năng</button></div>
  ${skillPaperMenu(1)}${skillPaperMenu(2)}
  <div class="testgrid">${tests.map((t,i)=>{
  const a=readAttempt(i)
@@ -793,7 +793,448 @@ function retryExam(){
 }
 
 const schoolPapers=Array.from({length:10},(_,i)=>({year:2026-i}))
-const independentSheets={9010:{name:'THPT · Đề độc lập 10',key:'DABCBDACBCADCDABADBCACDBBDCAABCDDBACBCAD',items:[
+const independentSheets={9011:{name:'THPT · Đề độc lập 11',key:'BADCACDBDABCADBCDCABDABCCDBAADBCDBACBCAD',items:[
+ [
+  "#",
+  [
+   "record",
+   "to record",
+   "recording",
+   "recorded"
+  ],
+  "Invite somebody to do something là mời ai làm gì. Sau teenagers cần to record để nêu việc thu âm kịch.",
+  "Read the advertisement and choose the best option for each gap.\nMAKE YOUR FIRST RADIO PLAY\nOur drama club invites teenagers (1) ______ a short play in a professional studio. You will work in groups of five under the (2) ______ of a sound engineer. Learn how to make a door sound as if it (3) ______ in a storm, using nothing but a wooden box. The session ends with a chance to listen (4) ______ your recording. Places are limited, so early booking is strongly (5) ______. The fee includes lunch as well as a copy of (6) ______ finished play."
+ ],
+ [
+  "#",
+  [
+   "guidance",
+   "guide",
+   "guided",
+   "guides"
+  ],
+  "Under the guidance of nghĩa là dưới sự hướng dẫn của kỹ sư âm thanh. Guide thường chỉ người hướng dẫn chứ không chỉ sự chỉ dẫn trong cụm này.",
+  null
+ ],
+ [
+  "#",
+  [
+   "shaking",
+   "to shake",
+   "shake",
+   "were shaking"
+  ],
+  "As if mở mệnh đề giả định sau chủ ngữ it. Were shaking mô tả tiếng cửa như đang rung dù chỉ dùng hộp gỗ.",
+  null
+ ],
+ [
+  "#",
+  [
+   "at",
+   "on",
+   "to",
+   "with"
+  ],
+  "Listen to a recording là nghe bản ghi. Listen cần to trước đối tượng được nghe.",
+  null
+ ],
+ [
+  "#",
+  [
+   "recommended",
+   "recommending",
+   "recommend",
+   "recommendation"
+  ],
+  "Việc đặt sớm được khuyến khích. Is strongly cần phân từ quá khứ để tạo bị động, strongly chỉ mức độ.",
+  null
+ ],
+ [
+  "#",
+  [
+   "yours",
+   "you",
+   "your",
+   "yourself"
+  ],
+  "Finished play là cụm danh từ cần tính từ sở hữu your. Yours đứng độc lập nên không đặt trước play.",
+  null
+ ],
+ [
+  "#",
+  [
+   "two",
+   "second",
+   "double",
+   "twice"
+  ],
+  "Twice a year là hai lần mỗi năm. Two cần thêm times để diễn đạt tần suất.",
+  "Read the leaflet and choose the best option for each gap.\nBORROW A TOOL, SAVE SOME SPACE\nWhy buy a drill if you only use it (7) ______ a year? Our tool library offers dozens of items, (8) ______ ladders to sewing machines. Members can borrow up to three tools at a (9) ______. Before returning a tool, wipe it clean and check that all its parts are (10) ______. If you notice any damage, report it immediately (11) ______ the next borrower can use the equipment safely. You are responsible for any item (12) ______ in your name."
+ ],
+ [
+  "#",
+  [
+   "between",
+   "from",
+   "among",
+   "along"
+  ],
+  "From A to B chỉ khoảng đa dạng từ thang đến máy may. Between phải đi với and thay vì to.",
+  null
+ ],
+ [
+  "#",
+  [
+   "moment",
+   "period",
+   "date",
+   "time"
+  ],
+  "At a time nghĩa là mỗi lần, tối đa ba dụng cụ cùng lúc. At the moment chỉ hiện tại và dùng the.",
+  null
+ ],
+ [
+  "#",
+  [
+   "present",
+   "presence",
+   "presently",
+   "presentation"
+  ],
+  "Check that all its parts are present nghĩa là kiểm tra đủ các bộ phận. Sau are cần tính từ mang nghĩa có mặt.",
+  null
+ ],
+ [
+  "#",
+  [
+   "in spite of",
+   "so that",
+   "unless",
+   "even though"
+  ],
+  "Báo hỏng nhằm giúp người sau dùng an toàn. So that giới thiệu mục đích có chủ ngữ và động từ.",
+  null
+ ],
+ [
+  "#",
+  [
+   "borrowing",
+   "borrows",
+   "borrowed",
+   "borrow"
+  ],
+  "Item được mượn nên rút gọn which is borrowed thành borrowed. Borrowing sẽ khiến vật thành chủ thể đi mượn.",
+  null
+ ],
+ [
+  "^a. Nam: Thanks. I'll bring it back after lunch.~b. Kim: Of course. It's in the top drawer.~c. Nam: Could I borrow your stapler?",
+  [
+   "c-b-a",
+   "a-c-b",
+   "b-a-c",
+   "c-a-b"
+  ],
+  "C hỏi mượn dập ghim, b đồng ý và chỉ chỗ. Sau đó Nam cảm ơn và hẹn trả ở a.",
+  null
+ ],
+ [
+  "^a. Zoe: Then let's get the cheaper ones at the back.~b. Tariq: Have you bought tickets for the concert yet?~c. Zoe: Not yet. Do you want seats near the stage?~d. Tariq: Good idea. That leaves us enough for dinner.~e. Tariq: I'd rather save some money.",
+  [
+   "c-b-a-e-d",
+   "b-a-d-c-e",
+   "e-c-d-a-b",
+   "b-c-e-a-d"
+  ],
+  "B hỏi tình trạng mua vé. C trả lời và hỏi vị trí, e nêu ưu tiên tiết kiệm. A đề nghị ghế rẻ nên d mới nói còn tiền ăn.",
+  null
+ ],
+ [
+  "^a. I have attached a photograph showing the missing handle.~b. Best wishes, Dan~c. Dear Ms Bell, The suitcase I ordered arrived this morning.~d. Could you send a replacement before my trip on Friday?~e. Unfortunately, I found it damaged when I opened the box.",
+  [
+   "c-d-b-a-e",
+   "c-e-a-d-b",
+   "a-c-e-b-d",
+   "e-a-d-c-b"
+  ],
+  "C mở thư giới thiệu vali, e dùng it chỉ vali. A cho bằng chứng hỏng tay cầm, d đề nghị đổi rồi b ký tên.",
+  null
+ ],
+ [
+  "^a. After the water had drained away, I spread the leaves on a towel.~b. First, I picked a handful of mint from the garden.~c. Finally, I put the dry leaves into a clean jar.~d. I rinsed the leaves in a sieve under cold water.~e. I left them there until all the moisture had gone.",
+  [
+   "d-b-c-a-e",
+   "b-a-c-d-e",
+   "b-d-a-e-c",
+   "a-e-d-b-c"
+  ],
+  "Hái lá b, rửa trong rây d rồi chờ ráo và trải khăn a. There ở e chỉ khăn. Khi khô mới cất vào lọ c.",
+  null
+ ],
+ [
+  "^a. As a result, people often gave up before reaching the top.~b. The new resting places made the climb manageable for many more visitors.~c. The path to the castle was steep and had nowhere to sit.~d. To address this, volunteers installed benches at regular intervals.~e. A month later, the number of visitors reaching the castle had doubled.",
+  [
+   "c-b-d-e-a",
+   "d-a-e-c-b",
+   "a-c-e-b-d",
+   "c-a-d-b-e"
+  ],
+  "C nêu đường dốc thiếu chỗ nghỉ, a là hậu quả. D lắp ghế giải quyết vấn đề, b mô tả tác dụng, e cho số liệu sau một tháng.",
+  null
+ ],
+ [
+  "#",
+  [
+   "the weather remained unsettled",
+   "the stage was painted blue",
+   "the organisers began looking for alternative venues",
+   "the festival was cancelled immediately"
+  ],
+  "Người có thể quyết định không hủy là ban tổ chức. The organisers cũng là tiền đề của They ở câu sau.",
+  "Choose the option that best completes each gap.\nWhen a storm destroyed the town's only outdoor stage, the summer festival appeared to be in danger. Rather than cancel the event, (18) ______. They asked residents to offer their front gardens as performance spaces.\nOne family, (19) ______, offered enough space for a string quartet. Other gardens could accommodate only a single musician. (20) ______. Visitors could therefore walk between performances without missing the beginning of the next one.\nThe arrangements had an unexpected benefit. People who had lived on the same street for years without speaking finally met, (21) ______. Even after the stage was rebuilt, (22) ______."
+ ],
+ [
+  "#",
+  [
+   "whose house stood on a corner",
+   "who house stood on a corner",
+   "which lived on a corner house",
+   "that their house stood on a corner"
+  ],
+  "Cần whose trước house để chỉ nhà thuộc gia đình. Mệnh đề bổ sung giữa hai dấu phẩy không dùng that.",
+  null
+ ],
+ [
+  "#",
+  [
+   "Every musician began at exactly the same moment",
+   "The organisers staggered the starting times",
+   "The gardens were closed to visitors",
+   "The performances were moved indoors"
+  ],
+  "Staggered nghĩa là bố trí lệch giờ. Therefore cho thấy nhờ vậy khách đi giữa các vườn mà vẫn kịp giờ mở đầu.",
+  null
+ ],
+ [
+  "#",
+  [
+   "although nobody attended the festival",
+   "because the street had no residents",
+   "so they never met each other",
+   "which led to several new friendships"
+  ],
+  "Which thay cả sự việc hàng xóm lần đầu trò chuyện, dẫn tới tình bạn mới. Các lựa chọn khác phủ nhận sự gặp gỡ vừa nêu.",
+  null
+ ],
+ [
+  "#",
+  [
+   "many residents wanted the garden concerts to continue",
+   "the storm had never occurred",
+   "no gardens had ever been offered",
+   "the first festival could not take place"
+  ],
+  "Even after tạo tương phản giữa sân khấu đã phục hồi và mong muốn tiếp tục diễn tại vườn vì lợi ích cộng đồng.",
+  null
+ ],
+ [
+  "What was surprising about the original maps?",
+  [
+   "They were printed in another language",
+   "They were correct but did not prevent delays",
+   "They showed only staff offices",
+   "They were sold at a high price"
+  ],
+  "Đoạn 1 đối lập accurate và still arrived late. Bản đồ đúng nhưng bệnh nhân vẫn trễ hẹn.",
+  "A busy hospital once printed a new map for every outpatient who asked for directions. The map was accurate, but patients still arrived late for appointments. When a designer called Ruth followed several volunteers through the building, she noticed that most of them put the map away as soon as they saw a sign for their clinic.\nThe trouble began at the next junction. A sign might direct patients to turn left for the eye clinic, yet the next sign would list only ward numbers. Staff knew that the clinic was part of Ward Six. Visitors had no reason to know this, and many retraced their steps to check the first sign.\nRuth proposed a simple rule. Once a destination appeared on a sign, its name should be repeated at every point where a visitor had to make a choice. To keep the signs readable, she removed the names of offices that patients never visited. Staff could still find these offices using an internal directory.\nAfter the signs were changed, the hospital printed fewer maps. More importantly, volunteers unfamiliar with the building could now reach the eye clinic in half the time taken by the first group. Ruth still insisted that maps be available. Some people, she explained, liked to plan their entire journey before setting off."
+ ],
+ [
+  "When did volunteers stop consulting the map?",
+  [
+   "When they left home",
+   "After seeing a doctor",
+   "When they spotted a sign for their clinic",
+   "Before entering the building"
+  ],
+  "Đoạn 1 dùng as soon as để gắn việc cất bản đồ với lúc thấy biển chỉ phòng khám.",
+  null
+ ],
+ [
+  "What information did visitors lack?",
+  [
+   "The address of the hospital",
+   "The price of a map",
+   "The connection between the eye clinic and Ward Six",
+   "The name of the designer"
+  ],
+  "Đoạn 2 cho biết nhân viên biết phòng mắt thuộc khoa số 6 nhưng khách không biết quan hệ này.",
+  null
+ ],
+ [
+  "The phrase “retraced their steps” means ______.",
+  [
+   "walked more quickly",
+   "asked for a wheelchair",
+   "counted their steps",
+   "went back the way they had come"
+  ],
+  "Đoạn 2 nêu mục đích xem lại biển đầu tiên. Vì thế họ quay lại đường vừa đi, không đếm bước.",
+  null
+ ],
+ [
+  "Where did Ruth want a destination repeated?",
+  [
+   "Inside every office",
+   "At every decision point",
+   "On every window",
+   "Only at the entrance"
+  ],
+  "Đoạn 3 nói every point where a visitor had to make a choice, tức mỗi chỗ cần chọn hướng.",
+  null
+ ],
+ [
+  "What does “these offices” refer to in paragraph 3?",
+  [
+   "Offices patients never visited",
+   "Eye clinics",
+   "Reception desks",
+   "Map printing shops"
+  ],
+  "Cụm này thay cho offices that patients never visited vừa được bỏ khỏi biển công cộng.",
+  null
+ ],
+ [
+  "How did the second group compare with the first?",
+  [
+   "They completed the route in half the time",
+   "They made twice as many turns",
+   "They all worked at the hospital",
+   "They needed more maps"
+  ],
+  "Đoạn 4 dùng half the time, nghĩa là mất nửa thời gian. Không có dữ kiện về số lần rẽ.",
+  null
+ ],
+ [
+  "Why did Ruth want to retain maps?",
+  [
+   "The signs had been removed",
+   "Staff refused to use the directory",
+   "The new route was longer",
+   "Some visitors wanted an overview in advance"
+  ],
+  "Đoạn cuối nói một số người muốn lên kế hoạch cả hành trình trước khi đi. Vì vậy vẫn cần bản đồ dù biển đã tốt hơn.",
+  null
+ ],
+ [
+  "Why did the farmer want to remove trees?",
+  [
+   "To plant an orchard",
+   "To widen an entrance",
+   "To repair a church",
+   "To build a wall"
+  ],
+  "Đoạn 1 nêu make space for a larger gate. Mục đích là mở rộng lối vào ruộng.",
+  "A line of old apple trees separates two fields outside the village of Rill. When a farmer proposed removing them to make space for a larger gate, neighbours argued that the trees were the last survivors of a famous local orchard. The farmer agreed to wait while a group of students investigated the claim.\nThe students began with a photograph dated 1910. It showed a row of mature trees beside a stone wall that still stands today. At first glance, this seemed to settle the matter. But the photograph had been taken from a hill, and a second wall, hidden behind the trees in the picture, ran parallel to the first. It was possible that the old row had stood in a different field altogether.\n[I] The students needed another way to locate the trees in the photograph. [II] They noticed that the village church was visible between two chimneys in the distance. [III] Walking along the hillside, they found the only spot from which those three landmarks appeared in precisely that order and at the same distance apart as in the picture. [IV] From there they could see that the photographed row had indeed occupied the site of the present trees.\nLocation, however, was only part of the puzzle. A notebook kept by the farmer's grandfather recorded a severe frost in 1947. The following spring he had bought young trees to replace six that had died. The notebook did not specify which six, and the students were unwilling to damage the trees by taking samples to determine their age.\nIn the end, the uncertainty mattered less than expected. While measuring the trees, the students had discovered several nests in hollow branches. A local wildlife group offered to pay for the gate to be installed at the opposite end of the field. The farmer accepted. The row was saved, although the question that had started the investigation remains only partly answered."
+ ],
+ [
+  "What did neighbours believe?",
+  [
+   "The trees were diseased",
+   "The fields belonged to the church",
+   "The trees were remnants of a local orchard",
+   "The wall was unsafe"
+  ],
+  "Last survivors ở đoạn 1 chỉ các cây còn sót từ vườn quả nổi tiếng. Đây là giả thuyết cần kiểm chứng.",
+  null
+ ],
+ [
+  "Why was the photograph initially difficult to interpret?",
+  [
+   "The date was missing",
+   "The photograph was torn",
+   "The hill had disappeared",
+   "Another wall was hidden from view"
+  ],
+  "Đoạn 2 có hai tường song song, một bị che. Vì vậy chưa xác định hàng cây ở thửa nào.",
+  null
+ ],
+ [
+  "What does “this” in paragraph 2 refer to?",
+  [
+   "The purchase of young trees",
+   "The apparent match between the picture and the surviving wall",
+   "The proposal for a gate",
+   "The discovery of nests"
+  ],
+  "This đứng sau mô tả bức ảnh có hàng cây cạnh bức tường còn tồn tại. Thoạt nhìn đó là bằng chứng trùng vị trí.",
+  null
+ ],
+ [
+  "Where in paragraph 3 does this sentence best fit? “The relative positions of these distant features offered a clue to where the photographer had stood.”",
+  [
+   "[III]",
+   "[I]",
+   "[II]",
+   "[IV]"
+  ],
+  "These distant features chỉ nhà thờ và hai ống khói vừa nêu. Đặt tại [III] để giải thích ý tưởng trước khi nhóm đi tìm điểm chụp.",
+  null
+ ],
+ [
+  "What did the hillside investigation establish?",
+  [
+   "The age of each tree",
+   "The name of the photographer",
+   "The location of the earlier row",
+   "The height of the church"
+  ],
+  "Cuối đoạn 3 xác nhận hàng cây cũ ở đúng vị trí hiện nay. Tuổi của từng cây vẫn chưa rõ.",
+  null
+ ],
+ [
+  "What happened in the spring after the frost?",
+  [
+   "A new wall was built",
+   "Young trees were purchased",
+   "The orchard was sold",
+   "A photograph was taken"
+  ],
+  "Đoạn 4 ghi sương giá năm 1947 rồi mùa xuân kế tiếp mua cây non thay sáu cây chết.",
+  null
+ ],
+ [
+  "Why did the students avoid collecting samples?",
+  [
+   "They had no notebook",
+   "The farmer had sold the land",
+   "They feared harming the trees",
+   "They already knew every tree's age"
+  ],
+  "Unwilling to damage cho thấy họ không muốn gây hại. Họ chưa xác định được tuổi cây.",
+  null
+ ],
+ [
+  "What prompted the wildlife group's involvement?",
+  [
+   "Evidence of nesting birds",
+   "The value of the apples",
+   "The age of the wall",
+   "The cost of photography"
+  ],
+  "Đoạn cuối liên kết phát hiện tổ trong cành rỗng với việc nhóm bảo tồn tài trợ chuyển cổng.",
+  null
+ ],
+ [
+  "Which conclusion is best supported?",
+  [
+   "All the trees date from before 1910",
+   "The farmer abandoned the idea of a gate",
+   "The notebook identified every replacement",
+   "The row was protected even though its history remained uncertain"
+  ],
+  "Câu kết xác nhận giữ được hàng cây nhưng câu hỏi lịch sử chỉ được giải đáp một phần. Cổng chuyển vị trí chứ không bị hủy.",
+  null
+ ]
+]},9010:{name:'THPT · Đề độc lập 10',key:'DABCBDACBCADCDABADBCACDBBDCAABCDDBACBCAD',items:[
  [
   "#",
   [
@@ -3781,6 +4222,7 @@ schoolTerms.push([["bread rolls","bánh mì tròn"],["empty-handed","tay không"
 schoolTerms.push([["drawer","ngăn kéo"],["handwriting","chữ viết tay"],["donation records","hồ sơ hiến tặng"],["fishing boat","tàu đánh cá"],["onion","củ hành"],["cooking pot","nồi nấu ăn"],["estimates","ước tính"],["flap","tấm che"],["shifts","ca"],["ink","mực"],["renovation","việc cải tạo"],["departure platforms","sân ga đi"],["ticket barriers","cổng soát vé"],["entrance hall","sảnh vào"],["route","lộ trình"],["observer","người quan sát"],["staircase","cầu thang"],["eye level","tầm mắt"],["rush hours","giờ cao điểm"],["luggage","hành lý"]])
 schoolTerms.push([["pedestrian crossing","lối qua đường cho người đi bộ"],["rush hour","giờ cao điểm"],["resident","cư dân"],["wheelchair","xe lăn"],["pharmacy","hiệu thuốc"],["market","chợ"],["routes","lộ trình"],["wings","cánh"],["butterfly","bướm"],["trial","đợt thử nghiệm"],["archives","kho lưu trữ"],["envelopes","phong bì"],["dyed wool","len nhuộm"],["disputes","tranh chấp"],["textile firm","công ty dệt"],["batches","lô sản xuất"],["magnification","sự phóng đại"],["thread","sợi chỉ"],["suitcase","vali"],["carpet","thảm"]])
 schoolTerms.push([["island","đảo"],["harbour","bến cảng"],["ferry","phà"],["racks","giá để xe"],["shopkeeper","chủ cửa hàng"],["steep","dốc"],["lighthouse","hải đăng"],["trailer","rơ moóc"],["downhill","xuống dốc"],["return trips","chuyến về"],["sound meters","máy đo âm thanh"],["complaints","lời phàn nàn"],["avenue","đại lộ"],["dawn","bình minh"],["residential street","phố dân cư"],["contrast","sự tương phản"],["headphones","tai nghe"],["households","hộ gia đình"],["diaries","nhật ký"],["repair","việc sửa chữa"]])
+schoolTerms.push([["outpatient","bệnh nhân ngoại trú"],["directions","chỉ dẫn đường"],["appointments","lịch hẹn"],["junction","ngã rẽ"],["eye clinic","phòng khám mắt"],["ward numbers","số khoa"],["destination","điểm đến"],["directory","danh bạ"],["journey","hành trình"],["volunteers","tình nguyện viên"],["fields","cánh đồng"],["orchard","vườn cây ăn quả"],["stone wall","tường đá"],["parallel","song song"],["chimneys","ống khói"],["landmarks","vật mốc"],["frost","sương giá"],["samples","mẫu vật"],["nests","tổ chim"],["hollow branches","cành rỗng"]])
 function schoolVocabulary(id){
  const sheet=independentSheets[id],terms=schoolTerms[id-9001]
  const lines=sheet.items.slice(22).flatMap(x=>(x[3]||'').split(/\n|(?<=[.!?]) +/))

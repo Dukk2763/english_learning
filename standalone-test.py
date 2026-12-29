@@ -8,7 +8,7 @@ with sync_playwright() as pw:
  errors=[]
  p.on('pageerror',lambda e:errors.append(str(e)))
  p.goto(sys.argv[1],timeout=90000)
- p.wait_for_function("typeof incomingStudyCode!=='undefined' && tests.length>=46",timeout=90000)
+ p.wait_for_function("typeof incomingStudyCode!=='undefined' && tests.length>=47",timeout=90000)
  ev=p.evaluate
  print(ev("""async()=>{
  const audio=[],seen=new Set(tests.slice(0,40).flatMap(t=>t.sections.flatMap(s=>s.blocks.map(b=>b.audio||b.body))).filter(Boolean))
@@ -30,7 +30,7 @@ with sync_playwright() as pw:
    if(n!==s.n)throw Error('total')
   }
  }
- if(audio.length!==124)throw Error('missing audio')
+ if(audio.length!==178)throw Error('missing audio')
  const durations=[]
  for(let i=0;i<audio.length;i+=6)await Promise.all(audio.slice(i,i+6).map(url=>new Promise((resolve,reject)=>{
   const a=new Audio()
@@ -39,13 +39,13 @@ with sync_playwright() as pw:
   a.src=url
  })))
  if(!durations.every(d=>d>2))throw Error('empty media')
- return '124 audio tracks and 12 photos OK'
+ return '178 audio tracks and 18 photos OK'
 }"""))
- for i in (40,41,42,43,44,45):
+ for i in (40,41,42,43,44,45,46):
   ev('examHome()')
   p.tap(f'[onclick="openExam({i})"] >> nth=0')
   p.tap('[onclick="beginSection()"]')
-  assert p.url.endswith(f"{'toeic' if i in (40,42) else 'ielts'}-{24 if i==45 else i//2+1}/listening/1"),p.url
+  assert p.url.endswith(f"{'toeic' if i in (40,42,46) else 'ielts'}-{23 if i==46 else 24 if i==45 else i//2+1}/listening/1"),p.url
   ev("el('listen').play()")
   p.wait_for_function("el('listen').currentTime>0")
   ev("session.answers[0][0]=current().blocks[0].qs[0].a;saveAttempt()")

@@ -629,7 +629,41 @@ In the absence of ~, many birds nested on rooftops.|natural nesting sites|nơi l
 The model performs poorly in the absence of ~.|hourly rainfall measurements|số liệu lượng mưa theo giờ|Mô hình hoạt động kém khi thiếu số liệu lượng mưa theo giờ.
 In the absence of ~, the two surveys cannot be compared directly.|a common definition|định nghĩa chung|Khi thiếu định nghĩa chung, không thể so sánh trực tiếp hai khảo sát.
 In the absence of ~, the long-term risks remain uncertain.|extended follow-up studies|nghiên cứu theo dõi kéo dài|Khi thiếu nghiên cứu theo dõi kéo dài, các rủi ro lâu dài vẫn chưa rõ.`)
-for(const topic of picTopics.slice(372)){
+for(const topic of picTopics.slice(372,373)){
+ const t=flashTopics.length,group={...topic,course:Math.max(0,picLevel(topic.words[0].t)-1)}
+ flashTopics.push(group)
+ for(const w of topic.words)deck.push({...w,key:picDeckKey(w.id),t,topic:group,photo:w.id})
+}
+appendPatternSet(`0|Nhắc việc hằng ngày|Don't forget to …|Đừng quên …|Forget to V là quên làm một việc cần làm. Forget doing lại nói đến việc không nhớ mình từng làm gì.
+Don't forget to ~ before dinner.|rinse the rice|vo gạo|Đừng quên vo gạo trước bữa tối.
+Please don't forget to ~ on your way home.|pick up the dry cleaning|lấy đồ giặt khô|Trên đường về nhớ lấy đồ giặt khô nhé.
+Don't forget to ~ when you leave the flat.|turn off the heater|tắt máy sưởi|Đừng quên tắt máy sưởi khi ra khỏi căn hộ.
+Don't forget to ~ for the picnic tomorrow.|pack some napkins|mang theo khăn giấy|Đừng quên mang theo khăn giấy cho buổi dã ngoại mai.
+It's cold outside. Don't forget to ~.|put on your mittens|đeo găng tay giữ ấm|Ngoài trời lạnh đấy. Nhớ đeo găng tay giữ ấm nhé.
+Don't forget to ~ after you brush your teeth.|rinse your toothbrush|rửa bàn chải đánh răng|Đừng quên rửa bàn chải đánh răng sau khi đánh răng.
+Before we go, don't forget to ~.|top up the water bowl|châm thêm nước vào bát|Trước khi đi, nhớ châm thêm nước vào bát nhé.
+Don't forget to ~ when the timer rings.|take the cake out|lấy bánh ra|Khi chuông hẹn giờ reo nhớ lấy bánh ra nhé.
+@
+1|Cam kết dịch vụ|We regret to inform you that …|Chúng tôi rất tiếc phải thông báo rằng …|Regret to inform dùng khi sắp báo tin không thuận lợi. Theo sau that là một mệnh đề đủ chủ ngữ và động từ.
+We regret to inform you that ~ due to fog.|flight 806 has been delayed|chuyến bay 806 bị hoãn|Chúng tôi rất tiếc phải báo rằng chuyến bay 806 bị hoãn vì sương mù.
+We regret to inform you that ~ for tonight.|all suites are booked|tất cả phòng hạng sang đã được đặt|Chúng tôi rất tiếc phải báo rằng tất cả phòng hạng sang đã được đặt cho tối nay.
+We regret to inform you that ~ during transit.|your parcel was damaged|kiện hàng của quý khách bị hỏng|Chúng tôi rất tiếc phải báo rằng kiện hàng của quý khách bị hỏng khi vận chuyển.
+We regret to inform you that ~ until further notice.|the terrace is closed|sân hiên đóng cửa|Chúng tôi rất tiếc phải báo rằng sân hiên đóng cửa đến khi có thông báo mới.
+We regret to inform you that ~ last Friday.|the offer expired|ưu đãi đã hết hạn|Chúng tôi rất tiếc phải báo rằng ưu đãi đã hết hạn vào thứ Sáu trước.
+We regret to inform you that ~ at our branch.|the model is unavailable|mẫu này không có sẵn|Chúng tôi rất tiếc phải báo rằng mẫu này không có sẵn tại chi nhánh.
+We regret to inform you that ~ because of flooding.|the tour has been cancelled|chuyến tham quan đã bị hủy|Chúng tôi rất tiếc phải báo rằng chuyến tham quan đã bị hủy do ngập lụt.
+We regret to inform you that ~ after inspection.|your claim was rejected|yêu cầu bồi thường của bạn đã bị từ chối|Chúng tôi rất tiếc phải báo rằng yêu cầu bồi thường của bạn đã bị từ chối sau khi kiểm tra.
+@
+2|Lập luận nhân quả|This may stem from …|Điều này có thể bắt nguồn từ …|Stem from đi với cụm danh từ chỉ nguyên nhân. May thể hiện đây là giả thuyết cần kiểm chứng.
+Low turnout may stem from ~.|limited access to polling stations|khó tiếp cận điểm bỏ phiếu|Tỷ lệ đi bầu thấp có thể do cử tri khó tiếp cận điểm bỏ phiếu.
+The discrepancy may stem from ~.|different sampling methods|phương pháp lấy mẫu khác nhau|Sự chênh lệch có thể bắt nguồn từ các phương pháp lấy mẫu khác nhau.
+This seasonal pattern may stem from ~.|changes in daylight hours|thay đổi về số giờ có ánh sáng|Quy luật theo mùa này có thể bắt nguồn từ những thay đổi về số giờ có ánh sáng.
+The decline in enrolment may stem from ~.|rising tuition costs|học phí tăng|Số người nhập học giảm có thể do học phí tăng.
+Some of the uncertainty may stem from ~.|gaps in historical records|khoảng trống trong tư liệu lịch sử|Một phần sự bất định có thể do những khoảng trống trong tư liệu lịch sử.
+The apparent improvement may stem from ~.|a change in reporting practices|thay đổi trong cách báo cáo|Mức cải thiện quan sát được có thể do thay đổi trong cách báo cáo.
+Opposition to the scheme may stem from ~.|concerns about displacement|lo ngại về việc phải di dời|Việc phản đối kế hoạch có thể bắt nguồn từ lo ngại về việc phải di dời.
+The delay may stem from ~.|a shortage of trained inspectors|tình trạng thiếu thanh tra viên được đào tạo|Sự chậm trễ có thể do tình trạng thiếu thanh tra viên được đào tạo.`)
+for(const topic of picTopics.slice(373)){
  const t=flashTopics.length,group={...topic,course:Math.max(0,picLevel(topic.words[0].t)-1)}
  flashTopics.push(group)
  for(const w of topic.words)deck.push({...w,key:picDeckKey(w.id),t,topic:group,photo:w.id})

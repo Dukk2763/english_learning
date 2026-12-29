@@ -10,7 +10,7 @@ with sync_playwright() as pw:
   page.on('pageerror',lambda err:errors.append(str(err)))
   page.set_default_timeout(12000)
   page.goto(sys.argv[1],timeout=90000)
-  page.wait_for_function("typeof incomingStudyCode!=='undefined' && tests.length>=46",timeout=90000)
+  page.wait_for_function("typeof incomingStudyCode!=='undefined' && tests.length>=47",timeout=90000)
   return page
  p=start()
  count=p.evaluate("clips.length")

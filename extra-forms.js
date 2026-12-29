@@ -10363,4 +10363,3121 @@ function appendStandalone22(){
   }
  ]
 })
+ examSlugs.push("toeic-23")
+ tests.push({
+ "name": "TOEIC L&R · Đề độc lập 23",
+ "independent": true,
+ "sections": [
+  {
+   "name": "Listening",
+   "min": 45,
+   "blocks": [
+    {
+     "part": 1,
+     "body": "",
+     "audio": "A. Bags are being unloaded.|B. An airplane is on the ground.|C. People are climbing some stairs.|D. A plane is flying over the ocean.",
+     "recording": "set-46-0",
+     "qs": [
+      {
+       "p": "Choose the best description.",
+       "o": [
+        "Bags are being unloaded.",
+        "An airplane is on the ground.",
+        "People are climbing some stairs.",
+        "A plane is flying over the ocean."
+       ],
+       "a": "An airplane is on the ground.",
+       "e": "Bánh trước chạm đường băng. Không thấy người hay hành lý."
+      }
+     ],
+     "hidden": true,
+     "start": 0,
+     "scene": "photos/paper23-0.jpg",
+     "credit": "https://images.pexels.com/photos/16870116/pexels-photo-16870116.jpeg"
+    },
+    {
+     "part": 1,
+     "body": "",
+     "audio": "A. A guest is folding a towel.|B. Trees are being planted.|C. Chairs have been arranged in a row.|D. All the seats are occupied.",
+     "recording": "set-46-1",
+     "qs": [
+      {
+       "p": "Choose the best description.",
+       "o": [
+        "A guest is folding a towel.",
+        "Trees are being planted.",
+        "Chairs have been arranged in a row.",
+        "All the seats are occupied."
+       ],
+       "a": "Chairs have been arranged in a row.",
+       "e": "Các ghế nằm cạnh nhau và đều trống. Cây đã mọc cao."
+      }
+     ],
+     "hidden": true,
+     "start": 1,
+     "scene": "photos/paper23-1.jpg",
+     "credit": "https://images.pexels.com/photos/13993601/pexels-photo-13993601.jpeg"
+    },
+    {
+     "part": 1,
+     "body": "",
+     "audio": "A. A photograph is being framed.|B. A woman is adjusting a tripod.|C. Someone is holding a camera.|D. A lens is lying on a desk.",
+     "recording": "set-46-2",
+     "qs": [
+      {
+       "p": "Choose the best description.",
+       "o": [
+        "A photograph is being framed.",
+        "A woman is adjusting a tripod.",
+        "Someone is holding a camera.",
+        "A lens is lying on a desk."
+       ],
+       "a": "Someone is holding a camera.",
+       "e": "Bàn tay giữ thân máy, ống kính vẫn gắn trên máy."
+      }
+     ],
+     "hidden": true,
+     "start": 2,
+     "scene": "photos/paper23-2.jpg",
+     "credit": "https://images.pexels.com/photos/16906947/pexels-photo-16906947.jpeg"
+    },
+    {
+     "part": 1,
+     "body": "",
+     "audio": "A. A vase is being filled with water.|B. A drawer is wide open.|C. Roses are being cut.|D. Flowers are reflected in a mirror.",
+     "recording": "set-46-3",
+     "qs": [
+      {
+       "p": "Choose the best description.",
+       "o": [
+        "A vase is being filled with water.",
+        "A drawer is wide open.",
+        "Roses are being cut.",
+        "Flowers are reflected in a mirror."
+       ],
+       "a": "Flowers are reflected in a mirror.",
+       "e": "Nhìn thấy cả hoa và ảnh phản chiếu. Không có thao tác cắt hay rót."
+      }
+     ],
+     "hidden": true,
+     "start": 3,
+     "scene": "photos/paper23-3.jpg",
+     "credit": "https://images.pexels.com/photos/15645514/pexels-photo-15645514.jpeg"
+    },
+    {
+     "part": 1,
+     "body": "",
+     "audio": "A. Passengers are boarding a bus.|B. A bridge is under repair.|C. A train is inside a tunnel.|D. A track curves above the ground.",
+     "recording": "set-46-4",
+     "qs": [
+      {
+       "p": "Choose the best description.",
+       "o": [
+        "Passengers are boarding a bus.",
+        "A bridge is under repair.",
+        "A train is inside a tunnel.",
+        "A track curves above the ground."
+       ],
+       "a": "A track curves above the ground.",
+       "e": "Các cột xanh đỡ đường ray cong của tàu lượn ngoài trời."
+      }
+     ],
+     "hidden": true,
+     "start": 4,
+     "scene": "photos/paper23-4.jpg",
+     "credit": "https://images.pexels.com/photos/1172687/pexels-photo-1172687.jpeg"
+    },
+    {
+     "part": 1,
+     "body": "",
+     "audio": "A. A wing extends over a forest.|B. The aircraft is parked beside a gate.|C. A mechanic is inspecting a tire.|D. Snow covers the runway.",
+     "recording": "set-46-5",
+     "qs": [
+      {
+       "p": "Choose the best description.",
+       "o": [
+        "A wing extends over a forest.",
+        "The aircraft is parked beside a gate.",
+        "A mechanic is inspecting a tire.",
+        "Snow covers the runway."
+       ],
+       "a": "A wing extends over a forest.",
+       "e": "Góc nhìn từ trên cao cho thấy cánh máy bay và rừng phía dưới."
+      }
+     ],
+     "hidden": true,
+     "start": 5,
+     "scene": "photos/paper23-5.jpg",
+     "credit": "https://images.pexels.com/photos/13908583/pexels-photo-13908583.jpeg"
+    },
+    {
+     "part": 2,
+     "body": "",
+     "audio": "Who approved the revised floor plan?|A. On the third floor.|B. It covers two pages.|C. The branch manager did.",
+     "recording": "set-46-6",
+     "qs": [
+      {
+       "p": "Choose the best response.",
+       "o": [
+        "On the third floor.",
+        "It covers two pages.",
+        "The branch manager did."
+       ],
+       "a": "The branch manager did.",
+       "e": "Who hỏi người duyệt. Floor lặp lại nhưng chỉ vị trí."
+      }
+     ],
+     "hidden": true,
+     "start": 6
+    },
+    {
+     "part": 2,
+     "body": "",
+     "audio": "When can I collect my repaired watch?|A. After lunch tomorrow.|B. A leather strap.|C. I watched it twice.",
+     "recording": "set-46-7",
+     "qs": [
+      {
+       "p": "Choose the best response.",
+       "o": [
+        "After lunch tomorrow.",
+        "A leather strap.",
+        "I watched it twice."
+       ],
+       "a": "After lunch tomorrow.",
+       "e": "When cần thời điểm. Watched là động từ xem, khác watch chỉ đồng hồ."
+      }
+     ],
+     "hidden": true,
+     "start": 7
+    },
+    {
+     "part": 2,
+     "body": "",
+     "audio": "Where shall we put these empty cartons?|A. I ordered ten.|B. They arrived flat.|C. By the recycling bin.",
+     "recording": "set-46-8",
+     "qs": [
+      {
+       "p": "Choose the best response.",
+       "o": [
+        "I ordered ten.",
+        "They arrived flat.",
+        "By the recycling bin."
+       ],
+       "a": "By the recycling bin.",
+       "e": "By chỉ vị trí bên cạnh. Số lượng không trả lời where."
+      }
+     ],
+     "hidden": true,
+     "start": 8
+    },
+    {
+     "part": 2,
+     "body": "",
+     "audio": "Do you want the receipt printed or emailed?|A. A digital copy is fine.|B. Two printers upstairs.|C. I received the parcel.",
+     "recording": "set-46-9",
+     "qs": [
+      {
+       "p": "Choose the best response.",
+       "o": [
+        "A digital copy is fine.",
+        "Two printers upstairs.",
+        "I received the parcel."
+       ],
+       "a": "A digital copy is fine.",
+       "e": "Digital copy tương ứng gửi email. Received chỉ gần âm receipt."
+      }
+     ],
+     "hidden": true,
+     "start": 9
+    },
+    {
+     "part": 2,
+     "body": "",
+     "audio": "Why is the west entrance locked?|A. Just past the fountain.|B. At seven sharp.|C. They're replacing the tiles.",
+     "recording": "set-46-10",
+     "qs": [
+      {
+       "p": "Choose the best response.",
+       "o": [
+        "Just past the fountain.",
+        "At seven sharp.",
+        "They're replacing the tiles."
+       ],
+       "a": "They're replacing the tiles.",
+       "e": "Việc sửa sàn giải thích lý do đóng lối. Hai lựa chọn kia chỉ nơi và giờ."
+      }
+     ],
+     "hidden": true,
+     "start": 10
+    },
+    {
+     "part": 2,
+     "body": "",
+     "audio": "Could you cover the counter for ten minutes?|A. It's made of oak.|B. The cover is blue.|C. Sure, once I finish this call.",
+     "recording": "set-46-11",
+     "qs": [
+      {
+       "p": "Choose the best response.",
+       "o": [
+        "It's made of oak.",
+        "The cover is blue.",
+        "Sure, once I finish this call."
+       ],
+       "a": "Sure, once I finish this call.",
+       "e": "Cover là trông thay, không phải cái bìa. Sure nhận lời có điều kiện."
+      }
+     ],
+     "hidden": true,
+     "start": 11
+    },
+    {
+     "part": 2,
+     "body": "",
+     "audio": "How often is the safety checklist updated?|A. Every quarter.|B. About four pages.|C. In the top drawer.",
+     "recording": "set-46-12",
+     "qs": [
+      {
+       "p": "Choose the best response.",
+       "o": [
+        "Every quarter.",
+        "About four pages.",
+        "In the top drawer."
+       ],
+       "a": "Every quarter.",
+       "e": "How often hỏi tần suất nên chọn chu kỳ mỗi quý."
+      }
+     ],
+     "hidden": true,
+     "start": 12
+    },
+    {
+     "part": 2,
+     "body": "",
+     "audio": "Has the courier been here yet?|A. A career in finance.|B. By express delivery.|C. There's a signed slip on your desk.",
+     "recording": "set-46-13",
+     "qs": [
+      {
+       "p": "Choose the best response.",
+       "o": [
+        "A career in finance.",
+        "By express delivery.",
+        "There's a signed slip on your desk."
+       ],
+       "a": "There's a signed slip on your desk.",
+       "e": "Phiếu có chữ ký gián tiếp xác nhận đã giao. Career gần âm courier."
+      }
+     ],
+     "hidden": true,
+     "start": 13
+    },
+    {
+     "part": 2,
+     "body": "",
+     "audio": "Which fabric did the client select?|A. The striped one.|B. At the client's office.|C. She left early.",
+     "recording": "set-46-14",
+     "qs": [
+      {
+       "p": "Choose the best response.",
+       "o": [
+        "The striped one.",
+        "At the client's office.",
+        "She left early."
+       ],
+       "a": "The striped one.",
+       "e": "One thay cho fabric và striped nhận diện mẫu."
+      }
+     ],
+     "hidden": true,
+     "start": 14
+    },
+    {
+     "part": 2,
+     "body": "",
+     "audio": "Would you mind moving your van?|A. I'll get my keys.|B. A moving speech.|C. We manufacture vans.",
+     "recording": "set-46-15",
+     "qs": [
+      {
+       "p": "Choose the best response.",
+       "o": [
+        "I'll get my keys.",
+        "A moving speech.",
+        "We manufacture vans."
+       ],
+       "a": "I'll get my keys.",
+       "e": "Đi lấy khóa ngụ ý đồng ý dời xe. Moving trong speech chỉ cảm xúc."
+      }
+     ],
+     "hidden": true,
+     "start": 15
+    },
+    {
+     "part": 2,
+     "body": "",
+     "audio": "Isn't the seminar on Wednesday?|A. It was moved to Friday.|B. In the seminar room.|C. Five speakers.",
+     "recording": "set-46-16",
+     "qs": [
+      {
+       "p": "Choose the best response.",
+       "o": [
+        "It was moved to Friday.",
+        "In the seminar room.",
+        "Five speakers."
+       ],
+       "a": "It was moved to Friday.",
+       "e": "Moved to sửa lại ngày, không hỏi phòng hay số người."
+      }
+     ],
+     "hidden": true,
+     "start": 16
+    },
+    {
+     "part": 2,
+     "body": "",
+     "audio": "How much did the replacement cable cost?|A. Three metres long.|B. It's under warranty.|C. To connect the monitor.",
+     "recording": "set-46-17",
+     "qs": [
+      {
+       "p": "Choose the best response.",
+       "o": [
+        "Three metres long.",
+        "It's under warranty.",
+        "To connect the monitor."
+       ],
+       "a": "It's under warranty.",
+       "e": "Bảo hành giải thích vì sao có thể không phải trả. Metres là độ dài."
+      }
+     ],
+     "hidden": true,
+     "start": 17
+    },
+    {
+     "part": 2,
+     "body": "",
+     "audio": "Let's get a table near the window.|A. I entered the figures.|B. Windows are on sale.|C. That one's just become free.",
+     "recording": "set-46-18",
+     "qs": [
+      {
+       "p": "Choose the best response.",
+       "o": [
+        "I entered the figures.",
+        "Windows are on sale.",
+        "That one's just become free."
+       ],
+       "a": "That one's just become free.",
+       "e": "Free là còn trống. Figures gợi bảng dữ liệu, sai nghĩa table."
+      }
+     ],
+     "hidden": true,
+     "start": 18
+    },
+    {
+     "part": 2,
+     "body": "",
+     "audio": "Who should I contact about travel expenses?|A. By overnight train.|B. Ask Nia in accounting.|C. I packed lightly.",
+     "recording": "set-46-19",
+     "qs": [
+      {
+       "p": "Choose the best response.",
+       "o": [
+        "By overnight train.",
+        "Ask Nia in accounting.",
+        "I packed lightly."
+       ],
+       "a": "Ask Nia in accounting.",
+       "e": "Tên và phòng ban trả lời who. Tàu chỉ phương tiện."
+      }
+     ],
+     "hidden": true,
+     "start": 19
+    },
+    {
+     "part": 2,
+     "body": "",
+     "audio": "Didn't you reserve a projector?|A. Yes, but the bulb blew.|B. A long-term project.|C. On the wall.",
+     "recording": "set-46-20",
+     "qs": [
+      {
+       "p": "Choose the best response.",
+       "o": [
+        "Yes, but the bulb blew.",
+        "A long-term project.",
+        "On the wall."
+       ],
+       "a": "Yes, but the bulb blew.",
+       "e": "Yes xác nhận đã đặt, but giải thích sự cố. Project khác projector."
+      }
+     ],
+     "hidden": true,
+     "start": 20
+    },
+    {
+     "part": 2,
+     "body": "",
+     "audio": "How do I renew my visitor pass?|A. Scan the code on the back.|B. A visitor from Madrid.|C. Half past nine.",
+     "recording": "set-46-21",
+     "qs": [
+      {
+       "p": "Choose the best response.",
+       "o": [
+        "Scan the code on the back.",
+        "A visitor from Madrid.",
+        "Half past nine."
+       ],
+       "a": "Scan the code on the back.",
+       "e": "How cần hướng dẫn thao tác. Past trong giờ chỉ gần âm pass."
+      }
+     ],
+     "hidden": true,
+     "start": 21
+    },
+    {
+     "part": 2,
+     "body": "",
+     "audio": "Shall I book one room or two?|A. The booking desk closes soon.|B. A book about architecture.|C. We're expecting separate groups.",
+     "recording": "set-46-22",
+     "qs": [
+      {
+       "p": "Choose the best response.",
+       "o": [
+        "The booking desk closes soon.",
+        "A book about architecture.",
+        "We're expecting separate groups."
+       ],
+       "a": "We're expecting separate groups.",
+       "e": "Các nhóm tách biệt gợi ý cần phòng riêng. Giờ đóng cửa không chọn số phòng."
+      }
+     ],
+     "hidden": true,
+     "start": 22
+    },
+    {
+     "part": 2,
+     "body": "",
+     "audio": "The printer's making a strange sound.|A. I'll call maintenance.|B. That sounds delicious.|C. Twenty copies yesterday.",
+     "recording": "set-46-23",
+     "qs": [
+      {
+       "p": "Choose the best response.",
+       "o": [
+        "I'll call maintenance.",
+        "That sounds delicious.",
+        "Twenty copies yesterday."
+       ],
+       "a": "I'll call maintenance.",
+       "e": "Nhận xét về sự cố cần hành động xử lý. Sounds delicious dùng cho món ăn."
+      }
+     ],
+     "hidden": true,
+     "start": 23
+    },
+    {
+     "part": 2,
+     "body": "",
+     "audio": "When does your lease expire?|A. A corner apartment.|B. At the end of June.|C. I live alone.",
+     "recording": "set-46-24",
+     "qs": [
+      {
+       "p": "Choose the best response.",
+       "o": [
+        "A corner apartment.",
+        "At the end of June.",
+        "I live alone."
+       ],
+       "a": "At the end of June.",
+       "e": "Expire hỏi mốc hết hạn, không hỏi loại nhà hay người ở cùng."
+      }
+     ],
+     "hidden": true,
+     "start": 24
+    },
+    {
+     "part": 2,
+     "body": "",
+     "audio": "Are applications still being accepted?|A. I applied some paint.|B. A new software package.|C. The deadline was yesterday.",
+     "recording": "set-46-25",
+     "qs": [
+      {
+       "p": "Choose the best response.",
+       "o": [
+        "I applied some paint.",
+        "A new software package.",
+        "The deadline was yesterday."
+       ],
+       "a": "The deadline was yesterday.",
+       "e": "Đã qua hạn ngụ ý không còn nhận. Application ở đây là hồ sơ."
+      }
+     ],
+     "hidden": true,
+     "start": 25
+    },
+    {
+     "part": 2,
+     "body": "",
+     "audio": "Why don't we take the stairs?|A. The upstairs tenant.|B. My ankle still hurts.|C. Two tickets please.",
+     "recording": "set-46-26",
+     "qs": [
+      {
+       "p": "Choose the best response.",
+       "o": [
+        "The upstairs tenant.",
+        "My ankle still hurts.",
+        "Two tickets please."
+       ],
+       "a": "My ankle still hurts.",
+       "e": "Why don't we là lời đề nghị. Đau chân là lý do từ chối."
+      }
+     ],
+     "hidden": true,
+     "start": 26
+    },
+    {
+     "part": 2,
+     "body": "",
+     "audio": "Who's leading the tour this afternoon?|A. It depends on who's available.|B. The leading brand.|C. Around the old town.",
+     "recording": "set-46-27",
+     "qs": [
+      {
+       "p": "Choose the best response.",
+       "o": [
+        "It depends on who's available.",
+        "The leading brand.",
+        "Around the old town."
+       ],
+       "a": "It depends on who's available.",
+       "e": "Người dẫn chưa xác định. Old town chỉ lộ trình."
+      }
+     ],
+     "hidden": true,
+     "start": 27
+    },
+    {
+     "part": 2,
+     "body": "",
+     "audio": "Can these samples be sent abroad?|A. At the sample counter.|B. A broad avenue.|C. Only with a customs form.",
+     "recording": "set-46-28",
+     "qs": [
+      {
+       "p": "Choose the best response.",
+       "o": [
+        "At the sample counter.",
+        "A broad avenue.",
+        "Only with a customs form."
+       ],
+       "a": "Only with a customs form.",
+       "e": "Only with nêu điều kiện xuất hàng. A broad gần âm abroad."
+      }
+     ],
+     "hidden": true,
+     "start": 28
+    },
+    {
+     "part": 2,
+     "body": "",
+     "audio": "Where did you learn to use that software?|A. It's easy to install.|B. At a weekend workshop.|C. The latest version.",
+     "recording": "set-46-29",
+     "qs": [
+      {
+       "p": "Choose the best response.",
+       "o": [
+        "It's easy to install.",
+        "At a weekend workshop.",
+        "The latest version."
+       ],
+       "a": "At a weekend workshop.",
+       "e": "Workshop là nơi học. Cài đặt và phiên bản không chỉ địa điểm."
+      }
+     ],
+     "hidden": true,
+     "start": 29
+    },
+    {
+     "part": 2,
+     "body": "",
+     "audio": "The bakery needs another driver, doesn't it?|A. Fresh bread daily.|B. They just advertised the position.|C. The road was closed.",
+     "recording": "set-46-30",
+     "qs": [
+      {
+       "p": "Choose the best response.",
+       "o": [
+        "Fresh bread daily.",
+        "They just advertised the position.",
+        "The road was closed."
+       ],
+       "a": "They just advertised the position.",
+       "e": "Đăng tuyển là bằng chứng cho nhu cầu nhân sự. Hai đáp án kia chỉ liên quan từ riêng lẻ."
+      }
+     ],
+     "hidden": true,
+     "start": 30
+    },
+    {
+     "part": 3,
+     "body": "",
+     "audio": "Our lift inspection is scheduled for noon, right?|Actually the inspector's running late. Can we give him access at two?|That's when the movers arrive. I'll ask them to use the loading ramp instead.",
+     "recording": "set-46-31",
+     "qs": [
+      {
+       "p": "What is being inspected?",
+       "o": [
+        "A ramp",
+        "A truck",
+        "A boiler",
+        "A lift"
+       ],
+       "a": "A lift",
+       "e": "Lift inspection chỉ kiểm tra thang máy, ramp là đường thay thế."
+      },
+      {
+       "p": "Why change the time?",
+       "o": [
+        "Bad weather",
+        "A delay",
+        "A strike",
+        "A holiday"
+       ],
+       "a": "A delay",
+       "e": "Running late nghĩa là đến trễ, không phải chạy bộ."
+      },
+      {
+       "p": "Who will receive instructions?",
+       "o": [
+        "Cooks",
+        "Guests",
+        "Investors",
+        "Movers"
+       ],
+       "a": "Movers",
+       "e": "Them thay cho movers vừa được nhắc lúc hai giờ."
+      }
+     ],
+     "start": 31
+    },
+    {
+     "part": 3,
+     "body": "",
+     "audio": "I ordered a walnut frame, but this one looks almost black.|That's our ebony finish. May I see your order number?|Here, it's on my phone.|Thanks. I'll have the right frame delivered without charge.",
+     "recording": "set-46-32",
+     "qs": [
+      {
+       "p": "What is wrong?",
+       "o": [
+        "The price",
+        "The dimensions",
+        "The quantity",
+        "The colour"
+       ],
+       "a": "The colour",
+       "e": "Walnut và ebony là hai màu hoàn thiện khác nhau."
+      },
+      {
+       "p": "What does the customer show?",
+       "o": [
+        "A map",
+        "A bank card",
+        "A licence",
+        "An order number"
+       ],
+       "a": "An order number",
+       "e": "Here trả lời yêu cầu xem mã đơn, điện thoại chỉ là phương tiện."
+      },
+      {
+       "p": "What is offered?",
+       "o": [
+        "A cash prize",
+        "A larger frame",
+        "A refund",
+        "Free delivery"
+       ],
+       "a": "Free delivery",
+       "e": "Delivered without charge là miễn phí giao, không phải hoàn tiền."
+      }
+     ],
+     "start": 34
+    },
+    {
+     "part": 3,
+     "body": "",
+     "audio": "We're nearly out of basil for tonight's special.|The market closes in ten minutes. Could we use parsley?|The chef wants the original recipe. I'll call the greenhouse next door.",
+     "recording": "set-46-33",
+     "qs": [
+      {
+       "p": "Where do they probably work?",
+       "o": [
+        "A school office",
+        "A restaurant",
+        "A factory",
+        "A bank"
+       ],
+       "a": "A restaurant",
+       "e": "Chef và tonight's special gợi nhà hàng."
+      },
+      {
+       "p": "What substitute is proposed?",
+       "o": [
+        "Basil",
+        "Parsley",
+        "Butter",
+        "Garlic"
+       ],
+       "a": "Parsley",
+       "e": "Use parsley là đề xuất thay húng quế đang thiếu."
+      },
+      {
+       "p": "Why contact a neighbour?",
+       "o": [
+        "To hire staff",
+        "To obtain an ingredient",
+        "To return equipment",
+        "To pay rent"
+       ],
+       "a": "To obtain an ingredient",
+       "e": "Cần giữ công thức nên phải tìm thêm húng quế."
+      }
+     ],
+     "start": 37
+    },
+    {
+     "part": 3,
+     "body": "",
+     "audio": "Did your train tickets come through by email?|Yes, but both seats are in the quiet carriage. We have a conference call during the journey.|Let's change carriages at the ticket office before boarding.",
+     "recording": "set-46-34",
+     "qs": [
+      {
+       "p": "How were tickets received?",
+       "o": [
+        "By post",
+        "By courier",
+        "By email",
+        "In person"
+       ],
+       "a": "By email",
+       "e": "Yes xác nhận email. Quầy vé là bước tiếp."
+      },
+      {
+       "p": "What is the concern?",
+       "o": [
+        "The fare increased",
+        "The train is late",
+        "A call could disturb people",
+        "Seats are unavailable"
+       ],
+       "a": "A call could disturb people",
+       "e": "Cuộc gọi xung đột với quy định giữ yên tĩnh."
+      },
+      {
+       "p": "Where will they go next?",
+       "o": [
+        "A hotel",
+        "A ticket office",
+        "A car park",
+        "A conference hall"
+       ],
+       "a": "A ticket office",
+       "e": "Before boarding xác định đến quầy trước khi lên tàu."
+      }
+     ],
+     "start": 40
+    },
+    {
+     "part": 3,
+     "body": "",
+     "audio": "I can't read the serial number on this pump. The label's worn off.|Look inside the service manual. I copied it there during installation.|Great. The supplier needs it before sending a replacement valve.",
+     "recording": "set-46-35",
+     "qs": [
+      {
+       "p": "What damaged item is mentioned?",
+       "o": [
+        "A hose",
+        "A label",
+        "A screen",
+        "A tap"
+       ],
+       "a": "A label",
+       "e": "Worn off nghĩa là nhãn bị mòn mất chữ."
+      },
+      {
+       "p": "Where was the number copied?",
+       "o": [
+        "On a wall",
+        "In a manual",
+        "On a receipt",
+        "In a calendar"
+       ],
+       "a": "In a manual",
+       "e": "There chỉ service manual, không phải nhãn ban đầu."
+      },
+      {
+       "p": "What part is needed?",
+       "o": [
+        "A valve",
+        "A motor",
+        "A fan",
+        "A switch"
+       ],
+       "a": "A valve",
+       "e": "Replacement valve là van thay thế cho máy bơm."
+      }
+     ],
+     "start": 43
+    },
+    {
+     "part": 3,
+     "body": "",
+     "audio": "The portrait session is tomorrow and the garden is flooded.|The hotel's glass lobby gets lovely morning light. I'll ask permission to use it.|Good idea. I'll tell the family to arrive at nine rather than eleven.",
+     "recording": "set-46-36",
+     "qs": [
+      {
+       "p": "What is planned?",
+       "o": [
+        "A banquet",
+        "A photo shoot",
+        "A garden tour",
+        "A concert"
+       ],
+       "a": "A photo shoot",
+       "e": "Portrait session là buổi chụp chân dung."
+      },
+      {
+       "p": "Why suggest the lobby?",
+       "o": [
+        "Lower rent",
+        "More parking",
+        "Natural lighting",
+        "Free drinks"
+       ],
+       "a": "Natural lighting",
+       "e": "Morning light là ưu điểm được nêu của sảnh kính."
+      },
+      {
+       "p": "What will the family be told?",
+       "o": [
+        "To arrive earlier",
+        "To bring towels",
+        "To cancel a trip",
+        "To buy tickets"
+       ],
+       "a": "To arrive earlier",
+       "e": "Đổi từ 11 sang 9 là sớm hơn hai giờ."
+      }
+     ],
+     "start": 46
+    },
+    {
+     "part": 3,
+     "body": "",
+     "audio": "Your gym membership includes two guest passes each month.|Could I use both this Sunday? My cousins are visiting.|Certainly. Just enter their names in the app by Saturday evening.",
+     "recording": "set-46-37",
+     "qs": [
+      {
+       "p": "What is included each month?",
+       "o": [
+        "Three lessons",
+        "Two guest passes",
+        "A locker key",
+        "A meal"
+       ],
+       "a": "Two guest passes",
+       "e": "Two guest passes là hai suất cho khách đi cùng."
+      },
+      {
+       "p": "Who is visiting?",
+       "o": [
+        "Relatives",
+        "Clients",
+        "Reporters",
+        "Coaches"
+       ],
+       "a": "Relatives",
+       "e": "Cousins thuộc nhóm họ hàng."
+      },
+      {
+       "p": "What must happen by Saturday evening?",
+       "o": [
+        "Fees must be refunded",
+        "A class must end",
+        "A room must open",
+        "Names must be registered"
+       ],
+       "a": "Names must be registered",
+       "e": "Nhập tên trước hạn, còn buổi tập vào Chủ nhật."
+      }
+     ],
+     "start": 49
+    },
+    {
+     "part": 3,
+     "body": "",
+     "audio": "Has anyone tested the new checkout page on a phone?|I did. The payment button disappears when the keyboard opens.|Can you send me a screenshot? I'll attach it to the bug report.",
+     "recording": "set-46-38",
+     "qs": [
+      {
+       "p": "What was tested?",
+       "o": [
+        "A cash drawer",
+        "A mobile web page",
+        "A charger",
+        "A scanner"
+       ],
+       "a": "A mobile web page",
+       "e": "Checkout page trên điện thoại là trang web thanh toán."
+      },
+      {
+       "p": "When does the problem occur?",
+       "o": [
+        "When typing begins",
+        "After delivery",
+        "At closing time",
+        "Before signing in"
+       ],
+       "a": "When typing begins",
+       "e": "Khi bàn phím mở để nhập liệu thì nút biến mất."
+      },
+      {
+       "p": "What is requested?",
+       "o": [
+        "A signature",
+        "A password",
+        "A receipt",
+        "A screenshot"
+       ],
+       "a": "A screenshot",
+       "e": "Ảnh chụp màn hình sẽ làm bằng chứng cho báo lỗi."
+      }
+     ],
+     "start": 52
+    },
+    {
+     "part": 3,
+     "body": "",
+     "audio": "The client loves the brochure, except for the map on page five.|Is the address incorrect?|No, the labels are too small. Could we drop the decorative border to make room?|I'll send a larger version this afternoon.",
+     "recording": "set-46-39",
+     "qs": [
+      {
+       "p": "What is being discussed?",
+       "o": [
+        "A textbook",
+        "A menu",
+        "A contract",
+        "A brochure"
+       ],
+       "a": "A brochure",
+       "e": "Brochure là tập giới thiệu, bản đồ chỉ là một phần."
+      },
+      {
+       "p": "What concerns the client?",
+       "o": [
+        "A wrong address",
+        "Small lettering",
+        "Missing pages",
+        "The paper colour"
+       ],
+       "a": "Small lettering",
+       "e": "No bác lỗi địa chỉ. Labels too small chỉ kích cỡ chữ."
+      },
+      {
+       "p": "What may be removed?",
+       "o": [
+        "A street",
+        "A logo",
+        "A border",
+        "A photograph"
+       ],
+       "a": "A border",
+       "e": "Drop the decorative border là bỏ đường viền lấy chỗ."
+      }
+     ],
+     "start": 55
+    },
+    {
+     "part": 3,
+     "body": "",
+     "audio": "I thought the warehouse sale ended yesterday.|We extended it through Monday because the storm kept people away.|Good. Could you set aside two of those folding desks until I get there?|We can't reserve sale items, I'm afraid.",
+     "recording": "set-46-40",
+     "qs": [
+      {
+       "p": "Why was the sale extended?",
+       "o": [
+        "Poor weather",
+        "Extra staff",
+        "A new warehouse",
+        "A public holiday"
+       ],
+       "a": "Poor weather",
+       "e": "Storm khiến khách không tới nên phải kéo dài đợt bán."
+      },
+      {
+       "p": "What does the caller want?",
+       "o": [
+        "Chairs",
+        "Lamps",
+        "Desks",
+        "Shelves"
+       ],
+       "a": "Desks",
+       "e": "Folding desks là bàn có thể gấp."
+      },
+      {
+       "p": "What policy is mentioned?",
+       "o": [
+        "No card payments",
+        "No holds on discounted goods",
+        "Free assembly",
+        "Unlimited returns"
+       ],
+       "a": "No holds on discounted goods",
+       "e": "Cannot reserve sale items nghĩa là không giữ trước hàng giảm giá."
+      }
+     ],
+     "start": 58
+    },
+    {
+     "part": 3,
+     "body": "",
+     "audio": "Our first aid certificates expire in August.|The July course is full, but the trainer can come here in June if eight people enrol.|There are six of us in shipping. I'll invite the two new receptionists.",
+     "recording": "set-46-41",
+     "qs": [
+      {
+       "p": "What training is needed?",
+       "o": [
+        "Driving",
+        "Accounting",
+        "First aid",
+        "Sales"
+       ],
+       "a": "First aid",
+       "e": "First aid certificates xác định kỹ năng cần gia hạn."
+      },
+      {
+       "p": "When could on-site training occur?",
+       "o": [
+        "July",
+        "August",
+        "June",
+        "September"
+       ],
+       "a": "June",
+       "e": "Tháng Sáu có thể tới tận nơi. Tháng Bảy đầy, tháng Tám hết hạn."
+      },
+      {
+       "p": "Why invite receptionists?",
+       "o": [
+        "To reach minimum attendance",
+        "To replace the trainer",
+        "To arrange transport",
+        "To take minutes"
+       ],
+       "a": "To reach minimum attendance",
+       "e": "Sáu người cộng hai lễ tân vừa đủ mức tám người."
+      }
+     ],
+     "start": 61
+    },
+    {
+     "part": 3,
+     "body": "",
+     "audio": "Can you check the readings on the cold room sensor?|It's showing twelve degrees, but my handheld thermometer says four.|Move the dairy products to the spare fridge until the technician confirms which is accurate.",
+     "recording": "set-46-42",
+     "qs": [
+      {
+       "p": "What discrepancy is reported?",
+       "o": [
+        "Order totals",
+        "Temperature readings",
+        "Staff hours",
+        "Delivery dates"
+       ],
+       "a": "Temperature readings",
+       "e": "Hai thiết bị báo 12 và 4 độ nên số đo không khớp."
+      },
+      {
+       "p": "What will be moved?",
+       "o": [
+        "Dairy goods",
+        "Furniture",
+        "Tools",
+        "Flowers"
+       ],
+       "a": "Dairy goods",
+       "e": "Dairy products là thực phẩm từ sữa."
+      },
+      {
+       "p": "Who will check the devices?",
+       "o": [
+        "A chef",
+        "A technician",
+        "A driver",
+        "A cashier"
+       ],
+       "a": "A technician",
+       "e": "Technician sẽ xác định thiết bị nào đo chính xác."
+      }
+     ],
+     "start": 64
+    },
+    {
+     "part": 3,
+     "body": "",
+     "audio": "The last speaker has cancelled her flight. She can't be here for the panel.|Could she join by video from home?|Yes, but we'll need a microphone for questions from the audience.|I'll borrow one from the lecture theatre.",
+     "recording": "set-46-43",
+     "qs": [
+      {
+       "p": "Who cannot attend in person?",
+       "o": [
+        "A pilot",
+        "A speaker",
+        "A caterer",
+        "A security guard"
+       ],
+       "a": "A speaker",
+       "e": "Diễn giả cuối không thể có mặt trực tiếp."
+      },
+      {
+       "p": "What alternative is accepted?",
+       "o": [
+        "A written test",
+        "A later flight",
+        "A video link",
+        "A shorter lunch"
+       ],
+       "a": "A video link",
+       "e": "Yes đồng ý tham gia trực tuyến từ nhà."
+      },
+      {
+       "p": "What will be borrowed?",
+       "o": [
+        "A camera",
+        "A screen",
+        "A computer",
+        "A microphone"
+       ],
+       "a": "A microphone",
+       "e": "One thay microphone để truyền câu hỏi của khán giả."
+      }
+     ],
+     "start": 67
+    },
+    {
+     "part": 4,
+     "body": "",
+     "audio": "This is a reminder for residents of Oak Court. Water will be turned off between nine and eleven tomorrow morning while a damaged pipe is replaced. Please fill a few containers tonight. The laundry room will remain closed until noon for cleaning.",
+     "recording": "set-46-44",
+     "qs": [
+      {
+       "p": "Who is addressed?",
+       "o": [
+        "Plumbers",
+        "Tourists",
+        "Residents",
+        "Pilots"
+       ],
+       "a": "Residents",
+       "e": "Residents là cư dân được thông báo ngay đầu bài."
+      },
+      {
+       "p": "How long will the water be off?",
+       "o": [
+        "One hour",
+        "Two hours",
+        "Three hours",
+        "Four hours"
+       ],
+       "a": "Two hours",
+       "e": "Từ 9 đến 11 là hai giờ. Trưa là giờ phòng giặt mở."
+      },
+      {
+       "p": "What should listeners do tonight?",
+       "o": [
+        "Pay rent",
+        "Store water",
+        "Move cars",
+        "Clean the laundry"
+       ],
+       "a": "Store water",
+       "e": "Fill containers là đổ nước vào đồ chứa để dự trữ."
+      }
+     ],
+     "start": 70
+    },
+    {
+     "part": 4,
+     "body": "",
+     "audio": "Welcome aboard the island ferry. Today's crossing will take forty minutes, ten minutes longer than normal because we're avoiding a sailing race. The snack bar is upstairs. Please keep your tickets handy for inspection when you leave the vessel.",
+     "recording": "set-46-45",
+     "qs": [
+      {
+       "p": "What is the usual journey time?",
+       "o": [
+        "Forty minutes",
+        "Thirty minutes",
+        "Fifty minutes",
+        "Ten minutes"
+       ],
+       "a": "Thirty minutes",
+       "e": "Hôm nay 40 phút, hơn thường lệ 10 nên bình thường là 30."
+      },
+      {
+       "p": "What affects the route?",
+       "o": [
+        "A broken engine",
+        "Fog",
+        "A bridge closure",
+        "A sporting event"
+       ],
+       "a": "A sporting event",
+       "e": "Sailing race là sự kiện thể thao cần tránh."
+      },
+      {
+       "p": "When are tickets checked?",
+       "o": [
+        "Before booking",
+        "Upon leaving",
+        "At lunch",
+        "At midnight"
+       ],
+       "a": "Upon leaving",
+       "e": "When you leave nghĩa là lúc rời phà."
+      }
+     ],
+     "start": 73
+    },
+    {
+     "part": 4,
+     "body": "",
+     "audio": "Thanks for calling Reed Dental. We've moved to the second floor of Milton House opposite the post office. For urgent appointments, press one. For copies of treatment records, press two. Please note that our former number will stop working next month.",
+     "recording": "set-46-46",
+     "qs": [
+      {
+       "p": "What business is this?",
+       "o": [
+        "A post office",
+        "A law firm",
+        "A dental clinic",
+        "A bank"
+       ],
+       "a": "A dental clinic",
+       "e": "Dental và treatment records xác định nha khoa. Bưu điện là mốc đường."
+      },
+      {
+       "p": "What does pressing two request?",
+       "o": [
+        "An urgent visit",
+        "Directions",
+        "A refund",
+        "Records"
+       ],
+       "a": "Records",
+       "e": "Phím hai dành cho hồ sơ, phím một cho hẹn gấp."
+      },
+      {
+       "p": "What will change next month?",
+       "o": [
+        "The office will move again",
+        "An old phone number will expire",
+        "Fees will fall",
+        "A dentist will retire"
+       ],
+       "a": "An old phone number will expire",
+       "e": "Former number stop working là số cũ ngừng hoạt động."
+      }
+     ],
+     "start": 76
+    },
+    {
+     "part": 4,
+     "body": "",
+     "audio": "Before we open the museum shop, please remove the calendars from the front display. The publisher printed the wrong dates for several holidays. Put them in the storeroom, not in the recycling bin. We need to return every copy to receive credit.",
+     "recording": "set-46-47",
+     "qs": [
+      {
+       "p": "Where are the listeners employed?",
+       "o": [
+        "A paper mill",
+        "A school",
+        "A hotel",
+        "A museum shop"
+       ],
+       "a": "A museum shop",
+       "e": "Museum shop là nơi sắp mở cửa."
+      },
+      {
+       "p": "What is wrong with the calendars?",
+       "o": [
+        "Some dates are incorrect",
+        "The covers are torn",
+        "The price is missing",
+        "The pictures are blurred"
+       ],
+       "a": "Some dates are incorrect",
+       "e": "Wrong dates chỉ sai ngày lễ, không phải lỗi ảnh."
+      },
+      {
+       "p": "Why keep every copy?",
+       "o": [
+        "To give gifts",
+        "To obtain credit",
+        "To decorate offices",
+        "To count visitors"
+       ],
+       "a": "To obtain credit",
+       "e": "Trả đủ là điều kiện để được ghi có khoản tiền hàng."
+      }
+     ],
+     "start": 79
+    },
+    {
+     "part": 4,
+     "body": "",
+     "audio": "You're listening to City Radio. The annual lantern walk has been postponed until Sunday because strong winds are expected on Saturday. It will still start at the fountain at dusk. Children can collect free paper lanterns from the library from three onwards.",
+     "recording": "set-46-48",
+     "qs": [
+      {
+       "p": "What has changed?",
+       "o": [
+        "The starting point",
+        "The broadcaster",
+        "The ticket price",
+        "The day"
+       ],
+       "a": "The day",
+       "e": "Postponed until Sunday là đổi ngày. Still xác nhận điểm đi không đổi."
+      },
+      {
+       "p": "Where will the walk begin?",
+       "o": [
+        "At a fountain",
+        "At the library",
+        "At a stadium",
+        "At a school"
+       ],
+       "a": "At a fountain",
+       "e": "Thư viện phát đèn, đài phun mới là điểm xuất phát."
+      },
+      {
+       "p": "What is available without charge?",
+       "o": [
+        "Lanterns",
+        "Meals",
+        "Bus rides",
+        "Umbrellas"
+       ],
+       "a": "Lanterns",
+       "e": "Free paper lanterns là đèn giấy miễn phí cho trẻ em."
+      }
+     ],
+     "start": 82
+    },
+    {
+     "part": 4,
+     "body": "",
+     "audio": "Hi Omar, it's Cass from purchasing. The supplier can deliver the office chairs on Tuesday, provided we confirm the colour by noon today. I've left the fabric samples with your assistant. Please text me your choice as I'll be in a meeting all morning.",
+     "recording": "set-46-49",
+     "qs": [
+      {
+       "p": "Which department does Cass work in?",
+       "o": [
+        "Design",
+        "Payroll",
+        "Shipping",
+        "Purchasing"
+       ],
+       "a": "Purchasing",
+       "e": "From purchasing giới thiệu phòng mua hàng."
+      },
+      {
+       "p": "What decision is required?",
+       "o": [
+        "A colour",
+        "A quantity",
+        "A venue",
+        "A chair height"
+       ],
+       "a": "A colour",
+       "e": "Confirm the colour là điều kiện giao hàng thứ Ba."
+      },
+      {
+       "p": "How should Omar reply?",
+       "o": [
+        "By text",
+        "In person",
+        "By letter",
+        "By fax"
+       ],
+       "a": "By text",
+       "e": "Text me yêu cầu nhắn tin vì Cass đang họp."
+      }
+     ],
+     "start": 85
+    },
+    {
+     "part": 4,
+     "body": "",
+     "audio": "On today's factory tour, stay inside the yellow lines. The machines on your right cut sheets of glass to size. We normally stop here for photos, but a confidential prototype is being tested nearby. You'll have a chance to take pictures in the showroom instead.",
+     "recording": "set-46-50",
+     "qs": [
+      {
+       "p": "What material is processed?",
+       "o": [
+        "Steel",
+        "Leather",
+        "Clay",
+        "Glass"
+       ],
+       "a": "Glass",
+       "e": "Sheets of glass là các tấm kính được cắt."
+      },
+      {
+       "p": "Why are photos restricted here?",
+       "o": [
+        "The lighting is poor",
+        "A camera broke",
+        "A secret design is being tested",
+        "The tour is late"
+       ],
+       "a": "A secret design is being tested",
+       "e": "Confidential prototype là mẫu thử cần giữ bí mật."
+      },
+      {
+       "p": "Where can visitors take pictures?",
+       "o": [
+        "The showroom",
+        "The cutting area",
+        "The car park",
+        "The laboratory"
+       ],
+       "a": "The showroom",
+       "e": "Instead chuyển địa điểm chụp sang phòng trưng bày."
+      }
+     ],
+     "start": 88
+    },
+    {
+     "part": 4,
+     "body": "",
+     "audio": "Good news for downtown cyclists. Starting in May, the station garage will offer indoor bicycle parking on its lowest level. The first hour is free. For longer stays, buy a day pass from the machine next to the lift. Monthly passes will be introduced in July.",
+     "recording": "set-46-51",
+     "qs": [
+      {
+       "p": "What begins in May?",
+       "o": [
+        "A train route",
+        "A repair class",
+        "Monthly ticket sales",
+        "Indoor bicycle parking"
+       ],
+       "a": "Indoor bicycle parking",
+       "e": "Tháng Năm mở nơi giữ xe, tháng Bảy mới bán vé tháng."
+      },
+      {
+       "p": "What costs nothing?",
+       "o": [
+        "A full day",
+        "A whole month",
+        "Equipment rental",
+        "The first hour"
+       ],
+       "a": "The first hour",
+       "e": "First hour giới hạn thời gian miễn phí ở một giờ."
+      },
+      {
+       "p": "Where is the ticket machine?",
+       "o": [
+        "On the platform",
+        "At a bus stop",
+        "Inside a shop",
+        "Beside the lift"
+       ],
+       "a": "Beside the lift",
+       "e": "Next to đồng nghĩa beside, chỉ vị trí cạnh thang máy."
+      }
+     ],
+     "start": 91
+    },
+    {
+     "part": 4,
+     "body": "",
+     "audio": "I'm pleased to announce that our design team won the regional packaging award. The judges singled out our refillable soap bottle for its simple locking mechanism. The prize money will fund a summer internship. Applications will open on our careers page next week.",
+     "recording": "set-46-52",
+     "qs": [
+      {
+       "p": "What was recognised?",
+       "o": [
+        "A container design",
+        "A sales record",
+        "A training course",
+        "A television ad"
+       ],
+       "a": "A container design",
+       "e": "Chai xà phòng đạt giải thiết kế bao bì."
+      },
+      {
+       "p": "What impressed the judges?",
+       "o": [
+        "A low price",
+        "A bright label",
+        "A large capacity",
+        "A simple lock"
+       ],
+       "a": "A simple lock",
+       "e": "Singled out vì locking mechanism đơn giản, không nói giá."
+      },
+      {
+       "p": "How will the prize be used?",
+       "o": [
+        "To pay a fine",
+        "To buy land",
+        "To replace machinery",
+        "To fund an internship"
+       ],
+       "a": "To fund an internship",
+       "e": "Fund nghĩa là tài trợ kỳ thực tập mùa hè."
+      }
+     ],
+     "start": 94
+    },
+    {
+     "part": 4,
+     "body": "",
+     "audio": "Before you check out, remember that our airport shuttle now leaves from the conference centre behind the hotel. The usual pickup area is being paved. Allow five minutes to walk there. If you have heavy luggage, dial zero and a porter will come to your room.",
+     "recording": "set-46-53",
+     "qs": [
+      {
+       "p": "Who is listening?",
+       "o": [
+        "Airline pilots",
+        "Construction crews",
+        "Hotel guests",
+        "Conference speakers only"
+       ],
+       "a": "Hotel guests",
+       "e": "Check out và your room cho thấy người đang ở khách sạn."
+      },
+      {
+       "p": "Why was the pickup point moved?",
+       "o": [
+        "A delayed flight",
+        "An exhibition",
+        "A parking fee",
+        "Paving work"
+       ],
+       "a": "Paving work",
+       "e": "Usual area is being paved nghĩa là đang thi công lát đường."
+      },
+      {
+       "p": "How can guests request baggage assistance?",
+       "o": [
+        "Dial zero",
+        "Visit the airport",
+        "Wait outside",
+        "Email the driver"
+       ],
+       "a": "Dial zero",
+       "e": "Dial zero gọi nhân viên hành lý tới phòng."
+      }
+     ],
+     "start": 97
+    }
+   ],
+   "n": 100
+  },
+  {
+   "name": "Reading",
+   "min": 75,
+   "blocks": [
+    {
+     "part": 5,
+     "body": "",
+     "audio": "",
+     "qs": [
+      {
+       "p": "All visitors must sign in before ___ the laboratory.",
+       "o": [
+        "entered",
+        "enter",
+        "entrance",
+        "entering"
+       ],
+       "a": "entering",
+       "e": "Khách phải đăng ký trước khi vào phòng thí nghiệm. Before theo sau bằng V-ing khi lược chủ ngữ."
+      }
+     ],
+     "start": 0
+    },
+    {
+     "part": 5,
+     "body": "",
+     "audio": "",
+     "qs": [
+      {
+       "p": "The roof repairs were completed two days ahead ___ schedule.",
+       "o": [
+        "at",
+        "of",
+        "from",
+        "with"
+       ],
+       "a": "of",
+       "e": "Sửa mái xong sớm hai ngày. Ahead of schedule là trước tiến độ."
+      }
+     ],
+     "start": 1
+    },
+    {
+     "part": 5,
+     "body": "",
+     "audio": "",
+     "qs": [
+      {
+       "p": "Each of the sample bottles ___ a unique barcode.",
+       "o": [
+        "have",
+        "having",
+        "to have",
+        "has"
+       ],
+       "a": "has",
+       "e": "Mỗi chai có mã riêng. Chủ ngữ each số ít dù bottles số nhiều."
+      }
+     ],
+     "start": 2
+    },
+    {
+     "part": 5,
+     "body": "",
+     "audio": "",
+     "qs": [
+      {
+       "p": "Ms. Wu explained the procedure so ___ that no one needed assistance.",
+       "o": [
+        "clearly",
+        "clear",
+        "clarity",
+        "clears"
+       ],
+       "a": "clearly",
+       "e": "Bà Wu giải thích rõ đến mức không ai cần trợ giúp. Trạng từ bổ nghĩa explained."
+      }
+     ],
+     "start": 3
+    },
+    {
+     "part": 5,
+     "body": "",
+     "audio": "",
+     "qs": [
+      {
+       "p": "The revised quote is valid ___ the end of September.",
+       "o": [
+        "during",
+        "while",
+        "within",
+        "until"
+       ],
+       "a": "until",
+       "e": "Báo giá có hiệu lực đến hết tháng Chín. Until chỉ điểm kết thúc trạng thái."
+      }
+     ],
+     "start": 4
+    },
+    {
+     "part": 5,
+     "body": "",
+     "audio": "",
+     "qs": [
+      {
+       "p": "Please send the signed forms directly to ___.",
+       "o": [
+        "my",
+        "me",
+        "mine",
+        "myself"
+       ],
+       "a": "me",
+       "e": "Gửi thẳng mẫu đã ký cho tôi. Sau giới từ to cần tân ngữ, không dùng phản thân vì chủ ngữ ngầm là you."
+      }
+     ],
+     "start": 5
+    },
+    {
+     "part": 5,
+     "body": "",
+     "audio": "",
+     "qs": [
+      {
+       "p": "The technician identified the ___ of the unusual vibration.",
+       "o": [
+        "causal",
+        "caused",
+        "causing",
+        "cause"
+       ],
+       "a": "cause",
+       "e": "Kỹ thuật viên tìm ra nguyên nhân rung bất thường. The cause of là cụm danh từ."
+      }
+     ],
+     "start": 6
+    },
+    {
+     "part": 5,
+     "body": "",
+     "audio": "",
+     "qs": [
+      {
+       "p": "___ the heavy rain, every outdoor stall opened on time.",
+       "o": [
+        "Although",
+        "Despite",
+        "Because",
+        "Even"
+       ],
+       "a": "Despite",
+       "e": "Dù mưa lớn, mọi quầy mở đúng giờ. Despite nhận cụm danh từ, although cần mệnh đề."
+      }
+     ],
+     "start": 7
+    },
+    {
+     "part": 5,
+     "body": "",
+     "audio": "",
+     "qs": [
+      {
+       "p": "The software automatically ___ duplicate entries in the database.",
+       "o": [
+        "detecting",
+        "detection",
+        "detects",
+        "detect"
+       ],
+       "a": "detects",
+       "e": "Phần mềm tự phát hiện mục trùng. Software là chủ ngữ số ít cần động từ chia hiện tại."
+      }
+     ],
+     "start": 8
+    },
+    {
+     "part": 5,
+     "body": "",
+     "audio": "",
+     "qs": [
+      {
+       "p": "Applicants ___ references are missing will be contacted by phone.",
+       "o": [
+        "who",
+        "whom",
+        "whose",
+        "which"
+       ],
+       "a": "whose",
+       "e": "Ứng viên thiếu thông tin người giới thiệu sẽ được gọi. Whose thể hiện sở hữu trước references."
+      }
+     ],
+     "start": 9
+    },
+    {
+     "part": 5,
+     "body": "",
+     "audio": "",
+     "qs": [
+      {
+       "p": "We have received very ___ feedback on the new logo so far.",
+       "o": [
+        "little",
+        "few",
+        "many",
+        "several"
+       ],
+       "a": "little",
+       "e": "Đến nay chúng tôi nhận rất ít phản hồi. Feedback không đếm được nên dùng little."
+      }
+     ],
+     "start": 10
+    },
+    {
+     "part": 5,
+     "body": "",
+     "audio": "",
+     "qs": [
+      {
+       "p": "The west wing is considerably ___ than the original building.",
+       "o": [
+        "wider",
+        "widest",
+        "wide",
+        "widely"
+       ],
+       "a": "wider",
+       "e": "Cánh phía tây rộng hơn đáng kể. Than đòi hỏi dạng so sánh hơn."
+      }
+     ],
+     "start": 11
+    },
+    {
+     "part": 5,
+     "body": "",
+     "audio": "",
+     "qs": [
+      {
+       "p": "The caterer agreed ___ vegetarian meals at no extra cost.",
+       "o": [
+        "providing",
+        "provided",
+        "to provide",
+        "provides"
+       ],
+       "a": "to provide",
+       "e": "Nhà cung cấp đồng ý phục vụ món chay miễn phụ phí. Agree đi với to V."
+      }
+     ],
+     "start": 12
+    },
+    {
+     "part": 5,
+     "body": "",
+     "audio": "",
+     "qs": [
+      {
+       "p": "Neither the invoice ___ the packing slip lists a return address.",
+       "o": [
+        "nor",
+        "or",
+        "and",
+        "but"
+       ],
+       "a": "nor",
+       "e": "Cả hóa đơn lẫn phiếu đóng gói đều không ghi địa chỉ trả hàng. Neither đi đôi với nor."
+      }
+     ],
+     "start": 13
+    },
+    {
+     "part": 5,
+     "body": "",
+     "audio": "",
+     "qs": [
+      {
+       "p": "The hotel offers a ___ shuttle to the railway station.",
+       "o": [
+        "compliment",
+        "complimentary",
+        "complimented",
+        "compliments"
+       ],
+       "a": "complimentary",
+       "e": "Khách sạn có xe miễn phí tới ga. Complimentary trước danh từ mang nghĩa miễn phí."
+      }
+     ],
+     "start": 14
+    },
+    {
+     "part": 5,
+     "body": "",
+     "audio": "",
+     "qs": [
+      {
+       "p": "By the time the guests arrived, the staff ___ the tables.",
+       "o": [
+        "had arranged",
+        "will arrange",
+        "arrange",
+        "are arranging"
+       ],
+       "a": "had arranged",
+       "e": "Nhân viên đã xếp bàn trước khi khách đến. Dùng quá khứ hoàn thành cho hành động trước mốc quá khứ."
+      }
+     ],
+     "start": 15
+    },
+    {
+     "part": 5,
+     "body": "",
+     "audio": "",
+     "qs": [
+      {
+       "p": "The committee voted in ___ of extending the deadline.",
+       "o": [
+        "favor",
+        "favorable",
+        "favorably",
+        "favors"
+       ],
+       "a": "favor",
+       "e": "Ủy ban bỏ phiếu ủng hộ gia hạn. In favor of là cụm cố định."
+      }
+     ],
+     "start": 16
+    },
+    {
+     "part": 5,
+     "body": "",
+     "audio": "",
+     "qs": [
+      {
+       "p": "Only employees with a valid badge are ___ to use this lift.",
+       "o": [
+        "permission",
+        "permit",
+        "permitted",
+        "permitting"
+       ],
+       "a": "permitted",
+       "e": "Chỉ người có thẻ hợp lệ được dùng thang máy. Be permitted to là bị động chỉ sự cho phép."
+      }
+     ],
+     "start": 17
+    },
+    {
+     "part": 5,
+     "body": "",
+     "audio": "",
+     "qs": [
+      {
+       "p": "We can ship the goods today ___ payment arrives before noon.",
+       "o": [
+        "in spite of",
+        "provided that",
+        "due to",
+        "regardless of"
+       ],
+       "a": "provided that",
+       "e": "Có thể gửi hôm nay với điều kiện nhận tiền trước trưa. Provided that nối mệnh đề điều kiện."
+      }
+     ],
+     "start": 18
+    },
+    {
+     "part": 5,
+     "body": "",
+     "audio": "",
+     "qs": [
+      {
+       "p": "Please handle the glass panels with extreme ___.",
+       "o": [
+        "careful",
+        "care",
+        "carefully",
+        "caringly"
+       ],
+       "a": "care",
+       "e": "Hãy hết sức cẩn thận với các tấm kính. Extreme là tính từ bổ nghĩa danh từ care."
+      }
+     ],
+     "start": 19
+    },
+    {
+     "part": 5,
+     "body": "",
+     "audio": "",
+     "qs": [
+      {
+       "p": "A new footbridge will link the terminal ___ the parking garage.",
+       "o": [
+        "among",
+        "against",
+        "along",
+        "to"
+       ],
+       "a": "to",
+       "e": "Cầu đi bộ sẽ nối nhà ga với bãi xe. Link A to B là nối hai địa điểm."
+      }
+     ],
+     "start": 20
+    },
+    {
+     "part": 5,
+     "body": "",
+     "audio": "",
+     "qs": [
+      {
+       "p": "The team postponed ___ the survey until the figures were verified.",
+       "o": [
+        "publishing",
+        "publish",
+        "published",
+        "to publish"
+       ],
+       "a": "publishing",
+       "e": "Nhóm hoãn công bố khảo sát tới khi xác minh số liệu. Postpone đi với V-ing."
+      }
+     ],
+     "start": 21
+    },
+    {
+     "part": 5,
+     "body": "",
+     "audio": "",
+     "qs": [
+      {
+       "p": "The clock in reception is running ten minutes ___.",
+       "o": [
+        "slowly",
+        "slower",
+        "slow",
+        "slowness"
+       ],
+       "a": "slow",
+       "e": "Đồng hồ ở lễ tân chậm mười phút. Run ten minutes slow chỉ sai lệch giờ, không chỉ tốc độ thao tác."
+      }
+     ],
+     "start": 22
+    },
+    {
+     "part": 5,
+     "body": "",
+     "audio": "",
+     "qs": [
+      {
+       "p": "Our distributor handles both domestic ___ international orders.",
+       "o": [
+        "or",
+        "and",
+        "nor",
+        "yet"
+       ],
+       "a": "and",
+       "e": "Nhà phân phối xử lý cả đơn nội địa lẫn quốc tế. Both đi cùng and."
+      }
+     ],
+     "start": 23
+    },
+    {
+     "part": 5,
+     "body": "",
+     "audio": "",
+     "qs": [
+      {
+       "p": "The specialist recommended that the filter ___ replaced immediately.",
+       "o": [
+        "is",
+        "was",
+        "being",
+        "be"
+       ],
+       "a": "be",
+       "e": "Chuyên gia đề nghị thay bộ lọc ngay. Sau recommend that dùng giả định dạng gốc, bị động là be replaced."
+      }
+     ],
+     "start": 24
+    },
+    {
+     "part": 5,
+     "body": "",
+     "audio": "",
+     "qs": [
+      {
+       "p": "The town has invested ___ in its flood defenses.",
+       "o": [
+        "heavily",
+        "heavy",
+        "heaviness",
+        "heavier"
+       ],
+       "a": "heavily",
+       "e": "Thị trấn đầu tư mạnh vào phòng lũ. Heavily bổ nghĩa cho invested."
+      }
+     ],
+     "start": 25
+    },
+    {
+     "part": 5,
+     "body": "",
+     "audio": "",
+     "qs": [
+      {
+       "p": "No refunds will be issued ___ a receipt is presented.",
+       "o": [
+        "despite",
+        "without",
+        "unless",
+        "during"
+       ],
+       "a": "unless",
+       "e": "Không hoàn tiền trừ khi xuất trình biên lai. Sau unless là mệnh đề có động từ is presented."
+      }
+     ],
+     "start": 26
+    },
+    {
+     "part": 5,
+     "body": "",
+     "audio": "",
+     "qs": [
+      {
+       "p": "The training fee includes access to all course ___.",
+       "o": [
+        "materially",
+        "materials",
+        "materialize",
+        "materializes"
+       ],
+       "a": "materials",
+       "e": "Học phí gồm quyền truy cập tất cả tài liệu. Course materials là danh từ số nhiều sau all."
+      }
+     ],
+     "start": 27
+    },
+    {
+     "part": 5,
+     "body": "",
+     "audio": "",
+     "qs": [
+      {
+       "p": "The machine shuts down whenever it ___ excessive pressure.",
+       "o": [
+        "sensing",
+        "sense",
+        "senses",
+        "to sense"
+       ],
+       "a": "senses",
+       "e": "Máy tắt mỗi khi phát hiện áp suất quá cao. It cần động từ số ít ở hiện tại chỉ quy luật."
+      }
+     ],
+     "start": 28
+    },
+    {
+     "part": 5,
+     "body": "",
+     "audio": "",
+     "qs": [
+      {
+       "p": "Our legal advisers have yet ___ the proposed amendment.",
+       "o": [
+        "to approve",
+        "approving",
+        "approval",
+        "approved"
+       ],
+       "a": "to approve",
+       "e": "Cố vấn pháp lý vẫn chưa duyệt sửa đổi. Have yet to V diễn tả việc tới giờ chưa xảy ra."
+      }
+     ],
+     "start": 29
+    },
+    {
+     "part": 6,
+     "body": "Staff notice — New lockers\nThe new lockers will be (131) ___ for use on Monday. To claim one, please (132) ___ your badge at the security desk. (133) ___ . Keep this number private and change it after your first visit. Any items left in the old lockers must be removed (134) ___ Friday evening.",
+     "audio": "",
+     "qs": [
+      {
+       "p": "Choose the best option for blank (131).",
+       "o": [
+        "availability",
+        "available",
+        "avail",
+        "availably"
+       ],
+       "a": "available",
+       "e": "Tủ mới sẵn sàng từ thứ Hai. Be available for use cần tính từ sau be."
+      },
+      {
+       "p": "Choose the best option for blank (132).",
+       "o": [
+        "present",
+        "presence",
+        "presenting",
+        "presented"
+       ],
+       "a": "present",
+       "e": "Xuất trình thẻ. Please mở câu mệnh lệnh dùng nguyên mẫu."
+      },
+      {
+       "p": "Choose the best option for blank (133).",
+       "o": [
+        "You will receive a temporary code",
+        "The old lockers are made of steel",
+        "The desk has been painted",
+        "We sell spare keys"
+       ],
+       "a": "You will receive a temporary code",
+       "e": "This number cần một mã số ở trước. Mã tạm giải thích yêu cầu đổi sau lần đầu."
+      },
+      {
+       "p": "Choose the best option for blank (134).",
+       "o": [
+        "while",
+        "among",
+        "by",
+        "since"
+       ],
+       "a": "by",
+       "e": "Phải lấy đồ chậm nhất tối thứ Sáu. By đánh dấu hạn hoàn tất."
+      }
+     ],
+     "start": 30
+    },
+    {
+     "part": 6,
+     "body": "Dear Ms. Lang,\nThank you for (135) ___ a walking tour of our vineyard. Our guide will meet you inside the main gate. (136) ___ . We therefore recommend sturdy shoes. If you need to cancel, please give us at least 24 hours' (137) ___ so that we can offer your place to (138) ___ visitor.",
+     "audio": "",
+     "qs": [
+      {
+       "p": "Choose the best option for blank (135).",
+       "o": [
+        "book",
+        "booked",
+        "books",
+        "booking"
+       ],
+       "a": "booking",
+       "e": "Cảm ơn đã đặt tour. Sau giới từ for dùng danh động từ."
+      },
+      {
+       "p": "Choose the best option for blank (136).",
+       "o": [
+        "Our grapes are picked in September",
+        "The shop sells juice",
+        "Your receipt is attached",
+        "Several paths are rocky and uneven"
+       ],
+       "a": "Several paths are rocky and uneven",
+       "e": "Therefore giới thiệu hệ quả cần giày chắc. Lối đá gồ ghề là lý do duy nhất phù hợp."
+      },
+      {
+       "p": "Choose the best option for blank (137).",
+       "o": [
+        "notify",
+        "notices",
+        "notice",
+        "notified"
+       ],
+       "a": "notice",
+       "e": "Báo trước 24 giờ. Give notice dùng danh từ chỉ thời gian báo trước."
+      },
+      {
+       "p": "Choose the best option for blank (138).",
+       "o": [
+        "others",
+        "other than",
+        "each of",
+        "another"
+       ],
+       "a": "another",
+       "e": "Nhường chỗ cho một khách khác. Another đứng trước danh từ đếm được số ít."
+      }
+     ],
+     "start": 34
+    },
+    {
+     "part": 6,
+     "body": "Press release — Linford Textiles\nLinford has (139) ___ a new line of curtains made from recycled cotton. The fabric blocks sunlight (140) ___ allowing air to circulate. (141) ___ . As a result, customers can now order directly from our website instead of visiting a showroom. Delivery is free for orders (142) ___ £80.",
+     "audio": "",
+     "qs": [
+      {
+       "p": "Choose the best option for blank (139).",
+       "o": [
+        "launch",
+        "launched",
+        "launching",
+        "launches"
+       ],
+       "a": "launched",
+       "e": "Hãng đã ra mắt dòng rèm mới. Has đi với quá khứ phân từ."
+      },
+      {
+       "p": "Choose the best option for blank (140).",
+       "o": [
+        "although it",
+        "because of",
+        "while",
+        "during"
+       ],
+       "a": "while",
+       "e": "Vải vừa chắn nắng vừa cho không khí lưu thông. While nối hành động đồng thời dạng rút gọn."
+      },
+      {
+       "p": "Choose the best option for blank (141).",
+       "o": [
+        "The factory closes in winter",
+        "Our oldest machine was sold",
+        "The showroom needs repairs",
+        "Our online store opened yesterday"
+       ],
+       "a": "Our online store opened yesterday",
+       "e": "As a result dẫn tới đặt hàng qua web. Cửa hàng trực tuyến mới mở tạo ra khả năng đó."
+      },
+      {
+       "p": "Choose the best option for blank (142).",
+       "o": [
+        "exceeding",
+        "exceed",
+        "exceeded",
+        "excessively"
+       ],
+       "a": "exceeding",
+       "e": "Miễn phí với đơn vượt 80 bảng. Orders exceeding rút gọn từ orders that exceed."
+      }
+     ],
+     "start": 38
+    },
+    {
+     "part": 6,
+     "body": "Maintenance update\nYesterday a crane (143) ___ the damaged sign above our shop. A replacement is being made at a local workshop. (144) ___ . Until then, look for the green flag beside our door. Our opening hours remain (145) ___, and staff are ready to (146) ___ you as usual.",
+     "audio": "",
+     "qs": [
+      {
+       "p": "Choose the best option for blank (143).",
+       "o": [
+        "removes",
+        "removing",
+        "removal",
+        "removed"
+       ],
+       "a": "removed",
+       "e": "Yesterday xác định quá khứ đơn. Cần cẩu đã tháo biển hỏng."
+      },
+      {
+       "p": "Choose the best option for blank (144).",
+       "o": [
+        "Our sales figures have improved",
+        "The flag is made of silk",
+        "It should be installed next week",
+        "Please keep your receipts"
+       ],
+       "a": "It should be installed next week",
+       "e": "Until then cần mốc tương lai khi biển mới được lắp. Trước mốc ấy dùng cờ để nhận diện."
+      },
+      {
+       "p": "Choose the best option for blank (145).",
+       "o": [
+        "unchangingly",
+        "change",
+        "unchanged",
+        "changing them"
+       ],
+       "a": "unchanged",
+       "e": "Giờ mở cửa vẫn như cũ. Remain đi với tính từ unchanged."
+      },
+      {
+       "p": "Choose the best option for blank (146).",
+       "o": [
+        "assisting",
+        "assistance",
+        "assist",
+        "assisted"
+       ],
+       "a": "assist",
+       "e": "Nhân viên sẵn sàng giúp khách. Ready to theo sau bởi động từ nguyên mẫu."
+      }
+     ],
+     "start": 42
+    },
+    {
+     "part": 7,
+     "body": "NOTICE • Central Pool\nThe diving board is reserved for a junior competition from 9 to 11 on Sunday. The lanes remain open to members. Spectators should use the balcony entrance.",
+     "audio": "",
+     "qs": [
+      {
+       "p": "What is restricted on Sunday morning?",
+       "o": [
+        "The diving board",
+        "The entire pool",
+        "The balcony",
+        "The changing area"
+       ],
+       "a": "The diving board",
+       "e": "Chỉ ván nhảy được dành riêng. Các làn bơi vẫn mở."
+      },
+      {
+       "p": "Where should spectators enter?",
+       "o": [
+        "By the lanes",
+        "At the balcony",
+        "At the gym",
+        "Through the café"
+       ],
+       "a": "At the balcony",
+       "e": "Spectators là khán giả, được chỉ tới balcony entrance."
+      }
+     ],
+     "start": 46
+    },
+    {
+     "part": 7,
+     "body": "Message from Lila to Eric, 8:10\nMy bus broke down. Please start the staff briefing without me. The attendance list is inside the red folder on my desk. I'll join you by phone in five minutes.",
+     "audio": "",
+     "qs": [
+      {
+       "p": "What delayed Lila?",
+       "o": [
+        "A lost file",
+        "A phone call",
+        "A vehicle failure",
+        "A schedule change"
+       ],
+       "a": "A vehicle failure",
+       "e": "Broke down nghĩa là xe buýt hỏng. Cuộc gọi là phương án tham gia sau đó."
+      },
+      {
+       "p": "What is Eric asked to do?",
+       "o": [
+        "Repair a bus",
+        "Begin a meeting",
+        "Print a list",
+        "Cancel a call"
+       ],
+       "a": "Begin a meeting",
+       "e": "Start the briefing là bắt đầu họp ngắn mà không chờ Lila."
+      }
+     ],
+     "start": 48
+    },
+    {
+     "part": 7,
+     "body": "PARK AUDIO TOURS\nBorrow a headset for £6 plus a £10 refundable deposit. Return equipment to the kiosk by 5 p.m. to recover your deposit. Spanish and Italian recordings are available on request.",
+     "audio": "",
+     "qs": [
+      {
+       "p": "How much must be paid initially for one headset?",
+       "o": [
+        "£10",
+        "£6",
+        "£4",
+        "£16"
+       ],
+       "a": "£16",
+       "e": "Thanh toán ban đầu gồm 6 bảng thuê cộng 10 bảng cọc, tổng 16."
+      },
+      {
+       "p": "How can visitors get the deposit back?",
+       "o": [
+        "Present a passport",
+        "Return the headset on time",
+        "Choose Spanish",
+        "Book in advance"
+       ],
+       "a": "Return the headset on time",
+       "e": "Phải trả thiết bị tại quầy trước hạn 5 giờ. Ngôn ngữ không ảnh hưởng tiền cọc."
+      }
+     ],
+     "start": 50
+    },
+    {
+     "part": 7,
+     "body": "Email • Subject: Trial shipment\nDear Priya, the insulated boxes held the required temperature for eight hours, two hours short of our target. Please ask the supplier to increase the thickness of the lining. We'll test a second batch in the same van on Friday. — Sam",
+     "audio": "",
+     "qs": [
+      {
+       "p": "What was the target duration?",
+       "o": [
+        "Ten hours",
+        "Eight hours",
+        "Six hours",
+        "Two hours"
+       ],
+       "a": "Ten hours",
+       "e": "Tám giờ còn thiếu hai nên mục tiêu là mười giờ."
+      },
+      {
+       "p": "What change is requested?",
+       "o": [
+        "A smaller van",
+        "Fewer boxes",
+        "Earlier delivery",
+        "Thicker insulation"
+       ],
+       "a": "Thicker insulation",
+       "e": "Increase thickness of the lining là tăng độ dày lớp lót cách nhiệt."
+      },
+      {
+       "p": "What will remain the same?",
+       "o": [
+        "The batch",
+        "The lining thickness",
+        "The vehicle",
+        "The supplier's price"
+       ],
+       "a": "The vehicle",
+       "e": "Same van xác nhận giữ xe để thử. Không có dữ kiện giá."
+      }
+     ],
+     "start": 52
+    },
+    {
+     "part": 7,
+     "body": "Wilder & Co. • Vacancy\nOur theatre needs a weekend wardrobe assistant to repair costumes and record loans. Sewing skills are essential. Experience in theatre is helpful but optional. Send a short video demonstrating a repair rather than a written application. Interviews will be held backstage.",
+     "audio": "",
+     "qs": [
+      {
+       "p": "Which industry is hiring?",
+       "o": [
+        "Banking",
+        "Agriculture",
+        "Performing arts",
+        "Aviation"
+       ],
+       "a": "Performing arts",
+       "e": "Theatre và costumes chỉ ngành biểu diễn."
+      },
+      {
+       "p": "What is required?",
+       "o": [
+        "Theatre experience",
+        "Sewing ability",
+        "A finance degree",
+        "Weekday availability"
+       ],
+       "a": "Sewing ability",
+       "e": "Essential là bắt buộc. Kinh nghiệm sân khấu chỉ helpful."
+      },
+      {
+       "p": "What should candidates submit?",
+       "o": [
+        "A letter",
+        "A costume",
+        "A reference list",
+        "A video"
+       ],
+       "a": "A video",
+       "e": "Rather than loại hồ sơ viết, thay bằng video thao tác sửa."
+      }
+     ],
+     "start": 55
+    },
+    {
+     "part": 7,
+     "body": "Team chat\nDan: The translation is finished but the chart still shows last year's prices.\nAna: I uploaded the new figures to our shared drive at noon.\nDan: I see them now. I'll update the chart and send the leaflet to print.\nAna: Hold off until I check the phone number on the back.",
+     "audio": "",
+     "qs": [
+      {
+       "p": "What is outdated?",
+       "o": [
+        "A translation",
+        "A logo",
+        "A price chart",
+        "A map"
+       ],
+       "a": "A price chart",
+       "e": "Dan nói biểu đồ vẫn dùng giá năm ngoái."
+      },
+      {
+       "p": "Where are the revised figures?",
+       "o": [
+        "On a shared drive",
+        "In a newspaper",
+        "On a noticeboard",
+        "In a drawer"
+       ],
+       "a": "On a shared drive",
+       "e": "Ana đã tải số liệu lên ổ dùng chung lúc trưa."
+      },
+      {
+       "p": "What does Ana mean by “Hold off”?",
+       "o": [
+        "Keep the old prices",
+        "Delete the chart",
+        "Delay printing",
+        "Answer a call"
+       ],
+       "a": "Delay printing",
+       "e": "Ana cần xác minh số điện thoại trước khi Dan gửi in, nên yêu cầu chờ."
+      }
+     ],
+     "start": 58
+    },
+    {
+     "part": 7,
+     "body": "Customer review • Hilltop Inn\nThe photos suggested a quiet retreat, but my room overlooked a busy delivery entrance. On my second night the receptionist moved me to the garden wing without charging extra. The breakfast pastries alone would bring me back. I hope the inn adds curtains to the glass doors there.",
+     "audio": "",
+     "qs": [
+      {
+       "p": "What bothered the reviewer initially?",
+       "o": [
+        "Noise",
+        "Room temperature",
+        "Slow service",
+        "Expensive breakfast"
+       ],
+       "a": "Noise",
+       "e": "Cửa giao hàng tấp nập trái với kỳ vọng yên tĩnh."
+      },
+      {
+       "p": "How did the inn respond?",
+       "o": [
+        "It provided a taxi",
+        "It changed the room",
+        "It closed the entrance",
+        "It offered a refund"
+       ],
+       "a": "It changed the room",
+       "e": "Lễ tân chuyển sang khu vườn không phụ phí, không hoàn tiền."
+      },
+      {
+       "p": "What is especially praised?",
+       "o": [
+        "Baked goods",
+        "The curtains",
+        "The website",
+        "The glass doors"
+       ],
+       "a": "Baked goods",
+       "e": "Pastries là bánh ngọt đủ hấp dẫn khách quay lại. Rèm là đề xuất bổ sung."
+      }
+     ],
+     "start": 61
+    },
+    {
+     "part": 7,
+     "body": "City Grant Bulletin\nSmall retailers may apply for up to £900 to improve access for wheelchair users. The grant covers half the approved cost. Work must begin after written approval. Photographs taken before and after construction must accompany the final claim.",
+     "audio": "",
+     "qs": [
+      {
+       "p": "Who can apply?",
+       "o": [
+        "Bus passengers",
+        "Small shop owners",
+        "Hospital patients",
+        "Construction workers only"
+       ],
+       "a": "Small shop owners",
+       "e": "Small retailers là chủ cửa hàng bán lẻ nhỏ."
+      },
+      {
+       "p": "What grant would an approved £1,200 project receive?",
+       "o": [
+        "£900",
+        "£1200",
+        "£600",
+        "£300"
+       ],
+       "a": "£600",
+       "e": "Một nửa của 1200 là 600, dưới trần 900."
+      },
+      {
+       "p": "What must accompany the claim?",
+       "o": [
+        "Two sets of photographs",
+        "A medical report",
+        "A lease extension",
+        "A product catalogue"
+       ],
+       "a": "Two sets of photographs",
+       "e": "Cần ảnh trước và sau thi công, không chỉ ảnh hoàn thành."
+      }
+     ],
+     "start": 64
+    },
+    {
+     "part": 7,
+     "body": "Memo • Records room\nOn 3 March we will begin transferring paper contracts to secure digital storage. Files dated before 2015 will be handled first. Each department should assign one representative to check the scanned copies against the originals. Only after that check may originals be sent to the locked disposal bins. Payroll records are outside the scope of this project.",
+     "audio": "",
+     "qs": [
+      {
+       "p": "What is the project's purpose?",
+       "o": [
+        "Recruiting clerks",
+        "Reviewing salaries",
+        "Digitising contracts",
+        "Buying office furniture"
+       ],
+       "a": "Digitising contracts",
+       "e": "Chuyển hợp đồng giấy sang nơi lưu số là số hóa."
+      },
+      {
+       "p": "Which files have priority?",
+       "o": [
+        "New payroll records",
+        "Recent receipts",
+        "Unsigned invoices",
+        "Older contracts"
+       ],
+       "a": "Older contracts",
+       "e": "Before 2015 chỉ hợp đồng cũ được xử lý trước."
+      },
+      {
+       "p": "What must happen before disposal?",
+       "o": [
+        "Staff must be paid",
+        "Keys must be replaced",
+        "Clients must sign again",
+        "Copies must be verified"
+       ],
+       "a": "Copies must be verified",
+       "e": "Only after that check quy định đối chiếu bản quét trước khi bỏ bản gốc."
+      },
+      {
+       "p": "What is excluded?",
+       "o": [
+        "Paper contracts",
+        "Older files",
+        "Payroll data",
+        "Scanned copies"
+       ],
+       "a": "Payroll data",
+       "e": "Outside the scope nghĩa là hồ sơ lương nằm ngoài dự án."
+      }
+     ],
+     "start": 67
+    },
+    {
+     "part": 7,
+     "body": "Local Business News\nTwo former bakers have opened a business renting commercial kitchens by the hour. They came up with the idea while trying to fulfil a large wedding order in a tiny apartment. Their premises contain four kitchens and a photography room that tenants can reserve separately. In response to requests from night-shift workers, two kitchens will soon be available around the clock.",
+     "audio": "",
+     "qs": [
+      {
+       "p": "What is rented by the hour?",
+       "o": [
+        "Cooking facilities",
+        "Wedding dresses",
+        "Apartments",
+        "Delivery vehicles"
+       ],
+       "a": "Cooking facilities",
+       "e": "Commercial kitchens là bếp kinh doanh cho thuê theo giờ."
+      },
+      {
+       "p": "What inspired the owners?",
+       "o": [
+        "Limited space for a large order",
+        "A photography course",
+        "A factory closure",
+        "A business loan"
+       ],
+       "a": "Limited space for a large order",
+       "e": "Đơn cưới lớn trong căn hộ nhỏ khiến họ nhận ra nhu cầu."
+      },
+      {
+       "p": "Which space needs a separate booking?",
+       "o": [
+        "The lobby",
+        "The garden",
+        "The photography room",
+        "The dining hall"
+       ],
+       "a": "The photography room",
+       "e": "Reserve separately chỉ phòng chụp ảnh."
+      },
+      {
+       "p": "What development is planned?",
+       "o": [
+        "A fifth kitchen",
+        "Continuous access to two kitchens",
+        "Free wedding catering",
+        "An apartment complex"
+       ],
+       "a": "Continuous access to two kitchens",
+       "e": "Around the clock nghĩa là suốt ngày đêm và chỉ áp dụng hai bếp."
+      }
+     ],
+     "start": 71
+    },
+    {
+     "part": 7,
+     "body": "ORDER 318 • June 4\nSix desk lamps at £25 each. Standard delivery £12. Expected June 9. Contact: Maya Bell.\nEMAIL • June 10\nMaya, we are sorry the shipment arrived a day late. Two lamps were damaged in transit. We have sent replacements and refunded the delivery fee. Please keep the packaging until our carrier collects the damaged units on June 12. — Glen",
+     "audio": "",
+     "qs": [
+      {
+       "p": "What was ordered?",
+       "o": [
+        "Lighting equipment",
+        "Office desks",
+        "Shipping labels",
+        "Tool kits"
+       ],
+       "a": "Lighting equipment",
+       "e": "Desk lamps là đèn bàn, không phải bàn."
+      },
+      {
+       "p": "What was the original total including delivery?",
+       "o": [
+        "£162",
+        "£150",
+        "£137",
+        "£175"
+       ],
+       "a": "£162",
+       "e": "Sáu đèn giá 25 thành 150, cộng phí 12 là 162."
+      },
+      {
+       "p": "When did the lamps arrive?",
+       "o": [
+        "June 4",
+        "June 9",
+        "June 10",
+        "June 12"
+       ],
+       "a": "June 10",
+       "e": "Đơn dự kiến ngày 9 và email nói trễ một ngày, suy ra ngày 10."
+      },
+      {
+       "p": "What amount was refunded?",
+       "o": [
+        "£25",
+        "£50",
+        "£12",
+        "£150"
+       ],
+       "a": "£12",
+       "e": "Email hoàn phí giao, đơn ghi khoản này 12 bảng. Hai đèn hỏng được thay thế."
+      },
+      {
+       "p": "What should Maya retain?",
+       "o": [
+        "The carrier's van",
+        "All replacement lamps",
+        "Packing materials",
+        "A cash voucher"
+       ],
+       "a": "Packing materials",
+       "e": "Keep the packaging để chờ đơn vị vận chuyển lấy hàng lỗi."
+      }
+     ],
+     "start": 75
+    },
+    {
+     "part": 7,
+     "body": "WORKSHOP SCHEDULE\nRoom A • Monday morning: Budgeting. Monday afternoon: Hiring.\nRoom B • Tuesday morning: Negotiation. Tuesday afternoon: Public speaking.\nMESSAGE\nTo: Joel\nI've moved you from the final session to the first one on Tuesday as requested. Your new instructor is Sara Lim. Please bring a recent supplier quotation for the pair exercise. The room is unchanged. — Tess",
+     "audio": "",
+     "qs": [
+      {
+       "p": "Which topic was Joel originally assigned?",
+       "o": [
+        "Budgeting",
+        "Public speaking",
+        "Hiring",
+        "Negotiation"
+       ],
+       "a": "Public speaking",
+       "e": "Final session là buổi cuối chiều thứ Ba, chủ đề diễn thuyết."
+      },
+      {
+       "p": "What will Joel study instead?",
+       "o": [
+        "Recruitment",
+        "Negotiation",
+        "Bookkeeping",
+        "Design"
+       ],
+       "a": "Negotiation",
+       "e": "First one on Tuesday là đàm phán sáng thứ Ba."
+      },
+      {
+       "p": "Where should he go?",
+       "o": [
+        "Room A",
+        "Room B",
+        "The lobby",
+        "The auditorium"
+       ],
+       "a": "Room B",
+       "e": "Cả hai buổi thứ Ba ở B, khớp room unchanged."
+      },
+      {
+       "p": "Who will teach Joel?",
+       "o": [
+        "Tess",
+        "Joel",
+        "A supplier",
+        "Sara Lim"
+       ],
+       "a": "Sara Lim",
+       "e": "Tess thông báo tên giảng viên mới là Sara Lim."
+      },
+      {
+       "p": "What will be used in the exercise?",
+       "o": [
+        "A quotation",
+        "A speech recording",
+        "A job application",
+        "A budget report"
+       ],
+       "a": "A quotation",
+       "e": "Supplier quotation là báo giá dùng khi luyện theo cặp."
+      }
+     ],
+     "start": 80
+    },
+    {
+     "part": 7,
+     "body": "ADVERTISEMENT\nBay Cruises • Harbour trip £18, sunset trip £26. Groups of ten or more save £3 per person. Meals not included.\nBOOKING\nSunset trip, 14 August. Twelve passengers. Organiser: Nell Price. Departure 6 p.m.\nUPDATE\nNell, the vessel will now leave from Pier 8 instead of Pier 2. Please meet our guide there thirty minutes before departure. You may bring sandwiches, but hot drinks must be purchased on board.",
+     "audio": "",
+     "qs": [
+      {
+       "p": "Which service did Nell select?",
+       "o": [
+        "A morning flight",
+        "A harbour trip",
+        "A dinner package",
+        "An evening cruise"
+       ],
+       "a": "An evening cruise",
+       "e": "Booking ghi Sunset trip lúc 6 giờ tối."
+      },
+      {
+       "p": "What price applies per passenger?",
+       "o": [
+        "£26",
+        "£15",
+        "£18",
+        "£23"
+       ],
+       "a": "£23",
+       "e": "Đoàn 12 đủ giảm 3 trên giá hoàng hôn 26, còn 23."
+      },
+      {
+       "p": "Where should the group gather?",
+       "o": [
+        "Pier 8",
+        "Pier 2",
+        "A restaurant",
+        "The ticket hall"
+       ],
+       "a": "Pier 8",
+       "e": "Update thay bến 2 bằng bến 8."
+      },
+      {
+       "p": "When should they meet the guide?",
+       "o": [
+        "6:00 p.m.",
+        "6:30 p.m.",
+        "5:30 p.m.",
+        "5:00 p.m."
+       ],
+       "a": "5:30 p.m.",
+       "e": "Trừ 30 phút khỏi 6 giờ theo yêu cầu tập trung."
+      },
+      {
+       "p": "What may passengers bring?",
+       "o": [
+        "Hot coffee",
+        "Hot tea",
+        "Sandwiches",
+        "Hot chocolate"
+       ],
+       "a": "Sandwiches",
+       "e": "Sandwiches được mang, đồ uống nóng phải mua trên tàu."
+      }
+     ],
+     "start": 85
+    },
+    {
+     "part": 7,
+     "body": "RENTAL TERMS\nCamera £40 per day. Tripod £8 per day. Late return £15 per order. Members receive free tripod rental.\nRECEIPT\nCustomer: Luis Park, member since April. One camera and one tripod for two days. Due Friday at 4 p.m.\nSTAFF NOTE\nLuis returned both items on Saturday morning. A system failure prevented returns on Friday afternoon. Waive the late charge for everyone affected. His camera strap needs replacing before the next hire.",
+     "audio": "",
+     "qs": [
+      {
+       "p": "Which accessory is covered by membership?",
+       "o": [
+        "A memory card",
+        "A lens",
+        "A tripod",
+        "A case"
+       ],
+       "a": "A tripod",
+       "e": "Quy định miễn thuê chân máy cho thành viên."
+      },
+      {
+       "p": "How much is the two-day rental before penalties?",
+       "o": [
+        "£96",
+        "£88",
+        "£80",
+        "£40"
+       ],
+       "a": "£80",
+       "e": "Luis là thành viên nên chỉ trả hai ngày máy ảnh, mỗi ngày 40."
+      },
+      {
+       "p": "When were the items returned?",
+       "o": [
+        "Friday morning",
+        "Friday afternoon",
+        "Saturday morning",
+        "Thursday evening"
+       ],
+       "a": "Saturday morning",
+       "e": "Friday là hạn, ghi chú xác nhận trả thực tế sáng thứ Bảy."
+      },
+      {
+       "p": "Why is the penalty waived?",
+       "o": [
+        "Luis paid cash",
+        "The strap was new",
+        "The shop's system failed",
+        "The rental lasted a week"
+       ],
+       "a": "The shop's system failed",
+       "e": "Hệ thống ngăn trả đúng hạn nên cửa hàng miễn phí phạt cho mọi người bị ảnh hưởng."
+      },
+      {
+       "p": "What needs attention before another rental?",
+       "o": [
+        "A battery",
+        "A strap",
+        "A screen",
+        "A tripod leg"
+       ],
+       "a": "A strap",
+       "e": "Dòng cuối ghi camera strap cần thay trước lượt thuê sau."
+      }
+     ],
+     "start": 90
+    },
+    {
+     "part": 7,
+     "body": "JOB POSTING\nWest Lake Tours seeks a bilingual guide for weekend walking tours. Applicants must know the historic district and speak Spanish. Training begins October 6.\nAPPLICATION EXTRACT\nI spent three years leading visitors through the historic district. I grew up in Madrid and now teach Spanish on weekday evenings. — Rosa Diaz\nREPLY\nDear Ms. Diaz, please come to the visitor centre on September 28 for a short interview. Prepare a five-minute introduction to the old courthouse in Spanish. We will supply a street map. — Alan",
+     "audio": "",
+     "qs": [
+      {
+       "p": "What schedule does the job involve?",
+       "o": [
+        "Weekends",
+        "Weekday evenings",
+        "Every morning",
+        "Night shifts"
+       ],
+       "a": "Weekends",
+       "e": "Weekend walking tours là lịch công việc. Tối trong tuần là lúc Rosa dạy."
+      },
+      {
+       "p": "Which experience meets a geographical requirement?",
+       "o": [
+        "Teaching on evenings",
+        "Living in Madrid",
+        "Guiding in the historic district",
+        "Drawing maps"
+       ],
+       "a": "Guiding in the historic district",
+       "e": "Quảng cáo cần biết khu lịch sử. Ba năm dẫn khách tại đó đáp ứng yêu cầu."
+      },
+      {
+       "p": "When is the interview?",
+       "o": [
+        "October 6",
+        "October 28",
+        "September 6",
+        "September 28"
+       ],
+       "a": "September 28",
+       "e": "Ngày 28 tháng Chín là phỏng vấn, 6 tháng Mười bắt đầu đào tạo."
+      },
+      {
+       "p": "What must Rosa prepare?",
+       "o": [
+        "A short talk about a courthouse",
+        "A full itinerary",
+        "A Spanish textbook",
+        "A printed map"
+       ],
+       "a": "A short talk about a courthouse",
+       "e": "Reply yêu cầu giới thiệu tòa án cũ năm phút bằng tiếng Tây Ban Nha."
+      },
+      {
+       "p": "What will Alan's organisation provide?",
+       "o": [
+        "Transport",
+        "Accommodation",
+        "A map",
+        "A language course"
+       ],
+       "a": "A map",
+       "e": "We will supply a street map nghĩa là đơn vị tuyển dụng cung cấp bản đồ."
+      }
+     ],
+     "start": 95
+    }
+   ],
+   "n": 100
+  }
+ ]
+})
 }
