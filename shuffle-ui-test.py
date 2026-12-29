@@ -112,9 +112,17 @@ with sync_playwright() as pw:
             ['The cloakroom used to be opposite the ticket desk.', 'phòng gửi đồ'],
             ['I watered them yesterday.', 'tưới cây'],
             ['Which route avoids the toll bridge?', 'cầu thu phí'],
+            ['Willow Canoes.', 'xuồng chèo'],
+            ['The camera moved forward to follow the car.', 'tiến về phía trước'],
+            ["I've forwarded your email to customer service.", 'bộ phận chăm sóc khách hàng'],
+            ['Which folder is ours?', 'Bìa hồ sơ'],
+            ['The floor near reception is wet.', 'Sàn nhà'],
             ['The hotel offers a shuttle service between the airport and the convention centre.', 'xe đưa đón']
         ]
         return spokenVi.size===5809 && [...spokenVi.values()].every(v=>v.trim()&&!v.includes('▁'))
+            && [...spokenVi.values()].every(v=>!/bộ phận bộ phận|về phía về phía/i.test(v))
+            && ['green','blue','orange','yellow','purple','white','pink','red'].every(color=>
+                spokenVi.get(`Use the ${color} folder for your team.`)?.includes('bìa hồ sơ'))
             && samples.every(([src,match])=>spokenVi.get(src)?.includes(match))
             && samples.every(([src,match])=>[...spokenVi].every(([en,vi])=>!en.includes(src)||vi.toLowerCase().includes(match.toLowerCase())))
             && tests[0].sections[0].blocks.some(b=>spokenTranslation(b.audio).includes('Sân ga vắng tanh'))
