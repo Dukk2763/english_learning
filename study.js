@@ -116,15 +116,20 @@ const studyHub={
  result(i,a){
   const v=[0,1].map(j=>mark(i,a,j)),d=this.data
   const results=d.results??=[]
-  const errors={}
+  const errors={},bySkill={}
   tests[i].sections.slice(0,2).forEach((s,j)=>s.blocks.forEach(b=>b.qs.forEach((q,k)=>{
    const value=a.answers[j]?.[b.start+k]
-   if(correct(q,value))return
+   const group=isToe(i)?b.part-1:j?readingType(q):5+b.part
+   const counts=bySkill[group]??=[0,0,0]
+   counts[0]++
+   if(!String(value??'').trim())counts[2]++
+   if(correct(q,value)){counts[1]++;return}
    const kind=!value?(a.timedOut?.[j]?'Bỏ trống khi hết giờ':'Bỏ trống'):!j?'Nghe':/infer|imply|suggest|probably/i.test(q.p)?'Suy luận':/meaning|closest|word|synonym/i.test(q.p)?'Từ vựng':isToe(i)&&b.part===5?'Điền câu':'Đọc hiểu'
    errors[kind]=(errors[kind]||0)+1
   })))
   const seen=d.examSeen??=Object.fromEntries(results.map(x=>[x.i,true]))
-  results.unshift({i,v,errors,date:dayKey(),repeat:!!seen[i],times:a.times});seen[i]=true;results.splice(80)
+  results.unshift({i,v,errors,bySkill,date:dayKey(),repeat:!!seen[i],durations:packExamTimes(i,a.times)})
+  seen[i]=true;results.splice(80)
  },
  page(path,exam){
   if(!el('studyDock'))return
@@ -2380,3 +2385,22 @@ Object.assign(studyHub,{
   draw()
  }
 })
+
+// Flat numeric pairs avoid repeating section prefixes and JSON keys in every report.
+function packExamTimes(i,times){
+ const out=[],offset=tests[i].sections[0].n
+ for(const [key,ms] of Object.entries(times||{})){
+  const [part,n]=key.split('-').map(Number)
+  if((part===0||part===1)&&Number.isFinite(ms))out.push(part*offset+n,ms)
+ }
+ return out
+}
+function reportTimes(r){
+ if(!Array.isArray(r.durations))return Object.entries(r.times||{})
+ const offset=tests[r.i].sections[0].n,out=[]
+ for(let j=0;j+1<r.durations.length;j+=2){
+  const k=r.durations[j]
+  out.push([k<offset?'0-'+k:'1-'+(k-offset),r.durations[j+1]])
+ }
+ return out
+}
