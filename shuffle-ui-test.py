@@ -104,11 +104,19 @@ with sync_playwright() as pw:
             ['A quarter past six.', 'Sáu giờ mười lăm'],
             ['The room is on the fourth floor, number four twelve.', '412'],
             ['I said fifteen, not fifty, pounds.', 'mười lăm bảng chứ không phải năm mươi'],
-            ['As you’re a returning customer, it’s just fifteen per boat.'.replaceAll('’',String.fromCharCode(39)),'mười lăm bảng'],
+            ["As you're a returning customer, it's just fifteen per boat.",'mười lăm bảng'],
+            ['Did the client accept our proposal?', 'đề xuất'],
+            ['The shuttle is running late.', 'Xe đưa đón'],
+            ['A double-decker bus is on the road.', 'xe buýt hai tầng'],
+            ['Could we have the dressing on the side?', 'nước xốt'],
+            ['The cloakroom used to be opposite the ticket desk.', 'phòng gửi đồ'],
+            ['I watered them yesterday.', 'tưới cây'],
+            ['Which route avoids the toll bridge?', 'cầu thu phí'],
             ['The hotel offers a shuttle service between the airport and the convention centre.', 'xe đưa đón']
         ]
         return spokenVi.size===5809 && [...spokenVi.values()].every(v=>v.trim()&&!v.includes('▁'))
             && samples.every(([src,match])=>spokenVi.get(src)?.includes(match))
+            && samples.every(([src,match])=>[...spokenVi].every(([en,vi])=>!en.includes(src)||vi.toLowerCase().includes(match.toLowerCase())))
             && tests[0].sections[0].blocks.some(b=>spokenTranslation(b.audio).includes('Sân ga vắng tanh'))
     }''')
     print('Time, price, room number and station translations OK')
