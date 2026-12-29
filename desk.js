@@ -227,10 +227,16 @@ const desk={
  },
 
  keys(){return Object.keys(localStorage).filter(k=>synced.includes(k)||/^lingo(?:\.exam\.\d+\.\d+|:\/(?:thi-thpt\/\d{4}(?:\/goc|:practice1)|de-cum-tu\/\d+))$/.test(k))},
- backupText(){
-  this.save()
+ liveRecords(){
   const records=Object.fromEntries(this.keys().map(k=>[k,JSON.parse(localStorage[k])]))
-  return JSON.stringify({format:'lingo-1',records})
+  // Include unsaved changes even when the browser rejected the last write.
+  records.lingoPractice1=learning
+  records.lingoV1=scores
+  for(const [i,attempt] of Object.entries(volatile))if(unsavedExams.has(+i))records[key(i)]=attempt
+  return records
+ },
+ backupText(){
+  return JSON.stringify({format:'lingo-1',records:this.liveRecords()})
  },
  backup(){
   const a=document.createElement('a')
@@ -249,7 +255,12 @@ const desk={
    const profile=records.lingoPractice1
    for(const k of ['stars','cards','errors','dict','days'])if(!profile[k]||typeof profile[k]!=='object'||Array.isArray(profile[k]))throw Error()
    for(const arr of [profile.placement,profile.history,profile.workspace?.recent])if(arr!=null&&!Array.isArray(arr))throw Error()
-   if(profile.workspace&&typeof profile.workspace!=='object')throw Error()
+   if(profile.workspace&&(typeof profile.workspace!=='object'||Array.isArray(profile.workspace)))throw Error()
+   for(const field of ['quizzes','words','quizNotes','dictDrafts']){
+    const data=profile.workspace?.[field]
+    if(data!=null&&(typeof data!=='object'||Array.isArray(data)))throw Error()
+   }
+   if(Object.values(profile.workspace?.dictDrafts||{}).some(v=>typeof v!=='string'))throw Error()
    const pairs=Object.entries(records)
    for(const [k,v] of pairs){
     if(!synced.includes(k)&&!/^lingo(?:\.exam\.\d+\.\d+|:\/(?:thi-thpt\/\d{4}(?:\/goc|:practice1)|de-cum-tu\/\d+))$/.test(k))throw Error()
@@ -280,14 +291,16 @@ const desk={
     }catch(e){[this.data.words,this.data.quizNotes]=before;throw e}
     return alert('Đã gộp sổ tay và ghi chú bài tập.')
    }
-   if(!confirm('Khôi phục '+pairs.length+' mục? Tiến độ hiện tại trên trình duyệt này sẽ bị thay thế. Chỉ dùng tệp do bạn tự xuất.'))return
+   const exams=pairs.filter(([k])=>k.startsWith('lingo.exam.')||k.startsWith('lingo:/')).length
+   const preview=Object.keys(profile.cards).length+' thẻ đã luyện · '+Object.keys(profile.workspace?.words||{}).length+' từ trong sổ · '+exams+' lượt thi.'
+   if(!confirm(preview+'\nKhôi phục '+pairs.length+' mục? Tiến độ hiện tại trên trình duyệt này sẽ bị thay thế. Chỉ dùng tệp do bạn tự xuất.'))return
    await upgrade.snapshot(false,true)
    const old=this.keys().map(k=>[k,localStorage[k]])
    try{
     old.forEach(([k])=>localStorage.removeItem(k))
     for(const [k,v] of pairs)localStorage.setItem(k,JSON.stringify(v))
    }catch(e){this.keys().forEach(k=>localStorage.removeItem(k));old.forEach(([k,v])=>localStorage.setItem(k,v));throw e}
-   studyHub.reloading=true
+   studyHub.reloading=true;flushListening=null;clearTimeout(dictSaveTimer)
    location.reload()
   }catch{alert('Không thể khôi phục. Kiểm tra định dạng tệp và dung lượng trình duyệt.')}
  },

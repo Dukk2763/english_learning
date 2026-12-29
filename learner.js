@@ -344,35 +344,59 @@ function resetPlacement(){learning.placement=[];saveLearning();placement()}
 function dictIds(c){
  return clips.flatMap(({l},i)=>l.course===c?[i]:[])
 }
-function dictDraft(i,value){
- const key='lingo:dict:'+clips[i].path
+let dictSaveTimer
+function flushDictDraft(){
+ if(!dictSaveTimer||studyHub.reloading)return
+ clearTimeout(dictSaveTimer);dictSaveTimer=null
+ const status=el('draftNotice')
  try{
-  if(value===undefined)return sessionStorage.getItem(key)||''
-  if(value)sessionStorage.setItem(key,value)
-  else sessionStorage.removeItem(key)
- }catch{return ''}
+  localStorage.setItem('lingoPractice1',JSON.stringify(learning))
+  if(status)status.textContent='Đã lưu trên máy'
+ }catch{
+  if(status)status.innerHTML='Chưa lưu được. <button onclick="desk.backup()">Tải bản sao</button>'
+ }
+}
+addEventListener('pagehide',flushDictDraft)
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flushDictDraft()})
+function dictDraft(i,value){
+ const path=clips[i].path,key='lingo:dict:'+path
+ if(value===undefined){
+  if(Object.hasOwn(desk.data.dictDrafts||{},path))return desk.data.dictDrafts[path]
+  try{return sessionStorage.getItem(key)||''}catch{return ''}
+ }
+ const drafts=desk.data.dictDrafts??={}
+ if(value)drafts[path]=value
+ else delete drafts[path]
+ try{sessionStorage.removeItem(key)}catch{}
+ clearTimeout(dictSaveTimer)
+ dictSaveTimer=setTimeout(flushDictDraft,400)
+ if(el('draftNotice'))el('draftNotice').textContent='Đang lưu…'
 }
 function dictHome(c=0,pg=0){
+ flushDictDraft()
  const ids=dictIds(c),pages=Math.ceil(ids.length/20)
  if(!Number.isInteger(pg)||pg<0||pg>=pages)pg=0
  const start=pg*20
  const steps='<div class="stepLinks dictPager"><button '+(!pg?'disabled':'')+' onclick="dictHome('+c+','+(pg-1)+')">← Trước</button>'+
   '<select aria-label="Chọn nhóm đoạn" onchange="dictHome('+c+',+this.value)">'+Array.from({length:pages},(_,n)=>'<option value="'+n+'" '+(n===pg?'selected':'')+'>'+(20*n+1)+'–'+Math.min(ids.length,20*n+20)+'</option>').join('')+'</select>'+
   '<button '+(pg+1>=pages?'disabled':'')+' onclick="dictHome('+c+','+(pg+1)+')">Tiếp →</button></div>'
+ const pending=ids.filter(i=>desk.data.dictDrafts?.[clips[i].path])
+ const resume=pending.length?'<details class="panel"><summary>Viết tiếp · '+pending.length+' bản nháp</summary>'+pending.map(i=>'<button class="item" onclick="dictate('+i+')">'+safe(clips[i].l.title)+'</button>').join('')+'</details>':''
  const rows=ids.slice(start,start+20).map((i,n)=>'<button class="item" onclick="dictate('+i+')"><b>'+(learning.dict[i]?'✓':'▶')+'</b><span>'+safe(clips[i].l.title)+'<small>Đoạn '+(start+n+1)+(dictDraft(i)?' · Có bản nháp':'')+'</small></span>'+arrow+'</button>').join('')
- panelPage('/chep-chinh-ta/'+slugs[c]+(pg?'/'+(pg+1):''),'Nghe chép chính tả',`<p>Nghe từng lượt lời, viết lại rồi kiểm tra. Bỏ qua dấu câu và chữ hoa.</p><div class="filters">${names.map((n,i)=>`<button class="${i===c?'active':''}" onclick="dictHome(${i})">${n}</button>`).join('')}</div>`+steps+rows+steps)
+ panelPage('/chep-chinh-ta/'+slugs[c]+(pg?'/'+(pg+1):''),'Nghe chép chính tả',`<p>Nghe từng lượt lời, viết lại rồi kiểm tra. Bỏ qua dấu câu và chữ hoa.</p><div class="filters">${names.map((n,i)=>`<button class="${i===c?'active':''}" onclick="dictHome(${i})">${n}</button>`).join('')}</div>`+resume+steps+rows+steps)
 }
 function dictate(i){
+ flushDictDraft()
  const clip=clips[i],c=clip.l.course,ids=dictIds(c),pos=ids.indexOf(i)
  const list='dictHome('+c+','+Math.floor(pos/20)+')'
  const steps='<div class="stepLinks">'+(pos?'<button onclick="dictate('+ids[pos-1]+')">← Đoạn trước</button>':'')+
   '<button onclick="'+list+'">Danh sách đoạn</button>'+
   (pos+1<ids.length?'<button onclick="dictate('+ids[pos+1]+')">Đoạn tiếp theo →</button>':'')+'</div>'
- panelPage('/chep-chinh-ta/'+(i+1),clip.l.title,`<div class="row">${link('Danh sách đoạn',list)}<small>${names[c]} · Đoạn ${pos+1}/${ids.length}</small></div>
+ panelPage('/chep-chinh-ta/'+(i+1),clip.l.title,`<div class="row"><small>${names[c]} · Đoạn ${pos+1}/${ids.length}</small></div>
  <audio controls id="clip" src="${clip.path}"></audio>
  <div class="row"><label>Tốc độ <select onchange="el('clip').playbackRate=+this.value"><option>0.6</option><option>0.8</option><option selected>1</option><option>1.2</option></select></label><label><input type="checkbox" onchange="el('clip').loop=this.checked"> Lặp lại</label></div>
- <textarea id="transcription" lang="en" spellcheck="false" aria-label="Bản chép" rows="5" placeholder="Gõ nội dung bạn nghe được…" oninput="dictDraft(${i},this.value);el('comparison').innerHTML=''">${escapeText(dictDraft(i))}</textarea>
- <div class="filters"><button class="active" onclick="compareClip(${i})">Kiểm tra</button><button onclick="compareClip(${i},true)">Xem lời thoại</button><button onclick="el('clip').currentTime=0;el('clip').play().catch(()=>el('clip').focus())">Nghe lại</button></div><div id="comparison" aria-live="polite"></div><section class="panel"><h3>Luyện nói theo</h3><p id="voiceInfo" role="status">Chỉ ghi khi bạn bấm nút và cho phép dùng mic. Bản ghi nằm trong bộ nhớ trình duyệt, tự xóa khi chuyển bài.</p><button class="link" id="voiceButton" onclick="recordVoice()">● Ghi âm giọng của tôi</button><div id="myVoice"></div>${aiAction('pronunciation',i,'clip')}</section>${aiNotice()}${steps}`)
+ <textarea id="transcription" lang="en" spellcheck="false" aria-label="Bản chép" rows="3" placeholder="Gõ nội dung bạn nghe được…" oninput="dictDraft(${i},this.value);el('comparison').innerHTML=''">${escapeText(dictDraft(i))}</textarea><small id="draftNotice" role="status">${dictDraft(i)?'Đã mở bản nháp':'Tự lưu bản nháp trên máy'}</small>
+ <div class="filters"><button class="active" onclick="compareClip(${i})">Kiểm tra</button><button onclick="compareClip(${i},true)">Xem lời thoại</button><button onclick="el('clip').currentTime=0;el('clip').play().catch(()=>el('clip').focus())">Nghe lại</button></div><div id="comparison" aria-live="polite"></div><details class="panel"><summary>Luyện nói theo</summary><p id="voiceInfo" role="status">Chỉ ghi khi bạn bấm nút và cho phép dùng mic. Bản ghi nằm trong bộ nhớ trình duyệt, tự xóa khi chuyển bài.</p><button class="link" id="voiceButton" onclick="recordVoice()">● Ghi âm giọng của tôi</button><div id="myVoice"></div>${aiAction('pronunciation',i,'clip')}${aiNotice()}</details>${steps}`)
  checkAI()
 }
 const tokensOf=s=>s.toLowerCase().replace(/[’']/g,'').match(/[a-z0-9]+/g)||[]
@@ -392,7 +416,7 @@ function compareClip(i,reveal=false){
   else html.unshift('<mark>'+a[--r]+'</mark>')
  }
  if(!reveal){recordError('clip:'+i,ok);if(ok){learning.dict[i]=true;dictDraft(i,'')}saveLearning(true)}
- result.innerHTML=`<section class="panel ${reveal?'':ok?'good':'bad'}"><b>${reveal?'Lời thoại':ok?'Chính xác!':hits+'/'+a.length+' từ đúng thứ tự · '+(b.length-hits)+' từ thừa'}</b>${!ok&&!reveal?'<p>'+html.join(' ')+'</p><small>Vàng là từ thiếu. Gạch ngang là từ thừa.</small>' :''}${spokenBlock(src,spokenTranslation(src)||pictureTranslations[clips[i].path.match(/pic-(\d+)-example/)?.[1]])}<p>Nghe lại ở tốc độ 0.8, sau đó đọc đuổi theo ở tốc độ 1.</p>${!ok&&!reveal?btn('Làm lại câu sai','dictDraft('+i+',&quot;&quot;);dictate('+i+')'):''}</section>`
+ result.innerHTML=`<section class="panel ${reveal?'':ok?'good':'bad'}"><b>${reveal?'Lời thoại':ok?'Chính xác!':hits+'/'+a.length+' từ đúng thứ tự · '+(b.length-hits)+' từ thừa'}</b>${!ok&&!reveal?'<p>'+html.join(' ')+'</p><div class="filters">'+[...new Set(a.filter(t=>!b.includes(t)))].slice(0,6).map(t=>'<button onclick="lookupBox(this.textContent)">'+t+'</button>').join('')+'</div><small>Chạm từ thiếu để tra nghĩa. Vàng là từ thiếu. Gạch ngang là từ thừa.</small>' :''}${spokenBlock(src,spokenTranslation(src)||pictureTranslations[clips[i].path.match(/pic-(\d+)-example/)?.[1]])}<p>Nghe lại ở tốc độ 0.8, sau đó đọc đuổi theo ở tốc độ 1.</p>${!ok&&!reveal?btn('Làm lại câu sai','dictDraft('+i+',&quot;&quot;);dictate('+i+')'):''}</section>`
 }
 function studyRoute(key,part,group){
  if(key==='phien-15-phut')return lingoFeatures.dailySession()

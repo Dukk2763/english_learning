@@ -1130,7 +1130,7 @@ const lingoFeatures=(()=>{
    <p>Chuyển nhanh tiến độ học (điểm bài học, chuỗi ngày, từ đã lưu và thẻ FSRS) giữa các thiết bị. Mã mới còn chứa lịch sử và sổ câu sai. Không chia sẻ mã công khai.</p>
     <p>Để chuyển cả bài làm dở, lỗi luyện nhanh và sổ tay, hãy dùng tệp JSON.</p>
     <div class="filters"><button onclick="desk.backup()">Xuất JSON</button><label>Nhập JSON<input type="file" accept=".json" onchange="desk.restore(this.files[0]);this.value=''"></label>
-    <button onclick="upgrade.snapshot(true)">Bản dự phòng</button></div>
+    <button onclick="upgrade.snapshot(true).catch(()=>alert(&quot;Không đọc được bản lưu trên máy.&quot;))">Bản dự phòng</button></div>
    <section class="panel featCard">
     <h3>1. Gửi từ thiết bị này</h3>
     ${qrSvg?`<div class="qrWrap">${qrSvg}<small>Quét mã QR bằng camera điện thoại để mở trực tiếp tiến độ này.</small></div>`:'<p><small>Dữ liệu học đã khá lớn nên vượt dung lượng QR — hãy dùng nút sao chép mã nén hoặc liên kết bên dưới.</small></p>'}
