@@ -548,7 +548,7 @@ addAppliedPatterns()
 // Append new picture topics after the original deck and all previously published structures.
 for(const topic of picTopics.slice(300)){
  const t=flashTopics.length
- const group={...topic,course:picLevel(topic.words[0].t)-1}
+ const group={...topic,course:Math.max(0,picLevel(topic.words[0].t)-1)}
  flashTopics.push(group)
  for(const w of topic.words)deck.push({...w,key:picDeckKey(w.id),t,topic:group,photo:w.id})
 }

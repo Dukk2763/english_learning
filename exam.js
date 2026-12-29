@@ -684,7 +684,448 @@ function retryExam(){
 }
 
 const schoolPapers=Array.from({length:10},(_,i)=>({year:2026-i}))
-const independentSheets={9005:{name:'THPT · Đề độc lập 05',key:'CBDACABDACDBADBCACBDDCABDBACCDABCBADACBD',items:[
+const independentSheets={9006:{name:'THPT · Đề độc lập 06',key:'DBCACDBABDCABDACACBDADBCDCABBCADACDBCBDA',items:[
+ [
+  "#",
+  [
+   "up",
+   "along",
+   "back",
+   "out"
+  ],
+  "Find out là khám phá câu trả lời cho câu hỏi về âm thanh của nhà in. Ba tiểu từ còn lại không tạo cụm mang nghĩa này với find.",
+  "Read the announcement and choose the best option for each gap.\nNIGHT AT THE PRINT SHOP\nWhat did a newspaper office sound like a century ago? Find (1) ______ at our evening workshop on 9 July. Visitors will have the chance (2) ______ a short headline in metal type. Each group will work with a printer (3) ______ trained at the original shop. Please wear clothes that you don't mind (4) ______ dirty. We provide all the necessary (5) ______, including ink and paper. Book early, as the workshop is limited (6) ______ twelve people."
+ ],
+ [
+  "#",
+  [
+   "set",
+   "to set",
+   "setting",
+   "to setting"
+  ],
+  "Have the chance to do something là có cơ hội làm gì. Set a headline in metal type nghĩa là sắp chữ kim loại để in tiêu đề.",
+  null
+ ],
+ [
+  "#",
+  [
+   "which",
+   "whose",
+   "who",
+   "where"
+  ],
+  "A printer ở đây là người thợ từng học nghề tại xưởng. Who làm chủ ngữ của trained, còn whose phải đi với danh từ và where dùng cho nơi chốn.",
+  null
+ ],
+ [
+  "#",
+  [
+   "getting",
+   "get",
+   "to get",
+   "got"
+  ],
+  "Mind đi với danh động từ. Clothes that you don't mind getting dirty là quần áo bạn không ngại làm bẩn.",
+  null
+ ],
+ [
+  "#",
+  [
+   "materially",
+   "materialise",
+   "materials",
+   "materialised"
+  ],
+  "Sau tính từ necessary cần danh từ. Ink and paper là hai vật liệu cụ thể nên chọn materials, không dùng trạng từ hoặc động từ.",
+  null
+ ],
+ [
+  "#",
+  [
+   "at",
+   "on",
+   "from",
+   "to"
+  ],
+  "Be limited to chỉ giới hạn tối đa. Ở đây lớp chỉ nhận mười hai người, không phải thời điểm hay nơi tổ chức.",
+  null
+ ],
+ [
+  "#",
+  [
+   "every",
+   "all",
+   "each",
+   "much"
+  ],
+  "Residents là danh từ đếm được số nhiều. All dùng trực tiếp với danh từ này, mỗi từ each và every đòi hỏi số ít, much dùng với danh từ không đếm được.",
+  "Read the leaflet and choose the best option for each gap.\nKEEP THE COURTYARD QUIET\nOur courtyard is open to (7) ______ residents, including those in the new building. Sound travels easily between the walls. (8) ______ this reason, please use headphones when watching videos. If you are expecting a delivery, ask the driver to (9) ______ you by phone instead of sounding the horn. The gate now has a device (10) ______ it from slamming shut. If it stops working, (11) ______ the fault to the caretaker. Your help will make a real (12) ______ to neighbours who work at night."
+ ],
+ [
+  "#",
+  [
+   "For",
+   "At",
+   "To",
+   "Of"
+  ],
+  "For this reason nghĩa là vì lý do đó. Câu trước giải thích âm thanh dễ lan giữa các bức tường, câu sau nêu biện pháp dùng tai nghe.",
+  null
+ ],
+ [
+  "#",
+  [
+   "contact with",
+   "contact",
+   "contacting",
+   "contact to"
+  ],
+  "Ask somebody to do something cần động từ nguyên mẫu. Contact là ngoại động từ nhận trực tiếp tân ngữ you, không thêm giới từ.",
+  null
+ ],
+ [
+  "#",
+  [
+   "prevented",
+   "prevents",
+   "has prevented",
+   "preventing"
+  ],
+  "Device là vật ngăn cổng đóng sầm nên dùng hiện tại phân từ preventing, rút từ which prevents. Mệnh đề chính đã có has.",
+  null
+ ],
+ [
+  "#",
+  [
+   "say",
+   "tell",
+   "report",
+   "discuss"
+  ],
+  "Report a fault to somebody là báo sự cố cho ai. Tell thường đặt người nghe ngay sau động từ, discuss dùng with, còn say không diễn đạt việc báo hỏng thiết bị ở đây.",
+  null
+ ],
+ [
+  "#",
+  [
+   "difference",
+   "different",
+   "differ",
+   "differently"
+  ],
+  "Make a real difference to là tạo thay đổi đáng kể cho ai. Sau a real cần danh từ số ít, ba từ còn lại là tính từ, động từ và trạng từ.",
+  null
+ ],
+ [
+  "^a. Ana: Thanks. I'll bring them back after lunch.~b. Ana: May I borrow your scissors?~c. Jon: Sure. They're in the top drawer.",
+  [
+   "a-b-c",
+   "b-c-a",
+   "c-a-b",
+   "b-a-c"
+  ],
+  "Ana hỏi mượn kéo ở b. Jon đồng ý và chỉ chỗ ở c rồi Ana cảm ơn và hứa trả ở a. Them thay cho scissors.",
+  null
+ ],
+ [
+  "^a. Mai: Then let's take the earlier one and have breakfast there.~b. Dan: The ferry leaves at nine.~c. Dan: Good idea. I'll book the seven o'clock train.~d. Mai: What time does the ferry leave?~e. Dan: The eight o'clock train won't get us to the port in time.",
+  [
+   "d-e-c-a-b",
+   "b-d-a-e-c",
+   "e-b-d-c-a",
+   "d-b-e-a-c"
+  ],
+  "Câu hỏi d dẫn tới giờ tàu thủy ở b. Dan chỉ ra chuyến tàu hỏa tám giờ quá muộn ở e nên Mai đề xuất chuyến sớm hơn ở a. C chốt giờ đặt vé.",
+  null
+ ],
+ [
+  "^a. Could you check whether anyone handed it in?~b. Kind regards, Leo~c. Dear Ms Bell, I attended your pottery workshop yesterday.~d. It has my initials on the inside cover.~e. On the way home, I realised I'd left my sketchbook by the sink.",
+  [
+   "c-e-d-a-b",
+   "e-d-c-a-b",
+   "c-a-b-e-d",
+   "c-d-e-b-a"
+  ],
+  "Thư bắt đầu bằng lời chào và sự kiện ở c. E giới thiệu quyển sổ để it ở d có đối tượng tham chiếu. Sau đặc điểm nhận dạng là lời nhờ tìm a và chữ ký b.",
+  null
+ ],
+ [
+  "^a. A few minutes later, tiny bubbles appeared on the surface.~b. Finally, I poured the mixture into the flour.~c. I started by warming some water in a cup.~d. I stirred a spoonful of yeast into the warm water.~e. Those bubbles showed that the yeast was active.",
+  [
+   "c-a-b-d-e",
+   "d-e-a-b-c",
+   "c-d-a-e-b",
+   "a-e-c-d-b"
+  ],
+  "C làm ấm nước, d cho men vào. A mô tả bọt xuất hiện để e giải thích dấu hiệu men hoạt động. Finally ở b kết thúc quy trình.",
+  null
+ ],
+ [
+  "^a. The new benches now give them somewhere to rest halfway up.~b. Many older residents used to avoid the steep path to the clinic.~c. In response, the council installed two benches at that very spot.~d. They told the council that the climb was too long without a break.~e. Several suggested the flat stretch beside the fountain as a good stopping point.",
+  [
+   "b-d-e-c-a",
+   "b-c-a-e-d",
+   "e-c-b-d-a",
+   "d-e-a-b-c"
+  ],
+  "B giới thiệu cư dân, d nêu trở ngại, e chỉ vị trí gợi ý. That very spot ở c chỉ đoạn bằng bên đài phun nước. A mô tả lợi ích sau khi lắp ghế.",
+  null
+ ],
+ [
+  "#",
+  [
+   "nobody had ever lost an umbrella",
+   "the station had stopped selling tickets",
+   "staff struggled to identify the right umbrella",
+   "every umbrella had a different colour"
+  ],
+  "Đoạn đầu nhấn mạnh rất nhiều ô đen giống nhau nên nhân viên khó xác định đúng chiếc. Câu sau khẳng định mô tả màu không giúp ích, loại phương án mỗi chiếc một màu.",
+  "Choose the option that best completes each gap.\nAt a bus station in the hills, passengers used to leave behind dozens of identical black umbrellas every rainy season. When someone came to collect one, (18) ______. A description of its colour was of little help.\nA station assistant proposed a simple solution. Instead of tying a label to each umbrella, (19) ______. The camera was placed above a sheet of white paper, (20) ______. The resulting images showed tiny scratches and repairs that the owners often recognised.\nThe photographs were kept behind the counter. Passengers first described a distinctive mark and only then (21) ______. This reduced the risk of people simply picking out an umbrella they liked. Within two months the number of successful returns had risen sharply, (22) ______."
+ ],
+ [
+  "#",
+  [
+   "the handles were photographed by her",
+   "she photographed its handle from above",
+   "the station was beside a hill",
+   "the rainy season had ended"
+  ],
+  "Chủ thể thực hiện tying cũng phải là chủ ngữ mệnh đề sau. She chỉ nữ nhân viên đề xuất cách chụp tay cầm. Dùng handles làm chủ ngữ sẽ khiến tay cầm trở thành đối tượng tự buộc nhãn.",
+  null
+ ],
+ [
+  "#",
+  [
+   "whose provided a plain background for the close-ups",
+   "that provided a plain background for the close-ups",
+   "provided a plain background for the close-ups",
+   "which provided a plain background for the close-ups"
+  ],
+  "Sau dấu phẩy cần mệnh đề quan hệ không hạn định. Which chỉ tờ giấy tạo nền trơn. That không dùng ở đây, whose cần danh từ và provided đứng riêng làm câu sai cấu trúc.",
+  null
+ ],
+ [
+  "#",
+  [
+   "were shown a small selection of images",
+   "being shown a small selection of images",
+   "to show them a small selection of images",
+   "having been shown a small selection of images"
+  ],
+  "Passengers là chủ ngữ chung của described và were shown. Người đi xe được cho xem ảnh sau khi mô tả. Các dạng còn lại không tạo vị ngữ chia thì song song.",
+  null
+ ],
+ [
+  "#",
+  [
+   "because nobody came to claim lost property",
+   "even though all records had been destroyed before use",
+   "so the number of successful returns had fallen",
+   "although the station had spent very little on the change"
+  ],
+  "Số ô trả đúng chủ tăng mạnh dù giải pháp ít tốn kém. Các ý không ai đến nhận, hủy dữ liệu hoặc số lượt trả giảm đều mâu thuẫn với kết quả đã nêu.",
+  null
+ ],
+ [
+  "Where were films shown after the cinema closed?",
+  [
+   "In a furniture shop",
+   "In a school hall",
+   "In the town library",
+   "In a nearby village"
+  ],
+  "Đoạn 1 nêu screening films in a school hall. Cửa hàng nội thất ở đoạn 2 là nguồn vật liệu, không phải nơi chiếu phim.",
+  "When a small town lost its only cinema, a group of residents began screening films in a school hall. The hall was available on Fridays, but the wooden chairs made long films uncomfortable. Buying new seats would have used up the entire budget for the year.\nA resident named Sal offered an alternative. Her furniture shop received sofas wrapped in thick fabric during transport. The supplier used to collect the covers and throw them away. Sal persuaded the supplier to let the group keep the clean ones. Volunteers cut them into squares and filled them with scraps of wool to make cushions.\nAt the first screening, the cushions looked identical. People returning after the interval struggled to find their seats. The following week, children from the school drew a different animal on each cover. A visitor could now simply remember a fox or a whale instead of a row and seat number.\nThe group has since received requests for sets of cushions from two nearby villages. Rather than sell the finished products, the volunteers have offered to run a workshop in each village. They hope that local shops there will supply the fabric, leaving the original group enough material for repairs."
+ ],
+ [
+  "Why did the group decide against buying seats?",
+  [
+   "The hall had no space for them",
+   "The school refused permission",
+   "They would have cost the whole annual budget",
+   "Deliveries were unavailable on Fridays"
+  ],
+  "Đoạn 1 nói used up the entire budget for the year, nghĩa là dùng hết khoản tiền cả năm. Thứ Sáu chỉ là ngày được dùng hội trường.",
+  null
+ ],
+ [
+  "The word “them” in the final sentence of paragraph 2 refers to ______.",
+  [
+   "sofas",
+   "suppliers",
+   "volunteers",
+   "clean covers"
+  ],
+  "Đoạn 2 cho biết nhóm giữ các tấm bọc sạch. Đó là thứ được cắt thành hình vuông rồi nhồi len, không phải ghế hay người.",
+  null
+ ],
+ [
+  "What had previously happened to the fabric after delivery?",
+  [
+   "It was sold to schools",
+   "It was returned to customers",
+   "It was discarded",
+   "It was made into clothing"
+  ],
+  "Đoạn 2 dùng throw them away, đồng nghĩa với discard là vứt bỏ. Sal thuyết phục nhà cung cấp thay đổi cách xử lý này.",
+  null
+ ],
+ [
+  "The word “interval” in paragraph 3 is closest in meaning to ______.",
+  [
+   "break",
+   "performance",
+   "journey",
+   "argument"
+  ],
+  "Đoạn 3 nói người xem quay lại chỗ ngồi sau interval, tức giờ nghỉ giữa buổi chiếu. Không có chuyến đi hay cuộc tranh luận.",
+  null
+ ],
+ [
+  "What problem did the animal drawings solve?",
+  [
+   "The wool kept falling out",
+   "People could recognise their seats",
+   "The films were too long",
+   "The hall was difficult to locate"
+  ],
+  "Đoạn 3 cho biết các hình con vật khác nhau thay cho việc ghi nhớ hàng ghế và số ghế. Độ dài phim không thay đổi.",
+  null
+ ],
+ [
+  "In which paragraph does the writer describe plans to teach others?",
+  [
+   "Paragraph 1",
+   "Paragraph 4",
+   "Paragraph 2",
+   "Paragraph 3"
+  ],
+  "Đoạn 4 nói run a workshop in each village, tức tổ chức buổi hướng dẫn ở mỗi làng. Đoạn 2 chỉ mô tả cách nhóm tự làm đệm.",
+  null
+ ],
+ [
+  "Why does the group want other shops to provide material?",
+  [
+   "To increase sales of new sofas",
+   "To reduce the number of workshops",
+   "To keep enough fabric for local repairs",
+   "To replace the drawings with numbers"
+  ],
+  "Đoạn 4 kết bằng enough material for repairs. Nhóm cần giữ vật liệu để sửa đệm, không định bán sản phẩm hay bỏ hình vẽ.",
+  null
+ ],
+ [
+  "What limitation of light traps is raised in paragraph 1?",
+  [
+   "They may attract an unrepresentative sample",
+   "They cannot be moved between sites",
+   "They are expensive to maintain",
+   "They operate only in winter"
+  ],
+  "Đoạn 1 đặt câu hỏi liệu mẫu bắt được có chỉ gồm những con bị ánh sáng thu hút mạnh. Portable còn cho biết bẫy di chuyển được.",
+  "In many towns, the first warm evening of spring brings a familiar sight: hundreds of winged insects circling street lamps. Researchers studying moths have long used small portable lights to attract them for counting. The method is convenient, but it leaves a question unanswered. Do the insects caught beside a lamp represent the wider population, or only those most strongly drawn to light?\nA team working in an old orchard tried a different approach. On alternate nights they set out either a light trap or a tray of ripe fruit beneath the same tree. A camera above the tray photographed its visitors. The team avoided using both devices together because the light might alter the behaviour of insects approaching the fruit.\nThe light trap recorded twice as many individual moths as the tray. Yet the fruit attracted several species that never appeared in the trap. Most of these fed on fallen fruit as adults. Their absence from the light records had previously led the orchard manager to suspect that they no longer lived there.\n[I] Counting the visitors in the photographs proved difficult. [II] A single moth could leave the tray and come back minutes later. [III] The researchers therefore decided to record only the greatest number of each species visible in any one photograph per night. [IV] This conservative measure almost certainly missed some individuals, but it reduced the chance of counting the same insect repeatedly.\nThe orchard now keeps separate records for the two methods. The manager uses the light trap to compare current catches with those of earlier years, while the fruit tray provides a check on species that the lamp tends to miss. Simply adding the two totals together, the researchers warn, would give a misleading impression of precision."
+ ],
+ [
+  "What did the team keep the same when switching methods?",
+  [
+   "The food used as bait",
+   "The number of visitors",
+   "The time between photographs",
+   "The tree used for the survey"
+  ],
+  "Đoạn 2 ghi beneath the same tree. Nhóm thay phương pháp theo đêm nhưng giữ nguyên cây khảo sát. Không có thông tin cố định số cá thể hay khoảng cách giữa các ảnh.",
+  null
+ ],
+ [
+  "Why were the devices used on different nights?",
+  [
+   "Light could influence visits to the fruit",
+   "There was only one power outlet",
+   "The camera could not work in darkness",
+   "The fruit needed a week to ripen"
+  ],
+  "Đoạn 2 nêu ánh sáng có thể thay đổi hành vi của côn trùng đến gần trái cây. Đây là lý do tách hai phương pháp.",
+  null
+ ],
+ [
+  "Which finding challenged the manager's earlier belief?",
+  [
+   "The fruit attracted twice as many individuals",
+   "The orchard contained no fallen fruit",
+   "Some species missing from trap records visited the fruit",
+   "All species responded equally to light"
+  ],
+  "Đoạn 3 cho thấy một số loài từng bị cho là biến mất thực ra vẫn đến khay quả. Số cá thể ở bẫy đèn mới là gấp đôi.",
+  null
+ ],
+ [
+  "The word “Their” in paragraph 3 refers to ______.",
+  [
+   "the orchard workers",
+   "the light records",
+   "the fallen fruit",
+   "the species seen only at the fruit tray"
+  ],
+  "Đoạn 3 nói các loài xuất hiện ở khay nhưng không ở bẫy. Their absence chính là việc những loài đó vắng mặt trong hồ sơ bẫy đèn.",
+  null
+ ],
+ [
+  "Where in paragraph 4 does this sentence best fit? “Adding up every appearance would thus inflate the estimate.”",
+  [
+   "[I]",
+   "[III]",
+   "[II]",
+   "[IV]"
+  ],
+  "Đoạn 4 phải nêu việc cùng một con quay lại trước khi dùng thus chỉ hệ quả đếm thừa. Sau vị trí III là quyết định đổi cách đếm để giải quyết việc này.",
+  null
+ ],
+ [
+  "Suppose three photos on one night show two, five and four moths of one species. What number would the team record?",
+  [
+   "Eleven",
+   "Four",
+   "Five",
+   "Two"
+  ],
+  "Đoạn 4 quy định lấy số lớn nhất trong một ảnh của từng loài mỗi đêm. Giá trị lớn nhất trong 2, 5, 4 là 5 chứ không cộng thành 11.",
+  null
+ ],
+ [
+  "The word “conservative” in paragraph 4 is closest in meaning to ______.",
+  [
+   "expensive",
+   "cautious",
+   "automatic",
+   "temporary"
+  ],
+  "Đoạn 4 thừa nhận có thể bỏ sót nhưng hạn chế đếm trùng. Conservative chỉ cách ước lượng thận trọng, không nói về chi phí hay thời hạn.",
+  null
+ ],
+ [
+  "Why does the manager continue using the light trap?",
+  [
+   "To eliminate the need for cameras",
+   "To prevent fruit from falling",
+   "To confirm that all moths prefer light",
+   "To maintain comparisons with previous years"
+  ],
+  "Đoạn 5 nói compare current catches with those of earlier years. Giữ phương pháp cũ giúp đối chiếu qua năm, khay quả vẫn được dùng song song.",
+  null
+ ],
+ [
+  "Which title best captures the main point of the passage?",
+  [
+   "Two ways of counting reveal different aspects of moth life",
+   "How to remove all insects from an orchard",
+   "Why portable lamps are replacing cameras",
+   "The decline of fruit production in towns"
+  ],
+  "Đoạn 1 nêu giới hạn của đèn, đoạn 2 đến 4 thử khay quả và đánh giá sai số, đoạn 5 giữ riêng hai nguồn dữ liệu. Mục tiêu là khảo sát chứ không diệt côn trùng.",
+  null
+ ]
+]},9005:{name:'THPT · Đề độc lập 05',key:'CBDACABDACDBADBCACBDDCABDBACCDABCBADACBD',items:[
  [
   "#",
   [
@@ -1462,6 +1903,7 @@ function schoolPaper(id,vocab=false,original=false){
 const schoolTerms=[[["fishing village","làng chài"],["harbour master","người quản lý cảng"],["high tide","thời điểm nước triều lên cao nhất"],["objections","ý kiến phản đối"],["predictions","dự báo"],["residents","cư dân"],["exchanged news","trao đổi tin tức"],["slippery paths","lối đi trơn trượt"],["filed a report","gửi báo cáo"],["trial","đợt thử nghiệm"],["bench","ghế dài"],["on display","được trưng bày công khai"],["loose handrail","tay vịn bị lỏng"],["side by side","song song với nhau"],["survey","cuộc khảo sát"],["rely on","dựa vào"],["waterfront","khu vực ven bờ"],["faulty","bị hỏng"],["ambition","mục tiêu muốn đạt được"],["in silence","trong im lặng"]],[["extended the service","kéo dài giờ hoạt động của tuyến xe"],["community garden","vườn cộng đồng"],["flats","căn hộ"],["barely enough time","chỉ vừa đủ thời gian"],["gave up their plots","từ bỏ phần đất trồng của mình"],["swapping seeds","trao đổi hạt giống"],["weekly supper","bữa tối hằng tuần"],["operating costs","chi phí vận hành"],["attendance records","sổ theo dõi số người tham gia"],["households","hộ gia đình"],["share the expense","chia sẻ chi phí"],["pedestrians","người đi bộ"],["cast its entire shadow","đổ toàn bộ bóng"],["pavement","vỉa hè"],["in pairs","theo cặp"],["direct sunlight","ánh nắng trực tiếp"],["exposed stretches","những đoạn đường không được che nắng"],["detour","đường vòng"],["urged caution","khuyên nên thận trọng"],["permanent ranking","bảng xếp hạng cố định"]],[["venue","địa điểm tổ chức"],["echoed","vang vọng"],["violinist","nghệ sĩ vĩ cầm"],["furniture warehouse","kho đồ nội thất"],["free of charge","miễn phí"],["hire heaters","thuê máy sưởi"],["interval","giờ giải lao"],["conductor","nhạc trưởng"],["leaning forward","nghiêng người về phía trước"],["sell out","bán hết vé"],["behind the scenes","ở hậu trường"],["drawers","ngăn kéo"],["fading","mờ dần"],["handwritten","viết tay"],["reliably","một cách đáng tin cậy"],["curator","quản thủ bảo tàng"],["uncertain","chưa chắc chắn"],["running total","tổng số cập nhật liên tục"],["felt rushed","cảm thấy bị thúc ép"],["database","cơ sở dữ liệu"]]]
 schoolTerms.push([["stall","quầy hàng"],["spare","dự phòng"],["ladder","thang"],["contact details","thông tin liên lạc"],["permitted","được phép"],["supplied","đã được cung cấp"],["circulate","lan truyền"],["part-time assistant","trợ lý bán thời gian"],["live list","danh sách cập nhật liên tục"],["setting out","lên đường"],["fixed route","tuyến đường cố định"],["meadow","đồng cỏ"],["footage","đoạn phim ghi được"],["at half speed","ở nửa tốc độ"],["species","loài"],["in flight","đang bay"],["dull","xỉn màu"],["abandoned","từ bỏ"],["outside the frame","ngoài khung hình"],["overlooked","bỏ sót"]])
 schoolTerms.push([["scraps","vải vụn"],["torn costume","trang phục bị rách"],["tailor","thợ may"],["stretchy fabrics","vải co giãn"],["sleeve","tay áo"],["shade","sắc độ màu"],["patch","miếng vá"],["fee","khoản phí"],["former performers","những nghệ sĩ từng biểu diễn"],["town museum","bảo tàng thị trấn"],["pond","ao"],["listening post","trạm nghe"],["previous year","năm trước"],["conservation group","nhóm bảo tồn"],["stretch of path","đoạn đường"],["loudspeaker","loa ngoài"],["headphones","tai nghe"],["roughly constant","gần như không đổi"],["survey area","khu vực khảo sát"],["educational value","giá trị giáo dục"]])
+schoolTerms.push([["screening films","chiếu phim"],["wooden chairs","ghế gỗ"],["entire budget","toàn bộ ngân sách"],["supplier","nhà cung cấp"],["scraps of wool","vụn len"],["cushions","đệm ghế"],["identical","giống hệt nhau"],["interval","giờ nghỉ giữa buổi"],["workshop","buổi hướng dẫn thực hành"],["repairs","việc sửa chữa"],["winged insects","côn trùng có cánh"],["portable lights","đèn di động"],["orchard","vườn cây ăn quả"],["alternate nights","các đêm xen kẽ"],["ripe fruit","trái cây chín"],["light trap","bẫy đèn"],["species","loài"],["visible","có thể nhìn thấy"],["repeatedly","nhiều lần"],["precision","độ chính xác"]])
 function schoolVocabulary(id){
  const sheet=independentSheets[id],terms=schoolTerms[id-9001]
  const lines=sheet.items.slice(22).flatMap(x=>(x[3]||'').split(/\n|(?<=[.!?]) +/))
