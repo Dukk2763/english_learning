@@ -37924,4 +37924,126 @@ const extraWords=[
   "t": 368,
   "i": 9
  }
+,
+
+ {
+  "id": 3690,
+  "en": "skylight",
+  "vi": "cửa sổ mái",
+  "ipa": "ˈskaɪlaɪt",
+  "example": "Rain drummed on the skylight all night.",
+  "translation": "Mưa gõ lộp bộp trên cửa sổ mái suốt đêm.",
+  "level": 3,
+  "title": "IELTS · Chi tiết kiến trúc",
+  "t": 369,
+  "i": 0
+ },
+ {
+  "id": 3691,
+  "en": "hotel facade",
+  "vi": "mặt tiền khách sạn",
+  "ipa": "hoʊˈtɛl fəˈsɑd",
+  "example": "The architects kept the original hotel facade but redesigned the lobby.",
+  "translation": "Các kiến trúc sư giữ nguyên mặt tiền khách sạn nhưng thiết kế lại sảnh.",
+  "level": 3,
+  "title": "IELTS · Chi tiết kiến trúc",
+  "t": 369,
+  "i": 1
+ },
+ {
+  "id": 3692,
+  "en": "stone column",
+  "vi": "cột đá",
+  "ipa": "stoʊn ˈkɑləm",
+  "example": "A stone column blocked my view of the garden.",
+  "translation": "Một cột đá che khuất tầm nhìn của tôi ra vườn.",
+  "level": 3,
+  "title": "IELTS · Chi tiết kiến trúc",
+  "t": 369,
+  "i": 2
+ },
+ {
+  "id": 3693,
+  "en": "alcove",
+  "vi": "hốc tường",
+  "ipa": "ˈælkoʊv",
+  "example": "A copper vase stood in a narrow alcove.",
+  "translation": "Một chiếc bình đồng được đặt trong hốc tường hẹp.",
+  "level": 3,
+  "title": "IELTS · Chi tiết kiến trúc",
+  "t": 369,
+  "i": 3
+ },
+ {
+  "id": 3694,
+  "en": "loft",
+  "vi": "gác lửng",
+  "ipa": "lɔft",
+  "example": "A narrow staircase leads up to the sleeping loft.",
+  "translation": "Một cầu thang hẹp dẫn lên gác lửng dùng làm chỗ ngủ.",
+  "level": 3,
+  "title": "IELTS · Chi tiết kiến trúc",
+  "t": 369,
+  "i": 4
+ },
+ {
+  "id": 3695,
+  "en": "attic",
+  "vi": "phòng áp mái",
+  "ipa": "ˈætɪk",
+  "example": "We turned the attic into a quiet reading room.",
+  "translation": "Chúng tôi biến căn phòng áp mái thành phòng đọc sách yên tĩnh.",
+  "level": 3,
+  "title": "IELTS · Chi tiết kiến trúc",
+  "t": 369,
+  "i": 5
+ },
+ {
+  "id": 3696,
+  "en": "gazebo",
+  "vi": "chòi nghỉ",
+  "ipa": "ɡəˈziboʊ",
+  "example": "Let's meet at the wooden gazebo on the hill.",
+  "translation": "Mình gặp nhau ở chòi nghỉ bằng gỗ trên đồi nhé.",
+  "level": 3,
+  "title": "IELTS · Chi tiết kiến trúc",
+  "t": 369,
+  "i": 6
+ },
+ {
+  "id": 3697,
+  "en": "colonnade",
+  "vi": "hàng cột đỡ mái",
+  "ipa": "ˌkɑləˈneɪd",
+  "example": "Visitors sheltered from the rain under the colonnade.",
+  "translation": "Du khách trú mưa dưới mái hiên có hàng cột chống đỡ.",
+  "level": 3,
+  "title": "IELTS · Chi tiết kiến trúc",
+  "t": 369,
+  "i": 7
+ },
+ {
+  "id": 3698,
+  "en": "spire",
+  "vi": "chóp tháp",
+  "ipa": "spaɪr",
+  "example": "At dusk, the last rays of sunlight caught the spire.",
+  "translation": "Lúc chạng vạng, những tia nắng cuối ngày chiếu lên chóp tháp.",
+  "level": 3,
+  "title": "IELTS · Chi tiết kiến trúc",
+  "t": 369,
+  "i": 8
+ },
+ {
+  "id": 3699,
+  "en": "turret",
+  "vi": "tháp nhỏ gắn bên công trình",
+  "ipa": "ˈtɜrət",
+  "example": "You can see the river from a window in the castle turret.",
+  "translation": "Từ ô cửa sổ trên tháp nhỏ của lâu đài, bạn có thể nhìn thấy dòng sông.",
+  "level": 3,
+  "title": "IELTS · Chi tiết kiến trúc",
+  "t": 369,
+  "i": 9
+ }
 ]
