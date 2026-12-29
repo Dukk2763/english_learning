@@ -684,7 +684,448 @@ function retryExam(){
 }
 
 const schoolPapers=Array.from({length:10},(_,i)=>({year:2026-i}))
-const independentSheets={9007:{name:'THPT · Đề độc lập 07',key:'CBADACDBACDBDBACDABCBCADCDABACBDDBCABADC',items:[
+const independentSheets={9008:{name:'THPT · Đề độc lập 08',key:'DACBBACDCADBABCDBCDABACDDBCAACBDBADCABCD',items:[
+ [
+  "#",
+  [
+   "made",
+   "have made",
+   "are making",
+   "were made"
+  ],
+  "Posters là vật được in. Before computers became đặt sự việc trong quá khứ, nên cần bị động số nhiều were made.",
+  "Read the advertisement and choose the best option for each gap.\nA NIGHT AT THE PRINT SHOP\nHave you ever wondered how posters (1) ______ before computers became widely available? Join us on Friday for a chance (2) ______ a working press from 1910. Under the (3) ______ of a printer, you will arrange metal letters and print your own design. Wear clothes you don't mind (4) ______ dirty. Ink can be difficult to remove (5) ______ cotton. Places are limited, so book early to avoid (6) ______."
+ ],
+ [
+  "#",
+  [
+   "to operate",
+   "operating",
+   "operate",
+   "operated"
+  ],
+  "A chance to do something là cơ hội làm gì. Ở đây khách có cơ hội vận hành máy in, không phải chiếc máy được vận hành bổ nghĩa cho chance.",
+  null
+ ],
+ [
+  "#",
+  [
+   "guide",
+   "guided",
+   "guidance",
+   "guiding"
+  ],
+  "Under the guidance of nghĩa là dưới sự hướng dẫn của ai. Guide thường chỉ người hướng dẫn, còn ở đây người đó đã được nêu sau of.",
+  null
+ ],
+ [
+  "#",
+  [
+   "get",
+   "getting",
+   "to get",
+   "got"
+  ],
+  "Mind đi với V-ing. Get dirty là bị bẩn, nên hãy mặc đồ mà bạn không ngại làm bẩn.",
+  null
+ ],
+ [
+  "#",
+  [
+   "by",
+   "from",
+   "into",
+   "over"
+  ],
+  "Remove ink from cotton là tẩy mực khỏi vải cotton. From chỉ bề mặt có vết mực, còn by sẽ chỉ tác nhân hoặc cách làm.",
+  null
+ ],
+ [
+  "#",
+  [
+   "disappointment",
+   "disappointed",
+   "disappoint",
+   "disappointing"
+  ],
+  "Avoid cần tân ngữ chỉ điều muốn tránh. Disappointment là sự thất vọng vì hết chỗ, còn disappointed mô tả cảm xúc của người.",
+  null
+ ],
+ [
+  "#",
+  [
+   "amount",
+   "deal",
+   "number",
+   "volume"
+  ],
+  "Bicycles đếm được ở số nhiều nên dùng a small number of. Amount và a great deal of thường dùng với danh từ không đếm được.",
+  "Read the leaflet and choose the best option for each gap.\nTRAVELLING WITH A BICYCLE\nOnly a small (7) ______ of bicycles can travel on each ferry. Unlike foot passengers, cyclists must arrive at least twenty minutes (8) ______ departure. Please switch off any lights (9) ______ to your handlebars. A crew member will show you (10) ______ to secure your bike. Take your bags upstairs with you (11) ______ they do not block the narrow walkway. On arrival, wait until the crew gives you the (12) ______ to leave."
+ ],
+ [
+  "#",
+  [
+   "after",
+   "during",
+   "since",
+   "before"
+  ],
+  "Phải đến sớm để kịp đưa xe lên phà. Twenty minutes before departure là hai mươi phút trước giờ khởi hành, after sẽ là đến muộn.",
+  null
+ ],
+ [
+  "#",
+  [
+   "attaching",
+   "attach",
+   "attached",
+   "are attached"
+  ],
+  "Lights that are attached to your handlebars rút gọn thành lights attached to... Đèn được gắn vào ghi đông nên dùng phân từ quá khứ.",
+  null
+ ],
+ [
+  "#",
+  [
+   "how",
+   "what",
+   "which",
+   "whose"
+  ],
+  "Show you how to secure là chỉ cách buộc xe. Secure đã có tân ngữ your bike nên không cần what làm tân ngữ.",
+  null
+ ],
+ [
+  "#",
+  [
+   "even though",
+   "as if",
+   "in spite of",
+   "so that"
+  ],
+  "Mang túi lên tầng trên nhằm giữ lối đi thông thoáng. So that diễn đạt mục đích và theo sau là mệnh đề they do not block.",
+  null
+ ],
+ [
+  "#",
+  [
+   "symptom",
+   "signal",
+   "signature",
+   "symbol"
+  ],
+  "Give somebody the signal to do something là ra hiệu cho ai làm gì. Hành khách chờ hiệu lệnh, không chờ chữ ký hay biểu tượng.",
+  null
+ ],
+ [
+  "^a. Fay: Yes, but leave the last page blank.~b. Ed: Should I print both sides of this form?~c. Ed: All right. I'll change the printer settings.",
+  [
+   "b-a-c",
+   "a-c-b",
+   "c-a-b",
+   "b-c-a"
+  ],
+  "Ed hỏi có in hai mặt không ở b. Yes ở a trả lời trực tiếp và nêu ngoại lệ. Sau khi biết yêu cầu, Ed mới chỉnh máy ở c.",
+  null
+ ],
+ [
+  "^a. Jo: The green one by the gate?~b. Ali: Could you water my plants on Sunday?~c. Jo: Sure. Where do you keep the watering can?~d. Ali: That's the one. Thanks!~e. Ali: Behind the shed.",
+  [
+   "b-e-c-d-a",
+   "b-c-e-a-d",
+   "c-a-b-e-d",
+   "a-d-b-c-e"
+  ],
+  "Lời nhờ b dẫn tới câu hỏi vị trí c. Behind the shed ở e trả lời Where. Jo xác nhận đúng chiếc bình ở a trước khi Ali đáp That's the one ở d.",
+  null
+ ],
+ [
+  "^a. Its left wheel came off as I rolled it down the hall.~b. Dear Customer Service, I bought a cabin suitcase from your shop yesterday.~c. Could you send a replacement before my flight on Friday?~d. I have attached a photo of the damage and my receipt.~e. Kind regards, Eva",
+  [
+   "b-d-a-e-c",
+   "a-b-c-d-e",
+   "b-a-d-c-e",
+   "b-c-e-a-d"
+  ],
+  "Thư mở ở b để xác định chiếc vali mà Its ở a chỉ tới. Sau khi mô tả hỏng bánh, Eva gửi bằng chứng d, đề nghị đổi hàng c rồi ký tên e.",
+  null
+ ],
+ [
+  "^a. By morning, the water had frozen solid.~b. Before bed, I filled a shallow tray with water.~c. I then left it outside overnight.~d. I lifted the ice out and held it up to the light.~e. Trapped inside it were dozens of tiny bubbles.",
+  [
+   "c-b-d-a-e",
+   "b-a-e-c-d",
+   "d-e-b-c-a",
+   "b-c-a-d-e"
+  ],
+  "Đổ nước vào khay b rồi mang ra ngoài c. Qua đêm nước mới đóng băng a. Nhấc băng lên soi d giúp nhìn thấy các bọt khí e.",
+  null
+ ],
+ [
+  "^a. To test that theory, we moved the shelf beside the entrance.~b. Our school had a shelf of free books, but hardly anyone took one.~c. By Friday, half the books had gone.~d. We suspected that few pupils noticed it in the back corridor.~e. A change of location had achieved more than a month of advertising.",
+  [
+   "d-b-c-e-a",
+   "b-d-a-c-e",
+   "b-c-a-d-e",
+   "a-e-b-c-d"
+  ],
+  "B nêu vấn đề ít người lấy sách. Giả thuyết d là tiền đề của that theory ở a. Kết quả c cho phép rút ra nhận xét e về hiệu quả đổi vị trí.",
+  null
+ ],
+ [
+  "#",
+  [
+   "the tickets had already sold out",
+   "the performance would feature complex modern works",
+   "the players would perform only simple nursery tunes",
+   "the hall would have no seats"
+  ],
+  "In fact báo hiệu sự tương phản với các bản đương đại khó chơi. Phụ huynh tưởng chỉ có nhạc thiếu nhi đơn giản. Vé và ghế không được câu sau đính chính.",
+  "Choose the option that best completes each gap.\nWhen a local orchestra advertised a concert for babies, many parents assumed (18) ______. In fact, the programme included several demanding pieces by contemporary composers.\nThe musicians, (19) ______, sat on low stools among the families. Instead of expecting the young audience to keep still, (20) ______. One child crawled towards a cello and sat watching the bow for almost ten minutes.\nAt the end, parents were invited to suggest changes. (21) ______. The players therefore agreed to introduce each instrument separately next time. That way, (22) ______."
+ ],
+ [
+  "#",
+  [
+   "whose usually performed on stage",
+   "which usually performed on a platform",
+   "that normally played on a stage",
+   "who normally performed on a raised stage"
+  ],
+  "Musicians là người và chỗ trống làm chủ ngữ của performed. Mệnh đề chen giữa hai dấu phẩy dùng who, không dùng that. Whose cần danh từ theo sau.",
+  null
+ ],
+ [
+  "#",
+  [
+   "the performers allowed children to move freely around them",
+   "the seats were arranged in rows",
+   "the concert was delayed by an hour",
+   "the floor was covered with rugs"
+  ],
+  "Chủ thể ngầm của expecting phải là người có thể đặt kỳ vọng. Chỉ performers phù hợp. Việc em bé bò tới đàn minh họa quyền di chuyển tự do.",
+  null
+ ],
+ [
+  "#",
+  [
+   "All of them asked for a much earlier start",
+   "Several said they could not tell which instrument made which sound",
+   "Most complained that the stools were too low",
+   "Many wanted somewhere to leave their coats"
+  ],
+  "Therefore liên kết phản hồi với biện pháp giới thiệu từng nhạc cụ. Cách này giải quyết việc khó phân biệt âm thanh, không xử lý giờ diễn, ghế hay chỗ để áo.",
+  null
+ ],
+ [
+  "#",
+  [
+   "families could recognise individual sounds once the whole group began to play",
+   "the hall could accommodate twice as many families",
+   "the musicians would never have to rehearse together",
+   "the audience would no longer need tickets"
+  ],
+  "That way chỉ việc nghe riêng từng nhạc cụ trước. Lợi ích trực tiếp là nhận ra từng âm khi cả nhóm hòa tấu. Không có căn cứ về sức chứa, tập luyện hay vé.",
+  null
+ ],
+ [
+  "What did June initially think discouraged visitors?",
+  [
+   "The spoon was too expensive",
+   "The drawer was locked",
+   "The writing was hard to read",
+   "The recipes were incomplete"
+  ],
+  "Đoạn 1 nói June blamed the handwriting. Bà nghĩ chữ khó đọc, nhưng một khách đọc trôi chảy đã khiến bà xem lại giả thuyết ấy.",
+  "At the harbour museum, a drawer full of handwritten recipes used to attract less attention than a single silver spoon. Visitors would glance at the faded cards and move on. The curator, June, blamed the handwriting until a visitor read a card aloud without difficulty and then asked why a museum about ships was collecting recipes.\nJune went back to the donation records. Nearly every card had belonged to a cook on a fishing boat. Some listed quantities for eighteen people. Others specified what to use when the last fresh onion was gone. The cards were evidence of how crews ate on long trips, but nothing on display made that connection clear.\nRather than squeeze another label into the drawer, June put a copy of one recipe beside a small cooking pot from the same boat. She asked visitors to work out how many times the cook would have to fill it to feed everyone. They could check their estimates by lifting a flap. Beneath it was a note from the cook describing how he served the crew in three shifts.\nThe experiment had an unexpected consequence. Former sailors began leaving accounts of their own meals at the front desk. June now changes the recipe every month and displays one of these accounts alongside it. She keeps the original cards in storage, away from the light that was gradually making the ink disappear."
+ ],
+ [
+  "What did the visitor fail to understand?",
+  [
+   "Who owned the silver spoon",
+   "How to pronounce a word",
+   "Where to donate a card",
+   "How the recipes related to ships"
+  ],
+  "Câu hỏi cuối đoạn 1 xoay quanh lý do bảo tàng tàu thuyền sưu tầm công thức. Khách đọc được chữ nên vấn đề là mối liên hệ với chủ đề bảo tàng.",
+  null
+ ],
+ [
+  "The word “Others” in paragraph 2 refers to ______.",
+  [
+   "cooks",
+   "people",
+   "boats",
+   "cards"
+  ],
+  "Some listed quantities và Others specified cùng mô tả nội dung ghi trên các thẻ. Some và Others chia tập hợp cards thành hai nhóm.",
+  null
+ ],
+ [
+  "Why does the writer mention the last fresh onion?",
+  [
+   "To explain a change in fishing areas",
+   "To illustrate how cooks coped with limited supplies",
+   "To identify the crew's favourite food",
+   "To show how vegetables were grown at sea"
+  ],
+  "Đoạn 2 nêu cách thay thế nguyên liệu khi dùng hết hành. Chi tiết này cho thấy đầu bếp phải xoay xở khi thực phẩm tươi cạn dần trên chuyến đi dài.",
+  null
+ ],
+ [
+  "What were visitors asked to estimate?",
+  [
+   "The cost of a meal",
+   "The age of the pot",
+   "How many potfuls were needed",
+   "How long a journey lasted"
+  ],
+  "Đoạn 3 hỏi how many times phải đổ đầy nồi để đủ cho mọi người. Ba ca ăn trong ghi chú là thông tin để kiểm tra dự đoán.",
+  null
+ ],
+ [
+  "The word “it” in “Beneath it” refers to the ______.",
+  [
+   "flap",
+   "pot",
+   "drawer",
+   "boat"
+  ],
+  "Ngay trước đó khách lật một tấm che để kiểm tra kết quả. Beneath it xác định vị trí ghi chú dưới tấm che ấy.",
+  null
+ ],
+ [
+  "Which development surprised June?",
+  [
+   "Retired seafarers contributed stories",
+   "Visitors requested larger labels",
+   "The writing became clearer",
+   "A cook returned for his pot"
+  ],
+  "Đầu đoạn 4 gọi đây là unexpected consequence. Former sailors tự mang đến lời kể về bữa ăn, khác với những thẻ vốn đã có sẵn.",
+  null
+ ],
+ [
+  "Why does June use copies in the exhibition?",
+  [
+   "To hide the names of the cooks",
+   "To correct the original quantities",
+   "To protect the originals from fading",
+   "To sell the cards to visitors"
+  ],
+  "Cuối đoạn 4 cho biết ánh sáng làm mực phai dần. Dùng bản sao cho phép trưng bày nội dung mà vẫn bảo quản bản gốc trong kho.",
+  null
+ ],
+ [
+  "What made the initial survey seem encouraging?",
+  [
+   "Passenger numbers had doubled",
+   "Most respondents rated the signs positively",
+   "Staff received no requests for help",
+   "The renovation finished early"
+  ],
+  "Đoạn 1 nêu chín trên mười người được hỏi thấy biển rõ ràng. Đây là đánh giá tích cực, dù nhân viên vẫn phải chỉ đường nhiều lần.",
+  "A railway company wanted to know whether passengers could find their way through its busiest station after a major renovation. Its first survey produced reassuring figures. Nine out of ten people interviewed on the departure platforms described the signs as clear. Yet staff at the ticket barriers were still answering hundreds of requests for directions every morning.\nA researcher pointed out that the interviewers had selected people who had already reached a platform. Anyone still wandering around the entrance hall had little chance of appearing in the results. Nor did the survey distinguish between passengers who had followed signs and those who had simply followed a familiar route from memory.\n[I] The company recruited volunteers who had never used the station. [II] Each received a ticket showing a destination and a departure time, but no platform number. [III] An observer walked several metres behind each volunteer, recording every pause and change of direction without offering advice. [IV] The volunteers explained their decisions only after the walk, as talking during the task might have altered their behaviour.\nA surprising pattern emerged. Most volunteers found the correct platform number on the electronic board almost immediately. The difficulty came a few steps later, where the route divided. A large arrow above a staircase pointed straight up. Regular travellers understood this to mean that they should continue ahead, past the stairs. Many newcomers climbed them instead. When the same arrow was moved to a sign at eye level beyond the staircase, far fewer volunteers made the wrong turn.\nThe company has since adopted this inexpensive change. It has resisted calls to remove all overhead signs, however. The trial took place between rush hours, when an unobstructed view of a low sign was almost guaranteed. At peak times, a single group of passengers with luggage might conceal it completely. A second trial will examine whether both signs can be used together without sending conflicting messages."
+ ],
+ [
+  "Which group was least likely to be interviewed?",
+  [
+   "People waiting on a departure platform",
+   "Commuters who knew the route",
+   "Passengers who had reached the platform by following signs",
+   "People still looking for a way out of the entrance hall"
+  ],
+  "Đoạn 2 chỉ ra thiên lệch do phỏng vấn ở sân ga. Người còn đang lạc ở sảnh chưa tới điểm phỏng vấn nên ít có cơ hội được hỏi.",
+  null
+ ],
+ [
+  "What could the survey NOT establish?",
+  [
+   "Where the interviews took place",
+   "Whether respondents had relied on the signs",
+   "How respondents rated the signs",
+   "Whether the people interviewed had reached a platform"
+  ],
+  "Cuối đoạn 2 phân biệt đi theo biển với đi theo trí nhớ. Khảo sát biết người trả lời đã tới sân ga và đánh giá biển thế nào, nhưng không biết họ thực sự dựa vào đâu.",
+  null
+ ],
+ [
+  "Where in paragraph 3 does this sentence best fit? “To overcome both limitations, the researchers decided to observe first-time users from the start of their journeys.”",
+  [
+   "[I]",
+   "[II]",
+   "[III]",
+   "[IV]"
+  ],
+  "Both limitations tóm hai hạn chế ở đoạn 2. Đặt tại [I] để giới thiệu giải pháp trước khi kể các bước tuyển người, giao vé và quan sát. Các vị trí sau chen ngang quy trình.",
+  null
+ ],
+ [
+  "Why did volunteers explain their choices after the walk?",
+  [
+   "The observer arrived late",
+   "The station was too noisy",
+   "They needed to compare tickets first",
+   "Speaking might have influenced what they did"
+  ],
+  "Câu cuối đoạn 3 dùng as để nêu lý do. Vừa đi vừa nói có thể làm thay đổi hành vi, khiến kết quả kém tự nhiên.",
+  null
+ ],
+ [
+  "What did most volunteers accomplish easily?",
+  [
+   "Choosing the correct path at the fork",
+   "Recognising the meaning of the overhead arrow",
+   "Finding a number on the departure board",
+   "Locating the ticket barriers on a map"
+  ],
+  "Đoạn 4 dùng almost immediately khi nói về tìm số sân ga. Vấn đề xuất hiện sau đó ở chỗ rẽ, khi người mới hiểu sai mũi tên.",
+  null
+ ],
+ [
+  "The word “them” in paragraph 4 refers to ______.",
+  [
+   "the stairs",
+   "the volunteers",
+   "the signs",
+   "the regular travellers"
+  ],
+  "Climbed them nghĩa là leo lên cầu thang. Chủ ngữ là người mới đến, còn the stairs ở câu trước là đối tượng họ leo lên thay vì đi thẳng.",
+  null
+ ],
+ [
+  "Which change reduced errors in the trial?",
+  [
+   "Making the arrow larger",
+   "Moving the arrow beyond the stairs",
+   "Adding a platform number to each ticket",
+   "Removing the electronic board"
+  ],
+  "Cuối đoạn 4 nêu same arrow được chuyển tới ngang tầm mắt phía sau cầu thang. Mũi tên không đổi kích cỡ và vé vẫn không ghi số sân ga.",
+  null
+ ],
+ [
+  "The word “conceal” in paragraph 5 is closest in meaning to ______.",
+  [
+   "replace",
+   "damage",
+   "hide",
+   "illuminate"
+  ],
+  "Đoạn 5 đối lập unobstructed view lúc vắng với cảnh đám đông và hành lý che khuất biển. Hide diễn tả việc không còn nhìn thấy, không phải làm hỏng biển.",
+  null
+ ],
+ [
+  "Why is a second trial necessary?",
+  [
+   "The company plans to close the staircase",
+   "The volunteers were all regular travellers",
+   "The first trial found no improvement",
+   "The first trial may not reflect crowded conditions"
+  ],
+  "Lần đầu diễn ra ngoài giờ cao điểm nên chưa biết biển thấp có bị che khi đông người. Đoạn 5 cho biết cần thử phối hợp hai biển trước khi quyết định.",
+  null
+ ]
+]},9007:{name:'THPT · Đề độc lập 07',key:'CBADACDBACDBDBACDABCBCADCDABACBDDBCABADC',items:[
  [
   "#",
   [
@@ -2346,6 +2787,7 @@ schoolTerms.push([["stall","quầy hàng"],["spare","dự phòng"],["ladder","th
 schoolTerms.push([["scraps","vải vụn"],["torn costume","trang phục bị rách"],["tailor","thợ may"],["stretchy fabrics","vải co giãn"],["sleeve","tay áo"],["shade","sắc độ màu"],["patch","miếng vá"],["fee","khoản phí"],["former performers","những nghệ sĩ từng biểu diễn"],["town museum","bảo tàng thị trấn"],["pond","ao"],["listening post","trạm nghe"],["previous year","năm trước"],["conservation group","nhóm bảo tồn"],["stretch of path","đoạn đường"],["loudspeaker","loa ngoài"],["headphones","tai nghe"],["roughly constant","gần như không đổi"],["survey area","khu vực khảo sát"],["educational value","giá trị giáo dục"]])
 schoolTerms.push([["screening films","chiếu phim"],["wooden chairs","ghế gỗ"],["entire budget","toàn bộ ngân sách"],["supplier","nhà cung cấp"],["scraps of wool","vụn len"],["cushions","đệm ghế"],["identical","giống hệt nhau"],["interval","giờ nghỉ giữa buổi"],["workshop","buổi hướng dẫn thực hành"],["repairs","việc sửa chữa"],["winged insects","côn trùng có cánh"],["portable lights","đèn di động"],["orchard","vườn cây ăn quả"],["alternate nights","các đêm xen kẽ"],["ripe fruit","trái cây chín"],["light trap","bẫy đèn"],["species","loài"],["visible","có thể nhìn thấy"],["repeatedly","nhiều lần"],["precision","độ chính xác"]])
 schoolTerms.push([["bread rolls","bánh mì tròn"],["empty-handed","tay không"],["cyclists","người đi xe đạp"],["jacket pocket","túi áo khoác"],["maintenance plans","lịch bảo trì"],["in advance","trước"],["dough","bột đã nhào"],["loaves","ổ bánh mì"],["estimate","ước tính"],["fridge","tủ lạnh"],["stone arch","cổng vòm đá"],["viewing platform","bục quan sát"],["souvenirs","đồ lưu niệm"],["geologist","nhà địa chất"],["cracks","vết nứt"],["frame","khung hình"],["temporary","tạm thời"],["fraction","một phần nhỏ"],["fixed points","điểm cố định"],["metal bracket","giá đỡ kim loại"]])
+schoolTerms.push([["drawer","ngăn kéo"],["handwriting","chữ viết tay"],["donation records","hồ sơ hiến tặng"],["fishing boat","tàu đánh cá"],["onion","củ hành"],["cooking pot","nồi nấu ăn"],["estimates","ước tính"],["flap","tấm che"],["shifts","ca"],["ink","mực"],["renovation","việc cải tạo"],["departure platforms","sân ga đi"],["ticket barriers","cổng soát vé"],["entrance hall","sảnh vào"],["route","lộ trình"],["observer","người quan sát"],["staircase","cầu thang"],["eye level","tầm mắt"],["rush hours","giờ cao điểm"],["luggage","hành lý"]])
 function schoolVocabulary(id){
  const sheet=independentSheets[id],terms=schoolTerms[id-9001]
  const lines=sheet.items.slice(22).flatMap(x=>(x[3]||'').split(/\n|(?<=[.!?]) +/))
