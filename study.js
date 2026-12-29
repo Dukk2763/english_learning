@@ -18,6 +18,13 @@ const studyHub={
    clips.push({l:{title:picTopics[w.t].title+' · '+w.en,course:Math.max(0,picLevel(w.t)-1)},text:w.example,path,k:0})
   }
   this.style()
+  // Preserve existing clip indexes; new audio always goes at the end.
+  for(const w of picWords.slice(3060)){
+   const path='audio/pic-'+w.id+'-example.mp3',text=w.example
+   if(!w.translation||usedPaths.has(path)||usedText.has(norm(text)))continue
+   usedPaths.add(path);usedText.add(norm(text))
+   clips.push({l:{title:picTopics[w.t].title+' · '+w.en,course:Math.max(0,picLevel(w.t)-1)},text,path,k:0})
+  }
   this.data.seq??=0
   this.refreshSavedPhrases()
   for(const {item} of Object.values(this.data.quickErrors||{}))if(!item.quickId)this.record(item,'Luyện nhanh',false)
@@ -385,7 +392,7 @@ const studyHub={
   el('tone').selectedIndex=this.data.tone||0
  },
  full(){
-  desk.dialog.close()
+  desk.dialog?.close()
   if(document.fullscreenElement)document.exitFullscreen()
   else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>alert('Trình duyệt chưa cho phép toàn màn hình.'))
   else document.body.classList.toggle('readingFocus')

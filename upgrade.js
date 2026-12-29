@@ -44,17 +44,36 @@ const upgrade={
    const r=s.getAllKeys();r.onerror=()=>reject(r.error);r.onsuccess=()=>resolve(r.result)
   })
   if(read){
-   const key=list.length>1?prompt('Chọn ngày cần khôi phục · '+list.join(', '),list.at(-1)):list.at(-1)
-   if(key&&!list.includes(key)){db.close();return alert('Không có bản lưu ngày này.')}
-   if(!key){db.close();return alert('Chưa có bản lưu trước đó.')}
-   const r=s.get(key)
-   r.onsuccess=()=>{if(confirm('Khôi phục dữ liệu ngày '+key+'?'))desk.restore(new Blob([r.result]))}
+   db.close()
+   const keys=list.reverse()
+   desk.modal('Bản dự phòng', '<p>Chọn một bản trên thiết bị này để xem số thẻ, từ và lượt thi trước khi xác nhận. Xóa dữ liệu trang sẽ xóa cả các bản này.</p><button onclick="desk.backup()">Tải dữ liệu hiện tại</button>'+
+    (keys.length?keys.map((k,i)=>{
+     const [date,stamp]=String(k).split(' trước khi nhập ')
+     const label=stamp?'Trước khi nhập · '+new Date(+stamp).toLocaleTimeString('vi-VN'):'Tự động'
+     return '<button class="item" data-snapshot="'+i+'"><b>'+safe(date)+'</b><span>'+safe(label)+'</span></button>'
+    }).join(''):'<p>Chưa có bản dự phòng.</p>')+'<p role="status" id="snapshotStatus"></p>')
+   for(const button of desk.dialog.querySelectorAll('[data-snapshot]'))button.onclick=async()=>{
+    const status=el('snapshotStatus')
+    try{
+     const data=await new Promise((resolve,reject)=>{
+      const open=indexedDB.open(name,1)
+      open.onerror=()=>reject(open.error)
+      open.onsuccess=()=>{
+       const source=open.result
+       try{
+        const req=source.transaction('daily').objectStore('daily').get(keys[button.dataset.snapshot])
+        req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)
+       }catch(err){reject(err)}finally{source.close()}
+      }
+     })
+     if(!data)throw Error()
+     if(button.isConnected&&desk.dialog.open)await desk.restore(new Blob([data]))
+    }catch{status.textContent='Không đọc được bản này. Hãy thử bản khác.'}
+   }
+   return
   }else if(checkpoint||(!list.includes(dayKey())&&localStorage.lingoPractice1)){
    if(checkpoint){
-    const records=Object.fromEntries(desk.keys().map(k=>[k,JSON.parse(localStorage[k])]))
-    records.lingoPractice1=learning
-    records.lingoV1=scores
-    const backup=JSON.stringify({format:'lingo-1',records})
+    const backup=desk.backupText()
     s.put(backup,dayKey()+' trước khi nhập '+Date.now())
    }else{
     const records=Object.fromEntries(desk.keys().map(k=>[k,JSON.parse(localStorage[k])]))
@@ -161,7 +180,7 @@ const upgrade={
   })
   desk.modal('Nhật ký học','<div class="filters">'+[7,30,365].map(n=>'<button onclick="upgrade.history('+n+')">'+n+' ngày</button>').join('')+'</div><p id="logDay">'+total+' phút · Chạm vào ô để xem ngày</p><div class="learnHeat">'+cells.join('')+'</div>'+
    '<label><input type="checkbox" '+(this.d.warm?'checked':'')+' onchange="upgrade.d.warm=this.checked;upgrade.theme();desk.save()"> Nền ấm</label> <label><input type="checkbox" '+(this.d.hand?'checked':'')+' onchange="upgrade.d.hand=this.checked;upgrade.theme();desk.save()"> Đưa thanh công cụ xuống dưới</label>'+
-   '<p>Bản lưu trong trình duyệt có thể mất khi xóa dữ liệu trang. '+(this.failed?'Không thể tự sao lưu.':'Giữ tối đa ba ngày sao lưu trên máy.')+'</p><div class="filters"><button onclick="desk.backup()">Tải bản sao</button><button onclick="upgrade.snapshot(true).catch(()=>alert(\'Không đọc được bản lưu\'))">Chọn bản khôi phục</button></div><h3>Lịch sử thi · In / PDF</h3>'+
+   '<p>Bản lưu trong trình duyệt có thể mất khi xóa dữ liệu trang. '+(this.failed?'Không thể tự sao lưu.':'Giữ tối đa 6 bản gần nhất trên máy.')+'</p><div class="filters"><button onclick="desk.backup()">Tải bản sao</button><button onclick="upgrade.snapshot(true).catch(()=>alert(\'Không đọc được bản lưu\'))">Chọn bản khôi phục</button></div><h3>Lịch sử thi · In / PDF</h3>'+
    (this.d.results||[]).map((r,i)=>'<button class="item" onclick="upgrade.report('+i+')">'+safe(r.date)+' · '+safe(tests[r.i]?.name)+' · '+r.v.join(' + ')+(r.repeat?' · Thi lại':'')+'</button>').join(''))
  },
  report(i){

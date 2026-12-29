@@ -11,14 +11,24 @@ function practicePage(c=0,type='Ngữ pháp'){
 let examId=-1,session=null,timer,autoTimer
 const key=i=>(i<4?'lingo.exam.2.':'lingo.exam.5.')+i
 const volatile={}
+const unsavedExams=new Set()
 let storageFailed=false
 function readAttempt(i){
  if(volatile[i])return volatile[i]
  try{return JSON.parse(localStorage.getItem(key(i))||'null')}catch{return null}
 }
 function saveAttempt(){
+ if(studyHub.reloading)return
  volatile[examId]=session
- try{localStorage.setItem(key(examId),JSON.stringify(session))}catch{storageFailed=true;if(el('saving'))el('saving').textContent='Không thể lưu trên máy. Giữ trang mở.'}
+ try{
+  localStorage.setItem(key(examId),JSON.stringify(session))
+  unsavedExams.delete(examId)
+  if(storageFailed&&el('saving'))el('saving').textContent=tests[examId].name+' · Đã lưu trên máy'
+  storageFailed=false
+ }catch{
+  unsavedExams.add(examId);storageFailed=true
+  if(el('saving'))el('saving').innerHTML='Chưa lưu được. Giữ trang mở. <button onclick="desk.backup()">Tải bản sao</button>'
+ }
 }
 let flushListening=null
 addEventListener('pagehide',()=>flushListening?.())
@@ -472,9 +482,9 @@ function paper(){
  const s=current(),j=session.bi,b=s.blocks[j],si=session.si,a=session.answers[si]
  visit(examPath()+'/'+s.name.toLowerCase()+'/'+(j+1),tests[examId].name+' · '+s.name+' · '+(j+1))
  render(`<section class="timerbar"><b>${s.name} · ${si===2?'Task':'Part'} ${b.part}</b><strong id="clock">…</strong><button class="link" onclick="finishSection()">Nộp phần này</button></section>
- ${sectionMenu(true)}<small id="saving">${storageFailed?'Không lưu được trên máy':tests[examId].name+' · Đồng hồ vẫn chạy khi rời trang'}</small>
+ ${sectionMenu(true)}<small id="saving">${unsavedExams.has(examId)?'<strong>Chưa lưu được. Giữ trang mở.</strong> <button onclick="desk.backup()">Tải bản sao</button>':tests[examId].name+' · Đồng hồ vẫn chạy khi rời trang'}</small>
  ${b.origin?'<small>Nguồn · '+escapeText(b.origin)+'</small>':''}
- ${si!==3?'<details class="panel answerMap"><summary>Phiếu trả lời · <span id="count"></span></summary><small>Viền vàng là câu đang xem. Nền xanh là câu đã trả lời. Dấu sao là câu cần xem lại.</small><div id="map"></div></details>':'<h3 id="phase"></h3>'}
+ ${si!==3?'<details class="panel answerMap"><summary>Phiếu trả lời · <span id="count"></span></summary><small>Viền vàng là câu đang xem. Nền xanh là câu đã trả lời. Dấu sao là câu cần xem lại.</small><button onclick="studyHub.full()">Bật hoặc tắt toàn màn hình</button><div id="map"></div></details>':'<h3 id="phase"></h3>'}
  ${si<2?'<button class="link" id="examBlank"></button>':''}
  <div class="${(b.body||b.audio)&&si!==2?'split':''}">
  ${(b.body||b.audio)&&si<2&&b.qs.length>1?`<div class="examJump"><button onclick="examAnchor('reading')">${b.audio?'Bài nghe':'Đoạn đọc'} ↑</button><button onclick="examAnchor('answers')">Câu hỏi ↓</button></div>`:''}
@@ -656,7 +666,8 @@ function groupSummary(){
  const groups=examGroups()
  const rate=g=>(g.empty.length+g.wrong.length)/g.items.length
  const weak=groups.slice().sort((a,b)=>rate(b)-rate(a))[0]
- return '<details id="sectionBreakdown"><summary>Phân tích từng phần và luyện lại</summary>'+
+ return (weak&&rate(weak)?'<div class="filters"><button id="weakDrill" onclick="retryGroup('+groups.indexOf(weak)+',&quot;miss&quot;)">Ôn '+safe(weak.label)+' · '+(weak.empty.length+weak.wrong.length)+' câu cần xem lại</button></div>':'')+
+ '<details id="sectionBreakdown"><summary>Phân tích từng phần và luyện lại</summary>'+
  (weak&&rate(weak)?'<p>Ưu tiên '+safe(weak.label)+' vì có tỷ lệ sai và bỏ trống cao nhất.</p>':'')+
  '<p>Thời gian là tổng thời gian ghi nhận khi chọn câu, có thể bao gồm lúc đọc đề hoặc rời trang. Luyện lại không thay đổi điểm đã nộp.</p>'+
  groups.map((g,i)=>{

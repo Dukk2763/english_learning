@@ -8,6 +8,7 @@ with sync_playwright() as pw:
  errors=[]
  p.on('pageerror',lambda e:errors.append(str(e)))
  p.goto(sys.argv[1],timeout=90000)
+ p.wait_for_function("typeof incomingStudyCode!=='undefined' && tests.length>=45",timeout=90000)
  ev=p.evaluate
  print(ev("""async()=>{
  const audio=[],seen=new Set(tests.slice(0,40).flatMap(t=>t.sections.flatMap(s=>s.blocks.map(b=>b.audio||b.body))).filter(Boolean))

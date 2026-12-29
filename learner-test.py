@@ -5,24 +5,25 @@ from playwright.sync_api import sync_playwright
 with sync_playwright() as pw:
  b=pw.chromium.launch(channel="chrome",headless=True,args=["--use-fake-device-for-media-stream","--use-fake-ui-for-media-stream"])
  page=b.new_page(viewport={"width":390,"height":844})
- page.set_default_timeout(4000)
+ page.set_default_timeout(8000)
+ page.set_default_navigation_timeout(90000)
  errors=[]
  page.on("pageerror",lambda ex: errors.append(str(ex)))
  page.on("dialog",lambda d:d.accept())
- page.goto('http://localhost:4388/')
+ page.goto(sys.argv[1] if len(sys.argv)>1 else 'http://localhost:4388/')
  ev=page.evaluate
  print(errors)
  def fit():
   assert ev('document.documentElement.scrollWidth<=innerWidth'),ev('[document.documentElement.scrollWidth,document.body.innerText.slice(0,80)]')
  fit()
 
- page.goto('http://localhost:4388/tu-hoc')
+ page.goto(sys.argv[1]+'#/tu-hoc' if len(sys.argv)>1 else 'http://localhost:4388/tu-hoc')
  assert ev('deck.length>=8532&&clips.length>=3000&&clips.length>=3000&&new Set(clips.map(x=>x.path)).size===clips.length')
  fit()
- page.locator('main .item').first.click()
+ ev('placement()')
  for k in range(15):
   if k==7:page.reload()
-  page.locator('main .item').first.click()
+  page.locator('.placementOption').first.click()
  assert ev('learning.placement.length')==15
  ev('show(4)')
  page.locator('details').first.locator('summary').click()
@@ -51,6 +52,7 @@ with sync_playwright() as pw:
  ev('compareClip(0)')
  page.reload()
  assert ev('learning.dict[0]')
+ page.locator('details:has(#voiceButton) > summary').click()
  page.locator('#voiceButton').click()
  page.wait_for_function("voiceSession?.recorder?.state==='recording'")
  page.wait_for_timeout(550)
