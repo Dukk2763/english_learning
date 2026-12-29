@@ -8,7 +8,7 @@ with sync_playwright() as pw:
  p.on('pageerror',lambda e:errors.append(str(e)))
  p.goto(sys.argv[1] if len(sys.argv)>1 else 'http://localhost:4388/hoc/patterns/0/0',timeout=90000)
  ev=p.evaluate
- assert ev('patternTopics.length===909 && deck.length===11734')
+ assert ev('patternTopics.length===912 && deck.length===11768')
  duplicates=ev("()=>{const seen=new Set(deck.slice(0,3360).map(w=>norm(w.en)));return deck.slice(3360).map(w=>norm(w.en)).filter(x=>seen.has(x)||!seen.add(x))}")
  assert not duplicates,duplicates
  ev("""()=>{
@@ -17,7 +17,7 @@ with sync_playwright() as pw:
   if(+id!==i||a.split('~').length!==2||b.split('~').length!==2)throw Error(i)
  })
  if(patternText("I’ll call.")!==patternText("I will call")||patternText("I can")===patternText("I can't"))throw Error('contractions')
- if(new Set(patternTopics.flatMap(t=>t.words.map(w=>w.example))).size!==7272)throw Error('duplicate example')
+ if(new Set(patternTopics.flatMap(t=>t.words.map(w=>w.example))).size!==7296)throw Error('duplicate example')
  if(patternContexts.length!==300)throw Error('missing contexts')
  if(patternText("I'd like to try")!==patternText("I would like to try")||patternText("I'd better check")!==patternText("I had better check"))throw Error('modal expansion')
  for(const t of patternTopics.slice(348)){
@@ -44,7 +44,7 @@ with sync_playwright() as pw:
  if(frames.size!==1200)throw Error('repeated context')
  for(let course=0;course<3;course++){
   const lessons=patternTopics.filter(t=>t.course===course)
-  if(lessons.length!==303||new Set(lessons.map(t=>t.en)).size!==303)throw Error(course)
+  if(lessons.length!==304||new Set(lessons.map(t=>t.en)).size!==304)throw Error(course)
   lab('patterns',lessons[19].i)
   document.querySelector('.patternNav button:last-child').click()
   if(!(location.hash||location.pathname).endsWith('/'+lessons[20].i+'/0'))throw Error('navigation')
@@ -53,7 +53,7 @@ with sync_playwright() as pw:
  }
  }""")
  # Yield between batches so Chrome can release detached quiz elements.
- for start in range(0,909,10):
+ for start in range(0,912,10):
   ev("""start=>{
  const save=saveLearning,scroll=Element.prototype.scrollIntoView,visitPage=visit
  // Avoid 28,800 storage writes and browser history throttling in the scoring sweep.
@@ -108,7 +108,7 @@ with sync_playwright() as pw:
  ev("lab('patterns',899,4)")
  p.reload()
  assert ev('patternRun.topic.i===899 && patternRun.mode===4')
- assert ev('Object.keys(learning.patternScores).length===909')
+ assert ev('Object.keys(learning.patternScores).length===912')
  ev("lab('patterns',59,2)")
  p.locator('#patternQuiz input').fill('   ')
  p.locator('#patternQuiz input').press('Enter')

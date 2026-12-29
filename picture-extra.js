@@ -38412,4 +38412,126 @@ const extraWords=[
   "t": 372,
   "i": 9
  }
+,
+
+ {
+  "id": 3730,
+  "en": "popsicle mold",
+  "vi": "khuôn làm kem que",
+  "ipa": "ˈpɑːpsɪkəl moʊld",
+  "example": "Pour the mango purée into the popsicle mold.",
+  "translation": "Đổ xoài xay vào khuôn làm kem que.",
+  "level": 1,
+  "title": "Đồ dùng, thời trang và ẩm thực",
+  "t": 373,
+  "i": 0
+ },
+ {
+  "id": 3731,
+  "en": "hair bun",
+  "vi": "búi tóc",
+  "ipa": "her bʌn",
+  "example": "A pencil held her hair bun in place.",
+  "translation": "Cô ấy dùng một chiếc bút chì để cố định búi tóc.",
+  "level": 1,
+  "title": "Đồ dùng, thời trang và ẩm thực",
+  "t": 373,
+  "i": 1
+ },
+ {
+  "id": 3732,
+  "en": "yellow sneakers",
+  "vi": "giày thể thao màu vàng",
+  "ipa": "ˈjeloʊ ˈsniːkərz",
+  "example": "You can spot Leo by his yellow sneakers.",
+  "translation": "Cứ nhìn đôi giày thể thao màu vàng là bạn sẽ nhận ra Leo.",
+  "level": 1,
+  "title": "Đồ dùng, thời trang và ẩm thực",
+  "t": 373,
+  "i": 2
+ },
+ {
+  "id": 3733,
+  "en": "cocktail shaker",
+  "vi": "bình lắc pha chế",
+  "ipa": "ˈkɑːkteɪl ˌʃeɪkər",
+  "example": "Fill the cocktail shaker halfway with ice.",
+  "translation": "Cho đá vào nửa bình lắc pha chế.",
+  "level": 1,
+  "title": "Đồ dùng, thời trang và ẩm thực",
+  "t": 373,
+  "i": 3
+ },
+ {
+  "id": 3734,
+  "en": "velvet armchair",
+  "vi": "ghế bành bọc nhung",
+  "ipa": "ˈvelvɪt ˈɑːrmtʃer",
+  "example": "The cat has claimed the velvet armchair by the window.",
+  "translation": "Con mèo đã chiếm chiếc ghế bành bọc nhung cạnh cửa sổ.",
+  "level": 1,
+  "title": "Đồ dùng, thời trang và ẩm thực",
+  "t": 373,
+  "i": 4
+ },
+ {
+  "id": 3735,
+  "en": "white tulle",
+  "vi": "vải tuyn trắng",
+  "ipa": "waɪt tuːl",
+  "example": "We made the veil from two layers of white tulle.",
+  "translation": "Chúng tôi làm khăn voan cô dâu từ hai lớp vải tuyn trắng.",
+  "level": 1,
+  "title": "Đồ dùng, thời trang và ẩm thực",
+  "t": 373,
+  "i": 5
+ },
+ {
+  "id": 3736,
+  "en": "feather boa",
+  "vi": "khăn choàng lông vũ",
+  "ipa": "ˈfeðər ˈboʊə",
+  "example": "A pink feather boa hung from the mirror.",
+  "translation": "Một chiếc khăn choàng lông vũ màu hồng được treo trên gương.",
+  "level": 1,
+  "title": "Đồ dùng, thời trang và ẩm thực",
+  "t": 373,
+  "i": 6
+ },
+ {
+  "id": 3737,
+  "en": "suede sneakers",
+  "vi": "giày thể thao da lộn",
+  "ipa": "sweɪd ˈsniːkərz",
+  "example": "Use a soft brush to clean suede sneakers.",
+  "translation": "Dùng bàn chải mềm để làm sạch giày thể thao da lộn.",
+  "level": 1,
+  "title": "Đồ dùng, thời trang và ẩm thực",
+  "t": 373,
+  "i": 7
+ },
+ {
+  "id": 3738,
+  "en": "quail egg",
+  "vi": "trứng cút",
+  "ipa": "kweɪl eɡ",
+  "example": "Each little pie has a quail egg inside.",
+  "translation": "Mỗi chiếc bánh nhỏ có một quả trứng cút bên trong.",
+  "level": 1,
+  "title": "Đồ dùng, thời trang và ẩm thực",
+  "t": 373,
+  "i": 8
+ },
+ {
+  "id": 3739,
+  "en": "bean sprouts",
+  "vi": "giá đỗ",
+  "ipa": "biːn spraʊts",
+  "example": "Would you like extra bean sprouts with your noodles?",
+  "translation": "Bạn có muốn ăn thêm giá đỗ với mì không?",
+  "level": 1,
+  "title": "Đồ dùng, thời trang và ẩm thực",
+  "t": 373,
+  "i": 9
+ }
 ]

@@ -7,7 +7,7 @@ with sync_playwright() as pw:
  errors=[]
  p.on('pageerror',lambda e:errors.append(str(e)))
  p.goto(sys.argv[1],timeout=90000)
- wait=lambda:p.wait_for_function("typeof tests!=='undefined'&&tests.length===47",timeout=90000)
+ wait=lambda:p.wait_for_function("typeof tests!=='undefined'&&tests.length===49",timeout=90000)
  wait()
  ev=p.evaluate
  ev("""()=>{
