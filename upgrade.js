@@ -309,7 +309,31 @@ const upgrade={
   this.prev=sec
  },
  reader(){
-  desk.modal('Đọc tài liệu','<label>Chọn TXT hoặc PDF có lớp chữ, tối đa 15 MB<input type="file" accept=".pdf,.txt" onchange="upgrade.load(this.files[0])"></label><textarea id="readInput" rows="6" placeholder="Dán văn bản tiếng Anh"></textarea><button class="primary" onclick="upgrade.parse()">Bắt đầu đọc</button><p id="fileMsg" role="status"></p><div id="readOut"></div>')
+  desk.modal('Đọc tài liệu','<label>Chọn TXT hoặc PDF có lớp chữ, tối đa 15 MB<input type="file" accept=".pdf,.txt" onchange="upgrade.load(this.files[0])"></label><textarea id="readInput" rows="6" placeholder="Dán văn bản tiếng Anh"></textarea><button class="primary" onclick="upgrade.parse()">Bắt đầu đọc</button><details><summary>Lưu và đọc tiếp trên máy</summary><p>Lưu một văn bản cùng vị trí đọc trong trình duyệt này. Bản sao tiến độ không chứa tài liệu riêng.</p><div class="filters"><button onclick="upgrade.localText(0)">Lưu văn bản</button><button onclick="upgrade.localText(1)">Đọc tiếp</button><button onclick="upgrade.localText(2)">Xóa bản lưu</button></div><small id="readerStatus" role="status"></small></details><p id="fileMsg" role="status"></p><div id="readOut"></div>')
+ },
+ async localText(mode){
+  const input=el('readInput'),msg=el('readerStatus')
+  try{
+   const file=await largeStore('get','reading')
+   if(!input.isConnected)return
+   const text=input.value.trim()
+   if(mode===0){
+    if(!text){msg.textContent='Hãy nhập hoặc chọn tài liệu trước.';return}
+    if(file&&file.text!==text&&!confirm('Thay thế tài liệu đã lưu trên máy?'))return
+    await largeStore('put','reading',{text,start:this.activeText===text?this.readStart:0})
+    msg.textContent='Đã lưu văn bản và vị trí hiện tại.'
+   }else if(!file)msg.textContent='Chưa có tài liệu trên máy.'
+   else if(mode===1){
+    if(text&&text!==file.text&&!confirm('Thay nội dung đang mở bằng bản lưu?'))return
+    input.value=file.text
+    this.parse(file.start)
+    msg.textContent='Đã mở từ câu '+(this.readStart+1)+'.'
+    el('readOut').scrollIntoView({block:'start'})
+   }else if(confirm('Xóa bản lưu tài liệu khỏi trình duyệt này?')){
+    await largeStore('delete','reading')
+    msg.textContent='Đã xóa bản lưu. Nội dung đang mở vẫn còn.'
+   }
+  }catch{msg.textContent='Không truy cập được bộ nhớ. Hãy giữ tệp gốc.'}
  },
  async load(file){
   if(!file)return
@@ -333,15 +357,17 @@ const upgrade={
    }else{input.value=await file.text();msg.textContent=''}
   }catch{msg.textContent='Không đọc được tệp. Hãy thử dán văn bản.'}finally{await task?.destroy?.()}
  },
- parse(){
+ parse(start=0){
   const text=el('readInput').value.trim()
   if(!text)return
   this.lines=text.split(/\n+|(?<=[.!?])\s+/).filter(Boolean)
   this.lex=new Map(wordData.pairs.map(([s,t])=>[norm(s),t]))
   this.terms=[...new Set(text.toLowerCase().match(/[a-z]+(?:'[a-z]+)?/g)||[])]
-  this.part(0)
+  this.activeText=text
+  this.part(start||0)
  },
  part(j){
+  this.readStart=j
   const lines=this.lines,known=new Set(deck.filter(w=>learning.cards[w.key]?.stage>0).map(w=>w.en.toLowerCase()))
   const count=this.terms.filter(w=>known.has(w)).length
   el('readOut').innerHTML='<button class="link" onclick="upgrade.translateLocal(this,upgrade.lines.slice('+j+','+(j+15)+').join(String.fromCharCode(10)))">Dịch đoạn đang đọc tại máy</button><p role="status"></p><p>'+count+'/'+this.terms.length+' từ có thẻ đã học · '+Math.round(100*count/(this.terms.length||1))+'%. Chạm vào từ để tra và lưu.</p>'+lines.slice(j,j+15).map((s,i)=>{
