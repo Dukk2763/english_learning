@@ -8667,5 +8667,852 @@ function appendStandalone22(){
   ]
  }
 ])
- examSlugs.push("toeic-22","ielts-22")
+ examSlugs.push("toeic-22","ielts-22","ielts-23")
+ tests.push({
+ "name": "IELTS Academic · Đề độc lập 23",
+ "independent": true,
+ "sections": [
+  {
+   "name": "Listening",
+   "min": 30,
+   "blocks": [
+    {
+     "part": 1,
+     "body": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+     "audio": "Good morning, Harbour Costume Library. This is Danny.|Hello, I'd like to borrow costumes for a school play. Our drama teacher said schools could join for free.|That's right. What's the name of the school?|It's Park Hill. Two words. We're based in Barton, just across the river. We used to be in Weston.|And who's going to be responsible for collecting the costumes? I'll need a surname for the register.|I am. It's Keeley. That's K E E L E Y. I'm a parent, actually, not a teacher.|Right. Now what sort of things do you need? We have some lovely uniforms from a production about nurses.|It's set on a fishing boat, so we're looking for jackets. We already have boots, and the children are making hats out of paper.|How many children are taking part?|There are fourteen in the cast, but two of them are playing passengers in modern clothes. So twelve jackets, please. The children are all about eleven years old.|I can do that. The only colour we have in that size is yellow. Would that be a problem?|Better than the brown ones we saw online. What do we pay if membership is free?|There's no hire fee for the first week. We take a deposit of thirty pounds for the whole order. If you want us to do the washing afterwards, that's a further eight pounds.|We can wash them ourselves. Can I collect them on Friday afternoon?|We've got a delivery coming in then. How about Thursday? We're here until six.|Thursday works for me. Is there somewhere I can park?|The main car park is closed, but there's space behind the bakery. Don't use the supermarket spaces, they're for customers only. Walk round to the side door and ring the bell.|Fine. And do I need to bring a letter from the head teacher?|She's already emailed us. Just bring your passport so we can confirm your identity. We'll give you a receipt to keep until you return everything.",
+     "recording": "set-44-0",
+     "qs": [
+      {
+       "p": "School's current town: ___",
+       "e": "Based in chỉ địa chỉ hiện nay. Weston đi sau used to nên là nơi cũ.",
+       "a": "Barton",
+       "o": []
+      },
+      {
+       "p": "Collector's surname: ___",
+       "e": "Người đến lấy đồ đánh vần K-E-E-L-E-Y. Danny là nhân viên nhận cuộc gọi.",
+       "a": "Keeley",
+       "o": []
+      },
+      {
+       "p": "Relationship to a pupil: ___",
+       "e": "Cụm not a teacher đính chính nghề dễ đoán nhầm. Người gọi tự nhận là phụ huynh.",
+       "a": "parent",
+       "o": []
+      },
+      {
+       "p": "Items requested: ___",
+       "e": "Bối cảnh tàu đánh cá khiến họ cần áo khoác. Ủng đã có và mũ do trẻ tự làm.",
+       "a": "jackets",
+       "o": []
+      },
+      {
+       "p": "Quantity required (in digits): ___",
+       "e": "Trong 14 diễn viên có hai em mặc đồ hiện đại. Lấy 14 trừ 2 được 12, còn 11 là tuổi.",
+       "a": "12",
+       "o": []
+      },
+      {
+       "p": "Available colour: ___",
+       "e": "Only colour in that size giới hạn lựa chọn ở màu vàng. Nâu chỉ là mẫu trên mạng.",
+       "a": "yellow",
+       "o": []
+      },
+      {
+       "p": "Refundable deposit: £___",
+       "e": "Thirty pounds áp dụng cho cả đơn. Tám bảng là phí giặt tùy chọn mà phụ huynh từ chối.",
+       "a": "30",
+       "o": []
+      },
+      {
+       "p": "Agreed collection day: ___",
+       "e": "Đề nghị thứ Sáu trùng giờ giao hàng. Thursday works for me xác nhận lịch thay thế.",
+       "a": "Thursday",
+       "o": []
+      },
+      {
+       "p": "Parking behind the ___",
+       "e": "Bãi chính đóng, siêu thị chỉ dành cho khách mua hàng. Behind chỉ chỗ sau tiệm bánh.",
+       "a": "bakery",
+       "o": []
+      },
+      {
+       "p": "Proof of identity to bring: ___",
+       "e": "Thư hiệu trưởng đã gửi qua email. Hộ chiếu dùng để xác minh, còn biên nhận được cấp sau.",
+       "a": "passport",
+       "o": []
+      }
+     ],
+     "start": 0
+    },
+    {
+     "part": 2,
+     "body": "Choose ONE answer for each question.",
+     "audio": "Welcome to the first day of your placement at Willow Gardens. I'm Mina, and I'll be looking after you for the next fortnight. The gardens used to belong to a hospital. When that moved out of town, a developer offered to turn the site into flats. It was the patients who organised a campaign to keep it open, and today it's run by a charity. We still grow vegetables here, but the produce no longer goes to the hospital kitchen. Instead we send it to a local hostel. You'll notice that the beds are quite high. That allows people to tend them from a seated position. It has nothing to do with the quality of the soil. Now, a couple of practical matters. You'll find your name badges on the table by the window. Please keep them visible so visitors know who they can approach. Lockers are in the basement. You don't need coins, but you do need to choose a code. You'll have to enter it twice. We used to provide lunch, but the kitchen's being repaired this month. There's a cafe over the road, and we've arranged a discount there. Just show your badge before you pay. Let's go through the rota. Every morning starts with a short meeting beside the fountain. If it's raining, we'll meet inside the greenhouse instead. The first job is always to inspect the paths for anything that might cause someone to trip. Leave any damaged tools where they are and tell the supervisor. Don't try to repair them yourself. On Wednesday afternoons we have a group of local artists coming in. They mostly paint flowers, and this week they've asked us to put some benches in the shade. Please do that after lunch, so the grass has time to dry. Finally, you're welcome to take photographs of the plants, but if you'd like to include visitors in a picture, you'll need written permission. Verbal agreement isn't enough, even if the picture is only for your training diary.",
+     "recording": "set-44-1",
+     "qs": [
+      {
+       "p": "Who campaigned to keep the gardens open?",
+       "e": "It was the patients who nhấn mạnh người vận động. Tổ chức từ thiện chỉ quản lý hiện nay.",
+       "a": "Patients",
+       "o": [
+        "Developers",
+        "Patients",
+        "Charity workers"
+       ]
+      },
+      {
+       "p": "Who receives the vegetables now?",
+       "e": "Instead báo hiệu đổi nơi nhận từ bếp bệnh viện sang nhà trọ. Quán chỉ giảm giá bữa trưa.",
+       "a": "A hostel",
+       "o": [
+        "A hospital",
+        "A cafe",
+        "A hostel"
+       ]
+      },
+      {
+       "p": "Why are the beds raised?",
+       "e": "Seated position cho phép ngồi chăm cây. Người nói phủ nhận lý do liên quan đất.",
+       "a": "To allow seated gardening",
+       "o": [
+        "To allow seated gardening",
+        "To improve the soil",
+        "To keep visitors off the plants"
+       ]
+      },
+      {
+       "p": "Why must badges be visible to visitors?",
+       "e": "Know who they can approach nghĩa là nhận ra người có thể hỏi. Giảm giá là công dụng khác ở quán.",
+       "a": "To identify people who can help",
+       "o": [
+        "To record attendance",
+        "To identify people who can help",
+        "To prove payment"
+       ]
+      },
+      {
+       "p": "What is required to use a locker?",
+       "e": "Không cần tiền xu. It trong enter it twice thay cho mã vừa chọn, không phải thẻ.",
+       "a": "Entering a code twice",
+       "o": [
+        "Paying with coins",
+        "Entering a code twice",
+        "Showing a badge"
+       ]
+      },
+      {
+       "p": "Where can trainees obtain a cheaper lunch?",
+       "e": "Discount là giảm giá tại quán đối diện. Bếp trong vườn đang sửa, nhà trọ nhận rau.",
+       "a": "At a cafe across the road",
+       "o": [
+        "In the garden kitchen",
+        "At a cafe across the road",
+        "At the hostel"
+       ]
+      },
+      {
+       "p": "Where is the wet-weather meeting?",
+       "e": "If it's raining thay đổi điểm họp từ đài phun sang nhà kính. Tầng hầm để tủ đồ.",
+       "a": "In the greenhouse",
+       "o": [
+        "In the greenhouse",
+        "By the fountain",
+        "In the basement"
+       ]
+      },
+      {
+       "p": "What is checked first each day?",
+       "e": "First job là tìm vật gây vấp trên lối đi. Dụng cụ hỏng chỉ cần báo khi gặp.",
+       "a": "Paths for hazards",
+       "o": [
+        "Paths for hazards",
+        "Tools for damage",
+        "Flowers for disease"
+       ]
+      },
+      {
+       "p": "Why move the benches after lunch?",
+       "e": "So the grass has time to dry giải thích thời điểm. Bóng râm là yêu cầu về vị trí.",
+       "a": "To let the grass dry",
+       "o": [
+        "To wait for the painters to leave",
+        "To let the grass dry",
+        "To avoid direct sunlight at noon"
+       ]
+      },
+      {
+       "p": "What must trainees obtain before photographing visitors?",
+       "e": "Written permission bắt buộc ngay cả với ảnh nhật ký. Verbal agreement bị loại rõ ràng.",
+       "a": "Written consent",
+       "o": [
+        "An oral agreement",
+        "A training diary",
+        "Written consent"
+       ]
+      }
+     ],
+     "start": 10
+    },
+    {
+     "part": 3,
+     "body": "Choose ONE answer for each question.",
+     "audio": "So, Ben, have you finished looking at the recordings of our little experiment in the library?|Yes, and I'm glad you suggested filming the desk. My original idea of asking students how long they waited would have been hopeless. Some of them counted the time they spent choosing books.|I hadn't thought of that. I wanted a record we could both check. When we timed people separately on Monday we got different results.|That's because I stopped my watch when the assistant said hello and you waited until the first book was scanned. We agreed to use the greeting in the end, didn't we?|Yes. But we've had to leave out Tuesday. A school party arrived without warning and the librarian opened a second desk.|Pity. That was our busiest day. What about the students who walked away before anyone served them? I counted seven.|I got nine, but two of those came straight back with their library cards. You're right. Shall we show the results as a line graph?|I'd prefer a bar chart. We're comparing different faculties, not showing a change over time.|Fine. What surprised me was how quickly the engineering students got through the queue. I'd expected them to have the most books.|They did, but almost all of them had their cards ready. The art students tended to start looking for theirs at the desk. I wonder whether the sign asking people to get their cards out was visible from both entrances.|I checked. It's hidden by a pillar if you come in from the courtyard. We could recommend putting another sign there.|Before we recommend anything, why don't we move the existing one for a day and repeat the observations? We'd have to get permission, of course.|I'll speak to the librarian. Can you book the camera again? I know the department wants it back on Friday.|Sure. Oh, our tutor says the report needs a paragraph on ethics. We should say that we recorded hands rather than faces.|And that we'll delete the files as soon as the marks are confirmed. I'll draft that section tonight. Could you check the references? I think one of the dates is wrong.|Yes, I'll compare them with the original articles after my seminar.",
+     "recording": "set-44-2",
+     "qs": [
+      {
+       "p": "Why did the student who suggested filming want a recording?",
+       "e": "Người đề xuất nói both check sau khi thừa nhận chưa nghĩ đến vấn đề chọn sách. Đó là lý do riêng của Ben.",
+       "a": "Both students could verify the observations",
+       "o": [
+        "Both students could verify the observations",
+        "They could count the books at home",
+        "It would show how books were selected"
+       ]
+      },
+      {
+       "p": "When did they agree to stop timing?",
+       "e": "Hai cách bấm giờ ban đầu khác nhau. Use the greeting in the end là quyết định cuối.",
+       "a": "At the greeting",
+       "o": [
+        "At the greeting",
+        "At the first scan",
+        "When a card was returned"
+       ]
+      },
+      {
+       "p": "Why exclude Tuesday?",
+       "e": "Đoàn học sinh khiến mở quầy thứ hai, thay đổi điều kiện so với ngày thường. Không có lỗi máy.",
+       "a": "An additional desk operated",
+       "o": [
+        "The camera failed",
+        "The library closed early",
+        "An additional desk operated"
+       ]
+      },
+      {
+       "p": "How many left without returning during observation?",
+       "e": "Chín người rời hàng nhưng hai người quay lại với thẻ. Số bỏ hẳn là bảy.",
+       "a": "Seven",
+       "o": [
+        "Seven",
+        "Nine",
+        "Two"
+       ]
+      },
+      {
+       "p": "Why choose a bar chart?",
+       "e": "Ben so sánh các khoa, là nhóm phân loại. Biểu đồ đường được đề nghị trước nhưng không cần thể hiện xu hướng.",
+       "a": "To compare faculties",
+       "o": [
+        "To track daily changes",
+        "To forecast demand",
+        "To compare faculties"
+       ]
+      },
+      {
+       "p": "What helped engineering students move quickly?",
+       "e": "Họ mượn nhiều sách nhất nhưng chuẩn bị thẻ sẵn. Tìm thẻ ở quầy là thói quen của nhóm mỹ thuật.",
+       "a": "They had cards ready",
+       "o": [
+        "They borrowed fewer books",
+        "They had cards ready",
+        "They had a separate queue"
+       ]
+      },
+      {
+       "p": "What blocks the view from the courtyard?",
+       "e": "Hidden by a pillar nêu vật che biển khi đi từ sân vào. Không có bằng chứng về giá sách hay hàng người.",
+       "a": "A pillar",
+       "o": [
+        "A bookcase",
+        "A queue",
+        "A pillar"
+       ]
+      },
+      {
+       "p": "What will they try before making a recommendation?",
+       "e": "Thêm biển là đề xuất ban đầu. Ben muốn thử chuyển biển hiện có một ngày rồi quan sát lại trước.",
+       "a": "Relocating the sign",
+       "o": [
+        "Printing more signs",
+        "Closing one entrance",
+        "Relocating the sign"
+       ]
+      },
+      {
+       "p": "Which recording choice protects privacy?",
+       "e": "Quay tay thay vì mặt giúp tránh nhận diện người tham gia. Họ vẫn dùng video.",
+       "a": "Showing hands only",
+       "o": [
+        "Filming from the courtyard",
+        "Recording only sound",
+        "Showing hands only"
+       ]
+      },
+      {
+       "p": "What does Ben agree to do after his seminar?",
+       "e": "Câu cuối nói compare them with the original articles. Them là tài liệu tham khảo, phần đạo đức do bạn Ben viết.",
+       "a": "Check the references",
+       "o": [
+        "Check the references",
+        "Draft the ethics section",
+        "Meet the librarian"
+       ]
+      }
+     ],
+     "start": 20
+    },
+    {
+     "part": 4,
+     "body": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+     "audio": "When we hear about the study of historical trade, we tend to think of cargo lists or the remains of ships. Today I want to look at a much less obvious source of information, the material people once used to protect fragile objects in transit. Our project began when a museum asked us to examine a collection of glass bottles recovered from a warehouse. Inside the wooden cases, the bottles were separated by bundles of dry grass. The museum wanted to know whether the grass presented a risk to the glass. We were more interested in something caught between the stems. There were hundreds of tiny seeds. Unlike the grass itself, which had been cut into short lengths, the seeds retained features that allowed us to identify individual species. We began by taking samples from the centre of each bundle. Material on the outside might have picked up dust from the warehouse floor. We also kept one bundle entirely intact as a reference for future researchers. To separate the seeds we used a series of sieves, starting with the widest mesh. The smallest specimens were photographed through a microscope. Colour turned out to be a poor guide because the material had darkened with age. The pattern of ridges on the surface proved far more useful. We compared our images with a collection held by the university's department of agriculture. Most species were common throughout the region. One, however, normally grows only in salty ground near the coast. This was unexpected because the factory that made the bottles was well inland. Our first thought was that the factory had bought packing material from a coastal supplier. Then a colleague drew our attention to a set of letters written by a merchant. These described how goods were inspected at the port and sometimes repacked there before being loaded onto ships. We cannot yet tell whether this happened to our bottles. To investigate, we need cases that never reached the port. A recent excavation at the factory has uncovered a cellar containing several damaged cases. If the same coastal species occurs in those, the supplier explanation will gain support. If it is absent, we shall need more evidence before ruling that explanation out. After all, a single factory might have bought grass from several different farms.",
+     "recording": "set-44-3",
+     "qs": [
+      {
+       "p": "Building where the bottles were found: ___",
+       "e": "Recovered from a warehouse chỉ nơi phát hiện chai ban đầu. Cellar xuất hiện ở đợt khai quật khác.",
+       "a": "warehouse",
+       "o": []
+      },
+      {
+       "p": "Bundles of dry ___ separated the bottles.",
+       "e": "Cỏ khô ngăn các chai va chạm. Seeds là hạt lẫn trong vật liệu này.",
+       "a": "grass",
+       "o": []
+      },
+      {
+       "p": "Samples came from the ___ of each bundle.",
+       "e": "Lấy ở giữa để tránh bụi sàn bám ngoài. Outside là nơi dễ nhiễm bẩn.",
+       "a": "centre",
+       "o": []
+      },
+      {
+       "p": "One complete bundle was saved as a ___ for later studies.",
+       "e": "As a reference chỉ mục đích đối chiếu trong tương lai, không phải mẫu đem tách ngay.",
+       "a": "reference",
+       "o": []
+      },
+      {
+       "p": "Equipment used to sort out the seeds: a series of ___",
+       "e": "Sàng có mắt lưới khác nhau tách hạt. Kính hiển vi dùng ở bước chụp ảnh sau đó.",
+       "a": "sieves",
+       "o": []
+      },
+      {
+       "p": "A ___ was used to photograph the tiniest specimens.",
+       "e": "Smallest specimens tương ứng tiniest. Cụm through a microscope xác định dụng cụ chụp mẫu nhỏ.",
+       "a": "microscope",
+       "o": []
+      },
+      {
+       "p": "Useful surface features: patterns of ___",
+       "e": "Màu sẫm đi theo thời gian nên kém tin cậy. Gờ nổi trên bề mặt giúp nhận dạng loài.",
+       "a": "ridges",
+       "o": []
+      },
+      {
+       "p": "University department providing comparison material: ___",
+       "e": "Bộ sưu tập thuộc khoa nông nghiệp. Bảo tàng là đơn vị khởi đầu dự án, không phải khoa.",
+       "a": "agriculture",
+       "o": []
+      },
+      {
+       "p": "Occupation of the letter writer: ___",
+       "e": "Đồng nghiệp tìm ra thư nhưng written by a merchant cho biết người viết là thương nhân.",
+       "a": "merchant",
+       "o": []
+      },
+      {
+       "p": "Location of the damaged cases at the factory: a ___",
+       "e": "Cuối bài nói hầm tại nhà máy chứa các thùng hỏng. Cảng là nơi có thể đóng gói lại, không phải địa điểm khai quật.",
+       "a": "cellar",
+       "o": []
+      }
+     ],
+     "start": 30
+    }
+   ],
+   "n": 40
+  },
+  {
+   "name": "Reading",
+   "min": 60,
+   "blocks": [
+    {
+     "part": 1,
+     "body": "A CITY'S FORGOTTEN DOORWAYS\nA. In 1996, while preparing a guide to the riverside district of Norham, local historian Alma Reed noticed a narrow door set into the wall of a furniture shop. There was no handle and, although a number was still visible above it, the door had been painted the same deep blue as the surrounding bricks. Reed assumed it had once provided access to a flat above the shop. A search of the building plans revealed a staircase, just as she had expected. But rather than leading upstairs, it descended below street level.\nB. A map produced by an insurance company in 1882 provided the next clue. Behind the shops ran a line of basement workshops, most of them occupied by people who repaired clocks. The slope of the land meant that, while the workshops lay below the shopping street, their rear windows looked directly out onto a garden at ground level. The light entering through those windows made it possible to work on small components without the expense of burning lamps throughout the day.\nC. Reed wanted to establish how widespread this arrangement had been. She invited residents to send her photographs of similar entrances, asking them to include the pavement in each image. This was important because a distinctive pair of iron strips often survived in the paving even where a doorway had been filled in. The strips had guided the wheels of small carts carrying supplies to the top of the steps. Labourers then carried the contents downstairs by hand.\nD. By the end of the summer Reed had received eighty photographs. Several showed the same site from different angles. Others showed entrances to coal stores, which could be distinguished by a circular opening nearby. After removing these from her list, Reed was left with thirty-one probable workshop entrances. She was able to confirm twenty of them by consulting old rent books, which recorded both the names and the occupations of tenants. The rest remain unverified. A recent suggestion that each should be marked with a permanent plaque has therefore been put on hold.\nE. One unexpected result of the survey was a change in the way the council repairs local streets. Its standard policy had been to discard old paving whenever a water pipe was replaced. Now, in streets known to contain former workshops, contractors photograph the position of any iron strips before lifting the stones. Once the pipe is in place, the original stones are returned to their former positions. The practice adds a few hours to a repair but preserves information that could otherwise disappear in a single afternoon.",
+     "audio": "",
+     "qs": [
+      {
+       "p": "Reed first thought the door led to residential accommodation.",
+       "e": "A nói Reed tưởng cửa dẫn tới flat, tức căn hộ. Câu hỏi xét suy nghĩ ban đầu chứ không hỏi kết quả tra bản vẽ.",
+       "a": "True",
+       "o": [
+        "True",
+        "False",
+        "Not Given"
+       ]
+      },
+      {
+       "p": "The staircase on the plan led upwards from the street.",
+       "e": "A dùng rather than leading upstairs để bác bỏ hướng đi lên. Cầu thang thực tế dẫn xuống dưới mặt phố.",
+       "a": "False",
+       "o": [
+        "True",
+        "False",
+        "Not Given"
+       ]
+      },
+      {
+       "p": "The insurance company employed Reed to prepare the guide.",
+       "e": "A nêu Reed soạn sách và B nêu nguồn bản đồ. Không có thông tin ai thuê bà, nên chưa thể khẳng định hoặc phủ định.",
+       "a": "Not Given",
+       "o": [
+        "Yes",
+        "No",
+        "Not Given"
+       ]
+      },
+      {
+       "p": "Most of the workshops on the map were used for repairing clocks.",
+       "e": "B ghi most of them occupied by people who repaired clocks. Most chỉ đa số chứ không nhất thiết toàn bộ.",
+       "a": "True",
+       "o": [
+        "True",
+        "False",
+        "Not Given"
+       ]
+      },
+      {
+       "p": "Workers had to keep lamps burning all day.",
+       "e": "B nói ánh sáng tự nhiên giúp tránh chi phí thắp đèn suốt ngày. Điều này trái với ý bắt buộc phải bật đèn cả ngày.",
+       "a": "False",
+       "o": [
+        "True",
+        "False",
+        "Not Given"
+       ]
+      },
+      {
+       "p": "Reed paid residents for every photograph they submitted.",
+       "e": "C chỉ nêu lời mời gửi ảnh và yêu cầu về bố cục. Không có dữ kiện về thù lao nên không thể suy ra người dân được trả tiền hay làm miễn phí.",
+       "a": "Not Given",
+       "o": [
+        "Yes",
+        "No",
+        "Not Given"
+       ]
+      },
+      {
+       "p": "The council now throws away the original paving on all workshop streets during pipe replacement.",
+       "e": "E mô tả chính sách cũ bị thay thế. Đá ở các phố có xưởng được đặt lại đúng vị trí, trái với throws away.",
+       "a": "False",
+       "o": [
+        "True",
+        "False",
+        "Not Given"
+       ]
+      },
+      {
+       "p": "Complete the notes. Write ONE WORD from the passage. The rear windows faced a ___.",
+       "e": "B nói looked directly out onto a garden. Độ dốc cho phép cửa sổ phía sau ngang mặt vườn.",
+       "a": "garden",
+       "o": []
+      },
+      {
+       "p": "Residents had to include the ___ in their photographs.",
+       "e": "C nêu rõ include the pavement. Mục đích là tìm dấu vết ngay cả khi cửa đã bị xây kín.",
+       "a": "pavement",
+       "o": []
+      },
+      {
+       "p": "Iron strips once guided the wheels of small ___.",
+       "e": "C phân biệt xe chở hàng tới đầu cầu thang với người khuân hàng xuống. Sau small cần danh từ số nhiều carts.",
+       "a": "carts",
+       "o": []
+      },
+      {
+       "p": "A circular opening indicated a store for ___.",
+       "e": "D mô tả dấu hiệu nhận diện coal stores. Chỗ trống sau for cần vật liệu được cất giữ.",
+       "a": "coal",
+       "o": []
+      },
+      {
+       "p": "Rent books listed tenants' names and ___.",
+       "e": "D nêu hai trường names và occupations. Nghề của người thuê giúp xác định căn hầm có phải xưởng hay không.",
+       "a": "occupations",
+       "o": []
+      },
+      {
+       "p": "Contractors lift the original ___ and then put them back.",
+       "e": "E cho biết original stones được trả về vị trí cũ sau khi thay ống. Strips là dải sắt được chụp lại vị trí.",
+       "a": "stones",
+       "o": []
+      }
+     ],
+     "start": 0
+    },
+    {
+     "part": 2,
+     "body": "WHEN BIRDS LISTEN TO THEIR NEIGHBOURS\nA. A bird searching the ground for insects can spend only a fraction of its time looking up. One way of reducing the risk of a surprise attack is to feed in a group. If one member spots a predator, a warning call can send the entire group into cover. In a woodland, however, a bird may be surrounded not by members of its own species but by a shifting collection of quite different neighbours. How does it know which of their many sounds deserve attention?\nB. Early experiments offered a tempting answer. The alarm calls of several unrelated birds were found to share certain acoustic properties. They were high in pitch and changed little in frequency over time. Researchers suggested that these features made it hard for a hunting animal to locate the caller. A useful side effect, they argued, was that a bird might recognise danger in an unfamiliar call simply because it resembled its own alarm. Yet fieldworkers also reported birds fleeing in response to harsh, rapidly changing sounds quite unlike anything they produced themselves.\nC. To explore this puzzle, a team working in two valleys chose a local species of finch that lived in both places. A second species, a small thrush with a particularly rough alarm call, occurred only in the eastern valley. The researchers played recordings of the thrush to finches in each valley. Eastern finches usually flew into nearby shrubs. Western birds generally carried on feeding. Both populations reacted strongly to recordings of their own alarm, ruling out the possibility that western birds were simply less alert.\nD. Perhaps the two finch populations had inherited different responses over generations. To investigate an alternative, the researchers introduced an entirely artificial whistle to the western valley. For four days they played it immediately before a familiar alarm call. At a separate set of feeding sites, birds heard both sounds equally often but at unrelated times. On the fifth day, the whistle alone was enough to interrupt feeding at the first set of sites. At the other sites it attracted little interest. Mere exposure to an unusual noise, then, did not account for the change.\nE. An important qualification concerns what the birds had actually learnt. The experiment did not establish that they associated the whistle with a particular predator. They might simply have learnt that it predicted another sound which would cause their companions to leave. For a small bird, suddenly finding itself alone in an exposed place may be reason enough to take flight. Distinguishing these explanations would require observations of individual birds in the absence of companions, a situation in which normal feeding behaviour is difficult to reproduce.\nF. These findings have attracted the attention of conservation teams releasing birds bred in protected enclosures. Such birds may know the alarms of their own species yet be unfamiliar with the local community at a release site. A short period of carefully timed sound training could help. Before adopting it routinely, however, teams would need to know how long the effects persist. A response lasting a few days in an experiment might be of little benefit to a bird released several weeks after training.",
+     "audio": "",
+     "qs": [
+      {
+       "p": "Which paragraph mentions a potential application for birds raised in captivity? Write A–F.",
+       "e": "F nêu protected enclosures và đề xuất luyện nghe trước khi thả. Đây là ứng dụng bảo tồn, không phải thí nghiệm ở thung lũng.",
+       "a": "F",
+       "o": []
+      },
+      {
+       "p": "Which paragraph describes similarities in the sounds made by unrelated species? Write A–F.",
+       "e": "B so sánh cao độ và tần số ít biến đổi của tiếng báo động ở các loài không gần họ.",
+       "a": "B",
+       "o": []
+      },
+      {
+       "p": "Which paragraph identifies a practical difficulty in testing birds alone? Write A–F.",
+       "e": "Cuối E cho biết khó tái tạo hành vi kiếm ăn bình thường khi không có đồng loại bên cạnh.",
+       "a": "E",
+       "o": []
+      },
+      {
+       "p": "Which paragraph describes a difference in the geographical distribution of two species? Write A–F.",
+       "e": "C nêu finch ở cả hai thung lũng còn thrush chỉ có ở phía đông. Đây là cơ sở so sánh kinh nghiệm nghe.",
+       "a": "C",
+       "o": []
+      },
+      {
+       "p": "Which paragraph explains a conflict between feeding and watching for danger? Write A–F.",
+       "e": "A mở đầu bằng việc chim nhìn xuống tìm côn trùng nên chỉ có ít thời gian nhìn lên phát hiện kẻ săn mồi.",
+       "a": "A",
+       "o": []
+      },
+      {
+       "p": "Which paragraph describes two arrangements of the same sounds in time? Write A–F.",
+       "e": "D giữ số lần phát như nhau nhưng đổi quan hệ thời gian giữa tiếng huýt và tiếng báo động quen thuộc.",
+       "a": "D",
+       "o": []
+      },
+      {
+       "p": "Why might a steady high call be advantageous?",
+       "e": "B nói kẻ săn khó xác định vị trí con phát tiếng. Không có so sánh khoảng cách truyền âm hay số lượng chim.",
+       "a": "It may hide the caller's location",
+       "o": [
+        "It travels further in rain",
+        "It attracts insects",
+        "It may hide the caller's location",
+        "It signals the size of the group"
+       ]
+      },
+      {
+       "p": "What challenged the early explanation?",
+       "e": "Cuối B nêu phản ứng với tiếng thô, thay đổi nhanh. Nếu chỉ dựa vào sự giống nhau thì khó giải thích hiện tượng này.",
+       "a": "Birds reacted to alarms unlike their own",
+       "o": [
+        "Birds ignored all unfamiliar species",
+        "All birds produced identical warnings",
+        "Birds reacted to alarms unlike their own",
+        "Predators copied the calls"
+       ]
+      },
+      {
+       "p": "Why play the finches' own alarm in both valleys?",
+       "e": "C cho biết cả hai nhóm phản ứng mạnh với tiếng của loài mình, loại trừ giả thuyết chim phía tây kém cảnh giác nói chung.",
+       "a": "To check whether one population was generally less responsive",
+       "o": [
+        "To encourage the thrush to move west",
+        "To test the loudest speaker",
+        "To check whether one population was generally less responsive",
+        "To measure how often finches sang"
+       ]
+      },
+      {
+       "p": "What was the main finding on day five?",
+       "e": "D so hai nhóm nghe cùng số lần nhưng chỉ nhóm nghe tín hiệu nối tiếp thay đổi hành vi. Yếu tố quyết định là trình tự.",
+       "a": "The sequence of sounds mattered",
+       "o": [
+        "Every bird ignored the whistle",
+        "Hearing the whistle frequently was sufficient",
+        "The whistle attracted predators",
+        "The sequence of sounds mattered"
+       ]
+      },
+      {
+       "p": "What alternative explanation is offered for leaving a feeding site?",
+       "e": "E giải thích việc ở lại một mình nơi trống trải đã đủ nguy hiểm. Không nhất thiết chim nhận ra loài săn mồi cụ thể.",
+       "a": "Avoiding isolation",
+       "o": [
+        "Avoiding isolation",
+        "Seeking a mate",
+        "Moving towards a predator",
+        "Looking for richer food"
+       ]
+      },
+      {
+       "p": "What remains unclear for conservation teams?",
+       "e": "F đặt câu hỏi hiệu quả còn kéo dài bao lâu vì thời điểm thả có thể cách buổi huấn luyện vài tuần.",
+       "a": "How long the learned response lasts",
+       "o": [
+        "Whether wild birds ever give alarms",
+        "How long the learned response lasts",
+        "Which valley has thrushes",
+        "How to create a recording"
+       ]
+      },
+      {
+       "p": "Which title best captures the research described?",
+       "e": "Bài chuyển từ giả thuyết âm thanh giống nhau sang bằng chứng học qua liên kết, xuyên suốt là cách nhận biết tín hiệu báo động.",
+       "a": "Learning the significance of other birds' signals",
+       "o": [
+        "How finches choose nesting materials",
+        "The decline of woodland insects",
+        "Learning the significance of other birds' signals",
+        "Breeding a quieter thrush"
+       ]
+      }
+     ],
+     "start": 13
+    },
+    {
+     "part": 3,
+     "body": "THE TROUBLE WITH A PERFECT REPLICA\nA. A visitor to a reconstructed kitchen in a museum might reasonably assume that the arrangement of its contents reflects the best available historical evidence. The copper pans hang in descending order of size, the table stands squarely beneath the window and not a single utensil is missing. There is pleasure in such completeness. Yet the very confidence with which the room presents itself can obscure the difference between what is known and what has merely been decided.\nB. Consider a house for which a detailed inventory survives. At first sight the document appears to offer everything a designer needs. On closer inspection, however, its purpose becomes important. If drawn up to settle a debt, it may list only goods likely to fetch a worthwhile price at auction. A battered wooden spoon could have been used more frequently than any of the metal implements mentioned in the document and still have escaped the attention of the person compiling it. An accurate reproduction of the list could therefore produce a misleading picture of work in the room.\nC. Paintings supply another sort of evidence. They show relationships between things that lists rarely capture. A jug beside a basin suggests a particular use, while a chair pushed against a door may tell us something about privacy. But an artist might have moved the jug to catch the light or added the chair to balance an otherwise empty corner. To treat a painting as a photograph is to ignore these choices. Even photographs, of course, may have been carefully staged.\nD. Some curators respond by displaying only items whose presence is beyond dispute. This sounds admirably cautious until one considers what an empty space communicates. A kitchen stripped of its cheap, perishable equipment can suggest a level of poverty for which there is no evidence. Moreover, a visitor has no way of knowing whether a bare shelf reflects a gap in the historical record or an actual shortage of possessions. Refusing to speculate does not prevent the public from drawing conclusions.\nE. An experiment in a small maritime museum offers a different approach. On alternate weekends the museum presented two arrangements of the same cabin. In one, a folding table was left open and set for a meal. In the other, it was secured against the wall and a hammock stretched across the space it had occupied. Both arrangements were consistent with the surviving fittings. At the exit visitors were shown a drawing of the version they had not seen and asked what evidence might help them decide between the two.\nF. The most interesting answers questioned the premise of the exercise. Perhaps, visitors suggested, the cabin changed during the course of a day. Some pointed to wear around a hinge as evidence of repeated movement. Others wanted to know whether the crew worked in shifts. The experiment did not settle the history of the cabin. Its achievement was to turn apparently incidental details into matters worth investigating. A hinge that might otherwise have passed unnoticed became a possible source of information about the organisation of life aboard ship.\nG. Few institutions can afford to rebuild a room every weekend. Nor is it necessary to surround every object with a lengthy account of competing interpretations. A single drawing, placed where a visitor can compare it with the display, may be enough to introduce a productive doubt. The point is not to persuade visitors that every account is equally plausible. Evidence imposes real limits. It is to make the act of interpretation visible, so that the finished room becomes the beginning of an enquiry rather than its end.",
+     "audio": "",
+     "qs": [
+      {
+       "p": "Do the following claims agree with the writer? A convincing display can disguise uncertainty.",
+       "e": "A đối lập vẻ chắc chắn của căn phòng với ranh giới giữa điều đã biết và lựa chọn của người dựng. Disguise tương ứng obscure.",
+       "a": "Yes",
+       "o": [
+        "Yes",
+        "No",
+        "Not Given"
+       ]
+      },
+      {
+       "p": "An inventory produced to settle a debt necessarily includes the most frequently used objects.",
+       "e": "B đưa phản ví dụ chiếc thìa dùng rất thường xuyên nhưng ít giá trị bán đấu giá, nên có thể bị bỏ qua.",
+       "a": "No",
+       "o": [
+        "Yes",
+        "No",
+        "Not Given"
+       ]
+      },
+      {
+       "p": "The inventory discussed was compiled by a professional auctioneer.",
+       "e": "B giả định mục đích xử lý nợ nhưng không cho biết nghề người lập danh sách. Auction không xác định người viết là đấu giá viên.",
+       "a": "Not Given",
+       "o": [
+        "Yes",
+        "No",
+        "Not Given"
+       ]
+      },
+      {
+       "p": "Paintings may reveal connections between objects that inventories omit.",
+       "e": "C nói tranh thể hiện quan hệ hiếm thấy trong danh sách, chẳng hạn bình đặt bên chậu gợi cách sử dụng.",
+       "a": "Yes",
+       "o": [
+        "Yes",
+        "No",
+        "Not Given"
+       ]
+      },
+      {
+       "p": "Photographs are always free from deliberate arrangement.",
+       "e": "C nói ngay cả ảnh cũng có thể được dàn dựng. May have been staged bác bỏ khẳng định tuyệt đối always free.",
+       "a": "No",
+       "o": [
+        "Yes",
+        "No",
+        "Not Given"
+       ]
+      },
+      {
+       "p": "Most visitors preferred the version with the open table.",
+       "e": "E và F ghi nhận cách khách lý giải cách bố trí, không có khảo sát sở thích hoặc tỷ lệ thích từng phiên bản.",
+       "a": "Not Given",
+       "o": [
+        "Yes",
+        "No",
+        "Not Given"
+       ]
+      },
+      {
+       "p": "The author believes all interpretations deserve equal weight.",
+       "e": "G nói rõ không phải mọi cách giải thích đều thuyết phục ngang nhau. Chứng cứ giới hạn những giả thuyết có thể chấp nhận.",
+       "a": "No",
+       "o": [
+        "Yes",
+        "No",
+        "Not Given"
+       ]
+      },
+      {
+       "p": "What does the spoon illustrate?",
+       "e": "B phân biệt giá trị sử dụng với giá bán. Danh sách thu hồi nợ thiên về đồ bán được tiền, không phản ánh mức độ sử dụng.",
+       "a": "A bias towards objects with monetary value",
+       "o": [
+        "A change in cooking techniques",
+        "A decline in the use of wood",
+        "A bias towards objects with monetary value",
+        "A shortage of skilled labour"
+       ]
+      },
+      {
+       "p": "Why might an artist add a chair?",
+       "e": "C dùng balance an otherwise empty corner. Cân bằng khoảng trống là lý do bố cục chứ không phải chứng cứ về chủ nhà.",
+       "a": "To improve the composition",
+       "o": [
+        "To document the cost of furniture",
+        "To improve the composition",
+        "To conceal a damaged wall",
+        "To indicate the owner's occupation"
+       ]
+      },
+      {
+       "p": "What is the risk of using only undisputed objects?",
+       "e": "D nói thiếu đồ dễ hỏng có thể khiến khách tưởng gia đình nghèo. Lỗ hổng tư liệu không đồng nghĩa thiếu tài sản.",
+       "a": "Visitors may infer a shortage that never existed",
+       "o": [
+        "Visitors may confuse two museums",
+        "Visitors may infer a shortage that never existed",
+        "The room may be too crowded",
+        "The exhibits may deteriorate faster"
+       ]
+      },
+      {
+       "p": "What was unchanged across the two cabin displays?",
+       "e": "E cho biết cả hai đều phù hợp với các bộ phận cố định còn lại. Bàn và võng thay đổi, hình tại lối ra mô tả phiên bản khác với bản vừa xem.",
+       "a": "The physical fittings supporting each interpretation",
+       "o": [
+        "The position of the table",
+        "The presence of a hanging hammock",
+        "The view offered at the exit of the other arrangement",
+        "The physical fittings supporting each interpretation"
+       ]
+      },
+      {
+       "p": "How did some visitors challenge the question?",
+       "e": "F cho rằng căn phòng thay đổi theo giờ trong ngày. Như vậy không nhất thiết chỉ một trong hai cách là đúng.",
+       "a": "They proposed that both arrangements were used at different times",
+       "o": [
+        "They denied that the room was a cabin",
+        "They asked for the furniture to be removed",
+        "They refused to consider the drawing",
+        "They proposed that both arrangements were used at different times"
+       ]
+      },
+      {
+       "p": "Why was the hinge significant?",
+       "e": "F liên hệ vết mòn với thao tác lặp lại. Đó là dấu hiệu bàn thường được gập mở, không xác định niên đại.",
+       "a": "Its condition suggested regular movement",
+       "o": [
+        "It provided an exact date for the ship",
+        "It showed the table was permanently open",
+        "It identified the maker of the hammock",
+        "Its condition suggested regular movement"
+       ]
+      },
+      {
+       "p": "What does the writer ultimately recommend?",
+       "e": "G đề xuất bản vẽ đối chiếu để khách nhận ra quá trình diễn giải. Không cần dựng lại hàng tuần hay xóa bỏ lời giải thích.",
+       "a": "Showing how evidence can lead to alternative reconstructions",
+       "o": [
+        "Replacing all displays with inventories",
+        "Changing every exhibit weekly",
+        "Eliminating explanations from exhibitions",
+        "Showing how evidence can lead to alternative reconstructions"
+       ]
+      }
+     ],
+     "start": 26
+    }
+   ],
+   "n": 40
+  },
+  {
+   "name": "Writing",
+   "min": 60,
+   "blocks": [
+    {
+     "part": 1,
+     "qs": [
+      {
+       "p": "The table shows the percentage of households growing food in three types of neighbourhood in one country. Summarise the information by selecting and reporting the main features, and make comparisons where relevant. Write at least 150 words.",
+       "e": "Tổng quan cần chỉ ra nông thôn luôn dẫn đầu dù giảm, còn hai vùng đô thị tăng. Nội thành tăng 18 điểm phần trăm, từ 8% lên 26%, nhanh hơn ngoại ô chỉ tăng 6 điểm. Nông thôn giảm 14 điểm. Khoảng cách cao nhất và thấp nhất thu hẹp từ 53 xuống 21 điểm. Không cộng ba tỷ lệ vì mẫu số là từng khu vực. Tránh suy đoán nguyên nhân khi bảng không cung cấp.",
+       "o": [],
+       "min": 150
+      }
+     ],
+     "body": "Area|2005|2015|2025\nInner city|8%|14%|26%\nSuburbs|32%|35%|38%\nRural areas|61%|53%|47%",
+     "audio": "",
+     "start": 0
+    },
+    {
+     "part": 2,
+     "qs": [
+      {
+       "p": "Some people think that every secondary school student should spend time working in a local business as part of their education. Others believe that this time is better spent on academic subjects. Discuss both views and give your own opinion. Write at least 250 words.",
+       "e": "Đề yêu cầu bàn cả hai quan điểm và nêu lập trường. Có thể ủng hộ thực tập ngắn có giám sát. Phân tích việc trực tiếp kiểm hàng giúp hiểu sai số và giao tiếp trong nhóm. Đối chiếu với học sinh cần giờ ôn nền tảng, nhất là khi nơi thực tập chỉ giao việc vặt. Kết luận bằng điều kiện như mục tiêu học tập cụ thể và phản hồi của người hướng dẫn. Nhớ xử lý từ every thay vì chỉ nói về học sinh trường nghề.",
+       "o": [],
+       "min": 250
+      }
+     ],
+     "body": "",
+     "audio": "",
+     "start": 1
+    }
+   ],
+   "n": 2
+  },
+  {
+   "name": "Speaking",
+   "min": 13,
+   "blocks": [
+    {
+     "part": 1,
+     "qs": [
+      {
+       "p": "What can you see from your window? Do you enjoy growing things? How often do you visit a market? What do you usually buy there?",
+       "e": "Mỗi câu trả lời trực tiếp rồi thêm một chi tiết. Ví dụ: I go on Sunday mornings because that's when the growers bring in fresh herbs. Dùng hiện tại đơn cho thói quen và giới từ on với ngày.",
+       "o": []
+      }
+     ],
+     "body": "",
+     "audio": "",
+     "start": 0
+    },
+    {
+     "part": 2,
+     "qs": [
+      {
+       "p": "Describe a practical skill you learnt from someone outside school. Say what it was, who taught you, how you practised it and why it has been useful. Prepare for one minute and speak for one to two minutes.",
+       "e": "Chọn một kỹ năng cụ thể như chỉnh phanh xe. Kể lần được hướng dẫn, lỗi mắc khi thử, cách sửa và một dịp tự áp dụng. Dùng quá khứ cho lần học và hiện tại hoàn thành cho ích lợi kéo dài đến nay.",
+       "o": []
+      }
+     ],
+     "body": "",
+     "audio": "",
+     "start": 1
+    },
+    {
+     "part": 3,
+     "qs": [
+      {
+       "p": "Which practical skills should schools teach? Why do some people prefer learning from videos? How might employers support young people with no work experience? Should practical skills be assessed through written exams?",
+       "e": "So sánh kiến thức và thao tác. Video cho phép tua lại nhưng không tự sửa tư thế sai. Doanh nghiệp có thể giao việc nhỏ kèm người hướng dẫn. Bài viết kiểm tra quy trình an toàn, còn làm mẫu cho thấy người học có thực hiện được hay không.",
+       "o": []
+      }
+     ],
+     "body": "",
+     "audio": "",
+     "start": 2
+    }
+   ],
+   "n": 3
+  }
+ ]
+})
 }
