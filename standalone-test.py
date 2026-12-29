@@ -17,6 +17,7 @@ with sync_playwright() as pw:
    for(const b of s.blocks){
     if(n!==b.start||seen.has(b.audio||b.body))throw Error('repeated or misnumbered '+n)
     if(b.audio||b.body)seen.add(b.audio||b.body)
+    if(b.audio&&!spokenTranslation(b.audio))throw Error('translation missing')
     if(b.audio)audio.push('audio/'+(b.scene?'photo-':'')+b.recording+'.mp3')
     if(b.scene){const img=new Image();img.src=b.scene;await img.decode()}
     for(const q of b.qs){
@@ -28,7 +29,7 @@ with sync_playwright() as pw:
    if(n!==s.n)throw Error('total')
   }
  }
- if(audio.length!==58)throw Error('missing audio')
+ if(audio.length!==116)throw Error('missing audio')
  const durations=[]
  for(let i=0;i<audio.length;i+=6)await Promise.all(audio.slice(i,i+6).map(url=>new Promise((resolve,reject)=>{
   const a=new Audio()
@@ -37,13 +38,13 @@ with sync_playwright() as pw:
   a.src=url
  })))
  if(!durations.every(d=>d>2))throw Error('empty media')
- return '58 audio tracks and 6 photos OK'
+ return '116 audio tracks and 12 photos OK'
 }"""))
- for i in (40,41):
+ for i in (40,41,42,43):
   ev('examHome()')
   p.tap(f'[onclick="openExam({i})"] >> nth=0')
   p.tap('[onclick="beginSection()"]')
-  assert p.url.endswith(f"{'toeic' if i==40 else 'ielts'}-21/listening/1"),p.url
+  assert p.url.endswith(f"{'toeic' if i%2==0 else 'ielts'}-{i//2+1}/listening/1"),p.url
   ev("el('listen').play()")
   p.wait_for_function("el('listen').currentTime>0")
   ev("session.answers[0][0]=current().blocks[0].qs[0].a;saveAttempt()")

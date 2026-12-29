@@ -2520,6 +2520,7 @@ migrateErrors()
 initSkillStats()
 studyHub.mixForms()
 appendStandalone21()
+appendStandalone22()
 desk.init()
 const incomingStudyCode=location.hash.startsWith('#sync=')?location.hash:''
 if(incomingStudyCode)history.replaceState(null,'',location.href.split('#')[0])
