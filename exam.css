@@ -1186,9 +1186,18 @@ html.night .hm1{background:#1d4239}html.night .hm2{background:#286858}html.night
 .rpUser small,.rpBot small{margin-top:4px}
 .qrWrap{display:flex;flex-direction:column;align-items:center;gap:8px;margin:12px 0;text-align:center}
 .qrSvg{width:min(220px,72vw);height:auto;border-radius:10px;border:1px solid var(--edge);display:block}
+.streakPanel{padding:14px;border-radius:12px;border:1px solid var(--edge);background:var(--raised);margin:10px 0 16px}
+.milestoneRow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.mileChip{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:99px;font-size:.82rem;font-weight:600;background:var(--wash);color:var(--muted);border:1px solid var(--edge);opacity:.72}
+.mileOn{opacity:1;color:var(--accent);border-color:var(--accent)}
+.hmF{background:#5aa9e6}html.night .hmF{background:#3a7cb8}
+.pronHistRow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--edge);font-size:.92rem}
+.pronHistRow:last-child{border-bottom:0}
+#errSearch{margin:10px 0 14px}
 @media(max-width:640px){
  .hmWrap{gap:2px}
  .radarGrid{grid-template-columns:1fr}
 }
+
 
 
