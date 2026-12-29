@@ -134,7 +134,7 @@ const studyHub={
    main.prepend(crumbs)
   }
   if(path.startsWith('/hoc/patterns/')||path==='/goc-hoc'){
-   const links='<div class="filters"><button onclick="studyHub.syntaxMenu()">900 bài vận dụng cấu trúc</button><button onclick="studyHub.frames()">900 mẫu câu mở rộng</button><button onclick="studyHub.library()">Đọc A1–C2</button><button onclick="studyHub.language(0)">Giao tiếp nghề nghiệp</button><button onclick="studyHub.language(1)">Phân biệt từ gần nghĩa</button></div>'
+   const links='<div class="filters"><button onclick="desk.framesPage()">400 mẫu kết hợp bổ sung</button><button onclick="studyHub.units()">Cấu trúc theo tình huống</button><button onclick="studyHub.syntaxMenu()">900 bài vận dụng cấu trúc</button><button onclick="studyHub.frames()">900 mẫu câu mở rộng</button><button onclick="studyHub.library()">Đọc A1–C2</button><button onclick="studyHub.language(0)">Giao tiếp nghề nghiệp</button><button onclick="studyHub.language(1)">Phân biệt từ gần nghĩa</button></div>'
    if(path==='/goc-hoc')main.querySelector('h2')?.insertAdjacentHTML('afterend',links)
    else main.querySelector('.patternCourse')?.insertAdjacentHTML('beforebegin','<details class="patternExtras"><summary>Thêm bài luyện và tài liệu</summary>'+links+'</details>')
   }
