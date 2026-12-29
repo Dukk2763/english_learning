@@ -32,7 +32,7 @@ const upgrade={
   const list=this.d.quizzes,key=Object.keys(list)[i]
   if(key&&confirm('Xóa lượt làm dở này?')){delete list[key];desk.save();studyHub.refreshDrafts()}
  },
- async snapshot(read=false){
+ async snapshot(read=false,checkpoint=false){
   const name='lingo-snapshot:'+location.pathname
   const db=await new Promise((resolve,reject)=>{
    const r=indexedDB.open(name,1)
@@ -49,10 +49,22 @@ const upgrade={
    if(!key){db.close();return alert('Chưa có bản lưu trước đó.')}
    const r=s.get(key)
    r.onsuccess=()=>{if(confirm('Khôi phục dữ liệu ngày '+key+'?'))desk.restore(new Blob([r.result]))}
-  }else if(!list.includes(dayKey())&&localStorage.lingoPractice1){
-   const records=Object.fromEntries(desk.keys().map(k=>[k,JSON.parse(localStorage[k])]))
-   s.put(JSON.stringify({format:'lingo-1',records}),dayKey())
-   for(const k of list.slice(0,-2))s.delete(k)
+  }else if(checkpoint||(!list.includes(dayKey())&&localStorage.lingoPractice1)){
+   if(checkpoint){
+    const records=Object.fromEntries(desk.keys().map(k=>[k,JSON.parse(localStorage[k])]))
+    records.lingoPractice1=learning
+    records.lingoV1=scores
+    const backup=JSON.stringify({format:'lingo-1',records})
+    s.put(backup,dayKey()+' trước khi nhập '+Date.now())
+   }else{
+    const records=Object.fromEntries(desk.keys().map(k=>[k,JSON.parse(localStorage[k])]))
+    s.put(JSON.stringify({format:'lingo-1',records}),dayKey())
+   }
+   for(const k of list.slice(0,-5))s.delete(k)
+   return new Promise((resolve,reject)=>{
+    tx.oncomplete=()=>{db.close();resolve()}
+    tx.onabort=()=>{db.close();reject(Error('Không thể lưu bản dự phòng.'))}
+   })
   }
   tx.onabort=()=>this.failed=true;db.close()
  },
@@ -377,7 +389,7 @@ const upgrade={
  renderClip(){
   const i=this.labOrder[this.labPosition]
   const c=clips[i],id=c.path.match(/pic-(\d+)-example/)?.[1]
-  const vi=pictureTranslations[id]||wordData.pairs.find(x=>norm(x[0])===norm(c.text))?.[1]||spokenTranslation(c.text)
+  const vi=spokenTranslation(c.text)||pictureTranslations[id]||wordData.pairs.find(x=>norm(x[0])===norm(c.text))?.[1]
   const answer=c.text.match(/\b[a-zA-Z]{4,}\b/g)?.sort((a,b)=>b.length-a.length)[0]
   desk.modal('Phòng nghe · '+(this.labPosition+1)+' / '+clips.length,'<p>Nhấn phát để nghe. Muốn nghe lại một đoạn, bấm Đặt A ở đầu đoạn rồi bấm Lặp đến B ở cuối đoạn.</p><div class="filters"><button onclick="upgrade.move(-1)">Trước</button><button onclick="upgrade.move(1)">Tiếp</button><button onclick="upgrade.translatedClip()">Câu có bản dịch</button></div>'+
    '<audio id="sampleLab" controls></audio><canvas width="640" height="80" id="waveLab" aria-label="Dạng sóng âm thanh"></canvas><div class="filters"><button id="setA">Đặt A</button><button id="setB">Lặp đến B</button><button id="stopAB">Bỏ lặp</button><select aria-label="Tốc độ" onchange="el(\'sampleLab\').playbackRate=Number(this.value)"><option>1</option><option>0.75</option><option>0.5</option><option>1.25</option></select></div><div id="transLab">'+

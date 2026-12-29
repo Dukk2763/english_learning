@@ -7,6 +7,16 @@ const studyHub={
    const w=picWords[j*997%3000],path='audio/pic-'+w.id+'-example.mp3'
    if(!paths.has(path))clips.push({l:{title:picTopics[w.t].title+' · '+w.en,course:deck.find(v=>v.photo===w.id)?.topic.course??0},text:w.example,path,k:0})
   }
+  // Append only: saved answers and mistake keys refer to the original clip index.
+  const usedPaths=new Set(clips.map(c=>c.path)),usedText=new Set(clips.map(c=>norm(c.text)))
+  for(let j=0;j<1020;j++)for(const first of [0,1000,2000]){
+   const w=picWords[j<1000?first+j:3000+first/50+j-1000]
+   if(!w?.example)continue
+   const path='audio/pic-'+w.id+'-example.mp3',key=norm(w.example)
+   if(usedPaths.has(path)||usedText.has(key)||!/[a-z]{4}/i.test(w.example))continue
+   usedPaths.add(path);usedText.add(key)
+   clips.push({l:{title:picTopics[w.t].title+' · '+w.en,course:Math.max(0,picLevel(w.t)-1)},text:w.example,path,k:0})
+  }
   this.style()
   this.data.seq??=0
   this.refreshSavedPhrases()

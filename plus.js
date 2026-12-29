@@ -576,6 +576,8 @@ function hub(){
  return `<section class="studyNav">${link("Nghe, đọc và viết","skillsHome()")}${link('Bảng học tập','lab()')}${link('Lịch học',"lab('plan')")}${link('Mẫu câu',"lab('sentences')")}${link('Phát âm',"lab('ipa')")}${link('Tra từ','lookupBox()')}</section>`
 }
 function frontPage(total,next){
+ const pending=Object.values(desk.data.quizzes||{})
+ const recent=pending.reduce((best,r,i)=>best<0||r.start>pending[best].start?i:best,-1)
  const z=zeroNext(),lesson=total&&next>=0?lessons[next]:null
  const courseName=lesson?names[lesson.course]:z<42?'Tiếng Anh từ số 0':names[0]
  const title=lesson?lesson.title:z<36?zeroUnits[z].title:z<42?zeroReviews[z-36][0]:'Tiếng Anh cơ bản'
@@ -584,6 +586,11 @@ function frontPage(total,next){
  const tracks=[['Tiếng Anh từ số 0','Pre-A1','zeroHome()',zeroCount(),42],...names.map((n,i)=>[n,['A1 – A2','Listening & Reading','Academic'][i],'course('+i+')',count(i),groups[i].length])]
  const links=[['Phiên học 15 phút','lingoFeatures.dailySession()','Tự chọn theo điểm yếu'],['Luyện theo mốc điểm',"lab('scores')",'TOEIC · IELTS'],['Từ vựng và cấu trúc',"lab('patterns')",patternTopics.length+' bài'],['Từ vựng bằng hình ảnh','picHome()',picWords.length.toLocaleString('vi-VN')+' từ'],['Phát âm IPA',"lab('ipa')",'44 âm'],['Mẫu câu thông dụng',"lab('sentences')",'10.000 câu'],['Ôn thẻ từ','flashHome()',deck.filter(due).length+' đến hạn'],['Thi thử có tính giờ','examHome()',tests.length+' đề'],['Lịch học',"lab('plan')",'30 – 90 ngày']]
  return `<div class="front">
+ <section class="studyToday" aria-label="Học hôm nay">
+ <div><b>Hôm nay · ${learning.days[dayKey()]||0}/${learning.goal} lượt</b>
+ <small>${deck.filter(due).length} thẻ đến hạn · ${Object.keys(learning.errors||{}).length} câu cần sửa</small></div>
+ ${learning.smartDraft?'<button class="primary" onclick="lingoFeatures.dailySession()">Tiếp tục phiên học</button>':recent>=0?'<button class="primary" onclick="studyHub.resume('+recent+')">Làm tiếp · '+safe(pending[recent].title)+'</button>':'<button class="primary" onclick="lingoFeatures.dailySession()">Học 15 phút</button>'}
+ <button class="link" onclick="desk.search()">Tìm học liệu</button></section>
  <section class="opening zeroBanner">
  <div class="lessonLead"><div class="chapter">${courseName} <span>/</span> ${lesson?'Bài '+(groups[lesson.course].indexOf(next)+1):z<42?'Bài '+(z+1)+' trong 42':'A1'}</div>
  <h1>${safe(title)}</h1><p>${safe(note)}</p>
@@ -593,8 +600,19 @@ function frontPage(total,next){
  <div class="contents"><section><div class="row"><h2>Khóa học</h2>${link('Xem tất cả','show(1)')}</div>
  ${tracks.map(([name,level,fn,done,n],i)=>`<button class="courseLine" onclick="${fn}"><span>0${i+1}</span><div><b>${name}</b><small>${level}</small><progress aria-label="Tiến độ ${name}" value="${done}" max="${n}"></progress></div><small>${done?done+'/':''}${n} ${i?'phần':'bài'}</small>${arrow}</button>`).join('')}</section>
  <section><div class="row"><h2>Tự học</h2>${link('Bảng học tập','lab()')}</div>
- ${links.map(([name,fn,detail])=>`<button class="quickLine" onclick="${fn}">${name}<small>${detail}</small></button>`).join('')}</section></div>
+ ${links.slice(1).map(([name,fn,detail])=>`<button class="quickLine" onclick="${fn}">${name}<small>${detail}</small></button>`).join('')}</section></div>
  <section class="suggested">${heading('Bài học gợi ý',link('Lý thuyết và bài tập','show(5)'))}${groups.map(g=>item(g.find(k=>!done(k))??g[0])).join('')}</section></div>`
+}
+function examOutlook(){
+ const records=learning.history||[]
+ const estimates=['TOEIC','IELTS'].map(name=>{
+  const max=name==='TOEIC'?100:40
+  const results=records.filter(x=>x.includes(name)).map(x=>x.match(/Nghe (\d+)\/(\d+) · Đọc (\d+)\/(\d+)/)).filter(m=>m&&+m[2]===max&&+m[4]===max).slice(0,3)
+  if(results.length<2)return ''
+  const mean=k=>Math.round(results.reduce((n,m)=>n+Number(m[k]),0)/results.length)
+  return '<p><b>'+name+'</b> · Nghe '+mean(1)+'/'+max+' · Đọc '+mean(3)+'/'+max+' ('+results.length+' lượt thi)</p>'
+ }).join('')
+ return estimates?'<details><summary>Dự báo số câu đúng khi thi thử</summary>'+estimates+'<small>Trung bình tối đa ba lượt gần nhất, có thể gồm đề làm lại. Không quy đổi sang điểm chính thức.</small></details>':''
 }
 function examWeakness(){
  const stats=new Map()
@@ -641,6 +659,7 @@ function dashboard(){
  <div class="medals">${[1,50,250,1000].map((n,i)=>`<div class="${total>=n?'earned':''}"><b>${total>=n?'✓':'○'} ${['Khởi động','Chăm chỉ','Bền bỉ','Vượt mốc'][i]}</b><small>${Math.min(total,n)} / ${n} lượt</small></div>`).join('')}</div>
  <small>Mỗi lượt học được ghi nhận cộng 10 XP. Huy hiệu tính theo tổng lượt.</small>
  ${skillOverview()}
+ ${examOutlook()}
  ${examWeakness()}
  ${Object.keys(learning.parts||{}).length?'<h3>Độ chính xác từng phần</h3>'+Object.entries(learning.parts).map(([id,stat])=>{const [t,j]=id.split('-').map(Number);return '<p>'+tests[t].name+' · '+partGroups(t)[j]+' · '+stat.ok+'/'+stat.n+'</p>'+track(stat.ok*4/stat.n)}).join(''):''}
  ${weak.length?'<h3>Chủ đề cần ôn</h3>'+actions(weak.slice(0,4).map(([i,n])=>[picTopics[i].title+' · '+n,'picReview('+i+')'])):''}
@@ -766,7 +785,7 @@ const menu=[
  ['insights','Thống kê kỹ năng','Câu hay sai và gợi ý ôn theo khóa'],
  ['scores','Luyện theo mốc điểm','TOEIC 350–900+ · IELTS 4.0–8.0'],
  ['patterns','Từ vựng và cấu trúc',(patternTopics.length*8).toLocaleString('vi-VN')+' cụm từ · '+patternTopics.length+' cấu trúc · luyện đặt câu'],
- ['shadow','Shadowing','Ghi âm và so sánh nhịp với 1.000 đoạn mẫu'],
+ ['shadow','Shadowing','Ghi âm và so sánh nhịp với '+clips.length.toLocaleString('vi-VN')+' đoạn mẫu'],
  ['chat','Hội thoại với AI','Luyện nói hoặc viết theo 20 tình huống'],
  ['tests','Kiểm tra cuối chương và cuối khóa','Làm bài tổng hợp rồi xem lời giải'],
  ['friends','Thử thách cùng bạn','Nhiệm vụ ngày và bảng xếp hạng nhóm'],
@@ -2485,6 +2504,15 @@ async function offlinePack(b){
   reg.active.postMessage('pack',[ch.port2])
  }catch{status.textContent='Cần HTTPS hoặc localhost và trình duyệt hỗ trợ học ngoại tuyến.';b.disabled=false}
 }
+if('serviceWorker' in navigator&&online&&navigator.serviceWorker.controller){
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{
+  const notice=document.createElement('button')
+  notice.className='primary updateLingo'
+  notice.textContent='Có bản mới · Tải lại khi học xong'
+  notice.onclick=()=>{if(confirm('Tải lại trang? Hãy lưu bài đang làm trước.'))location.reload()}
+  document.body.append(notice)
+ },{once:true})
+}
 if('serviceWorker' in navigator&&online)navigator.serviceWorker.register(new URL('sw.js',document.baseURI)).catch(()=>{})
 applyArt()
 loadMaterials()
@@ -2493,4 +2521,7 @@ initSkillStats()
 studyHub.mixForms()
 appendStandalone21()
 desk.init()
+const incomingStudyCode=location.hash.startsWith('#sync=')?location.hash:''
+if(incomingStudyCode)history.replaceState(null,'',location.href.split('#')[0])
 boot()
+if(incomingStudyCode)lingoFeatures.quickSync(incomingStudyCode)

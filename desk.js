@@ -281,6 +281,7 @@ const desk={
     return alert('Đã gộp sổ tay và ghi chú bài tập.')
    }
    if(!confirm('Khôi phục '+pairs.length+' mục? Tiến độ hiện tại trên trình duyệt này sẽ bị thay thế. Chỉ dùng tệp do bạn tự xuất.'))return
+   await upgrade.snapshot(false,true)
    const old=this.keys().map(k=>[k,localStorage[k]])
    try{
     old.forEach(([k])=>localStorage.removeItem(k))
@@ -733,7 +734,9 @@ Object.assign(desk,{
   const scope=new URL('.',document.baseURI).pathname.slice(0,-1)
   const cacheNames=await caches.keys(),name='lingo-study-v3'+scope
   const count=cacheNames.includes(name)?(await (await caches.open(name)).keys()).length:0
-  this.modal('Ngoại tuyến','<p>'+count+' tệp phương tiện đã lưu. Xóa gói sẽ cần mạng để tải lại âm thanh và hình ảnh. Tiến độ học vẫn được giữ.</p><h3>Tải thẻ hình theo khóa</h3><p>Gồm ảnh, phát âm và câu ví dụ. Nên dùng Wi-Fi. Có thể dừng và tải tiếp.</p><div class="filters">'+names.map((n,c)=>'<button data-pack onclick="desk.downloadCourse('+c+')">'+safe(n)+'</button>').join('')+'</div><p id="courseStatus" role="status"></p><button id="stopCourse" hidden>Dừng tải</button><button id="dropPack" class="link">Xóa gói phương tiện</button>')
+  const usage=await navigator.storage?.estimate?.().catch(()=>null)
+  const space=usage?'<p>Trang web đang dùng '+(usage.usage/1048576).toFixed(1)+' MB trên trình duyệt (gồm cả dữ liệu học).</p>':''
+  this.modal('Ngoại tuyến',space+'<p>'+count+' tệp phương tiện đã lưu. Xóa gói sẽ cần mạng để tải lại âm thanh và hình ảnh. Tiến độ học vẫn được giữ.</p><h3>Tải thẻ hình theo khóa</h3><p>Gồm ảnh, phát âm và câu ví dụ. Nên dùng Wi-Fi. Có thể dừng và tải tiếp.</p><div class="filters">'+names.map((n,c)=>'<button data-pack onclick="desk.downloadCourse('+c+')">'+safe(n)+'</button>').join('')+'</div><p id="courseStatus" role="status"></p><button id="stopCourse" hidden>Dừng tải</button><button id="dropPack" class="link">Xóa gói phương tiện</button>')
   el('dropPack').onclick=async()=>{
    if(!confirm('Xóa các tệp phương tiện đã tải?'))return
    await caches.delete(name)
@@ -1591,16 +1594,19 @@ Object.assign(desk,{
     this.lexGroups=await r.json()
    }
    if(!node.isConnected||!this.dialog.open)return
-   const {verbs,expressions,related,license}=this.lexGroups
-   const a=k===0?verbs:k===1?expressions:Object.entries(related).map(([w,forms])=>[w,forms.join(' · '),''])
-   this.modal(tabs[k],'<div class="filters">'+tabs.map((x,i)=>'<button class="'+(i===k?'active':'')+'" onclick="desk.wordGroups('+i+')">'+x+'</button>').join('')+'</div><details><summary>Princeton WordNet · Nguồn và giấy phép</summary><p style="white-space:pre-wrap">'+safe(license)+'</p></details><p>'+(k===2?'Các dạng từ có quan hệ cấu tạo. Chạm vào từ để tra nghĩa.':'Mỗi cụm hiển thị một nghĩa tiếng Anh. Chạm để tra thêm nghĩa tiếng Việt nếu có.')+'</p><input id="groupQuery" type="search" placeholder="Lọc từ và nghĩa…" aria-label="Tìm trong nhóm"><div id="groupList"></div>')
+   const {verbs,verbsVi=[],expressions,related,license}=this.lexGroups
+   const a=k===0?[...verbsVi,...verbs]:k===1?expressions:Object.entries(related).map(([w,forms])=>[w,forms.join(' · '),''])
+   this.modal(tabs[k],'<div class="filters">'+tabs.map((x,i)=>'<button class="'+(i===k?'active':'')+'" onclick="desk.wordGroups('+i+')">'+x+'</button>').join('')+'</div><details><summary>Nguồn và giấy phép</summary><p>Cụm từ tiếng Anh từ <a href="dictionary/ATTRIBUTION.txt" target="_blank" rel="noopener">Skypedia</a>, nghĩa tiếng Việt do Lingo biên soạn (CC BY-SA 4.0). Định nghĩa tiếng Anh và họ từ từ Princeton WordNet.</p><p style="white-space:pre-wrap">'+safe(license)+'</p></details><p>'+(k===2?'Các dạng từ có quan hệ cấu tạo. Chạm vào từ để tra nghĩa.':'Mỗi cụm hiển thị một nghĩa. Chạm vào cụm để tra thêm.')+'</p>'+(k===0?'<label>Ngôn ngữ giải nghĩa <select id="verbLanguage"><option value="all">Tất cả</option><option value="vi">Tiếng Việt</option><option value="en">Tiếng Anh</option></select></label>':'')+'<input id="groupQuery" type="search" placeholder="Lọc từ và nghĩa…" aria-label="Tìm trong nhóm"><div id="groupList"></div>')
    const draw=(limit=20)=>{
     const q=norm(el('groupQuery').value)
-    this.activeGroup=a.filter(x=>norm(x.join(' ')).includes(q))
+    const lang=el('verbLanguage')?.value
+    const pool=lang==='vi'?verbsVi:lang==='en'?verbs:a
+    this.activeGroup=pool.filter(x=>norm(x.join(' ')).includes(q))
     this.isFamily=k===2
     el('groupList').innerHTML='<small>'+this.activeGroup.length+' mục</small> '+(this.activeGroup.length>=4?'<button class="link" onclick="desk.groupQuiz()">Luyện 10 câu</button>':'')+this.activeGroup.slice(0,limit).map(([x,v,s],i)=>'<section class="panel"><button class="link" onclick="desk.dialog.close();lookupBox(this.textContent)">'+safe(x)+'</button> <button class="link" onclick="speak(desk.activeGroup['+i+'][0])">▶ Nghe</button><p>'+safe(v)+'</p>'+(s?'<small>'+safe(s)+'</small>':'')+'</section>').join('')+(this.activeGroup.length>limit?'<button id="moreGroups" class="link">Xem thêm</button>':'')
     if(el('moreGroups'))el('moreGroups').onclick=()=>draw(limit+20)
    }
+   if(el('verbLanguage'))el('verbLanguage').onchange=()=>draw()
    el('groupQuery').oninput=()=>draw()
    draw()
   }catch{node.textContent='Chưa mở được WordNet. Kiểm tra kết nối hoặc gói ngoại tuyến.'}

@@ -2657,10 +2657,19 @@ const practiceVietnamese={
 function spokenTranslation(src){
  if(!src)return ''
  if(Object.hasOwn(listeningTranslations,src))return listeningTranslations[src]
- const exact=spokenVi.get(src)
+ const exact=typeof spokenVi==='undefined'?'':spokenVi.get(src)
  if(exact)return exact
- const word=deck.find(w=>w.en===src||w.example===src)
- return word?(word.en===src?word.vi:word.translation||pictureTranslations[word.photo]):''
+ if(spokenTranslation.size!==deck.length){
+  const index=new Map()
+  for(const w of deck){
+   if(w.vi&&!index.has(w.en))index.set(w.en,w.vi)
+   const vi=w.translation||pictureTranslations[w.photo]
+   if(vi&&w.example&&!index.has(w.example))index.set(w.example,vi)
+  }
+  spokenTranslation.index=index
+  spokenTranslation.size=deck.length
+ }
+ return spokenTranslation.index.get(src)||''
 }
 function spokenBlock(src,vi=spokenTranslation(src),fold=false){
  if(!src)return ''
@@ -2677,7 +2686,7 @@ function spokenFeedback(src,answer,pending=[],vi){
  const matches=lines.filter(x=>clean(x).includes(key))
  if(key.length>=5&&matches.length===1&&lines.length>1&&pending.every(x=>String(x).length>2)){
   const line=matches[0]
-  if(!pending.some(a=>clean(line).includes(clean(a)))&&spokenVi.has(line)&&line.length<130)
+  if(!pending.some(a=>clean(line).includes(clean(a)))&&typeof spokenVi!=='undefined'&&spokenVi.has(line)&&line.length<130)
    return spokenBlock(line,spokenVi.get(line))
  }
  return '<small>Hoàn thành nhóm câu để xem toàn bộ lời thoại và bản dịch.</small>'
