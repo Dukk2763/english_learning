@@ -199,10 +199,14 @@ const lingoFeatures=(()=>{
  // ==========================================================================
  // 2. HANDS-FREE AUDIO PLAYLIST MODE (with Media Session API)
  // ==========================================================================
- function loadHandsFreeItems(source){
+ function loadHandsFreeItems(source,topicIdx=-1){
   if(source==='saved'){
    const list=deck.filter(w=>learning.stars[w.key])
    if(list.length)return list.map(w=>({en:w.en,vi:w.vi,ex:w.example||'',srcEn:w.photo!=null?`audio/pic-${w.photo}-en.mp3`:null,srcEx:w.photo!=null?`audio/pic-${w.photo}-example.mp3`:null}))
+  }
+  if(source==='notebook'){
+   const nb=(typeof studyHub!=='undefined'&&Array.isArray(studyHub.data?.words)?studyHub.data.words:[])
+   if(nb.length)return nb.slice(0,80).map(w=>({en:w.en||w[0]||'',vi:w.vi||w[1]||'',ex:w.ex||w[2]||'',srcEn:null,srcEx:null})).filter(x=>x.en)
   }
   if(source==='due'){
    const list=deck.filter(due)
@@ -211,14 +215,25 @@ const lingoFeatures=(()=>{
   if(source==='sentences'&&typeof wordData!=='undefined'&&wordData.pairs?.length){
    return wordData.pairs.slice(0,60).map(([en,vi])=>({en,vi,ex:'',srcEn:null,srcEx:null}))
   }
+  if(source==='topic'&&typeof picTopics!=='undefined'&&picTopics[topicIdx]){
+   const t=picTopics[topicIdx]
+   const words=t.words||picWords.filter(w=>w.t===topicIdx)
+   if(words.length)return words.map(w=>({en:w.en,vi:w.vi,ex:w.example||'',srcEn:w.id!=null?`audio/pic-${w.id}-en.mp3`:null,srcEx:w.id!=null?`audio/pic-${w.id}-example.mp3`:null}))
+  }
+  if(source.startsWith('course:')&&typeof picTopics!=='undefined'){
+   const c=+source.split(':')[1]
+   const matched=picWords.filter(w=>picLevel(w.t)-1===c).slice(0,60)
+   if(matched.length)return matched.map(w=>({en:w.en,vi:w.vi,ex:w.example||'',srcEn:`audio/pic-${w.id}-en.mp3`,srcEx:`audio/pic-${w.id}-example.mp3`}))
+  }
   const base=(typeof picWords!=='undefined'?picWords.slice(0,60):deck.slice(0,60))
   return base.map(w=>({en:w.en,vi:w.vi,ex:w.example||'',srcEn:w.id!=null?`audio/pic-${w.id}-en.mp3`:null,srcEx:w.id!=null?`audio/pic-${w.id}-example.mp3`:null}))
  }
 
- function handsFree(source=state.hf.source){
+ function handsFree(source=state.hf.source,topicIdx=state.hf.topicIdx??-1){
   stopAll()
   state.hf.source=source
-  state.hf.items=loadHandsFreeItems(source)
+  state.hf.topicIdx=topicIdx
+  state.hf.items=loadHandsFreeItems(source,topicIdx)
   state.hf.index=0
   state.hf.repDone=0
   renderHandsFree()
@@ -227,11 +242,13 @@ const lingoFeatures=(()=>{
  function renderHandsFree(){
   const hf=state.hf
   const item=hf.items[hf.index]||{en:'Chưa có mục',vi:'',ex:''}
+  const topicOpts=typeof picTopics!=='undefined'?picTopics.slice(0,120).map((t,i)=>`<option value="${i}" ${hf.source==='topic'&&hf.topicIdx===i?'selected':''}>${i+1}. ${esc(t.title)}</option>`).join(''):''
   panelPage('/nghe-ranh-tay','Chế độ Nghe rảnh tay',`
    <p>Phát liên tục kiểu podcast: đọc tiếng Anh → dừng để bạn tự nhẩm → hiện nghĩa & đọc câu ví dụ. Hỗ trợ nút điều khiển tai nghe Bluetooth.</p>
    <div class="filters">
-    ${[['due','Thẻ đến hạn'],['saved','★ Từ đã lưu'],['pic','Từ vựng có audio'],['sentences','Mẫu câu giao tiếp']].map(([k,label])=>`<button type="button" class="${hf.source===k?'active':''}" onclick="lingoFeatures.handsFree('${k}')">${label}</button>`).join('')}
+    ${[['due','Thẻ đến hạn'],['saved','★ Từ đã lưu'],['notebook','Sổ tay cá nhân'],['course:0','Cơ bản'],['course:1','TOEIC'],['course:2','IELTS'],['sentences','Mẫu câu']].map(([k,label])=>`<button type="button" class="${hf.source===k?'active':''}" onclick="lingoFeatures.handsFree('${k}')">${label}</button>`).join('')}
    </div>
+   ${topicOpts?`<label style="display:block;margin:8px 0 14px"><small>Hoặc chọn nhanh 1 chủ đề cụ thể</small><select id="hfTopic" onchange="lingoFeatures.handsFree('topic',+this.value)"><option value="-1">— Chọn chủ đề từ vựng —</option>${topicOpts}</select></label>`:''}
    <section class="panel featCard" id="hfPlayer">
     <div class="row" style="margin:0 0 10px">
      <span class="featBadge" id="hfPos">${hf.items.length?(hf.index+1)+' / '+hf.items.length:'0 / 0'}</span>
@@ -360,7 +377,6 @@ const lingoFeatures=(()=>{
  function scorePronunciation(target,spoken){
   const tWords=cleanWords(target)
   const sWords=cleanWords(spoken)
-  // LCS alignment for accurate word-level matching
   const m=tWords.length,n=sWords.length
   const dp=Array.from({length:m+1},()=>new Array(n+1).fill(0))
   for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--){
@@ -388,11 +404,13 @@ const lingoFeatures=(()=>{
   state.pron.index=(idx+state.pron.items.length)%state.pron.items.length
   const item=state.pron.items[state.pron.index]
   const hasSR=Boolean(window.SpeechRecognition||window.webkitSpeechRecognition)
+  const hist=Array.isArray(learning.pronHistory)?learning.pronHistory:[]
+  const avg=hist.length?Math.round(hist.reduce((a,x)=>a+x.score,0)/hist.length):0
   panelPage('/cham-phat-am','Chấm phát âm từng từ',`
    <p>Nghe câu mẫu rồi bấm <b>Bắt đầu đọc</b>. Trình duyệt tự nhận dạng giọng nói và tô màu từng từ đúng/sai hoàn toàn ngoại tuyến, không cần khóa AI.</p>
    <section class="panel featCard" id="pronBox">
     <div class="row" style="margin:0 0 8px">
-     <span class="featBadge">Câu ${state.pron.index+1} / ${state.pron.items.length}</span>
+     <span class="featBadge">${item.custom?'Câu tự nhập':'Câu '+(state.pron.index+1)+' / '+state.pron.items.length}</span>
      <button type="button" class="link" onclick="lingoFeatures.pronounce(${state.pron.index+1})">Đổi câu khác ${arrow}</button>
     </div>
     <h3 id="pronTarget" lang="en" style="margin:8px 0">${esc(item.en)}</h3>
@@ -404,6 +422,14 @@ const lingoFeatures=(()=>{
     </div>
     <div id="pronResult" aria-live="polite"></div>
     <details style="margin-top:14px">
+     <summary>Tự nhập câu / đoạn thuyết trình của bạn</summary>
+     <p><small>Dán câu tiếng Anh hoặc đoạn IELTS Speaking để luyện đọc và chấm khớp từng từ:</small></p>
+     <textarea id="pronCustom" rows="2" placeholder="Ví dụ: Good morning everyone, today I would like to talk about…"></textarea>
+     <div class="filters">
+      <button type="button" class="primary" onclick="lingoFeatures._pronUseCustom()">Đặt làm câu luyện</button>
+     </div>
+    </details>
+    <details style="margin-top:10px">
      <summary>Chế độ nhập thử (hoặc khi thiết bị không có micro)</summary>
      <p><small>Nhập câu nhận dạng để xem cách hệ thống đối chiếu từng từ:</small></p>
      <div class="filters">
@@ -412,7 +438,15 @@ const lingoFeatures=(()=>{
      </div>
     </details>
    </section>
+   ${hist.length?`<section class="panel featCard" id="pronHistory"><div class="row" style="margin:0 0 8px"><h4>Lịch sử điểm phát âm</h4><small>Trung bình ${avg}% · ${hist.length} lượt gần nhất</small></div>${hist.slice(0,6).map(h=>`<div class="pronHistRow"><span lang="en">${esc(h.text.slice(0,68))}${h.text.length>68?'…':''}</span><b>${h.score}%</b></div>`).join('')}</section>`:''}
   `)
+ }
+
+ function _pronUseCustom(){
+  const txt=(el('pronCustom')?.value||'').trim()
+  if(!txt)return
+  state.pron.items.unshift({en:txt,vi:'Đoạn văn tự nhập của bạn',word:'',src:null,custom:true})
+  pronounce(0)
  }
 
  function _pronPlay(rate){
@@ -462,7 +496,10 @@ const lingoFeatures=(()=>{
   const item=state.pron.items[state.pron.index]
   if(!item||!el('pronResult'))return
   const res=scorePronunciation(item.en,transcript)
-  if(isFinal&&res.score>=70)saveLearning(true)
+  if(isFinal&&cleanWords(transcript).length){
+   learning.pronHistory=[{date:dayKey(),text:item.en,score:res.score,matched:res.matched,total:res.total},...(Array.isArray(learning.pronHistory)?learning.pronHistory:[])].slice(0,12)
+   saveLearning(res.score>=70)
+  }
   const missed=res.tokens.filter(t=>!t.ok).map(t=>t.word)
   el('pronResult').innerHTML=`
    <div class="panel">
@@ -475,10 +512,33 @@ const lingoFeatures=(()=>{
  }
 
  // ==========================================================================
- // 4. VISUAL ANALYTICS: 16-WEEK STREAK HEATMAP & 4-SKILL RADAR CHART
+ // 4. VISUAL ANALYTICS: 16-WEEK STREAK HEATMAP, WEEKLY GOAL, FREEZE & RADAR
  // ==========================================================================
+ function isoWeekKey(date=new Date()){
+  const d=new Date(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate()))
+  const dayNum=d.getUTCDay()||7
+  d.setUTCDate(d.getUTCDate()+4-dayNum)
+  const yearStart=new Date(Date.UTC(d.getUTCFullYear(),0,1))
+  const wk=Math.ceil((((d-yearStart)/86400000)+1)/7)
+  return d.getUTCFullYear()+'-W'+String(wk).padStart(2,'0')
+ }
+
+ function useStreakFreeze(){
+  const wk=isoWeekKey()
+  const yesterday=dayKey(-1)
+  if(learning.freeze?.week===wk)return
+  learning.freeze={week:wk,day:yesterday}
+  saveLearning(false)
+  if(typeof show==='function')show(3)
+ }
+
+ function setWeeklyGoal(n){
+  learning.weeklyGoal=Math.max(3,Math.min(7,Number(n)||5))
+  saveLearning(false)
+  if(typeof show==='function')show(3)
+ }
+
  function computeSkills(){
-  // Nghe, Đọc, Từ vựng, Ngữ pháp (0..100%)
   const byType={Nghe:{got:0,max:0},'Đọc hiểu':{got:0,max:0},'Ngữ pháp':{got:0,max:0}}
   for(let i=0;i<lessons.length;i++){
    const l=lessons[i]
@@ -498,18 +558,29 @@ const lingoFeatures=(()=>{
  }
 
  function analyticsHTML(){
-  // 16 weeks = 112 days heatmap
   const totalDays=112
   const cells=[]
+  const frozenDay=learning.freeze?.day||''
+  const wk=isoWeekKey()
+  const freezeUsedThisWeek=learning.freeze?.week===wk
   let activeDays=0,bestStreak=0,curStreak=0
   for(let off=totalDays-1;off>=0;off--){
    const k=dayKey(-off)
    const v=Number(learning.days[k]||0)
-   if(v>0){activeDays++;curStreak++;if(curStreak>bestStreak)bestStreak=curStreak}
+   const isFrozen=k===frozenDay&&v===0
+   if(v>0||isFrozen){if(v>0)activeDays++;curStreak++;if(curStreak>bestStreak)bestStreak=curStreak}
    else curStreak=0
-   const lvl=v>=20?4:v>=10?3:v>=4?2:v>=1?1:0
-   cells.push(`<span class="hmCell hm${lvl}" title="${k}: ${v} lượt" aria-label="${k}: ${v} lượt"></span>`)
+   const lvl=isFrozen?'F':v>=20?4:v>=10?3:v>=4?2:v>=1?1:0
+   cells.push(`<span class="hmCell hm${lvl}" title="${k}: ${isFrozen?'Bảo vệ chuỗi':v+' lượt'}" aria-label="${k}: ${isFrozen?'Bảo vệ chuỗi':v+' lượt'}"></span>`)
   }
+
+  // Weekly goal progress (last 7 days / Mon-Sun)
+  const weeklyGoal=Number(learning.weeklyGoal||5)
+  const dow=(new Date().getDay()+6)%7 // 0=Mon..6=Sun
+  let weekDone=0
+  for(let d=0;d<=dow;d++)if(Number(learning.days[dayKey(-d)]||0)>0)weekDone++
+  const canFreeze=!freezeUsedThisWeek&&!Number(learning.days[dayKey(-1)]||0)&&Number(learning.days[dayKey(-2)]||0)>0
+  const milestones=[3,7,14,30,100]
 
   // 4-skill radar SVG
   const skills=computeSkills()
@@ -533,6 +604,21 @@ const lingoFeatures=(()=>{
     </div>
     <div class="hmWrap" role="img" aria-label="Lịch nhiệt 16 tuần học tập">${cells.join('')}</div>
     <div class="hmLegend"><small>Ít</small><span class="hmCell hm0"></span><span class="hmCell hm1"></span><span class="hmCell hm2"></span><span class="hmCell hm3"></span><span class="hmCell hm4"></span><small>Nhiều</small></div>
+
+    <div class="streakPanel">
+     <div class="row" style="margin:0 0 6px">
+      <b>Mục tiêu tuần · ${weekDone}/${weeklyGoal} ngày</b>
+      <label style="display:inline-flex;align-items:center;gap:6px;font-size:.88rem">Tuần <select aria-label="Mục tiêu ngày mỗi tuần" onchange="lingoFeatures.setWeeklyGoal(+this.value)">${[3,4,5,6,7].map(n=>`<option value="${n}" ${n===weeklyGoal?'selected':''}>${n} ngày</option>`).join('')}</select></label>
+     </div>
+     ${track(Math.min(4,4*weekDone/weeklyGoal))}
+     <div class="milestoneRow" aria-label="Huy hiệu chuỗi ngày">
+      ${milestones.map(m=>`<span class="mileChip ${bestStreak>=m?'mileOn':''}">${bestStreak>=m?'🏅':'🔒'} ${m} ngày</span>`).join('')}
+     </div>
+     <div class="filters" style="margin:10px 0 0">
+      ${canFreeze?`<button type="button" class="primary" onclick="lingoFeatures.useStreakFreeze()">🛡️ Dùng Bảo vệ chuỗi cho hôm qua</button>`:`<small>🛡️ Bảo vệ chuỗi: ${freezeUsedThisWeek?'Đã dùng trong tuần này ('+esc(frozenDay)+')':'Sẵn sàng (1 lần/tuần nếu lỡ nghỉ 1 ngày)'}</small>`}
+     </div>
+    </div>
+
     <div class="radarGrid">
      <svg viewBox="0 0 220 210" class="radarSvg" role="img" aria-label="Biểu đồ 4 kỹ năng">${rings}${axes}<polygon points="${poly}" class="radarArea"/>${labelsSvg}</svg>
      <div class="radarBars">
@@ -547,6 +633,16 @@ const lingoFeatures=(()=>{
     </div>
    </section>
   `
+ }
+
+ function drillTopErrors(){
+  const keys=(typeof bookKeys!=='undefined'&&bookKeys.length?bookKeys:Object.keys(learning.errors||{}))
+   .filter(k=>learning.errors[k])
+   .sort((a,b)=>(learning.errors[b]?.times||0)-(learning.errors[a]?.times||0))
+   .slice(0,10)
+  if(!keys.length)return
+  if(typeof bookKeys!=='undefined'){bookKeys.length=0;bookKeys.push(...keys)}
+  if(typeof openError==='function')openError(0)
  }
 
  // ==========================================================================
@@ -1047,8 +1143,8 @@ const lingoFeatures=(()=>{
  return {
   dailySession,_playSessionAudio,_answerSession,_nextSession,
   handsFree,_hfToggle,_hfStep,_hfOpt,
-  pronounce,_pronPlay,_pronListen,_pronEval,scorePronunciation,
-  analyticsHTML,computeSkills,
+  pronounce,_pronUseCustom,_pronPlay,_pronListen,_pronEval,scorePronunciation,
+  analyticsHTML,computeSkills,useStreakFreeze,setWeeklyGoal,drillTopErrors,
   roleplay,_rpPick,_rpToggleTimer,
   quickSync,_copySync,_applySync,encodeSyncPayload,decodeSyncPayload,
   stopAll
