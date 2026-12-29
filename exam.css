@@ -1153,6 +1153,8 @@ main>button.link:first-child{margin-top:16px}
 html.night .panel .filters button:not(.primary):not(.active){background:#1e3a42;color:#ebf6f3;border:1px solid #3c6069}
 .filters button.primary,html.night main .filters button.primary{margin-top:0;background:var(--accent);color:var(--paper)!important;border:1px solid var(--accent);padding:9px 16px}
 .filters button.primary:hover,html.night main .filters button.primary:hover{filter:brightness(1.08)}
+.item>span:not(.pill){flex:1;min-width:0}
+.item:not(:has(>span:not(.pill)))>svg:last-child{margin-left:auto}
 .featCard{display:block}
 .featBadge{display:inline-block;padding:4px 10px;border-radius:8px;background:var(--wash);color:var(--accent);font-size:.86rem;font-weight:700}
 .featGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin-top:14px}
