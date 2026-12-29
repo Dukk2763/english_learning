@@ -119,6 +119,28 @@ with sync_playwright() as pw:
     p.tap('#schoolTerms')
     assert ev("()=>{const qs=Object.values(desk.data.quizzes).at(-1).qs;return qs.length===20&&qs.every(q=>q.body&&q.o.includes(q.a))}")
     print('THPT 05 40/40, 9 paragraphs, reload, timing and feedback OK')
+    ev("examHome()")
+    p.tap('button[onclick="schoolPaper(9006)"]')
+    p.tap('#startSheet')
+    assert p.locator('.sheetRow').count()==40
+    assert p.locator('#text30 .readLabel').count()==5
+    assert p.locator('#text22 .readLabel').count()==4
+    ev("document.querySelector('[data-row]').click()")
+    start=ev("JSON.parse(localStorage['lingo:/thi-thpt/9006:practice1']).end")
+    p.reload(timeout=90000)
+    assert p.locator('#item0 .chosen').count()==1
+    assert ev("JSON.parse(localStorage['lingo:/thi-thpt/9006:practice1']).end")==start
+    ev("""()=>{window.confirm=()=>true
+     Array.from(independentSheets[9006].key).forEach((a,i)=>document.querySelector('[data-row="'+i+'"][value="'+a+'"]').click())
+     el('submitSheet').click()
+    }""")
+    assert '40/40' in p.inner_text('main')
+    assert p.locator('.sheetNote').count()==40
+    assert ev("document.documentElement.scrollWidth<=innerWidth+1")
+    assert not errors,errors
+    p.tap('#schoolTerms')
+    assert ev("()=>{const qs=Object.values(desk.data.quizzes).at(-1).qs;return qs.length===20&&qs.every(q=>q.body&&q.o.includes(q.a))}")
+    print('THPT 06 40/40, 9 paragraphs, reload, timing and feedback OK')
     assert ev("lingoIndependentReading.slice(2,6).every(s=>s.terms.every(([w,v])=>w&&v&&s.text.toLowerCase().includes(w.toLowerCase())))")
     for i,n in [(0,20),(1,13),(2,20),(3,13),(4,10),(5,10),(6,30),(7,12),(8,12),(9,13)]:
         ev(f'examHome();extraPaper({i})')

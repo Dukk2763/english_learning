@@ -3,10 +3,10 @@ import sys
 sys.path.insert(0,'.test-tools')
 from playwright.sync_api import sync_playwright
 import hashlib,json
-photos=[Path(f'photos/{10000+i}.jpg') for i in range(3060)]
-assert len({hashlib.sha256(p.read_bytes()).digest() for p in photos})==3060
+photos=[Path(f'photos/{10000+i}.jpg') for i in range(3680)]
+assert len({hashlib.sha256(p.read_bytes()).digest() for p in photos})==3680
 sources=json.loads(Path('photo-sources.json').read_text('utf8'))
-assert len(sources)==3060 and len({url for _,url,_ in sources})==3060
+assert len(sources)==3680 and len({url for _,url,_ in sources})==3680
 for i,(pid,url,_) in enumerate(sources):
  assert url.startswith(f'https://images.pexels.com/photos/{pid}/'),i
  assert Path(f'audio/pic-{i}-example.mp3').stat().st_size>2000,i
@@ -32,7 +32,7 @@ with sync_playwright() as pw:
  assert page.locator('.picWord').count()>=1
  page.fill('#picSearch','')
  fit()
- assert page.locator('.picTopic').count()==24 and ev('picResultsList.length')==306
+ assert page.locator('.picTopic').count()==24 and ev('picResultsList.length')==368
  page.fill('#picSearch','qua tao')
  page.fill('#picSearch','apple')
  page.locator('.picWord').first.locator('.remember').click()
@@ -52,19 +52,19 @@ with sync_playwright() as pw:
  ev('''async()=>{
  exerciseDraft('picture:0:0',null)
  if(picWords.some(w=>deck[picDeckKey(w.id)]?.photo!==w.id))throw Error('picture id')
- if(photoSources.length!==3060||new Set(photoSources).size!==3060)throw Error('photo sources')
- if(new Set(picWords.map(w=>w.example.toLowerCase())).size!==3060)throw Error('duplicate sentences')
+ if(photoSources.length!==3680||new Set(photoSources).size!==3680)throw Error('photo sources')
+ if(new Set(picWords.map(w=>w.example.toLowerCase())).size!==3680)throw Error('duplicate sentences')
  if(picWords.some(w=>!w.example.toLowerCase().includes(w.en.toLowerCase())))throw Error('missing target')
- if(pictureTranslations.length!==3060)throw Error('translations')
- for(let start=0;start<3060;start+=20)await Promise.all(pictureArt.slice(start,start+20).map(async src=>{const img=new Image();img.src=src;await img.decode()}))
- if(new Set(picWords.map(w=>w.en.toLowerCase())).size!==3060)throw Error('duplicates')
- if(picCourses.map(c=>c.length).join()!=='50,52,102,102')throw Error('course counts')
- if(picNextTopic(109)!==120||picNextTopic(119)!==210||picNextTopic(209)!==302||picNextTopic(303)!=null)throw Error('navigation')
+ if(pictureTranslations.length!==3680)throw Error('translations')
+ for(let start=0;start<3680;start+=20)await Promise.all(pictureArt.slice(start,start+20).map(async src=>{const img=new Image();img.src=src;await img.decode()}))
+ if(new Set(picWords.map(w=>w.en.toLowerCase())).size!==3680)throw Error('duplicates')
+ if(picCourses.map(c=>c.length).join()!=='77,65,115,111')throw Error('course counts')
+ if(picNextTopic(109)!==120||picNextTopic(119)!==210||picNextTopic(209)!==302||picNextTopic(303)!==346||picNextTopic(367)!=null)throw Error('navigation')
  // Keep the bulk scoring loop independent of browser navigation throttling.
  const originalVisit=visit, originalScroll=Element.prototype.scrollIntoView
  visit=()=>{}
  Element.prototype.scrollIntoView=()=>{}
- for(let t=0;t<306;t++){
+ for(let t=0;t<368;t++){
  if(t%5===0)await new Promise(resolve=>setTimeout(resolve,5))
  if(new Set(picTopics[t].words.map(w=>pictureArt[w.id])).size!==10)throw Error('duplicate images '+t)
  for(let m=0;m<4;m++){
@@ -85,12 +85,12 @@ with sync_playwright() as pw:
  }''')
  for course,first in [('toeic',121),('ielts',211)]:
   page.goto((sys.argv[1]+'#/' if len(sys.argv)>1 else 'http://localhost:4388/')+'tu-vung-tranh/'+course,timeout=90000)
-  assert page.locator('.picTopic').count()==24 and ev('picResultsList.length')==102
+  assert page.locator('.picTopic').count()==24 and ev('picResultsList.length')==(115 if course=='toeic' else 111)
   page.locator('.picTopic').nth(9).click()
   page.get_by_text('Chủ đề tiếp theo',exact=False).last.click()
   assert page.url.endswith('/'+str(first))
   assert page.locator('.picWord').count()==10
- assert ev('Object.keys(picProgress.best).length')==1224
+ assert ev('Object.keys(picProgress.best).length')==1472
  for w in (360,768,1152):
   page.set_viewport_size({'width':w,'height':810})
   for cmd in ['picHome()','picTopic(29)','picTopic(120)','picTopic(210)','picTopic(299)','picStart(29,1)','picStart(1,3)','zeroHome()','show(4)']:
