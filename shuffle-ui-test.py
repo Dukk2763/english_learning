@@ -12,7 +12,7 @@ with sync_playwright() as pw:
     for n in range(3):
         page.locator('#learnTools button').filter(has_text='Phòng nghe').first.click()
         order=ev('upgrade.labOrder')
-        assert sorted(order)==list(range(1000))
+        assert len(order)>=3000 and sorted(order)==list(range(ev('clips.length')))
         assert not n or first!=order[0]
         first=order[0]
         if page.locator('#labBlank').count():

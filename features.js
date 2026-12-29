@@ -22,7 +22,7 @@ const lingoFeatures=(()=>{
   if(state.pron.rec){try{state.pron.rec.abort()}catch{};state.pron.rec=null;state.pron.listening=false}
   if(state.rp.timer){clearInterval(state.rp.timer);state.rp.timer=null}
   if(state.rp.rec){try{state.rp.rec.abort()}catch{};state.rp.rec=null}
-  if(state.session?.timer){clearInterval(state.session.timer);state.session.timer=null}
+  if(state.session?.timer&&!el('sessionClock')){clearInterval(state.session.timer);state.session.timer=null}
  }
 
  // ==========================================================================
@@ -34,10 +34,10 @@ const lingoFeatures=(()=>{
 
   // Part A: Up to 4 due FSRS cards (or unlearned words if none due)
   const dueCards=deck.filter(due)
-  const cardPool=(dueCards.length?dueCards:deck.filter(w=>!learning.cards[w.key])).slice(0,30)
-  const pickedCards=(typeof desk!=='undefined'?desk.shuffle(cardPool):cardPool).slice(0,4)
+  const cardPool=dueCards.length?dueCards:deck.filter(w=>!learning.cards[w.key])
+  const pickedCards=(typeof desk!=='undefined'?desk.shuffle(cardPool).sort((a,b)=>(learning.cards[b.key]?.misses||0)-(learning.cards[a.key]?.misses||0)):cardPool).slice(0,4)
   for(const w of pickedCards){
-   const distractors=(typeof desk!=='undefined'?desk.shuffle(deck.filter(x=>x.vi!==w.vi&&x.en!==w.en).slice(0,40)):deck.slice(0,20))
+   const distractors=(typeof desk!=='undefined'?desk.shuffle(deck.filter(x=>x.vi!==w.vi&&x.en!==w.en&&x.topic.course===w.topic.course)):deck.slice(0,20))
     .map(x=>x.vi).filter((v,i,a)=>a.indexOf(v)===i).slice(0,3)
    const opts=(typeof desk!=='undefined'?desk.shuffle([w.vi,...distractors]):[w.vi,...distractors])
    queue.push({
@@ -55,10 +55,16 @@ const lingoFeatures=(()=>{
   }
 
   // Part B: Up to 3 questions from uncompleted lessons (prioritizing weak/unscored)
-  const unfinished=lessons.map((l,i)=>({l,i})).filter(({l,i})=>!l.words&&!done(i)&&l.q?.length)
-  const lessonPool=unfinished.length?unfinished:lessons.map((l,i)=>({l,i})).filter(({l})=>!l.words&&l.q?.length)
-  for(const {l} of lessonPool.slice(0,3)){
-   const q=l.q[Math.floor(Math.random()*l.q.length)]
+  const candidates=[]
+  for(const [i,l] of lessons.entries()){
+   if(l.words||!l.q?.length||l.sound||l.passage)continue
+   const missed=l.q.map((q,j)=>({q,j,times:learning.errors[i+'-'+j]?.times||0})).filter(x=>!x.q[0].startsWith('~')&&x.q[1].includes('/'))
+   if(!missed.length)continue
+   const chosen=desk.shuffle(missed).sort((a,b)=>b.times-a.times)[0]
+   candidates.push({l,i,...chosen,priority:chosen.times*10+(done(i)?0:1)})
+  }
+  const lessonPool=desk.shuffle(candidates).sort((a,b)=>b.priority-a.priority)
+  for(const {l,i,q,j} of lessonPool.slice(0,3)){
    if(!q)continue
    const parts=q[1].split('/')
    const ans=parts[0]
@@ -67,20 +73,20 @@ const lingoFeatures=(()=>{
     kind:'Ngữ pháp & Bài học',
     prompt:q[0].replace(/^~/,''),
     sub:`${names[l.course]} · ${l.title}`,
-    audioText:l.audio?l.audio.split('|')[0]:null,
+    errorKey:i+'-'+j,audioText:null,
     audioSrc:null,
     options:opts,
     answer:ans,
-    explain:q[2]||`Đáp án đúng: ${ans}`
+    lessonIndex:i,questionIndex:j,explain:q[2]||`Đáp án đúng: ${ans}`
    })
   }
 
   // Part C: Up to 3 listening / bilingual sentence recall drills from picWords
   const picPool=typeof picWords!=='undefined'?picWords.filter(w=>w.example&&!seen.has(w.en.toLowerCase())):[]
-  const pickedPics=(typeof desk!=='undefined'?desk.shuffle(picPool.slice(0,120)):picPool).slice(0,3)
+  const pickedPics=(typeof desk!=='undefined'?desk.shuffle(picPool):picPool).slice(0,3)
   for(const w of pickedPics){
-   const others=picPool.filter(x=>x.id!==w.id&&x.en!==w.en).slice(0,30)
-   const distractors=(typeof desk!=='undefined'?desk.shuffle(others):others).slice(0,3).map(x=>x.en)
+   const others=picPool.filter(x=>x.en!==w.en&&x.vi!==w.vi&&picLevel(x.t)===picLevel(w.t))
+   const distractors=[...new Set(desk.shuffle(others).map(x=>x.en))].slice(0,3)
    const opts=(typeof desk!=='undefined'?desk.shuffle([w.en,...distractors]):[w.en,...distractors])
    queue.push({
     kind:'Nghe & Phản xạ',
@@ -90,7 +96,7 @@ const lingoFeatures=(()=>{
     audioSrc:`audio/pic-${w.id}-en.mp3`,
     options:opts,
     answer:w.en,
-    explain:`${w.en} (/${w.ipa||''}/) = ${w.vi} · ${w.example}`
+    photoId:w.id,explain:`${w.en} (/${w.ipa||''}/) = ${w.vi} · ${w.example}`
    })
   }
   return queue
@@ -98,6 +104,11 @@ const lingoFeatures=(()=>{
 
  function dailySession(){
   stopAll()
+  const saved=learning.smartDraft
+  if(saved?.queue?.length&&saved.pos<saved.queue.length){
+   state.session={...saved,started:Date.now()-saved.elapsed,timer:null}
+   return renderSession()
+  }
   const queue=buildSessionQueue()
   state.session={queue,pos:0,right:0,started:Date.now(),locked:false,timer:null}
   renderSession()
@@ -106,8 +117,7 @@ const lingoFeatures=(()=>{
  function playItemAudio(src,text){
   stopPlayback()
   if(src){
-   const a=new Audio(src)
-   a.play().catch(()=>{if(text&&typeof speak==='function')speak(text)})
+   loopSpeak(text,1,learning.accent,src)
    return
   }
   if(text&&typeof speak==='function')speak(text)
@@ -116,8 +126,10 @@ const lingoFeatures=(()=>{
  function renderSession(){
   const s=state.session
   if(!s)return
+  clearInterval(s.timer)
   if(s.pos>=s.queue.length){
    if(s.timer){clearInterval(s.timer);s.timer=null}
+   delete learning.smartDraft;saveLearning(false)
    const mins=Math.max(1,Math.round((Date.now()-s.started)/60000))
    const pct=s.queue.length?Math.round(100*s.right/s.queue.length):100
    panelPage('/phien-15-phut','Hoàn thành phiên học 15 phút',`
@@ -135,6 +147,8 @@ const lingoFeatures=(()=>{
    `)
    return
   }
+  learning.smartDraft={queue:s.queue,right:s.right,pos:s.pos,elapsed:Date.now()-s.started,locked:s.locked,picked:s.picked}
+  saveLearning(false)
   const q=s.queue[s.pos]
   const elapsed=Math.floor((Date.now()-s.started)/1000)
   const mm=String(Math.floor(elapsed/60)).padStart(2,'0'),ss=String(elapsed%60).padStart(2,'0')
@@ -152,6 +166,7 @@ const lingoFeatures=(()=>{
     <div id="sessionFeedback" aria-live="polite"></div>
    </section>
   `)
+  if(s.locked)sessionFeedback(s,s.picked)
   if(s.timer)clearInterval(s.timer)
   s.timer=setInterval(()=>{
    const elClock=el('sessionClock')
@@ -160,6 +175,14 @@ const lingoFeatures=(()=>{
    elClock.textContent=`⏱ ${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`
   },1000)
  }
+
+ addEventListener('pagehide',()=>{
+  const s=state.session
+  if(el('smartSession')&&learning.smartDraft&&s){
+   learning.smartDraft.elapsed=Date.now()-s.started
+   saveLearning(false)
+  }
+ })
 
  function _playSessionAudio(){
   const q=state.session?.queue[state.session.pos]
@@ -174,23 +197,34 @@ const lingoFeatures=(()=>{
   const picked=q.options[idx]
   const ok=picked===q.answer
   if(ok)s.right++
+  if(q.errorKey)recordError(q.errorKey,ok)
   if(q.cardKey!=null){
    const prev=learning.cards[q.cardKey]?.stage||0
    const stage=ok?Math.min(5,prev+1):0
-   learning.cards[q.cardKey]={stage,day:dayKey(ok?[1,3,7,14,30,60][stage]:0)}
+   upgrade.rate(q.cardKey,stage,ok,1)
   }
+  s.picked=idx
+  learning.smartDraft={queue:s.queue,right:s.right,pos:s.pos,elapsed:Date.now()-s.started,locked:true,picked:idx}
   saveLearning(true)
+  sessionFeedback(s,idx)
+ }
+
+ function sessionFeedback(s,idx){
+  const q=s.queue[s.pos],picked=q.options[idx],ok=picked===q.answer
+  const details=q.errorKey?answerContext(q.prompt,q.answer)+choiceReview(q.prompt,q.answer,q.options,picked):''
+  const vi=q.photoId!=null?pictureTranslations[q.photoId]:q.cardKey!=null?deck.find(w=>w.key===q.cardKey)?.translation:''
   const btns=[...el('sessionOpts').children]
   btns.forEach((b,k)=>{
    b.disabled=true
    if(q.options[k]===q.answer)b.classList.add('good')
    else if(k===idx&&!ok)b.classList.add('bad')
   })
-  el('sessionFeedback').innerHTML=`<div class="panel"><b>${ok?'Chính xác!':'Đáp án đúng: '+esc(q.answer)}</b><p>${esc(q.explain)}</p><button type="button" class="primary" onclick="lingoFeatures._nextSession()">${s.pos+1<s.queue.length?'Câu tiếp theo':'Xem tổng kết'} ${arrow}</button></div>`
+  el('sessionFeedback').innerHTML=`<div class="panel"><b>${ok?'Chính xác!':'Đáp án đúng: '+esc(q.answer)}</b><p>${esc(q.explain)}</p>${vi?'<p>'+esc(vi)+'</p>':''}${details}<button type="button" class="primary" onclick="lingoFeatures._nextSession()">${s.pos+1<s.queue.length?'Câu tiếp theo':'Xem tổng kết'} ${arrow}</button></div>`
  }
 
  function _nextSession(){
-  if(!state.session)return
+  if(!state.session?.locked)return
+  state.session.picked=null
   state.session.pos++
   state.session.locked=false
   renderSession()
@@ -202,18 +236,18 @@ const lingoFeatures=(()=>{
  function loadHandsFreeItems(source,topicIdx=-1){
   if(source==='saved'){
    const list=deck.filter(w=>learning.stars[w.key])
-   if(list.length)return list.map(w=>({en:w.en,vi:w.vi,ex:w.example||'',srcEn:w.photo!=null?`audio/pic-${w.photo}-en.mp3`:null,srcEx:w.photo!=null?`audio/pic-${w.photo}-example.mp3`:null}))
+   return list.map(w=>({en:w.en,vi:w.vi,ex:w.example||'',srcEn:w.photo!=null?`audio/pic-${w.photo}-en.mp3`:null,srcEx:w.photo!=null?`audio/pic-${w.photo}-example.mp3`:null}))
   }
   if(source==='notebook'){
-   const nb=(typeof studyHub!=='undefined'&&Array.isArray(studyHub.data?.words)?studyHub.data.words:[])
-   if(nb.length)return nb.slice(0,80).map(w=>({en:w.en||w[0]||'',vi:w.vi||w[1]||'',ex:w.ex||w[2]||'',srcEn:null,srcEx:null})).filter(x=>x.en)
+   const nb=Object.values(desk.data.words||{})
+   return nb.map(w=>({en:w.en||w[0]||'',vi:w.vi||w[1]||'',ex:w.s||w.ex||w[2]||'',srcEn:null,srcEx:null})).filter(x=>x.en)
   }
   if(source==='due'){
    const list=deck.filter(due)
-   if(list.length)return list.slice(0,50).map(w=>({en:w.en,vi:w.vi,ex:w.example||'',srcEn:w.photo!=null?`audio/pic-${w.photo}-en.mp3`:null,srcEx:w.photo!=null?`audio/pic-${w.photo}-example.mp3`:null}))
+   if(list.length)return desk.shuffle(list).slice(0,50).map(w=>({en:w.en,vi:w.vi,ex:w.example||'',srcEn:w.photo!=null?`audio/pic-${w.photo}-en.mp3`:null,srcEx:w.photo!=null?`audio/pic-${w.photo}-example.mp3`:null}))
   }
   if(source==='sentences'&&typeof wordData!=='undefined'&&wordData.pairs?.length){
-   return wordData.pairs.slice(0,60).map(([en,vi])=>({en,vi,ex:'',srcEn:null,srcEx:null}))
+   return desk.shuffle(wordData.pairs).slice(0,60).map(([en,vi])=>({en,vi,ex:'',srcEn:null,srcEx:null}))
   }
   if(source==='topic'&&typeof picTopics!=='undefined'&&picTopics[topicIdx]){
    const t=picTopics[topicIdx]
@@ -222,7 +256,7 @@ const lingoFeatures=(()=>{
   }
   if(source.startsWith('course:')&&typeof picTopics!=='undefined'){
    const c=+source.split(':')[1]
-   const matched=picWords.filter(w=>picLevel(w.t)-1===c).slice(0,60)
+   const matched=desk.shuffle(picWords.filter(w=>Math.max(0,picLevel(w.t)-1)===c)).slice(0,60)
    if(matched.length)return matched.map(w=>({en:w.en,vi:w.vi,ex:w.example||'',srcEn:`audio/pic-${w.id}-en.mp3`,srcEx:`audio/pic-${w.id}-example.mp3`}))
   }
   const base=(typeof picWords!=='undefined'?picWords.slice(0,60):deck.slice(0,60))
@@ -241,8 +275,8 @@ const lingoFeatures=(()=>{
 
  function renderHandsFree(){
   const hf=state.hf
-  const item=hf.items[hf.index]||{en:'Chưa có mục',vi:'',ex:''}
-  const topicOpts=typeof picTopics!=='undefined'?picTopics.slice(0,120).map((t,i)=>`<option value="${i}" ${hf.source==='topic'&&hf.topicIdx===i?'selected':''}>${i+1}. ${esc(t.title)}</option>`).join(''):''
+  const item=hf.items[hf.index]||{en:'Chưa có từ trong danh sách này',vi:'',ex:''}
+  const topicOpts=typeof picTopics!=='undefined'?picTopics.map((t,i)=>`<option value="${i}" ${hf.source==='topic'&&hf.topicIdx===i?'selected':''}>${i+1}. ${esc(t.title)}</option>`).join(''):''
   panelPage('/nghe-ranh-tay','Chế độ Nghe rảnh tay',`
    <p>Phát liên tục kiểu podcast: đọc tiếng Anh → dừng để bạn tự nhẩm → hiện nghĩa & đọc câu ví dụ. Hỗ trợ nút điều khiển tai nghe Bluetooth.</p>
    <div class="filters">
@@ -259,7 +293,7 @@ const lingoFeatures=(()=>{
     <p id="hfExample" lang="en"><small>${esc(item.ex)}</small></p>
     <div class="filters" style="margin-top:16px">
      <button type="button" onclick="lingoFeatures._hfStep(-1)">⏮ Trước</button>
-     <button type="button" class="primary" id="hfToggle" onclick="lingoFeatures._hfToggle()">${hf.playing?'⏸ Tạm dừng':'▶ Bắt đầu nghe'}</button>
+     <button type="button" class="primary" id="hfToggle" ${hf.items.length?'':'disabled'} onclick="lingoFeatures._hfToggle()">${hf.playing?'⏸ Tạm dừng':'▶ Bắt đầu nghe'}</button>
      <button type="button" onclick="lingoFeatures._hfStep(1)">⏭ Tiếp</button>
     </div>
     <div class="featGrid">
@@ -286,6 +320,7 @@ const lingoFeatures=(()=>{
  }
 
  function stopHandsFree(updateUi=true){
+  state.hf.run=(state.hf.run||0)+1
   state.hf.playing=false
   if(state.hf.timer){clearTimeout(state.hf.timer);state.hf.timer=null}
   if(state.hf.audio){try{state.hf.audio.pause()}catch{};state.hf.audio=null}
@@ -299,7 +334,10 @@ const lingoFeatures=(()=>{
  function playClipPromise(src,text,rate){
   return new Promise(resolve=>{
    if(!state.hf.playing)return resolve()
+   let retried=false
    const fallback=()=>{
+    if(retried)return
+    retried=true
     if(!state.hf.playing||!window.speechSynthesis){return resolve()}
     const u=new SpeechSynthesisUtterance(text)
     u.lang='en-US';u.rate=rate
@@ -318,7 +356,7 @@ const lingoFeatures=(()=>{
  }
 
  async function runHandsFreeLoop(){
-  const hf=state.hf
+  const hf=state.hf,run=hf.run
   if(!hf.playing||!hf.items.length)return
   const item=hf.items[hf.index]
   if(el('hfPos'))el('hfPos').textContent=`${hf.index+1} / ${hf.items.length}`
@@ -329,16 +367,16 @@ const lingoFeatures=(()=>{
 
   if(el('hfPhase'))el('hfPhase').textContent='Đang đọc từ tiếng Anh…'
   await playClipPromise(item.srcEn,item.en,hf.rate)
-  if(!hf.playing)return
+  if(!hf.playing||run!==hf.run)return
 
   if(el('hfPhase'))el('hfPhase').textContent='Tự nhẩm nghĩa…'
   await new Promise(r=>{hf.timer=setTimeout(r,hf.pauseMs)})
-  if(!hf.playing)return
+  if(!hf.playing||run!==hf.run)return
 
   if(item.ex){
    if(el('hfPhase'))el('hfPhase').textContent='Đang đọc câu ví dụ…'
    await playClipPromise(item.srcEx,item.ex,hf.rate)
-   if(!hf.playing)return
+   if(!hf.playing||run!==hf.run)return
   }
 
   hf.repDone++
@@ -397,7 +435,7 @@ const lingoFeatures=(()=>{
  function pronounce(idx=state.pron.index){
   stopAll()
   if(!state.pron.items.length){
-   const src=typeof picWords!=='undefined'?picWords.filter(w=>w.example&&w.example.split(' ').length>=4&&w.example.split(' ').length<=12).slice(0,80):[]
+   const src=typeof picWords!=='undefined'?desk.shuffle(picWords.filter(w=>w.example&&w.example.split(' ').length>=4&&w.example.split(' ').length<=12)):[]
    state.pron.items=src.map(w=>({en:w.example,vi:(typeof pictureTranslations!=='undefined'&&pictureTranslations[w.id])||w.vi,word:w.en,src:`audio/pic-${w.id}-example.mp3`}))
    if(!state.pron.items.length)state.pron.items=[{en:'Please send the updated schedule before Friday.',vi:'Vui lòng gửi lịch trình cập nhật trước thứ Sáu.',word:'schedule',src:null}]
   }
@@ -407,7 +445,7 @@ const lingoFeatures=(()=>{
   const hist=Array.isArray(learning.pronHistory)?learning.pronHistory:[]
   const avg=hist.length?Math.round(hist.reduce((a,x)=>a+x.score,0)/hist.length):0
   panelPage('/cham-phat-am','Chấm phát âm từng từ',`
-   <p>Nghe câu mẫu rồi bấm <b>Bắt đầu đọc</b>. Trình duyệt tự nhận dạng giọng nói và tô màu từng từ đúng/sai hoàn toàn ngoại tuyến, không cần khóa AI.</p>
+   <p>Nghe câu mẫu rồi bấm <b>Bắt đầu đọc</b>. Điểm thể hiện mức độ khớp từ nhận dạng được với câu mẫu. Tùy trình duyệt, nhận dạng giọng nói có thể cần mạng và gửi âm thanh đến dịch vụ của trình duyệt.</p>
    <section class="panel featCard" id="pronBox">
     <div class="row" style="margin:0 0 8px">
      <span class="featBadge">${item.custom?'Câu tự nhập':'Câu '+(state.pron.index+1)+' / '+state.pron.items.length}</span>
@@ -452,12 +490,7 @@ const lingoFeatures=(()=>{
  function _pronPlay(rate){
   const item=state.pron.items[state.pron.index]
   if(!item)return
-  stopPlayback()
-  if(item.src){
-   const a=new Audio(item.src)
-   a.playbackRate=rate
-   a.play().catch(()=>{if(typeof speak==='function')speak(item.en)})
-  }else if(typeof speak==='function')speak(item.en)
+  loopSpeak(item.en,rate,learning.accent,item.src)
  }
 
  function _pronListen(){
@@ -476,16 +509,19 @@ const lingoFeatures=(()=>{
   if(el('pronRecBtn'))el('pronRecBtn').textContent='⏹ Đang nghe… (Bấm để dừng)'
   el('pronResult').innerHTML='<p><small>Hãy đọc rõ ràng câu tiếng Anh phía trên…</small></p>'
   rec.onresult=e=>{
+   if(state.pron.rec!==rec||!el('pronResult'))return
    const txt=Array.from(e.results).map(r=>r[0].transcript).join(' ')
    state.pron.lastTranscript=txt
    _pronEval(txt,e.results[e.results.length-1].isFinal)
   }
   rec.onerror=e=>{
+   if(state.pron.rec!==rec||!el('pronResult'))return
    state.pron.listening=false
    if(el('pronRecBtn'))el('pronRecBtn').textContent='🎙️ Bắt đầu đọc'
    el('pronResult').innerHTML=`<p><small>Không thu được giọng nói (${esc(e.error)}). Kiểm tra quyền micro hoặc thử lại.</small></p>`
   }
   rec.onend=()=>{
+   if(state.pron.rec!==rec||!el('pronResult'))return
    state.pron.listening=false
    if(el('pronRecBtn'))el('pronRecBtn').textContent='🎙️ Bắt đầu đọc'
   }
@@ -542,12 +578,12 @@ const lingoFeatures=(()=>{
   const byType={Nghe:{got:0,max:0},'Đọc hiểu':{got:0,max:0},'Ngữ pháp':{got:0,max:0}}
   for(let i=0;i<lessons.length;i++){
    const l=lessons[i]
-   if(l.words||!byType[l.type])continue
+   if(l.words||!byType[l.type]||!Object.hasOwn(scores,i))continue
    byType[l.type].max+=l.q.length
    if(Object.hasOwn(scores,i))byType[l.type].got+=Number(scores[i])||0
   }
   const knownCards=Object.values(learning.cards||{}).filter(c=>c.stage>0).length
-  const vocabPct=Math.min(100,Math.round(knownCards*100/Math.max(100,Math.min(500,deck.length))))
+  const vocabPct=Math.min(100,Math.round(knownCards*100/Math.max(1,deck.length)))
   const pct=k=>byType[k].max?Math.round(100*byType[k].got/byType[k].max):0
   return [
    {name:'Nghe',val:pct('Nghe'),action:'practicePage(0,"Nghe")'},
@@ -594,6 +630,16 @@ const lingoFeatures=(()=>{
    const [x,y]=pt(R+22,angles[i])
    return `<text x="${x}" y="${y+4}" text-anchor="middle" class="radarLbl">${s.name} (${s.val}%)</text>`
   }).join('')
+  const reports=[7,30].map(n=>{
+   const days=Array.from({length:n},(_,i)=>dayKey(-i))
+   const attempts=days.map(k=>desk.data.practiceDays?.[k]).filter(Boolean)
+   const total=attempts.reduce((a,r)=>a+r.total,0),correct=attempts.reduce((a,r)=>a+r.correct,0)
+   return '<p><b>'+n+' ngày</b> · '+days.filter(k=>learning.days[k]>0).length+' ngày hoạt động · '+days.reduce((a,k)=>a+(learning.days[k]||0),0)+' lượt học'+(total?' · Luyện nhanh đúng '+correct+'/'+total:'')+'</p>'
+  }).join('')
+  const dueWeek=Array.from({length:7},(_,n)=>{
+   const date=dayKey(n),num=Object.values(learning.cards).filter(c=>n?c.day===date:c.day<=date).length
+   return '<li>'+(n?date.slice(8)+'/'+date.slice(5,7):'Hôm nay, kể cả quá hạn')+' · '+num+' thẻ</li>'
+  }).join('')
   const weakest=[...skills].sort((a,b)=>a.val-b.val)[0]
 
   return `
@@ -602,7 +648,8 @@ const lingoFeatures=(()=>{
      <h3>Bản đồ học tập · 16 tuần qua</h3>
      <small>${activeDays} ngày có học · Chuỗi dài nhất ${bestStreak} ngày</small>
     </div>
-    <div class="hmWrap" role="img" aria-label="Lịch nhiệt 16 tuần học tập">${cells.join('')}</div>
+    <details><summary>Báo cáo tuần, tháng và lịch ôn 7 ngày</summary>${reports}<ul>${dueWeek}</ul><button onclick="flashHome()">Ôn thẻ</button></details>
+    <div class="hmWrap"  role="img" aria-label="Lịch nhiệt 16 tuần học tập">${cells.join('')}</div>
     <div class="hmLegend"><small>Ít</small><span class="hmCell hm0"></span><span class="hmCell hm1"></span><span class="hmCell hm2"></span><span class="hmCell hm3"></span><span class="hmCell hm4"></span><small>Nhiều</small></div>
 
     <div class="streakPanel">
@@ -912,21 +959,23 @@ const lingoFeatures=(()=>{
   return out
  }
 
+ const portable=rows=>Object.fromEntries(Object.entries(rows||{}).filter(([k])=>!k.startsWith('quick:')))
+ const localOnly=rows=>Object.fromEntries(Object.entries(rows||{}).filter(([k])=>k.startsWith('quick:')))
  async function encodeSyncPayload(){
   const payload={
-   v:1,
+   v:2,
    s:scores,
    d:learning.days||{},
    g:learning.goal||10,
    st:Object.keys(learning.stars||{}).map(Number),
-   c:Object.fromEntries(Object.entries(learning.cards||{}).filter(([,v])=>v.stage>0).slice(0,200).map(([k,v])=>[k,[v.stage,v.day]]))
+   c:learning.cards||{},
+   e:portable(learning.errors),h:learning.history||[],stats:portable(learning.skillStats)
   }
   const raw=new TextEncoder().encode(JSON.stringify(payload))
   if(typeof CompressionStream==='function'){
    try{
     const cs=new CompressionStream('deflate-raw')
-    const w=cs.writable.getWriter();w.write(raw);w.close()
-    const buf=new Uint8Array(await new Response(cs.readable).arrayBuffer())
+    const buf=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(cs)).arrayBuffer())
     return 'LINGO1Z:'+toB64Url(buf)
    }catch{}
   }
@@ -935,18 +984,28 @@ const lingoFeatures=(()=>{
 
  async function decodeSyncPayload(code){
   const trimmed=String(code||'').trim()
+  if(trimmed.length>16000000)throw Error('Mã quá lớn. Hãy dùng tệp JSON.')
   const clean=trimmed.includes('#sync=')?decodeURIComponent(trimmed.split('#sync=')[1].split('&')[0]):trimmed
   if(clean.startsWith('LINGO1Z:')){
    if(typeof DecompressionStream!=='function')throw Error('Trình duyệt không hỗ trợ giải nén.')
    const bytes=fromB64Url(clean.slice(8))
    const ds=new DecompressionStream('deflate-raw')
-   const w=ds.writable.getWriter();w.write(bytes);w.close()
-   const text=await new Response(ds.readable).text()
-   return JSON.parse(text)
+   const reader=new Blob([bytes]).stream().pipeThrough(ds).getReader()
+   let length=0
+   const chunks=[]
+   while(true){
+    const {done,value}=await reader.read()
+    if(done)break
+    length+=value.length
+    if(length>12000000){await reader.cancel();throw Error('Mã quá lớn. Hãy dùng tệp sao lưu JSON.')}
+    chunks.push(value)
+   }
+   const text=await new Blob(chunks).text()
+   return JSON.parse(text,syncField)
   }
   if(clean.startsWith('LINGO1:')){
    const bytes=fromB64Url(clean.slice(7))
-   return JSON.parse(new TextDecoder().decode(bytes))
+   return JSON.parse(new TextDecoder().decode(bytes),syncField)
   }
   throw Error('Mã đồng bộ không hợp lệ (cần bắt đầu bằng LINGO1: hoặc LINGO1Z:).')
  }
@@ -1061,15 +1120,21 @@ const lingoFeatures=(()=>{
 
  async function quickSync(prefill=''){
   stopAll()
+  const startRoute=location.href
   const code=await encodeSyncPayload()
+  if(location.href!==startRoute)return
   const base=location.href.split('#')[0]
   const shareUrl=`${base}#sync=${encodeURIComponent(code)}`
-  const qrSvg=QR.makeSvg(shareUrl)||QR.makeSvg(code)
+  const qrSvg=shareUrl.length<=230&&QR.makeSvg(shareUrl)
   panelPage('/dong-bo-nhanh','Đồng bộ nhanh bằng QR / Mã ngắn',`
-   <p>Chuyển nhanh tiến độ học (điểm bài học, chuỗi ngày, từ đã lưu và thẻ FSRS) giữa máy tính và điện thoại mà không cần tài khoản hay máy chủ.</p>
+   <p>Chuyển nhanh tiến độ học (điểm bài học, chuỗi ngày, từ đã lưu và thẻ FSRS) giữa các thiết bị. Mã mới còn chứa lịch sử và sổ câu sai. Không chia sẻ mã công khai.</p>
+    <p>Để chuyển cả bài làm dở, lỗi luyện nhanh và sổ tay, hãy dùng tệp JSON.</p>
+    <div class="filters"><button onclick="desk.backup()">Xuất JSON</button><label>Nhập JSON<input type="file" accept=".json" onchange="desk.restore(this.files[0]);this.value=''"></label>
+    <button onclick="upgrade.snapshot(true)">Bản dự phòng</button></div>
    <section class="panel featCard">
     <h3>1. Gửi từ thiết bị này</h3>
     ${qrSvg?`<div class="qrWrap">${qrSvg}<small>Quét mã QR bằng camera điện thoại để mở trực tiếp tiến độ này.</small></div>`:'<p><small>Dữ liệu học đã khá lớn nên vượt dung lượng QR — hãy dùng nút sao chép mã nén hoặc liên kết bên dưới.</small></p>'}
+    <small>Nếu mã dài, hãy chuyển bằng tệp JSON. Lỗi luyện nhanh và bài làm dở chỉ được chuyển qua tệp.</small>
     <label>Mã đồng bộ gọn<textarea id="syncOut" rows="3" readonly>${esc(code)}</textarea></label>
     <div class="filters">
      <button type="button" class="primary" onclick="lingoFeatures._copySync(false)">Sao chép mã</button>
@@ -1082,7 +1147,7 @@ const lingoFeatures=(()=>{
     <label>Dán mã đồng bộ hoặc liên kết<textarea id="syncIn" rows="3" placeholder="Dán mã LINGO1… hoặc liên kết #sync=…">${esc(prefill)}</textarea></label>
     <div class="filters">
      <button type="button" class="primary" onclick="lingoFeatures._applySync(true)">Gộp tiến độ (giữ điểm cao hơn)</button>
-     <button type="button" onclick="lingoFeatures._applySync(false)">Thay thế toàn bộ</button>
+     <button type="button" onclick="lingoFeatures._applySync(false)">Thay tiến độ bằng mã</button>
     </div>
     <div id="syncInMsg" role="status"></div>
    </section>
@@ -1101,43 +1166,85 @@ const lingoFeatures=(()=>{
   }
  }
 
- async function _applySync(merge){
-  const raw=el('syncIn')?.value||''
-  try{
-   const data=await decodeSyncPayload(raw)
-   if(!merge){
-    for(const k of Object.keys(scores))delete scores[k]
-    learning.days={};learning.stars={};learning.cards={}
-   }
-   for(const [k,v] of Object.entries(data.s||{})){
-    scores[k]=merge?Math.max(Number(scores[k]||0),Number(v)||0):Number(v)||0
-   }
-   for(const [day,cnt] of Object.entries(data.d||{})){
-    learning.days[day]=merge?Math.max(Number(learning.days[day]||0),Number(cnt)||0):Number(cnt)||0
-   }
-   if(data.g)learning.goal=Number(data.g)||learning.goal
-   for(const k of (data.st||[]))learning.stars[k]=true
-   for(const [k,pair] of Object.entries(data.c||{})){
-    const [stage,day]=Array.isArray(pair)?pair:[pair.stage,pair.day]
-    if(!merge||!learning.cards[k]||(stage>(learning.cards[k].stage||0))){
-     learning.cards[k]={stage,day}
-    }
-   }
-   localStorage.lingoV1=JSON.stringify(scores)
-   saveLearning(false)
-   const lessonCnt=Object.keys(data.s||{}).length,dayCnt=Object.keys(data.d||{}).length,cardCnt=Object.keys(data.c||{}).length
-   el('syncInMsg').innerHTML=`<p class="good" style="padding:10px;border-radius:8px">Đã ${merge?'gộp':'khôi phục'} thành công: ${lessonCnt} bài học · ${dayCnt} ngày học · ${cardCnt} thẻ từ.</p>`
-  }catch(err){
-   el('syncInMsg').innerHTML=`<p class="bad" style="padding:10px;border-radius:8px">${esc(err.message||'Không đọc được mã đồng bộ.')}</p>`
+ function syncField(k,v){
+  if(['constructor','prototype','__proto__'].includes(k)||/[<>]/.test(k)||typeof v==='string'&&/<[a-z!/]/i.test(v))throw Error('Mã chứa dữ liệu không hợp lệ.')
+  return v
+ }
+ function incomingProgress(data,merge){
+  const check=ok=>{if(!ok)throw Error('Dữ liệu không hợp lệ. Hãy xuất lại mã từ thiết bị nguồn.')}
+  const obj=v=>v&&typeof v==='object'&&!Array.isArray(v)
+  const count=v=>Number.isSafeInteger(v)&&v>=0
+  const date=v=>typeof v==='string'&&/^\d{4}-\d\d-\d\d$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v
+  check(obj(data)&&[1,2].includes(data.v)&&obj(data.s)&&obj(data.d)&&obj(data.c)&&Array.isArray(data.st)&&count(data.g)&&data.g>0)
+  const next={cards:merge?{...learning.cards}:{},stars:merge?{...learning.stars}:{},days:merge?{...learning.days}:{},goal:merge?learning.goal:data.g}
+  const points=merge?{...scores}:{}
+  for(const [k,v] of Object.entries(data.s)){
+   check(/^\d+$/.test(k)&&count(v))
+   points[k]=Math.max(points[k]||0,v)
   }
+  for(const [day,n] of Object.entries(data.d)){
+   check(date(day)&&count(n));next.days[day]=Math.max(next.days[day]||0,n)
+  }
+  for(const k of data.st){check(count(k));next.stars[k]=true}
+  for(const [k,val] of Object.entries(data.c)){
+   const card=data.v===1&&Array.isArray(val)?{stage:val[0],day:val[1]}:val
+   check(/^\d+$/.test(k)&&obj(card)&&count(card.stage)&&card.stage<=5&&date(card.day))
+   if(card.fs){
+    check(obj(card.fs)&&Number.isFinite(Date.parse(card.fs.due))&&['stability','difficulty','scheduled_days','reps','lapses','state'].every(f=>Number.isFinite(card.fs[f])))
+    if(card.fs.last_review)check(Number.isFinite(Date.parse(card.fs.last_review)))
+   }
+   const prev=next.cards[k],time=c=>Date.parse(c?.fs?.last_review)||0
+   if(!prev||time(card)>time(prev)||time(card)===time(prev)&&card.stage>prev.stage)next.cards[k]=card
+  }
+  if(data.v===2){
+   check(obj(data.e)&&obj(data.stats)&&Array.isArray(data.h)&&data.h.every(v=>typeof v==='string'))
+   next.errors=merge?{...learning.errors}:localOnly(learning.errors)
+   for(const [k,v] of Object.entries(data.e)){
+    check(/^[a-z0-9:-]+$/i.test(k)&&!k.startsWith('quick:')&&obj(v)&&count(v.times))
+    next.errors[k]={times:Math.max(next.errors[k]?.times||0,v.times)}
+   }
+   next.skillStats=merge?{...learning.skillStats}:localOnly(learning.skillStats)
+   for(const [k,v] of Object.entries(data.stats)){
+    check(/^[a-z0-9:-]+$/i.test(k)&&!k.startsWith('quick:')&&Array.isArray(v)&&v.length===3&&v.every(count)&&v[1]<=v[0])
+    if(!next.skillStats[k]||v[0]>next.skillStats[k][0])next.skillStats[k]=v
+   }
+   next.history=merge?[...new Set([...learning.history||[],...data.h])].sort((a,b)=>b.slice(0,10).localeCompare(a.slice(0,10))):data.h
+  }
+  return {next,points}
+ }
+ let importing=false
+ async function _applySync(merge){
+  const msg=el('syncInMsg')
+  if(importing)return
+  importing=true
+  try{
+   const data=await decodeSyncPayload(el('syncIn').value)
+   incomingProgress(data,merge)
+   if(!merge&&!Object.keys(data.c).length&&!Object.keys(data.s).length&&!Object.keys(data.d).length&&!data.st.length)throw Error('Mã trống. Không thể ghi đè tiến độ.')
+   if(!merge&&data.v===1)throw Error('Mã cũ có thể thiếu thẻ. Vui lòng chọn Gộp tiến độ.')
+   if(!confirm((merge?'Gộp':'Thay thế')+' điểm, ngày học, từ đã lưu và lịch ôn'+(data.v===2?', lịch sử và sổ câu sai':'')+'? Mã có '+Object.keys(data.c).length+' thẻ. Máy sẽ tự sao lưu trước khi nhập.'))return
+   await upgrade.snapshot(false,true)
+   const {next,points}=incomingProgress(data,merge)
+   const before=localStorage.getItem('lingoV1')
+   try{
+    localStorage.setItem('lingoV1',JSON.stringify(points))
+    localStorage.setItem('lingoPractice1',JSON.stringify({...learning,...next}))
+   }catch(err){
+    if(before===null)localStorage.removeItem('lingoV1');else localStorage.setItem('lingoV1',before)
+    throw err
+   }
+   for(const k of Object.keys(scores))delete scores[k]
+   Object.assign(scores,points);Object.assign(learning,next)
+   msg.textContent='Đã lưu '+Object.keys(next.cards).length+' thẻ. Có thể hoàn tác qua Bản dự phòng.'
+   if(el('syncOut'))el('syncOut').value=await encodeSyncPayload()
+   document.querySelector('.qrWrap')?.remove()
+  }catch(err){msg.textContent=err.message||'Không thể nhập tiến độ.'}
+  finally{importing=false}
  }
 
- // Auto-open Quick Sync when landing on a #sync=... URL
- addEventListener('load',()=>{
-  if(location.hash.includes('sync=')){
-   const raw=decodeURIComponent(location.hash.split('sync=')[1].split('&')[0])
-   setTimeout(()=>quickSync(raw),50)
-  }
+ addEventListener('hashchange',event=>{
+  const hash=new URL(event.newURL).hash
+  if(hash.startsWith('#sync='))quickSync(hash)
  })
 
  return {

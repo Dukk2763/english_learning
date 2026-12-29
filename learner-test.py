@@ -17,7 +17,7 @@ with sync_playwright() as pw:
  fit()
 
  page.goto('http://localhost:4388/tu-hoc')
- assert ev('deck.length===8532&&clips.length===1000&&new Set(clips.map(x=>x.path)).size===1000')
+ assert ev('deck.length>=8532&&clips.length>=3000&&clips.length>=3000&&new Set(clips.map(x=>x.path)).size===clips.length')
  fit()
  page.locator('main .item').first.click()
  for k in range(15):

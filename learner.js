@@ -36,7 +36,7 @@ function learnHome(){
    ['Kiểm tra đầu vào','15 câu ngữ pháp · Gợi ý bài cần học','placement()'],
    ['Thẻ ghi nhớ',`${deck.length.toLocaleString("vi-VN")} thẻ · ${flashTopics.length} chủ đề · Ôn theo lịch`,'flashHome()'],
    ['Sổ câu sai','Làm lại từng câu chưa nắm vững','mistakes()'],
-   ['Nghe chép chính tả','1.000 đoạn nghe · Chỉnh tốc độ và luyện nói theo','dictHome()'],
+   ['Nghe chép chính tả',''+clips.length.toLocaleString('vi-VN')+' đoạn nghe · Chỉnh tốc độ và luyện nói theo','dictHome()'],
    ['Shadowing','So sánh bản thu và câu mẫu',"lab('shadow')"]
   ]],
   ['Mở rộng & Đồng bộ',[
@@ -392,9 +392,14 @@ function compareClip(i,reveal=false){
   else html.unshift('<mark>'+a[--r]+'</mark>')
  }
  if(!reveal){recordError('clip:'+i,ok);if(ok){learning.dict[i]=true;dictDraft(i,'')}saveLearning(true)}
- result.innerHTML=`<section class="panel ${reveal?'':ok?'good':'bad'}"><b>${reveal?'Lời thoại':ok?'Chính xác!':hits+'/'+a.length+' từ đúng thứ tự · '+(b.length-hits)+' từ thừa'}</b>${!ok&&!reveal?'<p>'+html.join(' ')+'</p><small>Vàng là từ thiếu. Gạch ngang là từ thừa.</small>' :''}${spokenBlock(src,pictureTranslations[clips[i].path.match(/pic-(\d+)-example/)?.[1]]||spokenTranslation(src))}<p>Nghe lại ở tốc độ 0.8, sau đó đọc đuổi theo ở tốc độ 1.</p>${!ok&&!reveal?btn('Làm lại câu sai','dictDraft('+i+',&quot;&quot;);dictate('+i+')'):''}</section>`
+ result.innerHTML=`<section class="panel ${reveal?'':ok?'good':'bad'}"><b>${reveal?'Lời thoại':ok?'Chính xác!':hits+'/'+a.length+' từ đúng thứ tự · '+(b.length-hits)+' từ thừa'}</b>${!ok&&!reveal?'<p>'+html.join(' ')+'</p><small>Vàng là từ thiếu. Gạch ngang là từ thừa.</small>' :''}${spokenBlock(src,spokenTranslation(src)||pictureTranslations[clips[i].path.match(/pic-(\d+)-example/)?.[1]])}<p>Nghe lại ở tốc độ 0.8, sau đó đọc đuổi theo ở tốc độ 1.</p>${!ok&&!reveal?btn('Làm lại câu sai','dictDraft('+i+',&quot;&quot;);dictate('+i+')'):''}</section>`
 }
 function studyRoute(key,part,group){
+ if(key==='phien-15-phut')return lingoFeatures.dailySession()
+ if(key==='nghe-ranh-tay')return lingoFeatures.handsFree()
+ if(key==='cham-phat-am')return lingoFeatures.pronounce()
+ if(key==='hoi-thoai-phan-xa')return lingoFeatures.roleplay()
+ if(key==='dong-bo-nhanh')return lingoFeatures.quickSync()
  const c=Math.max(0,slugs.indexOf(part))
  if(key==='ky-nang')return skillsHome(...String(part).split('-').map(Number))
  if(key==='viet-bai')return writeTask(Number(part))

@@ -54,7 +54,7 @@ with sync_playwright() as pw:
     }''')
     assert ev("learning.history[0].includes('5 lượt')")
     ev("desk.wordGroups()")
-    assert ev("desk.lexGroups.verbs.length===1000 && desk.lexGroups.expressions.length===1000 && Object.keys(desk.lexGroups.related).length>=2000")
+    assert ev("desk.lexGroups.verbsVi.length===500 && desk.lexGroups.verbs.length===1000 && desk.lexGroups.expressions.length===1000 && Object.keys(desk.lexGroups.related).length>=2000")
     ev("desk.wordGroups(2);desk.groupQuiz()")
     ev("desk.workBank()")
     assert ev("desk.bank.length===5000 && new Set(desk.bank.map(x=>x[2])).size===5000")

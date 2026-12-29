@@ -10,7 +10,7 @@ with sync_playwright() as pw:
     page.set_default_timeout(8000)
     page.goto(sys.argv[1],timeout=90000)
     ev=page.evaluate
-    assert ev("upgrade.lessons.length===26 && new Set(clips.map(x=>x.path)).size===1000")
+    assert ev("upgrade.lessons.length===26 && clips.length>=3000&&new Set(clips.map(x=>x.path)).size===clips.length")
     assert ev("correct({a:'68',o:[]},'sixty-eight')&&!correct({a:'68',o:[]},'sixty-nine')&&!correct({a:'6',o:['6','six']},'six')")
     assert ev("tests.every(t=>t.sections.slice(0,2).every(s=>s.blocks.every(b=>b.qs.every(q=>correct(q,q.a)&&q.o.filter(o=>correct(q,o)).length===(q.o.length?1:0)))))")
     ev("upgrade.rate(4,1,true,1);desk.save()")
