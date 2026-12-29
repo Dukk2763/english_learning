@@ -59,13 +59,13 @@ if(!p)return render(frontPage(total,next))
 if(p===1)return render(heading('Tất cả khóa học')+zeroBanner()+cards()+heading('Kho từ theo chủ đề',link('Tra từ và nghe','show(4)'))+catalogue())
 if(p===2){
 const query=referenceQuery
-render(heading('Thư viện tài liệu')+studyReference()+'<p>Bài luyện trên Lingo được biên soạn riêng, có tham khảo các dạng bài dưới đây. Các liên kết mở tài liệu gốc trong thẻ mới.</p>'+sources.map((s,i)=>`<section class="panel">${source(i)}<p>Bài luyện liên quan</p>${lessons.map((l,j)=>l.src==i&&!l.words?item(j):'').join('')+topics.filter(t=>t.src===i).map(topicRow).join('')}</section>`).join(''))
+render(heading('Thư viện tài liệu')+studyReference()+'<p>Bài luyện trên Lingo được biên soạn riêng, có tham khảo các dạng bài dưới đây. Các liên kết mở tài liệu gốc trong thẻ mới.</p>'+sources.map((s,i)=>{const related=lessons.map((l,j)=>l.src==i&&!l.words?item(j):'').join('')+topics.filter(t=>t.src===i).map(topicRow).join('');return `<section class="panel">${source(i)}${related?'<p>Bài luyện liên quan</p>'+related:''}</section>`}).join(''))
 el('refQuery').value=query
 filterReference(query)
 return
 }
 render(heading('Tiến độ của tôi')+dashboard()+zeroBanner()+picJump()+daily()+`<div class="panel"><h3>${total}/${lessons.length} phần đã học</h3>${track(4*total/lessons.length)}<p>Tổng số câu đúng theo kết quả tốt nhất từng bài · ${Object.values(scores).reduce((a,b)=>a+b,0)}/${lessons.reduce((a,l)=>a+l.q.length,0)}</p><small>Kết quả được lưu trong trình duyệt này.</small></div>`+names.map((n,i)=>heading(n+' · '+count(i)+'/'+groups[i].length)+list(i)).join(''))}
-function item(i){let l=lessons[i];return `<button class="item" onclick="intro(${i})"><span class="pill" style="background:${colors[l.course][0]}">${String(groups[l.course].indexOf(i)+1).padStart(2,'0')}</span><span>${l.title}<small>${l.type} · ${done(i)?'Tốt nhất '+scores[i]+'/'+l.q.length:l.q.length+' câu hỏi'}</small></span>${arrow}</button>`}
+function item(i){let l=lessons[i];return `<button class="item" onclick="intro(${i})"><span class="pill" style="--bg:${colors[l.course][0]};--ink:${colors[l.course][1]}">${String(groups[l.course].indexOf(i)+1).padStart(2,'0')}</span><span>${l.title}<small>${l.type} · ${done(i)?'Tốt nhất '+scores[i]+'/'+l.q.length:l.q.length+' câu hỏi'}</small></span>${arrow}</button>`}
 function list(i){return groups[i].filter(k=>!lessons[k].words).map(item).join('')+heading(i===1?'15 chủ đề từ vựng nền tảng':'15 chủ đề từ vựng',link('Tra từ','vocabulary('+i+')'))+catalogue(i)}
 function course(i){page=1;visit('/khoa-hoc/'+slugs[i],names[i]);render(back('show(1)','Khóa học')+heading(names[i])+(i===1?link('12 lĩnh vực · 72 cụm từ · 120 câu luyện nghe, đọc và điền câu','fieldHome()'):'')+(i===0?zeroBanner()+picJump(4):picJump(picFilterForCourse(i)))+track(4*count(i)/groups[i].length)+link('Kiểm tra cuối chương và cuối khóa',`lab('tests',${i})`)+list(i))}
 function continueLesson(i){
