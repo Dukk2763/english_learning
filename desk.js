@@ -12,7 +12,7 @@ const desk={
   d.querySelector('.drawerTitle').insertAdjacentHTML('afterend',drawerHelp(title,d))
   d.onclick=e=>{if(e.target===d){const b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()}}
   if(!d.open)d.showModal()
-  d.onclose=()=>{if(!d.open){this.endPair?.();if(d.querySelector("#quickForm"))stopPlayback();upgrade.cleanup?.();clearInterval(this.timer);studyHub.refreshDrafts();refreshSkillMenu()}}
+  d.onclose=()=>{if(!d.open){this.endPair?.();if(d.querySelector("#quickForm,#sceneListen,#sceneHint,#detailSound"))stopPlayback();upgrade.cleanup?.();clearInterval(this.timer);studyHub.refreshDrafts();refreshSkillMenu()}}
   d.scrollTop=0
  },
  init(){
@@ -1583,8 +1583,25 @@ Object.assign(desk,{
 })
 
 Object.assign(desk,{
+ combinations(){
+  if(this.combinationList)return this.combinationList
+  // Stable round-robin by topic so near-identical frames are spaced apart.
+  const seen=new Set(),out=[]
+  for(let c=0;c<3;c++){
+   const topics=patternTopics.filter(t=>t.course===c)
+   let count=0
+   for(let j=0;j<8&&count<1000;j++)for(const t of topics){
+    const w=t.words[j],key=norm(w?.en||'')
+    if(!w?.translation||seen.has(key)||key.split(' ').length<2||/^(my|your|this|that|our|his|her|their|its|some|more|less|these|those) /.test(key)||/^(a|an|the) [^ ]+$/.test(key))continue
+    seen.add(key)
+    out.push([w.en,w.vi,w.example+' — '+w.translation,c,w.key])
+    if(++count===1000)break
+   }
+  }
+  return this.combinationList=out
+ },
  async wordGroups(k=0){
-  const tabs=['Cụm động từ','Thành ngữ và cụm cố định','Họ từ']
+  const tabs=['Cụm động từ','Cụm cố định','Họ từ','Thành ngữ','Kết hợp từ']
   this.modal(tabs[k],'<p id="loadingWords">Đang mở dữ liệu…</p>')
   const node=el('loadingWords')
   try{
@@ -1595,17 +1612,20 @@ Object.assign(desk,{
    }
    if(!node.isConnected||!this.dialog.open)return
    const {verbs,verbsVi=[],expressions,related,license}=this.lexGroups
-   const a=k===0?[...verbsVi,...verbs]:k===1?expressions:Object.entries(related).map(([w,forms])=>[w,forms.join(' · '),''])
-   this.modal(tabs[k],'<div class="filters">'+tabs.map((x,i)=>'<button class="'+(i===k?'active':'')+'" onclick="desk.wordGroups('+i+')">'+x+'</button>').join('')+'</div><details><summary>Nguồn và giấy phép</summary><p>Cụm từ tiếng Anh từ <a href="dictionary/ATTRIBUTION.txt" target="_blank" rel="noopener">Skypedia</a>, nghĩa tiếng Việt do Lingo biên soạn (CC BY-SA 4.0). Định nghĩa tiếng Anh và họ từ từ Princeton WordNet.</p><p style="white-space:pre-wrap">'+safe(license)+'</p></details><p>'+(k===2?'Các dạng từ có quan hệ cấu tạo. Chạm vào từ để tra nghĩa.':'Mỗi cụm hiển thị một nghĩa. Chạm vào cụm để tra thêm.')+'</p>'+(k===0?'<label>Ngôn ngữ giải nghĩa <select id="verbLanguage"><option value="all">Tất cả</option><option value="vi">Tiếng Việt</option><option value="en">Tiếng Anh</option></select></label>':'')+'<input id="groupQuery" type="search" placeholder="Lọc từ và nghĩa…" aria-label="Tìm trong nhóm"><div id="groupList"></div>')
+   const a=k===4?this.combinations():k===3?this.lexGroups.idioms:k===0?[...verbsVi,...verbs]:k===1?expressions:Object.entries(related).map(([w,forms])=>[w,forms.join(' · '),''])
+   this.modal(tabs[k],'<div class="filters">'+tabs.map((x,i)=>'<button class="'+(i===k?'active':'')+'" onclick="desk.wordGroups('+i+')">'+x+'</button>').join('')+'</div><details><summary>Nguồn và giấy phép</summary><p>Thành ngữ, ví dụ và mục từ tiếng Anh từ <a href="dictionary/ATTRIBUTION.txt" target="_blank" rel="noopener">Skypedia</a>, nghĩa của 500 cụm động từ do Lingo biên soạn (CC BY-SA 4.0). Định nghĩa tiếng Anh và họ từ từ Princeton WordNet.</p><p style="white-space:pre-wrap">'+safe(license)+'</p></details><p>'+(k===2?'Các dạng từ có quan hệ cấu tạo. Chạm vào từ để tra nghĩa.':'Mỗi cụm hiển thị một nghĩa. Chạm vào cụm để tra thêm.')+'</p>'+(k===4?'<label>Khóa học <select id="combCourse"><option value="-1">Tất cả</option><option value="0">Cơ bản</option><option value="1">TOEIC</option><option value="2">IELTS</option></select></label>':'')+(k===0?'<label>Ngôn ngữ giải nghĩa <select id="verbLanguage"><option value="all">Tất cả</option><option value="vi">Tiếng Việt</option><option value="en">Tiếng Anh</option></select></label>':'')+'<input id="groupQuery" type="search" placeholder="Lọc từ và nghĩa…" aria-label="Tìm trong nhóm"><div id="groupList"></div>')
    const draw=(limit=20)=>{
     const q=norm(el('groupQuery').value)
     const lang=el('verbLanguage')?.value
-    const pool=lang==='vi'?verbsVi:lang==='en'?verbs:a
-    this.activeGroup=pool.filter(x=>norm(x.join(' ')).includes(q))
+    const c=Number(el('combCourse')?.value??-1)
+    const pool=c>=0?a.filter(r=>r[3]===c):lang==='vi'?verbsVi:lang==='en'?verbs:a
+    this.activeGroup=pool.filter(x=>norm(x.slice(0,3).join(' ')).includes(q))
     this.isFamily=k===2
-    el('groupList').innerHTML='<small>'+this.activeGroup.length+' mục</small> '+(this.activeGroup.length>=4?'<button class="link" onclick="desk.groupQuiz()">Luyện 10 câu</button>':'')+this.activeGroup.slice(0,limit).map(([x,v,s],i)=>'<section class="panel"><button class="link" onclick="desk.dialog.close();lookupBox(this.textContent)">'+safe(x)+'</button> <button class="link" onclick="speak(desk.activeGroup['+i+'][0])">▶ Nghe</button><p>'+safe(v)+'</p>'+(s?'<small>'+safe(s)+'</small>':'')+'</section>').join('')+(this.activeGroup.length>limit?'<button id="moreGroups" class="link">Xem thêm</button>':'')
+    this.groupKind=k
+    el('groupList').innerHTML='<small>'+this.activeGroup.length+' mục</small> '+(this.activeGroup.length>=4?'<button class="link" onclick="desk.groupQuiz()">Luyện 10 câu</button>':'')+this.activeGroup.slice(0,limit).map(([x,v,s],i)=>'<section class="panel"><button class="link" onclick="desk.dialog.close();lookupBox(this.textContent)">'+safe(x)+'</button> <button class="link" onclick="speak(desk.activeGroup['+i+'][0])">▶ Nghe</button><p>'+safe(v)+'</p>'+(s?'<small>'+safe(s)+'</small>':'')+(k===4?starButton(this.activeGroup[i][4]):'')+'</section>').join('')+(this.activeGroup.length>limit?'<button id="moreGroups" class="link">Xem thêm</button>':'')
     if(el('moreGroups'))el('moreGroups').onclick=()=>draw(limit+20)
    }
+   if(el('combCourse'))el('combCourse').onchange=()=>draw()
    if(el('verbLanguage'))el('verbLanguage').onchange=()=>draw()
    el('groupQuery').oninput=()=>draw()
    draw()
@@ -1615,8 +1635,8 @@ Object.assign(desk,{
   const pool=this.activeGroup
   this.quiz(this.shuffle(pool).slice(0,10).map(([a,p,s])=>{
    const other=this.shuffle(pool).filter(([x,v])=>v!==p&&!p.includes(x)&&!v.includes(a)).slice(0,3)
-   return {a,p,o:other.length===3?this.shuffle([a,...other.map(r=>r[0])]):[],e:s||p}
-  }),0,this.isFamily?'Nhận biết họ từ':'Chọn cụm từ theo định nghĩa')
+   return {a,p,o:other.length===3?this.shuffle([a,...other.map(r=>r[0])]):[],e:s?a+' — '+p+'. '+s:a+' — '+p}
+  }),0,this.groupKind===3?'Thành ngữ':this.groupKind===4?'Kết hợp từ':this.isFamily?'Nhận biết họ từ':'Chọn cụm từ theo định nghĩa')
  }
 })
 

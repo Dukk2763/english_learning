@@ -684,7 +684,448 @@ function retryExam(){
 }
 
 const schoolPapers=Array.from({length:10},(_,i)=>({year:2026-i}))
-const independentSheets={9004:{name:'THPT · Đề độc lập 04',key:'ABADCADDCCCDBCDCCAABCBAADCCBDABBDBADDABB',items:[
+const independentSheets={9005:{name:'THPT · Đề độc lập 05',key:'CBDACABDACDBADBCACBDDCABDBACCDABCBADACBD',items:[
+ [
+  "#",
+  [
+   "what",
+   "which",
+   "how",
+   "whose"
+  ],
+  "Wondered how hỏi cách máy hoạt động. A radio đã là chủ ngữ, work không cần tân ngữ và không có danh từ để whose bổ nghĩa ở vị trí này.",
+  "Read the announcement and choose the best option for each gap.\nBUILD A RADIO IN A DAY\nHave you ever wondered (1) ______ a radio can work without a battery? Join us (2) ______ Saturday morning at the science centre. Each participant will receive a small kit (3) ______ all the parts needed to build a crystal radio. Our tutors will show you how to (4) ______ the instructions and test your set. No (5) ______ knowledge of electronics is necessary. Places are limited, so remember (6) ______ online before Thursday."
+ ],
+ [
+  "#",
+  [
+   "in",
+   "on",
+   "at",
+   "by"
+  ],
+  "Dùng on với buổi của một ngày cụ thể như on Saturday morning. In the morning dùng khi không nêu thứ, at đi với giờ, by chỉ hạn chót.",
+  null
+ ],
+ [
+  "#",
+  [
+   "contained",
+   "contains",
+   "contain",
+   "containing"
+  ],
+  "Kit là vật chứa linh kiện nên cần phân từ chủ động containing, rút gọn từ which contains. Động từ chính của câu đã là will receive.",
+  null
+ ],
+ [
+  "#",
+  [
+   "follow",
+   "chase",
+   "pursue",
+   "track"
+  ],
+  "Follow the instructions là làm theo hướng dẫn. Chase và pursue diễn tả đuổi theo hoặc theo đuổi, track là theo dõi diễn biến.",
+  null
+ ],
+ [
+  "#",
+  [
+   "previously",
+   "priority",
+   "prior",
+   "prioritise"
+  ],
+  "Prior knowledge là kiến thức sẵn có. Cần tính từ bổ nghĩa cho knowledge, không phải trạng từ previously, danh từ priority hay động từ prioritise.",
+  null
+ ],
+ [
+  "#",
+  [
+   "to register",
+   "register",
+   "registering",
+   "registered"
+  ],
+  "Remember to register là nhớ thực hiện việc đăng ký sắp tới. Remember registering là nhớ lại việc đã đăng ký, trái với lời nhắc trước hạn.",
+  null
+ ],
+ [
+  "#",
+  [
+   "Therefore",
+   "However",
+   "Similarly",
+   "Consequently"
+  ],
+  "Câu sau nêu giới hạn của giải pháp trồng cây nên cần từ chuyển ý tương phản However. Therefore và Consequently chỉ kết quả, Similarly chỉ sự tương đồng.",
+  "Read the leaflet and choose the best option for each gap.\nA COOLER WALK HOME\nTrees can make a short walk far more pleasant in summer. (7) ______, not every street has room for them. On narrow pavements, shop owners can (8) ______ shade by fitting small awnings. A row of awnings also reduces the (9) ______ of sunlight reaching shop windows. Choose fabrics (10) ______ reflect light rather than absorb it. Ask a neighbour to help you (11) ______ accurate measurements before ordering. For advice on planning rules, get in touch (12) ______ the town office."
+ ],
+ [
+  "#",
+  [
+   "perform",
+   "obtain from",
+   "commit",
+   "provide"
+  ],
+  "Provide shade là tạo bóng mát cho người đi bộ bằng mái che. Perform chỉ thực hiện, commit không kết hợp với shade và obtain from sai trật tự ở đây.",
+  null
+ ],
+ [
+  "#",
+  [
+   "amount",
+   "number",
+   "few",
+   "several"
+  ],
+  "Sunlight không đếm được nên dùng the amount of sunlight. Number dùng cho danh từ đếm được số nhiều, few và several không đứng sau the theo cấu trúc này.",
+  null
+ ],
+ [
+  "#",
+  [
+   "who",
+   "whose",
+   "that",
+   "where"
+  ],
+  "That thay cho fabrics và làm chủ ngữ của reflect. Who chỉ người, whose cần danh từ theo sau và where chỉ nơi chốn.",
+  null
+ ],
+ [
+  "#",
+  [
+   "do",
+   "put",
+   "bring",
+   "take"
+  ],
+  "Take measurements là đo đạc, ở đây cần đo chính xác trước khi đặt hàng. Ba động từ còn lại không kết hợp tự nhiên với measurements theo nghĩa này.",
+  null
+ ],
+ [
+  "#",
+  [
+   "for",
+   "with",
+   "by",
+   "about"
+  ],
+  "Get in touch with somebody nghĩa là liên lạc với ai. Town office là bên cần liên hệ, không phải chủ đề hay phương tiện liên hệ.",
+  null
+ ],
+ [
+  "^a. Ben: It's in the pocket of your backpack.~b. Lan: Thanks! I can get on the bus now.~c. Lan: Have you seen my travel pass?",
+  [
+   "c-a-b",
+   "a-c-b",
+   "b-c-a",
+   "c-b-a"
+  ],
+  "Lan hỏi tìm thẻ ở c, Ben cho biết vị trí ở a. Lời cảm ơn và kết quả lên được xe ở b khép lại hội thoại.",
+  null
+ ],
+ [
+  "^a. Jo: Could we paint the wall after school?~b. Pat: Great, I'll bring two brushes tomorrow.~c. Pat: Not today. The plaster is still wet.~d. Pat: Yes, it should be dry by then.~e. Jo: What about tomorrow afternoon, then?",
+  [
+   "a-d-c-e-b",
+   "e-c-a-b-d",
+   "c-b-e-a-d",
+   "a-c-e-d-b"
+  ],
+  "Đề nghị sơn ở a bị từ chối vì tường ướt ở c. Jo đổi ngày ở e, by then trong d chỉ ngày mới. Pat chốt mang cọ ở b.",
+  null
+ ],
+ [
+  "^a. Could you send me the name of the recording?~b. Best wishes, An~c. Dear Elena, thank you for yesterday's dance class.~d. I'd love to practise those steps at home.~e. I especially enjoyed the last dance we did to the violin music.",
+  [
+   "c-a-e-b-d",
+   "c-e-d-a-b",
+   "e-d-c-a-b",
+   "c-b-d-e-a"
+  ],
+  "Sau lời chào c, e xác định điệu nhảy mà those steps ở d nhắc lại. Mong muốn tập ở nhà dẫn tới yêu cầu tên bản thu a, cuối cùng là lời chào b.",
+  null
+ ],
+ [
+  "^a. Once it had cooled, I poured it into a shallow tray.~b. The next morning the mixture was firm enough to cut.~c. I began by heating apple juice with a little sugar and agar.~d. I cut it into stars for my niece's birthday party.~e. I then left the tray in the fridge overnight.",
+  [
+   "a-c-e-d-b",
+   "c-e-d-a-b",
+   "c-a-e-b-d",
+   "b-d-c-e-a"
+  ],
+  "Đun hỗn hợp ở c, để nguội rồi đổ ra khay ở a. Khay được làm lạnh qua đêm ở e, sáng hôm sau đông lại ở b mới có thể cắt ở d.",
+  null
+ ],
+ [
+  "^a. As a result, far fewer books were returned late.~b. The librarians traced the problem to the early closing time.~c. Last autumn our school library recorded a sharp rise in overdue books.~d. This simple change let players drop off books on their way home.~e. They installed a return box beside the sports gate, which stays open after training.",
+  [
+   "c-b-e-d-a",
+   "c-d-b-a-e",
+   "b-d-c-e-a",
+   "e-a-c-b-d"
+  ],
+  "C nêu hiện tượng, b tìm nguyên nhân. They ở e là thủ thư vừa nhắc. This simple change ở d là việc đặt hộp, còn a tổng kết kết quả.",
+  null
+ ],
+ [
+  "#",
+  [
+   "the equipment was beyond their budget",
+   "old bottles were easy to find",
+   "they made traps from old bottles",
+   "the playground was near the beach"
+  ],
+  "Chủ thể ngầm của buying phải là người mua, tức nhóm học sinh. They nối đúng chủ thể và giải thích vì sao câu sau nói về từng chai.",
+  "Choose the option that best completes each gap in the following passage.\nAt a coastal school, a group of students wanted to know how much sand the wind carried across their playground. Instead of buying expensive equipment, (18) ______. Each bottle had a narrow opening on one side to catch grains blowing past.\nThe bottles, (19) ______, were emptied at the end of each school day. To make the comparison fair, the students weighed the sand only after (20) ______. Wet sand, they had discovered, could be surprisingly heavy.\nA week of strong winds produced an unexpected result. The bottle nearest the sea collected less sand than one by the bicycle racks. (21) ______. To test this idea, the students moved the racks but left the bottles in place. (22) ______, lending support to their explanation."
+ ],
+ [
+  "#",
+  [
+   "that were fixed at equal heights",
+   "which were fixed at equal heights",
+   "were fixed at equal heights",
+   "whose were fixed at equal heights"
+  ],
+  "Mệnh đề phụ đặt giữa hai dấu phẩy bổ sung thông tin cho bottles nên dùng which. Không dùng that trong mệnh đề không hạn định và không thể thêm một động từ chính độc lập.",
+  null
+ ],
+ [
+  "#",
+  [
+   "they soaked it in water",
+   "it had become wetter",
+   "they mixed it with wet soil",
+   "it had dried completely"
+  ],
+  "Cát ướt nặng hơn nên để so sánh công bằng cần đợi cát khô hoàn toàn. It thay cho sand, còn các lựa chọn khác đều thêm độ ẩm.",
+  null
+ ],
+ [
+  "#",
+  [
+   "They concluded that wind never moved sand",
+   "They decided to stop the investigation immediately",
+   "They blamed a change in the price of bicycles",
+   "They suspected the racks were directing the wind towards the second trap"
+  ],
+  "This idea được kiểm tra bằng cách dời giá xe. Chỉ giả thuyết giá xe đổi hướng gió giải thích vì sao thay đổi đúng yếu tố này.",
+  null
+ ],
+ [
+  "#",
+  [
+   "The students never checked the traps again",
+   "The bottles had been removed before the test",
+   "The catch at the second trap then fell sharply",
+   "No further measurements could be made"
+  ],
+  "Lending support đòi hỏi số liệu củng cố giả thuyết. Khi bỏ vật hướng gió, lượng cát thu ở bẫy thứ hai giảm. Ba phương án còn lại đều không tạo được bằng chứng.",
+  null
+ ],
+ [
+  "What did the theatre usually do with small scraps before Ruth arrived?",
+  [
+   "It threw them away",
+   "It sold them to dancers",
+   "It made new costumes from them",
+   "It displayed them in a museum"
+  ],
+  "Đoạn 1 kết bằng ended up in the bin, tức bị vứt vào thùng rác. Vải quá nhỏ để may trang phục mới và bảo tàng chỉ xuất hiện về sau.",
+  "At the back of a community theatre, a retired tailor named Ruth runs a library with no books. Its shelves hold pieces of cloth, each large enough to repair a torn costume but too small to make a new one. Before Ruth took over the room, most of these scraps ended up in the bin.\nRuth first sorted the material by colour. That worked well until a dancer returned a beautifully matched patch because it would not stretch with her sleeve. Ruth now asks visitors to pull gently on a sample before looking for the right shade. She keeps stretchy fabrics on a separate shelf.\nThe theatre once charged a small fee for each piece. Recording the payments, however, took longer than finding the material. Today visitors can take what they need for free. In return, Ruth asks them to send a photograph of the finished repair. She pins these pictures to a board by the door.\nThe board has attracted an unexpected group of visitors. Local history students recognised fabrics from shows that their grandparents had attended. They began recording interviews with former performers. Those recordings are now available at the town museum, alongside a selection of the photographs."
+ ],
+ [
+  "The word “torn” in paragraph 1 is closest in meaning to ______.",
+  [
+   "expensive",
+   "ripped",
+   "borrowed",
+   "colourful"
+  ],
+  "Đoạn 1 nói repair a torn costume. Torn là bị rách, đồng nghĩa ripped. Giá cả, tình trạng mượn và màu sắc đều không diễn tả hư hại cần vá.",
+  null
+ ],
+ [
+  "Why did the dancer return the patch?",
+  [
+   "It was the wrong colour",
+   "It cost too much",
+   "It was too large",
+   "It lacked elasticity"
+  ],
+  "Đoạn 2 nói would not stretch, tức không co giãn. Beautifully matched còn cho thấy màu vải đã phù hợp.",
+  null
+ ],
+ [
+  "Which action does Ruth recommend first when choosing cloth?",
+  [
+   "Matching the shade",
+   "Testing how far it stretches",
+   "Photographing the tear",
+   "Paying a deposit"
+  ],
+  "Đoạn 2 dùng before để xác định thứ tự. Kéo nhẹ mẫu vải trước rồi mới tìm màu. Ảnh được gửi sau khi sửa và không có tiền đặt cọc.",
+  null
+ ],
+ [
+  "Why was the fee dropped?",
+  [
+   "Handling payments took too much time",
+   "Visitors refused to pay",
+   "The museum covered the cost",
+   "The theatre had run out of cloth"
+  ],
+  "Đoạn 3 so sánh việc ghi tiền còn lâu hơn tìm vải. Không có bằng chứng về trợ cấp, phản đối của khách hay thiếu vải.",
+  null
+ ],
+ [
+  "The word “them” in paragraph 3 refers to ______.",
+  [
+   "payments",
+   "pictures",
+   "visitors",
+   "shelves"
+  ],
+  "Đoạn 3 nói visitors được lấy vải miễn phí rồi Ruth asks them to send a photograph. Người có thể gửi ảnh là khách lấy vải.",
+  null
+ ],
+ [
+  "Which paragraph mentions a new use for the repairs in studying the past?",
+  [
+   "Paragraph 1",
+   "Paragraph 2",
+   "Paragraph 4",
+   "Paragraph 3"
+  ],
+  "Đoạn 4 kể sinh viên lịch sử nhận ra vải từ các vở diễn cũ rồi thu lời kể của diễn viên. Đoạn 3 chỉ nêu việc trưng ảnh.",
+  null
+ ],
+ [
+  "Which title best fits the passage?",
+  [
+   "A guide to buying stage equipment",
+   "How a museum trains young dancers",
+   "The rising cost of theatre tickets",
+   "From costume scraps to community memories"
+  ],
+  "Đoạn 1 giới thiệu vải vụn, đoạn 2 và 3 mô tả hoạt động đổi vải lấy ảnh, đoạn 4 mở rộng sang ký ức cộng đồng. Các tiêu đề khác không bao quát quá trình này.",
+  null
+ ],
+ [
+  "What was the original aim of the listening post?",
+  [
+   "To teach visitors to recognise calls",
+   "To attract frogs to a new pond",
+   "To measure the temperature of the pond",
+   "To count walkers automatically"
+  ],
+  "Đoạn 1 nêu help walkers identify the animals. Âm thanh dùng để nhận diện loài chứ không dụ ếch hay đếm người.",
+  "On summer evenings, a recording of a frog can be heard in the city park even when the pond is silent. The sound comes from a listening post beside a path. Pressing a button plays a call recorded at the pond in a previous year. The post was designed to help walkers identify the animals they might hear on their way home.\nSoon after the post opened, reports of the rarest frog in the park doubled. A local conservation group welcomed the news until a volunteer noticed that almost every new report came from the same short stretch of path. Some visitors were evidently reporting the recording itself. The apparent recovery of the species was therefore uncertain.\n[I] The group considered removing the post altogether. [II] Teachers objected because it gave children a chance to hear calls that usually occurred long after bedtime. [III] The designers replaced the loudspeaker with a pair of headphones and added a short spoken introduction to each recording. [IV] This way, a passing walker could no longer mistake a demonstration for a live call.\nTo check the effect of the change, volunteers placed automatic recorders at six points around the pond. They also asked walkers to state whether they had used the listening post before submitting a report. Over the next month, reports from the path fell while the number of calls captured by the automatic devices remained roughly constant.\nThe project has since influenced the design of a new bird trail across town. Its planners have kept the listening stations but placed them inside a visitor centre, away from the survey area. They hope to preserve the educational value of the recordings without allowing the exhibits to alter the very observations on which conservation decisions depend."
+ ],
+ [
+  "What made the volunteer doubt the increase in reports?",
+  [
+   "The age of the pond",
+   "Their concentration near one location",
+   "A fault in the automatic devices",
+   "A fall in visitor numbers"
+  ],
+  "Đoạn 2 nói hầu hết báo cáo mới đến từ cùng một đoạn đường ngắn. Thiết bị tự ghi chỉ được lắp ở đoạn 4 nên không phải nguyên nhân ban đầu.",
+  null
+ ],
+ [
+  "The word “apparent” in paragraph 2 most nearly means ______.",
+  [
+   "permanent",
+   "rapid",
+   "seeming",
+   "unwelcome"
+  ],
+  "Đoạn 2 kết bằng uncertain. Apparent ở đây là có vẻ như vậy nhưng chưa chắc thật, không khẳng định tốc độ hay tính lâu dài.",
+  null
+ ],
+ [
+  "Where in paragraph 3 does this sentence best fit? “A compromise was therefore needed to keep the teaching tool without misleading walkers.”",
+  [
+   "[I]",
+   "[III]",
+   "[II]",
+   "[IV]"
+  ],
+  "Đoạn 3 cần nêu đủ hai phía trước khi nói đến thỏa hiệp. Sau ý kiến của giáo viên và trước giải pháp tai nghe là vị trí III. Ở IV giải pháp đã được trình bày.",
+  null
+ ],
+ [
+  "Why did teachers oppose removal of the post?",
+  [
+   "Children could hear sounds normally made very late",
+   "They had paid for the recording equipment",
+   "They wanted to move the path",
+   "Children needed a place to submit reports"
+  ],
+  "Đoạn 3 nói long after bedtime. Thiết bị cho trẻ nghe tiếng kêu vốn phát ra khi các em đã ngủ, không liên quan kinh phí.",
+  null
+ ],
+ [
+  "The word “They” at the start of the second sentence of paragraph 4 refers to ______.",
+  [
+   "walkers",
+   "automatic recorders",
+   "teachers",
+   "volunteers"
+  ],
+  "Đoạn 4 có chủ ngữ volunteers ở câu đầu. Cũng nhóm này yêu cầu khách cung cấp thông tin, còn walkers là đối tượng được hỏi.",
+  null
+ ],
+ [
+  "Which observation was made after the headphones were introduced?",
+  [
+   "Reports from the path declined",
+   "Recorded calls doubled",
+   "The pond fell completely silent",
+   "Only teachers used the post"
+  ],
+  "Đoạn 4 ghi reports from the path fell, trong khi thiết bị tự động ghi số tiếng kêu gần như ổn định. Không có hạn chế chỉ giáo viên được dùng.",
+  null
+ ],
+ [
+  "What can be inferred from paragraph 4?",
+  [
+   "The rare frogs stopped calling entirely",
+   "Every walker had used the listening post",
+   "A change in reports need not reflect a change in frog activity",
+   "The volunteers abandoned their survey"
+  ],
+  "Đoạn 4 đối chiếu báo cáo giảm với ghi âm ổn định. Hai thước đo khác nhau cho thấy số báo cáo có thể đổi dù hoạt động thực tế ít thay đổi.",
+  null
+ ],
+ [
+  "How does the new bird trail address the issue?",
+  [
+   "By banning recordings altogether",
+   "By separating the exhibits from the survey area",
+   "By shortening the visitor centre hours",
+   "By surveying only at night"
+  ],
+  "Đoạn 5 nói trạm nghe đặt trong trung tâm khách tham quan, cách khu khảo sát. Vẫn giữ bản ghi và không nêu giới hạn giờ.",
+  null
+ ],
+ [
+  "Which statement best summarises the passage?",
+  [
+   "A school replaced field trips with museum visits",
+   "Automatic recorders proved a rare species had recovered",
+   "A bird trail was closed to protect a pond",
+   "A park redesigned a teaching aid after it distorted wildlife reports"
+  ],
+  "Đoạn 1 và 2 giới thiệu công cụ và sai lệch. Đoạn 3 đến 5 mô tả cách khắc phục và ứng dụng nơi khác. Dữ liệu không chứng minh quần thể phục hồi.",
+  null
+ ]
+]},9004:{name:'THPT · Đề độc lập 04',key:'ABADCADDCCCDBCDCCAABCBAADCCBDABBDBADDABB',items:[
 ["#", ["for", "after", "into", "at"], "Look for là tìm kiếm tình nguyện viên. Look after là chăm sóc, look into là điều tra, look at là nhìn vào.", "Read the announcement and choose the option that best fits each gap.\nVOICES FROM THE HIGH STREET\nThe town archive is looking (1) ______ volunteers to interview local shopkeepers. You do not need any previous (2) ______ of recording interviews. A journalist will teach you how to ask questions (3) ______ encourage people to tell their stories. We will lend you a recorder and show you how to (4) ______ it up. Before making a recording, remember (5) ______ the speaker's permission. Selected interviews will be made (6) ______ to the public in November."],
 ["#", ["inexperienced", "experience", "experienced", "experiencing"], "Previous bổ nghĩa cho danh từ experience chỉ kinh nghiệm nói chung. Experienced là tính từ, còn inexperienced nghĩa là thiếu kinh nghiệm và cũng là tính từ.", null],
 ["#", ["that", "whose", "whom", "where"], "Đại từ quan hệ thay questions làm chủ ngữ của encourage. Whom thay người ở vị trí tân ngữ, where chỉ nơi và whose chỉ sở hữu.", null],
@@ -1020,6 +1461,7 @@ function schoolPaper(id,vocab=false,original=false){
 }
 const schoolTerms=[[["fishing village","làng chài"],["harbour master","người quản lý cảng"],["high tide","thời điểm nước triều lên cao nhất"],["objections","ý kiến phản đối"],["predictions","dự báo"],["residents","cư dân"],["exchanged news","trao đổi tin tức"],["slippery paths","lối đi trơn trượt"],["filed a report","gửi báo cáo"],["trial","đợt thử nghiệm"],["bench","ghế dài"],["on display","được trưng bày công khai"],["loose handrail","tay vịn bị lỏng"],["side by side","song song với nhau"],["survey","cuộc khảo sát"],["rely on","dựa vào"],["waterfront","khu vực ven bờ"],["faulty","bị hỏng"],["ambition","mục tiêu muốn đạt được"],["in silence","trong im lặng"]],[["extended the service","kéo dài giờ hoạt động của tuyến xe"],["community garden","vườn cộng đồng"],["flats","căn hộ"],["barely enough time","chỉ vừa đủ thời gian"],["gave up their plots","từ bỏ phần đất trồng của mình"],["swapping seeds","trao đổi hạt giống"],["weekly supper","bữa tối hằng tuần"],["operating costs","chi phí vận hành"],["attendance records","sổ theo dõi số người tham gia"],["households","hộ gia đình"],["share the expense","chia sẻ chi phí"],["pedestrians","người đi bộ"],["cast its entire shadow","đổ toàn bộ bóng"],["pavement","vỉa hè"],["in pairs","theo cặp"],["direct sunlight","ánh nắng trực tiếp"],["exposed stretches","những đoạn đường không được che nắng"],["detour","đường vòng"],["urged caution","khuyên nên thận trọng"],["permanent ranking","bảng xếp hạng cố định"]],[["venue","địa điểm tổ chức"],["echoed","vang vọng"],["violinist","nghệ sĩ vĩ cầm"],["furniture warehouse","kho đồ nội thất"],["free of charge","miễn phí"],["hire heaters","thuê máy sưởi"],["interval","giờ giải lao"],["conductor","nhạc trưởng"],["leaning forward","nghiêng người về phía trước"],["sell out","bán hết vé"],["behind the scenes","ở hậu trường"],["drawers","ngăn kéo"],["fading","mờ dần"],["handwritten","viết tay"],["reliably","một cách đáng tin cậy"],["curator","quản thủ bảo tàng"],["uncertain","chưa chắc chắn"],["running total","tổng số cập nhật liên tục"],["felt rushed","cảm thấy bị thúc ép"],["database","cơ sở dữ liệu"]]]
 schoolTerms.push([["stall","quầy hàng"],["spare","dự phòng"],["ladder","thang"],["contact details","thông tin liên lạc"],["permitted","được phép"],["supplied","đã được cung cấp"],["circulate","lan truyền"],["part-time assistant","trợ lý bán thời gian"],["live list","danh sách cập nhật liên tục"],["setting out","lên đường"],["fixed route","tuyến đường cố định"],["meadow","đồng cỏ"],["footage","đoạn phim ghi được"],["at half speed","ở nửa tốc độ"],["species","loài"],["in flight","đang bay"],["dull","xỉn màu"],["abandoned","từ bỏ"],["outside the frame","ngoài khung hình"],["overlooked","bỏ sót"]])
+schoolTerms.push([["scraps","vải vụn"],["torn costume","trang phục bị rách"],["tailor","thợ may"],["stretchy fabrics","vải co giãn"],["sleeve","tay áo"],["shade","sắc độ màu"],["patch","miếng vá"],["fee","khoản phí"],["former performers","những nghệ sĩ từng biểu diễn"],["town museum","bảo tàng thị trấn"],["pond","ao"],["listening post","trạm nghe"],["previous year","năm trước"],["conservation group","nhóm bảo tồn"],["stretch of path","đoạn đường"],["loudspeaker","loa ngoài"],["headphones","tai nghe"],["roughly constant","gần như không đổi"],["survey area","khu vực khảo sát"],["educational value","giá trị giáo dục"]])
 function schoolVocabulary(id){
  const sheet=independentSheets[id],terms=schoolTerms[id-9001]
  const lines=sheet.items.slice(22).flatMap(x=>(x[3]||'').split(/\n|(?<=[.!?]) +/))
@@ -1157,7 +1599,8 @@ point out errors|chỉ ra lỗi`}
 {"name":"IELTS Academic · Reading","minutes":20,"course":2,"text":"@What an old newspaper can tell us about flowering\nA. In the spring of 1911 a reporter in the coastal town of Belwick remarked that the pear trees behind the courthouse were already white. His concern was the poor view of a visiting dignitary from an upstairs window. More than a century later the visitor's identity is of little interest to a group of researchers reading the report. What matters is that a particular tree was in flower, in a known place, before a particular day. For a period in which botanical records are scarce, an apparently trivial complaint is a useful piece of evidence.\nB. The team initially searched digitised papers for the word “blossom”. This brought up a surprising number of racehorses and a brand of soap. More seriously, the search missed references in which a journalist described the colour of a hillside without naming the process responsible. The researchers therefore spent several weeks reading complete issues from six selected years. Expressions found during this exercise were added to their search list. A human reader still had to decide whether each result referred to a living plant.\nC. A date printed at the top of a page might seem the most dependable part of a newspaper record. Yet the society column of one weekly paper sometimes described garden parties held a fortnight earlier. A tree mentioned in such a report could have lost its flowers by the time the paper reached its readers. Rather than assign a single day to every observation, the group recorded the earliest and latest plausible dates. Entries for which the gap exceeded three weeks were put aside.\nD. There was another difficulty. An editor might consider a pear tree worth a paragraph in February but hardly worth a line in April. A collection of newspaper cuttings could therefore create the impression that unusually early flowering was common. To investigate this possibility the team turned to the notebooks of a school gardener. For twenty years she had recorded the state of the same trees every Friday, regardless of whether anything remarkable had happened. The comparison showed that the paper reported early seasons far more consistently than ordinary ones.\nE. The researchers wanted to know whether this preference changed over time. A striking break appeared in 1936, when references to perfectly ordinary spring events suddenly multiplied. There was no corresponding change in the gardener's notes. A look at the newspaper itself offered an explanation. A new editor had introduced a regular column inviting children to send in observations from their walk to school. For the next decade the column occupied the same small corner of the Saturday edition.\nF. To test how well their revised method worked, the researchers withheld a set of dated photographs from the people analysing the papers. The photographs showed the courthouse garden in twelve separate years. In nine of those years the flowering period estimated from the papers included the date on which an image showed open flowers. The remaining pictures were not discarded. Two prompted a closer examination of the captions, while the third exposed a mistake in the team's transcription of a month.\nG. The group has since published a catalogue in which readers can move from an estimated date to a scan of the original page. It deliberately leaves empty years visible. A blank may mean that no paper has survived, that no reporter noticed the event or simply that the search terms failed. The team hopes that residents with family diaries will help narrow some of these gaps. It has resisted a suggestion to fill them automatically with values from the nearest town, where sheltered gardens may follow a quite different timetable.\n?Which paragraph describes a change in editorial policy that affected the data?|E/A/B/C/D/F/G|5|Đoạn E giải thích bước ngoặt năm 1936 bằng chuyên mục mới do biên tập viên khởi xướng. Ghi chép của người làm vườn không có bước ngoặt tương ứng.\n?Which paragraph gives examples of irrelevant results produced by a search?|B/A/C/D/E/F/G|2|Đoạn B nhắc tên ngựa đua và nhãn hiệu xà phòng. Chúng khớp từ khóa blossom nhưng không nói về cây nở hoa.\n?Which paragraph explains why evidence from a nearby location was rejected?|G/A/B/C/D/E/F|7|Đoạn G nêu các khu vườn kín gió ở thị trấn bên cạnh có thể nở hoa theo lịch khác, nên không dùng để tự động lấp chỗ trống.\n?Which paragraph identifies a bias towards exceptional events?|D/A/B/C/E/F/G|4|Đoạn D đối chiếu tin về tháng Hai với tháng Tư. Báo thiên về mùa hoa sớm bất thường, khiến người đọc dễ đánh giá quá cao tần suất.\n?True, False or Not Given? The reporter in 1911 was primarily interested in documenting flowering times.|False/True/Not Given|1|Đoạn A nói điều phóng viên quan tâm là tầm nhìn bị che khi có khách tới. Mục tiêu nghiên cứu mùa hoa thuộc về nhóm sau này.\n?True, False or Not Given? The team read entire issues from six years to improve its searches.|True/False/Not Given|2|Đoạn B ghi rõ complete issues from six selected years. Nhóm dùng những cách diễn đạt tìm được để mở rộng danh sách tìm kiếm.\n?True, False or Not Given? The school gardener received payment from the newspaper.|Not Given/True/False|4|Đoạn D nêu tần suất ghi chép của người làm vườn. Không có thông tin về hợp đồng hay tiền công nên không thể kết luận có hoặc không.\n?True, False or Not Given? All twelve photographs supported the estimated flowering periods.|False/True/Not Given|6|Chỉ chín trong mười hai năm có ảnh khớp khoảng ước tính. Từ all khiến nhận định sai.\n?True, False or Not Given? Most residents have already submitted family diaries.|Not Given/True/False|7|Đoạn G chỉ nói nhóm hy vọng cư dân sẽ hỗ trợ. Không có số liệu về người đã nộp nhật ký.\n?Complete with ONE WORD. Observations were set aside if the date range was longer than three ______.|weeks|3|Đoạn C dùng exceeded three weeks. Sau three cần danh từ số nhiều chỉ đơn vị thời gian.\n?Complete with ONE WORD. The gardener inspected the trees every ______.|Friday|4|Đoạn D ghi every Friday. Saturday ở đoạn E là ngày phát hành chuyên mục.\n?Complete with ONE WORD. Two photographs led to a review of their ______.|captions|6|Đoạn F dùng a closer examination of the captions. Lỗi tên tháng liên quan tấm thứ ba.\n?Complete with ONE WORD. Each estimate in the catalogue links to a ______ of the source page.|scan|7|Đoạn G nối estimated date với a scan of the original page. Sau a cần danh từ số ít.","words":"in flower|đang nở hoa\nscarce|khan hiếm\ntrivial|nhỏ nhặt\ndigitised|đã được số hóa\nracehorses|ngựa đua\ncomplete issues|các số báo trọn vẹn\ndependable|đáng tin cậy\nfortnight|hai tuần\nplausible dates|những ngày có thể xảy ra\nput aside|để riêng\nnewspaper cuttings|các mẩu báo cắt ra\nregardless of|bất kể\ncorresponding change|thay đổi tương ứng\nwithheld|giữ lại chưa cung cấp\ndiscarded|bị loại bỏ\ncaptions|chú thích ảnh\ntranscription|việc chép lại\ncatalogue|danh mục\nsheltered gardens|những khu vườn kín gió\nnarrow|thu hẹp","number":"02"}
 ,{"name":"TOEIC · Part 7","minutes":11,"course":1,"text":"@Staff memo · Archive move\nOn 14 May, the records room will move from Level 2 to the basement. Boxes bearing orange stickers go directly to secure storage. For files needed during the move, use the yellow carts outside the lift.\nRequests submitted after noon on 13 May will be handled on 16 May. Scanned contracts remain accessible throughout.\n?What is being relocated?|A records room/A sales office/A lift/A reception desk|1|The records room là phòng lưu hồ sơ, chuyển từ tầng hai xuống tầng hầm.\n?Where should frequently consulted files be placed during the move?|On yellow carts/In the basement safe/In orange boxes/Inside the lift|1|Files needed during the move là tài liệu cần dùng trong lúc chuyển. Xe đẩy vàng giúp giữ chúng trong tầm tay.\n?What can employees still access on 14 May?|Digital copies of agreements/All paper records/The secure storage keys/A new request system|2|Scanned contracts tương ứng với bản điện tử của hợp đồng. Throughout nghĩa là suốt quá trình.\n@Bakery wholesale list and email\nMinimum order: 24 rolls. Plain rolls cost $1 each. Seeded rolls cost $1.50 each. Delivery is free on orders of $40 or more. Otherwise add $5.\nTo Green Basket — Please send 24 seeded rolls and 12 plain rolls to our stall by seven on Thursday. Our usual supplier is having its ovens serviced.\nReply — We can fill the order, but our first van arrives at eight. Collection from our kitchen is available from six.\n?Why has the customer approached Green Basket?|Its regular supplier is maintaining equipment./Its own stall has closed./Its previous order was incorrect./A price increase was announced.|2|Having its ovens serviced nghĩa là nhà cung cấp thường dùng đang bảo dưỡng lò.\n?How much would the order cost with delivery?|$48/$53/$36/$42|1|24 bánh hạt nhân 1,50 đô cộng 12 bánh thường nhân 1 đô bằng 48 đô. Vượt ngưỡng 40 nên miễn phí giao.\n?What is the earliest way to obtain the order?|Pick it up at six/Wait for a van at seven/Go to the stall at five/Request delivery at midnight|3|Khách có thể tự nhận từ 6 giờ. Xe giao sớm nhất đến lúc 8 giờ, muộn hơn yêu cầu.\n@Conference guide and messages\nRoom Pine seats 18 and has a screen. Room Ash seats 30 and has no screen. Portable projectors must be booked by the previous afternoon.\nMika, 10:00 — Another eight delegates have joined our group of fifteen for today's workshop. Can we move out of Pine?\nDean, 10:04 — Ash is free. It's too late to request projection equipment. Could you circulate your slides beforehand?\nMika, 10:07 — Done. I've also told everyone to bring a charged laptop.\n?How many delegates are now expected?|23/15/18/30|2|Ban đầu 15 người, thêm 8 thành 23. Hai số 18 và 30 là sức chứa phòng.\n?Why is Pine no longer suitable?|It is too small./Its screen is broken./It lacks internet access./It is being renovated.|1|Pine chỉ có 18 chỗ so với 23 đại biểu. Ash đủ 30 chỗ.\n?What prevented Dean from obtaining a projector?|A booking deadline had passed./The room was locked./The fee was too high./The equipment had been sold.|1|Máy chiếu cần đặt từ chiều hôm trước. Hội thảo diễn ra ngay hôm nay nên đã quá hạn.\n?What does Mika mean by “Done”?|The slides have been shared./The meeting has ended./A projector has arrived./The batteries have been replaced.|4|Done đáp lại đề nghị circulate your slides của Dean. Việc nhắc mang laptop là hành động bổ sung sau also.","words":"records room|phòng lưu hồ sơ\nsecure storage|kho bảo mật\ncarts|xe đẩy\nscanned contracts|hợp đồng đã quét\nseeded rolls|bánh mì nhỏ phủ hạt\nsupplier|nhà cung cấp\nfill the order|đáp ứng đơn hàng\ndelegates|đại biểu\nbeforehand|trước đó\ncharged laptop|máy tính xách tay đã sạc pin","number":"03","guide":"Đọc 3 nhóm tài liệu. Đối chiếu các tin nhắn với bảng thông tin trước khi chọn."},
 {"name":"IELTS Academic · Reading","minutes":15,"course":2,"text":"@The sound of a recovering pond\nA. A pond can look reassuringly green within weeks of being restored. For ecologists, however, the return of plants is only part of the story. A dense fringe of reeds may hide water that supports very few animals. At Harlow Farm, researchers decided to listen beneath the surface as well as inspect it. They wanted to know whether a short recording could help them decide which ponds deserved a more detailed visit.\nB. The team selected sixteen ponds, half of which had recently been cleared of accumulated mud. They placed an underwater microphone at the same depth in each pond and recorded for ten minutes at dawn. An early attempt to compare recordings made at different times had proved misleading. Water beetles that were noisy in the morning often fell silent by midday, even though nets showed that they were still present.\nC. Simply counting sounds was no solution. One particularly active beetle could produce hundreds of clicks, while several species produced none that the equipment could detect. Instead, the team sorted sounds into broad categories, including clicks, whistles and low vibrations. They compared the number of categories in each recording with the variety of animals found in net samples from the same pond.\nD. In sheltered ponds the two measures generally rose together. Beside the main road, by contrast, recordings contained a persistent rumble. Passing lorries produced vibrations that travelled through the soil into the water. When the team removed the affected frequencies, it also lost some of the quieter animal signals. A low score near the road was therefore difficult to interpret.\nE. Farm staff now use the recordings to identify sudden changes rather than to produce a league table of ponds. When a normally varied recording contains just one kind of sound, staff first check the microphone. If it is working, they take a net sample. Listening has thus changed where the team spends its time without eliminating the need to get wet.\n?Which paragraph describes a check for equipment failure?|E/A/B/C/D|5|Đoạn E nêu bước kiểm tra micro trước khi lấy mẫu bằng lưới. Đây là cách loại trừ lỗi thiết bị.\n?Which paragraph gives a reason for standardising the recording time?|B/A/C/D/E|2|Đoạn B nói bọ nước có thể im lặng vào trưa dù vẫn hiện diện. So sánh khác giờ dễ dẫn đến kết luận sai.\n?Which paragraph explains how removing noise also removed useful information?|D/A/B/C/E|4|Đoạn D nêu việc lọc tần số bị nhiễu vô tình làm mất âm thanh yếu của động vật.\n?True, False or Not Given? All sixteen ponds had recently been cleared of mud.|False/True/Not Given|2|Half of which chỉ tám trong mười sáu ao. All khẳng định toàn bộ nên sai.\n?True, False or Not Given? The researchers purchased the microphones from a local supplier.|Not Given/True/False|2|Đoạn B cho biết cách đặt micro nhưng không đề cập nơi mua hay người bán.\n?True, False or Not Given? A single beetle could be responsible for hundreds of sounds.|True/False/Not Given|3|One particularly active beetle có thể tạo hundreds of clicks. Vì vậy số tiếng không phản ánh trực tiếp số cá thể.\n?True, False or Not Given? Staff now rank the ponds according to their recordings.|False/True/Not Given|5|Rather than to produce a league table phủ định việc xếp hạng. Mục tiêu hiện tại là phát hiện thay đổi đột ngột.\n?ONE WORD. The standard recordings began at ______.|dawn|2|At dawn là lúc bình minh. Midday là lúc nhiều con bọ im lặng.\n?ONE WORD. Vibrations from vehicles reached the ponds through the ______.|soil|4|Through the soil into the water nêu đường truyền từ xe tải qua đất tới nước.\n?ONE WORD. If the microphone works, staff collect a sample using a ______.|net|5|Take a net sample là dùng lưới lấy mẫu sau khi đã kiểm tra micro.","words":"reeds|cây sậy\nbeneath the surface|bên dưới mặt nước\naccumulated mud|bùn tích tụ\ndepth|độ sâu\nat dawn|lúc bình minh\nwater beetles|bọ cánh cứng sống dưới nước\nvibrations|rung động\npersistent rumble|tiếng ù trầm kéo dài\nfrequencies|các tần số\nleague table|bảng xếp hạng","number":"03","guide":"Đọc các đoạn A–E. Chọn đoạn, đánh giá nhận định rồi điền một từ lấy từ bài đọc."}
-].map((sheet,id)=>{
+].map(parseIndependentReading)
+function parseIndependentReading(sheet,id){
  const questions=[]
  let lines,title
  for(const line of sheet.text.split('\n')){
@@ -1173,7 +1616,7 @@ point out errors|chỉ ra lỗi`}
   }else lines.push(line)
  }
  return {...sheet,id,questions,terms:sheet.words.split('\n').map(x=>x.split('|'))}
-})
+}
 function extraPaper(id){
  const sheet=lingoIndependentReading[id],qs=sheet.questions
  const runs=desk.data.readingRuns??={}
@@ -1336,6 +1779,26 @@ function grammarReport(sheet,ok){
  const rows=Object.entries(groups).sort(([,a],[,b])=>a.right/a.n-b.right/b.n)
  return '<details><summary>Kết quả theo dạng câu</summary>'+rows.map(([k,g])=>'<p>'+k+' · '+g.right+'/'+g.n+'</p>').join('')+'</details>'+(rows[0][1].right<rows[0][1].n?'<button id="focusGrammar">Luyện thêm · '+rows[0][0]+'</button>':'')
 }
+for(const paper of [
+ {
+  "name": "TOEIC · Part 7",
+  "number": "04",
+  "course": 1,
+  "minutes": 15,
+  "guide": "Đọc bốn nhóm tài liệu. Với email và tin nhắn, đối chiếu cả thời điểm gửi và thông tin thay đổi.",
+  "text": "@Questions 1–3 · Message to exhibitors\nThe exhibition hall opens to visitors at ten on Sunday. Stallholders may drive into the courtyard between 7:00 and 8:15 to unload. Please move your vehicle to the school car park as soon as it is empty.\nA volunteer will take you to your table. Bring a tablecloth; the one in the publicity photograph belongs to the photographer. We have already put two folding chairs at each stall.\n?Who is the message intended for?|People displaying goods/School staff/Visitors buying tickets/Volunteer drivers|1|Stallholders là người trông gian hàng. Họ được hướng dẫn dỡ hàng trước khi khách vào, còn trường học chỉ là nơi gửi xe.\n?Where should a van be left during the event?|At the school/In the courtyard/By the hall entrance/Behind a stall|1|Sân chỉ dùng để dỡ hàng. Từ as soon as cho biết phải chuyển xe đến bãi của trường ngay khi dỡ xong.\n?What must exhibitors supply themselves?|A tablecloth/A photograph/Two chairs/A table|2|Bring a tablecloth yêu cầu tự mang khăn trải bàn. Khăn trong ảnh chỉ là đạo cụ, còn bàn và ghế đã có.\n@Questions 4–6 · Customer service exchange\n10:16 Lin: My lamps arrived this morning. The glass is fine but one of the brass stands is bent. Should I send both lamps back?\n10:19 Jo: No, just attach a picture of the damaged part here. I'll check our stock.\n10:25 Lin: Done. Can the replacement go to my shop? I won't be home next week.\n10:31 Jo: Of course. We have a spare stand in the right finish. Please enter the shop address in the secure form I've sent. There's no charge for delivery.\n?What problem does Lin report?|A damaged base/A missing bulb/Cracked glass/A late delivery|1|Brass stand là chân đèn bằng đồng và bent là bị cong. Lin xác nhận kính vẫn nguyên và không đề cập việc thiếu bóng hay giao trễ.\n?What has Lin most likely done by 10:25?|Uploaded a photograph/Returned two lamps/Entered a shop address/Paid a fee|3|Done trả lời yêu cầu ngay trước đó là đính kèm ảnh. Đến 10:31 Jo mới gửi biểu mẫu địa chỉ, không yêu cầu trả hàng.\n?What does Jo confirm is available?|A matching component/A refund in cash/A collection service/A different lamp model|4|A spare stand in the right finish là chân thay thế cùng kiểu hoàn thiện. Jo chỉ hứa gửi linh kiện, không đề nghị đổi cả đèn hay hoàn tiền.\n@Questions 7–9 · Internal memo and booking record\nMEMO · From 1 May, staff booking the recording booth for more than two hours must include a ten-minute ventilation break in each subsequent hour. The break counts towards the booked time.\nFor help with video equipment, reserve a technician at least two working days in advance. Audio-only users may borrow a microphone kit from reception without notice.\nBOOKING · 14 May, 1–4 p.m. · N. Silva · Audio interview · Please leave the microphone kit at the desk. I will bring my own headphones.\n?What is the purpose of the new break rule?|To let fresh air circulate/To allow equipment repairs/To give staff time for lunch/To prevent double bookings|1|Ventilation nghĩa là thông gió. Bản ghi nhớ không nêu việc sửa máy, ăn trưa hay trùng lịch.\n?How much booth time can Silva spend recording at most?|170 minutes/180 minutes/160 minutes/120 minutes|3|Từ 1 đến 4 giờ là 180 phút. Chỉ giờ thứ ba nằm sau hai giờ đầu nên phải trừ một lần nghỉ 10 phút trong thời gian đã đặt.\n?Why is advance technical assistance unnecessary for Silva?|Only sound will be recorded/A technician is attending the interview/The booking is under two hours/The studio has no cameras|2|Phiếu ghi Audio interview. Quy định đặt kỹ thuật viên trước hai ngày dành cho hỗ trợ video, còn bộ micro có thể mượn trực tiếp.\n@Questions 10–12 · Menu proof and follow-up email\nPROOF · Harbour Lunches · Soup and bread $8 · Add a salad for $3 · Delivery free for orders of $40 or more · Orders close at 11 a.m.\nEMAIL · To: Print team · Subject: One last correction\nOur courier has changed the minimum for free delivery to $45. Please update that line before printing. Keep the prices and deadline as shown. The new green logo looks much clearer than the old one. Send the first 100 copies to our pier kiosk and the remainder to head office.\n?What needs to be revised?|A delivery condition/The logo colour/A soup price/The order deadline|3|Minimum for free delivery là ngưỡng miễn phí giao hàng. Logo mới đã được khen, còn giá và giờ chốt được giữ nguyên.\n?Which order qualifies for free delivery under the revised terms?|Six soups with bread/Four soups with four salads/Five soups with bread/Three soups with three salads|1|Sáu suất giá 8 đô là 48 đô, vượt mốc mới 45. Các đơn còn lại lần lượt là 44, 40 và 33 đô, đều chưa đủ.\n?Where will the first batch of menus go?|To a kiosk by the pier/To the courier office/To headquarters/To the printer's shop|3|First 100 copies chỉ lô đầu gửi tới pier kiosk. Head office chỉ nhận số bản còn lại.",
+  "words": "unload|dỡ hàng\ntablecloth|khăn trải bàn\nfolding chairs|ghế gấp\nbent|bị cong\nspare stand|chân đế dự phòng\nventilation|thông gió\nsubsequent|tiếp theo\nin advance|trước\nminimum|mức tối thiểu\nremainder|phần còn lại"
+ },
+ {
+  "name": "IELTS Academic · Reading",
+  "course": 2,
+  "number": "04",
+  "minutes": 20,
+  "guide": "Đọc A–F. Câu 1–4 chọn đoạn, 5–9 chọn True, False hoặc Not Given. Câu 10–13 điền đúng một từ trong bài.",
+  "text": "@Reading passage · When a seed collection starts to change\nA. On a shelf in a regional seed bank, two foil packets bear the same name and collection date. A small envelope inside each gives the location of a single meadow. Yet planting the contents side by side may produce two visibly different groups of plants. The reason lies in a task that sounds deceptively straightforward: making fresh supplies of seed before the old ones lose their ability to germinate.\nB. Collections are normally held in cold, dry conditions, but storage merely slows deterioration. At intervals, technicians place a sample on moist paper and record how many seedlings emerge. A drop below a specified threshold triggers a decision about whether to grow a new generation. Simply ordering another survey of the meadow is rarely an adequate substitute. The population may have shifted uphill in response to warmer summers, or a road may now occupy the original site.\nC. In one trial, two teams received equal portions of a collection of wild peas. The first team had access to heated benches and moved every seedling into a pot as soon as its leaves appeared. The second had space for just one sowing outdoors. A cold spell killed many of the earliest shoots in the outdoor plot, leaving the late starters to provide most of the next crop. The gardeners had selected for later emergence without ever making a conscious choice between individual plants.\nD. A less obvious change can take place at harvest. Pods on a single plant rarely ripen together. If a collector makes just one visit, the earliest pods may already have burst, scattering their contents on the ground, while seeds in the greenest pods are still immature. One garden now fits a fine mesh sleeve over each stem. Air can pass through the material, but falling seeds remain inside. The sleeves have also cut the time staff spend searching the soil for small dark seeds.\nE. Even a large harvest can conceal a loss of diversity. In a pilot study, a handful of vigorous plants accounted for nearly half of all the seed collected. Mixing the entire yield would have allowed those plants to dominate the next generation. Instead, the gardeners kept the offspring of each parent separate until they could draw the same number from every family. Surplus seed went to schools for classroom demonstrations rather than back into the conservation collection.\nF. Such measures do not turn a renewed collection into an exact copy of its ancestor. For this reason some institutions retain a small reserve from the original gathering, even when germination rates are poor. New analytical methods may eventually allow researchers to extract useful information from material that cannot be grown. Meanwhile, a record of each intervention, from the heating of a bench to the date a sleeve was fitted, travels with the new packets. It is this history that tells a future user how much confidence to place in the name on the label.\n?Which paragraph describes equipment with an unexpected labour-saving benefit?|D/A/B/C/E/F|4|Đoạn D nêu hai lợi ích của túi lưới. Ngoài việc giữ hạt rơi, túi còn giúp nhân viên mất ít thời gian tìm hạt dưới đất.\n?Where does the writer explain why a return to the collection site might prove fruitless?|B/A/C/D/E/F|2|Cuối B nêu hai khả năng khiến chuyến đi vô ích là quần thể đã dịch lên cao hoặc đường đã xây trên địa điểm cũ.\n?Which paragraph gives an example of unequal contributions to a large seed crop?|E/A/B/C/D/F|5|Ở E chỉ vài cây khỏe tạo ra gần nửa số hạt. Tổng sản lượng lớn vì thế không bảo đảm tính đa dạng.\n?Which paragraph illustrates unintended selection caused by weather?|C/A/B/D/E/F|3|Đợt rét ở C làm chết phần lớn chồi sớm ngoài trời. Cây mọc muộn chiếm ưu thế dù người trồng không chủ ý chọn.\n?The two packets in the opening paragraph are labelled with different dates.|False/True/Not Given|1|Same name and collection date khẳng định hai gói ghi cùng ngày, trái với different dates.\n?Low temperatures prevent stored seeds from deteriorating altogether.|False/True/Not Given|2|Merely slows nghĩa là chỉ làm chậm. Altogether đòi hỏi quá trình suy giảm dừng hẳn nên nhận định sai.\n?The two teams began with equal shares of the pea collection.|True/False/Not Given|3|Equal portions đồng nghĩa equal shares. Sự khác biệt về điều kiện gieo xuất hiện sau khi chia hạt.\n?The mesh sleeves were manufactured locally.|Not Given/True/False|4|D mô tả vật liệu và cách dùng túi, không cho biết nơi sản xuất. Việc một khu vườn sử dụng túi không chứng minh túi được làm tại đó.\n?The schools paid the gardeners for the surplus seed.|Not Given/True/False|5|E chỉ nói hạt dư được chuyển cho trường để minh họa bài học. Không có thông tin bán hay tặng nên chưa thể kết luận về thanh toán.\n?Technicians count seedlings that appear on damp ______.|paper|2|Moist tương đương damp. Sau tính từ cần danh từ paper trong cụm moist paper.\n?The cover on each stem lets ______ move through it.|air|4|Air can pass through the material nói không khí xuyên qua được, trong khi hạt được giữ lại.\n?An identical number of seeds was taken from each ______.|family|5|The same number from every family được diễn đạt lại thành an identical number from each family.\n?Some institutions keep a small ______ of the first collection for future research.|reserve|6|Retain a small reserve nghĩa là giữ một lượng dự phòng. Original gathering chỉ đợt thu thập đầu tiên.",
+  "words": "meadow|đồng cỏ\ngerminate|nảy mầm\ndeterioration|sự suy giảm chất lượng\nthreshold|ngưỡng\nseedling|cây con\nharvest|vụ thu hoạch\nimmature|chưa trưởng thành\ndiversity|tính đa dạng\nsurplus|dư thừa\nintervention|sự can thiệp"
+ }
+])lingoIndependentReading.push(parseIndependentReading(paper,lingoIndependentReading.length))
 const independentWriting=[
  {prompt:'The table shows the percentage of households using four ways of buying groceries at least once a month in the town of Westmere. Households could use more than one method. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.',
  rows:[['Method','2010','2015','2020'],['Supermarket visit','88%','85%','79%'],['Local market','42%','40%','38%'],['Home delivery','8%','19%','36%'],['Click and collect','2%','12%','28%']],

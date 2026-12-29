@@ -751,6 +751,7 @@ possible · likely · probable|có thể, có khả năng cao|Possible chỉ kh�
  return `<section class="panel" id="reference"><h3>Tra cứu lý thuyết</h3>
  <p>Chọn một mục để luyện 2 câu có giải thích hoặc trộn cả 3 chương về thì, cấu trúc và từ gần nghĩa.</p>
  ${link('Ôn tổng hợp · 72 câu','practiceReference()')}
+ <div class="filters"><button onclick="desk.wordGroups(4)">3.000 kết hợp từ</button><button onclick="desk.wordGroups(3)">1.000 thành ngữ</button></div>
  <input id="refQuery" type="search" aria-label="Tìm lý thuyết" placeholder="Tìm thì, collocation, idiom…" oninput="filterReference(this.value)">
  <small role="status" id="referenceCount"></small>
  <p id="refLegend"><small>S = chủ ngữ · V = nguyên mẫu · V2 = quá khứ · V3 = quá khứ phân từ</small></p>
