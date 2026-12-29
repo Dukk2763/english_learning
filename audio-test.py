@@ -52,7 +52,7 @@ with sync_playwright() as pw:
     for i in (6,7):
         ev(f'examHome();gapListening({i})')
         play('dialog button:has-text("Nghe chậm")','say-')
-        page.fill('#quickAnswer',ev(f'lingoIndependentReading[{i}].terms[0][0]'))
+        page.fill('#quickAnswer',ev('Object.values(desk.data.quizzes).at(-1).qs[0].a'))
         page.tap('#quickForm button')
         assert 'Đúng' in page.inner_text('#quickResult')
         ev('desk.dialog.close()')

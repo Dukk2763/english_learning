@@ -25,7 +25,7 @@ with sync_playwright() as pw:
     keep('[zeroRun.pos,zeroRun.order,zeroRun.options,zeroRun.miss,zeroRun.locked,learning.days]')
     ev('show(0);zeroStart(0)')
     assert ev('zeroRun.pos===1&&zeroRun.locked')
-    ev('while(zeroRun.pos<8){if(!zeroRun.locked)zeroCheck(0);zeroAdvance()}zeroOrder(1)')
+    ev("while(zeroRun.mode!=='sort'&&zeroRun.pos<zeroRun.order.length-1){if(!zeroRun.locked)zeroCheck(0);zeroAdvance()}zeroOrder(1)")
     keep('[zeroRun.pos,zeroRun.picked,zeroRun.options]')
     ev("picStart(0,3);picAnswer('wrong');picNext()")
     p.fill('#picTyped','draft')
@@ -45,6 +45,7 @@ with sync_playwright() as pw:
     ev('examHome()')
     assert p.locator('.examShortcuts button').all_text_contents()==['324 đề cụm từ · 3 phút','THPT theo chuyên đề','Tạo đề theo kỹ năng','Luyện thi nhanh','Luyện theo mốc điểm']
     for n in range(5):
+        p.locator('.quickExam summary').tap()
         p.locator('.examShortcuts button').nth(n).tap()
         assert ev("!!document.querySelector('dialog[open]')||!document.querySelector('.examShortcuts')")
         ev("document.querySelectorAll('dialog[open]').forEach(d=>d.close());examHome()")

@@ -1,7 +1,7 @@
 const fs=require('fs'),assert=require('node:assert/strict')
-const NodeFilter={SHOW_TEXT:4},elements={},document={createElement(){return {append(){},querySelector(){return null},querySelectorAll(){return []}}},createTreeWalker(){return {nextNode(){return null}}},querySelectorAll(){return []},addEventListener(){},getElementById(id){return this.querySelector("#"+id)},querySelector(k){return elements[k]??={value:'',append(){},addEventListener(){},setAttribute(k,v){this[k]=v},querySelector(){return document.querySelector('path')},querySelectorAll(){return []},insertAdjacentHTML(){},scrollIntoView(){}}}},localStorage={lingoV1:'{"4":3}'},window={scrollTo(){}}
+const NodeFilter={SHOW_TEXT:4},elements={},addEventListener=()=>{},document={createElement(){return {append(){},querySelector(){return null},querySelectorAll(){return []}}},createTreeWalker(){return {nextNode(){return null}}},querySelectorAll(){return []},addEventListener(){},getElementById(id){return this.querySelector("#"+id)},querySelector(k){return elements[k]??={value:'',append(){},addEventListener(){},setAttribute(k,v){this[k]=v},querySelector(){return document.querySelector('path')},querySelectorAll(){return []},insertAdjacentHTML(){},scrollIntoView(){}}}},localStorage={lingoV1:'{"4":3}'},window={scrollTo(){}}
 eval(['data','art','library','bank','ai','original-papers','reading-sources','thpt','exam','learner','basics','picture-art','picture-extra','pictures','academic','skills-bank','app'].map(f=>fs.readFileSync(f+'.js','utf8')).join('\n')+`
-const flashTopics=topics,safe=escapeText,frontPage=()=>"",hub=()=>"",dashboard=()=>""
+const flashTopics=topics,phraseUnits=[],desk={after(){},shuffle:x=>[...x]},answerContext=()=>"",answerDetail=()=>"",choiceReview=()=>"",spokenBlock=()=>"",spokenFeedback=()=>"",safe=escapeText,frontPage=()=>"",hub=()=>"",dashboard=()=>""
 boot()
 assert.equal(scores[4],3)
 assert.equal(topics.length,45)

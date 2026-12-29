@@ -173,7 +173,7 @@ for(const t of tests)for(const b of t.sections[1].blocks)if(b.body){
 }
 for(const b of [...extraReading,...academicBank[1]])if(readingMarkup(b.text).includes('readHint'))counts[4]++
 if(hints.length!==4||hints.some(([year,n,hint,k])=>k!==4||n!==(year==='2025'?3:4)||!hint.includes(year==='2025'?'câu 27':'câu 20')))throw Error(JSON.stringify(hints))
-if(counts.join()!=='24,440,80,60,10')throw Error(counts)
+if(counts.join()!=='24,462,80,63,10')throw Error(counts)
 return counts
  }"""))
  print(ev("""()=>{

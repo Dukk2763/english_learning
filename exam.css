@@ -79,7 +79,8 @@ nav{gap:21px}audio{display:block;width:100%;margin:12px 0}input[type=radio],inpu
 .night{color-scheme:dark;background:#0c1c22}
 .night body{background:#0c1c22;color:#edf7f6}
 .night :is(header,.panel,.card,.item,.lookup,.timerbar,.studyLinks button,.medals>div,.picWord section,.quiz article,.hero,.lesson,.filters button,.tag,.tool,.hub,.bars,table,td,th){background:#152c34;color:#ebf6f3;border-color:#35545c}
-.night :is(h1,h2,h3,h4,.brand,.wordType,.ipa,.picSentence,.studyLinks b,summary,.link,a,.bar button,.filters button.active,#clock){color:#8de7cc}
+.night :is(h1,h2,h3,h4,.brand,.wordType,.ipa,.picSentence,.studyLinks b,summary,.link,a,.bar button,.filters button.active){color:#8de7cc}
+.night #clock{color:#8de7cc}
 .night :is(small,p,.medals small,nav button){color:#c5d9db}
 .night :is(input,textarea,select){background:#102127;color:white;border-color:#54727c}
 .night :is(.item:hover,.studyLinks button:hover,.medals .earned,.good,.step,.filters button.active,.tool[aria-pressed=true]){background:#18483f;color:#acffe1}
@@ -1073,8 +1074,8 @@ main .answerMap:not([open]):has(+#examBlank),main .answerMap:not([open])+#examBl
 main .answerMap:not([open])+#examBlank{text-align:center;padding-inline:3px}
 main .answerMap summary{align-content:center;min-height:46px;cursor:pointer}
 @media(max-width:760px){
- body>header .bar{column-gap:0!important}
- body>header .bar :is(button.tool,#mobileMenu){width:clamp(34px,10.5vw,44px);min-width:0;padding:0}
+ body>header .bar{column-gap:clamp(2px,1vw,4px)!important}
+ body>header .bar :is(button.tool,#mobileMenu){width:clamp(30px,9.2vw,44px);min-width:0;padding:0}
  body>header .bar button.avatar{margin-left:0}
  main .quiz>.row{gap:4px;align-items:center;flex-wrap:wrap}
  main .quiz>.row h2{font-size:1.2rem}
@@ -1131,3 +1132,17 @@ html.night main .sentenceCard form button.primary{background:#a5ead4;color:#1037
 .spokenReview strong{color:var(--accent);font-size:.9rem}
 .spokenReview p{margin:4px 0 14px;line-height:1.65;white-space:pre-line}
 .spokenReview p:last-child{margin-bottom:0}
+
+/* Dark mode contrast, alignment and spacing fixes */
+html.night main .studyNav a.practiceLink{color:var(--paper)}
+html.night .track{background:var(--edge)}
+html.night .track div{background:var(--accent)}
+html.night main #examTabs button.active{background:var(--accent);color:var(--paper)}
+.grid>.card{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0}
+.continueStudy{justify-content:space-between;margin:16px 0}
+.continueStudy>span{flex:1}
+main>button.link:first-child{margin-top:16px}
+#reference #refQuery{margin-top:12px}
+.studyNav+.link{margin:12px 0}
+#examGroup{margin-top:20px}
+
