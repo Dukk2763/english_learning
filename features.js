@@ -855,7 +855,7 @@ const lingoFeatures=(()=>{
   throw Error('Mã đồng bộ không hợp lệ (cần bắt đầu bằng LINGO1: hoặc LINGO1Z:).')
  }
 
- // Compact deterministic QR-style visual matrix + standard QR Code (Version 2-6 Byte mode, ECC-L)
+ // ISO/IEC 18004 QR Code encoder (Versions 1-9, Byte mode, ECC-L, up to 230 bytes)
  const QR=(()=>{
   const EXP=new Uint8Array(512),LOG=new Uint8Array(256)
   for(let i=0,x=1;i<255;i++){EXP[i]=x;EXP[i+255]=x;LOG[x]=i;x=x&128?(x<<1)^285:x<<1}
@@ -863,14 +863,17 @@ const lingoFeatures=(()=>{
   const polyMul=(p,q)=>{const r=new Uint8Array(p.length+q.length-1);for(let i=0;i<p.length;i++)for(let j=0;j<q.length;j++)r[i+j]^=gfMul(p[i],q[j]);return r}
   const rsGen=n=>{let g=new Uint8Array([1]);for(let i=0;i<n;i++)g=polyMul(g,new Uint8Array([1,EXP[i]]));return g}
   const rsEcc=(data,n)=>{const g=rsGen(n),r=new Uint8Array(n);for(const b of data){const f=b^r[0];r.copyWithin(0,1);r[n-1]=0;for(let i=0;i<n;i++)r[i]^=gfMul(g[i+1],f)}return r}
-  // Version specs for ECC-L (single block versions 1..5: cap bytes, ecc len, align positions)
   const VER=[
    null,
-   {cap:17,cw:19,ecc:7,align:[]},
-   {cap:32,cw:34,ecc:10,align:[6,18]},
-   {cap:53,cw:55,ecc:15,align:[6,22]},
-   {cap:78,cw:80,ecc:20,align:[6,26]},
-   {cap:106,cw:108,ecc:26,align:[6,30]}
+   {cap:17,cw:19,ecc:7,blocks:1,align:[],vinfo:0},
+   {cap:32,cw:34,ecc:10,blocks:1,align:[6,18],vinfo:0},
+   {cap:53,cw:55,ecc:15,blocks:1,align:[6,22],vinfo:0},
+   {cap:78,cw:80,ecc:20,blocks:1,align:[6,26],vinfo:0},
+   {cap:106,cw:108,ecc:26,blocks:1,align:[6,30],vinfo:0},
+   {cap:134,cw:136,ecc:18,blocks:2,align:[6,34],vinfo:0},
+   {cap:154,cw:156,ecc:20,blocks:2,align:[6,22,38],vinfo:0x07c94},
+   {cap:192,cw:194,ecc:24,blocks:2,align:[6,24,42],vinfo:0x085bc},
+   {cap:230,cw:232,ecc:30,blocks:2,align:[6,26,46],vinfo:0x09a99}
   ]
   function makeSvg(text){
    const bytes=new TextEncoder().encode(text)
@@ -887,30 +890,52 @@ const lingoFeatures=(()=>{
    const cw=new Uint8Array(spec.cw)
    for(let i=0;i<bits.length/8;i++)for(let b=0;b<8;b++)cw[i]=(cw[i]<<1)|bits[i*8+b]
    for(let i=bits.length/8,pad=0;i<spec.cw;i++,pad^=1)cw[i]=pad?17:236
-   const full=new Uint8Array(spec.cw+spec.ecc)
-   full.set(cw);full.set(rsEcc(cw,spec.ecc),spec.cw)
+
+   // Split into blocks & interleave data + RS ECC codewords
+   const blen=spec.cw/spec.blocks
+   const dBlocks=[],eBlocks=[]
+   for(let b=0;b<spec.blocks;b++){
+    const slice=cw.slice(b*blen,(b+1)*blen)
+    dBlocks.push(slice)
+    eBlocks.push(rsEcc(slice,spec.ecc))
+   }
+   const full=[]
+   for(let i=0;i<blen;i++)for(let b=0;b<spec.blocks;b++)full.push(dBlocks[b][i])
+   for(let i=0;i<spec.ecc;i++)for(let b=0;b<spec.blocks;b++)full.push(eBlocks[b][i])
 
    const m=Array.from({length:size},()=>new Int8Array(size).fill(-1))
    const setF=(r,c,val)=>{if(r>=0&&r<size&&c>=0&&c<size)m[r][c]=val}
    const finder=(r0,c0)=>{for(let r=-1;r<=7;r++)for(let c=-1;c<=7;c++){const inside=r>=0&&r<=6&&c>=0&&c<=6,ring=r===0||r===6||c===0||c===6,core=r>=2&&r<=4&&c>=2&&c<=4;setF(r0+r,c0+c,inside&&(ring||core)?1:0)}}
    finder(0,0);finder(0,size-7);finder(size-7,0)
    for(let i=8;i<size-8;i++){m[6][i]=i%2?0:1;m[i][6]=i%2?0:1}
-   if(spec.align.length){
-    const p=spec.align[1]
-    for(let r=-2;r<=2;r++)for(let c=-2;c<=2;c++)m[p+r][p+c]=Math.max(Math.abs(r),Math.abs(c))===1?0:1
+   for(const ar of spec.align)for(const ac of spec.align){
+    if((ar<9&&ac<9)||(ar<9&&ac>size-9)||(ar>size-9&&ac<9))continue
+    for(let dr=-2;dr<=2;dr++)for(let dc=-2;dc<=2;dc++)m[ar+dr][ac+dc]=Math.max(Math.abs(dr),Math.abs(dc))===1?0:1
    }
    m[size-8][8]=1
-   // Reserve format info cells
-   for(let i=0;i<9;i++){if(m[8][i]===-1)m[8][i]=0;if(m[i][8]===-1)m[i][8]=0}
-   for(let i=0;i<8;i++){if(m[8][size-1-i]===-1)m[8][size-1-i]=0;if(m[size-1-i][8]===-1)m[size-1-i][8]=0}
 
-   // Place data bits with mask 0 ((r+c)%2===0)
-   let bi=0
+   // Reserve format info cells
+   const fmtCols1=[0,1,2,3,4,5,7,8],fmtRows1=[7,5,4,3,2,1,0]
+   for(const c of fmtCols1)m[8][c]=0
+   for(const r of fmtRows1)m[r][8]=0
+   for(let i=0;i<7;i++)m[size-1-i][8]=0
+   for(let i=0;i<8;i++)m[8][size-8+i]=0
+
+   // Version info for V7+
+   if(spec.vinfo){
+    for(let i=0;i<18;i++){
+     const bit=(spec.vinfo>>i)&1
+     const r=Math.floor(i/3),c=size-11+(i%3)
+     m[r][c]=bit;m[c][r]=bit
+    }
+   }
+
+   // Place data bits in zigzag with mask 0 ((r+c)%2===0)
+   let bi=0,upward=true
    for(let col=size-1;col>0;col-=2){
     if(col===6)col--
-    const up=((size-1-col)/2)%2===0
     for(let step=0;step<size;step++){
-     const r=up?size-1-step:step
+     const r=upward?size-1-step:step
      for(let d=0;d<2;d++){
       const c=col-d
       if(m[r][c]===-1){
@@ -920,13 +945,15 @@ const lingoFeatures=(()=>{
       }
      }
     }
+    upward=!upward
    }
-   // Format info for ECC-L (01) + Mask 0 (000) -> 111011111000100
+
+   // Write 15-bit format info for ECC-L (01) + Mask 0 (000) = 111011111000100
    const fmt=0b111011111000100
-   for(let i=0;i<6;i++){const b=(fmt>>(14-i))&1;m[8][i]=b;m[size-1-i][8]=b}
-   m[8][7]=(fmt>>8)&1;m[8][8]=(fmt>>7)&1;m[7][8]=(fmt>>6)&1
-   m[size-7][8]=(fmt>>8)&1;m[8][size-8]=(fmt>>7)&1
-   for(let i=0;i<6;i++){const b=(fmt>>i)&1;m[i][8]=b;m[8][size-1-i]=b}
+   for(let i=0;i<8;i++)m[8][fmtCols1[i]]=(fmt>>(14-i))&1
+   for(let i=0;i<7;i++)m[fmtRows1[i]][8]=(fmt>>(6-i))&1
+   for(let i=0;i<7;i++)m[size-1-i][8]=(fmt>>(14-i))&1
+   for(let i=0;i<8;i++)m[8][size-8+i]=(fmt>>(7-i))&1
 
    let rects=''
    for(let r=0;r<size;r++)for(let c=0;c<size;c++)if(m[r][c]===1)rects+=`<rect x="${c+4}" y="${r+4}" width="1" height="1"/>`

@@ -1631,7 +1631,7 @@ function patternPage(n,m){
  const pos=lessons.indexOf(topic)
  const group=x=>x.i<60?'Nền tảng':x.title
  const groups=[...new Set(lessons.map(group))]
- const header=`<button class="link" onclick="studyHub.units(${course})">Cấu trúc theo tình huống →</button><div class="patternCourse">${tabs(names,course,j=>j*20+','+mode)}</div><div class="patternNav">
+ const header=`<div class="patternCourse">${tabs(names,course,j=>j*20+','+mode)}</div><div class="patternNav">
  <select aria-label="Chọn chủ đề" onchange="lab('patterns',+this.value,${mode})">${groups.map(g=>`<option value="${lessons.find(x=>group(x)===g).i}" ${group(topic)===g?'selected':''}>${safe(g)}</option>`).join('')}</select>
  <select aria-label="Chọn bài" onchange="lab('patterns',+this.value,${mode})">${lessons.map((x,j)=>group(x)===group(topic)?`<option value="${x.i}" ${x===topic?'selected':''}>${j+1}. ${safe(x.i<60?x.title:x.en.replace('~','___'))} · ${best(x.i)}/8</option>`:'').join('')}</select>
  <div class="lessonSteps">

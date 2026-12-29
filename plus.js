@@ -582,7 +582,7 @@ function frontPage(total,next){
  const note=lesson?lesson.type+' · '+lesson.q.length+' câu hỏi':z<36?zeroUnits[z].rule:z<42?'Đọc đoạn văn ngắn và trả lời câu hỏi.':'Bạn đã hoàn thành 42 bài nền tảng. Chọn bài tiếp theo trong khóa cơ bản.'
  const open=lesson?'intro('+next+')':'zeroOpen('+z+')'
  const tracks=[['Tiếng Anh từ số 0','Pre-A1','zeroHome()',zeroCount(),42],...names.map((n,i)=>[n,['A1 – A2','Listening & Reading','Academic'][i],'course('+i+')',count(i),groups[i].length])]
- const links=[['Phiên học 15 phút','lingoFeatures.dailySession()','Tự chọn theo điểm yếu'],['Nghe rảnh tay','lingoFeatures.handsFree()','Playlist · Tai nghe'],['Chấm phát âm từng từ','lingoFeatures.pronounce()','Web Speech · Không cần AI'],['Hội thoại phản xạ','lingoFeatures.roleplay()','6 tình huống thực tế'],['Đồng bộ nhanh QR','lingoFeatures.quickSync()','Máy tính ↔ Điện thoại'],['Luyện theo mốc điểm',"lab('scores')",'TOEIC · IELTS'],['Từ vựng và cấu trúc',"lab('patterns')",patternTopics.length+' bài'],['Từ vựng bằng hình ảnh','picHome()',picWords.length.toLocaleString('vi-VN')+' từ'],['Phát âm IPA',"lab('ipa')",'44 âm'],['Mẫu câu thông dụng',"lab('sentences')",'10.000 câu'],['Ôn thẻ từ','flashHome()',deck.filter(due).length+' đến hạn'],['Thi thử có tính giờ','examHome()',tests.length+' đề'],['Lịch học',"lab('plan')",'30 – 90 ngày']]
+ const links=[['Phiên học 15 phút','lingoFeatures.dailySession()','Tự chọn theo điểm yếu'],['Luyện theo mốc điểm',"lab('scores')",'TOEIC · IELTS'],['Từ vựng và cấu trúc',"lab('patterns')",patternTopics.length+' bài'],['Từ vựng bằng hình ảnh','picHome()',picWords.length.toLocaleString('vi-VN')+' từ'],['Phát âm IPA',"lab('ipa')",'44 âm'],['Mẫu câu thông dụng',"lab('sentences')",'10.000 câu'],['Ôn thẻ từ','flashHome()',deck.filter(due).length+' đến hạn'],['Thi thử có tính giờ','examHome()',tests.length+' đề'],['Lịch học',"lab('plan')",'30 – 90 ngày']]
  return `<div class="front">
  <section class="opening zeroBanner">
  <div class="lessonLead"><div class="chapter">${courseName} <span>/</span> ${lesson?'Bài '+(groups[lesson.course].indexOf(next)+1):z<42?'Bài '+(z+1)+' trong 42':'A1'}</div>
@@ -851,7 +851,7 @@ function lab(k='',n=k==='scores'?preferredBand():0,m=0){
   const count={read:100,dialog:100,grammar:grammarSteps.length,sentences:wordData.pairs.length,ipa:44}[k]
   currentPlus.errorKey=[k,n%count,k==='ipa'?contrasts[n%44].indexOf(currentPlus.target)+1:k==='grammar'?0:m].join(':')
  }
- render('<div class="quiz">'+back(item?'lab()':'show(0)',item?'Bảng học tập':'Trang chủ')+heading(title)+activityGuide(k,m)+(k==='patterns'?link('400 mẫu kết hợp bổ sung','desk.framesPage()'):k==='read'?link('Thêm 300 bài từ thư viện kỹ năng','desk.readShelf()'):k==='dialog'?link('200 bài nghe theo vai từ đề TOEIC','desk.conversation()'):'')+body+'</div>')
+ render('<div class="quiz">'+back(item?'lab()':'show(0)',item?'Bảng học tập':'Trang chủ')+heading(title)+activityGuide(k,m)+(k==='read'?link('Thêm 300 bài từ thư viện kỹ năng','desk.readShelf()'):k==='dialog'?link('200 bài nghe theo vai từ đề TOEIC','desk.conversation()'):'')+body+'</div>')
  if(k==='patterns'){
   bindPattern()
   if(changingPattern&&!restoring)main.querySelector('.patternNav')?.scrollIntoView({block:'start'})

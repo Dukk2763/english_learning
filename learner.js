@@ -25,8 +25,30 @@ function daily(){
  return `<section class="panel"><div class="row"><h3>Hôm nay · ${n}/${learning.goal} lượt</h3><label>Mục tiêu <select onchange="learning.goal=+this.value;saveLearning();show(page)">${[5,10,20,30,50].map(g=>'<option '+(g===learning.goal?'selected':'')+'>'+g+'</option>').join('')}</select></label></div>${track(Math.min(4,n*4/learning.goal))}<p>${streak} ngày học liên tiếp · ${deck.filter(due).length} thẻ đến hạn · ${Object.keys(learning.errors).length} câu cần sửa</p><small>Mỗi câu luyện tập, lượt ôn thẻ hoặc đoạn chép đúng được tính một lượt. Thi thử tính riêng.</small></section>`
 }
 function learnHome(){
- const entries=[['Phiên học thông minh 15 phút','Tự gom thẻ đến hạn, bài học và luyện nghe theo điểm yếu','lingoFeatures.dailySession()'],['Chế độ Nghe rảnh tay','Phát liên tục kiểu podcast, hỗ trợ nút tai nghe Bluetooth','lingoFeatures.handsFree()'],['Chấm phát âm từng từ','Tô màu từng từ đúng/sai bằng micro trình duyệt, không cần AI','lingoFeatures.pronounce()'],['Hội thoại phản xạ (Offline)','6 tình huống giao tiếp rẽ nhánh có đếm giờ phản xạ','lingoFeatures.roleplay()'],['Đồng bộ nhanh QR / Mã ngắn','Chuyển tiến độ giữa máy tính và điện thoại trong 5 giây','lingoFeatures.quickSync()'],['Kiểm tra đầu vào','15 câu ngữ pháp · Gợi ý bài cần học','placement()'],['Thẻ ghi nhớ',`${deck.length.toLocaleString("vi-VN")} thẻ · ${flashTopics.length} chủ đề · Ôn theo lịch`,'flashHome()'],['Sổ câu sai','Làm lại từng câu chưa nắm vững','mistakes()'],['Nghe chép chính tả','1.000 đoạn nghe · Chỉnh tốc độ và luyện nói theo','dictHome()'],['Chấm bài AI','Phát âm · IELTS Writing và Speaking','studio()'],['Shadowing','So sánh bản thu và câu mẫu',"lab('shadow')"],['Hội thoại với AI','Luyện nói hoặc viết theo tình huống',"lab('chat')"],['Kiểm tra tổng hợp','Cuối chương và cuối khóa',"lab('tests')"],['Thử thách cùng bạn','Nhiệm vụ và xếp hạng theo nhóm',"lab('friends')"]]
- panelPage('','Góc tự học',hub()+daily()+entries.map(([n,h,f],i)=>`<button class="item" onclick="${f}"><b>${String(i+1).padStart(2,'0')}</b><span>${n}<small>${h}</small></span>${arrow}</button>`).join(''))
+ const groups=[
+  ['Luyện tập thông minh',[
+   ['Phiên học thông minh 15 phút','Tự gom thẻ đến hạn, bài học và luyện nghe theo điểm yếu','lingoFeatures.dailySession()'],
+   ['Chế độ Nghe rảnh tay','Phát liên tục kiểu podcast, hỗ trợ nút tai nghe Bluetooth','lingoFeatures.handsFree()'],
+   ['Chấm phát âm từng từ','Tô màu từng từ đúng/sai bằng micro trình duyệt, không cần AI','lingoFeatures.pronounce()'],
+   ['Hội thoại phản xạ (Offline)','6 tình huống giao tiếp rẽ nhánh có đếm giờ phản xạ','lingoFeatures.roleplay()']
+  ]],
+  ['Ôn tập cốt lõi',[
+   ['Kiểm tra đầu vào','15 câu ngữ pháp · Gợi ý bài cần học','placement()'],
+   ['Thẻ ghi nhớ',`${deck.length.toLocaleString("vi-VN")} thẻ · ${flashTopics.length} chủ đề · Ôn theo lịch`,'flashHome()'],
+   ['Sổ câu sai','Làm lại từng câu chưa nắm vững','mistakes()'],
+   ['Nghe chép chính tả','1.000 đoạn nghe · Chỉnh tốc độ và luyện nói theo','dictHome()'],
+   ['Shadowing','So sánh bản thu và câu mẫu',"lab('shadow')"]
+  ]],
+  ['Mở rộng & Đồng bộ',[
+   ['Đồng bộ nhanh QR / Mã ngắn','Chuyển tiến độ giữa máy tính và điện thoại trong 5 giây','lingoFeatures.quickSync()'],
+   ['Kiểm tra tổng hợp','Cuối chương và cuối khóa',"lab('tests')"],
+   ['Chấm bài AI','Phát âm · IELTS Writing và Speaking','studio()'],
+   ['Hội thoại với AI','Luyện nói hoặc viết theo tình huống',"lab('chat')"],
+   ['Thử thách cùng bạn','Nhiệm vụ và xếp hạng theo nhóm',"lab('friends')"]
+  ]]
+ ]
+ const html=groups.map(([title,rows])=>`<h3 style="margin:20px 0 8px">${title}</h3>`+rows.map(([n,h,f],i)=>`<button class="item" onclick="${f}"><b>${String(i+1).padStart(2,'0')}</b><span>${n}<small>${h}</small></span>${arrow}</button>`).join('')).join('')
+ panelPage('','Góc tự học',hub()+daily()+html)
 }
 function starButton(k){
  return `<button class="link" aria-pressed="${!!learning.stars[k]}" onclick="toggleStar(${k},this)">${learning.stars[k]?'★ Đã lưu':'☆ Lưu từ'}</button>`
