@@ -38534,4 +38534,126 @@ const extraWords=[
   "t": 373,
   "i": 9
  }
+,
+
+ {
+  "id": 3740,
+  "en": "vintage car",
+  "vi": "xe hơi cổ",
+  "ipa": "ˈvɪntɪdʒ kɑːr",
+  "example": "Dad rents out his vintage car for weddings.",
+  "translation": "Bố cho thuê chiếc xe hơi cổ của mình để chở khách trong đám cưới.",
+  "level": 0,
+  "title": "Vật dụng và cảnh vật quanh ta",
+  "t": 374,
+  "i": 0
+ },
+ {
+  "id": 3741,
+  "en": "roller coaster",
+  "vi": "tàu lượn siêu tốc",
+  "ipa": "ˈroʊlər ˌkoʊstər",
+  "example": "I closed my eyes as the roller coaster reached the top.",
+  "translation": "Tôi nhắm mắt khi tàu lượn siêu tốc lên đến đỉnh.",
+  "level": 0,
+  "title": "Vật dụng và cảnh vật quanh ta",
+  "t": 374,
+  "i": 1
+ },
+ {
+  "id": 3742,
+  "en": "pink roses",
+  "vi": "hoa hồng phấn",
+  "ipa": "pɪŋk ˈroʊzɪz",
+  "example": "She put a vase of pink roses on the dressing table.",
+  "translation": "Cô ấy đặt một bình hoa hồng phấn trên bàn trang điểm.",
+  "level": 0,
+  "title": "Vật dụng và cảnh vật quanh ta",
+  "t": 374,
+  "i": 2
+ },
+ {
+  "id": 3743,
+  "en": "spiral staircase",
+  "vi": "cầu thang xoắn ốc",
+  "ipa": "ˈspaɪrəl ˈsterkeɪs",
+  "example": "A narrow spiral staircase leads to the roof.",
+  "translation": "Một cầu thang xoắn ốc hẹp dẫn lên sân thượng.",
+  "level": 0,
+  "title": "Vật dụng và cảnh vật quanh ta",
+  "t": 374,
+  "i": 3
+ },
+ {
+  "id": 3744,
+  "en": "glass dome",
+  "vi": "mái vòm kính",
+  "ipa": "ɡlæs doʊm",
+  "example": "Sunlight pours through the glass dome at noon.",
+  "translation": "Buổi trưa, ánh nắng tràn qua mái vòm kính.",
+  "level": 0,
+  "title": "Vật dụng và cảnh vật quanh ta",
+  "t": 374,
+  "i": 4
+ },
+ {
+  "id": 3745,
+  "en": "airplane wing",
+  "vi": "cánh máy bay",
+  "ipa": "ˈerpleɪn wɪŋ",
+  "example": "I could see the lights on the airplane wing from my seat.",
+  "translation": "Từ chỗ ngồi, tôi nhìn thấy đèn trên cánh máy bay.",
+  "level": 0,
+  "title": "Vật dụng và cảnh vật quanh ta",
+  "t": 374,
+  "i": 5
+ },
+ {
+  "id": 3746,
+  "en": "open parachute",
+  "vi": "dù đã bung",
+  "ipa": "ˈoʊpən ˈpærəʃuːt",
+  "example": "We spotted an open parachute above the beach.",
+  "translation": "Chúng tôi trông thấy một chiếc dù đã bung trên bãi biển.",
+  "level": 0,
+  "title": "Vật dụng và cảnh vật quanh ta",
+  "t": 374,
+  "i": 6
+ },
+ {
+  "id": 3747,
+  "en": "over-ear headphones",
+  "vi": "tai nghe chụp tai",
+  "ipa": "ˌoʊvər ˈɪr ˈhedfoʊnz",
+  "example": "These over-ear headphones fit comfortably over my glasses.",
+  "translation": "Đeo kính rồi mà tôi vẫn thấy đôi tai nghe chụp tai này rất thoải mái.",
+  "level": 0,
+  "title": "Vật dụng và cảnh vật quanh ta",
+  "t": 374,
+  "i": 7
+ },
+ {
+  "id": 3748,
+  "en": "red running shoes",
+  "vi": "giày chạy bộ màu đỏ",
+  "ipa": "red ˈrʌnɪŋ ʃuːz",
+  "example": "I left my red running shoes in the locker room.",
+  "translation": "Tôi để quên đôi giày chạy bộ màu đỏ trong phòng thay đồ.",
+  "level": 0,
+  "title": "Vật dụng và cảnh vật quanh ta",
+  "t": 374,
+  "i": 8
+ },
+ {
+  "id": 3749,
+  "en": "stuffed animals",
+  "vi": "thú nhồi bông",
+  "ipa": "stʌft ˈænɪməlz",
+  "example": "The twins lined up their stuffed animals on a bench.",
+  "translation": "Hai bé sinh đôi xếp thú nhồi bông thành hàng trên ghế dài.",
+  "level": 0,
+  "title": "Vật dụng và cảnh vật quanh ta",
+  "t": 374,
+  "i": 9
+ }
 ]

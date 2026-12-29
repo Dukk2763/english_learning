@@ -166,12 +166,12 @@ function examHome(){
  <button onclick="desk.drills()">Luyện thi nhanh</button>
  <button onclick="lab('scores')">Luyện theo mốc điểm</button>
  </div></details>
- <details class="examInstructions"><summary>Cấu trúc đề và cách tính giờ</summary><p>TOEIC có 14 đề tự luyện, IELTS có 15 đề. Mỗi kỳ thi có thêm 10 bộ phối lại. Đề từ 21 trở đi biên soạn riêng, có đủ các phần, dùng giọng tổng hợp và có bài nghe và bài đọc ngắn hơn đề thi thật. Bộ 11–20 dùng lại câu hỏi, bài đọc và âm thanh của đề 1–10. Nguồn được ghi ở mỗi nhóm câu. Đề 3–10 dùng giọng tổng hợp và có một số dạng câu, cấu trúc bài đọc lặp lại. · Bạn có thể làm các kỹ năng theo thứ tự tùy chọn. Đổi kỹ năng trong đề sẽ tạm dừng phần cũ. Chuyển tab trình duyệt vẫn tính giờ. Mỗi kỹ năng bắt đầu khi bạn bấm vào thi. Bài làm gần nhất lưu trong trình duyệt này.</p></details>
+ <details class="examInstructions"><summary>Cấu trúc đề và cách tính giờ</summary><p>TOEIC có 15 đề tự luyện, IELTS có 16 đề. Mỗi kỳ thi có thêm 10 bộ phối lại. Đề từ 21 trở đi biên soạn riêng, có đủ các phần, dùng giọng tổng hợp và có bài nghe và bài đọc ngắn hơn đề thi thật. Bộ 11–20 dùng lại câu hỏi, bài đọc và âm thanh của đề 1–10. Nguồn được ghi ở mỗi nhóm câu. Đề 3–10 dùng giọng tổng hợp và có một số dạng câu, cấu trúc bài đọc lặp lại. · Bạn có thể làm các kỹ năng theo thứ tự tùy chọn. Đổi kỹ năng trong đề sẽ tạm dừng phần cũ. Chuyển tab trình duyệt vẫn tính giờ. Mỗi kỹ năng bắt đầu khi bạn bấm vào thi. Bài làm gần nhất lưu trong trình duyệt này.</p></details>
  <div class="filters" id="examTabs">${['Tất cả','TOEIC','IELTS','THPT'].map((x,i)=>'<button class="'+(i?'':'active')+'" onclick="desk.examTab('+i+')">'+x+'</button>').join('')}</div><section data-paper="3">${skillPaperMenu(3)}<h3>Đề THPT độc lập</h3><div class="filters">${Object.entries(independentSheets).map(([code,p])=>`<button onclick="schoolPaper(${code})">${p.name} · 40 câu</button>`).join('')}</div><h3>Tiếng Anh THPT theo năm</h3>
  <div class="filters">${schoolPapers.map(p=>`<button onclick="schoolPaper(${p.year},false,true)">${p.year}</button>`).join('')}</div>
  <details><summary>30 đề cụm từ · 5 phút mỗi đề</summary><div class="filters">${typeof flashTopics==='undefined'?'':flashTopics.slice(645,675).map((t,i)=>`<button onclick="schoolPaper(${i+1},true)">${i+1}. ${t.title.slice(10)}</button>`).join('')}</div></details>
  </section><h3 id="examGroup">TOEIC và IELTS</h3>
- <div class="filters"><button data-extra-course="1" onclick="openExam(48)">TOEIC 24 · 200 câu</button><button data-extra-course="2" onclick="openExam(47)">IELTS 25 · 4 kỹ năng</button><button data-extra-course="1" onclick="openExam(46)">TOEIC 23 · 200 câu</button><button data-extra-course="2" onclick="openExam(45)">IELTS 24 · 4 kỹ năng</button><button data-extra-course="2" onclick="openExam(44)">IELTS 23 · 4 kỹ năng</button><button data-extra-course="1" onclick="openExam(42)">TOEIC 22 · 200 câu</button><button data-extra-course="2" onclick="openExam(43)">IELTS 22 · 4 kỹ năng</button><button data-extra-course="1" onclick="openExam(40)">TOEIC 21 · 200 câu</button><button data-extra-course="2" onclick="openExam(41)">IELTS 21 · 4 kỹ năng</button></div>
+ <div class="filters"><button data-extra-course="1" onclick="openExam(50)">TOEIC 25 · 200 câu</button><button data-extra-course="2" onclick="openExam(49)">IELTS 26 · 4 kỹ năng</button><button data-extra-course="1" onclick="openExam(48)">TOEIC 24 · 200 câu</button><button data-extra-course="2" onclick="openExam(47)">IELTS 25 · 4 kỹ năng</button><button data-extra-course="1" onclick="openExam(46)">TOEIC 23 · 200 câu</button><button data-extra-course="2" onclick="openExam(45)">IELTS 24 · 4 kỹ năng</button><button data-extra-course="2" onclick="openExam(44)">IELTS 23 · 4 kỹ năng</button><button data-extra-course="1" onclick="openExam(42)">TOEIC 22 · 200 câu</button><button data-extra-course="2" onclick="openExam(43)">IELTS 22 · 4 kỹ năng</button><button data-extra-course="1" onclick="openExam(40)">TOEIC 21 · 200 câu</button><button data-extra-course="2" onclick="openExam(41)">IELTS 21 · 4 kỹ năng</button></div>
  ${skillPaperMenu(1)}${skillPaperMenu(2)}
  <div class="testgrid">${tests.map((t,i)=>{
  const a=readAttempt(i)
@@ -793,7 +793,448 @@ function retryExam(){
 }
 
 const schoolPapers=Array.from({length:10},(_,i)=>({year:2026-i}))
-const independentSheets={9012:{name:'THPT · Đề độc lập 12',key:'DABCBDACBCADCDABADBCACDBBDCAABCDDBACBCAD',items:[
+const independentSheets={9013:{name:'THPT · Đề độc lập 13',key:'BACDCDABACBDBDACCDBAACDBBADCDACBCDBADBCA',items:[
+ [
+  "#",
+  [
+   "which of",
+   "what",
+   "that",
+   "where"
+  ],
+  "What vừa mở câu hỏi gián tiếp vừa làm chủ ngữ của happens. Where chỉ nơi chốn nên vẫn thiếu chủ ngữ.",
+  "Read the advertisement and choose the best option for blanks 1–6.\nBE A RADIO HOST FOR A DAY\nEver wondered (1) ___ happens behind the studio door? Join our Saturday workshop, (2) ___ is open to everyone aged fifteen and over. Work in pairs to prepare a short interview (3) ___ a local athlete. Our producers will help you (4) ___ confidence in front of a microphone. All equipment is provided free of (5) ___. To reserve your place, complete the form (6) ___ to this email."
+ ],
+ [
+  "#",
+  [
+   "which",
+   "that",
+   "whose",
+   "where"
+  ],
+  "Mệnh đề sau dấu phẩy bổ sung thông tin về workshop và cần chủ ngữ. Which thay cho sự vật, that không dùng trong mệnh đề không xác định.",
+  null
+ ],
+ [
+  "#",
+  [
+   "by",
+   "under",
+   "with",
+   "among"
+  ],
+  "An interview with someone là cuộc phỏng vấn với ai. By sẽ chỉ người thực hiện thay vì khách mời.",
+  null
+ ],
+ [
+  "#",
+  [
+   "gained",
+   "gaining",
+   "gains",
+   "gain"
+  ],
+  "Help someone do something dùng nguyên mẫu. Gain confidence nghĩa là trở nên tự tin khi nói trước mic.",
+  null
+ ],
+ [
+  "#",
+  [
+   "price",
+   "value",
+   "charge",
+   "fare"
+  ],
+  "Free of charge là miễn phí. Fare là tiền đi lại và không tạo thành cụm này.",
+  null
+ ],
+ [
+  "#",
+  [
+   "attaching",
+   "attaches",
+   "attach",
+   "attached"
+  ],
+  "Form là thứ được đính kèm. Rút gọn which is attached to thành attached to.",
+  null
+ ],
+ [
+  "#",
+  [
+   "amount",
+   "number",
+   "few",
+   "many"
+  ],
+  "Plastic chỉ vật liệu không đếm được nên dùng a large amount of. Number cần danh từ số nhiều đếm được.",
+  "Choose the best option for blanks 7–12.\nKEEP THE CANAL CLEAN\nEvery year a large (7) ___ of plastic ends up in our canal. Join us this weekend to make a (8) ___. Bring thick gloves to protect your hands (9) ___ sharp objects. Children must be accompanied by (10) ___ adult. If you come across broken glass, avoid (11) ___ it yourself. Call a team leader (12) ___."
+ ],
+ [
+  "#",
+  [
+   "changeable",
+   "difference",
+   "different",
+   "differ"
+  ],
+  "Make a difference là tạo thay đổi tích cực. Sau a cần danh từ, không dùng tính từ different.",
+  null
+ ],
+ [
+  "#",
+  [
+   "from",
+   "into",
+   "through",
+   "among"
+  ],
+  "Protect A from B là bảo vệ A khỏi B. Ở đây găng tay bảo vệ tay khỏi vật sắc.",
+  null
+ ],
+ [
+  "#",
+  [
+   "a",
+   "many",
+   "an",
+   "several"
+  ],
+  "Adult bắt đầu bằng nguyên âm và ở số ít nên dùng an. Many và several đòi hỏi số nhiều.",
+  null
+ ],
+ [
+  "#",
+  [
+   "to touch",
+   "touching",
+   "touch",
+   "touched"
+  ],
+  "Avoid đi với V-ing, nghĩa là tránh chạm vào kính vỡ để bảo đảm an toàn.",
+  null
+ ],
+ [
+  "#",
+  [
+   "too",
+   "also",
+   "likewise",
+   "instead"
+  ],
+  "Không tự chạm mà gọi trưởng nhóm thay thế nên dùng instead. Too mang ý làm thêm cả hai.",
+  null
+ ],
+ [
+  "^a. Lan: Only if you promise to water them.~b. Lan: I'm going away for a week.~c. Tom: Would you like me to look after your plants?",
+  [
+   "c-b-a",
+   "b-c-a",
+   "a-c-b",
+   "b-a-c"
+  ],
+  "Lan báo đi vắng, Tom đề nghị chăm cây rồi Lan nêu điều kiện. Them ở a thay cho plants.",
+  null
+ ],
+ [
+  "^a. Jo: Yes, but you need to change at Park Street.~b. Kim: Thanks. I'll buy a day pass then.~c. Kim: Does this bus go to the zoo?~d. Jo: No, the same pass covers both buses.~e. Kim: Do I need a second ticket there?",
+  [
+   "c-d-a-e-b",
+   "e-a-c-d-b",
+   "a-e-d-b-c",
+   "c-a-e-d-b"
+  ],
+  "Câu c hỏi tuyến, a nói chuyển xe. There chỉ nơi chuyển nên e theo sau a. D trả lời về vé trước quyết định mua ở b.",
+  null
+ ],
+ [
+  "^a. Could you please send me a copy?~b. Dear Professor Hall,~c. Thank you for your help. Best wishes, Chi~d. I missed yesterday's lecture because I was ill.~e. I heard that you handed out a reading list at the end.",
+  [
+   "b-d-e-a-c",
+   "b-a-e-d-c",
+   "b-d-a-e-c",
+   "b-e-c-d-a"
+  ],
+  "Lời chào trước, sau đó giải thích nghỉ ốm và nhắc danh sách đọc. A copy cần đối tượng reading list đã nêu trước.",
+  null
+ ],
+ [
+  "^a. Once the water boiled, I added the leaves.~b. I began by filling the kettle.~c. Finally, I strained the tea into two cups.~d. I then let them steep for three minutes.",
+  [
+   "a-b-d-c",
+   "b-d-a-c",
+   "b-a-d-c",
+   "c-b-a-d"
+  ],
+  "Đổ nước rồi đun sôi, thêm lá, ngâm và lọc. Them chỉ leaves nên d phải theo sau a.",
+  null
+ ],
+ [
+  "^a. This made it hard for commuters to cycle safely.~b. Since then, the number of cyclists has doubled.~c. Until last year, buses and bikes shared a narrow lane.~d. In response, the council built a separate cycle track.",
+  [
+   "c-d-b-a",
+   "d-c-a-b",
+   "c-a-d-b",
+   "a-b-c-d"
+  ],
+  "This chỉ tình trạng dùng chung làn hẹp. In response đưa giải pháp rồi Since then giới thiệu kết quả sau khi tách làn.",
+  null
+ ],
+ [
+  "#",
+  [
+   "the path had no shops",
+   "fruit was always cheap",
+   "baskets were made of bamboo",
+   "farmers faced a difficult journey to market"
+  ],
+  "Them ở câu sau cần người vận chuyển trái cây làm tiền ngữ. Chỉ farmers đáp ứng cả ngữ pháp và nội dung.",
+  "Choose the best option for blanks 18–22.\nIn a mountain village, (18) ___. Carrying heavy baskets down the steep path left them little time to sell their fruit. A group of students, (19) ___, decided to help.\nThey built a cable system using old bicycle parts. (20) ___. As a full basket travelled downhill, its weight pulled an empty one back up. The first test, however, ended with bruised peaches because the basket moved too quickly.\n(21) ___, the students fitted a brake. The farmers can now control the speed themselves, (22) ___."
+ ],
+ [
+  "#",
+  [
+   "which had visited the area",
+   "who were visiting the area",
+   "whose visited the area",
+   "whom visiting the area"
+  ],
+  "Students chỉ người, cần chủ ngữ của were visiting nên chọn who. Whose cần danh từ đi sau.",
+  null
+ ],
+ [
+  "#",
+  [
+   "It needed no electricity to operate",
+   "It had to be powered by diesel",
+   "It carried passengers only",
+   "It required a new road"
+  ],
+  "Câu sau giải thích dùng trọng lượng giỏ đầy kéo giỏ rỗng lên. Đây là cơ chế vận hành không cần điện.",
+  null
+ ],
+ [
+  "#",
+  [
+   "To prevent further damage",
+   "Having abandoned the project",
+   "Despite refusing to change anything",
+   "To increase the speed still further"
+  ],
+  "Quả bị dập do chạy nhanh nên lắp phanh nhằm ngăn hư hại thêm. Tăng tốc trái mục đích.",
+  null
+ ],
+ [
+  "#",
+  [
+   "who keep the road empty",
+   "whose fruit remain intact",
+   "which helps keep the fruit intact",
+   "that helping the fruit"
+  ],
+  "Which thay cho cả ý tự điều chỉnh tốc độ, theo sau là helps số ít. Intact nghĩa là nguyên vẹn.",
+  null
+ ],
+ [
+  "Why did children move to the courtyard?",
+  [
+   "The school bought new ropes",
+   "Football was banned",
+   "The kitchen closed",
+   "Their field was flooded"
+  ],
+  "Đoạn 1 nêu flooding khiến sân chơi cũ không dùng được. Dây nhảy mới là ý tưởng về sau.",
+  "When a primary school in Lowfield lost its playing field to flooding, pupils began spending breaks in a paved courtyard. Teachers expected more arguments over the limited space. Instead, they noticed that many children simply stood against the wall and watched a small group play football.\nOne pupil suggested lending out skipping ropes. The head teacher liked the idea but asked the class to observe the yard for a week before buying anything. They drew maps showing where children gathered and recorded how long each game lasted. The maps revealed a quiet corner beside the kitchens that nobody used because the ground there was often wet.\nA leaking pipe was responsible. Once a plumber had fixed it, pupils marked out a winding track in chalk and invented a game in which players moved bottle tops along it with a flick of the finger. Even children who disliked running joined in. The school spent less on repairs than it would have spent on ropes.\nThe playing field reopened in spring. To the teachers' surprise, the courtyard remained popular. A cupboard now holds a supply of chalk, and each Friday a different class designs a new track. The original maps hang by the door as a reminder of how the game began."
+ ],
+ [
+  "What did teachers expect initially?",
+  [
+   "Fewer pupils",
+   "More disputes",
+   "Longer breaks",
+   "Better attendance"
+  ],
+  "More arguments over the limited space nghĩa là dự đoán nhiều tranh cãi vì chật, không phải điều thực sự xảy ra.",
+  null
+ ],
+ [
+  "What did teachers notice by the wall?",
+  [
+   "Children drawing maps",
+   "Children watching football",
+   "Teachers fixing a pipe",
+   "Players skipping rope"
+  ],
+  "Đoạn 1 nói nhiều trẻ đứng xem nhóm nhỏ chơi bóng. Việc vẽ sơ đồ diễn ra ở đoạn 2.",
+  null
+ ],
+ [
+  "What did pupils do before any purchase?",
+  [
+   "Studied use of the space",
+   "Ordered chalk",
+   "Bought ropes",
+   "Closed the kitchens"
+  ],
+  "Hiệu trưởng yêu cầu quan sát một tuần, vẽ sơ đồ và ghi thời lượng trước khi mua gì.",
+  null
+ ],
+ [
+  "What does “it” after “fixed” refer to?",
+  [
+   "The map",
+   "The kitchen",
+   "The field",
+   "The pipe"
+  ],
+  "Đầu đoạn 3 nêu ống rò là nguyên nhân. Thợ ống nước sửa ống chứ không sửa sân ngập.",
+  null
+ ],
+ [
+  "What did players move along the track?",
+  [
+   "Footballs",
+   "Coins",
+   "Bottle tops",
+   "Ropes"
+  ],
+  "Đoạn 3 mô tả dùng ngón tay búng nắp chai. Phấn chỉ dùng vẽ đường.",
+  null
+ ],
+ [
+  "Which statement about costs is correct?",
+  [
+   "Ropes were bought at a discount",
+   "Chalk cost more than the field",
+   "Repairs exceeded the proposed purchase",
+   "Repairs cost less than buying ropes"
+  ],
+  "Less than it would have spent so sánh chi phí sửa thực tế với tiền mua dây giả định.",
+  null
+ ],
+ [
+  "What happens on Fridays?",
+  [
+   "A class draws a new course",
+   "The field closes",
+   "The maps are sold",
+   "A plumber visits"
+  ],
+  "Cuối đoạn 4 cho biết mỗi thứ Sáu một lớp thiết kế đường mới. Sơ đồ gốc vẫn treo ở cửa.",
+  null
+ ],
+ [
+  "What is the main purpose of the passage?",
+  [
+   "To argue that gardens need care",
+   "To advertise cleaning equipment",
+   "To describe how a plant survey evolved",
+   "To teach pavement repairs"
+  ],
+  "Bài lần lượt trình bày vấn đề lấy mẫu, đổi phương pháp và thử nghiệm tiếp theo. Máy quét chỉ là một yếu tố.",
+  "The first time botanist Rosa Hill asked residents to send her photographs of weeds, most replies came with apologies. People assumed she wanted evidence of neglected gardens. In fact, Hill was interested in plants growing in the narrow gaps between paving stones and the walls of buildings. Such places rarely appeared in the city's official surveys of green space.\nHer original plan was to compare the number of species on different streets. A photograph alone, however, could be misleading. A street with forty pictures might have forty interesting plants or just one particularly enthusiastic photographer. Hill needed a way to measure the effort behind each record.\n[I] She asked volunteers to walk for exactly ten minutes and photograph every species they encountered. [II] Some walked briskly while others stopped frequently to examine tiny leaves. [III] Hill therefore replaced the time limit with a fixed distance of fifty metres. [IV] Participants also submitted a photograph of the entire stretch, even when they found nothing.\nThe revised survey produced an unexpected pattern. Streets swept by hand supported more species than those cleaned by machines. One newspaper promptly called for an end to mechanical sweeping. Hill was more cautious. The older districts, where the streets were too narrow for large machines, also had more cracks in their paving. These offered seeds somewhere to settle regardless of the cleaning method.\nTo separate the two effects, the city agreed to change the cleaning method on alternate sections of a single long street while leaving the paving untouched. Volunteers will revisit these sections next autumn. Meanwhile, several have begun sending Hill photographs of insects visiting the flowers. What started as a project about overlooked plants may yet tell the city something about its smallest animal residents."
+ ],
+ [
+  "Why did residents apologise?",
+  [
+   "They had lost photographs",
+   "They thought their gardens were being judged",
+   "They were late",
+   "They damaged the pavement"
+  ],
+  "Đoạn 1 nói người dân tưởng Hill tìm bằng chứng vườn bị bỏ bê nên mới xin lỗi.",
+  null
+ ],
+ [
+  "Which sites interested Hill?",
+  [
+   "Private greenhouses",
+   "City parks",
+   "Gaps beside buildings",
+   "School gardens"
+  ],
+  "Narrow gaps between paving stones and walls chỉ các khe sát công trình, vốn ít xuất hiện trong khảo sát chính thức.",
+  null
+ ],
+ [
+  "Why could a large photo count be misleading?",
+  [
+   "All cameras recorded incorrect dates",
+   "Most photographs were blurred",
+   "Plants grew only at night",
+   "One person might submit many pictures"
+  ],
+  "Đoạn 2 đối chiếu 40 cây với một người chụp nhiệt tình. Nhiều ảnh chưa chắc nhiều loài.",
+  null
+ ],
+ [
+  "Where in paragraph 3 does “Even this rule failed to make the walks comparable.” fit?",
+  [
+   "[I]",
+   "[II]",
+   "[III]",
+   "[IV]"
+  ],
+  "This rule cần đứng sau quy định mười phút và trước ví dụ tốc độ đi khác nhau giải thích vì sao quy định chưa hiệu quả.",
+  null
+ ],
+ [
+  "What replaced the ten-minute rule?",
+  [
+   "A set length of street",
+   "A limit of ten pictures",
+   "A compulsory partner",
+   "A new type of camera"
+  ],
+  "Đoạn 3 nói fixed distance of fifty metres, chuẩn hóa chiều dài thay cho thời gian.",
+  null
+ ],
+ [
+  "What did volunteers submit even on empty stretches?",
+  [
+   "A list of insects",
+   "A sample of soil",
+   "A written apology",
+   "An overall photograph"
+  ],
+  "Even when they found nothing vẫn phải chụp toàn cảnh đoạn đường, giúp ghi nhận cả nơi không có cây.",
+  null
+ ],
+ [
+  "What does “These” in paragraph 4 refer to?",
+  [
+   "Machines",
+   "Cracks",
+   "Newspapers",
+   "District offices"
+  ],
+  "Cracks là các khe tạo nơi hạt bám. Máy móc không phù hợp với mô tả nơi hạt định cư.",
+  null
+ ],
+ [
+  "Why did Hill hesitate to support the newspaper?",
+  [
+   "She owned a cleaning company",
+   "No street was swept by hand",
+   "Paving condition could also explain the pattern",
+   "Her volunteers refused to return"
+  ],
+  "Khu cũ vừa quét tay vừa nhiều khe, nên chưa tách được ảnh hưởng của cách quét khỏi tình trạng mặt đường.",
+  null
+ ],
+ [
+  "What is the aim of the new trial?",
+  [
+   "To vary cleaning while keeping paving unchanged",
+   "To eliminate all street flowers",
+   "To compare two cities",
+   "To count only insects"
+  ],
+  "Đoạn cuối thay cách vệ sinh xen kẽ và giữ nguyên mặt đường để kiểm tra riêng tác động của cách quét.",
+  null
+ ]
+]},9012:{name:'THPT · Đề độc lập 12',key:'DABCBDACBCADCDABADBCACDBBDCAABCDDBACBCAD',items:[
  [
   "#",
   [
@@ -4665,6 +5106,7 @@ schoolTerms.push([["pedestrian crossing","lối qua đường cho người đi b
 schoolTerms.push([["island","đảo"],["harbour","bến cảng"],["ferry","phà"],["racks","giá để xe"],["shopkeeper","chủ cửa hàng"],["steep","dốc"],["lighthouse","hải đăng"],["trailer","rơ moóc"],["downhill","xuống dốc"],["return trips","chuyến về"],["sound meters","máy đo âm thanh"],["complaints","lời phàn nàn"],["avenue","đại lộ"],["dawn","bình minh"],["residential street","phố dân cư"],["contrast","sự tương phản"],["headphones","tai nghe"],["households","hộ gia đình"],["diaries","nhật ký"],["repair","việc sửa chữa"]])
 schoolTerms.push([["outpatient","bệnh nhân ngoại trú"],["directions","chỉ dẫn đường"],["appointments","lịch hẹn"],["junction","ngã rẽ"],["eye clinic","phòng khám mắt"],["ward numbers","số khoa"],["destination","điểm đến"],["directory","danh bạ"],["journey","hành trình"],["volunteers","tình nguyện viên"],["fields","cánh đồng"],["orchard","vườn cây ăn quả"],["stone wall","tường đá"],["parallel","song song"],["chimneys","ống khói"],["landmarks","vật mốc"],["frost","sương giá"],["samples","mẫu vật"],["nests","tổ chim"],["hollow branches","cành rỗng"]])
 schoolTerms.push([["passers-by","người qua đường"],["handwritten","viết tay"],["from memory","theo trí nhớ"],["curator","người phụ trách bảo tàng"],["delivery riders","nhân viên giao hàng"],["overlooked","bỏ sót"],["carpenter","thợ mộc"],["afford","đủ tiền mua"],["contributions","đóng góp"],["resident","cư dân"],["drinking fountains","vòi nước uống"],["detour","đường vòng"],["barriers","rào cản"],["wheelchair","xe lăn"],["deliberately","có chủ ý"],["temporary closures","việc tạm đóng"],["maintenance crews","đội bảo trì"],["pedestrian crossings","lối sang đường"],["complaints","khiếu nại"],["revise","chỉnh sửa"]])
+schoolTerms.push([["flooding","ngập lụt"],["paved courtyard","sân lát gạch"],["skipping ropes","dây nhảy"],["leaking pipe","ống nước rò rỉ"],["plumber","thợ sửa ống nước"],["winding track","đường uốn lượn"],["chalk","phấn"],["bottle tops","nắp chai"],["flick","cú búng"],["cupboard","tủ"],["botanist","nhà thực vật học"],["weeds","cỏ dại"],["neglected","bị bỏ bê"],["paving stones","đá lát đường"],["misleading","dễ gây hiểu nhầm"],["briskly","nhanh nhẹn"],["entire stretch","toàn bộ đoạn đường"],["cautious","thận trọng"],["cracks","khe nứt"],["alternate sections","các đoạn xen kẽ"]])
 function schoolVocabulary(id){
  const sheet=independentSheets[id],terms=schoolTerms[id-9001]
  const lines=sheet.items.slice(22).flatMap(x=>(x[3]||'').split(/\n|(?<=[.!?]) +/))

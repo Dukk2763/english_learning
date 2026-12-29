@@ -11,7 +11,7 @@ with sync_playwright() as pw:
  p.on('requestfailed',lambda r:errors.append(r.url+' '+str(r.failure)))
  p.goto(sys.argv[1],timeout=60000)
  ev=p.evaluate
- assert ev('tests.length===49 && examSlugs.length===49'),(errors,ev('[tests.length,examSlugs.length]'))
+ assert ev('tests.length===51 && examSlugs.length===51'),(errors,ev('[tests.length,examSlugs.length]'))
  files=ev("""()=>tests.slice(20,40).flatMap(t=>t.sections.flatMap((s,si)=>s.blocks.map((b,j)=>{
  if(!b.origin||b.originId>=20)throw Error('Missing source')
  const source=tests[b.originId].sections[si].blocks[j]
@@ -65,5 +65,5 @@ with sync_playwright() as pw:
   ev(cmd)
   assert ev('document.documentElement.scrollWidth<=innerWidth'),cmd
  assert not errors,errors
- print('OK study tools, answer keys, 49 papers, quick review, XLSX, mobile and recovery')
+ print('OK study tools, answer keys, 51 papers, quick review, XLSX, mobile and recovery')
  b.close()
