@@ -546,9 +546,54 @@ addContextLessons()
 addSituationLessons()
 addAppliedPatterns()
 // Append new picture topics after the original deck and all previously published structures.
-for(const topic of picTopics.slice(300)){
+for(const topic of picTopics.slice(300,371)){
  const t=flashTopics.length
  const group={...topic,course:Math.max(0,picLevel(topic.words[0].t)-1)}
+ flashTopics.push(group)
+ for(const w of topic.words)deck.push({...w,key:picDeckKey(w.id),t,topic:group,photo:w.id})
+}
+// Keep published deck and topic keys stable across releases.
+for(const block of `0|Việc nhà|Would you mind …? |Bạn có phiền … không?|Would you mind đi với V-ing để nhờ ai làm gì một cách lịch sự. No, not at all nghĩa là người nghe sẵn lòng giúp.
+Would you mind ~ before you go?|locking the back door|khóa cửa sau|Bạn khóa cửa sau trước khi đi giúp mình được không?
+It's chilly in here. Would you mind ~?|closing the window|đóng cửa sổ|Trong này hơi lạnh. Bạn đóng cửa sổ giúp mình được không?
+Would you mind ~ while I stir the soup?|setting the table|dọn bàn ăn|Bạn dọn bàn ăn trong lúc mình khuấy súp được không?
+The bin is full. Would you mind ~?|taking out the rubbish|mang rác đi đổ|Thùng đầy rồi. Bạn mang rác đi đổ giúp mình nhé?
+Would you mind ~ for a second? My hands are wet.|answering the door|ra mở cửa|Bạn ra mở cửa giúp mình một chút nhé? Tay mình đang ướt.
+Would you mind ~ halfway through the cycle?|checking the dryer|kiểm tra máy sấy|Bạn kiểm tra máy sấy khi chạy được nửa chu trình nhé?
+Would you mind ~ on your way upstairs?|carrying this basket|xách giỏ này|Tiện lên lầu, bạn xách giỏ này giúp mình nhé?
+Would you mind ~ after dinner? I'll wash up.|feeding the cat|cho mèo ăn|Ăn tối xong bạn cho mèo ăn nhé? Mình sẽ rửa bát.
+@
+1|Quy trình bàn giao|Please refrain from …|Vui lòng tránh …|Refrain from đi với danh từ hoặc V-ing. Đây là cách yêu cầu trang trọng thường gặp trong thông báo tại nơi làm việc.
+Please refrain from ~ until the audit is complete.|deleting archived messages|xóa thư đã lưu trữ|Vui lòng không xóa thư đã lưu trữ cho đến khi hoàn tất kiểm toán.
+During the inspection, please refrain from ~.|moving the equipment|di chuyển thiết bị|Trong lúc kiểm tra, vui lòng không di chuyển thiết bị.
+Please refrain from ~ without the owner's consent.|copying client files|sao chép hồ sơ khách hàng|Vui lòng không sao chép hồ sơ khách hàng khi chưa được chủ sở hữu đồng ý.
+Until the seal is checked, please refrain from ~.|opening the crate|mở thùng hàng|Vui lòng đợi kiểm tra niêm phong xong mới mở thùng hàng.
+Please refrain from ~ while the update is running.|restarting your workstation|khởi động lại máy trạm|Vui lòng không khởi động lại máy trạm khi hệ thống đang cập nhật.
+For security reasons, please refrain from ~.|sharing access codes|chia sẻ mã truy cập|Vì lý do bảo mật, vui lòng không chia sẻ mã truy cập.
+Please refrain from ~ until the figures are final.|circulating the draft|gửi bản dự thảo cho mọi người|Vui lòng chưa gửi bản dự thảo cho mọi người cho đến khi chốt số liệu.
+In the packing area, please refrain from ~.|wearing loose jewellery|đeo trang sức lỏng lẻo|Ở khu đóng gói, vui lòng không đeo trang sức lỏng lẻo.
+@
+2|Đánh giá bằng chứng|It remains to be seen whether …|Vẫn chưa rõ liệu …|Whether mở một mệnh đề có chủ ngữ và động từ. Cấu trúc này nhấn mạnh kết luận còn để ngỏ chứ không phủ định tác động.
+It remains to be seen whether ~ outside the capital.|the policy will work|chính sách sẽ có hiệu quả|Vẫn chưa rõ liệu chính sách sẽ có hiệu quả ngoài thủ đô hay không.
+After a single trial, it remains to be seen whether ~.|the gains will last|những cải thiện sẽ kéo dài|Sau một lần thử, vẫn chưa rõ liệu những cải thiện sẽ kéo dài hay không.
+It remains to be seen whether ~ once subsidies end.|demand will recover|nhu cầu sẽ phục hồi|Chưa rõ liệu nhu cầu sẽ phục hồi khi ngừng trợ cấp hay không.
+It remains to be seen whether ~ in colder regions.|the seedlings can survive|cây con có thể sống sót|Chưa rõ cây con có thể sống sót ở những vùng lạnh hơn hay không.
+With rents rising, it remains to be seen whether ~.|families can afford to stay|các gia đình đủ khả năng ở lại|Khi tiền thuê tăng, vẫn chưa rõ liệu các gia đình đủ khả năng ở lại hay không.
+It remains to be seen whether ~ at larger scales.|the savings outweigh the costs|khoản tiết kiệm lớn hơn chi phí|Ở quy mô lớn hơn, chưa rõ liệu khoản tiết kiệm lớn hơn chi phí hay không.
+Despite early success, it remains to be seen whether ~.|other teams can replicate the findings|các nhóm khác có thể tái lập kết quả|Dù bước đầu thành công, vẫn chưa rõ các nhóm khác có thể tái lập kết quả hay không.
+It remains to be seen whether ~ during a drought.|the reservoir can meet demand|hồ chứa có thể đáp ứng nhu cầu|Chưa rõ hồ chứa có thể đáp ứng nhu cầu trong đợt hạn hán hay không.`.split('\n@\n')){
+ const [header,...lines]=block.split('\n')
+ const [c,title,en,vi,tip]=header.split('|')
+ const topic={course:+c,title,en:en.trim(),vi,tip,words:[],i:patternTopics.length,t:flashTopics.length}
+ for(const line of lines){
+  const [frame,en,vi,translation]=line.split('|')
+  const w={key:deck.length,t:topic.t,topic,en,vi,frame,translation,example:frame.replace('~',en)}
+  deck.push(w);topic.words.push(w)
+ }
+ patternTopics.push(topic);flashTopics.push(topic)
+}
+for(const topic of picTopics.slice(371)){
+ const t=flashTopics.length,group={...topic,course:Math.max(0,picLevel(topic.words[0].t)-1)}
  flashTopics.push(group)
  for(const w of topic.words)deck.push({...w,key:picDeckKey(w.id),t,topic:group,photo:w.id})
 }
@@ -1844,7 +1889,7 @@ function plan(n){
  const topic=picTopics.map((_,i)=>i).filter(t=>picIn(t,[4,2,3][c]))[(day-1+idx*7)%100]
  const level=['Mới bắt đầu','Đã có nền','Nâng cao'].indexOf(a.level)
  const unit=Math.min(41,Math.floor(stage*42)+Math.max(0,level)*7)
- const tasks=[['Ôn '+picTopics[topic].title,'beginCards('+(45+topic)+')'],[zeroLabel(unit),'zeroOpen('+unit+')']]
+ const tasks=[['Ôn '+picTopics[topic].title,'beginCards('+deck[picDeckKey(picTopics[topic].words[0].id)].t+')'],[zeroLabel(unit),'zeroOpen('+unit+')']]
  if(band){
   const part=(day-1)%band.sections.length
   tasks.push([band.name+' · Bộ '+(1+Math.floor(part/3))+' · '+band.sections[part].name,`lab('scores',${idx-2},${part+1})`])

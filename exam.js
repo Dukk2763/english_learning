@@ -695,7 +695,448 @@ function retryExam(){
 }
 
 const schoolPapers=Array.from({length:10},(_,i)=>({year:2026-i}))
-const independentSheets={9009:{name:'THPT · Đề độc lập 09',key:'BCADDABCCBADBACDDCABACBDACBDCADBBADCCADB',items:[
+const independentSheets={9010:{name:'THPT · Đề độc lập 10',key:'DABCBDACBCADCDABADBCACDBBDCAABCDDBACBCAD',items:[
+ [
+  "#",
+  [
+   "against",
+   "between",
+   "under",
+   "around"
+  ],
+  "Show somebody around a place nghĩa là dẫn ai đi tham quan. Around đi sau người được hướng dẫn và trước địa điểm.",
+  "Read the advertisement and choose the best option for each gap.\nBECOME A FESTIVAL GUIDE\nDo you enjoy showing visitors (1) ______ your town? We are looking for volunteers (2) ______ can spare two afternoons in July. No previous (3) ______ is necessary. All guides will receive a map and a list of events (4) ______ place near their assigned gate. To help us plan the shifts, please let us (5) ______ which dates suit you. Applications must be received (6) ______ noon on Friday at the latest."
+ ],
+ [
+  "#",
+  [
+   "who",
+   "whom",
+   "whose",
+   "which"
+  ],
+  "Volunteers chỉ người và vị trí trống làm chủ ngữ cho can spare. Whom làm tân ngữ, còn whose phải đi với danh từ.",
+  null
+ ],
+ [
+  "#",
+  [
+   "experienced",
+   "experience",
+   "experiencing",
+   "experiences of"
+  ],
+  "Sau previous cần danh từ. Experience mang nghĩa kinh nghiệm nói chung, dùng không đếm được với is. Experienced là tính từ mô tả người.",
+  null
+ ],
+ [
+  "#",
+  [
+   "taken",
+   "take",
+   "taking",
+   "took"
+  ],
+  "Events that are taking place rút gọn thành events taking place. Take place nghĩa là diễn ra, không dùng dạng bị động taken ở đây.",
+  null
+ ],
+ [
+  "#",
+  [
+   "to know",
+   "know",
+   "knowing",
+   "known"
+  ],
+  "Let đi với tân ngữ us và động từ nguyên mẫu không to. Let us know là hãy báo cho chúng tôi biết.",
+  null
+ ],
+ [
+  "#",
+  [
+   "since",
+   "for",
+   "during",
+   "by"
+  ],
+  "At the latest nhấn mạnh hạn cuối. By noon cho phép nộp sớm hơn hoặc đúng trưa, còn since chỉ mốc bắt đầu.",
+  null
+ ],
+ [
+  "#",
+  [
+   "dividing",
+   "divide",
+   "divided",
+   "to divide"
+  ],
+  "Before dùng như giới từ trước hành động nên cần V-ing. Divide it into small portions là chia thức ăn thành các phần nhỏ.",
+  "Read the leaflet and choose the best option for each gap.\nMAKE THE MOST OF YOUR FREEZER\nAllow cooked food to cool briefly before (7) ______ it into small portions. Use flat containers so that you can stack them on top of one (8) ______. Leave a little room for liquids to expand as they freeze. Label each box clearly to avoid (9) ______ between similar dishes. Keep a list of what you have, and cross (10) ______ each item as you use it. (11) ______ buying more food, check the list first. This simple habit can help you cut down (12) ______ waste."
+ ],
+ [
+  "#",
+  [
+   "other",
+   "others",
+   "another",
+   "either"
+  ],
+  "One another diễn tả quan hệ qua lại giữa các hộp. On top of one another là xếp chồng lên nhau, còn each other cần each thay cho one.",
+  null
+ ],
+ [
+  "#",
+  [
+   "confusing",
+   "confusion",
+   "confused",
+   "confuse"
+  ],
+  "Avoid confusion between A and B nghĩa là tránh nhầm lẫn giữa hai thứ. Cần danh từ chỉ sự nhầm lẫn chứ không phải tính từ chỉ cảm giác.",
+  null
+ ],
+ [
+  "#",
+  [
+   "into",
+   "over",
+   "off",
+   "under"
+  ],
+  "Cross an item off a list là gạch bỏ một mục đã dùng. Cross over thường nói tới việc đi sang phía bên kia.",
+  null
+ ],
+ [
+  "#",
+  [
+   "Before",
+   "Unless",
+   "Despite of",
+   "So that"
+  ],
+  "Kiểm tra danh sách trước khi mua để tránh mua thừa. Before kết hợp trực tiếp với buying, còn so that cần một mệnh đề.",
+  null
+ ],
+ [
+  "#",
+  [
+   "at",
+   "in",
+   "through",
+   "on"
+  ],
+  "Cut down on waste nghĩa là giảm lượng lãng phí. On là giới từ trong cụm cut down on something.",
+  null
+ ],
+ [
+  "^a. Ray: No, the blue one is mine.~b. Sue: Is this green umbrella yours?~c. Sue: In that case, I'll take it to lost property.",
+  [
+   "c-a-b",
+   "a-b-c",
+   "b-a-c",
+   "b-c-a"
+  ],
+  "B hỏi chiếc ô xanh lá có phải của Ray không. A phủ nhận và nêu màu ô của mình. In that case ở c dẫn tới việc đem ô thất lạc đi gửi.",
+  null
+ ],
+ [
+  "^a. Bo: Then I'll bring a towel and meet you there.~b. Ann: At the pool, just after work.~c. Bo: Where are you planning to swim today?~d. Ann: Yes, guests can enter for half price on Wednesdays.~e. Bo: Can I come along without a membership card?",
+  [
+   "c-e-b-a-d",
+   "b-c-a-d-e",
+   "e-b-d-c-a",
+   "c-b-e-d-a"
+  ],
+  "C hỏi nơi bơi, b nêu hồ bơi. E hỏi quyền vào cửa khi không có thẻ. D trả lời về khách, sau đó Bo mới quyết định mang khăn ở a.",
+  null
+ ],
+ [
+  "^a. Could you hold it at reception until tomorrow?~b. Dear Library Team, I left a notebook in the reading room this morning.~c. To help you identify it, the cover has a drawing of a whale.~d. Many thanks, Iris~e. I can collect it then on my way to class.",
+  [
+   "b-c-a-e-d",
+   "b-e-c-d-a",
+   "a-b-d-e-c",
+   "c-a-e-b-d"
+  ],
+  "B mở thư và giới thiệu cuốn sổ, c giúp nhận dạng. Tomorrow ở a làm mốc cho then ở e. D là lời cảm ơn và chữ ký.",
+  null
+ ],
+ [
+  "^a. Once the glue was dry, he removed the clamps.~b. He then spread glue along the broken edges.~c. To repair the chair, Dad first brushed away the dust.~d. Finally, he sat down to test his work.~e. He pressed the pieces together and held them in place with clamps.",
+  [
+   "b-a-c-d-e",
+   "c-b-e-a-d",
+   "c-e-a-b-d",
+   "e-d-a-c-b"
+  ],
+  "Phải làm sạch c trước khi bôi keo b. E dùng kẹp cố định, a chỉ tháo khi keo khô rồi d mới ngồi thử.",
+  null
+ ],
+ [
+  "^a. This meant that late arrivals often missed the opening scene.~b. The theatre used to start every performance at seven.~c. Attendance at the opening scene improved immediately.~d. Unfortunately, the last bus from the villages reached town at five past seven.~e. The manager therefore moved the start to a quarter past seven.",
+  [
+   "b-d-a-e-c",
+   "b-a-c-d-e",
+   "d-e-b-c-a",
+   "a-c-b-e-d"
+  ],
+  "B và d cho hai mốc 7 giờ và 7 giờ 05. A chỉ hậu quả xe tới sau giờ diễn. E lùi giờ mở màn đến 7 giờ 15, dẫn đến cải thiện ở c.",
+  null
+ ],
+ [
+  "#",
+  [
+   "the square was built for the first time",
+   "the paper increased its circulation",
+   "the editor began publishing twice a week",
+   "the annual series came to an end"
+  ],
+  "Tờ báo đóng cửa làm gián đoạn chuỗi ảnh hằng năm. Việc học sinh quyết định tiếp nối truyền thống xác nhận sự gián đoạn, không phải báo tăng tần suất.",
+  "Choose the option that best completes each gap.\nFor many years the local paper published a photograph of the town square every January. When the newspaper closed, (18) ______. A group of pupils decided to continue the tradition.\nThe first challenge was finding the exact spot (19) ______. By comparing the position of a church tower with the edge of a nearby roof, (20) ______. The owner of the building agreed to let them use the room each winter.\nThe pupils wanted future groups to reproduce the view accurately. (21) ______. They also recorded the height of the camera above the floor. Thanks to these instructions, (22) ______."
+ ],
+ [
+  "#",
+  [
+   "which the pictures had taken from",
+   "from which the pictures had been taken",
+   "from that the pictures had been taken",
+   "where had the pictures been taken"
+  ],
+  "Take a picture from a spot chuyển sang bị động và đưa from lên trước which. Không dùng that sau giới từ và không đảo trợ động từ như câu hỏi trực tiếp.",
+  null
+ ],
+ [
+  "#",
+  [
+   "the roof was painted a darker colour",
+   "the square became a pedestrian zone",
+   "the pupils traced the view to an upstairs window",
+   "the tower was visible from every street"
+  ],
+  "Chủ thể của By comparing phải là người thực hiện đối chiếu. Chỉ the pupils phù hợp và cửa sổ trên lầu giải thích room ở câu sau.",
+  null
+ ],
+ [
+  "#",
+  [
+   "They therefore marked the position of the tripod on a floor plan",
+   "They refused to reveal the location to anyone",
+   "They chose a different street at random each year",
+   "They removed the window to change the view"
+  ],
+  "Đánh dấu vị trí chân máy trên sơ đồ giúp tái tạo góc chụp. Also ở câu tiếp theo bổ sung thông số độ cao, cùng phục vụ mục tiêu đó.",
+  null
+ ],
+ [
+  "#",
+  [
+   "the town square no longer appeared in the pictures",
+   "the newspaper had to close a second time",
+   "later classes could set up the shot without repeating the search",
+   "the church tower changed its position every winter"
+  ],
+  "Thanks to nêu kết quả tích cực của việc ghi thông số. Khóa sau đặt máy đúng vị trí mà không phải dò lại, không có căn cứ về thay đổi công trình hay tờ báo.",
+  null
+ ],
+ [
+  "What did the organisers initially believe?",
+  [
+   "The ferry was losing passengers",
+   "The bicycle fee was too high",
+   "Visitors preferred walking",
+   "The supply of bicycles was meeting demand"
+  ],
+  "Đoạn 1 nói ban tổ chức tưởng hầu hết người muốn đi xe đều đã mượn được. Họ chưa nhận ra nhu cầu của khách đến sau.",
+  "On Saturdays, visitors to a small island can borrow a bicycle for the price of a bus ticket. When the scheme began, the bikes were kept at the harbour, where the morning ferry arrived. By lunchtime the racks were usually empty, and the organisers assumed that almost everyone who wanted a ride had found one.\nA shopkeeper on the far side of the island told a different story. She regularly saw visitors pushing bicycles up the steep road to the lighthouse. After enjoying the view, many left their bikes beside the shop and caught a bus back to the harbour. Meanwhile, people arriving on the afternoon ferry had no bikes to borrow.\nThe obvious solution was to pay someone to collect the bicycles in a van. Instead, the shopkeeper approached a fruit grower who already drove to the harbour each afternoon to pick up empty boxes. His trailer was empty on the outward journey. In exchange for a small payment, he agreed to take six bicycles with him.\nThe arrangement worked well until the end of the fruit season. Rather than find another driver for the winter, the organisers offered a free hot drink to anyone returning a bike from the lighthouse to the harbour. Local teenagers soon discovered that the downhill ride took less time than waiting for the bus. By December they were making most of the return trips."
+ ],
+ [
+  "What was difficult about reaching the lighthouse by bicycle?",
+  [
+   "The route was closed at noon",
+   "The road climbed sharply",
+   "The path crossed private land",
+   "The signs were missing"
+  ],
+  "Steep road ở đoạn 2 là đường dốc. Việc khách phải dắt xe lên củng cố đáp án này.",
+  null
+ ],
+ [
+  "What did many visitors do after seeing the view?",
+  [
+   "They boarded the ferry immediately",
+   "They returned by bus",
+   "They hired a van",
+   "They cycled back to the racks"
+  ],
+  "Đoạn 2 nêu caught a bus back sau khi để xe bên cửa hàng. Không được nhầm với những người đi xe xuống dốc vào mùa đông.",
+  null
+ ],
+ [
+  "Who was most affected by the shortage at the harbour?",
+  [
+   "The fruit grower",
+   "The shopkeeper's assistants",
+   "Drivers delivering fruit",
+   "Passengers on the later ferry"
+  ],
+  "Cuối đoạn 2 nói rõ khách đến trên chuyến phà chiều không còn xe để mượn. Xe đã tập trung ở phía ngọn hải đăng.",
+  null
+ ],
+ [
+  "Why was the grower a convenient choice?",
+  [
+   "He owned a bicycle shop",
+   "He lived at the harbour",
+   "He was already travelling with an empty trailer",
+   "He agreed to work without payment"
+  ],
+  "Đoạn 3 cho biết ông đã có chuyến đi lấy thùng và rơ moóc còn trống ở chiều đi. Ông nhận một khoản nhỏ nên không làm miễn phí.",
+  null
+ ],
+ [
+  "The phrase “pick up” in paragraph 3 is closest in meaning to ______.",
+  [
+   "collect",
+   "repair",
+   "advertise",
+   "sell"
+  ],
+  "Mục đích chuyến đi là lấy các thùng rỗng về. Pick up trong ngữ cảnh vận chuyển có nghĩa là thu gom chứ không phải bán hay sửa chữa.",
+  null
+ ],
+ [
+  "What was offered to encourage winter returns?",
+  [
+   "A drink at no charge",
+   "A free ferry crossing",
+   "A new helmet",
+   "A lower bus fare"
+  ],
+  "Đoạn 4 nêu a free hot drink cho người đưa xe từ hải đăng về cảng. Giá vé xe buýt ở đầu bài chỉ dùng để so sánh phí thuê.",
+  null
+ ],
+ [
+  "Who does “they” in the final sentence refer to?",
+  [
+   "Visitors arriving at noon",
+   "Local teenagers",
+   "The organisers",
+   "Fruit growers"
+  ],
+  "Chủ ngữ ngay trước là Local teenagers. Nhóm này nhận ra đạp xuống dốc nhanh hơn chờ xe buýt nên thực hiện phần lớn chuyến trả xe.",
+  null
+ ],
+ [
+  "What result surprised the researchers?",
+  [
+   "No one lived near the main avenue",
+   "The meters failed before dawn",
+   "Some quieter streets produced more complaints",
+   "Traffic stopped at midnight"
+  ],
+  "Đoạn 1 đối chiếu dự đoán với Instead. Một số phố có chỉ số thấp lại phát sinh nhiều phản ánh hơn đại lộ ồn ào.",
+  "A group of researchers investigating night-time noise in a city began by placing sound meters beside busy roads. They expected complaints to come mainly from homes closest to the loudest meters. Instead, several streets with relatively low readings generated more complaints than the main avenue, where traffic continued almost without interruption until dawn.\nOne explanation emerged when the researchers listened to recordings rather than simply comparing average levels. On the avenue, the sound of one passing vehicle often merged with that of the next. In a nearby residential street, ten minutes of silence might be broken by a single delivery truck crossing a loose metal cover. Spread over an hour, the contribution of that brief crash to the average was small.\n[I] To explore the importance of contrast, the team prepared two recordings of equal length. [II] Both contained exactly the same truck noise at the same volume. [III] In one version it was surrounded by a steady flow of traffic, while in the other it followed a long quiet interval. [IV] Volunteers listening through headphones were asked to press a button whenever a sound caught their attention. The truck attracted far more responses in the quieter version.\nThe researchers were careful about what they claimed. Noticing a sound while sitting awake in a laboratory is different from being woken by it at home. Moreover, the volunteers knew they were taking part in a listening task. A person reading a novel or talking to a friend might have paid far less attention to either recording.\nNevertheless, the findings gave the council a useful starting point. Instead of immediately resurfacing the entire residential street, engineers secured the metal cover. They then compared complaints from the same households over two successive months. Reports of sudden crashes fell sharply, although the average sound level barely changed. Whether the repair improved sleep remains an open question, which the team plans to investigate using diaries kept by residents."
+ ],
+ [
+  "What does “that” in “that of the next” refer to in paragraph 2?",
+  [
+   "The road",
+   "The vehicle",
+   "The hour",
+   "The sound"
+  ],
+  "That thay cho the sound để tránh lặp. Âm thanh của xe này hòa vào âm thanh của xe kế tiếp, không phải hai xe nhập làm một.",
+  null
+ ],
+ [
+  "Why did the crash have little effect on the hourly average?",
+  [
+   "The meter was indoors",
+   "The truck was stationary",
+   "The recording was incomplete",
+   "It lasted only a short time"
+  ],
+  "Đoạn 2 dùng brief crash và spread over an hour. Khoảng tiếng động rất ngắn có trọng số nhỏ khi tính trung bình cả giờ.",
+  null
+ ],
+ [
+  "Which feature of the truck noise was kept constant in the experiment?",
+  [
+   "The length of silence before it",
+   "Its volume",
+   "The surrounding traffic",
+   "The number of listeners who noticed it"
+  ],
+  "Đoạn 3 nói same volume trong cả hai bản. Phần thay đổi là âm nền và khoảng lặng, còn số lần nhận ra là kết quả đo.",
+  null
+ ],
+ [
+  "Where in paragraph 3 does this sentence best fit? “Only the background against which this noise was heard differed.”",
+  [
+   "[III]",
+   "[I]",
+   "[IV]",
+   "[II]"
+  ],
+  "This noise cần tiếng xe tải vừa được giới thiệu ở câu Both contained. Vị trí [III] nối phần mô tả yếu tố giữ nguyên với hai cách bố trí âm nền ở câu In one version.",
+  null
+ ],
+ [
+  "What were volunteers instructed to do?",
+  [
+   "Rate their sleep quality",
+   "Count every vehicle on the avenue",
+   "Signal when a sound drew their attention",
+   "Adjust the volume of the headphones"
+  ],
+  "Cuối đoạn 3 yêu cầu nhấn nút khi âm thanh thu hút chú ý. Họ không phải đếm xe hay đánh giá giấc ngủ.",
+  null
+ ],
+ [
+  "Why does the author mention someone reading a novel?",
+  [
+   "To recommend reading as a sleep treatment",
+   "To illustrate how another activity might reduce awareness of noise",
+   "To describe the volunteers' instructions",
+   "To explain why the council bought books"
+  ],
+  "Đoạn 4 nêu người đọc sách có thể ít chú ý tới âm thanh hơn người biết mình đang làm bài nghe. Đây là giới hạn khi áp dụng kết quả ngoài phòng thí nghiệm.",
+  null
+ ],
+ [
+  "What did the engineers do first in response to the findings?",
+  [
+   "They replaced the whole road surface",
+   "They banned night deliveries",
+   "They fixed the loose cover",
+   "They moved the homes away from the street"
+  ],
+  "Instead of ở đoạn 5 loại phương án làm lại toàn bộ mặt đường. Secured nghĩa là cố định nắp kim loại để tránh tiếng va đập.",
+  null
+ ],
+ [
+  "Which statement describes the outcome of the repair?",
+  [
+   "Complaints about crashes dropped despite little change in average noise",
+   "The hourly average increased dramatically",
+   "All complaints ceased immediately",
+   "Traffic on the avenue doubled"
+  ],
+  "Đoạn cuối nêu phản ánh về tiếng va đập giảm mạnh trong khi mức trung bình hầu như giữ nguyên. Fell sharply không đồng nghĩa biến mất hoàn toàn.",
+  null
+ ],
+ [
+  "What will the team use diaries to investigate?",
+  [
+   "How much the road repairs cost",
+   "Which company owns the trucks",
+   "Whether volunteers can operate sound meters",
+   "Whether residents sleep better after the repair"
+  ],
+  "Câu cuối gọi tác động tới giấc ngủ là open question. Nhật ký của cư dân sẽ giúp tìm hiểu vấn đề còn bỏ ngỏ, chưa thể kết luận họ đã ngủ ngon hơn.",
+  null
+ ]
+]},9009:{name:'THPT · Đề độc lập 09',key:'BCADDABCCBADBACDDCABACBDACBDCADBBADCCADB',items:[
  [
   "#",
   [
@@ -3241,6 +3682,7 @@ schoolTerms.push([["screening films","chiếu phim"],["wooden chairs","ghế g�
 schoolTerms.push([["bread rolls","bánh mì tròn"],["empty-handed","tay không"],["cyclists","người đi xe đạp"],["jacket pocket","túi áo khoác"],["maintenance plans","lịch bảo trì"],["in advance","trước"],["dough","bột đã nhào"],["loaves","ổ bánh mì"],["estimate","ước tính"],["fridge","tủ lạnh"],["stone arch","cổng vòm đá"],["viewing platform","bục quan sát"],["souvenirs","đồ lưu niệm"],["geologist","nhà địa chất"],["cracks","vết nứt"],["frame","khung hình"],["temporary","tạm thời"],["fraction","một phần nhỏ"],["fixed points","điểm cố định"],["metal bracket","giá đỡ kim loại"]])
 schoolTerms.push([["drawer","ngăn kéo"],["handwriting","chữ viết tay"],["donation records","hồ sơ hiến tặng"],["fishing boat","tàu đánh cá"],["onion","củ hành"],["cooking pot","nồi nấu ăn"],["estimates","ước tính"],["flap","tấm che"],["shifts","ca"],["ink","mực"],["renovation","việc cải tạo"],["departure platforms","sân ga đi"],["ticket barriers","cổng soát vé"],["entrance hall","sảnh vào"],["route","lộ trình"],["observer","người quan sát"],["staircase","cầu thang"],["eye level","tầm mắt"],["rush hours","giờ cao điểm"],["luggage","hành lý"]])
 schoolTerms.push([["pedestrian crossing","lối qua đường cho người đi bộ"],["rush hour","giờ cao điểm"],["resident","cư dân"],["wheelchair","xe lăn"],["pharmacy","hiệu thuốc"],["market","chợ"],["routes","lộ trình"],["wings","cánh"],["butterfly","bướm"],["trial","đợt thử nghiệm"],["archives","kho lưu trữ"],["envelopes","phong bì"],["dyed wool","len nhuộm"],["disputes","tranh chấp"],["textile firm","công ty dệt"],["batches","lô sản xuất"],["magnification","sự phóng đại"],["thread","sợi chỉ"],["suitcase","vali"],["carpet","thảm"]])
+schoolTerms.push([["island","đảo"],["harbour","bến cảng"],["ferry","phà"],["racks","giá để xe"],["shopkeeper","chủ cửa hàng"],["steep","dốc"],["lighthouse","hải đăng"],["trailer","rơ moóc"],["downhill","xuống dốc"],["return trips","chuyến về"],["sound meters","máy đo âm thanh"],["complaints","lời phàn nàn"],["avenue","đại lộ"],["dawn","bình minh"],["residential street","phố dân cư"],["contrast","sự tương phản"],["headphones","tai nghe"],["households","hộ gia đình"],["diaries","nhật ký"],["repair","việc sửa chữa"]])
 function schoolVocabulary(id){
  const sheet=independentSheets[id],terms=schoolTerms[id-9001]
  const lines=sheet.items.slice(22).flatMap(x=>(x[3]||'').split(/\n|(?<=[.!?]) +/))

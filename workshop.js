@@ -278,15 +278,47 @@ function setMaterials(edits){
   displayCredits[id]=originalCredits[photo]
  }
 }
+// Only move the old cache after a successful commit. No profile or exam keys here.
+async function largeStore(action,key,value){
+ const db=await new Promise((resolve,reject)=>{
+  const request=indexedDB.open('lingo-library:'+new URL('.',document.querySelector('script[src$="workshop.js"]')?.src||location.origin+'/').pathname,1)
+  request.onupgradeneeded=()=>request.result.createObjectStore('files')
+  request.onsuccess=()=>resolve(request.result)
+  request.onerror=()=>reject(request.error)
+ })
+ try{
+  return await new Promise((resolve,reject)=>{
+   const tx=db.transaction('files',action==='get'?'readonly':'readwrite')
+   const files=tx.objectStore('files')
+   const op=action==='put'?files.put(value,key):action==='delete'?files.delete(key):files.get(key)
+   tx.oncomplete=()=>resolve(op.result)
+   tx.onabort=()=>reject(tx.error)
+  })
+ }finally{db.close()}
+}
+async function cachedMaterials(){
+ const legacy=localStorage.getItem('lingoMaterials')
+ if(legacy!==null){
+  const edits=JSON.parse(legacy)
+  if(!Array.isArray(edits))return null
+  try{
+   await largeStore('put','materials',edits)
+   if(localStorage.getItem('lingoMaterials')===legacy)localStorage.removeItem('lingoMaterials')
+  }catch{}
+  return edits
+ }
+ try{return await largeStore('get','materials')}catch{return null}
+}
 async function loadMaterials(){
  try{
-  const cache=localStorage.getItem('lingoMaterials')
-  if(cache)setMaterials(JSON.parse(cache))
+  const cache=await cachedMaterials()
+  if(cache)setMaterials(cache)
   if(!online||staticSite)return
   const {edits}=await schoolAPI('materials')
   const next=JSON.stringify(edits)
-  if(next===cache)return
-  localStorage.setItem('lingoMaterials',next)
+  if(next===JSON.stringify(cache))return
+  try{await largeStore('put','materials',edits);localStorage.removeItem('lingoMaterials')}
+  catch{try{localStorage.setItem('lingoMaterials',next)}catch{}}
   for(let i=0;i<picWords.length;i++){
    picWords[i].vi=deck[picDeckKey(i)].vi=originalMeanings[i]
    pictureArt[i]=originalPhotos[i];displayCredits[i]=originalCredits[i]
