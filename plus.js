@@ -1804,6 +1804,33 @@ function activatePlan(next){
  saveLearning()
  lab('plan')
 }
+function examPlanTask(course,day){
+ if(!course)return null
+ const recent=(desk.data.results||[]).filter(r=>r.bySkill&&tests[r.i]&&isToe(r.i)===(course===1)).slice(0,3)
+ const stats=new Map()
+ for(const r of recent)for(const [k,row] of Object.entries(r.bySkill)){
+  if(!Array.isArray(row)||row.length!==3||!row.every(Number.isSafeInteger))continue
+  const [n,ok,blank]=row
+  if(blank<0||ok<0||ok+blank>n||n===blank)continue
+  const id=Number(k)
+  if(!Number.isInteger(id)||!partGroups(r.i)[id])continue
+  const g=stats.get(id)||{id,n:0,ok:0}
+  g.n+=n-blank;g.ok+=ok;stats.set(id,g)
+ }
+ const weak=[...stats.values()].filter(g=>g.n>=3&&g.ok<g.n).sort((a,b)=>a.ok/a.n-b.ok/b.n||b.n-a.n)[0]
+ if(!weak)return null
+ const m=weak.id
+ const pool=tests.map((t,i)=>i).filter(i=>{
+  if(i>=20&&i<40||isToe(i)!==(course===1))return false
+  const si=course===1?Number(m>=4):Number(m>0&&m<6)
+  return tests[i].sections[si].blocks.some(b=>course===1?b.part===m+1:m>=6?b.part===m-5:b.qs.some(q=>readingType(q)===m))
+ })
+ const fresh=pool.filter(i=>!recent.some(r=>r.i===i))
+ const options=fresh.length?fresh:pool
+ if(!options.length)return null
+ const t=options[(day-1)%options.length]
+ return ['Ôn '+partGroups(t)[m]+' · đúng '+weak.ok+'/'+weak.n+' câu đã làm trong '+recent.length+' lượt thi gần nhất',`lab('parts',${t},${m})`]
+}
 function plan(n){
  const placed=learning.placement.length===15?diagnostic.filter((q,i)=>q.a===learning.placement[i]).length:0
  const a=learning.plan||{target:targets[placed>=6?1:0],minutes:20,length:30,start:dayKey(),level:placed>=12?'Nâng cao':placed>=6?'Đã có nền':'Mới bắt đầu'}
@@ -1823,8 +1850,8 @@ function plan(n){
   tasks.push([band.name+' · Bộ '+(1+Math.floor(part/3))+' · '+band.sections[part].name,`lab('scores',${idx-2},${part+1})`])
  }
  if(c){
-  const forms=tests.map((_,i)=>i).filter(i=>isToe(i)===(c===1))
-  const j=band.route[(day-1)%7],t=forms[(Math.floor((day-1)/7)+(j>=4&&c===2?2:0))%10]
+  const forms=tests.map((_,i)=>i).filter(i=>(i<20||i>=40)&&isToe(i)===(c===1))
+  const j=band.route[(day-1)%7],t=forms[(Math.floor((day-1)/7)+(j>=4&&c===2?2:0))%forms.length]
   tasks[1]=[tests[t].name+' · '+partGroups(t)[j],`lab('parts',${t},${j})`]
  }else if(!idx&&day<=14)tasks.push(['Khẩu hình và âm mẫu',`lab('ipa',${(day-1)*3})`])
  if(c){
@@ -1848,6 +1875,8 @@ function plan(n){
   if(day===firstDay+2&&day===Math.ceil((fieldIndex+1)*a.length/toeicFields.length))tasks.splice(3,0,fieldTask(2))
  }
  const tailored=dailyFocus(a,c,day,band)
+ const examTask=!a.checked?.[day]&&examPlanTask(c,day)
+ if(examTask)tailored.tasks.splice(2,0,examTask)
  const ordered=tailored.tasks.length?[...tailored.tasks,...(band?[tasks[2],tasks[0],tasks[1],...tasks.slice(3)]:tasks)]:tasks
  const unique=ordered.filter(([,fn],i)=>ordered.findIndex(([,f])=>f===fn)===i)
  const limit=+a.minutes>=60?6:+a.minutes>=40?5:+a.minutes>=20?4:band?3:2

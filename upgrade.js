@@ -185,7 +185,7 @@ const upgrade={
  },
  report(i){
   const r=this.d.results[i]
-  studyHub.print(tests[r.i].name+' · '+r.date,['Nghe '+r.v[0]+' · Đọc '+r.v[1],...Object.entries(r.errors||{}).map(([k,n])=>k+' · '+n),...Object.entries(r.times||{}).map(([k,n])=>{const [s,j]=k.split('-').map(Number);return (s?'Đọc':'Nghe')+' · Câu '+(j+1+(s&&isToe(r.i)?100:0))+' · '+Math.round(n/1000)+' giây'})])
+  studyHub.print(tests[r.i].name+' · '+r.date,['Nghe '+r.v[0]+' · Đọc '+r.v[1],...Object.entries(r.errors||{}).map(([k,n])=>k+' · '+n),...reportTimes(r).map(([k,n])=>{const [s,j]=k.split('-').map(Number);return (s?'Đọc':'Nghe')+' · Câu '+(j+1+(s&&isToe(r.i)?100:0))+' · '+Math.round(n/1000)+' giây'})])
  },
  focus(k){
   const now=Date.now()

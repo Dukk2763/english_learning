@@ -695,7 +695,448 @@ function retryExam(){
 }
 
 const schoolPapers=Array.from({length:10},(_,i)=>({year:2026-i}))
-const independentSheets={9008:{name:'THPT · Đề độc lập 08',key:'DACBBACDCADBABCDBCDABACDDBCAACBDBADCABCD',items:[
+const independentSheets={9009:{name:'THPT · Đề độc lập 09',key:'BCADDABCCBADBACDDCABACBDACBDCADBBADCCADB',items:[
+ [
+  "#",
+  [
+   "sit",
+   "sat",
+   "sitting",
+   "sits"
+  ],
+  "Sau have never cần phân từ quá khứ để diễn tả trải nghiệm tính đến hiện tại. Sit có cả quá khứ và phân từ là sat.",
+  "Read the advertisement and choose the best option for each gap.\nTRY A MORNING ON THE RIVER\nOur club welcomes adults who have never (1) ______ in a rowing boat before. After a short safety talk, you will join a team of four, each member (2) ______ a single oar. An instructor will be on board to help you keep (3) ______ with the others. No special clothing is required, but we recommend (4) ______ shoes with soft soles. Sessions are subject (5) ______ weather conditions. If we cancel, you can request a full (6) ______ or choose another date."
+ ],
+ [
+  "#",
+  [
+   "holds",
+   "held",
+   "holding",
+   "to holding"
+  ],
+  "Each member holding a single oar là cụm tuyệt đối tả việc mỗi thành viên đang cầm một mái chèo. Holds sẽ tạo thêm mệnh đề độc lập chỉ nối bằng dấu phẩy.",
+  null
+ ],
+ [
+  "#",
+  [
+   "pace",
+   "charge",
+   "sight",
+   "track"
+  ],
+  "Keep pace with nghĩa là theo kịp nhịp của những người khác. Keep track of là theo dõi và cần of, không phải with.",
+  null
+ ],
+ [
+  "#",
+  [
+   "wear",
+   "to wear",
+   "worn",
+   "wearing"
+  ],
+  "Recommend đi trực tiếp với danh động từ khi khuyên làm gì. Wearing shoes là đi giày, còn to wear không dùng ngay sau recommend trong cấu trúc này.",
+  null
+ ],
+ [
+  "#",
+  [
+   "for",
+   "with",
+   "on",
+   "to"
+  ],
+  "Be subject to nghĩa là phụ thuộc vào điều kiện nào đó. Ở đây buổi chèo thuyền có thể thay đổi tùy thời tiết.",
+  null
+ ],
+ [
+  "#",
+  [
+   "refund",
+   "receipt",
+   "discount",
+   "salary"
+  ],
+  "A full refund là hoàn toàn bộ số tiền đã trả khi buổi học bị hủy. Receipt chỉ biên lai, discount chỉ giảm giá và salary là lương.",
+  null
+ ],
+ [
+  "#",
+  [
+   "number",
+   "amount",
+   "few",
+   "several"
+  ],
+  "Water là danh từ không đếm được nên dùng a small amount of water. Number và few dùng với danh từ đếm được số nhiều.",
+  "Read the leaflet and choose the best option for each gap.\nKEEP YOUR LIBRARY BOOKS DRY\nEven a small (7) ______ of water can damage a book. Keep your water bottle in a separate pocket (8) ______ carrying it next to your books. If a book gets wet, place clean paper between the damp pages and replace it (9) ______ it becomes wet. Do not use a hairdryer, (10) ______ heat can loosen the glue. Return the book to a member of staff (11) ______ can assess the damage. Please do this as soon as possible, even if the book is not yet (12) ______."
+ ],
+ [
+  "#",
+  [
+   "except that",
+   "in case",
+   "instead of",
+   "despite of"
+  ],
+  "Tách chai ra ngăn riêng thay cho để cạnh sách. Instead of đi với carrying. Despite không dùng thêm of.",
+  null
+ ],
+ [
+  "#",
+  [
+   "however",
+   "wherever",
+   "whenever",
+   "whoever"
+  ],
+  "Thay tờ giấy mỗi khi nó bị ướt. Whenever chỉ thời điểm lặp lại, không phải nơi chốn, người hay cách thức.",
+  null
+ ],
+ [
+  "#",
+  [
+   "although",
+   "as",
+   "unless",
+   "whereas"
+  ],
+  "Nhiệt có thể làm bong keo là nguyên nhân không dùng máy sấy. As mang nghĩa vì, không diễn đạt sự tương phản như although.",
+  null
+ ],
+ [
+  "#",
+  [
+   "who",
+   "whom",
+   "whose",
+   "which"
+  ],
+  "Đại từ chỉ nhân viên và làm chủ ngữ của can assess nên dùng who. Whom chỉ tân ngữ còn whose biểu thị sở hữu.",
+  null
+ ],
+ [
+  "#",
+  [
+   "owed",
+   "lasting",
+   "expired",
+   "due"
+  ],
+  "A book is due nghĩa là sách đến hạn trả. Even if nhấn mạnh cần báo sớm dù chưa đến hạn, không phải khi sách đã hết hiệu lực.",
+  null
+ ],
+ [
+  "^a. Leo: In the blue folder beside the phone.~b. Mai: Great, I'll scan it now.~c. Mai: Where did you put the signed contract?",
+  [
+   "a-b-c",
+   "c-a-b",
+   "c-b-a",
+   "b-c-a"
+  ],
+  "Câu c hỏi vị trí hợp đồng, a trả lời bằng cụm chỉ nơi chốn. Sau khi biết chỗ, Mai mới nói sẽ quét tài liệu ở b.",
+  null
+ ],
+ [
+  "^a. Kim: Only if you have a spare helmet.~b. Pat: Would you like a lift on my scooter?~c. Pat: Exactly. I'll meet you there at six.~d. Kim: By the clock again?~e. Pat: I do. Shall we meet outside the station?",
+  [
+   "b-a-e-d-c",
+   "b-e-a-c-d",
+   "a-d-c-e-b",
+   "e-b-c-a-d"
+  ],
+  "Pat ngỏ lời ở b. Kim nêu điều kiện về mũ ở a, Pat xác nhận có mũ ở e rồi nhắc địa điểm. Kim hỏi lại địa điểm ở d trước khi Pat dùng there ở c.",
+  null
+ ],
+ [
+  "^a. I would therefore be grateful if you could correct the spelling before printing the certificates.~b. Yours sincerely, Hana Lee~c. Dear Organisers, Thank you for sending the list of prize winners.~d. My surname is Lee, with two e's, as shown on my entry form.~e. I noticed that my name appears there as Hana Le.",
+  [
+   "e-d-c-b-a",
+   "c-a-b-d-e",
+   "c-e-d-a-b",
+   "d-c-e-b-a"
+  ],
+  "C mở thư và nêu danh sách mà there trong e chỉ tới. D cho cách viết đúng, từ therefore dẫn đến yêu cầu sửa ở a, rồi ký tên b.",
+  null
+ ],
+ [
+  "^a. Next, I placed the two halves cut side down on a sheet of paper.~b. The following morning, I lifted them carefully.~c. To make a print, I first cut a mushroom in half.~d. I covered them with a bowl and left them overnight.~e. A fine pattern of dark lines had appeared underneath.",
+  [
+   "c-d-e-a-b",
+   "a-b-c-e-d",
+   "d-c-b-a-e",
+   "c-a-d-b-e"
+  ],
+  "Cắt nấm ở c tạo ra two halves ở a. Sau khi đặt lên giấy mới úp bát qua đêm d. Sáng hôm sau b nhấc lên và thấy kết quả e.",
+  null
+ ],
+ [
+  "^a. These shorter queues encouraged more students to eat at school.~b. At first, the school served all six classes at noon.~c. To solve this problem, three classes began lunch fifteen minutes later.~d. As a result, many pupils spent most of their break waiting in line.~e. Within a week, the average wait fell from twelve minutes to four.",
+  [
+   "b-c-a-d-e",
+   "d-a-e-b-c",
+   "e-c-b-a-d",
+   "b-d-c-e-a"
+  ],
+  "B nêu lịch ăn cùng giờ, d cho hệ quả phải chờ. C thay lịch để giải quyết vấn đề. E định lượng mức giảm và a dùng These shorter queues để nói đến tác động tiếp theo.",
+  null
+ ],
+ [
+  "#",
+  [
+   "the village opened its first post office",
+   "the band stopped playing permanently",
+   "the musicians had to find another place to practise",
+   "the players decided to sell the sports hall"
+  ],
+  "Tòa nhà cũ bị bán nên ban nhạc cần chỗ tập khác. Câu sau xét nhà thi đấu cho thấy họ vẫn định chơi nhạc và không nói họ sở hữu nhà thi đấu.",
+  "Choose the option that best completes each gap.\nFor decades a brass band rehearsed above the village post office. When the building was sold, (18) ______. The sports hall was available, but even a quiet note produced an echo that lasted several seconds.\nA sound engineer, (19) ______, offered to visit. After listening to a single scale, (20) ______. She suggested hanging heavy curtains along two walls to absorb some of the sound.\nThe band could not afford new curtains. (21) ______. A week later, enough fabric had arrived to cover both walls. The players could finally hear one another clearly, (22) ______."
+ ],
+ [
+  "#",
+  [
+   "whose daughter played the trumpet in the band",
+   "who her daughter played the trumpet in the band",
+   "whom daughter played the trumpet in the band",
+   "which daughter played the trumpet in the band"
+  ],
+  "Cần quan hệ sở hữu giữa nữ kỹ sư và con gái. Whose đứng trước daughter, không lặp thêm her.",
+  null
+ ],
+ [
+  "#",
+  [
+   "the walls were covered with new paint",
+   "she identified the bare walls as the main problem",
+   "the echo was heard throughout the hall",
+   "the instruments were put away"
+  ],
+  "Chủ thể nghe một âm giai phải là nữ kỹ sư. She là chủ ngữ phù hợp với After listening và giải thích vì sao bà đề xuất treo rèm.",
+  null
+ ],
+ [
+  "#",
+  [
+   "Instead, they asked local hotels to donate old ones",
+   "They therefore hired a more expensive hall",
+   "They decided that fabric would make no difference",
+   "They bought two brand-new sets that afternoon"
+  ],
+  "Không đủ tiền mua mới nhưng một tuần sau nhận đủ vải. Xin khách sạn tặng rèm cũ nối được hai dữ kiện. Ones thay cho curtains.",
+  null
+ ],
+ [
+  "#",
+  [
+   "although the band had no musicians left",
+   "so they could no longer follow the conductor",
+   "which made it easier to start and finish together",
+   "because every note now echoed for much longer"
+  ],
+  "Which thay cho cả việc nghe rõ nhau, giúp ban nhạc vào và kết thúc cùng nhịp. Ba phương án còn lại trái với hiệu quả giảm tiếng vang.",
+  null
+ ],
+ [
+  "Why did the office turn down the initial request?",
+  [
+   "The road was about to close",
+   "Too few people were seen crossing",
+   "The bridge was being repaired",
+   "Residents opposed the plan"
+  ],
+  "Đoạn 1 ghi nhận chỉ 11 người qua đường. Too low to justify cho thấy văn phòng cho rằng nhu cầu quan sát được quá thấp để bố trí lối qua đường.",
+  "When residents of Grove Street asked for a pedestrian crossing, the transport office sent an engineer to count the people walking across the road. Only eleven did so during the morning rush hour. The office replied that the number was too low to justify a crossing. For one resident, a retired teacher called May, the figure was convincing evidence of precisely the opposite.\nMay stood at the same spot the next morning. She noticed parents walking their children along the pavement for nearly half a kilometre to reach a bridge. A wheelchair user waited outside a pharmacy for a neighbour to drive him to the market directly across the street. None of these people appeared in the original count.\nWith permission from the pharmacy, May put a large map in its window. She invited customers to draw the routes they actually took in blue and the routes they would prefer in red. Within days, a thick red line joined the pharmacy to the market. The blue lines, by contrast, spread out on either side like the wings of a butterfly.\nThe office agreed to test a temporary crossing there for a month. This time the engineer counted an average of eighty pedestrians during the morning rush hour. Before recommending a permanent crossing, however, she asked to repeat the trial in September. The first trial had taken place during the school holidays, and she wanted to see how the road was used when classes resumed."
+ ],
+ [
+  "What does “the figure” in paragraph 1 refer to?",
+  [
+   "The width of the street",
+   "The cost of the crossing",
+   "The duration of the rush hour",
+   "The number of people crossing"
+  ],
+  "Con số duy nhất được nhắc ngay trước đó là 11 người băng qua đường trong giờ cao điểm. Figure ở đây là số liệu chứ không phải hình dáng.",
+  null
+ ],
+ [
+  "Why is the wheelchair user mentioned?",
+  [
+   "To illustrate demand missed by the count",
+   "To explain why the pharmacy closed",
+   "To show that the market had moved",
+   "To describe a new bus service"
+  ],
+  "Đoạn 2 cho biết người này muốn đến chợ đối diện nhưng phải nhờ hàng xóm chở. Ông có nhu cầu qua đường mà không được tính trong số người đi bộ qua.",
+  null
+ ],
+ [
+  "The word “its” in paragraph 3 refers to the ______.",
+  [
+   "market",
+   "bridge",
+   "pharmacy",
+   "office"
+  ],
+  "May xin phép hiệu thuốc để đặt bản đồ ở cửa sổ của chính hiệu thuốc đó. Market ở câu sau chỉ điểm đến.",
+  null
+ ],
+ [
+  "What did the blue lines show?",
+  [
+   "Proposed bus routes",
+   "Journeys people made in practice",
+   "Places where accidents occurred",
+   "The shortest possible routes"
+  ],
+  "Đoạn 3 gắn blue với actually took, tức đường thực tế. Red mới là đường người dân muốn đi.",
+  null
+ ],
+ [
+  "Which description best matches the red markings?",
+  [
+   "Most customers preferred two different bridges",
+   "Customers wished to avoid the market",
+   "The marks were scattered evenly along the street",
+   "Many people wanted the same direct route"
+  ],
+  "Thick red line nối hiệu thuốc và chợ hình thành khi nhiều người vẽ trùng tuyến mong muốn. Các nét tỏa ra hai bên là màu xanh.",
+  null
+ ],
+ [
+  "What changed during the trial?",
+  [
+   "The bridge was removed",
+   "The pharmacy extended its hours",
+   "More people crossed during the morning rush hour",
+   "The market closed for a month"
+  ],
+  "Đoạn 4 ghi trung bình 80 người qua đường, cao hơn con số 11 ban đầu. Một tháng là thời gian thử nghiệm chứ không phải thời gian chợ đóng cửa.",
+  null
+ ],
+ [
+  "Why was another trial requested?",
+  [
+   "To observe traffic during the school term",
+   "To allow May to finish drawing the map",
+   "To measure holiday shopping in December",
+   "To train a replacement engineer"
+  ],
+  "Cuối bài đối chiếu school holidays với when classes resumed. Kỹ sư muốn xem cách sử dụng đường thay đổi ra sao khi học sinh trở lại trường.",
+  null
+ ],
+ [
+  "Why did the firm keep samples in envelopes?",
+  [
+   "To advertise its goods overseas",
+   "To train new clerks in weaving",
+   "To test the strength of wool",
+   "To resolve disagreements over colour"
+  ],
+  "Đoạn 1 dùng settle disputes và ví dụ khách chê hàng quá nhạt. Mẫu đã duyệt là căn cứ giải quyết khiếu nại, khác với mục đích nghiên cứu ngày nay.",
+  "In the archives of a northern town lie hundreds of small envelopes, each containing a square of dyed wool. They once helped a textile firm settle disputes with buyers. A customer who complained that a delivery was too pale could be shown the sample approved when the order was placed. Today the envelopes have acquired a second use. Researchers are studying them to find out how colours change over time.\nThe attraction of the collection is that most samples have a twin. For each order, the clerk cut two squares from the same piece of cloth. One went into an envelope while the other was pasted into a sales book that travelled with a representative. Buyers could leaf through the book to choose colours. In principle, comparing the two squares should reveal the effects of exposing one of them to light.\n[I] The team soon discovered a problem with this simple comparison. [II] Some representatives had replaced worn squares with fresh ones from later batches, without changing the original labels. [III] A pair bearing identical numbers might therefore consist of fabrics produced years apart. [IV] To identify such cases, researchers examined the edges of the cloth under magnification. If two pieces had originally been neighbours, an irregular thread running through one would sometimes continue into the other.\nEven a perfect match leaves an important question unanswered. A sales book might have spent its working life open on a counter or closed in a suitcase. A pale square tells us nothing on its own about how many hours of sunlight it received. The researchers therefore avoid using the samples to predict how quickly a particular curtain will fade in a modern home.\nWhat the samples can reveal is the relative behaviour of colours placed side by side on the same page. In one book a purple square had lost almost all its blue tones, while the green beside it differed little from its twin in storage. The museum has used findings like these to change the way it displays a patterned wool carpet. Rather than judging the condition of the whole carpet by its most prominent colour, staff now monitor several small areas separately."
+ ],
+ [
+  "What made the archive especially useful to researchers?",
+  [
+   "Each envelope recorded hours of sunshine",
+   "Two samples were often cut from the same cloth",
+   "The dyes were all made locally",
+   "Buyers wrote detailed reviews"
+  ],
+  "Đoạn 2 giải thích twin là hai mảnh từ cùng tấm vải, có thể so sánh sau hai cách bảo quản khác nhau. Số giờ nắng lại là dữ kiện còn thiếu.",
+  null
+ ],
+ [
+  "The phrase “leaf through” in paragraph 2 means ______.",
+  [
+   "remove pages from",
+   "turn the pages of",
+   "write a summary of",
+   "attach a cover to"
+  ],
+  "Người mua xem các trang có mẫu vải để chọn màu. Leaf through là lật xem chứ không xé trang hay đóng bìa.",
+  null
+ ],
+ [
+  "What does “them” in the last sentence of paragraph 2 refer to?",
+  [
+   "the two squares",
+   "the buyers",
+   "the orders",
+   "the representatives"
+  ],
+  "Comparing the two squares xác định cặp được so sánh. One of them là mảnh vải tiếp xúc ánh sáng trong cặp đó.",
+  null
+ ],
+ [
+  "Where in paragraph 3 does this sentence best fit? “It concerned the reliability of the numbers written beside the samples.”",
+  [
+   "[I]",
+   "[III]",
+   "[IV]",
+   "[II]"
+  ],
+  "It chỉ a problem ở câu mở đoạn nên không thể đặt trước câu đó. Tại [II], câu mới giới thiệu vấn đề độ tin cậy của số hiệu rồi câu Some representatives giải thích nguyên nhân.",
+  null
+ ],
+ [
+  "Why might two samples carry the same number despite being made years apart?",
+  [
+   "Clerks numbered samples by colour alone",
+   "The firm restarted numbering every year",
+   "A replacement retained the old label",
+   "Buyers exchanged their books"
+  ],
+  "Đoạn 3 nói đại diện thay miếng mòn bằng vải lô sau nhưng giữ nhãn ban đầu. Số trùng vì nhãn cũ chứ không phải quy tắc đánh số hàng năm.",
+  null
+ ],
+ [
+  "What could a continuous irregular thread indicate?",
+  [
+   "The dye had been applied twice",
+   "The sales book had been repaired",
+   "The pieces were once next to each other",
+   "The fabric was exposed to heat"
+  ],
+  "Cuối đoạn 3 giải thích một sợi bất thường chạy tiếp từ mảnh này sang mảnh kia là dấu hiệu hai mảnh từng liền nhau trước khi cắt.",
+  null
+ ],
+ [
+  "Why is it difficult to estimate the speed of fading?",
+  [
+   "The duration of exposure is unknown",
+   "The researchers cannot distinguish colours",
+   "No samples were kept in the dark",
+   "The original orders have all been lost"
+  ],
+  "Đoạn 4 đối chiếu sách mở trên quầy với sách đóng trong vali. Biết mức bạc màu mà thiếu thời gian phơi sáng thì không tính được tốc độ.",
+  null
+ ],
+ [
+  "Which comparison does the writer consider informative?",
+  [
+   "Prices charged by competing firms",
+   "The sizes of modern windows and old books",
+   "Sales figures for carpets and curtains",
+   "Changes in different colours sharing a page"
+  ],
+  "Đoạn 5 nêu relative behaviour của các màu cùng trang. Các mẫu trải qua điều kiện tương tự nên có thể so mức biến đổi tương đối.",
+  null
+ ],
+ [
+  "What lesson has the museum applied to its carpet?",
+  [
+   "The largest patch represents the whole carpet",
+   "Different areas may need separate checks",
+   "Only green areas should be displayed",
+   "The carpet must be kept permanently in storage"
+  ],
+  "Ví dụ tím mất sắc xanh trong khi xanh lá ít đổi cho thấy các màu không phai giống nhau. Vì thế nhân viên kiểm tra từng vùng thay vì dựa vào màu nổi bật nhất.",
+  null
+ ]
+]},9008:{name:'THPT · Đề độc lập 08',key:'DACBBACDCADBABCDBCDABACDDBCAACBDBADCABCD',items:[
  [
   "#",
   [
@@ -2799,6 +3240,7 @@ schoolTerms.push([["scraps","vải vụn"],["torn costume","trang phục bị r�
 schoolTerms.push([["screening films","chiếu phim"],["wooden chairs","ghế gỗ"],["entire budget","toàn bộ ngân sách"],["supplier","nhà cung cấp"],["scraps of wool","vụn len"],["cushions","đệm ghế"],["identical","giống hệt nhau"],["interval","giờ nghỉ giữa buổi"],["workshop","buổi hướng dẫn thực hành"],["repairs","việc sửa chữa"],["winged insects","côn trùng có cánh"],["portable lights","đèn di động"],["orchard","vườn cây ăn quả"],["alternate nights","các đêm xen kẽ"],["ripe fruit","trái cây chín"],["light trap","bẫy đèn"],["species","loài"],["visible","có thể nhìn thấy"],["repeatedly","nhiều lần"],["precision","độ chính xác"]])
 schoolTerms.push([["bread rolls","bánh mì tròn"],["empty-handed","tay không"],["cyclists","người đi xe đạp"],["jacket pocket","túi áo khoác"],["maintenance plans","lịch bảo trì"],["in advance","trước"],["dough","bột đã nhào"],["loaves","ổ bánh mì"],["estimate","ước tính"],["fridge","tủ lạnh"],["stone arch","cổng vòm đá"],["viewing platform","bục quan sát"],["souvenirs","đồ lưu niệm"],["geologist","nhà địa chất"],["cracks","vết nứt"],["frame","khung hình"],["temporary","tạm thời"],["fraction","một phần nhỏ"],["fixed points","điểm cố định"],["metal bracket","giá đỡ kim loại"]])
 schoolTerms.push([["drawer","ngăn kéo"],["handwriting","chữ viết tay"],["donation records","hồ sơ hiến tặng"],["fishing boat","tàu đánh cá"],["onion","củ hành"],["cooking pot","nồi nấu ăn"],["estimates","ước tính"],["flap","tấm che"],["shifts","ca"],["ink","mực"],["renovation","việc cải tạo"],["departure platforms","sân ga đi"],["ticket barriers","cổng soát vé"],["entrance hall","sảnh vào"],["route","lộ trình"],["observer","người quan sát"],["staircase","cầu thang"],["eye level","tầm mắt"],["rush hours","giờ cao điểm"],["luggage","hành lý"]])
+schoolTerms.push([["pedestrian crossing","lối qua đường cho người đi bộ"],["rush hour","giờ cao điểm"],["resident","cư dân"],["wheelchair","xe lăn"],["pharmacy","hiệu thuốc"],["market","chợ"],["routes","lộ trình"],["wings","cánh"],["butterfly","bướm"],["trial","đợt thử nghiệm"],["archives","kho lưu trữ"],["envelopes","phong bì"],["dyed wool","len nhuộm"],["disputes","tranh chấp"],["textile firm","công ty dệt"],["batches","lô sản xuất"],["magnification","sự phóng đại"],["thread","sợi chỉ"],["suitcase","vali"],["carpet","thảm"]])
 function schoolVocabulary(id){
  const sheet=independentSheets[id],terms=schoolTerms[id-9001]
  const lines=sheet.items.slice(22).flatMap(x=>(x[3]||'').split(/\n|(?<=[.!?]) +/))

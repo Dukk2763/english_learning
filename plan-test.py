@@ -47,5 +47,24 @@ with sync_playwright() as pw:
     p.evaluate("lab('plan',2)")
     p.locator('#dailyTasks button').first.click()
     assert p.evaluate("lessons[id].course===1")
+    p.evaluate('''()=>{
+      const check=(v,m)=>{if(!v)throw Error(m)}
+      const times={'0-0':123,'0-99':4321,'1-0':543,'1-99':90}
+      for(const result of [{i:42,times},{i:42,durations:packExamTimes(42,times)}])
+       check(JSON.stringify(Object.fromEntries(reportTimes(result)))===JSON.stringify(times),'history compatibility')
+      desk.data.results=[]
+      studyHub.result(42,{answers:[{0:'?',1:'?',2:'?'},{}],times})
+      check(examPlanTask(1,1)[0].includes('Part 1'),'TOEIC')
+      check(!examPlanTask(2,1),'cross-course')
+      studyHub.result(44,{answers:[{0:'?',1:'?',2:'?'},{}]})
+      check(examPlanTask(2,1)[0].includes('Listening · Part 1'),'IELTS')
+      for(const length of [30,60,90]){
+       activatePlan({target:'IELTS 6.5',length,minutes:20,level:'Đã có nền',start:dayKey()})
+       lab('plan',1)
+       const button=[...el('dailyTasks').children].find(b=>b.textContent.includes('0/3'))
+       check(button,'weak task');button.click()
+       check(partRun.qs.length&&partRun.t!==44&&!isToe(partRun.t),'practice source')
+      }
+    }''')
     assert not errors,errors
     print('Adaptive plan OK, 18 targets x 3 durations')
