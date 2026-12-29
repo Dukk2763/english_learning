@@ -38046,4 +38046,126 @@ const extraWords=[
   "t": 369,
   "i": 9
  }
+,
+
+ {
+  "id": 3700,
+  "en": "keypad",
+  "vi": "bàn phím số",
+  "ipa": "ˈkiːpæd",
+  "example": "Enter your employee number on the keypad by the gate.",
+  "translation": "Nhập mã nhân viên trên bàn phím số cạnh cổng.",
+  "level": 2,
+  "title": "TOEIC · Xưởng sửa chữa",
+  "t": 370,
+  "i": 0
+ },
+ {
+  "id": 3701,
+  "en": "tape measure",
+  "vi": "thước cuộn",
+  "ipa": "ˈteɪp ˌmeʒər",
+  "example": "Could you hold the end of the tape measure against the wall?",
+  "translation": "Bạn giữ giúp tôi đầu thước cuộn sát tường được không?",
+  "level": 2,
+  "title": "TOEIC · Xưởng sửa chữa",
+  "t": 370,
+  "i": 1
+ },
+ {
+  "id": 3702,
+  "en": "welding machine",
+  "vi": "máy hàn",
+  "ipa": "ˈwɛldɪŋ məˈʃiːn",
+  "example": "The repair shop rents a welding machine for larger jobs.",
+  "translation": "Xưởng sửa chữa thuê máy hàn khi nhận những việc quy mô lớn.",
+  "level": 2,
+  "title": "TOEIC · Xưởng sửa chữa",
+  "t": 370,
+  "i": 2
+ },
+ {
+  "id": 3703,
+  "en": "windshield wiper",
+  "vi": "cần gạt nước kính lái",
+  "ipa": "ˈwɪndʃiːld ˈwaɪpər",
+  "example": "One windshield wiper leaves a streak across the glass.",
+  "translation": "Một cần gạt nước để lại vệt dài trên kính lái.",
+  "level": 2,
+  "title": "TOEIC · Xưởng sửa chữa",
+  "t": 370,
+  "i": 3
+ },
+ {
+  "id": 3704,
+  "en": "headlight",
+  "vi": "đèn pha ô tô",
+  "ipa": "ˈhɛdlaɪt",
+  "example": "The van came back with a cracked headlight.",
+  "translation": "Khi xe tải nhỏ trở về, một đèn pha đã bị nứt.",
+  "level": 2,
+  "title": "TOEIC · Xưởng sửa chữa",
+  "t": 370,
+  "i": 4
+ },
+ {
+  "id": 3705,
+  "en": "brake disc",
+  "vi": "đĩa phanh",
+  "ipa": "ˈbreɪk dɪsk",
+  "example": "The mechanic showed me a deep groove in the brake disc.",
+  "translation": "Thợ sửa xe chỉ cho tôi một rãnh sâu trên đĩa phanh.",
+  "level": 2,
+  "title": "TOEIC · Xưởng sửa chữa",
+  "t": 370,
+  "i": 5
+ },
+ {
+  "id": 3706,
+  "en": "steering wheel",
+  "vi": "vô lăng",
+  "ipa": "ˈstɪrɪŋ wiːl",
+  "example": "I adjusted the seat so I could reach the steering wheel comfortably.",
+  "translation": "Tôi chỉnh ghế để có thể cầm vô lăng thoải mái.",
+  "level": 2,
+  "title": "TOEIC · Xưởng sửa chữa",
+  "t": 370,
+  "i": 6
+ },
+ {
+  "id": 3707,
+  "en": "alloy wheel",
+  "vi": "vành xe hợp kim",
+  "ipa": "ˈælɔɪ wiːl",
+  "example": "We found a scratch on the front alloy wheel during the inspection.",
+  "translation": "Khi kiểm tra, chúng tôi phát hiện một vết xước trên vành hợp kim của bánh trước.",
+  "level": 2,
+  "title": "TOEIC · Xưởng sửa chữa",
+  "t": 370,
+  "i": 7
+ },
+ {
+  "id": 3708,
+  "en": "hand plane",
+  "vi": "bào gỗ cầm tay",
+  "ipa": "ˈhænd pleɪn",
+  "example": "The carpenter used a hand plane to trim the bottom of the door.",
+  "translation": "Người thợ mộc dùng bào tay để gọt bớt mép dưới cánh cửa.",
+  "level": 2,
+  "title": "TOEIC · Xưởng sửa chữa",
+  "t": 370,
+  "i": 8
+ },
+ {
+  "id": 3709,
+  "en": "roller shutter",
+  "vi": "cửa cuốn",
+  "ipa": "ˈroʊlər ˈʃʌtər",
+  "example": "The last worker to leave pulled down the roller shutter.",
+  "translation": "Người thợ về cuối cùng kéo cửa cuốn xuống.",
+  "level": 2,
+  "title": "TOEIC · Xưởng sửa chữa",
+  "t": 370,
+  "i": 9
+ }
 ]
