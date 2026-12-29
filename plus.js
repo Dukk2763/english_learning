@@ -553,7 +553,20 @@ for(const topic of picTopics.slice(300,371)){
  for(const w of topic.words)deck.push({...w,key:picDeckKey(w.id),t,topic:group,photo:w.id})
 }
 // Keep published deck and topic keys stable across releases.
-for(const block of `0|Việc nhà|Would you mind …? |Bạn có phiền … không?|Would you mind đi với V-ing để nhờ ai làm gì một cách lịch sự. No, not at all nghĩa là người nghe sẵn lòng giúp.
+function appendPatternSet(data){
+ for(const block of data.split('\n@\n')){
+ const [header,...lines]=block.split('\n')
+ const [c,title,en,vi,tip]=header.split('|')
+ const topic={course:+c,title,en:en.trim(),vi,tip,words:[],i:patternTopics.length,t:flashTopics.length}
+ for(const line of lines){
+  const [frame,en,vi,translation]=line.split('|')
+  const w={key:deck.length,t:topic.t,topic,en,vi,frame,translation,example:frame.replace('~',en)}
+  deck.push(w);topic.words.push(w)
+ }
+ patternTopics.push(topic);flashTopics.push(topic)
+}
+}
+appendPatternSet(`0|Việc nhà|Would you mind …? |Bạn có phiền … không?|Would you mind đi với V-ing để nhờ ai làm gì một cách lịch sự. No, not at all nghĩa là người nghe sẵn lòng giúp.
 Would you mind ~ before you go?|locking the back door|khóa cửa sau|Bạn khóa cửa sau trước khi đi giúp mình được không?
 It's chilly in here. Would you mind ~?|closing the window|đóng cửa sổ|Trong này hơi lạnh. Bạn đóng cửa sổ giúp mình được không?
 Would you mind ~ while I stir the soup?|setting the table|dọn bàn ăn|Bạn dọn bàn ăn trong lúc mình khuấy súp được không?
@@ -581,18 +594,42 @@ It remains to be seen whether ~ in colder regions.|the seedlings can survive|câ
 With rents rising, it remains to be seen whether ~.|families can afford to stay|các gia đình đủ khả năng ở lại|Khi tiền thuê tăng, vẫn chưa rõ liệu các gia đình đủ khả năng ở lại hay không.
 It remains to be seen whether ~ at larger scales.|the savings outweigh the costs|khoản tiết kiệm lớn hơn chi phí|Ở quy mô lớn hơn, chưa rõ liệu khoản tiết kiệm lớn hơn chi phí hay không.
 Despite early success, it remains to be seen whether ~.|other teams can replicate the findings|các nhóm khác có thể tái lập kết quả|Dù bước đầu thành công, vẫn chưa rõ các nhóm khác có thể tái lập kết quả hay không.
-It remains to be seen whether ~ during a drought.|the reservoir can meet demand|hồ chứa có thể đáp ứng nhu cầu|Chưa rõ hồ chứa có thể đáp ứng nhu cầu trong đợt hạn hán hay không.`.split('\n@\n')){
- const [header,...lines]=block.split('\n')
- const [c,title,en,vi,tip]=header.split('|')
- const topic={course:+c,title,en:en.trim(),vi,tip,words:[],i:patternTopics.length,t:flashTopics.length}
- for(const line of lines){
-  const [frame,en,vi,translation]=line.split('|')
-  const w={key:deck.length,t:topic.t,topic,en,vi,frame,translation,example:frame.replace('~',en)}
-  deck.push(w);topic.words.push(w)
- }
- patternTopics.push(topic);flashTopics.push(topic)
+It remains to be seen whether ~ during a drought.|the reservoir can meet demand|hồ chứa có thể đáp ứng nhu cầu|Chưa rõ hồ chứa có thể đáp ứng nhu cầu trong đợt hạn hán hay không.`)
+for(const topic of picTopics.slice(371,372)){
+ const t=flashTopics.length,group={...topic,course:Math.max(0,picLevel(topic.words[0].t)-1)}
+ flashTopics.push(group)
+ for(const w of topic.words)deck.push({...w,key:picDeckKey(w.id),t,topic:group,photo:w.id})
 }
-for(const topic of picTopics.slice(371)){
+appendPatternSet(`0|Kể chuyện bất ngờ|I was about to … when …|Tôi vừa định … thì …|Be about to đi với động từ nguyên mẫu. Dùng when và quá khứ đơn cho sự việc bất ngờ xen vào.
+I was about to ~ when the phone rang.|step onto the balcony|bước ra ban công|Tôi vừa định bước ra ban công thì điện thoại reo.
+We were about to ~ when the lights went out.|start the game|bắt đầu trò chơi|Chúng tôi vừa định bắt đầu trò chơi thì đèn tắt.
+Dad was about to ~ when he spotted a cat behind the car.|reverse out of the garage|lùi xe ra khỏi ga ra|Bố vừa định lùi xe ra khỏi ga ra thì thấy một con mèo phía sau.
+I was about to ~ when I noticed the date.|throw the ticket away|vứt tấm vé đi|Tôi vừa định vứt tấm vé đi thì để ý thấy ngày in trên vé.
+Mia was about to ~ when the baby woke up.|take a quick nap|chợp mắt một lát|Mia vừa định chợp mắt một lát thì em bé thức giấc.
+We were about to ~ when a waiter brought dessert.|split the bill|chia tiền ăn|Chúng tôi vừa định chia tiền ăn thì nhân viên mang món tráng miệng ra.
+I was about to ~ when my neighbour offered me a lift.|book a ride home|đặt xe về nhà|Tôi vừa định đặt xe về nhà thì người hàng xóm đề nghị cho tôi đi nhờ.
+Ben was about to ~ when he heard footsteps.|turn the key|xoay chìa khóa|Ben vừa định xoay chìa khóa thì nghe tiếng bước chân.
+@
+1|Thư xác nhận|Please let us know if you require …|Vui lòng cho biết nếu quý khách cần …|Require ở đây là động từ có tân ngữ trực tiếp. Không thêm giới từ trước cụm danh từ chỉ dịch vụ.
+Please let us know if you require ~ at the venue.|wheelchair access|lối đi cho xe lăn|Vui lòng cho biết nếu quý khách cần lối đi cho xe lăn tại địa điểm tổ chức.
+Please let us know if you require ~ for your records.|a duplicate invoice|bản sao hóa đơn|Vui lòng cho biết nếu quý khách cần bản sao hóa đơn để lưu hồ sơ.
+When booking, please let us know if you require ~.|an aisle seat|ghế cạnh lối đi|Khi đặt vé, vui lòng cho biết nếu quý khách cần ghế cạnh lối đi.
+Please let us know if you require ~ before the workshop.|printed handouts|tài liệu in sẵn|Vui lòng cho biết nếu quý khách cần tài liệu in sẵn trước buổi tập huấn.
+Please let us know if you require ~.|an interpreter for the interview|phiên dịch viên cho buổi phỏng vấn|Vui lòng cho biết nếu bạn cần phiên dịch viên cho buổi phỏng vấn.
+Before we ship the order, please let us know if you require ~.|individual wrapping|gói riêng từng món|Trước khi chúng tôi gửi hàng, vui lòng cho biết nếu quý khách cần gói riêng từng món.
+Please let us know if you require ~ for the demonstration.|a portable projector|máy chiếu di động|Vui lòng cho biết nếu quý khách cần máy chiếu di động cho buổi trình diễn.
+Please let us know if you require ~ after the reception.|transport back to the hotel|xe đưa về khách sạn|Vui lòng cho biết nếu quý khách cần xe đưa về khách sạn sau tiệc chiêu đãi.
+@
+2|Giới hạn nghiên cứu|In the absence of …|Khi thiếu …|In the absence of theo sau bởi cụm danh từ. Dùng để nêu hạn chế của dữ liệu hoặc điều kiện nghiên cứu trước khi kết luận.
+In the absence of ~, the trend is hard to interpret.|reliable baseline data|dữ liệu ban đầu đáng tin cậy|Khi thiếu dữ liệu ban đầu đáng tin cậy, khó có thể diễn giải xu hướng này.
+In the absence of ~, researchers relied on oral accounts.|written testimony|lời chứng bằng văn bản|Khi thiếu lời chứng bằng văn bản, nhóm nghiên cứu dựa vào lời kể trực tiếp.
+The effect is difficult to isolate in the absence of ~.|a suitable comparison group|nhóm so sánh phù hợp|Khó tách riêng tác động này khi thiếu nhóm so sánh phù hợp.
+In the absence of ~, the estimate remains provisional.|independent verification|sự kiểm chứng độc lập|Khi thiếu sự kiểm chứng độc lập, con số ước tính vẫn chỉ là tạm thời.
+In the absence of ~, many birds nested on rooftops.|natural nesting sites|nơi làm tổ tự nhiên|Khi thiếu nơi làm tổ tự nhiên, nhiều loài chim làm tổ trên mái nhà.
+The model performs poorly in the absence of ~.|hourly rainfall measurements|số liệu lượng mưa theo giờ|Mô hình hoạt động kém khi thiếu số liệu lượng mưa theo giờ.
+In the absence of ~, the two surveys cannot be compared directly.|a common definition|định nghĩa chung|Khi thiếu định nghĩa chung, không thể so sánh trực tiếp hai khảo sát.
+In the absence of ~, the long-term risks remain uncertain.|extended follow-up studies|nghiên cứu theo dõi kéo dài|Khi thiếu nghiên cứu theo dõi kéo dài, các rủi ro lâu dài vẫn chưa rõ.`)
+for(const topic of picTopics.slice(372)){
  const t=flashTopics.length,group={...topic,course:Math.max(0,picLevel(topic.words[0].t)-1)}
  flashTopics.push(group)
  for(const w of topic.words)deck.push({...w,key:picDeckKey(w.id),t,topic:group,photo:w.id})

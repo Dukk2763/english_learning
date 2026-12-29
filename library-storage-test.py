@@ -5,7 +5,7 @@ with sync_playwright() as pw:
  b=pw.chromium.launch(channel='chrome')
  p=b.new_page(viewport={'width':340,'height':680},service_workers='block')
  p.goto(sys.argv[1],timeout=90000)
- p.wait_for_function("typeof incomingStudyCode!=='undefined' && patternTopics.length===903")
+ p.wait_for_function("typeof incomingStudyCode!=='undefined' && patternTopics.length>=906")
  ev=p.evaluate
  ev("""async()=>{
  const cache=JSON.stringify([{id:0,photo:0,meaning:'test'}])
