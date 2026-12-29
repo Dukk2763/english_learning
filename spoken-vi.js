@@ -6718,3 +6718,238 @@ for(const [src,translation] of [
   "Cả nhóm, khảo sát cho thấy khách thích thực đơn mới nhưng gọi món chậm. Từ thứ Hai một người thu tiền, người khác pha đồ uống. Ta sẽ so sánh thời gian chờ vào cuối tuần."
  ]
 ])spokenVi.set(src,translation)
+
+for(const [src,translation] of [
+ [
+  "Hello, I'm looking for a place on the evening pottery course. The name's Dale, D A L E.|We have two sites. The harbour studio is full but there's room at Forest Road. Could you come on Tuesday?|I work late then. Is there a Thursday class?|Yes, at seven. It lasts ninety minutes. Have you used a wheel before?|Once, but I'd rather start with tiles. I'm making a sign for my kitchen.|In that case join the beginners. The price is eighty pounds including clay. You pay another six for firing, no matter how many pieces you make.|Should I bring an apron?|We'll lend you one. Bring a towel, though. And please wear shoes that cover your toes.|Is there somewhere safe for my bicycle?|Yes, behind the bakery next door. There's a rack under the stairs. Collect the key from reception and bring it back after class.",
+  "Chào bạn, tôi muốn đăng ký lớp gốm buổi tối. Tôi họ Dale, D A L E.|Chúng tôi có hai cơ sở. Xưởng ở cảng hết chỗ nhưng đường Forest còn. Bạn đến thứ Ba được không?|Hôm đó tôi làm muộn. Có lớp thứ Năm không?|Có, lúc bảy giờ. Học chín mươi phút. Bạn dùng bàn xoay bao giờ chưa?|Một lần nhưng tôi muốn bắt đầu bằng gạch trang trí. Tôi định làm biển cho bếp.|Vậy vào lớp nhập môn nhé. Học phí tám mươi bảng gồm đất sét. Phí nung thêm sáu bảng bất kể số sản phẩm.|Tôi cần mang tạp dề không?|Chúng tôi sẽ cho mượn. Nhớ mang khăn và đi giày kín mũi.|Có chỗ an toàn để xe đạp không?|Có, sau tiệm bánh bên cạnh. Giá để xe ở dưới cầu thang. Lấy chìa tại quầy lễ tân và trả lại sau giờ học."
+ ],
+ [
+  "You're listening to our audio guide to Mill House. The building began as a grain store, despite the weaving equipment you see today. A family of weavers bought it when a new railway made riverside storage less profitable. Start in the basement, where a short film explains how the river powered the machines. The film runs continuously, so there's no need to queue. On the ground floor, look for a red thread woven into each sample. This was the family's way of identifying its cloth. On the first floor you can try weaving yourself. Please remove bracelets first as they can catch in the threads. Upstairs, the attic is currently closed to protect nesting birds. You can see live pictures of them on a screen by the library. Our shop sells scarves made here, but the blankets are supplied by a neighbouring village. Purchases support our apprentice fund. And do visit the garden before you leave. The flowers there once supplied the yellow dye used in our most expensive fabric.",
+  "Bạn đang nghe thuyết minh về Mill House. Tòa nhà vốn là kho ngũ cốc dù nay có thiết bị dệt. Một gia đình thợ dệt mua lại khi tuyến đường sắt mới làm kho ven sông kém sinh lời. Hãy bắt đầu ở tầng hầm với phim ngắn giải thích cách dùng dòng nước chạy máy. Phim chiếu liên tục nên không cần xếp hàng. Ở tầng trệt hãy tìm sợi chỉ đỏ dệt trên mỗi mẫu. Đó là dấu hiệu nhận biết vải của gia đình. Lên một tầng bạn có thể thử dệt. Hãy tháo vòng tay để tránh mắc vào chỉ. Gác mái đang đóng để bảo vệ chim làm tổ. Bạn có thể xem hình trực tiếp trên màn hình cạnh thư viện. Cửa hàng bán khăn dệt tại đây nhưng chăn đến từ làng bên. Doanh thu giúp quỹ học nghề. Trước khi đi nhớ ghé vườn. Hoa ở đó từng cung cấp thuốc nhuộm vàng cho loại vải đắt nhất."
+ ],
+ [
+  "Did you get enough responses to our survey on lecture recordings, Sam?|Far more than I expected, but nearly all from first years. The link went out through the welcome newsletter.|We should mention that limitation. Was missing class the main reason for watching?|Actually, most students went back to check the spelling of technical terms. They found the automatic captions unreliable.|I'd assumed they watched whole lectures at double speed.|Hardly anyone did. They jumped to a particular slide. Several asked for a searchable index.|Could we build one for the presentation?|Not in two days. Let's show a sketch instead. And we should remove the chart on commuting distance. Three people gave their answers in miles rather than kilometres.|I can convert those tonight.|Good. Then keep the chart, but move it to the appendix. I'll ask Dr Lin whether we can play a short clip from her lecture.|If she declines, we could record our own example. Let's rehearse in the library on Monday. The seminar rooms are all booked.",
+  "Sam, khảo sát về bản ghi bài giảng đủ phản hồi chưa?|Nhiều hơn dự kiến nhưng gần hết từ năm nhất. Đường dẫn được gửi qua bản tin chào tân sinh viên.|Ta nên nêu hạn chế ấy. Có phải họ chủ yếu xem do nghỉ học?|Thực ra đa số xem lại cách viết thuật ngữ. Họ thấy phụ đề tự động không đáng tin.|Mình tưởng họ xem cả bài với tốc độ gấp đôi.|Hầu như chẳng ai làm vậy. Họ nhảy tới một trang chiếu cụ thể. Một số đề nghị mục lục tra cứu được.|Ta làm thử một cái cho buổi thuyết trình được không?|Hai ngày thì không kịp. Minh họa bằng bản phác nhé. Nên bỏ biểu đồ khoảng cách đi học vì ba người trả lời bằng dặm thay cho kilômét.|Tối nay mình đổi đơn vị được.|Tốt. Vậy giữ biểu đồ nhưng chuyển ra phụ lục. Mình sẽ xin tiến sĩ Lin cho phát một đoạn bài giảng.|Nếu cô từ chối, ta có thể tự ghi ví dụ. Thứ Hai tập ở thư viện nhé. Các phòng thảo luận đều có người đặt rồi."
+ ],
+ [
+  "The history of urban ice is also a history of insulation. Before mechanical refrigeration, merchants cut blocks from frozen lakes. The safest tool for checking thickness was a drill. Workers marked a grid on the surface using a horse-drawn plough. They separated the blocks with saws and floated them along a channel to the shore. In storage houses, thick layers of sawdust reduced melting. Builders raised the floor slightly to allow drainage, since water accelerated the loss of ice. Coastal merchants shipped ice to tropical ports as cargo. Early voyages failed partly because captains underestimated the importance of ventilation. At the destination, ice was initially sold mainly to hospitals. Later, as prices fell, street vendors delivered it by cart. A coloured card displayed in a household window indicated how much ice was required. Surviving account books show that demand rose particularly sharply during outbreaks of fever. By the time electric refrigerators became common, some ice companies had already switched to selling bottled water.",
+  "Lịch sử sử dụng nước đá ở đô thị cũng là lịch sử cách nhiệt. Trước thời làm lạnh bằng máy, thương nhân cắt băng từ hồ đóng băng. Dụng cụ an toàn nhất để kiểm tra độ dày là khoan. Công nhân dùng cày ngựa kéo kẻ ô trên bề mặt. Họ dùng cưa tách khối băng rồi thả trôi theo kênh vào bờ. Trong kho, lớp mùn cưa dày làm băng chậm tan. Thợ nâng sàn lên một chút để thoát nước vì nước khiến băng hao nhanh hơn. Thương nhân ven biển chở đá bằng tàu tới cảng nhiệt đới. Những chuyến đầu thất bại một phần do thuyền trưởng xem nhẹ việc thông gió. Ban đầu đá chủ yếu bán cho bệnh viện. Về sau giá giảm, người bán rong dùng xe kéo giao đá. Thẻ màu trên cửa sổ cho biết lượng đá gia đình cần. Sổ sách còn lại cho thấy nhu cầu tăng mạnh trong các đợt dịch sốt. Khi tủ lạnh điện phổ biến, một số công ty đá đã chuyển sang bán nước đóng chai."
+ ],
+ [
+  "A. Windows are being washed.|B. Workers are climbing a ladder.|C. A truck is unloading bricks.|D. A crane extends across the sky.",
+  "A. Cửa kính đang được rửa.|B. Công nhân đang leo thang.|C. Xe đang dỡ gạch.|D. Cần cẩu vươn ngang trời."
+ ],
+ [
+  "A. Blades are arranged around a central hub.|B. A mechanic is replacing a wheel.|C. Some passengers are waving.|D. An engine is being lifted.",
+  "A. Các cánh xếp quanh trục giữa.|B. Thợ đang thay bánh.|C. Hành khách đang vẫy tay.|D. Động cơ đang được nâng."
+ ],
+ [
+  "A. A document is being signed.|B. A printer is being repaired.|C. Someone is holding a blank sheet.|D. A desk is covered with tools.",
+  "A. Văn bản đang được ký.|B. Máy in đang được sửa.|C. Có người cầm tờ giấy trắng.|D. Bàn đầy dụng cụ."
+ ],
+ [
+  "A. The sky is cloudless.|B. Lightning is visible beneath the clouds.|C. People are opening umbrellas.|D. A roof is being repaired.",
+  "A. Trời không mây.|B. Có tia chớp dưới mây.|C. Mọi người mở ô.|D. Mái nhà đang được sửa."
+ ],
+ [
+  "A. A sailor is steering a ship.|B. A diver is entering the water.|C. A boat is tied to a pier.|D. A model submarine has round windows.",
+  "A. Thủy thủ lái tàu.|B. Thợ lặn xuống nước.|C. Thuyền buộc ở cầu tàu.|D. Mô hình tàu ngầm có cửa sổ tròn."
+ ],
+ [
+  "A. A net has been spread out.|B. Tools are lying on a shelf.|C. A worker is carrying a box.|D. Several balls hang from a frame.",
+  "A. Lưới đã được trải ra.|B. Dụng cụ trên kệ.|C. Công nhân mang hộp.|D. Nhiều quả cầu treo trên khung."
+ ],
+ [
+  "Who arranged the factory tour?|A. At the factory.|B. A guided tour.|C. Our safety officer.",
+  "Ai sắp xếp chuyến thăm nhà máy?|A. Ở nhà máy.|B. Chuyến có hướng dẫn.|C. Cán bộ an toàn."
+ ],
+ [
+  "How soon can the sealant be painted over?|A. Give it an hour.|B. White paint.|C. By the painter.",
+  "Bao lâu nữa sơn lên keo trám được?|A. Chờ một tiếng.|B. Sơn trắng.|C. Do thợ sơn."
+ ],
+ [
+  "Where do I submit a mileage claim?|A. Through the staff portal.|B. Nearly fifty miles.|C. My own car.",
+  "Nộp yêu cầu thanh toán quãng đường ở đâu?|A. Qua cổng nhân viên.|B. Gần năm mươi dặm.|C. Xe riêng tôi."
+ ],
+ [
+  "Is the gallery open on Mondays?|A. Only during the summer.|B. Modern paintings.|C. The opening speech.",
+  "Thứ Hai phòng tranh có mở không?|A. Chỉ vào mùa hè.|B. Tranh hiện đại.|C. Diễn văn khai mạc."
+ ],
+ [
+  "Why is the lobby so crowded?|A. A wide entrance.|B. On the ground floor.|C. Two flights were cancelled.",
+  "Sao sảnh đông vậy?|A. Lối vào rộng.|B. Ở tầng trệt.|C. Hai chuyến bay bị hủy."
+ ],
+ [
+  "Should I bring my laptop or use yours?|A. I usually walk.|B. Mine is being repaired.|C. About two pounds.",
+  "Tôi mang máy tính hay dùng máy bạn?|A. Tôi thường đi bộ.|B. Máy tôi đang sửa.|C. Khoảng hai pao."
+ ],
+ [
+  "Did anyone water the seedlings?|A. I did before lunch.|B. A bottle of water.|C. Some seeds.",
+  "Có ai tưới cây con chưa?|A. Tôi tưới trước bữa trưa rồi.|B. Một chai nước.|C. Vài hạt giống."
+ ],
+ [
+  "What caused the delay at customs?|A. An unsigned form.|B. For three days.|C. A regular customer.",
+  "Vì sao bị chậm ở hải quan?|A. Biểu mẫu chưa ký.|B. Ba ngày.|C. Khách quen."
+ ],
+ [
+  "Could you lower the blinds a little?|A. Sure, is the sun in your eyes?|B. The lower price.|C. It's a little late.",
+  "Hạ rèm chút được không?|A. Được, bạn bị chói nắng à?|B. Giá thấp hơn.|C. Hơi muộn rồi."
+ ],
+ [
+  "When was this extinguisher last checked?|A. Near the stairs.|B. Check it again.|C. The sticker says April.",
+  "Bình chữa cháy này kiểm tra gần nhất khi nào?|A. Gần cầu thang.|B. Kiểm tra lại đi.|C. Nhãn ghi tháng Tư."
+ ],
+ [
+  "Which route avoids the toll bridge?|A. Take the river road.|B. Three dollars.|C. I paid by card.",
+  "Đường nào tránh cầu thu phí?|A. Đi đường ven sông.|B. Ba đô.|C. Tôi trả bằng thẻ."
+ ],
+ [
+  "Don't we need a permit to film here?|A. A short film.|B. Here you go again.|C. The producer got one yesterday.",
+  "Quay ở đây cần giấy phép mà nhỉ?|A. Phim ngắn.|B. Bạn lại thế rồi.|C. Nhà sản xuất xin được hôm qua rồi."
+ ],
+ [
+  "How many rooms face the sea?|A. I see it.|B. At sea level.|C. All except the two at the back.",
+  "Bao nhiêu phòng nhìn ra biển?|A. Tôi thấy rồi.|B. Ngang mực nước biển.|C. Tất cả trừ hai phòng phía sau."
+ ],
+ [
+  "Let's postpone the outdoor rehearsal.|A. At the post office.|B. Two actors.|C. The forecast does look terrible.",
+  "Hoãn buổi tập ngoài trời nhé.|A. Ở bưu điện.|B. Hai diễn viên.|C. Đúng là dự báo thời tiết xấu thật."
+ ],
+ [
+  "Who should receive the original invoice?|A. Send it to payroll.|B. An original design.|C. It costs extra.",
+  "Gửi hóa đơn gốc cho ai?|A. Gửi bộ phận tiền lương.|B. Thiết kế độc đáo.|C. Mất thêm tiền."
+ ],
+ [
+  "Would you like a seat by the aisle?|A. Yes, I get up frequently.|B. A desert island.|C. Next week.",
+  "Bạn muốn ghế cạnh lối đi không?|A. Có, tôi hay đứng lên.|B. Đảo hoang.|C. Tuần sau."
+ ],
+ [
+  "How was the networking dinner?|A. At seven sharp.|B. By subway.|C. I met two potential clients.",
+  "Bữa tối giao lưu thế nào?|A. Đúng bảy giờ.|B. Đi tàu điện.|C. Tôi gặp hai khách hàng tiềm năng."
+ ],
+ [
+  "Why are those cartons upside down?|A. We're checking the labels underneath.|B. Down the street.|C. A dozen cartons.",
+  "Sao mấy thùng kia lật ngược?|A. Chúng tôi kiểm tra nhãn dưới đáy.|B. Dọc phố.|C. Một tá thùng."
+ ],
+ [
+  "Has the rent gone up again?|A. I went upstairs.|B. Not according to my lease.|C. A rented bicycle.",
+  "Tiền thuê lại tăng à?|A. Tôi lên lầu.|B. Theo hợp đồng thì không.|C. Xe đạp thuê."
+ ],
+ [
+  "What time should the band arrive?|A. An hour before the doors open.|B. A brass band.|C. At the main entrance.",
+  "Ban nhạc nên đến lúc nào?|A. Một tiếng trước giờ mở cửa.|B. Ban nhạc kèn đồng.|C. Ở lối chính."
+ ],
+ [
+  "Can we still register for the race?|A. There's a waiting list now.|B. A fast runner.|C. At the cash register.",
+  "Còn đăng ký thi chạy được không?|A. Giờ có danh sách chờ.|B. Người chạy nhanh.|C. Tại máy tính tiền."
+ ],
+ [
+  "How do I attach this nameplate?|A. My full name.|B. Peel off the backing.|C. A dinner plate.",
+  "Gắn bảng tên này thế nào?|A. Họ tên đầy đủ của tôi.|B. Bóc lớp lót ra.|C. Đĩa ăn."
+ ],
+ [
+  "Is the technician coming today or tomorrow?|A. Two new machines.|B. She's already downstairs.|C. A technical manual.",
+  "Kỹ thuật viên đến hôm nay hay mai?|A. Hai máy mới.|B. Cô ấy dưới nhà rồi.|C. Sổ tay kỹ thuật."
+ ],
+ [
+  "Whose turn is it to lock up?|A. I believe it's mine.|B. Turn right.|C. The spare lock.",
+  "Đến lượt ai khóa cửa?|A. Tôi nghĩ đến lượt tôi.|B. Rẽ phải.|C. Ổ khóa dự phòng."
+ ],
+ [
+  "Didn't the venue include parking in the price?|A. It's a park.|B. Only for overnight guests.|C. A venue downtown.",
+  "Giá địa điểm gồm đỗ xe rồi mà?|A. Đó là công viên.|B. Chỉ với khách qua đêm.|C. Địa điểm trung tâm."
+ ],
+ [
+  "Your coat is ready, but the matching belt wasn't in the bag when you dropped it off.|I left it at home. Did the coffee stain come out?|Yes, though we had to clean the sleeve twice.",
+  "Áo khoác xong rồi nhưng khi anh gửi không có thắt lưng.|Tôi để nó ở nhà. Vết cà phê hết chưa?|Rồi, dù chúng tôi phải giặt tay áo hai lần."
+ ],
+ [
+  "The lift in block D stops a few inches below the floor.|That's dangerous. I'll disconnect it now. Can you put notices by each landing?|Yes, and I'll contact the residents who use wheelchairs.",
+  "Thang máy tòa D dừng thấp hơn sàn vài inch.|Nguy hiểm quá. Tôi ngắt nó ngay. Bạn dán thông báo ở các tầng nhé?|Được, tôi cũng liên lạc cư dân dùng xe lăn."
+ ],
+ [
+  "I bought this roast online, but the beans arrived ground.|Let me check. You selected whole beans, so we'll ship another bag today.|Can I keep this one for the office?|Of course.",
+  "Tôi mua cà phê rang này trên mạng nhưng nhận cà phê xay.|Để tôi xem. Anh chọn nguyên hạt nên hôm nay chúng tôi gửi túi khác.|Tôi giữ túi này cho văn phòng nhé?|Được chứ."
+ ],
+ [
+  "Are we still photographing the houses from the drone this afternoon?|Wind speeds exceed the safety limit. Take indoor pictures first.|Right. I'll ask the agent to unlock the properties.",
+  "Chiều nay vẫn dùng thiết bị bay chụp nhà à?|Gió vượt giới hạn an toàn. Chụp bên trong trước đi.|Được. Tôi nhờ môi giới mở cửa nhà."
+ ],
+ [
+  "The city wants a quote for benches made from recycled plastic.|We can supply the seats, but the steel legs come from abroad.|Then check the exchange rate before you calculate the total.",
+  "Thành phố cần báo giá ghế băng nhựa tái chế.|Ta cung cấp được mặt ghế nhưng chân thép nhập khẩu.|Vậy kiểm tra tỷ giá trước khi tính tổng."
+ ],
+ [
+  "I'm here to pick up my new glasses.|Please try them on and read the smallest line on this chart.|The letters look clear, but the frame pinches my nose.|I can adjust that in a minute.",
+  "Tôi đến lấy kính mới.|Thử kính và đọc dòng nhỏ nhất trên bảng nhé.|Chữ rõ nhưng gọng kẹp đau mũi.|Tôi chỉnh ngay được."
+ ],
+ [
+  "The editor needs a photo for the story about the marathon.|I've got a great shot of the winner, but a sponsor's banner covers her name.|Use the picture from the medal ceremony instead.",
+  "Biên tập viên cần ảnh cho bài về cuộc đua marathon.|Tôi có ảnh người thắng rất đẹp nhưng băng rôn che tên cô ấy.|Thay bằng ảnh lễ trao huy chương đi."
+ ],
+ [
+  "Our guests want to taste regional dishes, but one is allergic to shellfish.|The market tour includes a seafood lunch. What about the farm visit?|Good idea. I'll ask the farmer for a list of ingredients anyway.",
+  "Khách muốn thử món địa phương nhưng một người dị ứng hải sản có vỏ.|Tour chợ có bữa trưa hải sản. Hay đi trang trại?|Hay đấy. Dù vậy tôi vẫn hỏi chủ trại danh sách nguyên liệu."
+ ],
+ [
+  "The scanner put all thirty contracts into a single file.|Use the split function under Tools. It can separate pages automatically.|Great. Then I can send each tenant just their own copy.",
+  "Máy quét gộp ba mươi hợp đồng vào một tệp.|Dùng chức năng tách trong mục Công cụ. Nó tách trang tự động được.|Tốt. Vậy tôi gửi riêng cho từng người thuê được."
+ ],
+ [
+  "The coffee machine downstairs returned my coins but didn't dispense anything.|It's out of milk. Black coffee should still work.|I'll go to the cafe. I really wanted a latte.",
+  "Máy cà phê dưới nhà trả lại tiền xu mà không ra gì.|Hết sữa rồi. Cà phê đen chắc vẫn được.|Tôi ra quán vậy. Tôi muốn uống latte."
+ ],
+ [
+  "Did the shipment of lamps clear customs?|Yes, but the truck can't enter this street until the parade finishes.|I'll warn the installation team. They can start assembling the tables while they wait.",
+  "Lô đèn đã thông quan chưa?|Rồi nhưng xe tải không vào phố được cho tới khi diễu hành xong.|Tôi báo đội lắp đặt. Họ có thể lắp bàn trong lúc chờ."
+ ],
+ [
+  "You reserved a single kayak for two hours, correct?|Actually, my sister decided to join me. Is a tandem available?|Yes, but only for an hour. Another group needs it at noon.|We'll take it.",
+  "Bạn đặt thuyền kayak đơn hai tiếng đúng không?|Thật ra em gái tôi cũng đi. Có thuyền đôi không?|Có nhưng chỉ một tiếng. Nhóm khác cần lúc trưa.|Chúng tôi lấy thuyền đôi."
+ ],
+ [
+  "Our charity run raised enough to buy four laptops.|The supplier has offered us a fifth for free if we collect them ourselves.|I'll borrow the school van and pick them up tomorrow.",
+  "Giải chạy từ thiện đủ tiền mua bốn máy tính xách tay.|Nhà cung cấp tặng cái thứ năm nếu ta tự lấy.|Tôi mượn xe trường đến lấy ngày mai."
+ ],
+ [
+  "Passengers on the express to Milton, please note that the last two coaches will be detached at Rye. If you're continuing beyond Rye, move towards the front before our next stop. Staff can assist with large bags.",
+  "Hành khách tàu nhanh đến Milton lưu ý hai toa cuối sẽ tách tại Rye. Nếu đi tiếp qua Rye, hãy chuyển lên phía trước trước trạm tới. Nhân viên có thể hỗ trợ hành lý lớn."
+ ],
+ [
+  "Hello, this is Lina at Maple Motors. Your car passed the emissions test, but the front tyres need replacing soon. We have a special on pairs until Saturday. Please call to approve the work before we proceed.",
+  "Xin chào, Lina từ Maple Motors đây. Xe đã qua kiểm tra khí thải nhưng hai lốp trước sắp cần thay. Mua theo cặp có ưu đãi đến thứ Bảy. Vui lòng gọi xác nhận trước khi chúng tôi làm."
+ ],
+ [
+  "Welcome to the old mint. The copper discs on your left are blanks, pieces of metal before a design is pressed into them. At half past ten our guide will operate the press by hand. For safety, stay behind the yellow line.",
+  "Chào mừng tới xưởng đúc tiền cũ. Các đĩa đồng bên trái là phôi kim loại chưa dập hình. Lúc mười giờ rưỡi hướng dẫn viên vận hành máy ép bằng tay. Vì an toàn hãy đứng sau vạch vàng."
+ ],
+ [
+  "This is the noon traffic update. A fallen tree has blocked the eastbound lane of Hill Avenue. Crews expect to clear it by two. Until then, motorists heading towards the stadium should follow signs for Lake Drive.",
+  "Đây là bản tin giao thông buổi trưa. Cây đổ chắn làn hướng đông trên đại lộ Hill. Đội xử lý dự kiến dọn xong lúc hai giờ. Trong lúc đó xe tới sân vận động nên theo biển đường Lake."
+ ],
+ [
+  "Thank you for joining today's webinar on exporting food. Our guest is a former customs inspector. Please type questions into the chat instead of switching on your microphones. A link to the slides will appear in your confirmation email after we finish.",
+  "Cảm ơn đã tham gia hội thảo trực tuyến về xuất khẩu thực phẩm. Khách mời từng là thanh tra hải quan. Hãy gõ câu hỏi vào khung chat thay vì bật mic. Sau buổi, liên kết trang chiếu sẽ hiện trong email xác nhận."
+ ],
+ [
+  "Shoppers, our refill station has moved beside the bakery. Weigh your empty jars before filling them with nuts or grains. The scale prints a sticker so the cashier can subtract the weight of the container.",
+  "Quý khách, khu mua hàng tự đong đã chuyển cạnh quầy bánh. Cân lọ rỗng trước khi đựng hạt hoặc ngũ cốc. Cân in nhãn để thu ngân trừ khối lượng vỏ."
+ ],
+ [
+  "Hi Max, your violin bow has been repaired. The workshop closes early on Friday for inventory. If you can't come by three, I can leave it with the music teacher in the adjoining building. Let me know by text.",
+  "Chào Max, vĩ kéo đàn đã sửa xong. Xưởng đóng sớm thứ Sáu để kiểm kê. Nếu bạn không đến được trước ba giờ, tôi gửi giáo viên nhạc ở tòa nhà kế bên. Nhắn tin báo tôi nhé."
+ ],
+ [
+  "Starting next month, staff who cycle to work can use the basement showers. Access is by employee card. Please bring your own soap. Fresh towels will be delivered every morning by our laundry contractor.",
+  "Từ tháng sau nhân viên đi xe đạp đi làm có thể dùng phòng tắm tầng hầm. Vào bằng thẻ nhân viên. Hãy mang xà phòng. Nhà thầu giặt là giao khăn sạch mỗi sáng."
+ ],
+ [
+  "Listeners, our search for the city's oldest shop sign ends tonight. Email a photograph and the street address by eight. A panel of historians will verify the dates. The winning entry will appear on our magazine cover in June.",
+  "Thưa thính giả, cuộc tìm biển hiệu cửa hàng lâu đời nhất thành phố kết thúc tối nay. Gửi ảnh và địa chỉ qua email trước tám giờ. Hội đồng sử gia xác minh niên đại. Bài thắng sẽ lên bìa tạp chí tháng Sáu."
+ ],
+ [
+  "Before today's hike, check that your water bottles are full. The spring halfway up the mountain is dry. We'll eat at the lookout rather than by the lake because the lower trail is closed. Expect to return to the coach around four.",
+  "Trước khi đi bộ hôm nay hãy kiểm tra bình đã đầy nước. Suối giữa núi cạn rồi. Ta ăn tại điểm ngắm cảnh thay vì cạnh hồ do đường dưới đã đóng. Dự kiến quay về xe khách khoảng bốn giờ."
+ ]
+])spokenVi.set(src,translation)

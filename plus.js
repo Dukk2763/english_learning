@@ -697,7 +697,41 @@ It would be premature to infer ~ from shared vocabulary.|a common linguistic ori
 It would be premature to infer ~ from a brief rise in rents.|a shortage of housing|tình trạng thiếu nhà ở|Còn quá sớm để suy ra tình trạng thiếu nhà ở từ một đợt tăng giá thuê ngắn ngủi.
 It would be premature to infer ~ from a few empty nests.|a population collapse|sự sụt giảm nghiêm trọng của quần thể|Còn quá sớm để suy ra sự sụt giảm nghiêm trọng của quần thể từ vài chiếc tổ trống.
 It would be premature to infer ~ from higher attendance.|improved learning outcomes|kết quả học tập tốt hơn|Còn quá sớm để suy ra kết quả học tập tốt hơn từ tỷ lệ đi học cao hơn.`)
-for(const topic of picTopics.slice(374)){
+for(const topic of picTopics.slice(374,375)){
+ const t=flashTopics.length,group={...topic,course:Math.max(0,picLevel(topic.words[0].t)-1)}
+ flashTopics.push(group)
+ for(const w of topic.words)deck.push({...w,key:picDeckKey(w.id),t,topic:group,photo:w.id})
+}
+appendPatternSet(`0|Việc vừa kịp làm|Just in time to …|Vừa kịp để …|Just in time to đi với động từ nguyên mẫu, nhấn mạnh chỉ chậm chút nữa là lỡ. On time là đúng lịch.
+We arrived just in time to ~.|catch the last ferry|đón chuyến phà cuối|Chúng tôi đến vừa kịp đón chuyến phà cuối.
+I woke up just in time to ~.|turn off the oven|tắt lò nướng|Tôi tỉnh dậy vừa kịp tắt lò nướng.
+She got home just in time to ~.|bring in the washing|thu quần áo phơi|Cô ấy về nhà vừa kịp thu quần áo phơi.
+Dad called just in time to ~.|wish me luck|chúc tôi may mắn|Bố gọi vừa kịp chúc tôi may mắn.
+We looked up just in time to ~.|see a shooting star|thấy một ngôi sao băng|Chúng tôi ngước lên vừa kịp thấy một ngôi sao băng.
+I reached the checkout just in time to ~.|use my coupon|dùng phiếu giảm giá của tôi|Tôi đến quầy tính tiền vừa kịp dùng phiếu giảm giá của tôi.
+He turned around just in time to ~.|catch the falling vase|đỡ chiếc bình đang rơi|Anh ấy quay lại vừa kịp đỡ chiếc bình đang rơi.
+They arrived just in time to ~.|hear the opening song|nghe bài hát mở màn|Họ đến vừa kịp nghe bài hát mở màn.
+@
+1|Thông báo ngoại lệ|Unless otherwise stated, …|Trừ khi có quy định khác, …|Otherwise stated rút gọn từ it is otherwise stated. Mệnh đề chính nêu quy tắc áp dụng mặc định.
+Unless otherwise stated, prices ~.|include service charges|đã bao gồm phí dịch vụ|Trừ khi có quy định khác, giá đã bao gồm phí dịch vụ.
+Unless otherwise stated, tickets ~.|expire at midnight|hết hạn lúc nửa đêm|Trừ khi có quy định khác, vé hết hạn lúc nửa đêm.
+Unless otherwise stated, all sessions ~.|take place upstairs|diễn ra trên lầu|Trừ khi có thông báo khác, mọi buổi học đều diễn ra trên lầu.
+Unless otherwise stated, guests must ~.|supply their own towels|tự mang khăn tắm|Trừ khi có quy định khác, khách phải tự mang khăn tắm.
+Unless otherwise stated, orders ~.|ship within two days|được gửi đi trong vòng hai ngày|Trừ khi có thông báo khác, đơn hàng được gửi đi trong vòng hai ngày.
+Unless otherwise stated, fees ~.|cover all materials|bao gồm toàn bộ tiền vật liệu|Trừ khi có quy định khác, học phí bao gồm toàn bộ tiền vật liệu.
+Unless otherwise stated, invoices ~.|fall due on receipt|đến hạn ngay khi nhận|Trừ khi có quy định khác, hóa đơn đến hạn ngay khi nhận.
+Unless otherwise stated, applicants must ~.|submit two references|nộp hai thư giới thiệu|Trừ khi có quy định khác, ứng viên phải nộp hai thư giới thiệu.
+@
+2|Nhận định dựa trên giới hạn dữ liệu|Insofar as …, …|Trong chừng mực mà …, …|Insofar as giới hạn phạm vi đúng của nhận định. Sau cụm này dùng mệnh đề có chủ ngữ và động từ.
+Insofar as prices ~, the subsidy has worked.|reflect local costs|phản ánh chi phí địa phương|Xét trong phạm vi giá cả phản ánh chi phí địa phương, chính sách trợ giá đã có tác dụng.
+Insofar as diaries ~, they are useful to historians.|capture everyday routines|ghi lại nếp sinh hoạt hằng ngày|Nhật ký hữu ích cho sử gia ở chỗ chúng ghi lại nếp sinh hoạt hằng ngày.
+Insofar as tests ~, scores can guide teachers.|measure practical skills|đo lường kỹ năng thực hành|Điểm số có thể định hướng cho giáo viên trong phạm vi bài thi đo lường kỹ năng thực hành.
+Insofar as trees ~, they improve street comfort.|shade busy pavements|che mát vỉa hè đông người|Cây xanh giúp đường phố dễ chịu hơn ở chỗ chúng che mát vỉa hè đông người.
+Insofar as grants ~, they encourage experimentation.|reduce financial risks|giảm rủi ro tài chính|Các khoản tài trợ khuyến khích thử nghiệm ở chỗ chúng giảm rủi ro tài chính.
+Insofar as museums ~, they strengthen local identity.|document local legends|ghi lại truyền thuyết địa phương|Bảo tàng củng cố bản sắc địa phương ở chỗ chúng ghi lại truyền thuyết địa phương.
+Insofar as maps ~, they can support rescue teams.|show accessible routes|thể hiện những tuyến đường có thể đi được|Bản đồ có thể hỗ trợ đội cứu hộ trong phạm vi chúng thể hiện những tuyến đường có thể đi được.
+Insofar as exports ~, they can stabilise incomes.|offset seasonal losses|bù đắp tổn thất theo mùa|Xuất khẩu có thể giúp ổn định thu nhập trong chừng mực có thể bù đắp tổn thất theo mùa.`)
+for(const topic of picTopics.slice(375)){
  const t=flashTopics.length,group={...topic,course:Math.max(0,picLevel(topic.words[0].t)-1)}
  flashTopics.push(group)
  for(const w of topic.words)deck.push({...w,key:picDeckKey(w.id),t,topic:group,photo:w.id})

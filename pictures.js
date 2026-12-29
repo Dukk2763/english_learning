@@ -344,7 +344,7 @@ const picWords=picTopics.flatMap(t=>t.words)
 basicExamples.forEach(([example],i)=>{picWords[i].example=example})
 const picLevels=['Mất gốc','Cơ bản','TOEIC','IELTS']
 const picPaths=['mat-goc','co-ban','toeic','ielts','nen-tang']
-const picDeckKey=id=>id<3000?360+id:10932+id-3000+(id>=3710?24:0)+(id>=3720?24:0)+(id>=3730?24:0)+(id>=3740?24:0)
+const picDeckKey=id=>id<3000?360+id:10932+id-3000+(id>=3710?24:0)+(id>=3720?24:0)+(id>=3730?24:0)+(id>=3740?24:0)+(id>=3750?24:0)
 const picLevel=t=>t>=306?picTopics[t]?.words[0]?.level:t>=300?1+Math.floor((t-300)/2):t>=210?3:t>=120?2:t>=110?3:t>=100?2:t<15||t>=30&&t<65?0:1
 const picCourses=picLevels.map((_,level)=>picTopics.map((_,t)=>t).filter(t=>picLevel(t)===level))
 const picNumber=t=>picCourses[picLevel(t)].indexOf(t)+1
