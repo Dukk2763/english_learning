@@ -58,12 +58,12 @@ function examHome(){
  <button onclick="desk.drills()">Luyện thi nhanh</button>
  <button onclick="lab('scores')">Luyện theo mốc điểm</button>
  </div></details>
- <details class="examInstructions"><summary>Cấu trúc đề và cách tính giờ</summary><p>Mỗi kỳ thi có 11 đề tự luyện và 10 bộ phối lại. Đề 21 biên soạn riêng, có đủ các phần, dùng giọng tổng hợp và có thời lượng âm thanh ngắn hơn đề thi thật. Bộ 11–20 dùng lại câu hỏi, bài đọc và âm thanh của đề 1–10. Nguồn được ghi ở mỗi nhóm câu. Đề 3–10 dùng giọng tổng hợp và có một số dạng câu, cấu trúc bài đọc lặp lại. · Bạn có thể làm các kỹ năng theo thứ tự tùy chọn. Đổi kỹ năng trong đề sẽ tạm dừng phần cũ. Chuyển tab trình duyệt vẫn tính giờ. Mỗi kỹ năng bắt đầu khi bạn bấm vào thi. Bài làm gần nhất lưu trong trình duyệt này.</p></details>
+ <details class="examInstructions"><summary>Cấu trúc đề và cách tính giờ</summary><p>Mỗi kỳ thi có 12 đề tự luyện và 10 bộ phối lại. Đề 21 và 22 biên soạn riêng, có đủ các phần, dùng giọng tổng hợp và có thời lượng âm thanh ngắn hơn đề thi thật. Bộ 11–20 dùng lại câu hỏi, bài đọc và âm thanh của đề 1–10. Nguồn được ghi ở mỗi nhóm câu. Đề 3–10 dùng giọng tổng hợp và có một số dạng câu, cấu trúc bài đọc lặp lại. · Bạn có thể làm các kỹ năng theo thứ tự tùy chọn. Đổi kỹ năng trong đề sẽ tạm dừng phần cũ. Chuyển tab trình duyệt vẫn tính giờ. Mỗi kỹ năng bắt đầu khi bạn bấm vào thi. Bài làm gần nhất lưu trong trình duyệt này.</p></details>
  <div class="filters" id="examTabs">${['Tất cả','TOEIC','IELTS','THPT'].map((x,i)=>'<button class="'+(i?'':'active')+'" onclick="desk.examTab('+i+')">'+x+'</button>').join('')}</div><section data-paper="3">${skillPaperMenu(3)}<h3>Đề THPT độc lập</h3><div class="filters">${Object.entries(independentSheets).map(([code,p])=>`<button onclick="schoolPaper(${code})">${p.name} · 40 câu</button>`).join('')}</div><h3>Tiếng Anh THPT theo năm</h3>
  <div class="filters">${schoolPapers.map(p=>`<button onclick="schoolPaper(${p.year},false,true)">${p.year}</button>`).join('')}</div>
  <details><summary>30 đề cụm từ · 5 phút mỗi đề</summary><div class="filters">${typeof flashTopics==='undefined'?'':flashTopics.slice(645,675).map((t,i)=>`<button onclick="schoolPaper(${i+1},true)">${i+1}. ${t.title.slice(10)}</button>`).join('')}</div></details>
  </section><h3 id="examGroup">TOEIC và IELTS</h3>
- <div class="filters"><button data-extra-course="1" onclick="openExam(40)">TOEIC 21 · 200 câu</button><button data-extra-course="2" onclick="openExam(41)">IELTS 21 · 4 kỹ năng</button></div>
+ <div class="filters"><button data-extra-course="1" onclick="openExam(42)">TOEIC 22 · 200 câu</button><button data-extra-course="2" onclick="openExam(43)">IELTS 22 · 4 kỹ năng</button><button data-extra-course="1" onclick="openExam(40)">TOEIC 21 · 200 câu</button><button data-extra-course="2" onclick="openExam(41)">IELTS 21 · 4 kỹ năng</button></div>
  ${skillPaperMenu(1)}${skillPaperMenu(2)}
  <div class="testgrid">${tests.map((t,i)=>{
  const a=readAttempt(i)
@@ -684,7 +684,448 @@ function retryExam(){
 }
 
 const schoolPapers=Array.from({length:10},(_,i)=>({year:2026-i}))
-const independentSheets={9006:{name:'THPT · Đề độc lập 06',key:'DBCACDBABDCABDACACBDADBCDCABBCADACDBCBDA',items:[
+const independentSheets={9007:{name:'THPT · Đề độc lập 07',key:'CBADACDBACDBDBACDABCBCADCDABACBDDBCABADC',items:[
+ [
+  "#",
+  [
+   "submitting",
+   "submit",
+   "to submit",
+   "submitted"
+  ],
+  "Invite somebody to do something là mời ai làm gì. Students là người được mời gửi bản thu, sau đó cần to submit.",
+  "Read the announcement and choose the best option for each gap.\nTHE SOUND OF OUR STREET\nWhat does your neighbourhood sound like at dawn? This month, the local radio station is inviting students (1) ______ a short recording of their street. Entries must be no (2) ______ than one minute. Find a spot (3) ______ you can stand safely and listen for a while before pressing record. Please ask for (4) ______ before recording a private conversation. Our producers will listen to every entry and (5) ______ the final selection on Friday. The winning clips will be broadcast (6) ______ the end of the month."
+ ],
+ [
+  "#",
+  [
+   "long",
+   "longer",
+   "longest",
+   "length"
+  ],
+  "No longer than one minute là không dài quá một phút. Than yêu cầu dạng so sánh hơn, còn length là danh từ.",
+  null
+ ],
+ [
+  "#",
+  [
+   "where",
+   "which",
+   "whose",
+   "what"
+  ],
+  "Spot chỉ địa điểm. Sau chỗ trống đã đủ chủ ngữ you và động từ stand, nên cần where diễn tả nơi có thể đứng an toàn.",
+  null
+ ],
+ [
+  "#",
+  [
+   "permit to",
+   "permissible",
+   "permitted",
+   "permission"
+  ],
+  "Ask for permission là xin phép. For cần danh từ chỉ sự cho phép, không dùng tính từ permissible hay phân từ permitted.",
+  null
+ ],
+ [
+  "#",
+  [
+   "make",
+   "do",
+   "give",
+   "build"
+  ],
+  "Make the final selection là đưa ra lựa chọn cuối cùng. Do và build không kết hợp với selection theo nghĩa quyết định chọn bài.",
+  null
+ ],
+ [
+  "#",
+  [
+   "on",
+   "to",
+   "at",
+   "into"
+  ],
+  "At the end of the month chỉ thời điểm cuối tháng. On thường đứng trước ngày cụ thể. Into và to chỉ hướng.",
+  null
+ ],
+ [
+  "#",
+  [
+   "both",
+   "all",
+   "many",
+   "each"
+  ],
+  "Jar số ít và đại từ it ở sau cho thấy thao tác áp dụng cho từng lọ. Each đi trực tiếp với danh từ đếm được số ít.",
+  "Read the leaflet and choose the best option for each gap.\nSHOP WITH YOUR OWN JARS\nBring clean, dry jars to our refill counter. Before filling (7) ______ jar, place it on the scales and print a label showing its empty weight. The label allows us to charge you only (8) ______ the food inside. Choose as much rice or flour as you need, (9) ______ you buy a spoonful or a kilo. A member of staff can help you avoid (10) ______ different products in the same container. (11) ______ you forget your jars, you can borrow one of ours by paying a small (12) ______, which you receive back on return."
+ ],
+ [
+  "#",
+  [
+   "of",
+   "for",
+   "about",
+   "from"
+  ],
+  "Charge somebody for something là thu tiền của ai cho món gì. Ở đây cửa hàng chỉ thu tiền thực phẩm, không tính trọng lượng lọ.",
+  null
+ ],
+ [
+  "#",
+  [
+   "whether",
+   "neither",
+   "even",
+   "unless"
+  ],
+  "Whether ... or ... diễn tả dù mua một thìa hay một cân. Neither phải đi với nor và sẽ phủ định cả hai.",
+  null
+ ],
+ [
+  "#",
+  [
+   "to mix",
+   "mix",
+   "mixing",
+   "mixed"
+  ],
+  "Avoid đi với danh động từ. Avoid mixing là tránh trộn lẫn sản phẩm, còn to mix không theo sau avoid.",
+  null
+ ],
+ [
+  "#",
+  [
+   "Despite",
+   "Unless",
+   "Because of",
+   "If"
+  ],
+  "Mượn lọ là phương án nếu quên mang theo. Unless mang nghĩa trừ khi nên đảo ngược điều kiện, hai cụm còn lại cần danh từ.",
+  null
+ ],
+ [
+  "#",
+  [
+   "income",
+   "deposit",
+   "profit",
+   "fine"
+  ],
+  "Khoản nhận lại khi hoàn trả lọ là tiền cọc deposit. Fine là tiền phạt, profit và income là khoản thu nhập, không phải tiền bảo đảm.",
+  null
+ ],
+ [
+  "^a. Sam: It's just past the lifts on your left.~b. Bo: Excuse me, where's the returns desk?~c. Bo: Thanks. I'll take this sweater there.",
+  [
+   "a-c-b",
+   "c-b-a",
+   "b-c-a",
+   "b-a-c"
+  ],
+  "Bo hỏi vị trí quầy trả hàng ở b, Sam chỉ đường ở a, Bo cảm ơn và dùng there chỉ quầy vừa được nhắc ở c.",
+  null
+ ],
+ [
+  "^a. Lin: That's too heavy for my bike.~b. Ravi: The model weighs about eight kilos.~c. Lin: How much does our bridge model weigh?~d. Lin: Perfect. I'll meet you by the school gate.~e. Ravi: My dad can take it in his van instead.",
+  [
+   "c-a-b-d-e",
+   "c-b-a-e-d",
+   "b-e-a-d-c",
+   "e-c-d-a-b"
+  ],
+  "C hỏi khối lượng, b cho biết tám cân nên a nhận xét quá nặng. E đề xuất dùng xe tải thay thế rồi d đồng ý hẹn gặp.",
+  null
+ ],
+ [
+  "^a. Could I come in on Tuesday to look at them?~b. Dear Dr Green, I'm researching the history of the town swimming pool.~c. In particular, I need the plans drawn just before it opened in 1958.~d. Many thanks for your time. Mai~e. The librarian told me that your office keeps the original plans for public buildings.",
+  [
+   "b-e-c-a-d",
+   "b-a-e-d-c",
+   "e-b-d-c-a",
+   "b-c-d-e-a"
+  ],
+  "Sau lời chào và đề tài ở b là lý do liên hệ văn phòng ở e. C thu hẹp loại bản vẽ cần tìm, a dùng them để xin xem và d kết thư.",
+  null
+ ],
+ [
+  "^a. Once the ink had dried, I peeled the leaves away.~b. Finally, I framed the print for my mother.~c. I began by collecting several fern leaves.~d. I arranged them on paper and rolled ink over them.~e. Their pale outlines stood out against the dark background.",
+  [
+   "c-a-d-b-e",
+   "d-c-e-a-b",
+   "c-d-a-e-b",
+   "a-e-c-b-d"
+  ],
+  "C thu lá, d dùng them để xếp lá và lăn mực. Đợi khô mới bóc ở a, khi đó thấy hình ở e rồi mới đóng khung ở b.",
+  null
+ ],
+ [
+  "^a. Within weeks, the number of abandoned cups fell sharply.~b. These were too narrow for the wide paper cups sold at the station.~c. Passengers often left empty cups on the platform benches.~d. The railway company therefore replaced the lids with ones that had wider openings.~e. A cleaner traced the problem to the small holes in the recycling bins.",
+  [
+   "e-b-c-a-d",
+   "c-d-a-e-b",
+   "b-e-d-c-a",
+   "c-e-b-d-a"
+  ],
+  "C nêu hiện tượng, e tìm ra các lỗ nhỏ. These ở b chỉ các lỗ đó. Therefore ở d dẫn tới thay nắp và a nêu kết quả sau vài tuần.",
+  null
+ ],
+ [
+  "#",
+  [
+   "the organisers would reward accurate predictions",
+   "the route was marked with arrows",
+   "the weather was expected to improve",
+   "the walkers had bought new shoes"
+  ],
+  "Chủ thể reward phải là người tổ chức. Câu sau nêu việc ghi dự đoán thời gian, nên tiêu chí mới là độ chính xác của dự đoán.",
+  "Choose the option that best completes each gap.\nFor years, the village of Brindle held a walking race in which the fastest person won. Last spring, a teacher proposed a different rule. Rather than reward speed, (18) ______. Before setting off, each walker wrote down a predicted finishing time.\nThe route, (19) ______, passed through narrow lanes and across a field. Watches and phones were left at the start to prevent walkers from (20) ______. Officials recorded each arrival without announcing the time.\nA retired cook completed the route in fifty-three minutes, exactly as she had predicted. (21) ______. She explained that she had walked the route to work for thirty years. (22) ______, she could judge the length of the journey without a clock."
+ ],
+ [
+  "#",
+  [
+   "that was four kilometres long",
+   "which was four kilometres long",
+   "was four kilometres long",
+   "whose four kilometres long"
+  ],
+  "Phần giữa hai dấu phẩy là mệnh đề quan hệ bổ sung thông tin về route. Dùng which và động từ was, không dùng that sau dấu phẩy.",
+  null
+ ],
+ [
+  "#",
+  [
+   "to check the time on their watches",
+   "checked their times online",
+   "checking their progress against the clock",
+   "check their pace every minute"
+  ],
+  "Prevent somebody from doing something cần V-ing. Việc để đồng hồ và điện thoại lại nhằm ngăn người đi kiểm tra giờ.",
+  null
+ ],
+ [
+  "#",
+  [
+   "She had refused to make a prediction",
+   "No other competitor matched a prediction so precisely",
+   "All competitors had finished in ten minutes",
+   "Nobody had reached the finish line"
+  ],
+  "Câu trước nói bà về đúng 53 phút dự đoán. Chỉ ý không ai khác chính xác như thế phù hợp với kết quả và dẫn sang lời giải thích.",
+  null
+ ],
+ [
+  "#",
+  [
+   "Despite never having visited the village",
+   "Without knowing where the route went",
+   "Having covered the same distance so often",
+   "Although the route was entirely new to her"
+  ],
+  "Having covered diễn tả kinh nghiệm tích lũy trước đó. Ba mươi năm đi làm trên cùng lộ trình bác bỏ các phương án nói đường lạ.",
+  null
+ ],
+ [
+  "Why did simply making fewer rolls fail?",
+  [
+   "Demand varied from week to week",
+   "The oven was too small",
+   "Customers wanted sweeter bread",
+   "The shop opened too late"
+  ],
+  "Đoạn 1 đối chiếu cuối tuần thừa bánh với khi hết trước chín giờ. Khác biệt giữa các thứ Bảy mới là nguyên nhân.",
+  "A small bakery on Station Road used to throw away a tray of bread rolls almost every Saturday. The owner, Pia, tried baking fewer rolls, but on some weekends the last customer left empty-handed before nine. The trouble was not the average number of customers. It was the difference between one Saturday and the next.\nPia's assistant noticed that the first trains of the day often brought groups of cyclists. They wanted food that would fit in a jacket pocket. On weekends when engineering work closed the line, few of them came. The railway published its maintenance plans six weeks in advance, but Pia had never thought of consulting them.\nThe assistant began marking closure dates on the bakery calendar. On those mornings the bakers prepared less dough for rolls and used the spare oven space for large loaves, which local families bought throughout the day. Unsold rolls became rare, but a different problem emerged. Some cyclists arrived by bus despite the rail closures.\nNow a cycling club sends Pia a message on Friday evening with an estimate of the group size. She still checks the railway calendar, but she also keeps a little extra dough in the fridge. It can be shaped and baked in twenty minutes if more riders appear than expected."
+ ],
+ [
+  "The phrase “empty-handed” in paragraph 1 means ______.",
+  [
+   "without paying for a purchase",
+   "with a large order",
+   "with no money left",
+   "without buying anything"
+  ],
+  "Đoạn 1 nói bánh hết sớm sau khi giảm sản lượng. Khách ra về tay không vì không còn bánh mua, không phải vì không thanh toán.",
+  null
+ ],
+ [
+  "What made rolls suitable for the cyclists?",
+  [
+   "They came with free drinks",
+   "They were sold on trains",
+   "They were easy to carry",
+   "They stayed hot all day"
+  ],
+  "Đoạn 2 nói đồ ăn vừa túi áo khoác. Đây là ưu điểm về tính tiện mang theo.",
+  null
+ ],
+ [
+  "The word “them” in the last sentence of paragraph 2 refers to ______.",
+  [
+   "jacket pockets",
+   "cyclists",
+   "trains",
+   "maintenance plans"
+  ],
+  "Đoạn 2 dùng consulting them ngay sau thông tin công ty đường sắt công bố lịch bảo trì trước sáu tuần. Đối tượng để tra cứu là các kế hoạch này.",
+  null
+ ],
+ [
+  "What did the bakers make in the space left in the oven?",
+  [
+   "Large loaves",
+   "Extra rolls",
+   "Small cakes",
+   "Hot meals"
+  ],
+  "Đoạn 3 nêu used the spare oven space for large loaves, tức tận dụng chỗ trống để làm ổ bánh lớn bán cho các gia đình.",
+  null
+ ],
+ [
+  "What complicated the new system?",
+  [
+   "The railway stopped publishing dates",
+   "Some riders travelled by bus",
+   "The bakery lost its calendar",
+   "Families stopped buying bread"
+  ],
+  "Đoạn 3 nói dù đường sắt đóng, một số người vẫn đi xe buýt đến nên chỉ nhìn lịch tàu chưa đủ dự báo.",
+  null
+ ],
+ [
+  "In which paragraph is a direct message from potential customers mentioned?",
+  [
+   "Paragraph 4",
+   "Paragraph 1",
+   "Paragraph 2",
+   "Paragraph 3"
+  ],
+  "Đoạn 4 nêu câu lạc bộ xe đạp nhắn ước lượng số người tối thứ Sáu. Lịch tàu trong đoạn 2 do bên vận tải cung cấp.",
+  null
+ ],
+ [
+  "What is the main advantage of keeping dough in the fridge?",
+  [
+   "The railway can change its timetable",
+   "The shop can close earlier",
+   "The bakery can respond to unexpected arrivals",
+   "Cyclists can bake their own food"
+  ],
+  "Đoạn 4 nói bột dự phòng có thể tạo hình và nướng trong hai mươi phút khi khách đến đông hơn dự tính.",
+  null
+ ],
+ [
+  "What prompted the geologist's request?",
+  [
+   "A new platform was built",
+   "Part of the arch broke away",
+   "A camera was stolen",
+   "Visitors complained about a fence"
+  ],
+  "Đoạn 1 nêu bão làm rơi khối đá lớn, từ đó nhà địa chất muốn truy lại dấu nứt nhỏ trong ảnh cũ.",
+  "Visitors to a coastal reserve often photograph the same stone arch from a viewing platform. For years the photographs were treated as souvenirs. Then a winter storm removed a large block from the arch, and a geologist asked whether older photographs could reveal when smaller cracks had first appeared.\nThe reserve invited people to upload pictures taken before the storm. Within a month it received over two thousand files. Many were unsuitable because the arch occupied only a tiny part of the frame. Others were sharp enough, yet their dates could not be trusted. A camera that had been reset after a battery change might label a recent picture as several years old.\n[I] The research team looked for events in the background that could be dated independently. [II] For example, a temporary red fence had surrounded the platform during repairs for just nine days in April. [III] A photograph showing that fence could therefore be assigned to a short period even if its digital date was wrong. [IV] The technique was useful, although only a fraction of the images contained such clues.\nA second obstacle was the changing position of the photographer. Even a small step sideways could make a crack appear wider. To compare images, the researchers identified three fixed points on the distant cliff and adjusted the pictures until those points lined up. They rejected images taken from boats, where the viewing angle differed too greatly from that of the platform.\nThe final sequence showed that one crack had been visible for at least twelve years. It did not tell the team exactly when the crack had formed, since the oldest usable picture already showed it. The reserve has now installed a simple metal bracket on the platform. Visitors can rest a phone against it to take a photograph from a consistent position, creating a record that future researchers should find easier to interpret."
+ ],
+ [
+  "Why were many photographs considered unsuitable?",
+  [
+   "The files were too large",
+   "They had all been taken at night",
+   "The platform was always empty",
+   "The arch appeared too small"
+  ],
+  "Đoạn 2 nói cổng đá chỉ chiếm phần rất nhỏ trong khung hình. Kích thước chủ thể khác với dung lượng tệp.",
+  null
+ ],
+ [
+  "The word “their” in paragraph 2 refers to ______.",
+  [
+   "camera batteries",
+   "visitors",
+   "cracks",
+   "other photographs"
+  ],
+  "Đoạn 2 có Others thay cho các ảnh khác đủ nét. Their dates là ngày của chính những ảnh đó.",
+  null
+ ],
+ [
+  "What could cause an incorrect digital date?",
+  [
+   "Using a distant cliff as a reference",
+   "Resetting a camera after changing its battery",
+   "Installing a phone bracket",
+   "Photographing a red fence"
+  ],
+  "Đoạn 2 nhắc máy ảnh đặt lại sau khi thay pin có thể gán ngày cũ cho ảnh mới. Các hoạt động khác giúp kiểm chứng hoặc chuẩn hóa ảnh.",
+  null
+ ],
+ [
+  "Where in paragraph 3 does this sentence best fit? “The maintenance office had kept a precise record of when it went up and came down.”",
+  [
+   "[I]",
+   "[II]",
+   "[III]",
+   "[IV]"
+  ],
+  "It cần một vật được dựng lên và tháo xuống nên câu phải đứng sau khi giới thiệu hàng rào đỏ. Hồ sơ ngày tháng giải thích therefore ở câu kế, tức vị trí III.",
+  null
+ ],
+ [
+  "The word “fraction” in paragraph 3 is closest in meaning to ______.",
+  [
+   "small proportion",
+   "complete set",
+   "printed copy",
+   "clear majority"
+  ],
+  "Only a fraction cho thấy chỉ một phần nhỏ bức ảnh có manh mối, giới hạn tính hữu ích của cách làm.",
+  null
+ ],
+ [
+  "Why were three points on the cliff selected?",
+  [
+   "To identify the oldest visitor",
+   "To align images taken from slightly different positions",
+   "To calculate the price of repairs",
+   "To choose a site for a new boat"
+  ],
+  "Đoạn 4 cho biết điều chỉnh ảnh đến khi ba điểm cố định trùng nhau. Việc này giảm sai lệch góc nhìn.",
+  null
+ ],
+ [
+  "Which photographs were excluded because of their viewing angle?",
+  [
+   "Those taken from boats",
+   "Those showing the fence",
+   "Those taken in April",
+   "Those supplied by visitors"
+  ],
+  "Đoạn 4 nói ảnh từ thuyền khác góc nhìn trên bục quá nhiều nên bị loại. Ảnh hàng rào lại hữu ích để định ngày.",
+  null
+ ],
+ [
+  "What can be concluded about the age of the crack?",
+  [
+   "It formed exactly twelve years ago",
+   "It first appeared after the storm",
+   "It is younger than the newest picture",
+   "It may be older than twelve years"
+  ],
+  "Đoạn 5 dùng at least vì ảnh dùng được cũ nhất đã có vết nứt. Đây là giới hạn tuổi tối thiểu chứ không phải ngày hình thành chính xác.",
+  null
+ ],
+ [
+  "What is the purpose of the metal bracket?",
+  [
+   "To prevent all storm damage",
+   "To widen the platform",
+   "To standardise future photographs",
+   "To display printed souvenirs"
+  ],
+  "Đoạn 5 nói đặt điện thoại tựa vào giá để chụp từ vị trí nhất quán, giúp so sánh ảnh về sau.",
+  null
+ ]
+]},9006:{name:'THPT · Đề độc lập 06',key:'DBCACDBABDCABDACACBDADBCDCABBCADACDBCBDA',items:[
  [
   "#",
   [
@@ -1904,6 +2345,7 @@ const schoolTerms=[[["fishing village","làng chài"],["harbour master","ngườ
 schoolTerms.push([["stall","quầy hàng"],["spare","dự phòng"],["ladder","thang"],["contact details","thông tin liên lạc"],["permitted","được phép"],["supplied","đã được cung cấp"],["circulate","lan truyền"],["part-time assistant","trợ lý bán thời gian"],["live list","danh sách cập nhật liên tục"],["setting out","lên đường"],["fixed route","tuyến đường cố định"],["meadow","đồng cỏ"],["footage","đoạn phim ghi được"],["at half speed","ở nửa tốc độ"],["species","loài"],["in flight","đang bay"],["dull","xỉn màu"],["abandoned","từ bỏ"],["outside the frame","ngoài khung hình"],["overlooked","bỏ sót"]])
 schoolTerms.push([["scraps","vải vụn"],["torn costume","trang phục bị rách"],["tailor","thợ may"],["stretchy fabrics","vải co giãn"],["sleeve","tay áo"],["shade","sắc độ màu"],["patch","miếng vá"],["fee","khoản phí"],["former performers","những nghệ sĩ từng biểu diễn"],["town museum","bảo tàng thị trấn"],["pond","ao"],["listening post","trạm nghe"],["previous year","năm trước"],["conservation group","nhóm bảo tồn"],["stretch of path","đoạn đường"],["loudspeaker","loa ngoài"],["headphones","tai nghe"],["roughly constant","gần như không đổi"],["survey area","khu vực khảo sát"],["educational value","giá trị giáo dục"]])
 schoolTerms.push([["screening films","chiếu phim"],["wooden chairs","ghế gỗ"],["entire budget","toàn bộ ngân sách"],["supplier","nhà cung cấp"],["scraps of wool","vụn len"],["cushions","đệm ghế"],["identical","giống hệt nhau"],["interval","giờ nghỉ giữa buổi"],["workshop","buổi hướng dẫn thực hành"],["repairs","việc sửa chữa"],["winged insects","côn trùng có cánh"],["portable lights","đèn di động"],["orchard","vườn cây ăn quả"],["alternate nights","các đêm xen kẽ"],["ripe fruit","trái cây chín"],["light trap","bẫy đèn"],["species","loài"],["visible","có thể nhìn thấy"],["repeatedly","nhiều lần"],["precision","độ chính xác"]])
+schoolTerms.push([["bread rolls","bánh mì tròn"],["empty-handed","tay không"],["cyclists","người đi xe đạp"],["jacket pocket","túi áo khoác"],["maintenance plans","lịch bảo trì"],["in advance","trước"],["dough","bột đã nhào"],["loaves","ổ bánh mì"],["estimate","ước tính"],["fridge","tủ lạnh"],["stone arch","cổng vòm đá"],["viewing platform","bục quan sát"],["souvenirs","đồ lưu niệm"],["geologist","nhà địa chất"],["cracks","vết nứt"],["frame","khung hình"],["temporary","tạm thời"],["fraction","một phần nhỏ"],["fixed points","điểm cố định"],["metal bracket","giá đỡ kim loại"]])
 function schoolVocabulary(id){
  const sheet=independentSheets[id],terms=schoolTerms[id-9001]
  const lines=sheet.items.slice(22).flatMap(x=>(x[3]||'').split(/\n|(?<=[.!?]) +/))

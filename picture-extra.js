@@ -37802,4 +37802,126 @@ const extraWords=[
   "t": 367,
   "i": 9
  }
+,
+
+ {
+  "id": 3680,
+  "en": "pine cone",
+  "vi": "quả thông",
+  "ipa": "ˈpaɪn koʊn",
+  "example": "A pine cone fell on the roof of our tent.",
+  "translation": "Một quả thông rơi xuống nóc lều của chúng tôi.",
+  "level": 3,
+  "title": "IELTS · Thiên nhiên và sinh cảnh",
+  "t": 368,
+  "i": 0
+ },
+ {
+  "id": 3681,
+  "en": "foliage",
+  "vi": "tán lá",
+  "ipa": "ˈfoʊliɪdʒ",
+  "example": "We could barely see the moon through the thick foliage.",
+  "translation": "Tán lá dày đến nỗi chúng tôi gần như không thấy mặt trăng.",
+  "level": 3,
+  "title": "IELTS · Thiên nhiên và sinh cảnh",
+  "t": 368,
+  "i": 1
+ },
+ {
+  "id": 3682,
+  "en": "lichen",
+  "vi": "địa y",
+  "ipa": "ˈlaɪkən",
+  "example": "Orange lichen covered the rocks along the trail.",
+  "translation": "Địa y màu cam phủ kín những tảng đá dọc đường mòn.",
+  "level": 3,
+  "title": "IELTS · Thiên nhiên và sinh cảnh",
+  "t": 368,
+  "i": 2
+ },
+ {
+  "id": 3683,
+  "en": "aloe",
+  "vi": "cây lô hội",
+  "ipa": "ˈæloʊ",
+  "example": "Our aloe finally flowered this spring.",
+  "translation": "Mùa xuân này cây lô hội nhà tôi cuối cùng cũng ra hoa.",
+  "level": 3,
+  "title": "IELTS · Thiên nhiên và sinh cảnh",
+  "t": 368,
+  "i": 3
+ },
+ {
+  "id": 3684,
+  "en": "agave",
+  "vi": "cây thùa",
+  "ipa": "əˈɡɑvi",
+  "example": "The sharp tips of the agave leaves caught my sleeve.",
+  "translation": "Những đầu lá thùa nhọn mắc vào tay áo tôi.",
+  "level": 3,
+  "title": "IELTS · Thiên nhiên và sinh cảnh",
+  "t": 368,
+  "i": 4
+ },
+ {
+  "id": 3685,
+  "en": "cashew apple",
+  "vi": "phần quả mọng của cây điều",
+  "ipa": "ˈkæʃu ˌæpəl",
+  "example": "The nut hangs below the cashew apple.",
+  "translation": "Hạt điều nằm ở phía dưới phần quả mọng của cây điều.",
+  "level": 3,
+  "title": "IELTS · Thiên nhiên và sinh cảnh",
+  "t": 368,
+  "i": 5
+ },
+ {
+  "id": 3686,
+  "en": "forest stream",
+  "vi": "suối trong rừng",
+  "ipa": "ˈfɔrəst strim",
+  "example": "We crossed a shallow forest stream on our way back.",
+  "translation": "Trên đường về, chúng tôi lội qua một con suối cạn trong rừng.",
+  "level": 3,
+  "title": "IELTS · Thiên nhiên và sinh cảnh",
+  "t": 368,
+  "i": 6
+ },
+ {
+  "id": 3687,
+  "en": "mandarin duck",
+  "vi": "vịt uyên ương",
+  "ipa": "ˈmændərɪn dʌk",
+  "example": "A mandarin duck spread its wings on the pond.",
+  "translation": "Một con vịt uyên ương dang cánh trên mặt ao.",
+  "level": 3,
+  "title": "IELTS · Thiên nhiên và sinh cảnh",
+  "t": 368,
+  "i": 7
+ },
+ {
+  "id": 3688,
+  "en": "sap collection",
+  "vi": "việc thu nhựa cây",
+  "ipa": "sæp kəˈlɛkʃən",
+  "example": "The farm still uses metal buckets for sap collection.",
+  "translation": "Trang trại vẫn dùng xô kim loại để hứng nhựa cây.",
+  "level": 3,
+  "title": "IELTS · Thiên nhiên và sinh cảnh",
+  "t": 368,
+  "i": 8
+ },
+ {
+  "id": 3689,
+  "en": "cedar waxwing",
+  "vi": "chim cánh sáp tuyết tùng",
+  "ipa": "ˈsidər ˈwækswɪŋ",
+  "example": "A cedar waxwing plucked a berry from the branch.",
+  "translation": "Một con chim cánh sáp tuyết tùng mổ lấy một quả mọng trên cành.",
+  "level": 3,
+  "title": "IELTS · Thiên nhiên và sinh cảnh",
+  "t": 368,
+  "i": 9
+ }
 ]
