@@ -1,0 +1,1029 @@
+// Lingo Extended Features:
+// 1. Smart 15-minute Daily Session (dailySession)
+// 2. Hands-free Audio Playlist Mode (handsFree)
+// 3. Browser Word-level Pronunciation Checker (pronounce)
+// 4. Visual Analytics: 16-week Streak Heatmap & 4-Skill Radar Chart (analyticsHTML)
+// 5. Offline Branching Role-play Reflex Practice (roleplay)
+// 6. Quick QR / Compact Sync Code with Smart Merge (quickSync)
+
+const lingoFeatures=(()=>{
+ const state={
+  session:null,
+  hf:{playing:false,timer:null,audio:null,items:[],index:0,repeat:1,repDone:0,pauseMs:2500,rate:1,readVi:true,source:'due'},
+  pron:{items:[],index:0,rec:null,listening:false,lastTranscript:''},
+  rp:{sc:0,turn:0,score:0,max:0,log:[],timer:null,rec:null,timed:true,done:false}
+ }
+
+ const esc=x=>typeof safe==='function'?safe(String(x??'')):String(x??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))
+ const cleanWords=s=>String(s||'').toLowerCase().replace(/[^a-z0-9'\s]/g,' ').trim().split(/\s+/).filter(Boolean)
+
+ function stopAll(){
+  if(state.hf.playing)stopHandsFree(false)
+  if(state.pron.rec){try{state.pron.rec.abort()}catch{};state.pron.rec=null;state.pron.listening=false}
+  if(state.rp.timer){clearInterval(state.rp.timer);state.rp.timer=null}
+  if(state.rp.rec){try{state.rp.rec.abort()}catch{};state.rp.rec=null}
+  if(state.session?.timer){clearInterval(state.session.timer);state.session.timer=null}
+ }
+
+ // ==========================================================================
+ // 1. SMART 15-MINUTE DAILY SESSION
+ // ==========================================================================
+ function buildSessionQueue(){
+  const queue=[]
+  const seen=new Set()
+
+  // Part A: Up to 4 due FSRS cards (or unlearned words if none due)
+  const dueCards=deck.filter(due)
+  const cardPool=(dueCards.length?dueCards:deck.filter(w=>!learning.cards[w.key])).slice(0,30)
+  const pickedCards=(typeof desk!=='undefined'?desk.shuffle(cardPool):cardPool).slice(0,4)
+  for(const w of pickedCards){
+   const distractors=(typeof desk!=='undefined'?desk.shuffle(deck.filter(x=>x.vi!==w.vi&&x.en!==w.en).slice(0,40)):deck.slice(0,20))
+    .map(x=>x.vi).filter((v,i,a)=>a.indexOf(v)===i).slice(0,3)
+   const opts=(typeof desk!=='undefined'?desk.shuffle([w.vi,...distractors]):[w.vi,...distractors])
+   queue.push({
+    kind:'Thẻ FSRS',
+    prompt:w.en,
+    sub:w.example||'',
+    audioText:w.en,
+    audioSrc:w.photo!=null?`audio/pic-${w.photo}-en.mp3`:null,
+    options:opts,
+    answer:w.vi,
+    explain:`${w.en} = ${w.vi}${w.example?' · Ví dụ: '+w.example:''}`,
+    cardKey:w.key
+   })
+   seen.add(w.en.toLowerCase())
+  }
+
+  // Part B: Up to 3 questions from uncompleted lessons (prioritizing weak/unscored)
+  const unfinished=lessons.map((l,i)=>({l,i})).filter(({l,i})=>!l.words&&!done(i)&&l.q?.length)
+  const lessonPool=unfinished.length?unfinished:lessons.map((l,i)=>({l,i})).filter(({l})=>!l.words&&l.q?.length)
+  for(const {l} of lessonPool.slice(0,3)){
+   const q=l.q[Math.floor(Math.random()*l.q.length)]
+   if(!q)continue
+   const parts=q[1].split('/')
+   const ans=parts[0]
+   const opts=(typeof desk!=='undefined'?desk.shuffle(parts):parts)
+   queue.push({
+    kind:'Ngữ pháp & Bài học',
+    prompt:q[0].replace(/^~/,''),
+    sub:`${names[l.course]} · ${l.title}`,
+    audioText:l.audio?l.audio.split('|')[0]:null,
+    audioSrc:null,
+    options:opts,
+    answer:ans,
+    explain:q[2]||`Đáp án đúng: ${ans}`
+   })
+  }
+
+  // Part C: Up to 3 listening / bilingual sentence recall drills from picWords
+  const picPool=typeof picWords!=='undefined'?picWords.filter(w=>w.example&&!seen.has(w.en.toLowerCase())):[]
+  const pickedPics=(typeof desk!=='undefined'?desk.shuffle(picPool.slice(0,120)):picPool).slice(0,3)
+  for(const w of pickedPics){
+   const others=picPool.filter(x=>x.id!==w.id&&x.en!==w.en).slice(0,30)
+   const distractors=(typeof desk!=='undefined'?desk.shuffle(others):others).slice(0,3).map(x=>x.en)
+   const opts=(typeof desk!=='undefined'?desk.shuffle([w.en,...distractors]):[w.en,...distractors])
+   queue.push({
+    kind:'Nghe & Phản xạ',
+    prompt:`Nghe và chọn từ đúng cho nghĩa: "${w.vi}"`,
+    sub:w.ipa?`/${w.ipa}/`:'',
+    audioText:w.en,
+    audioSrc:`audio/pic-${w.id}-en.mp3`,
+    options:opts,
+    answer:w.en,
+    explain:`${w.en} (/${w.ipa||''}/) = ${w.vi} · ${w.example}`
+   })
+  }
+  return queue
+ }
+
+ function dailySession(){
+  stopAll()
+  const queue=buildSessionQueue()
+  state.session={queue,pos:0,right:0,started:Date.now(),locked:false,timer:null}
+  renderSession()
+ }
+
+ function playItemAudio(src,text){
+  stopPlayback()
+  if(src){
+   const a=new Audio(src)
+   a.play().catch(()=>{if(text&&typeof speak==='function')speak(text)})
+   return
+  }
+  if(text&&typeof speak==='function')speak(text)
+ }
+
+ function renderSession(){
+  const s=state.session
+  if(!s)return
+  if(s.pos>=s.queue.length){
+   if(s.timer){clearInterval(s.timer);s.timer=null}
+   const mins=Math.max(1,Math.round((Date.now()-s.started)/60000))
+   const pct=s.queue.length?Math.round(100*s.right/s.queue.length):100
+   panelPage('/phien-15-phut','Hoàn thành phiên học 15 phút',`
+    <section class="panel featCard">
+     <div class="featBadge">Hoàn thành · ${mins} phút</div>
+     <h3>Bạn trả lời đúng ${s.right}/${s.queue.length} câu (${pct}%)</h3>
+     ${track(4*s.right/Math.max(1,s.queue.length))}
+     <p>Đã cộng lượt học hôm nay và cập nhật lịch ôn thẻ FSRS. Duy trì mỗi ngày 15 phút để giữ chuỗi streak!</p>
+     <div class="filters">
+      <button class="primary" onclick="lingoFeatures.dailySession()">Làm thêm phiên mới ${arrow}</button>
+      <button onclick="show(3)">Xem bản đồ tiến độ</button>
+      <button onclick="show(0)">Về trang chủ</button>
+     </div>
+    </section>
+   `)
+   return
+  }
+  const q=s.queue[s.pos]
+  const elapsed=Math.floor((Date.now()-s.started)/1000)
+  const mm=String(Math.floor(elapsed/60)).padStart(2,'0'),ss=String(elapsed%60).padStart(2,'0')
+  panelPage('/phien-15-phut','Phiên học thông minh 15 phút',`
+   <section class="panel featCard" id="smartSession">
+    <div class="row" style="margin:0 0 8px">
+     <span class="featBadge">${esc(q.kind)} · Câu ${s.pos+1}/${s.queue.length}</span>
+     <small id="sessionClock">⏱ ${mm}:${ss}</small>
+    </div>
+    ${track(4*s.pos/s.queue.length)}
+    <h3 style="margin:12px 0 6px">${esc(q.prompt)}</h3>
+    ${q.sub?`<p><small>${esc(q.sub)}</small></p>`:''}
+    ${(q.audioSrc||q.audioText)?`<div class="filters"><button type="button" onclick="lingoFeatures._playSessionAudio()">▶ Nghe phát âm</button></div>`:''}
+    <div id="sessionOpts">${q.options.map((opt,idx)=>`<button type="button" class="item" onclick="lingoFeatures._answerSession(${idx})"><span>${esc(opt)}</span></button>`).join('')}</div>
+    <div id="sessionFeedback" aria-live="polite"></div>
+   </section>
+  `)
+  if(s.timer)clearInterval(s.timer)
+  s.timer=setInterval(()=>{
+   const elClock=el('sessionClock')
+   if(!elClock){clearInterval(s.timer);s.timer=null;return}
+   const sec=Math.floor((Date.now()-s.started)/1000)
+   elClock.textContent=`⏱ ${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`
+  },1000)
+ }
+
+ function _playSessionAudio(){
+  const q=state.session?.queue[state.session.pos]
+  if(q)playItemAudio(q.audioSrc,q.audioText)
+ }
+
+ function _answerSession(idx){
+  const s=state.session
+  if(!s||s.locked)return
+  s.locked=true
+  const q=s.queue[s.pos]
+  const picked=q.options[idx]
+  const ok=picked===q.answer
+  if(ok)s.right++
+  if(q.cardKey!=null){
+   const prev=learning.cards[q.cardKey]?.stage||0
+   const stage=ok?Math.min(5,prev+1):0
+   learning.cards[q.cardKey]={stage,day:dayKey(ok?[1,3,7,14,30,60][stage]:0)}
+  }
+  saveLearning(true)
+  const btns=[...el('sessionOpts').children]
+  btns.forEach((b,k)=>{
+   b.disabled=true
+   if(q.options[k]===q.answer)b.classList.add('good')
+   else if(k===idx&&!ok)b.classList.add('bad')
+  })
+  el('sessionFeedback').innerHTML=`<div class="panel"><b>${ok?'Chính xác!':'Đáp án đúng: '+esc(q.answer)}</b><p>${esc(q.explain)}</p><button type="button" class="primary" onclick="lingoFeatures._nextSession()">${s.pos+1<s.queue.length?'Câu tiếp theo':'Xem tổng kết'} ${arrow}</button></div>`
+ }
+
+ function _nextSession(){
+  if(!state.session)return
+  state.session.pos++
+  state.session.locked=false
+  renderSession()
+ }
+
+ // ==========================================================================
+ // 2. HANDS-FREE AUDIO PLAYLIST MODE (with Media Session API)
+ // ==========================================================================
+ function loadHandsFreeItems(source){
+  if(source==='saved'){
+   const list=deck.filter(w=>learning.stars[w.key])
+   if(list.length)return list.map(w=>({en:w.en,vi:w.vi,ex:w.example||'',srcEn:w.photo!=null?`audio/pic-${w.photo}-en.mp3`:null,srcEx:w.photo!=null?`audio/pic-${w.photo}-example.mp3`:null}))
+  }
+  if(source==='due'){
+   const list=deck.filter(due)
+   if(list.length)return list.slice(0,50).map(w=>({en:w.en,vi:w.vi,ex:w.example||'',srcEn:w.photo!=null?`audio/pic-${w.photo}-en.mp3`:null,srcEx:w.photo!=null?`audio/pic-${w.photo}-example.mp3`:null}))
+  }
+  if(source==='sentences'&&typeof wordData!=='undefined'&&wordData.pairs?.length){
+   return wordData.pairs.slice(0,60).map(([en,vi])=>({en,vi,ex:'',srcEn:null,srcEx:null}))
+  }
+  const base=(typeof picWords!=='undefined'?picWords.slice(0,60):deck.slice(0,60))
+  return base.map(w=>({en:w.en,vi:w.vi,ex:w.example||'',srcEn:w.id!=null?`audio/pic-${w.id}-en.mp3`:null,srcEx:w.id!=null?`audio/pic-${w.id}-example.mp3`:null}))
+ }
+
+ function handsFree(source=state.hf.source){
+  stopAll()
+  state.hf.source=source
+  state.hf.items=loadHandsFreeItems(source)
+  state.hf.index=0
+  state.hf.repDone=0
+  renderHandsFree()
+ }
+
+ function renderHandsFree(){
+  const hf=state.hf
+  const item=hf.items[hf.index]||{en:'Chưa có mục',vi:'',ex:''}
+  panelPage('/nghe-ranh-tay','Chế độ Nghe rảnh tay',`
+   <p>Phát liên tục kiểu podcast: đọc tiếng Anh → dừng để bạn tự nhẩm → hiện nghĩa & đọc câu ví dụ. Hỗ trợ nút điều khiển tai nghe Bluetooth.</p>
+   <div class="filters">
+    ${[['due','Thẻ đến hạn'],['saved','★ Từ đã lưu'],['pic','Từ vựng có audio'],['sentences','Mẫu câu giao tiếp']].map(([k,label])=>`<button type="button" class="${hf.source===k?'active':''}" onclick="lingoFeatures.handsFree('${k}')">${label}</button>`).join('')}
+   </div>
+   <section class="panel featCard" id="hfPlayer">
+    <div class="row" style="margin:0 0 10px">
+     <span class="featBadge" id="hfPos">${hf.items.length?(hf.index+1)+' / '+hf.items.length:'0 / 0'}</span>
+     <small id="hfPhase">${hf.playing?'Đang phát…':'Tạm dừng'}</small>
+    </div>
+    <h2 id="hfWord" lang="en" style="margin:8px 0">${esc(item.en)}</h2>
+    <p id="hfMeaning"><b>${esc(item.vi)}</b></p>
+    <p id="hfExample" lang="en"><small>${esc(item.ex)}</small></p>
+    <div class="filters" style="margin-top:16px">
+     <button type="button" onclick="lingoFeatures._hfStep(-1)">⏮ Trước</button>
+     <button type="button" class="primary" id="hfToggle" onclick="lingoFeatures._hfToggle()">${hf.playing?'⏸ Tạm dừng':'▶ Bắt đầu nghe'}</button>
+     <button type="button" onclick="lingoFeatures._hfStep(1)">⏭ Tiếp</button>
+    </div>
+    <div class="featGrid">
+     <label>Nghỉ nhẩm <select onchange="lingoFeatures._hfOpt('pauseMs',+this.value)">${[[1500,'1.5 giây'],[2500,'2.5 giây'],[4000,'4 giây']].map(([v,t])=>`<option value="${v}" ${hf.pauseMs===v?'selected':''}>${t}</option>`).join('')}</select></label>
+     <label>Tốc độ <select onchange="lingoFeatures._hfOpt('rate',+this.value)">${[[0.75,'0.75×'],[1,'1.0×'],[1.15,'1.15×']].map(([v,t])=>`<option value="${v}" ${hf.rate===v?'selected':''}>${t}</option>`).join('')}</select></label>
+     <label>Lặp mỗi từ <select onchange="lingoFeatures._hfOpt('repeat',+this.value)">${[[1,'1 lần'],[2,'2 lần']].map(([v,t])=>`<option value="${v}" ${hf.repeat===v?'selected':''}>${t}</option>`).join('')}</select></label>
+    </div>
+   </section>
+  `)
+  updateMediaSession()
+ }
+
+ function updateMediaSession(){
+  if(!('mediaSession' in navigator))return
+  const item=state.hf.items[state.hf.index]
+  if(!item)return
+  try{
+   navigator.mediaSession.metadata=new MediaMetadata({title:item.en,artist:item.vi||'Lingo',album:'Lingo · Nghe rảnh tay'})
+   navigator.mediaSession.setActionHandler('play',()=>{if(!state.hf.playing)_hfToggle()})
+   navigator.mediaSession.setActionHandler('pause',()=>{if(state.hf.playing)_hfToggle()})
+   navigator.mediaSession.setActionHandler('previoustrack',()=>_hfStep(-1))
+   navigator.mediaSession.setActionHandler('nexttrack',()=>_hfStep(1))
+  }catch{}
+ }
+
+ function stopHandsFree(updateUi=true){
+  state.hf.playing=false
+  if(state.hf.timer){clearTimeout(state.hf.timer);state.hf.timer=null}
+  if(state.hf.audio){try{state.hf.audio.pause()}catch{};state.hf.audio=null}
+  try{window.speechSynthesis?.cancel()}catch{}
+  if(updateUi&&el('hfToggle')){
+   el('hfToggle').textContent='▶ Bắt đầu nghe'
+   if(el('hfPhase'))el('hfPhase').textContent='Đã tạm dừng'
+  }
+ }
+
+ function playClipPromise(src,text,rate){
+  return new Promise(resolve=>{
+   if(!state.hf.playing)return resolve()
+   const fallback=()=>{
+    if(!state.hf.playing||!window.speechSynthesis){return resolve()}
+    const u=new SpeechSynthesisUtterance(text)
+    u.lang='en-US';u.rate=rate
+    u.onend=()=>resolve();u.onerror=()=>resolve()
+    try{window.speechSynthesis.cancel();window.speechSynthesis.speak(u)}catch{resolve()}
+   }
+   if(src){
+    const a=new Audio(src)
+    a.playbackRate=rate
+    state.hf.audio=a
+    a.onended=()=>resolve()
+    a.onerror=fallback
+    a.play().catch(fallback)
+   }else fallback()
+  })
+ }
+
+ async function runHandsFreeLoop(){
+  const hf=state.hf
+  if(!hf.playing||!hf.items.length)return
+  const item=hf.items[hf.index]
+  if(el('hfPos'))el('hfPos').textContent=`${hf.index+1} / ${hf.items.length}`
+  if(el('hfWord'))el('hfWord').textContent=item.en
+  if(el('hfMeaning'))el('hfMeaning').innerHTML=`<b>${esc(item.vi)}</b>`
+  if(el('hfExample'))el('hfExample').innerHTML=`<small>${esc(item.ex)}</small>`
+  updateMediaSession()
+
+  if(el('hfPhase'))el('hfPhase').textContent='Đang đọc từ tiếng Anh…'
+  await playClipPromise(item.srcEn,item.en,hf.rate)
+  if(!hf.playing)return
+
+  if(el('hfPhase'))el('hfPhase').textContent='Tự nhẩm nghĩa…'
+  await new Promise(r=>{hf.timer=setTimeout(r,hf.pauseMs)})
+  if(!hf.playing)return
+
+  if(item.ex){
+   if(el('hfPhase'))el('hfPhase').textContent='Đang đọc câu ví dụ…'
+   await playClipPromise(item.srcEx,item.ex,hf.rate)
+   if(!hf.playing)return
+  }
+
+  hf.repDone++
+  if(hf.repDone<hf.repeat){
+   hf.timer=setTimeout(runHandsFreeLoop,900)
+  }else{
+   hf.repDone=0
+   hf.index=(hf.index+1)%hf.items.length
+   hf.timer=setTimeout(runHandsFreeLoop,1200)
+  }
+ }
+
+ function _hfToggle(){
+  if(state.hf.playing)return stopHandsFree(true)
+  if(!state.hf.items.length)return
+  state.hf.playing=true
+  if(el('hfToggle'))el('hfToggle').textContent='⏸ Tạm dừng'
+  runHandsFreeLoop()
+ }
+
+ function _hfStep(delta){
+  const wasPlaying=state.hf.playing
+  stopHandsFree(false)
+  if(!state.hf.items.length)return
+  state.hf.index=(state.hf.index+delta+state.hf.items.length)%state.hf.items.length
+  state.hf.repDone=0
+  renderHandsFree()
+  if(wasPlaying)_hfToggle()
+ }
+
+ function _hfOpt(k,v){state.hf[k]=v}
+
+ // ==========================================================================
+ // 3. BROWSER WORD-LEVEL PRONUNCIATION CHECKER (Web Speech API)
+ // ==========================================================================
+ function scorePronunciation(target,spoken){
+  const tWords=cleanWords(target)
+  const sWords=cleanWords(spoken)
+  // LCS alignment for accurate word-level matching
+  const m=tWords.length,n=sWords.length
+  const dp=Array.from({length:m+1},()=>new Array(n+1).fill(0))
+  for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--){
+   dp[i][j]=tWords[i]===sWords[j]?1+dp[i+1][j+1]:Math.max(dp[i+1][j],dp[i][j+1])
+  }
+  const matched=new Set()
+  let i=0,j=0
+  while(i<m&&j<n){
+   if(tWords[i]===sWords[j]){matched.add(i);i++;j++}
+   else if(dp[i+1][j]>=dp[i][j+1])i++
+   else j++
+  }
+  const tokens=tWords.map((w,idx)=>({word:w,ok:matched.has(idx)}))
+  const score=m?Math.round(100*matched.size/m):0
+  return {tokens,score,matched:matched.size,total:m}
+ }
+
+ function pronounce(idx=state.pron.index){
+  stopAll()
+  if(!state.pron.items.length){
+   const src=typeof picWords!=='undefined'?picWords.filter(w=>w.example&&w.example.split(' ').length>=4&&w.example.split(' ').length<=12).slice(0,80):[]
+   state.pron.items=src.map(w=>({en:w.example,vi:(typeof pictureTranslations!=='undefined'&&pictureTranslations[w.id])||w.vi,word:w.en,src:`audio/pic-${w.id}-example.mp3`}))
+   if(!state.pron.items.length)state.pron.items=[{en:'Please send the updated schedule before Friday.',vi:'Vui lòng gửi lịch trình cập nhật trước thứ Sáu.',word:'schedule',src:null}]
+  }
+  state.pron.index=(idx+state.pron.items.length)%state.pron.items.length
+  const item=state.pron.items[state.pron.index]
+  const hasSR=Boolean(window.SpeechRecognition||window.webkitSpeechRecognition)
+  panelPage('/cham-phat-am','Chấm phát âm từng từ',`
+   <p>Nghe câu mẫu rồi bấm <b>Bắt đầu đọc</b>. Trình duyệt tự nhận dạng giọng nói và tô màu từng từ đúng/sai hoàn toàn ngoại tuyến, không cần khóa AI.</p>
+   <section class="panel featCard" id="pronBox">
+    <div class="row" style="margin:0 0 8px">
+     <span class="featBadge">Câu ${state.pron.index+1} / ${state.pron.items.length}</span>
+     <button type="button" class="link" onclick="lingoFeatures.pronounce(${state.pron.index+1})">Đổi câu khác ${arrow}</button>
+    </div>
+    <h3 id="pronTarget" lang="en" style="margin:8px 0">${esc(item.en)}</h3>
+    <p><small>${esc(item.vi)}</small></p>
+    <div class="filters">
+     <button type="button" onclick="lingoFeatures._pronPlay(1)">▶ Nghe mẫu</button>
+     <button type="button" onclick="lingoFeatures._pronPlay(0.75)">▶ Nghe chậm</button>
+     <button type="button" class="primary" id="pronRecBtn" onclick="lingoFeatures._pronListen()">${hasSR?'🎙️ Bắt đầu đọc':'🎙️ Cần Chrome / Edge'}</button>
+    </div>
+    <div id="pronResult" aria-live="polite"></div>
+    <details style="margin-top:14px">
+     <summary>Chế độ nhập thử (hoặc khi thiết bị không có micro)</summary>
+     <p><small>Nhập câu nhận dạng để xem cách hệ thống đối chiếu từng từ:</small></p>
+     <div class="filters">
+      <input id="pronManual" placeholder="Gõ câu bạn vừa đọc…" value="">
+      <button type="button" onclick="lingoFeatures._pronEval(el('pronManual').value)">Chấm điểm</button>
+     </div>
+    </details>
+   </section>
+  `)
+ }
+
+ function _pronPlay(rate){
+  const item=state.pron.items[state.pron.index]
+  if(!item)return
+  stopPlayback()
+  if(item.src){
+   const a=new Audio(item.src)
+   a.playbackRate=rate
+   a.play().catch(()=>{if(typeof speak==='function')speak(item.en)})
+  }else if(typeof speak==='function')speak(item.en)
+ }
+
+ function _pronListen(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition
+  if(!SR){
+   el('pronResult').innerHTML='<p><small>Trình duyệt này chưa hỗ trợ Web Speech API. Hãy mở bằng Chrome hoặc Edge trên máy tính/Android, hoặc dùng ô nhập thử bên dưới.</small></p>'
+   return
+  }
+  if(state.pron.listening&&state.pron.rec){
+   state.pron.rec.stop();return
+  }
+  stopPlayback()
+  const rec=new SR()
+  rec.lang='en-US';rec.interimResults=true;rec.maxAlternatives=1
+  state.pron.rec=rec;state.pron.listening=true
+  if(el('pronRecBtn'))el('pronRecBtn').textContent='⏹ Đang nghe… (Bấm để dừng)'
+  el('pronResult').innerHTML='<p><small>Hãy đọc rõ ràng câu tiếng Anh phía trên…</small></p>'
+  rec.onresult=e=>{
+   const txt=Array.from(e.results).map(r=>r[0].transcript).join(' ')
+   state.pron.lastTranscript=txt
+   _pronEval(txt,e.results[e.results.length-1].isFinal)
+  }
+  rec.onerror=e=>{
+   state.pron.listening=false
+   if(el('pronRecBtn'))el('pronRecBtn').textContent='🎙️ Bắt đầu đọc'
+   el('pronResult').innerHTML=`<p><small>Không thu được giọng nói (${esc(e.error)}). Kiểm tra quyền micro hoặc thử lại.</small></p>`
+  }
+  rec.onend=()=>{
+   state.pron.listening=false
+   if(el('pronRecBtn'))el('pronRecBtn').textContent='🎙️ Bắt đầu đọc'
+  }
+  rec.start()
+ }
+
+ function _pronEval(transcript,isFinal=true){
+  const item=state.pron.items[state.pron.index]
+  if(!item||!el('pronResult'))return
+  const res=scorePronunciation(item.en,transcript)
+  if(isFinal&&res.score>=70)saveLearning(true)
+  const missed=res.tokens.filter(t=>!t.ok).map(t=>t.word)
+  el('pronResult').innerHTML=`
+   <div class="panel">
+    <div class="row" style="margin:0 0 8px"><b>Độ khớp: ${res.score}% (${res.matched}/${res.total} từ)</b><small>${res.score>=85?'Rất tốt!':res.score>=60?'Khá ổn, chú ý các từ màu đỏ':'Thử nghe chậm và đọc lại từng cụm'}</small></div>
+    <div class="pronTokens">${res.tokens.map(t=>`<button type="button" class="pronWord ${t.ok?'pronOk':'pronMiss'}" onclick="speak('${esc(t.word)}')" title="Bấm để nghe từ này">${esc(t.word)}</button>`).join(' ')}</div>
+    <p><small>Hệ thống nghe được: “${esc(transcript||'…')}”</small></p>
+    ${missed.length?`<small>Bấm vào các từ màu đỏ để nghe lại phát âm chuẩn (${missed.slice(0,5).map(esc).join(', ')}).</small>`:''}
+   </div>
+  `
+ }
+
+ // ==========================================================================
+ // 4. VISUAL ANALYTICS: 16-WEEK STREAK HEATMAP & 4-SKILL RADAR CHART
+ // ==========================================================================
+ function computeSkills(){
+  // Nghe, Đọc, Từ vựng, Ngữ pháp (0..100%)
+  const byType={Nghe:{got:0,max:0},'Đọc hiểu':{got:0,max:0},'Ngữ pháp':{got:0,max:0}}
+  for(let i=0;i<lessons.length;i++){
+   const l=lessons[i]
+   if(l.words||!byType[l.type])continue
+   byType[l.type].max+=l.q.length
+   if(Object.hasOwn(scores,i))byType[l.type].got+=Number(scores[i])||0
+  }
+  const knownCards=Object.values(learning.cards||{}).filter(c=>c.stage>0).length
+  const vocabPct=Math.min(100,Math.round(knownCards*100/Math.max(100,Math.min(500,deck.length))))
+  const pct=k=>byType[k].max?Math.round(100*byType[k].got/byType[k].max):0
+  return [
+   {name:'Nghe',val:pct('Nghe'),action:'practicePage(0,"Nghe")'},
+   {name:'Đọc hiểu',val:pct('Đọc hiểu'),action:'practicePage(0,"Đọc hiểu")'},
+   {name:'Từ vựng',val:vocabPct,action:'flashHome()'},
+   {name:'Ngữ pháp',val:pct('Ngữ pháp'),action:'practicePage(0,"Ngữ pháp")'}
+  ]
+ }
+
+ function analyticsHTML(){
+  // 16 weeks = 112 days heatmap
+  const totalDays=112
+  const cells=[]
+  let activeDays=0,bestStreak=0,curStreak=0
+  for(let off=totalDays-1;off>=0;off--){
+   const k=dayKey(-off)
+   const v=Number(learning.days[k]||0)
+   if(v>0){activeDays++;curStreak++;if(curStreak>bestStreak)bestStreak=curStreak}
+   else curStreak=0
+   const lvl=v>=20?4:v>=10?3:v>=4?2:v>=1?1:0
+   cells.push(`<span class="hmCell hm${lvl}" title="${k}: ${v} lượt" aria-label="${k}: ${v} lượt"></span>`)
+  }
+
+  // 4-skill radar SVG
+  const skills=computeSkills()
+  const cx=110,cy=105,R=72
+  const angles=[-Math.PI/2,0,Math.PI/2,Math.PI]
+  const pt=(r,ang)=>[+(cx+r*Math.cos(ang)).toFixed(1),+(cy+r*Math.sin(ang)).toFixed(1)]
+  const rings=[0.25,0.5,0.75,1].map(f=>`<polygon points="${angles.map(a=>pt(R*f,a).join(',')).join(' ')}" class="radarRing"/>`).join('')
+  const axes=angles.map(a=>{const [x,y]=pt(R,a);return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" class="radarAxis"/>`}).join('')
+  const poly=skills.map((s,i)=>pt(Math.max(8,R*(s.val/100)),angles[i]).join(',')).join(' ')
+  const labelsSvg=skills.map((s,i)=>{
+   const [x,y]=pt(R+22,angles[i])
+   return `<text x="${x}" y="${y+4}" text-anchor="middle" class="radarLbl">${s.name} (${s.val}%)</text>`
+  }).join('')
+  const weakest=[...skills].sort((a,b)=>a.val-b.val)[0]
+
+  return `
+   <section class="panel featAnalytics" id="progressAnalytics">
+    <div class="row" style="margin:0 0 10px">
+     <h3>Bản đồ học tập · 16 tuần qua</h3>
+     <small>${activeDays} ngày có học · Chuỗi dài nhất ${bestStreak} ngày</small>
+    </div>
+    <div class="hmWrap" role="img" aria-label="Lịch nhiệt 16 tuần học tập">${cells.join('')}</div>
+    <div class="hmLegend"><small>Ít</small><span class="hmCell hm0"></span><span class="hmCell hm1"></span><span class="hmCell hm2"></span><span class="hmCell hm3"></span><span class="hmCell hm4"></span><small>Nhiều</small></div>
+    <div class="radarGrid">
+     <svg viewBox="0 0 220 210" class="radarSvg" role="img" aria-label="Biểu đồ 4 kỹ năng">${rings}${axes}<polygon points="${poly}" class="radarArea"/>${labelsSvg}</svg>
+     <div class="radarBars">
+      <h4>Cân bằng 4 kỹ năng</h4>
+      ${skills.map(s=>`<div class="skillRow"><span>${s.name}</span><b>${s.val}%</b><div class="track" style="margin:4px 0 8px"><div style="width:${s.val}%"></div></div></div>`).join('')}
+      <p><small>Kỹ năng cần ưu tiên nhất: <b>${weakest.name}</b></small></p>
+      <div class="filters">
+       <button type="button" class="primary" onclick="lingoFeatures.dailySession()">Phiên 15 phút ngay ${arrow}</button>
+       <button type="button" onclick="lingoFeatures.quickSync()">Đồng bộ QR</button>
+      </div>
+     </div>
+    </div>
+   </section>
+  `
+ }
+
+ // ==========================================================================
+ // 5. OFFLINE BRANCHING ROLE-PLAY REFLEX PRACTICE
+ // ==========================================================================
+ const roleplayScenarios=[
+  {
+   title:'Quán cà phê & Gọi món',
+   role:'Barista',
+   turns:[
+    {bot:'Hi there! What can I get started for you today?',vi:'Chào bạn! Hôm nay bạn muốn gọi đồ uống gì?',
+     opts:[
+      {en:'Could I have an iced latte with less sugar, please?',score:2,tip:'Rất tự nhiên và lịch sự trong tình huống gọi đồ uống.'},
+      {en:'Give me one cold coffee.',score:1,tip:'Hiểu ý nhưng “Give me” hơi cộc; nên dùng “Could I have…” hoặc “I’d like…”.'},
+      {en:'I want drink coffee cold.',score:0,tip:'Thiếu “to” và sai trật tự tính từ; hãy nói “I’d like an iced coffee, please.”'}
+     ]},
+    {bot:'Sure thing! Would you like that for here or to go?',vi:'Được ạ! Bạn dùng tại quán hay mang đi?',
+     opts:[
+      {en:'To go, please. I am heading to the office.',score:2,tip:'Ngắn gọn, tự nhiên đúng ngữ cảnh.'},
+      {en:'I take away it.',score:1,tip:'Nên nói “To go, please” (Mỹ) hoặc “Takeaway, please” (Anh).'},
+      {en:'No, I go home now.',score:0,tip:'Chưa trả lời trực tiếp câu hỏi “for here or to go”.'}
+     ]},
+    {bot:'That will be four dollars fifty. Cash or card?',vi:'Của bạn hết 4 đô 50. Bạn thanh toán tiền mặt hay thẻ?',
+     opts:[
+      {en:'I’ll pay by card, please.',score:2,tip:'Chuẩn xác! “pay by card” hoặc “pay in cash”.'},
+      {en:'Card is okay.',score:1,tip:'Hiểu được, thêm “I’ll pay by card, please” sẽ tự nhiên hơn.'},
+      {en:'I pay with money card.',score:0,tip:'Không dùng “money card”; dùng “by card” hoặc “by credit card”.'}
+     ]},
+    {bot:'All set! Your drink will be ready at the end of the counter.',vi:'Xong rồi! Đồ uống sẽ sẵn sàng ở cuối quầy nhé.',
+     opts:[
+      {en:'Thanks a lot! Have a great day.',score:2,tip:'Lời cảm ơn và chào kết tự nhiên.'},
+      {en:'Okay, thank you.',score:1,tip:'Đúng và lịch sự, có thể thêm “Have a nice day”.'},
+      {en:'Yes, I wait counter.',score:0,tip:'Nên nói “Thank you, I’ll wait over there.”'}
+     ]}
+   ]
+  },
+  {
+   title:'Nhận phòng khách sạn',
+   role:'Receptionist',
+   turns:[
+    {bot:'Good afternoon! Welcome to Riverview Hotel. How may I help you?',vi:'Chào buổi chiều! Chào mừng đến khách sạn Riverview. Tôi có thể giúp gì ạ?',
+     opts:[
+      {en:'Hi, I have a reservation under the name Minh Nguyen.',score:2,tip:'Mẫu câu chuẩn nhất khi check-in khách sạn.'},
+      {en:'I booked a room. My name is Minh.',score:1,tip:'Đúng ý và dễ hiểu, “under the name…” sẽ chuyên nghiệp hơn.'},
+      {en:'I want sleep here tonight.',score:0,tip:'Nên dùng “I have a reservation” hoặc “I’d like to check in”.'}
+     ]},
+    {bot:'I found your booking for two nights. May I see your passport, please?',vi:'Tôi đã thấy đặt phòng 2 đêm của bạn. Cho tôi xem hộ chiếu được không ạ?',
+     opts:[
+      {en:'Of course, here you go.',score:2,tip:'“Here you go” / “Here it is” là cách đưa đồ rất tự nhiên.'},
+      {en:'Yes, take my passport.',score:1,tip:'“Take” nghe hơi cứng; nên dùng “Here you are”.'},
+      {en:'Passport is in bag wait.',score:0,tip:'Nên nói “Just a moment, let me get it from my bag.”'}
+     ]},
+    {bot:'Thank you. Breakfast is served from 6:30 to 10:00 on the second floor.',vi:'Cảm ơn bạn. Bữa sáng phục vụ từ 6:30 đến 10:00 ở tầng 2.',
+     opts:[
+      {en:'Great, is breakfast included in my room rate?',score:2,tip:'Câu hỏi nối tiếp rất tự nhiên và đúng từ vựng (“room rate”).'},
+      {en:'Breakfast is free or pay?',score:1,tip:'Nên hỏi “Is breakfast included?” cho tự nhiên.'},
+      {en:'I do not know floor two.',score:0,tip:'Chưa đúng ngữ pháp; nên hỏi “Where is the elevator?”'}
+     ]},
+    {bot:'Yes, it is included. Here is your key card for room 412.',vi:'Vâng, đã bao gồm rồi ạ. Đây là thẻ phòng 412 của bạn.',
+     opts:[
+      {en:'Thank you very much. Could you tell me where the elevator is?',score:2,tip:'Câu hỏi lịch sự, rõ ràng.'},
+      {en:'Thanks. Where elevator?',score:1,tip:'Thiếu động từ “is” và mạo từ “the”.'},
+      {en:'Okay room four twelve.',score:0,tip:'Nên cảm ơn trước khi nhận thẻ phòng.'}
+     ]}
+   ]
+  },
+  {
+   title:'Phỏng vấn xin việc',
+   role:'Interviewer',
+   turns:[
+    {bot:'Thanks for coming in today. Could you tell me a little about yourself?',vi:'Cảm ơn bạn đã đến hôm nay. Bạn có thể giới thiệu ngắn gọn về bản thân không?',
+     opts:[
+      {en:'I have three years of experience in customer support, and I enjoy solving client problems.',score:2,tip:'Đi thẳng vào kinh nghiệm liên quan công việc, rất chuyên nghiệp.'},
+      {en:'My name is Nam, I am 25 and I like football.',score:1,tip:'Quá cá nhân cho phỏng vấn; nên nhấn mạnh kỹ năng & kinh nghiệm.'},
+      {en:'I work company before three year.',score:0,tip:'Sai thì và số nhiều: “I worked at a company for three years.”'}
+     ]},
+    {bot:'What would you say is your biggest strength at work?',vi:'Điểm mạnh lớn nhất của bạn trong công việc là gì?',
+     opts:[
+      {en:'I stay calm under pressure and always meet tight deadlines.',score:2,tip:'Cụm “under pressure” và “meet tight deadlines” rất ghi điểm.'},
+      {en:'I am hard-working and friendly.',score:1,tip:'Đúng nhưng hơi chung chung; nên kèm kết quả cụ thể.'},
+      {en:'My strong is work fast.',score:0,tip:'Dùng danh từ “strength” thay cho tính từ “strong”.'}
+     ]},
+    {bot:'Why are you interested in joining our team?',vi:'Tại sao bạn muốn gia nhập đội ngũ của chúng tôi?',
+     opts:[
+      {en:'I admire your recent product launch and want to contribute my skills to a growing team.',score:2,tip:'Thể hiện đã tìm hiểu công ty và nêu rõ giá trị đóng góp.'},
+      {en:'Because your company is big and near my house.',score:1,tip:'Quá thực tế theo hướng cá nhân; nên nói thêm về cơ hội phát triển.'},
+      {en:'I need new job and money.',score:0,tip:'Tránh trả lời chỉ vì tiền trong phỏng vấn.'}
+     ]}
+   ]
+  },
+  {
+   title:'Họp nhóm & Báo cáo tiến độ',
+   role:'Team Lead',
+   turns:[
+    {bot:'Morning everyone. How is the client report coming along?',vi:'Chào cả nhóm. Báo cáo khách hàng tiến triển thế nào rồi?',
+     opts:[
+      {en:'We’re almost done—just waiting on the final sales figures from Finance.',score:2,tip:'Cập nhật rõ tiến độ và nêu ngay điểm nghẽn cụ thể.'},
+      {en:'It is nearly finish, wait Finance.',score:1,tip:'Nên dùng “almost finished” và “waiting for Finance”.'},
+      {en:'Not finish yet.',score:0,tip:'Quá ngắn, không cho trưởng nhóm biết nguyên nhân hay thời điểm xong.'}
+     ]},
+    {bot:'Got it. Do you think we can still send it out by 5 PM today?',vi:'Hiểu rồi. Bạn nghĩ mình vẫn gửi kịp trước 5 giờ chiều nay chứ?',
+     opts:[
+      {en:'Yes, as long as we receive the numbers before 3 PM, we’ll make the deadline.',score:2,tip:'Cam kết có điều kiện rõ ràng (“as long as…”, “make the deadline”).'},
+      {en:'Maybe yes, I will try.',score:1,tip:'Hơi mơ hồ; nên nêu rõ mốc thời gian hoặc điều kiện.'},
+      {en:'I don’t know.',score:0,tip:'Thiếu chủ động trong môi trường công sở.'}
+     ]},
+    {bot:'Great. Let me know right away if you run into any blockers.',vi:'Tuyệt. Báo ngay cho mình nếu gặp vướng mắc gì nhé.',
+     opts:[
+      {en:'Will do—I’ll keep you posted this afternoon.',score:2,tip:'“Will do” và “keep you posted” là cụm cực kỳ tự nhiên trong tiếng Anh công sở.'},
+      {en:'Okay, I will message you.',score:1,tip:'Đúng và rõ ý.'},
+      {en:'Yes, no problem blocker.',score:0,tip:'Sai cấu trúc; hãy nói “Sure, I’ll let you know if anything comes up.”'}
+     ]}
+   ]
+  },
+  {
+   title:'Sân bay & Hỏi đường',
+   role:'Airline Staff',
+   turns:[
+    {bot:'Hello! May I see your boarding pass and passport?',vi:'Xin chào! Cho tôi xem thẻ lên máy bay và hộ chiếu của bạn nhé?',
+     opts:[
+      {en:'Here they are. Could I ask which gate my flight leaves from?',score:2,tip:'Lịch sự và hỏi thông tin cần thiết ngay.'},
+      {en:'Here. What gate is flight?',score:1,tip:'Nên thêm “my” và dùng câu đầy đủ “Which gate is my flight at?”'},
+      {en:'I give passport you.',score:0,tip:'Sai trật tự từ; nói “Here is my passport.”'}
+     ]},
+    {bot:'You’re at Gate 14. Go straight past security and turn left.',vi:'Bạn đi cửa 14. Đi thẳng qua khu an ninh rồi rẽ trái.',
+     opts:[
+      {en:'Got it, about how long does it take to walk there?',score:2,tip:'Câu hỏi thời gian di chuyển chuẩn xác (“how long does it take to…”).'},
+      {en:'How many minutes to go there?',score:1,tip:'Hiểu ý, nhưng “How long does it take to walk there?” tự nhiên hơn.'},
+      {en:'Gate 14 is far or near?',score:0,tip:'Nên hỏi “Is Gate 14 far from here?”'}
+     ]},
+    {bot:'About ten minutes. Boarding starts in half an hour.',vi:'Khoảng 10 phút ạ. Sẽ bắt đầu lên máy bay sau nửa tiếng nữa.',
+     opts:[
+      {en:'Thank you so much for your help!',score:2,tip:'Ngắn gọn, lịch sự.'},
+      {en:'Thanks, bye.',score:1,tip:'Ổn nhưng hơi thân mật quá với nhân viên.'},
+      {en:'Okay ten minute.',score:0,tip:'Nên cảm ơn nhân viên đã chỉ đường.'}
+     ]}
+   ]
+  },
+  {
+   title:'Hiệu thuốc & Sức khỏe',
+   role:'Pharmacist',
+   turns:[
+    {bot:'Hello, how can I help you today?',vi:'Xin chào, hôm nay tôi có thể giúp gì cho bạn?',
+     opts:[
+      {en:'Hi, I’ve had a sore throat and a mild fever since yesterday.',score:2,tip:'Dùng thì hiện tại hoàn thành “I’ve had… since yesterday” cực chuẩn cho triệu chứng kéo dài.'},
+      {en:'I have throat pain and hot body.',score:1,tip:'Dùng cụm chuẩn “a sore throat” và “a fever”.'},
+      {en:'My neck hurt very much.',score:0,tip:'“neck” là cổ bên ngoài; đau họng là “sore throat”.'}
+     ]},
+    {bot:'Are you allergic to any medications?',vi:'Bạn có bị dị ứng với loại thuốc nào không?',
+     opts:[
+      {en:'No, I don’t have any known allergies.',score:2,tip:'Chính xác và tự nhiên trong ngữ cảnh y tế.'},
+      {en:'No, I am not allergic.',score:1,tip:'Đúng và dễ hiểu.'},
+      {en:'No allergy medicine me.',score:0,tip:'Nên nói “No, I’m not allergic to anything.”'}
+     ]},
+    {bot:'Take one tablet every six hours after meals, and drink plenty of water.',vi:'Uống 1 viên mỗi 6 giờ sau bữa ăn và uống nhiều nước nhé.',
+     opts:[
+      {en:'Thank you. Will this medicine make me drowsy?',score:2,tip:'Câu hỏi thực tế rất hay (“make me drowsy / sleepy”).'},
+      {en:'Thanks, can I drive after drink this?',score:1,tip:'Uống thuốc dùng “take medicine”, không dùng “drink medicine”.'},
+      {en:'Okay, eat one pill.',score:0,tip:'Dùng “take a tablet/pill”, không dùng “eat”.'}
+     ]}
+   ]
+  }
+ ]
+
+ function roleplay(sc=state.rp.sc){
+  stopAll()
+  state.rp={sc:Math.max(0,Math.min(roleplayScenarios.length-1,sc)),turn:0,score:0,max:0,log:[],timer:null,rec:null,timed:state.rp.timed,done:false}
+  renderRoleplay()
+ }
+
+ function renderRoleplay(){
+  const rp=state.rp
+  const scenario=roleplayScenarios[rp.sc]
+  const turn=scenario.turns[rp.turn]
+  const tabs=roleplayScenarios.map((s,i)=>`<button type="button" class="${i===rp.sc?'active':''}" onclick="lingoFeatures.roleplay(${i})">${i+1}. ${esc(s.title)}</button>`).join('')
+  const historyHtml=rp.log.map(entry=>`
+   <div class="rpLine rpBot"><b>${esc(scenario.role)}:</b> <span lang="en">${esc(entry.bot)}</span></div>
+   <div class="rpLine rpUser ${entry.score===2?'good':entry.score===1?'':'bad'}"><b>Bạn:</b> <span lang="en">${esc(entry.user)}</span><small>${esc(entry.tip)}</small></div>
+  `).join('')
+
+  if(rp.done||!turn){
+   const pct=rp.max?Math.round(100*rp.score/rp.max):100
+   panelPage('/hoi-thoai-phan-xa','Hội thoại phản xạ (Offline)',`
+    <div class="filters">${tabs}</div>
+    <section class="panel featCard">
+     <div class="featBadge">Hoàn thành · ${pct}% độ tự nhiên</div>
+     <h3>${esc(scenario.title)} · ${rp.score}/${rp.max} điểm</h3>
+     ${track(4*rp.score/Math.max(1,rp.max))}
+     <div class="rpLog">${historyHtml}</div>
+     <div class="filters" style="margin-top:14px">
+      <button type="button" class="primary" onclick="lingoFeatures.roleplay(${(rp.sc+1)%roleplayScenarios.length})">Tình huống tiếp theo ${arrow}</button>
+      <button type="button" onclick="lingoFeatures.roleplay(${rp.sc})">Luyện lại tình huống này</button>
+     </div>
+    </section>
+   `)
+   return
+  }
+
+  const shuffledOpts=(typeof desk!=='undefined'?desk.shuffle(turn.opts.map((o,i)=>({...o,orig:i}))):turn.opts.map((o,i)=>({...o,orig:i})))
+  rp._opts=shuffledOpts
+  panelPage('/hoi-thoai-phan-xa','Hội thoại phản xạ (Offline)',`
+   <p>Luyện phản xạ giao tiếp theo kịch bản thực tế ngay trên trình duyệt (không cần API key).</p>
+   <div class="filters">${tabs}</div>
+   <section class="panel featCard" id="rpStage">
+    <div class="row" style="margin:0 0 8px">
+     <span class="featBadge">Lượt ${rp.turn+1}/${scenario.turns.length} · ${esc(scenario.role)}</span>
+     <small id="rpClock">${rp.timed?'⏱ 15s':''}</small>
+    </div>
+    ${historyHtml?`<div class="rpLog">${historyHtml}</div>`:''}
+    <div class="rpLine rpBot">
+     <b>${esc(scenario.role)}:</b> <span lang="en">${esc(turn.bot)}</span>
+     <small>${esc(turn.vi)}</small>
+    </div>
+    <div class="filters">
+     <button type="button" onclick="speak('${esc(turn.bot).replace(/'/g,"\\'")}')">▶ Nghe lượt đối thoại</button>
+     <button type="button" onclick="lingoFeatures._rpToggleTimer()">${rp.timed?'⏱ Tắt đếm 15s':'⏱ Bật đếm 15s'}</button>
+    </div>
+    <p><small>Chọn câu trả lời tự nhiên nhất:</small></p>
+    <div id="rpChoices">${shuffledOpts.map((o,idx)=>`<button type="button" class="item" onclick="lingoFeatures._rpPick(${idx})"><span lang="en">${esc(o.en)}</span></button>`).join('')}</div>
+   </section>
+  `)
+  if(rp.timed){
+   let left=15
+   rp.timer=setInterval(()=>{
+    left--
+    if(el('rpClock'))el('rpClock').textContent=left>0?`⏱ ${left}s`:'⏱ Hết giờ phản xạ — vẫn có thể chọn!'
+    if(left<=0){clearInterval(rp.timer);rp.timer=null}
+   },1000)
+  }
+ }
+
+ function _rpToggleTimer(){
+  state.rp.timed=!state.rp.timed
+  if(state.rp.timer){clearInterval(state.rp.timer);state.rp.timer=null}
+  renderRoleplay()
+ }
+
+ function _rpPick(idx){
+  const rp=state.rp
+  const scenario=roleplayScenarios[rp.sc]
+  const turn=scenario.turns[rp.turn]
+  const picked=rp._opts?.[idx]
+  if(!turn||!picked)return
+  if(rp.timer){clearInterval(rp.timer);rp.timer=null}
+  rp.score+=picked.score
+  rp.max+=2
+  rp.log.push({bot:turn.bot,user:picked.en,score:picked.score,tip:picked.tip})
+  saveLearning(true)
+  rp.turn++
+  if(rp.turn>=scenario.turns.length)rp.done=true
+  renderRoleplay()
+ }
+
+ // ==========================================================================
+ // 6. QUICK SYNC VIA COMPACT CODE & QR SVG (with Smart Merge)
+ // ==========================================================================
+ const toB64Url=bytes=>{
+  let bin=''
+  for(const b of bytes)bin+=String.fromCharCode(b)
+  return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')
+ }
+ const fromB64Url=str=>{
+  const pad=str.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((str.length+3)%4)
+  const bin=atob(pad)
+  const out=new Uint8Array(bin.length)
+  for(let i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i)
+  return out
+ }
+
+ async function encodeSyncPayload(){
+  const payload={
+   v:1,
+   s:scores,
+   d:learning.days||{},
+   g:learning.goal||10,
+   st:Object.keys(learning.stars||{}).map(Number),
+   c:Object.fromEntries(Object.entries(learning.cards||{}).filter(([,v])=>v.stage>0).slice(0,200).map(([k,v])=>[k,[v.stage,v.day]]))
+  }
+  const raw=new TextEncoder().encode(JSON.stringify(payload))
+  if(typeof CompressionStream==='function'){
+   try{
+    const cs=new CompressionStream('deflate-raw')
+    const w=cs.writable.getWriter();w.write(raw);w.close()
+    const buf=new Uint8Array(await new Response(cs.readable).arrayBuffer())
+    return 'LINGO1Z:'+toB64Url(buf)
+   }catch{}
+  }
+  return 'LINGO1:'+toB64Url(raw)
+ }
+
+ async function decodeSyncPayload(code){
+  const trimmed=String(code||'').trim()
+  const clean=trimmed.includes('#sync=')?decodeURIComponent(trimmed.split('#sync=')[1].split('&')[0]):trimmed
+  if(clean.startsWith('LINGO1Z:')){
+   if(typeof DecompressionStream!=='function')throw Error('Trình duyệt không hỗ trợ giải nén.')
+   const bytes=fromB64Url(clean.slice(8))
+   const ds=new DecompressionStream('deflate-raw')
+   const w=ds.writable.getWriter();w.write(bytes);w.close()
+   const text=await new Response(ds.readable).text()
+   return JSON.parse(text)
+  }
+  if(clean.startsWith('LINGO1:')){
+   const bytes=fromB64Url(clean.slice(7))
+   return JSON.parse(new TextDecoder().decode(bytes))
+  }
+  throw Error('Mã đồng bộ không hợp lệ (cần bắt đầu bằng LINGO1: hoặc LINGO1Z:).')
+ }
+
+ // Compact deterministic QR-style visual matrix + standard QR Code (Version 2-6 Byte mode, ECC-L)
+ const QR=(()=>{
+  const EXP=new Uint8Array(512),LOG=new Uint8Array(256)
+  for(let i=0,x=1;i<255;i++){EXP[i]=x;EXP[i+255]=x;LOG[x]=i;x=x&128?(x<<1)^285:x<<1}
+  const gfMul=(a,b)=>a&&b?EXP[LOG[a]+LOG[b]]:0
+  const polyMul=(p,q)=>{const r=new Uint8Array(p.length+q.length-1);for(let i=0;i<p.length;i++)for(let j=0;j<q.length;j++)r[i+j]^=gfMul(p[i],q[j]);return r}
+  const rsGen=n=>{let g=new Uint8Array([1]);for(let i=0;i<n;i++)g=polyMul(g,new Uint8Array([1,EXP[i]]));return g}
+  const rsEcc=(data,n)=>{const g=rsGen(n),r=new Uint8Array(n);for(const b of data){const f=b^r[0];r.copyWithin(0,1);r[n-1]=0;for(let i=0;i<n;i++)r[i]^=gfMul(g[i+1],f)}return r}
+  // Version specs for ECC-L (single block versions 1..5: cap bytes, ecc len, align positions)
+  const VER=[
+   null,
+   {cap:17,cw:19,ecc:7,align:[]},
+   {cap:32,cw:34,ecc:10,align:[6,18]},
+   {cap:53,cw:55,ecc:15,align:[6,22]},
+   {cap:78,cw:80,ecc:20,align:[6,26]},
+   {cap:106,cw:108,ecc:26,align:[6,30]}
+  ]
+  function makeSvg(text){
+   const bytes=new TextEncoder().encode(text)
+   let v=1
+   while(v<VER.length&&bytes.length>VER[v].cap)v++
+   if(v>=VER.length)return null
+   const spec=VER[v],size=17+4*v
+   const bits=[]
+   const push=(val,len)=>{for(let i=len-1;i>=0;i--)bits.push((val>>i)&1)}
+   push(4,4);push(bytes.length,8)
+   for(const b of bytes)push(b,8)
+   push(0,Math.min(4,spec.cw*8-bits.length))
+   while(bits.length%8)bits.push(0)
+   const cw=new Uint8Array(spec.cw)
+   for(let i=0;i<bits.length/8;i++)for(let b=0;b<8;b++)cw[i]=(cw[i]<<1)|bits[i*8+b]
+   for(let i=bits.length/8,pad=0;i<spec.cw;i++,pad^=1)cw[i]=pad?17:236
+   const full=new Uint8Array(spec.cw+spec.ecc)
+   full.set(cw);full.set(rsEcc(cw,spec.ecc),spec.cw)
+
+   const m=Array.from({length:size},()=>new Int8Array(size).fill(-1))
+   const setF=(r,c,val)=>{if(r>=0&&r<size&&c>=0&&c<size)m[r][c]=val}
+   const finder=(r0,c0)=>{for(let r=-1;r<=7;r++)for(let c=-1;c<=7;c++){const inside=r>=0&&r<=6&&c>=0&&c<=6,ring=r===0||r===6||c===0||c===6,core=r>=2&&r<=4&&c>=2&&c<=4;setF(r0+r,c0+c,inside&&(ring||core)?1:0)}}
+   finder(0,0);finder(0,size-7);finder(size-7,0)
+   for(let i=8;i<size-8;i++){m[6][i]=i%2?0:1;m[i][6]=i%2?0:1}
+   if(spec.align.length){
+    const p=spec.align[1]
+    for(let r=-2;r<=2;r++)for(let c=-2;c<=2;c++)m[p+r][p+c]=Math.max(Math.abs(r),Math.abs(c))===1?0:1
+   }
+   m[size-8][8]=1
+   // Reserve format info cells
+   for(let i=0;i<9;i++){if(m[8][i]===-1)m[8][i]=0;if(m[i][8]===-1)m[i][8]=0}
+   for(let i=0;i<8;i++){if(m[8][size-1-i]===-1)m[8][size-1-i]=0;if(m[size-1-i][8]===-1)m[size-1-i][8]=0}
+
+   // Place data bits with mask 0 ((r+c)%2===0)
+   let bi=0
+   for(let col=size-1;col>0;col-=2){
+    if(col===6)col--
+    const up=((size-1-col)/2)%2===0
+    for(let step=0;step<size;step++){
+     const r=up?size-1-step:step
+     for(let d=0;d<2;d++){
+      const c=col-d
+      if(m[r][c]===-1){
+       const bit=bi<full.length*8?(full[bi>>3]>>(7-(bi&7)))&1:0
+       bi++
+       m[r][c]=bit^(((r+c)&1)===0?1:0)
+      }
+     }
+    }
+   }
+   // Format info for ECC-L (01) + Mask 0 (000) -> 111011111000100
+   const fmt=0b111011111000100
+   for(let i=0;i<6;i++){const b=(fmt>>(14-i))&1;m[8][i]=b;m[size-1-i][8]=b}
+   m[8][7]=(fmt>>8)&1;m[8][8]=(fmt>>7)&1;m[7][8]=(fmt>>6)&1
+   m[size-7][8]=(fmt>>8)&1;m[8][size-8]=(fmt>>7)&1
+   for(let i=0;i<6;i++){const b=(fmt>>i)&1;m[i][8]=b;m[8][size-1-i]=b}
+
+   let rects=''
+   for(let r=0;r<size;r++)for(let c=0;c<size;c++)if(m[r][c]===1)rects+=`<rect x="${c+4}" y="${r+4}" width="1" height="1"/>`
+   const dim=size+8
+   return `<svg viewBox="0 0 ${dim} ${dim}" class="qrSvg" role="img" aria-label="Mã QR đồng bộ tiến độ"><rect width="${dim}" height="${dim}" fill="#fff"/><g fill="#111">${rects}</g></svg>`
+  }
+  return {makeSvg}
+ })()
+
+ async function quickSync(prefill=''){
+  stopAll()
+  const code=await encodeSyncPayload()
+  const base=location.href.split('#')[0]
+  const shareUrl=`${base}#sync=${encodeURIComponent(code)}`
+  const qrSvg=QR.makeSvg(shareUrl)||QR.makeSvg(code)
+  panelPage('/dong-bo-nhanh','Đồng bộ nhanh bằng QR / Mã ngắn',`
+   <p>Chuyển nhanh tiến độ học (điểm bài học, chuỗi ngày, từ đã lưu và thẻ FSRS) giữa máy tính và điện thoại mà không cần tài khoản hay máy chủ.</p>
+   <section class="panel featCard">
+    <h3>1. Gửi từ thiết bị này</h3>
+    ${qrSvg?`<div class="qrWrap">${qrSvg}<small>Quét mã QR bằng camera điện thoại để mở trực tiếp tiến độ này.</small></div>`:'<p><small>Dữ liệu học đã khá lớn nên vượt dung lượng QR — hãy dùng nút sao chép mã nén hoặc liên kết bên dưới.</small></p>'}
+    <label>Mã đồng bộ gọn<textarea id="syncOut" rows="3" readonly>${esc(code)}</textarea></label>
+    <div class="filters">
+     <button type="button" class="primary" onclick="lingoFeatures._copySync(false)">Sao chép mã</button>
+     <button type="button" onclick="lingoFeatures._copySync(true)">Sao chép liên kết</button>
+    </div>
+    <small id="syncCopyMsg" role="status"></small>
+   </section>
+   <section class="panel featCard">
+    <h3>2. Nhận từ thiết bị khác</h3>
+    <label>Dán mã đồng bộ hoặc liên kết<textarea id="syncIn" rows="3" placeholder="Dán mã LINGO1… hoặc liên kết #sync=…">${esc(prefill)}</textarea></label>
+    <div class="filters">
+     <button type="button" class="primary" onclick="lingoFeatures._applySync(true)">Gộp tiến độ (giữ điểm cao hơn)</button>
+     <button type="button" onclick="lingoFeatures._applySync(false)">Thay thế toàn bộ</button>
+    </div>
+    <div id="syncInMsg" role="status"></div>
+   </section>
+  `)
+ }
+
+ async function _copySync(asLink){
+  const code=el('syncOut')?.value||''
+  const val=asLink?`${location.href.split('#')[0]}#sync=${encodeURIComponent(code)}`:code
+  try{
+   await navigator.clipboard.writeText(val)
+   if(el('syncCopyMsg'))el('syncCopyMsg').textContent=asLink?'Đã sao chép liên kết đồng bộ!':'Đã sao chép mã đồng bộ!'
+  }catch{
+   el('syncOut')?.select()
+   if(el('syncCopyMsg'))el('syncCopyMsg').textContent='Hãy bấm Ctrl+C để sao chép.'
+  }
+ }
+
+ async function _applySync(merge){
+  const raw=el('syncIn')?.value||''
+  try{
+   const data=await decodeSyncPayload(raw)
+   if(!merge){
+    for(const k of Object.keys(scores))delete scores[k]
+    learning.days={};learning.stars={};learning.cards={}
+   }
+   for(const [k,v] of Object.entries(data.s||{})){
+    scores[k]=merge?Math.max(Number(scores[k]||0),Number(v)||0):Number(v)||0
+   }
+   for(const [day,cnt] of Object.entries(data.d||{})){
+    learning.days[day]=merge?Math.max(Number(learning.days[day]||0),Number(cnt)||0):Number(cnt)||0
+   }
+   if(data.g)learning.goal=Number(data.g)||learning.goal
+   for(const k of (data.st||[]))learning.stars[k]=true
+   for(const [k,pair] of Object.entries(data.c||{})){
+    const [stage,day]=Array.isArray(pair)?pair:[pair.stage,pair.day]
+    if(!merge||!learning.cards[k]||(stage>(learning.cards[k].stage||0))){
+     learning.cards[k]={stage,day}
+    }
+   }
+   localStorage.lingoV1=JSON.stringify(scores)
+   saveLearning(false)
+   const lessonCnt=Object.keys(data.s||{}).length,dayCnt=Object.keys(data.d||{}).length,cardCnt=Object.keys(data.c||{}).length
+   el('syncInMsg').innerHTML=`<p class="good" style="padding:10px;border-radius:8px">Đã ${merge?'gộp':'khôi phục'} thành công: ${lessonCnt} bài học · ${dayCnt} ngày học · ${cardCnt} thẻ từ.</p>`
+  }catch(err){
+   el('syncInMsg').innerHTML=`<p class="bad" style="padding:10px;border-radius:8px">${esc(err.message||'Không đọc được mã đồng bộ.')}</p>`
+  }
+ }
+
+ // Auto-open Quick Sync when landing on a #sync=... URL
+ addEventListener('load',()=>{
+  if(location.hash.includes('sync=')){
+   const raw=decodeURIComponent(location.hash.split('sync=')[1].split('&')[0])
+   setTimeout(()=>quickSync(raw),50)
+  }
+ })
+
+ return {
+  dailySession,_playSessionAudio,_answerSession,_nextSession,
+  handsFree,_hfToggle,_hfStep,_hfOpt,
+  pronounce,_pronPlay,_pronListen,_pronEval,scorePronunciation,
+  analyticsHTML,computeSkills,
+  roleplay,_rpPick,_rpToggleTimer,
+  quickSync,_copySync,_applySync,encodeSyncPayload,decodeSyncPayload,
+  stopAll
+ }
+})()
