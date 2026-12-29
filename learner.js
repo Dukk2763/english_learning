@@ -7,7 +7,7 @@ const dayKey=(offset=0)=>{
 }
 function saveLearning(activity=false){
  if(activity)learning.days[dayKey()]=(learning.days[dayKey()]||0)+1
- try{localStorage.lingoPractice1=JSON.stringify(learning)}
+ try{progressStore.set('lingoPractice1',JSON.stringify(learning))}
  catch{if(!learning.warned){learning.warned=true;alert('Trình duyệt không lưu được tiến độ. Dữ liệu mới chỉ có trong phiên này.')}}
 }
 const wordKeys=new Map(topics.map((t,i)=>[t.first,i*8]))
@@ -350,7 +350,7 @@ function flushDictDraft(){
  clearTimeout(dictSaveTimer);dictSaveTimer=null
  const status=el('draftNotice')
  try{
-  localStorage.setItem('lingoPractice1',JSON.stringify(learning))
+  progressStore.set('lingoPractice1',JSON.stringify(learning))
   if(status)status.textContent='Đã lưu trên máy'
  }catch{
   if(status)status.innerHTML='Chưa lưu được. <button onclick="desk.backup()">Tải bản sao</button>'

@@ -359,7 +359,7 @@ const picCredit='<small class="picCredit">Ảnh từ <a href="https://www.pexels
 const picCount=t=>picTopics[t].words.filter(w=>picProgress.known[w.id]).length
 const picErrors=t=>Object.keys(picProgress.errors).filter(k=>t==null||picWords[Number(k.split('-')[0])].t===t)
 function picSave(){
- try{localStorage.lingoPictures1=JSON.stringify(picProgress)}catch{if(el('picWarn'))el('picWarn').textContent='Không lưu được khi đóng tab.'}
+ try{progressStore.set('lingoPictures1',JSON.stringify(picProgress))}catch{if(el('picWarn'))el('picWarn').textContent='Không lưu được khi đóng tab.'}
 }
 function picImg(id,alt=''){
  const label=id>=840&&id<850?id-839:id>=850&&id<860?(id-849)+':00':''

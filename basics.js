@@ -241,7 +241,7 @@ const zeroSources=[
 ]
 const zeroProgress={best:{},errors:{}}
 try{Object.assign(zeroProgress,JSON.parse(localStorage.lingoZero1||'{}'))}catch{}
-function zeroSave(){try{localStorage.lingoZero1=JSON.stringify(zeroProgress)}catch{el('zeroWarning').textContent='Không thể lưu lâu dài. Kết quả chỉ còn trong tab này.'}}
+function zeroSave(){try{progressStore.set('lingoZero1',JSON.stringify(zeroProgress))}catch{el('zeroWarning').textContent='Không thể lưu lâu dài. Kết quả chỉ còn trong tab này.'}}
 const zeroPassed=i=>zeroProgress.best[i]>=(i<36?10:3)
 const zeroCount=()=>Array.from({length:42},(_,i)=>i).filter(zeroPassed).length
 function zeroNext(){

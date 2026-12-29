@@ -1,3 +1,101 @@
+// A small record stays readable by older clients. Larger values are journalled
+// until IndexedDB commits, then replaced by a revision-specific reference.
+const progressStore=(()=>{
+ const prefix='@lingo-db:',memory=new Map(),pending=new Map()
+ const accepts=k=>/^(?:lingoPractice1|lingoZero1|lingoPictures1|lingoV1|lingo\.exam\.\d+\.\d+|lingo:\/(?:thi-thpt\/\d{4}(?:\/goc|:practice1)|de-cum-tu\/\d+))$/.test(k)
+ const get=k=>{
+  const raw=localStorage.getItem(k)
+  if(!raw?.startsWith(prefix))return raw
+  const row=memory.get(k)
+  if(row?.ref!==raw)throw Error('Dữ liệu đã đổi ở tab khác. Hãy tải lại trang.')
+  return row.value
+ }
+ function schedule(k,value){
+  const previous=pending.get(k)
+  if(previous)clearTimeout(previous)
+  pending.set(k,setTimeout(()=>flush(k,value),250))
+ }
+ async function flush(k,value){
+  clearTimeout(pending.get(k));pending.delete(k)
+  if(localStorage.getItem(k)!==value)return
+  try{
+   const ref=prefix+k+':'+crypto.getRandomValues(new Uint32Array(4)).join("-")
+   const old=memory.get(k)
+   const big=value.length>=(k.startsWith("lingo.")||k.startsWith("lingo:/")?32768:196608)
+   const name=big?ref:'progress:'+k
+   await largeStore('put',name,value)
+   if(localStorage.getItem(k)!==value){
+    if(big)await largeStore('delete',ref)
+    return
+   }
+   if(big)localStorage.setItem(k,ref)
+   memory.set(k,{ref:big?ref:null,value})
+   if(old?.ref&&old.ref!==ref)await largeStore('delete',old.ref)
+   if(big)await largeStore('delete','progress:'+k)
+  }catch{progressStore.fallback=true}
+ }
+ function set(k,value){
+  const old=localStorage.getItem(k)
+  if(old?.startsWith(prefix)&&old!==memory.get(k)?.ref)throw Error('Hãy tải lại trang trước khi ghi.')
+  localStorage.setItem(k,value)
+  schedule(k,value)
+ }
+ function remove(k){
+  const prior=localStorage.getItem(k)
+  localStorage.removeItem(k)
+  clearTimeout(pending.get(k));pending.delete(k)
+  if(prior?.startsWith(prefix)&&prior.startsWith(prefix+k+':'))largeStore('delete',prior).catch(()=>{})
+  largeStore('delete','progress:'+k).catch(()=>{})
+  memory.delete(k)
+ }
+ function replace(entries,keys){
+  const next=new Map(entries)
+  const before=new Map([...new Set([...keys,...next.keys()])].map(k=>[k,localStorage.getItem(k)]))
+  try{
+   for(const k of before.keys())localStorage.removeItem(k)
+   for(const [k,v] of next)localStorage.setItem(k,v)
+  }catch(err){
+   for(const k of before.keys())localStorage.removeItem(k)
+   for(const [k,v] of before)if(v!==null)localStorage.setItem(k,v)
+   throw err
+  }
+  for(const [k,v] of before){
+   if(next.has(k))schedule(k,next.get(k))
+   else{
+    remove(k)
+    if(v?.startsWith(prefix+k+':'))largeStore('delete',v).catch(()=>{})
+   }
+  }
+ }
+ function start(ready){
+  const refs=[]
+  try{
+   for(const k of Object.keys(localStorage).filter(accepts)){
+    const raw=localStorage.getItem(k)
+    if(raw?.startsWith(prefix))refs.push([k,raw])
+    else if(raw)schedule(k,raw)
+   }
+  }catch{progressStore.fallback=true}
+  if(!refs.length)return ready()
+  const root=document.querySelector('main')
+  root.textContent='Đang mở tiến độ học…'
+  Promise.all(refs.map(async([k,ref])=>{
+   if(!ref.startsWith(prefix+k+':'))throw Error()
+   const value=await largeStore('get',ref)
+   if(typeof value!=='string'||localStorage.getItem(k)!==ref)throw Error()
+   const item=JSON.parse(value)
+   memory.set(k,{ref,value})
+   const target=({lingoPractice1:learning,lingoZero1:zeroProgress,lingoPictures1:picProgress,lingoV1:scores})[k]
+   if(target)Object.assign(target,item)
+  })).then(ready,()=>{
+   root.innerHTML='<p role="alert">Không mở được dữ liệu học. Hãy kiểm tra quyền lưu trữ và tải lại. Giữ nguyên dữ liệu trang.</p><button onclick="location.reload()">Thử lại</button>'
+  })
+ }
+ addEventListener('pagehide',()=>{
+  for(const k of [...pending.keys()]){const value=localStorage.getItem(k);if(value&&!value.startsWith(prefix))flush(k,value)}
+ })
+ return {get,set,remove,replace,start,fallback:false}
+})()
 const el=id=>document.getElementById(id)
 const escapeText=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const wordCount=s=>s.trim()?s.trim().split(/\s+/).length:0
@@ -15,13 +113,13 @@ const unsavedExams=new Set()
 let storageFailed=false
 function readAttempt(i){
  if(volatile[i])return volatile[i]
- try{return JSON.parse(localStorage.getItem(key(i))||'null')}catch{return null}
+ try{return JSON.parse(progressStore.get(key(i))||'null')}catch{return null}
 }
 function saveAttempt(){
  if(studyHub.reloading)return
  volatile[examId]=session
  try{
-  localStorage.setItem(key(examId),JSON.stringify(session))
+  progressStore.set(key(examId),JSON.stringify(session))
   unsavedExams.delete(examId)
   if(storageFailed&&el('saving'))el('saving').textContent=tests[examId].name+' · Đã lưu trên máy'
   storageFailed=false
@@ -68,12 +166,12 @@ function examHome(){
  <button onclick="desk.drills()">Luyện thi nhanh</button>
  <button onclick="lab('scores')">Luyện theo mốc điểm</button>
  </div></details>
- <details class="examInstructions"><summary>Cấu trúc đề và cách tính giờ</summary><p>TOEIC có 12 đề tự luyện, IELTS có 13 đề. Mỗi kỳ thi có thêm 10 bộ phối lại. Đề từ 21 trở đi biên soạn riêng, có đủ các phần, dùng giọng tổng hợp và có thời lượng âm thanh ngắn hơn đề thi thật. Bộ 11–20 dùng lại câu hỏi, bài đọc và âm thanh của đề 1–10. Nguồn được ghi ở mỗi nhóm câu. Đề 3–10 dùng giọng tổng hợp và có một số dạng câu, cấu trúc bài đọc lặp lại. · Bạn có thể làm các kỹ năng theo thứ tự tùy chọn. Đổi kỹ năng trong đề sẽ tạm dừng phần cũ. Chuyển tab trình duyệt vẫn tính giờ. Mỗi kỹ năng bắt đầu khi bạn bấm vào thi. Bài làm gần nhất lưu trong trình duyệt này.</p></details>
+ <details class="examInstructions"><summary>Cấu trúc đề và cách tính giờ</summary><p>TOEIC có 12 đề tự luyện, IELTS có 14 đề. Mỗi kỳ thi có thêm 10 bộ phối lại. Đề từ 21 trở đi biên soạn riêng, có đủ các phần, dùng giọng tổng hợp và có thời lượng âm thanh ngắn hơn đề thi thật. Bộ 11–20 dùng lại câu hỏi, bài đọc và âm thanh của đề 1–10. Nguồn được ghi ở mỗi nhóm câu. Đề 3–10 dùng giọng tổng hợp và có một số dạng câu, cấu trúc bài đọc lặp lại. · Bạn có thể làm các kỹ năng theo thứ tự tùy chọn. Đổi kỹ năng trong đề sẽ tạm dừng phần cũ. Chuyển tab trình duyệt vẫn tính giờ. Mỗi kỹ năng bắt đầu khi bạn bấm vào thi. Bài làm gần nhất lưu trong trình duyệt này.</p></details>
  <div class="filters" id="examTabs">${['Tất cả','TOEIC','IELTS','THPT'].map((x,i)=>'<button class="'+(i?'':'active')+'" onclick="desk.examTab('+i+')">'+x+'</button>').join('')}</div><section data-paper="3">${skillPaperMenu(3)}<h3>Đề THPT độc lập</h3><div class="filters">${Object.entries(independentSheets).map(([code,p])=>`<button onclick="schoolPaper(${code})">${p.name} · 40 câu</button>`).join('')}</div><h3>Tiếng Anh THPT theo năm</h3>
  <div class="filters">${schoolPapers.map(p=>`<button onclick="schoolPaper(${p.year},false,true)">${p.year}</button>`).join('')}</div>
  <details><summary>30 đề cụm từ · 5 phút mỗi đề</summary><div class="filters">${typeof flashTopics==='undefined'?'':flashTopics.slice(645,675).map((t,i)=>`<button onclick="schoolPaper(${i+1},true)">${i+1}. ${t.title.slice(10)}</button>`).join('')}</div></details>
  </section><h3 id="examGroup">TOEIC và IELTS</h3>
- <div class="filters"><button data-extra-course="2" onclick="openExam(44)">IELTS 23 · 4 kỹ năng</button><button data-extra-course="1" onclick="openExam(42)">TOEIC 22 · 200 câu</button><button data-extra-course="2" onclick="openExam(43)">IELTS 22 · 4 kỹ năng</button><button data-extra-course="1" onclick="openExam(40)">TOEIC 21 · 200 câu</button><button data-extra-course="2" onclick="openExam(41)">IELTS 21 · 4 kỹ năng</button></div>
+ <div class="filters"><button data-extra-course="2" onclick="openExam(45)">IELTS 24 · 4 kỹ năng</button><button data-extra-course="2" onclick="openExam(44)">IELTS 23 · 4 kỹ năng</button><button data-extra-course="1" onclick="openExam(42)">TOEIC 22 · 200 câu</button><button data-extra-course="2" onclick="openExam(43)">IELTS 22 · 4 kỹ năng</button><button data-extra-course="1" onclick="openExam(40)">TOEIC 21 · 200 câu</button><button data-extra-course="2" onclick="openExam(41)">IELTS 21 · 4 kỹ năng</button></div>
  ${skillPaperMenu(1)}${skillPaperMenu(2)}
  <div class="testgrid">${tests.map((t,i)=>{
  const a=readAttempt(i)
@@ -3555,7 +3653,7 @@ function schoolPaper(id,vocab=false,original=false){
  if(!vocab&&!independent&&(!schoolKeys[id]||(original&&typeof originalPapers==='undefined')))return render(heading(title)+'<p>Chưa tải được đề luyện. Hãy kiểm tra kết nối rồi thử lại.</p><button onclick="location.reload()">Tải lại đề</button>')
  const storage='lingo:'+path+(vocab||original?'':':practice1')
  let state
- try{state=JSON.parse(localStorage.getItem(storage))}catch{}
+ try{state=JSON.parse(progressStore.get(storage))}catch{}
  state??={answers:{}}
  const n=vocab?10:id>=2025?40:50,minutes=vocab?5:n+10
  const letters='ABCD'
@@ -3565,7 +3663,7 @@ function schoolPaper(id,vocab=false,original=false){
   return choices
  })
  const key=vocab?options.map((o,i)=>letters[o.indexOf(topic.words[i].vi)]).join(''):original?originalPapers[id].key:independent?independent.key:schoolKeys[id]
- const save=()=>localStorage.setItem(storage,JSON.stringify(state))
+ const save=()=>progressStore.set(storage,JSON.stringify(state))
  const redraw=()=>schoolPaper(id,vocab,original)
  const done=state.done,active=state.end&&!done
  const score=Array.from(key).filter((a,i)=>state.answers[i]===a).length
@@ -3636,7 +3734,7 @@ function schoolPaper(id,vocab=false,original=false){
   }
  }
  if(done){
-  el('resetSheet').onclick=()=>{if(confirm('Xóa lượt này và làm lại?')){localStorage.removeItem(storage);redraw()}}
+  el('resetSheet').onclick=()=>{if(confirm('Xóa lượt này và làm lại?')){progressStore.remove(storage);redraw()}}
  }else if(!active){
   el('startSheet').onclick=()=>{state.end=Date.now()+minutes*60000;save();redraw()}
  }else{

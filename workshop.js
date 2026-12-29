@@ -381,9 +381,9 @@ function examStorageKey(k){
  return /^lingo(?:\.exam\.\d+\.\d+|:\/(?:thi-thpt\/\d{4}(?:\/goc|:practice1)|de-cum-tu\/\d+))$/.test(k)
 }
 function snapshot(){
- const values=synced.map(k=>localStorage.getItem(k))
+ const values=synced.map(k=>progressStore.get(k))
  const keys=Object.keys(localStorage).filter(examStorageKey).sort()
- values.push(Object.fromEntries(keys.map(k=>[k,localStorage[k]])))
+ values.push(Object.fromEntries(keys.map(k=>[k,progressStore.get(k)])))
  return JSON.stringify(values)
 }
 function restoreProgress(data){
@@ -392,14 +392,13 @@ function restoreProgress(data){
  const parsed=values.slice(0,4).map(x=>x===null?{}:JSON.parse(x))
  const valid=v=>v&&typeof v==='object'&&!Array.isArray(v)&&!Object.hasOwn(v,'__proto__')
  if(!parsed.every(valid)||values.length===5&&(!valid(values[4])||Object.entries(values[4]).some(([k,v])=>!examStorageKey(k)||typeof v!=='string'||!valid(JSON.parse(v)))))throw Error('Không đọc được tiến độ.')
- const old=JSON.parse(snapshot())
- const apply=arr=>{
-  const exams=arr[4]||{}
-  if(arr.length===5)for(const k of Object.keys(localStorage).filter(examStorageKey))if(!Object.hasOwn(exams,k))localStorage.removeItem(k)
-  synced.forEach((k,i)=>arr[i]===null?localStorage.removeItem(k):localStorage.setItem(k,arr[i]))
-  for(const [k,v] of Object.entries(exams))localStorage.setItem(k,v)
+ const incoming=synced.flatMap((k,i)=>values[i]===null?[]:[[k,values[i]]])
+ const replaceKeys=[...synced]
+ if(values.length===5){
+  incoming.push(...Object.entries(values[4]))
+  replaceKeys.push(...Object.keys(localStorage).filter(examStorageKey))
  }
- try{apply(values)}catch(e){apply(old);throw e}
+ progressStore.replace(incoming,replaceKeys)
  const defaults=[{stars:{},cards:{},errors:{},dict:{},days:{},goal:10,placement:[]},{best:{},errors:{},known:{}},{best:{},errors:{}},{}]
  ;[learning,picProgress,zeroProgress,scores].forEach((obj,i)=>{
   for(const k of Object.keys(obj))delete obj[k]

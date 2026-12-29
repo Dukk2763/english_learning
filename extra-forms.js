@@ -9515,4 +9515,852 @@ function appendStandalone22(){
   }
  ]
 })
+ examSlugs.push("ielts-24")
+ tests.push({
+ "name": "IELTS Academic · Đề độc lập 24",
+ "independent": true,
+ "sections": [
+  {
+   "name": "Listening",
+   "min": 30,
+   "blocks": [
+    {
+     "part": 1,
+     "body": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+     "audio": "Northside Repairs, can I help you?|Yes, I've got an old sewing machine that belonged to my grandmother. It still runs but the stitches keep coming out uneven. Is that something you could look at?|Of course. We usually ask people to bring machines in, but we can visit you if it's built into a desk.|It is. I'd appreciate a visit. My surname's Haines. That's H A I N E S. You might have my details from last year when you fixed my iron.|Yes, here we are. Still at number seventeen, Maple Street?|We've moved round the corner to Willow Road. It's number seventy, seven zero, opposite the playground. There's a narrow entrance beside the florist, and our house is at the end of the drive.|Can the engineer leave her van on the drive?|My neighbour needs to get through. There's free parking behind the cinema, though.|Fine. What's the make of the machine?|The word Princess is painted on the lid, but the plate underneath says Falcon. Is that the one you need?|Yes, the manufacturer's name on the plate. Do you know when it was last serviced?|In March, two years ago. I changed the needle yesterday, but that made no difference.|Well, the call-out fee is forty pounds. That includes the first half hour. After that it's twenty pounds per half hour, plus parts. We'll check with you before doing anything extra.|Sounds fair. Would Tuesday be possible?|We're fully booked until Wednesday. I could offer you Thursday morning or Friday afternoon.|I'll be at work on Thursday, so Friday, please. Could you ask her to come after two? That's when I finish teaching.|I'll put you down for three. Please have a piece of the fabric you normally use ready for her to test the machine on. She'll bring her own thread.|No problem. Can I pay by card?|Our portable terminal is being repaired, so for home visits this week we're asking for cash. I'll email you a receipt afterwards.",
+     "recording": "set-45-0",
+     "qs": [
+      {
+       "p": "Customer's surname: ___",
+       "e": "Khách đánh vần H A I N E S. Giữ chữ i sau a và chữ s cuối họ.",
+       "a": "Haines",
+       "o": []
+      },
+      {
+       "p": "House number in Willow Road (digits): ___",
+       "e": "Số 17 thuộc địa chỉ cũ ở Maple Street. Seven zero xác nhận số mới là 70.",
+       "a": "70",
+       "o": []
+      },
+      {
+       "p": "Free parking behind the ___",
+       "e": "Không đỗ ở lối xe vào vì hàng xóm cần đi qua. Tiệm hoa là mốc tìm nhà, rạp phim mới là nơi đỗ xe.",
+       "a": "cinema",
+       "o": []
+      },
+      {
+       "p": "Manufacturer on the plate: ___",
+       "e": "Princess chỉ in trên nắp. Người nhận lịch hỏi tên nhà sản xuất trên tấm nhãn bên dưới.",
+       "a": "Falcon",
+       "o": []
+      },
+      {
+       "p": "Month of last service: ___",
+       "e": "In March, two years ago chỉ lần bảo dưỡng. Yesterday chỉ thời điểm thay kim.",
+       "a": "March",
+       "o": []
+      },
+      {
+       "p": "Part replaced yesterday: ___",
+       "e": "Khách đã thay kim nhưng mũi may vẫn không đều. Thread là chỉ thợ mang theo.",
+       "a": "needle",
+       "o": []
+      },
+      {
+       "p": "Initial call-out charge in pounds (digits): ___",
+       "e": "Forty pounds gồm nửa giờ đầu. Twenty pounds chỉ áp dụng mỗi nửa giờ tiếp theo.",
+       "a": "40",
+       "o": []
+      },
+      {
+       "p": "Agreed day of visit: ___",
+       "e": "Thứ Ba kín lịch. Khách phải làm việc thứ Năm nên xác nhận chiều thứ Sáu.",
+       "a": "Friday",
+       "o": []
+      },
+      {
+       "p": "Customer to supply a sample of ___",
+       "e": "A piece of the fabric là mẫu vải để thử. Thợ tự chuẩn bị chỉ nên không điền thread.",
+       "a": "fabric",
+       "o": []
+      },
+      {
+       "p": "Payment method for this visit: ___",
+       "e": "Máy thanh toán thẻ đang sửa nên chỉ dùng tiền mặt tuần này. Email là cách nhận hóa đơn.",
+       "a": "cash",
+       "o": []
+      }
+     ],
+     "start": 0
+    },
+    {
+     "part": 2,
+     "body": "Choose ONE answer for each question.",
+     "audio": "I'm delighted you've joined our community cinema. This evening I'd like to explain how our screenings work. If you've been here before, you'll remember the entrance on Market Street. That's now an emergency exit only. For regular admission please use the doors facing the canal. We made the change because queues on Market Street were blocking the entrance to a medical practice. Our Friday programme is chosen by members. A few people have asked whether the committee makes a shortlist. In fact, any member can suggest a film. We check that we can obtain permission to show it, and then it goes to a vote. Each member has one vote, regardless of how many tickets they usually buy. Saturday afternoons are rather different. We show films for families, and we keep the lights on at a low level. That way, children who want to move around can see the steps. The volume is also lower than usual. We've had requests to provide cushions, but we don't have room to store them, so do bring your own. For those of you interested in volunteering, the most urgent need is for people to check tickets. Several of our regular helpers have started evening classes. You won't be handling money, since all sales take place online. A member of staff will show you how to operate the scanner. You'll also be asked to count the people entering the hall. The scanner records tickets rather than individuals, and one family ticket can cover up to five people. After the show, please take any property left behind to the office. We used to keep it at the ticket desk, but that area isn't secure. Finally, next month we'll be showing several short films made by students. The directors will join us for a discussion afterwards. Please submit questions in advance using the form on our website. We've tried taking questions from the floor, but the microphone takes ages to pass around and we only have the hall until ten.",
+     "recording": "set-45-1",
+     "qs": [
+      {
+       "p": "Where should members normally enter?",
+       "e": "Regular admission chỉ lối vào thông thường hướng ra kênh. Cửa phố Market chỉ dùng thoát hiểm.",
+       "a": "Through the canal doors",
+       "o": [
+        "Through the canal doors",
+        "From Market Street",
+        "Through the medical practice"
+       ]
+      },
+      {
+       "p": "Why did the entrance change?",
+       "e": "Blocking the entrance to a medical practice nghĩa là chắn lối phòng khám. Không đề cập lũ hay thay màn hình.",
+       "a": "Queues obstructed another building",
+       "o": [
+        "The canal flooded",
+        "Queues obstructed another building",
+        "The cinema needed a larger screen"
+       ]
+      },
+      {
+       "p": "What happens before a suggested film goes to a vote?",
+       "e": "Check permission là kiểm tra quyền chiếu. Người nói bác ý có danh sách sơ tuyển của ban điều hành.",
+       "a": "Screening rights are checked",
+       "o": [
+        "The committee ranks the films",
+        "Screening rights are checked",
+        "Tickets go on sale"
+       ]
+      },
+      {
+       "p": "How many votes does a frequent ticket buyer have?",
+       "e": "Regardless of how many tickets loại cách tính theo số vé. Năm người là giới hạn của vé gia đình.",
+       "a": "One",
+       "o": [
+        "One",
+        "One per ticket",
+        "Five"
+       ]
+      },
+      {
+       "p": "Why are lights left on for family films?",
+       "e": "Câu That way nêu mục đích nhìn rõ bậc thang khi di chuyển. Không phải để giữ trẻ ngồi yên.",
+       "a": "To help children see the steps",
+       "o": [
+        "To help staff sell food",
+        "To help children see the steps",
+        "To discourage movement"
+       ]
+      },
+      {
+       "p": "Why should audiences bring their own cushions?",
+       "e": "Don't have room to store them nói đến thiếu chỗ cất, không phải thiếu chỗ ngồi.",
+       "a": "There is insufficient storage",
+       "o": [
+        "There is insufficient storage",
+        "Bookings have increased",
+        "The cushions are being washed"
+       ]
+      },
+      {
+       "p": "What volunteer job needs filling most urgently?",
+       "e": "Most urgent need xác định công việc kiểm vé. Không thu tiền vì mọi giao dịch thực hiện trực tuyến.",
+       "a": "Checking tickets",
+       "o": [
+        "Collecting payments",
+        "Choosing Saturday films",
+        "Checking tickets"
+       ]
+      },
+      {
+       "p": "Why count visitors manually?",
+       "e": "Máy đếm vé chứ không đếm người. Một vé gia đình có thể cho năm người vào nên cần đếm riêng.",
+       "a": "One ticket can admit several people",
+       "o": [
+        "The scanner is broken",
+        "Some people pay at the door",
+        "One ticket can admit several people"
+       ]
+      },
+      {
+       "p": "Where should lost belongings be taken?",
+       "e": "Quầy vé là vị trí cũ đã bỏ vì thiếu an toàn. Sau buổi chiếu phải mang tới văn phòng.",
+       "a": "The office",
+       "o": [
+        "The ticket desk",
+        "The screening room",
+        "The office"
+       ]
+      },
+      {
+       "p": "Why request questions online in advance?",
+       "e": "Việc chuyền micro tốn thời gian trong khi chỉ dùng phòng tới mười giờ. Đạo diễn vẫn tham dự.",
+       "a": "Passing a microphone wastes limited time",
+       "o": [
+        "The directors cannot attend",
+        "Students need to translate them",
+        "Passing a microphone wastes limited time"
+       ]
+      }
+     ],
+     "start": 10
+    },
+    {
+     "part": 3,
+     "body": "Choose ONE answer for each question.",
+     "audio": "How's the project on restaurant menus going, Asha?|Well, Tom, I finally got permission to use the dining room at the college. I nearly gave up because the manager was worried we'd slow down service.|Did you tell him the customers would already have ordered before you spoke to them?|Yes, that settled it. We're going to show each person two menus with the same dishes and ask which one they'd prefer to order from.|I thought we were changing the prices on one of them.|That was the original plan. But our tutor pointed out that if we changed the prices as well as the descriptions we wouldn't know which change mattered.|Right. So one version just names the ingredients, and the other says where they come from. Have you chosen the dishes?|Yes. I dropped the soup because the ingredients change every morning. We've got three salads and two sandwiches.|Should we ask everyone who comes in at lunchtime?|I don't think we could manage that. Let's approach every fourth customer. If someone refuses, we'll note that and wait for the next fourth person.|Fine. I tried the questionnaire on my flatmates. They had no difficulty with the first page, but the last question took ages. They couldn't remember how much they'd spent on eating out last month.|Could we ask about the last seven days instead?|That should help. There's another thing. If people see the local menu first, might they just choose it because it's the first one they read?|We could alternate the order. I'll put a small dot on the back of the version we show first so we can check for that effect.|Good. And shall we offer them a free drink for taking part?|I'd rather not. We'd have to pay for it ourselves. The manager did offer us some vouchers for the bakery, though.|Let's use those. I'll collect them on Monday. Are you still happy to enter the data?|Yes, if you can write up the method. I'll send you my notes tonight.|Deal. We should mention that students aren't necessarily typical of people who eat in restaurants elsewhere.|Definitely. That's a limitation, even if we get hundreds of responses.",
+     "recording": "set-45-2",
+     "qs": [
+      {
+       "p": "What reassured the dining room manager?",
+       "e": "Sau câu hỏi về việc chỉ tiếp cận sau khi gọi món, Asha nói that settled it. Điều này giải quyết lo ngại chậm phục vụ.",
+       "a": "Customers would have already ordered",
+       "o": [
+        "Customers would have already ordered",
+        "The researchers would serve food",
+        "The study would take place outside"
+       ]
+      },
+      {
+       "p": "Why keep prices identical?",
+       "e": "Giảng viên chỉ ra nếu đổi hai yếu tố cùng lúc thì không xác định được tác động riêng của mô tả.",
+       "a": "To isolate the effect of descriptions",
+       "o": [
+        "To isolate the effect of descriptions",
+        "To avoid printing costs",
+        "To comply with a legal requirement"
+       ]
+      },
+      {
+       "p": "What extra detail does one menu provide?",
+       "e": "Where they come from là nguồn gốc nguyên liệu. Cả hai bản đều nêu nguyên liệu nên điểm khác nằm ở xuất xứ.",
+       "a": "The origin of ingredients",
+       "o": [
+        "The origin of ingredients",
+        "The weight of servings",
+        "The time needed for cooking"
+       ]
+      },
+      {
+       "p": "Why exclude soup?",
+       "e": "Every morning cho biết thành phần không ổn định, khiến so sánh qua các ngày khó nhất quán.",
+       "a": "Its ingredients vary daily",
+       "o": [
+        "Its ingredients vary daily",
+        "It is too expensive",
+        "It is unavailable at lunchtime"
+       ]
+      },
+      {
+       "p": "Which customer will be approached after a refusal?",
+       "e": "Wait for the next fourth person duy trì quy tắc lấy mẫu, không hỏi ngay khách liền sau.",
+       "a": "The fourth subsequent customer",
+       "o": [
+        "The very next person",
+        "The fourth subsequent customer",
+        "The last person of the day"
+       ]
+      },
+      {
+       "p": "What difficulty did the flatmates have?",
+       "e": "Họ không nhớ chi tiêu ăn ngoài tháng trước. Bảy ngày là khoảng thời gian rút ngắn được đề xuất.",
+       "a": "Recalling spending over a month",
+       "o": [
+        "Understanding the first page",
+        "Recalling spending over a month",
+        "Recognising local produce"
+       ]
+      },
+      {
+       "p": "How will the students address a possible order effect?",
+       "e": "Đổi thứ tự giúp kiểm tra thiên lệch chọn bản đầu. Dấu chấm chỉ để ghi nhận bản nào được xem trước.",
+       "a": "Alternate which menu comes first",
+       "o": [
+        "Always start with the local menu",
+        "Show only one menu",
+        "Alternate which menu comes first"
+       ]
+      },
+      {
+       "p": "What will participants receive?",
+       "e": "Đồ uống bị loại vì phải tự trả tiền. Tom đồng ý lấy phiếu tiệm bánh vào thứ Hai.",
+       "a": "Bakery vouchers",
+       "o": [
+        "Bakery vouchers",
+        "Free drinks",
+        "Cash"
+       ]
+      },
+      {
+       "p": "What will Asha do with the findings?",
+       "e": "Asha trả lời Yes khi Tom hỏi về nhập dữ liệu và giao Tom viết phương pháp. Tom nhận lấy phiếu.",
+       "a": "Enter the data",
+       "o": [
+        "Enter the data",
+        "Write the methods section",
+        "Collect vouchers"
+       ]
+      },
+      {
+       "p": "What limitation do both students accept?",
+       "e": "Sinh viên có thể không đại diện cho khách nhà hàng nói chung. Nhiều phản hồi cũng không tự khắc phục thiên lệch này.",
+       "a": "The sample may not represent other diners",
+       "o": [
+        "The questionnaires have no final question",
+        "The dishes have different prices",
+        "The sample may not represent other diners"
+       ]
+      }
+     ],
+     "start": 20
+    },
+    {
+     "part": 4,
+     "body": "Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.",
+     "audio": "Today we're going to look at the way archaeologists investigate the use of wooden tools. In particular, we'll consider a collection of paddles found during the construction of a road across an area of wetland. At first the excavators thought they had uncovered the remains of a fence. The objects lay in a remarkably straight line, and only the narrow ends were visible. Once the surrounding mud had been removed, however, the broad blades could be seen. The wood had survived because the soil contained very little oxygen. On exposure to air the blades began to crack, so the team kept them in tanks of water until conservation work could begin. The most striking feature was a series of parallel scratches on one face of each blade. Some researchers argued that these marks had been made by sand as the paddles were pushed through shallow water. Others thought that the tools had been used to stir a thick mixture, perhaps during the preparation of food. To explore these possibilities, the team made copies from the same kind of wood, ash. They used stone tools to shape the copies because modern steel blades would have left a different surface. Before the trials began, every copy was photographed under identical lighting. One group then spent several mornings moving a boat through a shallow channel. A second group stirred a mixture of grain and water in large pots. A third set of copies was left unused in the workshop. This last group proved particularly valuable. Several marks that appeared to be new were also visible on the unused copies. They were the result of the wood shrinking as it dried. Once these had been excluded, the closest match to the ancient scratches came from the paddles used in the channel. There was one important difference. On the ancient tools the scratches extended much further up the blade. The team now suspects that the original users were standing rather than sitting in their boats. That would have changed the angle at which the blades entered the water. The next experiment will test this idea by filming volunteers from the bank. A grid painted on the side of the boat will allow the team to measure the depth of each stroke.",
+     "recording": "set-45-3",
+     "qs": [
+      {
+       "p": "The objects were discovered during construction of a ___.",
+       "e": "Construction of a road là hoạt động làm lộ hiện vật. Wetland chỉ khu vực thi công.",
+       "a": "road",
+       "o": []
+      },
+      {
+       "p": "The first interpretation was that the objects formed a ___.",
+       "e": "Hàng thẳng chỉ lộ phần hẹp khiến người khai quật ban đầu tưởng hàng rào. Paddles là kết luận sau khi gạt bùn.",
+       "a": "fence",
+       "o": []
+      },
+      {
+       "p": "The soil contained very little ___.",
+       "e": "Very little oxygen là điều kiện giúp gỗ tồn tại lâu. Water được dùng sau khi đào lên.",
+       "a": "oxygen",
+       "o": []
+      },
+      {
+       "p": "Tanks filled with ___ prevented further drying.",
+       "e": "Khi tiếp xúc không khí gỗ bắt đầu nứt. Nhóm cho vào bể nước chờ xử lý bảo tồn.",
+       "a": "water",
+       "o": []
+      },
+      {
+       "p": "A possible source of scratches in shallow water was ___.",
+       "e": "Giả thuyết đầu nói cát cọ lên mặt chèo. Grain thuộc thí nghiệm khuấy thức ăn.",
+       "a": "sand",
+       "o": []
+      },
+      {
+       "p": "Wood selected for the copies: ___",
+       "e": "Ash ở đây là gỗ tần bì, cùng loại gỗ với bản gốc, không mang nghĩa tro.",
+       "a": "ash",
+       "o": []
+      },
+      {
+       "p": "The tools used to shape the copies were made of ___.",
+       "e": "Dùng công cụ đá vì lưỡi thép hiện đại sẽ tạo ra bề mặt khác. Câu hỏi hỏi vật liệu của dụng cụ chế tác.",
+       "a": "stone",
+       "o": []
+      },
+      {
+       "p": "The cooking experiment used water mixed with ___.",
+       "e": "Nhóm thứ hai khuấy grain and water trong nồi. Đây là cách thử giả thuyết chế biến thức ăn.",
+       "a": "grain",
+       "o": []
+      },
+      {
+       "p": "Location of unused copies: the ___",
+       "e": "Bộ đối chứng để trong xưởng cho thấy một số dấu do gỗ khô co lại, không do sử dụng.",
+       "a": "workshop",
+       "o": []
+      },
+      {
+       "p": "A painted grid will measure the ___ of each stroke.",
+       "e": "Đoạn cuối nói measure the depth. Góc vào nước là giả thuyết cần kiểm tra còn độ sâu là đại lượng đo trực tiếp.",
+       "a": "depth",
+       "o": []
+      }
+     ],
+     "start": 30
+    }
+   ],
+   "n": 40
+  },
+  {
+   "name": "Reading",
+   "min": 60,
+   "blocks": [
+    {
+     "part": 1,
+     "body": "THE LIBRARY THAT LENT OUT PICTURES\nA. In the winter of 1934, a librarian in the industrial town of Dunford received an unusual request. A reader wanted to take home a landscape that hung above the newspaper stand. Her father, who was recovering from an operation, had often stopped to admire it on his visits to the library. The librarian, Edith Cole, could not lend her the painting. It belonged to the town council. But the conversation prompted Cole to find out what it would cost to start a collection specifically for lending.\nB. Cole initially approached a commercial gallery. Even the least expensive pictures there would have absorbed most of her annual budget for new books. A local printing firm offered a different solution. It had acquired a press capable of producing excellent colour reproductions and was looking for a way to demonstrate its capabilities. The firm would supply prints at no charge if the library allowed its name to appear on the reverse of each one. Cole agreed, on condition that she could select the subjects.\nC. The first sixty prints arrived in May. Each was mounted on stiff board and protected by a removable sheet of transparent material. Glass had been considered too heavy for readers travelling on foot. Borrowers were issued with a canvas bag that could be carried over the shoulder. Unlike books, which were due back after a fortnight, pictures could be kept for six weeks. Cole wanted families to have time to discover how a picture looked in different light and whether they grew tired of it.\nD. The library kept a record of every loan. These records show that the most popular print in the first year was a view of a busy railway station. In a newspaper interview, Cole confessed that she had nearly left it out of the collection. She had expected people who spent their working lives surrounded by machinery to prefer quiet country scenes. Several borrowers told her that the station reminded them of the excitement of setting off on holiday.\nE. The scheme eventually spread to three branch libraries. When the central building was renovated decades later, staff found a box of the original canvas bags. One had a pocket sewn onto the outside. Inside was a folded note asking the next borrower to look for a tiny dog under a luggage trolley in the station scene. The note is now displayed next to the print, which has been retired from circulation because the colours have faded.",
+     "audio": "",
+     "qs": [
+      {
+       "p": "Cole lent the original landscape to the reader's father.",
+       "e": "A nói could not lend vì tranh thuộc hội đồng thị trấn. Việc người cha thích tranh không đồng nghĩa ông đã mượn được.",
+       "a": "False",
+       "o": [
+        "True",
+        "False",
+        "Not Given"
+       ]
+      },
+      {
+       "p": "The reader's request led Cole to investigate a lending collection.",
+       "e": "Cuối A dùng prompted Cole to find out what it would cost. Bà bắt đầu tìm hiểu chi phí sau cuộc trò chuyện.",
+       "a": "True",
+       "o": [
+        "True",
+        "False",
+        "Not Given"
+       ]
+      },
+      {
+       "p": "The commercial gallery was owned by a relative of Cole.",
+       "e": "B chỉ mô tả giá bán ở phòng tranh. Không nêu chủ sở hữu hay quan hệ gia đình nên không thể kết luận.",
+       "a": "Not Given",
+       "o": [
+        "True",
+        "False",
+        "Not Given"
+       ]
+      },
+      {
+       "p": "The printing firm wanted to publicise what its equipment could do.",
+       "e": "B nói demonstrate its capabilities. Việc tặng bản in giúp giới thiệu khả năng của máy in màu.",
+       "a": "True",
+       "o": [
+        "True",
+        "False",
+        "Not Given"
+       ]
+      },
+      {
+       "p": "The printer insisted on choosing every subject.",
+       "e": "Cuối B, Cole đồng ý với điều kiện chính bà chọn chủ đề. Nhà in chỉ yêu cầu ghi tên ở mặt sau.",
+       "a": "False",
+       "o": [
+        "True",
+        "False",
+        "Not Given"
+       ]
+      },
+      {
+       "p": "The first prints reached the library in May.",
+       "e": "C nêu trực tiếp first sixty prints arrived in May. Mùa đông ở A là thời điểm nhận đề nghị.",
+       "a": "True",
+       "o": [
+        "True",
+        "False",
+        "Not Given"
+       ]
+      },
+      {
+       "p": "Borrowers paid a deposit for the carrying bag.",
+       "e": "C cho biết có cấp túi nhưng không nói tiền đặt cọc. Việc nhà in tặng bản in không chứng minh người mượn được miễn cọc.",
+       "a": "Not Given",
+       "o": [
+        "True",
+        "False",
+        "Not Given"
+       ]
+      },
+      {
+       "p": "Complete the notes with ONE WORD from the passage. The backing was made of stiff ___.",
+       "e": "C ghi mounted on stiff board. Tấm trong suốt ở phía trước là lớp bảo vệ chứ không phải tấm nền.",
+       "a": "board",
+       "o": []
+      },
+      {
+       "p": "The library rejected ___ because of its weight.",
+       "e": "C nêu glass too heavy với người đi bộ. Vật liệu trong suốt tháo rời là phương án thay thế.",
+       "a": "Glass",
+       "o": []
+      },
+      {
+       "p": "Pictures could be borrowed for six ___.",
+       "e": "C đối chiếu sáu tuần cho tranh và hai tuần cho sách. Đề đã cho số sáu nên chỉ điền đơn vị.",
+       "a": "weeks",
+       "o": []
+      },
+      {
+       "p": "The most frequently borrowed scene showed a railway ___.",
+       "e": "D nói most popular là cảnh nhà ga đông đúc. Cảnh đồng quê chỉ là dự đoán của Cole.",
+       "a": "station",
+       "o": []
+      },
+      {
+       "p": "Some people associated this scene with leaving for a ___.",
+       "e": "D nhắc cảm giác háo hức khi khởi hành đi nghỉ. Sau a cần danh từ số ít holiday.",
+       "a": "holiday",
+       "o": []
+      },
+      {
+       "p": "The note drew attention to a small ___ beneath a trolley.",
+       "e": "E nói tiny dog under a luggage trolley. Beneath đồng nghĩa với under và small thay cho tiny.",
+       "a": "dog",
+       "o": []
+      }
+     ],
+     "start": 0
+    },
+    {
+     "part": 2,
+     "body": "LEARNING TO READ THE WIND\nA. For the pilots of small sailing boats, knowing the speed and direction of the wind at a single point is rarely enough. A race may be won by someone who notices that the air is moving faster on the far side of the course and changes direction before the advantage becomes obvious to everyone else. Experienced sailors often refer to this ability as reading the water. Until recently, instructors at a sailing centre on Lake Derin found it extremely difficult to explain to beginners what, precisely, they should be reading.\nB. An instructor might point towards a dark patch on the surface and announce that a gust was approaching. By the time the students had identified the patch, the wind had already reached the boat. Worse, a shadow cast by a cloud could produce a similar change in colour. Some students finished their first season with a simple rule that was easy to remember but frequently wrong: steer towards the darkest water.\nC. The centre obtained a camera that could be fixed to a tower overlooking the lake. It also placed floating instruments at regular intervals across the practice area. These transmitted wind measurements to a computer on shore. By matching the time on the video to the instrument readings, staff could replay a sequence and establish whether a particular change in the appearance of the lake had actually been followed by an increase in wind speed.\nD. The first lesson developed with this equipment contained no numerical information at all. Students watched pairs of short clips. In one, a dark area had been produced by a cloud. In the other, a gust was responsible. Students were asked to ignore colour and concentrate on the boundary between dark and light areas. The edge of a shadow often passed smoothly over existing waves. By contrast, the arrival of stronger wind produced a band of short, closely spaced ripples that spread across the surface.\nE. To see whether the lesson had worked, the centre recruited two groups of beginners. Both spent an hour studying the same clips. One group received the explanation about boundaries while the other was told only whether each prediction was correct. On a test using unfamiliar footage of Lake Derin the first group performed considerably better. On recordings made at a coastal site, however, the difference between the groups almost disappeared. Long waves arriving from the open sea made the smaller ripples difficult to detect.\nF. This disappointing result prompted a change in the course. Instead of spending a second hour revisiting the lake footage, students now compare recordings from several locations. Instructors deliberately include examples where the surface provides too little information for a confident decision. In these cases students are encouraged to look for independent clues, such as a sudden change in the angle of a distant boat. The ability to recognise when a familiar cue is unreliable may be as valuable as the ability to spot it in the first place.",
+     "audio": "",
+     "qs": [
+      {
+       "p": "Which paragraph describes a misleading rule adopted by learners? Write A–F.",
+       "e": "B kết thúc bằng quy tắc lái tới chỗ nước tối nhất. Bóng mây cũng làm tối mặt nước nên quy tắc dễ sai.",
+       "a": "B",
+       "o": []
+      },
+      {
+       "p": "Which paragraph gives an example of a tactical advantage in competition? Write A–F.",
+       "e": "A nêu người phát hiện gió mạnh ở phía kia có thể đổi hướng sớm và thắng cuộc đua.",
+       "a": "A",
+       "o": []
+      },
+      {
+       "p": "Which paragraph explains how two sources of information were synchronised? Write A–F.",
+       "e": "C ghép thời điểm ghi hình với số liệu thiết bị nổi. Hai nguồn là video và số đo gió.",
+       "a": "C",
+       "o": []
+      },
+      {
+       "p": "Which paragraph mentions evidence obtained by watching another vessel? Write A–F.",
+       "e": "F đề nghị quan sát góc nghiêng của thuyền ở xa nếu mặt nước không đủ thông tin.",
+       "a": "F",
+       "o": []
+      },
+      {
+       "p": "Which paragraph describes an environmental factor that reduced the benefit of training? Write A–F.",
+       "e": "E cho biết sóng dài ngoài biển che gợn nhỏ khiến khác biệt giữa hai nhóm gần như biến mất.",
+       "a": "E",
+       "o": []
+      },
+      {
+       "p": "Which paragraph compares the edges of two similar-looking features? Write A–F.",
+       "e": "D đối chiếu mép bóng mây đi qua sóng với dải gợn ngắn do gió mạnh tạo ra.",
+       "a": "D",
+       "o": []
+      },
+      {
+       "p": "Why was live demonstration difficult?",
+       "e": "B dùng By the time để cho thấy khi tìm ra vùng tối thì gió đã tới. Vấn đề nằm ở thời gian nhận diện.",
+       "a": "The wind often arrived before students located the patch",
+       "o": [
+        "The boats could not leave the shore",
+        "The instructors lacked experience",
+        "The wind often arrived before students located the patch",
+        "The students could not hear instructions"
+       ]
+      },
+      {
+       "p": "What did the floating instruments measure?",
+       "e": "C nói transmitted wind measurements. Camera ghi bề mặt còn thiết bị nổi đo gió để đối chiếu.",
+       "a": "Wind conditions",
+       "o": [
+        "Water depth",
+        "Wind conditions",
+        "Boat speed",
+        "Cloud cover"
+       ]
+      },
+      {
+       "p": "What was absent from the initial video lesson?",
+       "e": "D ghi no numerical information. Dữ liệu số dùng để kiểm chứng trước đó, không xuất hiện trong bài học đầu.",
+       "a": "Figures showing measurements",
+       "o": [
+        "Examples of clouds",
+        "Images of ripples",
+        "Figures showing measurements",
+        "Comparisons between clips"
+       ]
+      },
+      {
+       "p": "What distinguished the first group in the experiment?",
+       "e": "E nêu cả hai đều là người mới xem cùng video một giờ. Chỉ nhóm đầu được giải thích về đường ranh giới.",
+       "a": "They were told which visual feature to examine",
+       "o": [
+        "They watched longer recordings",
+        "They were told which visual feature to examine",
+        "They were experienced sailors",
+        "They practised at sea first"
+       ]
+      },
+      {
+       "p": "How did the first group perform on new recordings of the lake?",
+       "e": "E ghi considerably better với video lạ của hồ. Kết quả gần ngang nhau thuộc video ven biển.",
+       "a": "Better than the second group",
+       "o": [
+        "Worse than the second group",
+        "Better than the second group",
+        "Exactly as well as the second group",
+        "Only as well as the instructors"
+       ]
+      },
+      {
+       "p": "How was the second hour of teaching changed?",
+       "e": "F dùng Instead of để thay việc xem lại hồ bằng đối chiếu nhiều địa điểm. Phương pháp vẫn dùng video.",
+       "a": "Students began comparing different locations",
+       "o": [
+        "Students stopped watching video",
+        "Students began comparing different locations",
+        "Students repeated the original clips",
+        "Students learnt to repair the instruments"
+       ]
+      },
+      {
+       "p": "What broader lesson does the writer draw?",
+       "e": "Câu cuối F đề cao khả năng nhận biết khi dấu hiệu không đáng tin, bổ sung cho việc phát hiện dấu hiệu.",
+       "a": "Knowing the limits of a clue is important",
+       "o": [
+        "Dark water is always the safest choice",
+        "Racing is the only reliable test",
+        "Knowing the limits of a clue is important",
+        "Learners should ignore distant boats"
+       ]
+      }
+     ],
+     "start": 13
+    },
+    {
+     "part": 3,
+     "body": "WHAT A WAITING LIST CANNOT TELL US\nA. A city opens a public workshop with a dozen benches and finds, within weeks, that every evening session is booked months ahead. The obvious response is to buy more benches. Yet a waiting list is a record of requests made under a particular set of rules. Change those rules and the list may look quite different, even if the number of people who wish to use a bench remains exactly the same.\nB. Consider a system in which reservations are free and can be made six months in advance. An amateur furniture maker who expects to finish a project in three evenings might sensibly reserve five. A delivery of timber could be delayed or a joint might need to be made again. Since an extra reservation costs nothing and a missed opportunity could mean weeks of delay, the decision is perfectly understandable. Collectively, however, such decisions create the very shortage against which individuals are trying to protect themselves.\nC. One proposed remedy is to charge for each reservation. This would almost certainly reduce the number of bookings. It would also make the workshop less accessible to people on limited incomes. A refundable deposit seems fairer, but a sum returned in six months is still unavailable to its owner in the meantime. Whether this matters depends less on the eventual cost of the session than on the resources a household can spare today.\nD. A workshop in the town of Fenley tried a different approach. It retained its existing booking arrangements but sent a message to each user two days before a session. The message contained two large buttons, one to confirm attendance and the other to release the bench. Previously, cancellation had required a telephone call during office hours. In the first month of the new system the number of cancellations nearly doubled. Far from indicating a loss of interest, this increase was accompanied by a rise in the number of people actually working at the benches.\nE. The change did little for one group. Beginners were required to attend a safety demonstration before working independently. Demonstrations took place only on the first Monday of each month, and the instructor could supervise just four newcomers at a time. No amount of last-minute availability on a Thursday evening could help someone still waiting for that Monday appointment. A single figure for workshop attendance concealed two very different experiences.\nF. The manager subsequently introduced a short demonstration on Saturday mornings. To assess its effects she recorded the interval between a person's initial enquiry and their first completed project. This was an imaginative choice, since finishing something was what most users had joined to do. It was also a difficult measure to interpret. Someone building a wardrobe was likely to take longer than someone making a picture frame, however efficient the booking system. The manager therefore began comparing projects of similar complexity.\nG. No single measure can answer every question about a public facility. A waiting list can help staff anticipate the volume of correspondence. A count of occupied benches can inform decisions about ventilation. Neither will tell us who has quietly abandoned an attempt to join. For that purpose it may be necessary to contact a sample of people whose names have disappeared from the records. The most useful information about a service sometimes comes from those who never managed to use it.",
+     "audio": "",
+     "qs": [
+      {
+       "p": "Do the following statements agree with the writer? Booking rules can influence the length of a waiting list.",
+       "e": "A nói thay quy tắc có thể làm danh sách thay đổi dù số người muốn dùng bàn giữ nguyên.",
+       "a": "Yes",
+       "o": [
+        "Yes",
+        "No",
+        "Not Given"
+       ]
+      },
+      {
+       "p": "The furniture maker is described as behaving irrationally.",
+       "e": "B gọi quyết định đặt dư là perfectly understandable. Tác giả giải thích động cơ hợp lý dù hậu quả chung bất lợi.",
+       "a": "No",
+       "o": [
+        "Yes",
+        "No",
+        "Not Given"
+       ]
+      },
+      {
+       "p": "The furniture maker buys timber from a local supplier.",
+       "e": "B chỉ nói gỗ có thể giao chậm. Không nêu nơi cung cấp hay khoảng cách.",
+       "a": "Not Given",
+       "o": [
+        "Yes",
+        "No",
+        "Not Given"
+       ]
+      },
+      {
+       "p": "A refundable deposit can cause financial difficulties even if returned in full.",
+       "e": "C giải thích tiền đặt cọc không thể dùng trong sáu tháng. Khả năng xoay xở hiện tại mới là vấn đề.",
+       "a": "Yes",
+       "o": [
+        "Yes",
+        "No",
+        "Not Given"
+       ]
+      },
+      {
+       "p": "Fenley reduced the advance booking period when it introduced messages.",
+       "e": "D nói retained its existing booking arrangements. Hai ngày là khoảng báo trước buổi học chứ không phải thay đổi hạn đặt.",
+       "a": "No",
+       "o": [
+        "Yes",
+        "No",
+        "Not Given"
+       ]
+      },
+      {
+       "p": "Most users preferred text messages to email.",
+       "e": "D mô tả hai nút phản hồi. Không so sánh sở thích về hai kênh liên lạc.",
+       "a": "Not Given",
+       "o": [
+        "Yes",
+        "No",
+        "Not Given"
+       ]
+      },
+      {
+       "p": "More cancellations in Fenley meant fewer people used the workshop.",
+       "e": "D ghi số người thực sự làm việc tăng cùng số lượt hủy, trái với fewer.",
+       "a": "No",
+       "o": [
+        "Yes",
+        "No",
+        "Not Given"
+       ]
+      },
+      {
+       "p": "What is the purpose of the example in paragraph B?",
+       "e": "Đặt thêm để phòng rủi ro khiến người khác thiếu chỗ. B không hề định giá gỗ hay đánh giá tay nghề.",
+       "a": "To explain how individual precautions can create scarcity",
+       "o": [
+        "To estimate timber prices",
+        "To criticise the quality of furniture",
+        "To propose longer sessions",
+        "To explain how individual precautions can create scarcity"
+       ]
+      },
+      {
+       "p": "Why had cancelling been inconvenient?",
+       "e": "D nói phải gọi điện trong giờ hành chính. Nút trả chỗ đã bỏ bớt trở ngại này.",
+       "a": "A call had to be made within restricted hours",
+       "o": [
+        "A fee was payable",
+        "A call had to be made within restricted hours",
+        "A written letter was required",
+        "Users had to attend in person"
+       ]
+      },
+      {
+       "p": "Why did beginners benefit little from newly released places?",
+       "e": "E yêu cầu hoàn thành hướng dẫn an toàn trước. Bàn trống không thay thế được bước bắt buộc này.",
+       "a": "They needed prior safety instruction",
+       "o": [
+        "They disliked Thursday sessions",
+        "They needed prior safety instruction",
+        "They had to buy their own tools",
+        "Their projects were too large"
+       ]
+      },
+      {
+       "p": "What did the manager start measuring?",
+       "e": "F xác định hai mốc là lần hỏi đầu tiên và lúc hoàn thành sản phẩm đầu tay, bao gồm cả thời gian chờ.",
+       "a": "Time from first enquiry to project completion",
+       "o": [
+        "Time spent on telephone calls",
+        "Number of weekend cancellations",
+        "Time from first enquiry to project completion",
+        "Cost of each bench"
+       ]
+      },
+      {
+       "p": "Why compare projects of similar complexity?",
+       "e": "F so sánh làm tủ và khung ảnh. Khác biệt độ khó làm sai lệch đánh giá tốc độ phục vụ.",
+       "a": "To separate project difficulty from service efficiency",
+       "o": [
+        "To encourage everyone to build wardrobes",
+        "To determine which materials sold best",
+        "To separate project difficulty from service efficiency",
+        "To reduce the need for safety training"
+       ]
+      },
+      {
+       "p": "Which decision might benefit from knowing the number of occupied benches?",
+       "e": "G liên hệ trực tiếp số bàn có người dùng với thông gió. Lượng thư từ lại liên quan danh sách chờ.",
+       "a": "Planning ventilation",
+       "o": [
+        "Choosing the instructor's salary",
+        "Planning ventilation",
+        "Setting timber prices",
+        "Selecting a telephone provider"
+       ]
+      },
+      {
+       "p": "What does the final paragraph recommend for understanding why people give up?",
+       "e": "G đề nghị liên hệ mẫu người đã biến mất khỏi hồ sơ. Chỉ đếm người hoàn thành sẽ bỏ qua nhóm chưa từng sử dụng dịch vụ.",
+       "a": "Contacting some people no longer on the list",
+       "o": [
+        "Counting only completed projects",
+        "Contacting some people no longer on the list",
+        "Buying equipment immediately",
+        "Charging for all bookings"
+       ]
+      }
+     ],
+     "start": 26
+    }
+   ],
+   "n": 40
+  },
+  {
+   "name": "Writing",
+   "min": 60,
+   "blocks": [
+    {
+     "part": 1,
+     "qs": [
+      {
+       "p": "The table shows annual loans, in thousands, from a city's public libraries. Summarise the main features and make relevant comparisons. Write at least 150 words.",
+       "e": "Đơn vị là nghìn lượt mượn. Sách luôn dẫn đầu dù giảm từ 540 xuống 350 nghìn. Dụng cụ tăng mạnh nhất, từ 15 lên 140 nghìn và vượt phim năm 2024. Phim đạt đỉnh 115 nghìn năm 2017 rồi giảm. Tổng số lượt giảm từ 660 xuống 620 nghìn. Tránh quy số lượt thành số người.",
+       "o": [],
+       "min": 150
+      }
+     ],
+     "body": "Item|2010|2017|2024\nBooks|540|420|350\nFilms|80|115|60\nTools|15|65|140\nArt prints|25|40|70",
+     "audio": "",
+     "start": 0
+    },
+    {
+     "part": 2,
+     "qs": [
+      {
+       "p": "Some people argue that public libraries should lend practical items such as tools and musical instruments. Others think their budgets should be spent entirely on books and reading services. Discuss both views and give your opinion. Write at least 250 words.",
+       "e": "Giải thích lợi ích tiếp cận dụng cụ đắt tiền cho người ít dùng, sau đó cân nhắc chi phí bảo trì và ảnh hưởng tới ngân sách sách. Nêu rõ lựa chọn của bạn. Có thể đề xuất thí điểm sau khi bảo đảm kinh phí đọc cơ bản và đánh giá nhu cầu thực tế.",
+       "o": [],
+       "min": 250
+      }
+     ],
+     "body": "",
+     "audio": "",
+     "start": 1
+    }
+   ],
+   "n": 2
+  },
+  {
+   "name": "Speaking",
+   "min": 13,
+   "blocks": [
+    {
+     "part": 1,
+     "qs": [
+      {
+       "p": "What do you usually borrow from others? Do you mind lending books? How do you remember to return things?",
+       "e": "Trả lời theo thói quen kèm lý do. Ví dụ: I put a reminder on my phone because I often forget due dates.",
+       "o": []
+      }
+     ],
+     "body": "",
+     "audio": "",
+     "start": 0
+    },
+    {
+     "part": 2,
+     "qs": [
+      {
+       "p": "Describe something you repaired or had repaired. Say what it was, what went wrong, who fixed it and how you felt afterwards. Prepare for one minute and speak for one to two minutes.",
+       "e": "Dành một phút ghi bốn ý. Kể dấu hiệu hỏng, cách xử lý và cảm xúc. Phân biệt I fixed my bike khi tự làm với I had my bike fixed khi nhờ thợ.",
+       "o": []
+      }
+     ],
+     "body": "",
+     "audio": "",
+     "start": 1
+    },
+    {
+     "part": 3,
+     "qs": [
+      {
+       "p": "Why do some people replace items instead of repairing them? Should manufacturers provide spare parts for longer? How can schools teach repair skills safely?",
+       "e": "Phân tích chi phí và thời gian chờ phụ tùng. Cân nhắc trách nhiệm nhà sản xuất và chi phí lưu kho, rồi đề xuất thực hành có giám sát với đồ vật đơn giản.",
+       "o": []
+      }
+     ],
+     "body": "",
+     "audio": "",
+     "start": 2
+    }
+   ],
+   "n": 3
+  }
+ ]
+})
 }
