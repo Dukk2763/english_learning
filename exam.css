@@ -1146,3 +1146,41 @@ main>button.link:first-child{margin-top:16px}
 .studyNav+.link{margin:12px 0}
 #examGroup{margin-top:20px}
 
+/* Extended features: Daily Session, Hands-free, Pronunciation, Heatmap & Radar, Role-play, QR Sync */
+.featCard{display:block}
+.featBadge{display:inline-block;padding:4px 10px;border-radius:8px;background:var(--wash);color:var(--accent);font-size:.86rem;font-weight:700}
+.featGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin-top:14px}
+.featGrid label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;font-weight:600}
+.pronTokens{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.pronWord{padding:6px 10px;border-radius:8px;font-weight:600;min-height:38px;border:1px solid transparent}
+.pronOk{background:#ddf6ea;color:#0e5f45;border-color:#8ed8ba}
+.pronMiss{background:#ffebe6;color:#9d2d1f;border-color:#f0a193}
+html.night .pronOk{background:#184539;color:#a4f5d6;border-color:#2d6e5c}
+html.night .pronMiss{background:#50262b;color:#ffb4b4;border-color:#84424b}
+.hmWrap{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px;margin:12px 0 8px}
+.hmCell{aspect-ratio:1;border-radius:3px;display:block;background:var(--edge)}
+.hm1{background:#b7e4d3}.hm2{background:#66c2a5}.hm3{background:#1f9576}.hm4{background:#0b5e49}
+html.night .hm1{background:#1d4239}html.night .hm2{background:#286858}html.night .hm3{background:#3fa68a}html.night .hm4{background:#8de7cc}
+.hmLegend{display:flex;align-items:center;gap:5px;justify-content:flex-end;margin-bottom:14px}
+.hmLegend .hmCell{width:13px;height:13px}
+.radarGrid{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:18px;align-items:center;margin-top:8px}
+.radarSvg{width:100%;max-width:230px;height:auto;display:block;margin:auto}
+.radarRing{fill:none;stroke:var(--edge);stroke-width:1}
+.radarAxis{stroke:var(--edge);stroke-width:1}
+.radarArea{fill:color-mix(in srgb,var(--accent) 26%,transparent);stroke:var(--accent);stroke-width:2}
+.radarLbl{font-size:10.5px;fill:var(--ink);font-weight:600}
+.radarBars h4{margin:0 0 8px}
+.skillRow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px;font-size:.92rem}
+.skillRow .track{grid-column:1/-1}
+.rpLog{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.rpLine{padding:11px 14px;border-radius:12px;border:1px solid var(--edge);background:var(--raised)}
+.rpBot{background:var(--wash)}
+.rpUser small,.rpBot small{margin-top:4px}
+.qrWrap{display:flex;flex-direction:column;align-items:center;gap:8px;margin:12px 0;text-align:center}
+.qrSvg{width:min(220px,72vw);height:auto;border-radius:10px;border:1px solid var(--edge);display:block}
+@media(max-width:640px){
+ .hmWrap{gap:2px}
+ .radarGrid{grid-template-columns:1fr}
+}
+
+

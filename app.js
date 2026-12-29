@@ -20,6 +20,7 @@ document.addEventListener('keydown',event=>{
 })
 function stopPlayback(except){
  if(typeof clearVoiceState==='function')clearVoiceState()
+ if(typeof lingoFeatures!=='undefined')lingoFeatures.stopAll()
  window.speechSynthesis?.cancel()
  stopZero()
  document.querySelectorAll('audio').forEach(audio=>{
@@ -64,7 +65,7 @@ el('refQuery').value=query
 filterReference(query)
 return
 }
-render(heading('Tiến độ của tôi')+dashboard()+zeroBanner()+picJump()+daily()+`<div class="panel"><h3>${total}/${lessons.length} phần đã học</h3>${track(4*total/lessons.length)}<p>Tổng số câu đúng theo kết quả tốt nhất từng bài · ${Object.values(scores).reduce((a,b)=>a+b,0)}/${lessons.reduce((a,l)=>a+l.q.length,0)}</p><small>Kết quả được lưu trong trình duyệt này.</small></div>`+names.map((n,i)=>heading(n+' · '+count(i)+'/'+groups[i].length)+list(i)).join(''))}
+render(heading('Tiến độ của tôi')+dashboard()+zeroBanner()+picJump()+daily()+(typeof lingoFeatures!=='undefined'?lingoFeatures.analyticsHTML():'')+`<div class="panel"><h3>${total}/${lessons.length} phần đã học</h3>${track(4*total/lessons.length)}<p>Tổng số câu đúng theo kết quả tốt nhất từng bài · ${Object.values(scores).reduce((a,b)=>a+b,0)}/${lessons.reduce((a,l)=>a+l.q.length,0)}</p><small>Kết quả được lưu trong trình duyệt này.</small></div>`+names.map((n,i)=>heading(n+' · '+count(i)+'/'+groups[i].length)+list(i)).join(''))}
 function item(i){let l=lessons[i];return `<button class="item" onclick="intro(${i})"><span class="pill" style="--bg:${colors[l.course][0]};--ink:${colors[l.course][1]}">${String(groups[l.course].indexOf(i)+1).padStart(2,'0')}</span><span>${l.title}<small>${l.type} · ${done(i)?'Tốt nhất '+scores[i]+'/'+l.q.length:l.q.length+' câu hỏi'}</small></span>${arrow}</button>`}
 function list(i){return groups[i].filter(k=>!lessons[k].words).map(item).join('')+heading(i===1?'15 chủ đề từ vựng nền tảng':'15 chủ đề từ vựng',link('Tra từ','vocabulary('+i+')'))+catalogue(i)}
 function course(i){page=1;visit('/khoa-hoc/'+slugs[i],names[i]);render(back('show(1)','Khóa học')+heading(names[i])+(i===1?link('12 lĩnh vực · 72 cụm từ · 120 câu luyện nghe, đọc và điền câu','fieldHome()'):'')+(i===0?zeroBanner()+picJump(4):picJump(picFilterForCourse(i)))+track(4*count(i)/groups[i].length)+link('Kiểm tra cuối chương và cuối khóa',`lab('tests',${i})`)+list(i))}
