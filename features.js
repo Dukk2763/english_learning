@@ -1225,12 +1225,12 @@ const lingoFeatures=(()=>{
    if(!confirm((merge?'Gộp':'Thay thế')+' điểm, ngày học, từ đã lưu và lịch ôn'+(data.v===2?', lịch sử và sổ câu sai':'')+'? Mã có '+Object.keys(data.c).length+' thẻ. Máy sẽ tự sao lưu trước khi nhập.'))return
    await upgrade.snapshot(false,true)
    const {next,points}=incomingProgress(data,merge)
-   const before=localStorage.getItem('lingoV1')
+   const before=progressStore.get('lingoV1')
    try{
-    localStorage.setItem('lingoV1',JSON.stringify(points))
-    localStorage.setItem('lingoPractice1',JSON.stringify({...learning,...next}))
+    progressStore.set('lingoV1',JSON.stringify(points))
+    progressStore.set('lingoPractice1',JSON.stringify({...learning,...next}))
    }catch(err){
-    if(before===null)localStorage.removeItem('lingoV1');else localStorage.setItem('lingoV1',before)
+    if(before===null)progressStore.remove('lingoV1');else progressStore.set('lingoV1',before)
     throw err
    }
    for(const k of Object.keys(scores))delete scores[k]

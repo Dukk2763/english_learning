@@ -38168,4 +38168,126 @@ const extraWords=[
   "t": 370,
   "i": 9
  }
+,
+
+ {
+  "id": 3710,
+  "en": "shuttlecock",
+  "vi": "quả cầu lông",
+  "ipa": "ˈʃʌtəlkɑk",
+  "example": "A gust of wind blew the shuttlecock over the fence.",
+  "translation": "Một cơn gió thổi quả cầu lông bay qua hàng rào.",
+  "level": 1,
+  "title": "Thể thao và giải trí",
+  "t": 371,
+  "i": 0
+ },
+ {
+  "id": 3711,
+  "en": "ice hockey",
+  "vi": "khúc côn cầu trên băng",
+  "ipa": "ˈaɪs hɑki",
+  "example": "My sister plays ice hockey every Saturday morning.",
+  "translation": "Chị tôi chơi khúc côn cầu trên băng vào sáng thứ Bảy hằng tuần.",
+  "level": 1,
+  "title": "Thể thao và giải trí",
+  "t": 371,
+  "i": 1
+ },
+ {
+  "id": 3712,
+  "en": "pickleball paddle",
+  "vi": "vợt pickleball",
+  "ipa": "ˈpɪkəlbɔl ˌpædəl",
+  "example": "Can I borrow your spare pickleball paddle for a game?",
+  "translation": "Cho mình mượn vợt pickleball dự phòng của bạn chơi một ván nhé?",
+  "level": 1,
+  "title": "Thể thao và giải trí",
+  "t": 371,
+  "i": 2
+ },
+ {
+  "id": 3713,
+  "en": "skier",
+  "vi": "người trượt tuyết",
+  "ipa": "ˈskiːər",
+  "example": "The skier slowed down as she approached the bend.",
+  "translation": "Nữ vận động viên trượt tuyết giảm tốc khi đến gần khúc cua.",
+  "level": 1,
+  "title": "Thể thao và giải trí",
+  "t": 371,
+  "i": 3
+ },
+ {
+  "id": 3714,
+  "en": "basketball hoop",
+  "vi": "vành rổ",
+  "ipa": "ˈbæskətbɔl huːp",
+  "example": "We put up a basketball hoop above the garage door.",
+  "translation": "Chúng tôi lắp một vành rổ phía trên cửa ga ra.",
+  "level": 1,
+  "title": "Thể thao và giải trí",
+  "t": 371,
+  "i": 4
+ },
+ {
+  "id": 3715,
+  "en": "sled dog",
+  "vi": "chó kéo xe trượt tuyết",
+  "ipa": "ˈslɛd dɔɡ",
+  "example": "Each sled dog wore a harness with its name on it.",
+  "translation": "Mỗi chú chó kéo xe trượt tuyết đều đeo bộ đai có ghi tên mình.",
+  "level": 1,
+  "title": "Thể thao và giải trí",
+  "t": 371,
+  "i": 5
+ },
+ {
+  "id": 3716,
+  "en": "knight",
+  "vi": "hiệp sĩ",
+  "ipa": "naɪt",
+  "example": "The knight raised his shield just in time.",
+  "translation": "Người hiệp sĩ giơ khiên lên vừa kịp lúc.",
+  "level": 1,
+  "title": "Thể thao và giải trí",
+  "t": 371,
+  "i": 6
+ },
+ {
+  "id": 3717,
+  "en": "pole vault",
+  "vi": "môn nhảy sào",
+  "ipa": "ˈpoʊl vɔlt",
+  "example": "She won a silver medal in the pole vault.",
+  "translation": "Cô ấy giành huy chương bạc môn nhảy sào.",
+  "level": 1,
+  "title": "Thể thao và giải trí",
+  "t": 371,
+  "i": 7
+ },
+ {
+  "id": 3718,
+  "en": "bumper car",
+  "vi": "xe điện đụng",
+  "ipa": "ˈbʌmpər kɑr",
+  "example": "My little brother insisted on driving the red bumper car.",
+  "translation": "Em trai tôi nhất quyết đòi lái chiếc xe điện đụng màu đỏ.",
+  "level": 1,
+  "title": "Thể thao và giải trí",
+  "t": 371,
+  "i": 8
+ },
+ {
+  "id": 3719,
+  "en": "audio mixer",
+  "vi": "bàn trộn âm thanh",
+  "ipa": "ˈɔdioʊ ˌmɪksər",
+  "example": "The band plugged two microphones into the audio mixer.",
+  "translation": "Ban nhạc cắm hai micro vào bàn trộn âm thanh.",
+  "level": 1,
+  "title": "Thể thao và giải trí",
+  "t": 371,
+  "i": 9
+ }
 ]

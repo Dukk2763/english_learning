@@ -2588,6 +2588,8 @@ if('serviceWorker' in navigator&&online&&navigator.serviceWorker.controller){
  },{once:true})
 }
 if('serviceWorker' in navigator&&online)navigator.serviceWorker.register(new URL('sw.js',document.baseURI)).catch(()=>{})
+const incomingStudyCode=location.hash.startsWith('#sync=')?location.hash:''
+progressStore.start(()=>{
 applyArt()
 loadMaterials()
 migrateErrors()
@@ -2596,7 +2598,8 @@ studyHub.mixForms()
 appendStandalone21()
 appendStandalone22()
 desk.init()
-const incomingStudyCode=location.hash.startsWith('#sync=')?location.hash:''
+
 if(incomingStudyCode)history.replaceState(null,'',location.href.split('#')[0])
 boot()
 if(incomingStudyCode)lingoFeatures.quickSync(incomingStudyCode)
+})

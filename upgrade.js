@@ -71,12 +71,12 @@ const upgrade={
     }catch{status.textContent='Không đọc được bản này. Hãy thử bản khác.'}
    }
    return
-  }else if(checkpoint||(!list.includes(dayKey())&&localStorage.lingoPractice1)){
+  }else if(checkpoint||(!list.includes(dayKey())&&progressStore.get('lingoPractice1'))){
    if(checkpoint){
     const backup=desk.backupText()
     s.put(backup,dayKey()+' trước khi nhập '+Date.now())
    }else{
-    const records=Object.fromEntries(desk.keys().map(k=>[k,JSON.parse(localStorage[k])]))
+    const records=Object.fromEntries(desk.keys().map(k=>[k,JSON.parse(progressStore.get(k))]))
     s.put(JSON.stringify({format:'lingo-1',records}),dayKey())
    }
    for(const k of list.slice(0,-5))s.delete(k)

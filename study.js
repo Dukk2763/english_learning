@@ -35,9 +35,9 @@ const studyHub={
    if(this.reloading||document.hidden||t-active>90000||gap>35000)return
    const times=this.data.time??={}
    times[dayKey()]=(times[dayKey()]||0)+Math.round(gap/1000)
-   if(JSON.parse(localStorage.lingoPractice1||'{}').workspace?.seq===this.data.seq){
-    const copy=JSON.parse(localStorage.lingoPractice1||'{}')
-    if(copy.workspace){copy.workspace.time=times;try{localStorage.lingoPractice1=JSON.stringify(copy)}catch{}}
+   if(JSON.parse(progressStore.get('lingoPractice1')||'{}').workspace?.seq===this.data.seq){
+    const copy=JSON.parse(progressStore.get('lingoPractice1')||'{}')
+    if(copy.workspace){copy.workspace.time=times;try{progressStore.set('lingoPractice1',JSON.stringify(copy))}catch{}}
    }
    this.remind()
   }

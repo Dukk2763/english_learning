@@ -228,7 +228,7 @@ const desk={
 
  keys(){return Object.keys(localStorage).filter(k=>synced.includes(k)||/^lingo(?:\.exam\.\d+\.\d+|:\/(?:thi-thpt\/\d{4}(?:\/goc|:practice1)|de-cum-tu\/\d+))$/.test(k))},
  liveRecords(){
-  const records=Object.fromEntries(this.keys().map(k=>[k,JSON.parse(localStorage[k])]))
+  const records=Object.fromEntries(this.keys().map(k=>[k,JSON.parse(progressStore.get(k))]))
   // Include unsaved changes even when the browser rejected the last write.
   records.lingoPractice1=learning
   records.lingoV1=scores
@@ -286,7 +286,7 @@ const desk={
     const before=[this.data.words,this.data.quizNotes]
     Object.assign(this.data,next)
     try{this.save()
-     const saved=JSON.parse(localStorage.lingoPractice1).workspace
+     const saved=JSON.parse(progressStore.get('lingoPractice1')).workspace
      for(const k in next)if(JSON.stringify(saved[k])!==JSON.stringify(next[k]))throw Error()
     }catch(e){[this.data.words,this.data.quizNotes]=before;throw e}
     return alert('Đã gộp sổ tay và ghi chú bài tập.')
@@ -295,11 +295,7 @@ const desk={
    const preview=Object.keys(profile.cards).length+' thẻ đã luyện · '+Object.keys(profile.workspace?.words||{}).length+' từ trong sổ · '+exams+' lượt thi.'
    if(!confirm(preview+'\nKhôi phục '+pairs.length+' mục? Tiến độ hiện tại trên trình duyệt này sẽ bị thay thế. Chỉ dùng tệp do bạn tự xuất.'))return
    await upgrade.snapshot(false,true)
-   const old=this.keys().map(k=>[k,localStorage[k]])
-   try{
-    old.forEach(([k])=>localStorage.removeItem(k))
-    for(const [k,v] of pairs)localStorage.setItem(k,JSON.stringify(v))
-   }catch(e){this.keys().forEach(k=>localStorage.removeItem(k));old.forEach(([k,v])=>localStorage.setItem(k,v));throw e}
+   progressStore.replace(pairs.map(([k,v])=>[k,JSON.stringify(v)]),this.keys())
    studyHub.reloading=true;flushListening=null;clearTimeout(dictSaveTimer)
    location.reload()
   }catch{alert('Không thể khôi phục. Kiểm tra định dạng tệp và dung lượng trình duyệt.')}

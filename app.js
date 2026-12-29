@@ -143,7 +143,7 @@ return quizResult(true)}
 function quizResult(record){
 quizPath(null,true)
 let warning=''
-if(full&&record){scores[id]=Math.max(scores[id]||0,points);try{localStorage.lingoV1=JSON.stringify(scores)}catch{warning='Không lưu được khi đóng trang.'}}
+if(full&&record){scores[id]=Math.max(scores[id]||0,points);try{progressStore.set('lingoV1',JSON.stringify(scores))}catch{warning='Không lưu được khi đóng trang.'}}
 render('<div class="quiz">'+heading('Kết quả · '+lessons[id].title)+`<div class="panel"><h3>Bạn trả lời đúng ${points}/${queue.length} câu</h3>${track(4*points/queue.length)}${warning}${resultMarks(queue,miss)}${!full?'<small>Lượt ôn câu sai không thay đổi điểm toàn bài.</small>':''}${miss.length?btn('Làm lại câu sai','start(miss)'):''}${btn('Làm lại toàn bài','start()')}<br>${page===7&&!full?link('Về sổ câu sai','mistakes()'):nextId()!=null?link('Bài tiếp theo','intro(nextId())'):link('Xem tiến độ','show(3)')}</div></div>`)
 if(!lessons[id].passage){
  const lesson=lessons[id]
@@ -1191,7 +1191,7 @@ function saveEssay(i,value){
  if(value)learning.drafts[i]=value
  else delete learning.drafts[i]
  try{
-  localStorage.lingoPractice1=JSON.stringify(learning)
+  progressStore.set('lingoPractice1',JSON.stringify(learning))
   el('draftState').textContent=count+'Đã lưu trên thiết bị'
  }catch{el('draftState').textContent=count+'Không lưu được. Hãy sao chép bài trước khi rời trang.'}
 }
