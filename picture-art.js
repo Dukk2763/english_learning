@@ -21,3 +21,6 @@ pictureArt.push(...Array.from({length:10},(_,i)=>'photos/'+(13710+i)+'.jpg'))
 
 photoSources.push(...[18762358, 4558423, 18400611, 19984425, 18145368, 16880956, 18985106, 3114462, 7736163, 12181440])
 pictureArt.push(...Array.from({length:10},(_,i)=>'photos/'+(13720+i)+'.jpg'))
+
+photoSources.push(...[8473958, 20039948, 12740466, 7809762, 9268655, 8935893, 17905998, 16861662, 6294328, 8839400])
+pictureArt.push(...Array.from({length:10},(_,i)=>'photos/'+(13730+i)+'.jpg'))

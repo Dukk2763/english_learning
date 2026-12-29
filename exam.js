@@ -166,12 +166,12 @@ function examHome(){
  <button onclick="desk.drills()">Luyện thi nhanh</button>
  <button onclick="lab('scores')">Luyện theo mốc điểm</button>
  </div></details>
- <details class="examInstructions"><summary>Cấu trúc đề và cách tính giờ</summary><p>TOEIC có 13 đề tự luyện, IELTS có 14 đề. Mỗi kỳ thi có thêm 10 bộ phối lại. Đề từ 21 trở đi biên soạn riêng, có đủ các phần, dùng giọng tổng hợp và có thời lượng âm thanh ngắn hơn đề thi thật. Bộ 11–20 dùng lại câu hỏi, bài đọc và âm thanh của đề 1–10. Nguồn được ghi ở mỗi nhóm câu. Đề 3–10 dùng giọng tổng hợp và có một số dạng câu, cấu trúc bài đọc lặp lại. · Bạn có thể làm các kỹ năng theo thứ tự tùy chọn. Đổi kỹ năng trong đề sẽ tạm dừng phần cũ. Chuyển tab trình duyệt vẫn tính giờ. Mỗi kỹ năng bắt đầu khi bạn bấm vào thi. Bài làm gần nhất lưu trong trình duyệt này.</p></details>
+ <details class="examInstructions"><summary>Cấu trúc đề và cách tính giờ</summary><p>TOEIC có 14 đề tự luyện, IELTS có 15 đề. Mỗi kỳ thi có thêm 10 bộ phối lại. Đề từ 21 trở đi biên soạn riêng, có đủ các phần, dùng giọng tổng hợp và có bài nghe và bài đọc ngắn hơn đề thi thật. Bộ 11–20 dùng lại câu hỏi, bài đọc và âm thanh của đề 1–10. Nguồn được ghi ở mỗi nhóm câu. Đề 3–10 dùng giọng tổng hợp và có một số dạng câu, cấu trúc bài đọc lặp lại. · Bạn có thể làm các kỹ năng theo thứ tự tùy chọn. Đổi kỹ năng trong đề sẽ tạm dừng phần cũ. Chuyển tab trình duyệt vẫn tính giờ. Mỗi kỹ năng bắt đầu khi bạn bấm vào thi. Bài làm gần nhất lưu trong trình duyệt này.</p></details>
  <div class="filters" id="examTabs">${['Tất cả','TOEIC','IELTS','THPT'].map((x,i)=>'<button class="'+(i?'':'active')+'" onclick="desk.examTab('+i+')">'+x+'</button>').join('')}</div><section data-paper="3">${skillPaperMenu(3)}<h3>Đề THPT độc lập</h3><div class="filters">${Object.entries(independentSheets).map(([code,p])=>`<button onclick="schoolPaper(${code})">${p.name} · 40 câu</button>`).join('')}</div><h3>Tiếng Anh THPT theo năm</h3>
  <div class="filters">${schoolPapers.map(p=>`<button onclick="schoolPaper(${p.year},false,true)">${p.year}</button>`).join('')}</div>
  <details><summary>30 đề cụm từ · 5 phút mỗi đề</summary><div class="filters">${typeof flashTopics==='undefined'?'':flashTopics.slice(645,675).map((t,i)=>`<button onclick="schoolPaper(${i+1},true)">${i+1}. ${t.title.slice(10)}</button>`).join('')}</div></details>
  </section><h3 id="examGroup">TOEIC và IELTS</h3>
- <div class="filters"><button data-extra-course="1" onclick="openExam(46)">TOEIC 23 · 200 câu</button><button data-extra-course="2" onclick="openExam(45)">IELTS 24 · 4 kỹ năng</button><button data-extra-course="2" onclick="openExam(44)">IELTS 23 · 4 kỹ năng</button><button data-extra-course="1" onclick="openExam(42)">TOEIC 22 · 200 câu</button><button data-extra-course="2" onclick="openExam(43)">IELTS 22 · 4 kỹ năng</button><button data-extra-course="1" onclick="openExam(40)">TOEIC 21 · 200 câu</button><button data-extra-course="2" onclick="openExam(41)">IELTS 21 · 4 kỹ năng</button></div>
+ <div class="filters"><button data-extra-course="1" onclick="openExam(48)">TOEIC 24 · 200 câu</button><button data-extra-course="2" onclick="openExam(47)">IELTS 25 · 4 kỹ năng</button><button data-extra-course="1" onclick="openExam(46)">TOEIC 23 · 200 câu</button><button data-extra-course="2" onclick="openExam(45)">IELTS 24 · 4 kỹ năng</button><button data-extra-course="2" onclick="openExam(44)">IELTS 23 · 4 kỹ năng</button><button data-extra-course="1" onclick="openExam(42)">TOEIC 22 · 200 câu</button><button data-extra-course="2" onclick="openExam(43)">IELTS 22 · 4 kỹ năng</button><button data-extra-course="1" onclick="openExam(40)">TOEIC 21 · 200 câu</button><button data-extra-course="2" onclick="openExam(41)">IELTS 21 · 4 kỹ năng</button></div>
  ${skillPaperMenu(1)}${skillPaperMenu(2)}
  <div class="testgrid">${tests.map((t,i)=>{
  const a=readAttempt(i)
@@ -793,7 +793,448 @@ function retryExam(){
 }
 
 const schoolPapers=Array.from({length:10},(_,i)=>({year:2026-i}))
-const independentSheets={9011:{name:'THPT · Đề độc lập 11',key:'BADCACDBDABCADBCDCABDABCCDBAADBCDBACBCAD',items:[
+const independentSheets={9012:{name:'THPT · Đề độc lập 12',key:'DABCBDACBCADCDABADBCACDBBDCAABCDDBACBCAD',items:[
+ [
+  "#",
+  [
+   "leading",
+   "leads",
+   "lead",
+   "led"
+  ],
+  "Workshop được Kim hướng dẫn. Rút gọn which is led by thành led by, không dùng leading vì buổi học không phải người hướng dẫn.",
+  "Read the advertisement and choose the best option for each blank from 1 to 6.\nPRINT YOUR OWN POSTCARDS\nJoin us for a workshop (1) ___ by local artist Kim Lee. No previous experience is (2) ___. Kim will show you how (3) ___ a design onto a block before you roll on the ink. Bring a photo of a place (4) ___ means something to you. We supply everything else, (5) ___ envelopes. Places are limited, so book (6) ___ to avoid disappointment."
+ ],
+ [
+  "#",
+  [
+   "necessary",
+   "necessarily",
+   "necessity",
+   "necessitate"
+  ],
+  "Sau is cần tính từ necessary nghĩa là cần thiết. No previous experience is necessary nghĩa là người mới cũng tham gia được.",
+  null
+ ],
+ [
+  "#",
+  [
+   "transferring",
+   "to transfer",
+   "transfer",
+   "transferred"
+  ],
+  "Show someone how to do something là chỉ ai cách làm gì. Ở đây Kim chỉ cách chuyển hình lên bản in.",
+  null
+ ],
+ [
+  "#",
+  [
+   "where",
+   "whose",
+   "that",
+   "whom"
+  ],
+  "Thiếu chủ ngữ của means. That thay cho place, còn where chỉ nơi chốn và không làm chủ ngữ.",
+  null
+ ],
+ [
+  "#",
+  [
+   "included",
+   "including",
+   "includes",
+   "include"
+  ],
+  "Including đứng trước danh từ để bổ sung một ví dụ trong những thứ được cung cấp, kể cả phong bì.",
+  null
+ ],
+ [
+  "#",
+  [
+   "earlier than",
+   "earliness",
+   "earliest of",
+   "early"
+  ],
+  "Early bổ nghĩa cho book, nghĩa là đặt sớm vì số chỗ có hạn. Không có đối tượng so sánh sau than.",
+  null
+ ],
+ [
+  "#",
+  [
+   "on",
+   "at",
+   "to",
+   "with"
+  ],
+  "Keep a phone on silent là để điện thoại ở chế độ im lặng. On chỉ chế độ máy đang dùng.",
+  "Read the leaflet and choose the best option for each blank from 7 to 12.\nA QUIETER JOURNEY\nOn the night coach, keep your phone (7) ___ silent. If you need to (8) ___ a call, please wait until the next stop. Use headphones (9) ___ playing music through a speaker. A small reading light is fitted above (10) ___ seat. Please switch it off as soon as you finish (11) ___. Your fellow passengers will appreciate your (12) ___."
+ ],
+ [
+  "#",
+  [
+   "do",
+   "build",
+   "make",
+   "put"
+  ],
+  "Make a call là gọi điện. Do không kết hợp với a call theo nghĩa thực hiện cuộc gọi.",
+  null
+ ],
+ [
+  "#",
+  [
+   "despite",
+   "instead of",
+   "because",
+   "although"
+  ],
+  "Tai nghe là phương án thay cho loa. Instead of đi với playing, còn although phải dẫn mệnh đề trong cấu trúc thông thường.",
+  null
+ ],
+ [
+  "#",
+  [
+   "many",
+   "both",
+   "each",
+   "several"
+  ],
+  "Seat ở số ít vì mỗi ghế có một đèn. Many, both và several đều cần danh từ đếm được số nhiều.",
+  null
+ ],
+ [
+  "#",
+  [
+   "reading",
+   "to read",
+   "read",
+   "to reading"
+  ],
+  "Finish theo sau bằng V-ing. Finish reading là đọc xong, lúc cần tắt đèn.",
+  null
+ ],
+ [
+  "#",
+  [
+   "consider",
+   "considerate",
+   "considerately",
+   "consideration"
+  ],
+  "Your cần danh từ làm trung tâm. Consideration ở đây là sự quan tâm đến người cùng xe, không phải tính từ considerate.",
+  null
+ ],
+ [
+  "^a. Vy: In that case, could I have two for Friday?~b. An: Sorry, only Friday tickets are left.~c. Vy: Do you have any seats for Saturday?",
+  [
+   "a-c-b",
+   "b-a-c",
+   "c-b-a",
+   "c-a-b"
+  ],
+  "Vy hỏi vé thứ Bảy, An nói chỉ còn thứ Sáu. In that case cho biết Vy đổi ý sau khi nghe An.",
+  null
+ ],
+ [
+  "^a. Jay: About twenty minutes on foot.~b. May: How far is it from here?~c. May: Great, let's walk then.~d. Jay: At the old mill, across the river.~e. May: Where are they holding the exhibition?",
+  [
+   "e-a-b-d-c",
+   "b-d-e-a-c",
+   "d-a-e-b-c",
+   "e-d-b-a-c"
+  ],
+  "Câu hỏi where cần địa điểm ở d. Biết địa điểm mới hỏi khoảng cách ở b, thời gian đi bộ ở a dẫn đến quyết định ở c.",
+  null
+ ],
+ [
+  "^a. I would therefore be grateful for a replacement.~b. Dear Sir or Madam,~c. Yours faithfully, Linh~d. I am writing about the lamp I received yesterday.~e. Although the box was intact, the shade was cracked.",
+  [
+   "b-d-e-a-c",
+   "b-a-e-d-c",
+   "b-e-a-d-c",
+   "b-d-a-e-c"
+  ],
+  "Sau lời chào là lý do viết thư và mô tả chụp đèn bị nứt. Therefore nối lỗi sản phẩm với yêu cầu đổi trước lời kết.",
+  null
+ ],
+ [
+  "^a. Once it was dry, I painted the frame blue.~b. Finally, I put the glass back in.~c. I first removed the glass from the old frame.~d. Then I washed the bare wood.",
+  [
+   "d-a-c-b",
+   "c-d-a-b",
+   "c-a-d-b",
+   "a-b-c-d"
+  ],
+  "Tháo kính để lộ gỗ rồi rửa. Dry chỉ trạng thái sau khi rửa, còn back in cho biết lắp lại kính ở bước cuối.",
+  null
+ ],
+ [
+  "^a. This shortage forced the bakery to cut production.~b. Within a week, normal service had resumed.~c. Heavy snow blocked the only flour delivery route.~d. Fortunately, a nearby mill agreed to supply flour.",
+  [
+   "c-a-d-b",
+   "a-c-d-b",
+   "c-d-b-a",
+   "d-b-a-c"
+  ],
+  "Tuyết chặn đường gây thiếu bột, this shortage nhắc lại hậu quả đó. Nhà máy gần đó cung cấp bột giúp khôi phục sản xuất.",
+  null
+ ],
+ [
+  "#",
+  [
+   "the doors were left open",
+   "a later closing time was chosen",
+   "an extra hour was added",
+   "the librarian extended opening hours"
+  ],
+  "Chủ thể có ý định tiếp cận học sinh trong Hoping phải là người thủ thư. Cửa hay giờ đóng cửa không thể có mong muốn này.",
+  "Choose the best option for each blank from 18 to 22.\nAt a school on the coast, the library used to close before the last ferry arrived. Hoping to reach pupils from the islands, (18) ___. The first evening attracted just two children, (19) ___.\nThe librarian interviewed parents at the pier. (20) ___. By the time children reached the library, they had only ten minutes before the return sailing. The librarian arranged for boxes of books to travel on the ferry instead.\nEach box contains a list (21) ___. By ticking a title, children can request it for the following trip. Six months later, (22) ___, even though the library has returned to its old hours."
+ ],
+ [
+  "#",
+  [
+   "both of which lived nearby",
+   "both of whom lived nearby",
+   "both of them lived nearby",
+   "whose both lived nearby"
+  ],
+  "Hai em đều sống gần đó. Sau giới từ of dùng whom để chỉ người. Them sẽ tạo hai mệnh đề độc lập chỉ nối bằng dấu phẩy.",
+  null
+ ],
+ [
+  "#",
+  [
+   "Her books had no illustrations",
+   "The island had no children left",
+   "Their answers revealed a problem with the timetable",
+   "The interviews proved that every child owned a boat"
+  ],
+  "Câu sau nói chỉ còn mười phút trước chuyến về, giải thích vấn đề lịch phà mà phụ huynh nêu. Không có dữ kiện về tranh hay thuyền riêng.",
+  null
+ ],
+ [
+  "#",
+  [
+   "of other books available to borrow",
+   "which borrowing other books",
+   "where other books available",
+   "other books are borrowing"
+  ],
+  "A list of là danh sách các sách khác có thể mượn. Available bổ nghĩa cho books, làm rõ vì sao trẻ có thể đánh dấu tên sách.",
+  null
+ ],
+ [
+  "#",
+  [
+   "the last ferry has stopped carrying anything",
+   "the boxes have made requests impossible",
+   "more island pupils are borrowing books than ever",
+   "no books can leave the library"
+  ],
+  "Even though tạo tương phản giữa giờ mở cửa cũ và kết quả tích cực. Hộp sách giúp nhiều học sinh mượn hơn mà không phải đến thư viện.",
+  null
+ ],
+ [
+  "Why did the museum display a chair?",
+  [
+   "To sell old furniture",
+   "To find a carpenter",
+   "To advertise a cafe",
+   "To investigate what walkers noticed"
+  ],
+  "Đoạn 1 nêu rõ wanted to find out which details people noticed. Người thợ chỉ xuất hiện sau triển lãm nên không phải mục tiêu ban đầu.",
+  "An empty shop window in Ash Street once displayed a single chair. A handwritten label asked passers-by to draw the chair from memory when they got home. The local museum wanted to find out which details people noticed on their daily walk.\nCurator Jo Lane had expected careful drawings from art students. Instead, most entries came from delivery riders. Several had drawn a strip of tape around one leg, a repair so small that Lane herself had overlooked it.\nWhen Lane put the drawings on show, she left out the artists' names at their request. A retired carpenter visiting the display recognised the repair. He had made it years earlier for a cafe owner who could not afford a new chair. He sent Lane a photograph of the cafe on opening day.\nToday the photograph hangs beside the drawings. The chair has gone back to its owner, but the window still invites contributions. Each month a different resident lends an object and agrees to tell its story after the drawings arrive."
+ ],
+ [
+  "Where were people asked to draw?",
+  [
+   "In the shop",
+   "At home",
+   "At a cafe",
+   "In an art class"
+  ],
+  "Đoạn 1 có when they got home. Cửa kính là nơi quan sát, không phải nơi vẽ.",
+  null
+ ],
+ [
+  "Who submitted most drawings?",
+  [
+   "Art students",
+   "Delivery riders",
+   "Museum staff",
+   "Cafe owners"
+  ],
+  "Đoạn 2 dùng Instead để đối lập người thực sự gửi tranh với sinh viên mỹ thuật mà Lane dự đoán.",
+  null
+ ],
+ [
+  "What does “it” in paragraph 2 refer to?",
+  [
+   "The street",
+   "The museum",
+   "The daily walk",
+   "The repair"
+  ],
+  "It thay cho a repair, tức chỗ quấn băng ở chân ghế mà Lane không nhận ra.",
+  null
+ ],
+ [
+  "The word “overlooked” is closest in meaning to",
+  [
+   "decided to copy",
+   "looked down on",
+   "failed to notice",
+   "asked about"
+  ],
+  "Vì chỗ sửa rất nhỏ nên Lane bỏ sót chi tiết ấy. Looked down on mang nghĩa coi thường, không hợp ngữ cảnh quan sát.",
+  null
+ ],
+ [
+  "Why were the names omitted?",
+  [
+   "The artists asked for privacy",
+   "Lane lost the list",
+   "The carpenter objected",
+   "The drawings were unsigned by law"
+  ],
+  "At their request ở đoạn 3 nói về nguyện vọng của người vẽ, không phải yêu cầu của người thợ đến xem sau đó.",
+  null
+ ],
+ [
+  "What did the carpenter send?",
+  [
+   "A picture of the cafe",
+   "A replacement leg",
+   "A bill for repairs",
+   "A sketch of the window"
+  ],
+  "Cuối đoạn 3 có a photograph of the cafe on opening day. Ông sửa chân ghế từ nhiều năm trước chứ không gửi chân ghế mới.",
+  null
+ ],
+ [
+  "What happens before a resident tells an object's story?",
+  [
+   "The object is sold",
+   "People submit drawings",
+   "The shop closes permanently",
+   "The resident learns to draw"
+  ],
+  "Đoạn 4 nói after the drawings arrive. Phải nhận tranh trước rồi mới kể chuyện để không gợi ý người vẽ.",
+  null
+ ],
+ [
+  "Which title best fits the passage?",
+  [
+   "The cost of bottled drinks",
+   "How to train for a race",
+   "Beyond distance on a water map",
+   "Why Bellford banned public events"
+  ],
+  "Cả bài phân biệt khoảng cách trên bản đồ và khả năng tiếp cận nước thực tế. Chạy bộ chỉ là bối cảnh khảo sát.",
+  "When the town of Bellford installed public drinking fountains, a map showed that nearly every home was within a ten-minute walk of one. Officials considered the job finished. A running club disagreed. On long summer runs, its members still carried heavy bottles because they could never be sure of finding water.\nTo investigate, the club asked pairs of runners to follow a set route on different days. One recorded whether water flowed and the other timed the detour from the path. They also noted barriers that a person pushing a wheelchair might encounter. A fountain across a busy road could be close on paper but difficult to reach.\n[I] At first the volunteers marked every dry fountain as broken. [II] A park keeper pointed out that some were deliberately turned off during outdoor events to prevent crowds from gathering near the stage. [III] The club introduced a separate category for temporary closures. [IV] This distinction helped maintenance crews avoid unnecessary trips.\nThe findings prompted a modest change. Rather than buying more equipment, the town moved two pedestrian crossings and published the operating hours of fountains in parks. Complaints fell sharply. It would be risky, however, to credit the entire fall to these measures. The following summer was unusually cool, and fewer people went out running.\nBellford now invites walkers to repeat the survey each spring. The aim is not to produce a perfect map once and for all. A building site can block a familiar route overnight. For a map to be useful, the people responsible for it must be willing to revise it as the streets change."
+ ],
+ [
+  "What convinced officials that the job was complete?",
+  [
+   "The number of runners",
+   "A fall in summer temperatures",
+   "An increase in complaints",
+   "The apparent coverage of the fountains"
+  ],
+  "Đoạn 1 cho biết gần mọi nhà đều cách vòi nước dưới mười phút đi bộ trên bản đồ. Số khiếu nại giảm ở giai đoạn sau.",
+  null
+ ],
+ [
+  "Why did runners carry bottles?",
+  [
+   "They sold drinks along the route",
+   "They needed extra weight",
+   "They disliked the taste of tap water",
+   "They doubted water would be available"
+  ],
+  "Could never be sure of finding water chỉ sự thiếu chắc chắn về nguồn nước. Không có nhận xét nào về mùi vị.",
+  null
+ ],
+ [
+  "What was timed during the survey?",
+  [
+   "The entire race",
+   "The detour from the path",
+   "The water flow",
+   "The duration of events"
+  ],
+  "Đoạn 2 phân chia nhiệm vụ. Một người ghi có nước hay không, người kia đo thời gian đi vòng khỏi đường chạy.",
+  null
+ ],
+ [
+  "What does “They” in paragraph 2 refer to?",
+  [
+   "Pairs of runners",
+   "Officials",
+   "Road users",
+   "Park keepers"
+  ],
+  "They nối lại hai thành viên vừa được gọi là One và the other. Người trông công viên chỉ xuất hiện ở đoạn 3.",
+  null
+ ],
+ [
+  "Which item was NOT recorded by the runners?",
+  [
+   "Obstacles on the way",
+   "Whether water flowed",
+   "The price of each fountain",
+   "Time needed for a detour"
+  ],
+  "Ba thông tin về rào cản, nước và thời gian đều được liệt kê ở đoạn 2. Giá thiết bị không thuộc nhiệm vụ khảo sát.",
+  null
+ ],
+ [
+  "Where does this sentence fit in paragraph 3? “Clearly, a lack of water did not always signal a fault.”",
+  [
+   "[I]",
+   "[III]",
+   "[II]",
+   "[IV]"
+  ],
+  "Sau lời giải thích của người trông công viên mới có cơ sở kết luận hết nước chưa chắc là hỏng. Kết luận này dẫn đến việc tách nhóm đóng tạm thời.",
+  null
+ ],
+ [
+  "What does “modest” in paragraph 4 suggest?",
+  [
+   "Extremely expensive",
+   "Entirely ineffective",
+   "Limited in scale",
+   "Kept secret"
+  ],
+  "Thị trấn chỉ dời hai chỗ sang đường và đăng giờ hoạt động thay vì mua thêm thiết bị. Modest chỉ quy mô nhỏ, không đánh giá hiệu quả.",
+  null
+ ],
+ [
+  "Why does the writer mention cooler weather?",
+  [
+   "To offer another explanation for fewer complaints",
+   "To argue that fountains should close",
+   "To explain why events were cancelled",
+   "To show why new equipment failed"
+  ],
+  "Ít người ra chạy cũng có thể khiến khiếu nại giảm. Do đó không thể quy toàn bộ kết quả cho các biện pháp của thị trấn.",
+  null
+ ],
+ [
+  "What can be inferred from the final paragraph?",
+  [
+   "Maps should be replaced by verbal directions",
+   "Only runners can maintain maps",
+   "Construction always improves access",
+   "An accurate route today may be misleading tomorrow"
+  ],
+  "Ví dụ công trường chặn đường qua một đêm cho thấy thông tin đúng hôm nay có thể sai ngày mai. Tác giả khuyến khích cập nhật bản đồ.",
+  null
+ ]
+]},9011:{name:'THPT · Đề độc lập 11',key:'BADCACDBDABCADBCDCABDABCCDBAADBCDBACBCAD',items:[
  [
   "#",
   [
@@ -4223,6 +4664,7 @@ schoolTerms.push([["drawer","ngăn kéo"],["handwriting","chữ viết tay"],["d
 schoolTerms.push([["pedestrian crossing","lối qua đường cho người đi bộ"],["rush hour","giờ cao điểm"],["resident","cư dân"],["wheelchair","xe lăn"],["pharmacy","hiệu thuốc"],["market","chợ"],["routes","lộ trình"],["wings","cánh"],["butterfly","bướm"],["trial","đợt thử nghiệm"],["archives","kho lưu trữ"],["envelopes","phong bì"],["dyed wool","len nhuộm"],["disputes","tranh chấp"],["textile firm","công ty dệt"],["batches","lô sản xuất"],["magnification","sự phóng đại"],["thread","sợi chỉ"],["suitcase","vali"],["carpet","thảm"]])
 schoolTerms.push([["island","đảo"],["harbour","bến cảng"],["ferry","phà"],["racks","giá để xe"],["shopkeeper","chủ cửa hàng"],["steep","dốc"],["lighthouse","hải đăng"],["trailer","rơ moóc"],["downhill","xuống dốc"],["return trips","chuyến về"],["sound meters","máy đo âm thanh"],["complaints","lời phàn nàn"],["avenue","đại lộ"],["dawn","bình minh"],["residential street","phố dân cư"],["contrast","sự tương phản"],["headphones","tai nghe"],["households","hộ gia đình"],["diaries","nhật ký"],["repair","việc sửa chữa"]])
 schoolTerms.push([["outpatient","bệnh nhân ngoại trú"],["directions","chỉ dẫn đường"],["appointments","lịch hẹn"],["junction","ngã rẽ"],["eye clinic","phòng khám mắt"],["ward numbers","số khoa"],["destination","điểm đến"],["directory","danh bạ"],["journey","hành trình"],["volunteers","tình nguyện viên"],["fields","cánh đồng"],["orchard","vườn cây ăn quả"],["stone wall","tường đá"],["parallel","song song"],["chimneys","ống khói"],["landmarks","vật mốc"],["frost","sương giá"],["samples","mẫu vật"],["nests","tổ chim"],["hollow branches","cành rỗng"]])
+schoolTerms.push([["passers-by","người qua đường"],["handwritten","viết tay"],["from memory","theo trí nhớ"],["curator","người phụ trách bảo tàng"],["delivery riders","nhân viên giao hàng"],["overlooked","bỏ sót"],["carpenter","thợ mộc"],["afford","đủ tiền mua"],["contributions","đóng góp"],["resident","cư dân"],["drinking fountains","vòi nước uống"],["detour","đường vòng"],["barriers","rào cản"],["wheelchair","xe lăn"],["deliberately","có chủ ý"],["temporary closures","việc tạm đóng"],["maintenance crews","đội bảo trì"],["pedestrian crossings","lối sang đường"],["complaints","khiếu nại"],["revise","chỉnh sửa"]])
 function schoolVocabulary(id){
  const sheet=independentSheets[id],terms=schoolTerms[id-9001]
  const lines=sheet.items.slice(22).flatMap(x=>(x[3]||'').split(/\n|(?<=[.!?]) +/))

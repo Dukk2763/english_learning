@@ -663,7 +663,41 @@ Some of the uncertainty may stem from ~.|gaps in historical records|khoảng tr�
 The apparent improvement may stem from ~.|a change in reporting practices|thay đổi trong cách báo cáo|Mức cải thiện quan sát được có thể do thay đổi trong cách báo cáo.
 Opposition to the scheme may stem from ~.|concerns about displacement|lo ngại về việc phải di dời|Việc phản đối kế hoạch có thể bắt nguồn từ lo ngại về việc phải di dời.
 The delay may stem from ~.|a shortage of trained inspectors|tình trạng thiếu thanh tra viên được đào tạo|Sự chậm trễ có thể do tình trạng thiếu thanh tra viên được đào tạo.`)
-for(const topic of picTopics.slice(373)){
+for(const topic of picTopics.slice(373,374)){
+ const t=flashTopics.length,group={...topic,course:Math.max(0,picLevel(topic.words[0].t)-1)}
+ flashTopics.push(group)
+ for(const w of topic.words)deck.push({...w,key:picDeckKey(w.id),t,topic:group,photo:w.id})
+}
+appendPatternSet(`0|Nhờ người khác đừng làm gì|Would you mind not doing …?|Bạn có phiền nếu tránh làm … không?|Sau mind dùng V-ing. Đặt not ngay trước V-ing để nhờ ai đó ngừng hoặc tránh một việc.
+Would you mind not ~?|slamming the gate|đóng sầm cổng|Bạn đừng đóng sầm cổng được không?
+Would you mind not ~ indoors?|wearing muddy boots|đi ủng dính bùn|Bạn đừng đi ủng dính bùn trong nhà được không?
+Would you mind not ~ while I drive?|changing stations|đổi kênh radio|Bạn đừng đổi kênh radio khi tôi lái xe được không?
+Would you mind not ~ after ten?|practising the drums|tập trống|Sau mười giờ bạn đừng tập trống được không?
+Would you mind not ~ at the table?|checking your messages|kiểm tra tin nhắn|Bạn đừng kiểm tra tin nhắn trong bữa ăn được không?
+Would you mind not ~ here?|feeding the pigeons|cho bồ câu ăn|Bạn đừng cho bồ câu ăn ở đây được không?
+Would you mind not ~ until we land?|opening the overhead bin|mở ngăn hành lý trên cao|Bạn vui lòng tránh mở ngăn hành lý trên cao cho tới khi máy bay hạ cánh nhé?
+Would you mind not ~ tonight?|inviting anyone over|mời người khác đến chơi|Tối nay bạn đừng mời người khác đến chơi được không?
+@
+1|Nêu điều kiện để được hoàn tiền|Be eligible for … provided that …|Đủ điều kiện nhận … miễn là …|Provided that dẫn một mệnh đề điều kiện. Dùng hiện tại đơn cho điều kiện có thể đáp ứng trong tương lai.
+You are eligible for ~ provided that you return both keys.|a deposit refund|khoản hoàn tiền đặt cọc|Bạn được nhận khoản hoàn tiền đặt cọc miễn là trả lại cả hai chìa khóa.
+Staff are eligible for ~ provided that they cycle to work.|a bicycle allowance|trợ cấp xe đạp|Nhân viên được nhận trợ cấp xe đạp miễn là đạp xe đi làm.
+Guests are eligible for ~ provided that they book directly.|a room credit|khoản khấu trừ vào tiền phòng|Khách được hưởng khoản khấu trừ vào tiền phòng miễn là đặt trực tiếp.
+You are eligible for ~ provided that your train arrives over an hour late.|a fare refund|khoản hoàn tiền vé|Bạn được nhận khoản hoàn tiền vé nếu tàu đến trễ hơn một giờ.
+Shops are eligible for ~ provided that they display the full range.|a display subsidy|trợ cấp trưng bày|Cửa hàng được nhận trợ cấp trưng bày nếu bày đủ các mẫu sản phẩm.
+Members are eligible for ~ provided that they renew by June.|a renewal rebate|khoản giảm phí gia hạn|Hội viên được hưởng khoản giảm phí gia hạn nếu gia hạn chậm nhất vào tháng Sáu.
+Trainees are eligible for ~ provided that they pass the exam.|a tuition refund|khoản hoàn học phí|Học viên được nhận khoản hoàn học phí nếu thi đỗ.
+Drivers are eligible for ~ provided that they submit receipts.|a fuel reimbursement|khoản bồi hoàn chi phí nhiên liệu|Tài xế được nhận khoản bồi hoàn chi phí nhiên liệu nếu nộp biên lai.
+@
+2|Giới hạn khả năng suy luận|It would be premature to infer … from …|Còn quá sớm để suy ra … từ …|Infer chỉ kết luận rút ra từ bằng chứng. Sau from nêu nguồn bằng chứng còn hạn chế.
+It would be premature to infer ~ from one mild winter.|a lasting shift in climate|sự thay đổi khí hậu lâu dài|Chỉ từ một mùa đông ấm mà suy ra có sự thay đổi khí hậu lâu dài thì còn quá sớm.
+It would be premature to infer ~ from ticket sales alone.|public enthusiasm for reform|sự hưởng ứng cải cách của công chúng|Còn quá sớm để suy ra sự hưởng ứng cải cách của công chúng chỉ từ doanh số bán vé.
+It would be premature to infer ~ from a single survey.|a decline in trust|sự suy giảm lòng tin|Còn quá sớm để suy ra sự suy giảm lòng tin từ một cuộc khảo sát duy nhất.
+It would be premature to infer ~ from this small trial.|long-term protection|khả năng bảo vệ lâu dài|Còn quá sớm để suy ra khả năng bảo vệ lâu dài từ thử nghiệm nhỏ này.
+It would be premature to infer ~ from shared vocabulary.|a common linguistic origin|nguồn gốc ngôn ngữ chung|Còn quá sớm để suy ra nguồn gốc ngôn ngữ chung từ những từ vựng giống nhau.
+It would be premature to infer ~ from a brief rise in rents.|a shortage of housing|tình trạng thiếu nhà ở|Còn quá sớm để suy ra tình trạng thiếu nhà ở từ một đợt tăng giá thuê ngắn ngủi.
+It would be premature to infer ~ from a few empty nests.|a population collapse|sự sụt giảm nghiêm trọng của quần thể|Còn quá sớm để suy ra sự sụt giảm nghiêm trọng của quần thể từ vài chiếc tổ trống.
+It would be premature to infer ~ from higher attendance.|improved learning outcomes|kết quả học tập tốt hơn|Còn quá sớm để suy ra kết quả học tập tốt hơn từ tỷ lệ đi học cao hơn.`)
+for(const topic of picTopics.slice(374)){
  const t=flashTopics.length,group={...topic,course:Math.max(0,picLevel(topic.words[0].t)-1)}
  flashTopics.push(group)
  for(const w of topic.words)deck.push({...w,key:picDeckKey(w.id),t,topic:group,photo:w.id})
