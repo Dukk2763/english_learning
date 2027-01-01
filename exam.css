@@ -1217,3 +1217,22 @@ html.night .hm1{background:#1d4239}html.night .hm2{background:#286858}html.night
 .studyDrawer [data-undo] {text-decoration:underline; text-underline-offset:4px}
 
 .detailPhoto img{display:block;max-width:100%;width:100%;height:min(32dvh,310px);object-fit:contain;border-radius:10px}
+
+/* Part A & B: Onboarding, Split-view Exam Reading, Highlighter, Strike-through, Custom Audio Lab */
+.obBanner{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px 20px;margin:14px 0}
+.hubSwitch{margin:10px 0 14px}
+.examHlBar{margin:0 0 10px}
+mark.examHl{background:#ffe57f;color:#1b1b1b;padding:0 2px;border-radius:3px}
+.choice{position:relative}
+.choiceText{flex:1}
+.choice.eliminated .choiceText{opacity:.48;text-decoration:line-through}
+.strikeBtn{flex:none;width:30px;height:30px;min-height:30px;justify-content:center;border-radius:6px;font-size:.82rem;color:var(--muted);border:1px solid transparent;margin-left:auto}
+.strikeBtn:hover{border-color:var(--edge);color:var(--ink)}
+.caCues{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow-y:auto;padding-right:4px}
+.caCueRow{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;border:1px solid var(--edge);background:var(--raised)}
+@media(min-width:900px){
+ .split{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:20px;align-items:start}
+ .split>.examJump{display:none}
+ .split>.reading,.split>.answers{max-height:calc(100dvh - 165px);overflow-y:auto;padding-right:6px}
+}
+

@@ -1247,6 +1247,443 @@ const lingoFeatures=(()=>{
   if(hash.startsWith('#sync='))quickSync(hash)
  })
 
+ // ==========================================================================
+ // 7. PART A2: 3-STEP ONBOARDING & UNIFIED HUB SWITCHER
+ // ==========================================================================
+ const obTracks=[
+  {id:'zero',label:'Mất gốc · Từ số 0',desc:'42 bài nền tảng, phát âm và từ vựng tranh cơ bản',go:'zeroHome()'},
+  {id:'comm',label:'Giao tiếp hằng ngày',desc:'Mẫu câu thông dụng, hội thoại phản xạ và nghe rảnh tay',go:'lingoFeatures.roleplay()'},
+  {id:'toeic',label:'Luyện thi TOEIC',desc:'Nghe – Đọc công sở, 7 phần thi và 25 đề thi thử',go:'course(1)'},
+  {id:'ielts',label:'Luyện thi IELTS',desc:'4 kỹ năng học thuật, bài mẫu Writing Band 5–8 và 26 đề thi',go:'course(2)'},
+  {id:'thpt',label:'Ôn thi Tiếng Anh THPT',desc:'13 đề độc lập theo cấu trúc mới và đề theo năm',go:'show(6)'}
+ ]
+
+ function onboardingBannerHTML(){
+  const p=learning.profile
+  if(p?.dismissed)return ''
+  if(p?.done){
+   const t=obTracks.find(x=>x.id===p.track)||obTracks[0]
+   return `<section class="panel obBanner" id="onboardingBanner"><div><span class="featBadge">Lộ trình của bạn · ${esc(t.label)}</span><p style="margin:6px 0 0"><small>Mục tiêu ${Number(p.minutes||15)} phút/ngày · ${Number(learning.weeklyGoal||5)} ngày/tuần</small></p></div><div class="filters" style="margin:0"><button type="button" class="primary" onclick="${t.go}">Học theo lộ trình ${arrow}</button><button type="button" onclick="lingoFeatures.onboarding()">Đổi mục tiêu</button></div></section>`
+  }
+  return `<section class="panel obBanner" id="onboardingBanner"><div><b>Mới dùng Lingo? Thiết lập lộ trình 3 bước</b><small>Chọn mục tiêu (Mất gốc / Giao tiếp / TOEIC / IELTS / THPT) để web tự gợi ý bài phù hợp mỗi ngày.</small></div><div class="filters" style="margin:0"><button type="button" class="primary" onclick="lingoFeatures.onboarding()">Thiết lập ngay ${arrow}</button><button type="button" onclick="lingoFeatures._obDismiss()">Để sau</button></div></section>`
+ }
+
+ function hubSwitcherHTML(active=''){
+  const hubs=[['lab','Bảng học tập','lab()'],['learn','Góc tự học','show(7)'],['desk','Không gian cá nhân','desk.home()']]
+  return `<div class="filters hubSwitch" role="navigation" aria-label="Chuyển nhanh khu vực học">${hubs.map(([k,label,fn])=>`<button type="button" class="${active===k?'active':''}" onclick="${fn}">${label}</button>`).join('')}</div>`
+ }
+
+ function onboarding(step=1){
+  stopAll()
+  const ob=state.ob??={track:learning.profile?.track||'toeic',minutes:learning.profile?.minutes||15,days:learning.weeklyGoal||5}
+  const t=obTracks.find(x=>x.id===ob.track)||obTracks[0]
+  const body=step===1?`
+   <div class="featBadge">Bước 1 / 3 · Chọn mục tiêu chính</div>
+   <h3 style="margin:10px 0">Bạn đang muốn học tiếng Anh để làm gì?</h3>
+   <div class="obGrid">${obTracks.map(x=>`<button type="button" class="item ${ob.track===x.id?'good':''}" onclick="lingoFeatures._obPick('track','${x.id}',2)"><span><b>${esc(x.label)}</b><small>${esc(x.desc)}</small></span>${arrow}</button>`).join('')}</div>
+  `:step===2?`
+   <div class="featBadge">Bước 2 / 3 · Thời lượng học mỗi ngày</div>
+   <h3 style="margin:10px 0">Bạn có thể dành bao nhiêu phút mỗi ngày?</h3>
+   <div class="obGrid">${[[10,5,'Nhẹ nhàng · 10 phút/ngày (5 lượt)'],[15,10,'Cân bằng · 15 phút/ngày (10 lượt)'],[30,20,'Tăng tốc · 30 phút/ngày (20 lượt)']].map(([m,g,txt])=>`<button type="button" class="item ${ob.minutes===m?'good':''}" onclick="lingoFeatures._obPick('minutes',${m},3,${g})"><span><b>${txt}</b><small>Tự động điều chỉnh mục tiêu lượt học hôm nay</small></span>${arrow}</button>`).join('')}</div>
+   <div class="filters"><button type="button" onclick="lingoFeatures.onboarding(1)">← Quay lại</button></div>
+  `:`
+   <div class="featBadge">Bước 3 / 3 · Xác nhận lộ trình</div>
+   <h3 style="margin:10px 0">Lộ trình gợi ý dành cho bạn</h3>
+   <p><b>Mục tiêu:</b> ${esc(t.label)} — ${esc(t.desc)}</p>
+   <p><b>Nhịp học:</b> ${ob.minutes} phút/ngày · ${ob.days} ngày/tuần (tự nhắc và bảo vệ chuỗi 1 lần/tuần)</p>
+   <div class="filters" style="margin-top:16px">
+    <button type="button" class="primary" onclick="lingoFeatures._obDone()">Bắt đầu lộ trình ${arrow}</button>
+    <button type="button" onclick="lingoFeatures.onboarding(1)">Chọn lại</button>
+   </div>
+  `
+  panelPage('/lo-trinh-bat-dau','Thiết lập lộ trình học (3 bước)',`<section class="panel featCard" id="onboardingWizard">${body}</section>`)
+ }
+
+ function _obPick(key,val,nextStep,goal){
+  state.ob??={track:'toeic',minutes:15,days:5}
+  state.ob[key]=val
+  if(goal)state.ob.goal=goal
+  onboarding(nextStep)
+ }
+
+ function _obDone(){
+  const ob=state.ob||{track:'toeic',minutes:15,days:5,goal:10}
+  learning.profile={track:ob.track,minutes:ob.minutes,done:true}
+  learning.goal=ob.goal||(ob.minutes>=30?20:ob.minutes>=15?10:5)
+  learning.weeklyGoal=ob.days||5
+  saveLearning(false)
+  const t=obTracks.find(x=>x.id===ob.track)||obTracks[0]
+  try{eval(t.go)}catch{show(0)}
+ }
+
+ function _obDismiss(){
+  learning.profile={...(learning.profile||{}),dismissed:true}
+  saveLearning(false)
+  el('onboardingBanner')?.remove()
+ }
+
+ // ==========================================================================
+ // 8. PART A3: EXAM READING HIGHLIGHTER
+ // ==========================================================================
+ function highlightReading(){
+  const sel=window.getSelection?.()
+  const box=document.querySelector('.split .reading')
+  if(!sel||sel.isCollapsed||!box)return
+  const range=sel.getRangeAt(0)
+  if(!box.contains(range.commonAncestorContainer))return
+  const text=sel.toString()
+  if(!text.trim())return
+  const mark=document.createElement('mark')
+  mark.className='examHl'
+  try{
+   range.surroundContents(mark)
+  }catch{
+   const frag=range.extractContents()
+   mark.appendChild(frag)
+   range.insertNode(mark)
+  }
+  sel.removeAllRanges()
+ }
+
+ function clearHighlights(){
+  document.querySelectorAll('.split .reading mark.examHl').forEach(m=>{
+   m.replaceWith(document.createTextNode(m.textContent))
+  })
+ }
+
+ // ==========================================================================
+ // 9. PART B4: INTERACTIVE READING CONTEXT CAPTURE & 1-TAP SAVE TO FSRS
+ // ==========================================================================
+ state.lastContext=''
+ document.addEventListener('click',e=>{
+  const box=e.target.closest?.('.reading,.passage,article,blockquote,#parallelText')
+  if(!box)return
+  const raw=(e.target.closest('p,div,li,article,blockquote')?.textContent||'').replace(/\s+/g,' ').trim()
+  if(raw.length>=12&&raw.length<=320)state.lastContext=raw
+ },true)
+
+ function saveToFsrs(btn){
+  const entry=btn.closest('.entry')
+  if(!entry)return
+  const en=entry.querySelector('h2')?.textContent?.trim()||''
+  const vi=entry.querySelector('strong')?.textContent?.trim()||''
+  const ctx=state.lastContext||entry.querySelector('.sentenceBlock button')?.textContent?.trim()||en
+  if(!en||!vi)return
+  // 1. Save to personal notebook words with context sentence
+  const words=(typeof desk!=='undefined'?(desk.data.words??={}):{})
+  words[en]={en,vi,s:ctx,p:ctx.replace(new RegExp(en.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),'___')}
+  if(typeof desk!=='undefined')desk.save()
+  // 2. Schedule immediately in FSRS deck if word exists in deck, else star/create custom FSRS key
+  const hit=deck.find(w=>w.en.toLowerCase()===en.toLowerCase())
+  const cardKey=hit?hit.key:'ctx:'+en.toLowerCase()
+  learning.stars[cardKey]=true
+  learning.cards[cardKey]={stage:learning.cards[cardKey]?.stage||0,day:dayKey(),en,vi,example:ctx}
+  saveLearning(false)
+  btn.textContent='✓ Đã thêm vào FSRS'
+  btn.disabled=true
+ }
+
+ // ==========================================================================
+ // 10. PART B5: POST-EXAM SMART WEAKNESS ANALYSIS & 10-QUESTION REMEDIAL DRILL
+ // ==========================================================================
+ function classifyExamErrors(ei,si){
+  const s=tests[ei]?.sections?.[si],a=session?.answers?.[si]||{}
+  if(!s||si>=2)return {cats:[],misses:[]}
+  const map=new Map()
+  const misses=[]
+  s.blocks.forEach((b,bj)=>b.qs.forEach((q,qn)=>{
+   const k=b.start+qn,v=a[k]||''
+   if(correct(q,v))return
+   const cat=!String(v).trim()?'Bỏ trống':!si?'Nghe':/infer|imply|suggest|probably/i.test(q.p)?'Suy luận đọc hiểu':/meaning|closest|word|synonym/i.test(q.p)?'Từ vựng':isToe(ei)&&b.part===5?'Ngữ pháp & Điền câu':'Đọc hiểu chi tiết'
+   map.set(cat,(map.get(cat)||0)+1)
+   misses.push({cat,b,q,bj,qn})
+  }))
+  const cats=[...map.entries()].sort((x,y)=>y[1]-x[1])
+  return {cats,misses}
+ }
+
+ function examWeaknessHTML(ei,si){
+  const {cats,misses}=classifyExamErrors(ei,si)
+  if(!misses.length)return ''
+  const total=misses.length
+  return `<section class="panel featCard" id="examWeaknessCard">
+   <div class="row" style="margin:0 0 8px"><h4>Phân tích lỗi sai · ${total} câu cần bù lỗ</h4><small>Tự động phân loại theo dạng bài</small></div>
+   ${cats.map(([cat,n])=>`<div class="skillRow"><span>${esc(cat)}</span><b>${n} câu (${Math.round(100*n/total)}%)</b><div class="track" style="margin:4px 0 8px"><div style="width:${Math.round(100*n/total)}%"></div></div></div>`).join('')}
+   <div class="filters" style="margin:10px 0 0">
+    <button type="button" class="primary" onclick="lingoFeatures.examWeaknessDrill(${ei},${si})">🎯 Luyện bù ${Math.min(10,misses.length)} câu đúng dạng vừa sai ${arrow}</button>
+   </div>
+  </section>`
+ }
+
+ function examWeaknessDrill(ei,si){
+  const {misses}=classifyExamErrors(ei,si)
+  if(!misses.length)return
+  stopAll()
+  const picked=misses.slice(0,10).map(({cat,b,q})=>{
+   const opts=q.o?.length?(typeof desk!=='undefined'?desk.shuffle(q.o):q.o):[q.a]
+   return {
+    kind:'Bù lỗ · '+cat,
+    prompt:q.p,
+    sub:b.body?b.body.slice(0,220)+(b.body.length>220?'…':''):'',
+    audioText:b.audio||null,
+    audioSrc:null,
+    options:opts.length>=2?opts:[q.a,'(Bỏ qua)'],
+    answer:q.a,
+    explain:q.e||'Đáp án đúng: '+q.a
+   }
+  })
+  state.session={queue:picked,pos:0,right:0,started:Date.now(),locked:false,timer:null}
+  renderSession()
+ }
+
+ // ==========================================================================
+ // 11. PART B6: CUSTOM PERSONAL AUDIO / PODCAST + SRT/VTT LISTENING LAB
+ // ==========================================================================
+ function parseSubtitles(text){
+  const lines=String(text||'').replace(/\r/g,'').trim()
+  if(!lines)return []
+  const toSec=t=>{
+   const m=/(?:(\d+):)?(\d+):(\d+)[,.](\d+)/.exec(t)
+   return m?(+m[1]||0)*3600+(+m[2])*60+(+m[3])+(+m[4])/1000:0
+  }
+  const blocks=lines.split(/\n{2,}/)
+  const cues=[]
+  for(const b of blocks){
+   const parts=b.split('\n').map(x=>x.trim()).filter(Boolean)
+   const ti=parts.findIndex(x=>x.includes('-->'))
+   if(ti>=0){
+    const [a,c]=parts[ti].split('-->').map(x=>x.trim())
+    const txt=parts.slice(ti+1).join(' ').replace(/<[^>]+>/g,'').trim()
+    if(txt)cues.push({start:toSec(a),end:toSec(c),text:txt})
+   }
+  }
+  if(cues.length)return cues
+  return lines.split('\n').map(x=>x.trim()).filter(Boolean).map((txt,i)=>({start:i*5,end:(i+1)*5,text:txt}))
+ }
+
+ function customAudioLab(){
+  stopAll()
+  state.cal??={url:'',name:'',cues:[],a:null,b:null,loop:false,rate:1,hide:false,activeCue:0,abTimer:null}
+  renderCustomAudioLab()
+ }
+
+ function renderCustomAudioLab(){
+  const c=state.cal
+  panelPage('/phong-nghe-ca-nhan','Phòng nghe Audio & Phụ đề cá nhân',`
+   <p>Tải tệp âm thanh (<code>.mp3</code>, <code>.m4a</code>, <code>.wav</code>) và phụ đề (<code>.srt</code>, <code>.vtt</code>) hoặc dán transcript của riêng bạn để luyện lặp A–B, nghe chép chính tả và chấm phát âm.</p>
+   <section class="panel featCard" id="customAudioBox">
+    <div class="featGrid" style="margin-top:0">
+     <label>1. Chọn tệp âm thanh <input type="file" id="caAudioFile" accept="audio/*" onchange="lingoFeatures._caLoadAudio(this.files[0])"></label>
+     <label>2. Chọn phụ đề (.srt / .vtt) <input type="file" id="caSubFile" accept=".srt,.vtt,.txt" onchange="lingoFeatures._caLoadSub(this.files[0])"></label>
+    </div>
+    ${c.url?`<p style="margin-top:12px"><b>Đang mở:</b> ${esc(c.name)}</p><audio id="caPlayer" controls src="${c.url}" style="width:100%;margin:8px 0"></audio>`:'<p style="margin-top:12px"><small>Chưa chọn tệp âm thanh. Bạn vẫn có thể dán transcript bên dưới để luyện đọc/chấm phát âm ngay.</small></p>'}
+    <div class="filters">
+     <button type="button" onclick="lingoFeatures._caSetLoop('a')">Đặt điểm A ${c.a!=null?'('+c.a.toFixed(1)+'s)':''}</button>
+     <button type="button" onclick="lingoFeatures._caSetLoop('b')">Đặt điểm B ${c.b!=null?'('+c.b.toFixed(1)+'s)':''}</button>
+     <button type="button" class="${c.loop?'primary':''}" onclick="lingoFeatures._caSetLoop('toggle')">${c.loop?'⏹ Tắt lặp A–B':'🔁 Bật lặp A–B'}</button>
+     <label style="display:inline-flex;align-items:center;gap:6px;font-size:.9rem">Tốc độ <select onchange="lingoFeatures._caRate(+this.value)">${[0.6,0.75,0.9,1,1.15,1.3].map(r=>`<option value="${r}" ${c.rate===r?'selected':''}>${r}×</option>`).join('')}</select></label>
+    </div>
+    <details ${c.cues.length?'':'open'} style="margin-top:12px">
+     <summary>Dán phụ đề SRT/VTT hoặc lời thoại tiếng Anh</summary>
+     <textarea id="caSubText" rows="4" placeholder="Dán nội dung .srt/.vtt hoặc mỗi câu một dòng…"></textarea>
+     <div class="filters"><button type="button" class="primary" onclick="lingoFeatures._caParseText()">Tạo danh sách câu thoại</button></div>
+    </details>
+    ${c.cues.length?`
+     <div class="row" style="margin:14px 0 6px"><b>${c.cues.length} câu thoại</b><button type="button" class="link" onclick="lingoFeatures._caToggleHide()">${c.hide?'Hiện lời thoại':'Ẩn lời thoại để nghe chép'}</button></div>
+     <div class="caCues">${c.cues.slice(0,80).map((cue,i)=>`<div class="caCueRow ${c.activeCue===i?'good':''}"><button type="button" class="link" onclick="lingoFeatures._caSeek(${i})">▶ ${cue.start.toFixed(1)}s</button><span lang="en" style="flex:1">${c.hide?'••••••••••':esc(cue.text)}</span><button type="button" onclick="lingoFeatures._caSendPron(${i})" title="Chấm phát âm câu này">🎙️</button></div>`).join('')}</div>
+     <div class="filters" style="margin-top:12px"><input id="caDictIn" placeholder="Gõ lại câu đang nghe để tự kiểm tra…"><button type="button" class="primary" onclick="lingoFeatures._caCheckDictation()">Kiểm tra</button></div>
+     <div id="caDictOut" aria-live="polite"></div>
+    `:''}
+   </section>
+  `)
+  const p=el('caPlayer')
+  if(p)p.playbackRate=c.rate
+ }
+
+ function _caLoadAudio(file){
+  if(!file)return
+  if(state.cal?.url)try{URL.revokeObjectURL(state.cal.url)}catch{}
+  state.cal.url=URL.createObjectURL(file)
+  state.cal.name=file.name
+  state.cal.a=null;state.cal.b=null;state.cal.loop=false
+  renderCustomAudioLab()
+ }
+
+ function _caLoadSub(file){
+  if(!file)return
+  file.text().then(txt=>{
+   state.cal.cues=parseSubtitles(txt)
+   state.cal.activeCue=0
+   renderCustomAudioLab()
+  })
+ }
+
+ function _caParseText(){
+  const txt=el('caSubText')?.value||''
+  state.cal.cues=parseSubtitles(txt)
+  state.cal.activeCue=0
+  renderCustomAudioLab()
+ }
+
+ function _caRate(r){
+  state.cal.rate=r
+  if(el('caPlayer'))el('caPlayer').playbackRate=r
+ }
+
+ function _caSetLoop(kind){
+  const c=state.cal,p=el('caPlayer')
+  if(kind==='a'&&p)c.a=p.currentTime
+  else if(kind==='b'&&p)c.b=p.currentTime
+  else if(kind==='toggle'){
+   c.loop=!c.loop
+   if(c.abTimer){clearInterval(c.abTimer);c.abTimer=null}
+   if(c.loop&&c.a!=null&&c.b!=null&&c.b>c.a){
+    c.abTimer=setInterval(()=>{
+     const pl=el('caPlayer')
+     if(!pl){clearInterval(c.abTimer);c.abTimer=null;return}
+     if(pl.currentTime>=c.b||pl.currentTime<c.a)pl.currentTime=c.a
+    },180)
+   }
+  }
+  renderCustomAudioLab()
+ }
+
+ function _caSeek(i){
+  const c=state.cal,cue=c.cues[i]
+  if(!cue)return
+  c.activeCue=i
+  const p=el('caPlayer')
+  if(p){p.currentTime=cue.start;p.play().catch(()=>{})}
+  else if(typeof speak==='function')speak(cue.text)
+ }
+
+ function _caToggleHide(){state.cal.hide=!state.cal.hide;renderCustomAudioLab()}
+
+ function _caCheckDictation(){
+  const cue=state.cal.cues[state.cal.activeCue]
+  const typed=el('caDictIn')?.value||''
+  if(!cue||!el('caDictOut'))return
+  const res=scorePronunciation(cue.text,typed)
+  el('caDictOut').innerHTML=`<div class="panel"><b>Khớp ${res.score}% (${res.matched}/${res.total} từ)</b><div class="pronTokens">${res.tokens.map(t=>`<span class="pronWord ${t.ok?'pronOk':'pronMiss'}">${esc(t.word)}</span>`).join(' ')}</div></div>`
+ }
+
+ function _caSendPron(i){
+  const cue=state.cal.cues[i]
+  if(!cue)return
+  state.pron.items.unshift({en:cue.text,vi:'Câu trích từ Phòng nghe cá nhân',word:'',src:null,custom:true})
+  pronounce(0)
+ }
+
+ // ==========================================================================
+ // 12. PART B7: 60-SECOND WORD SPRINT MINI-GAME
+ // ==========================================================================
+ function wordSprint(mode=0){
+  stopAll()
+  const best=Number(learning.sprintBest||0)
+  state.sprint={mode,running:false,left:60,score:0,combo:0,bestCombo:0,answered:0,right:0,timer:null,q:null}
+  panelPage('/word-sprint','Word Sprint · Thử thách 60 giây',`
+   <p>Phản xạ từ vựng tốc độ cao trong 60 giây! Trả lời đúng liên tiếp để nhân điểm combo (<code>×2</code>, <code>×3</code>).</p>
+   <div class="filters">
+    ${[['0','Chọn nghĩa nhanh'],['1','Nghe chọn từ'],['2','Điền từ nhanh']].map(([m,lbl])=>`<button type="button" class="${mode===+m?'active':''}" onclick="lingoFeatures.wordSprint(${m})">${lbl}</button>`).join('')}
+   </div>
+   <section class="panel featCard" id="sprintBox">
+    <div class="row" style="margin:0 0 10px"><span class="featBadge">🏆 Kỷ lục cá nhân: ${best} điểm</span><small>60 giây · Không giới hạn số câu</small></div>
+    <p>Sẵn sàng kiểm tra tốc độ phản xạ từ vựng của bạn chưa?</p>
+    <div class="filters"><button type="button" class="primary" onclick="lingoFeatures._wsStart()">🚀 Bắt đầu 60 giây ${arrow}</button></div>
+   </section>
+  `)
+ }
+
+ function _wsNextQ(){
+  const sp=state.sprint
+  const pool=typeof picWords!=='undefined'&&picWords.length>40?picWords.slice(0,300):deck.slice(0,300)
+  const w=pool[Math.floor(Math.random()*pool.length)]
+  const others=[]
+  while(others.length<3){
+   const cand=pool[Math.floor(Math.random()*pool.length)]
+   if(cand.en!==w.en&&cand.vi!==w.vi&&!others.some(x=>x.en===cand.en))others.push(cand)
+  }
+  const opts=(typeof desk!=='undefined'?desk.shuffle([w,...others]):[w,...others])
+  sp.q={w,opts}
+  const mult=sp.combo>=6?3:sp.combo>=3?2:1
+  const box=el('sprintBox')
+  if(!box)return
+  const promptHtml=sp.mode===0?`<h2 lang="en" style="margin:10px 0">${esc(w.en)}</h2>`:sp.mode===1?`<div class="filters"><button type="button" class="primary" onclick="lingoFeatures._wsPlay()">▶ Nghe lại từ</button></div>`:`<p>Gõ từ tiếng Anh có nghĩa: <b>${esc(w.vi)}</b> <small>(gợi ý: ${esc(w.en[0])}${'_'.repeat(Math.max(1,w.en.length-1))})</small></p>`
+  const ctrlHtml=sp.mode===2?`<form class="filters" onsubmit="event.preventDefault();lingoFeatures._wsAnswer(el('wsInput').value)"><input id="wsInput" autocomplete="off" placeholder="Nhập từ tiếng Anh…"><button type="submit" class="primary">Gửi</button></form>`:`<div id="wsOpts">${opts.map((o,i)=>`<button type="button" class="item" onclick="lingoFeatures._wsAnswer(${i})"><span>${esc(sp.mode===0?o.vi:o.en)}</span></button>`).join('')}</div>`
+  box.innerHTML=`
+   <div class="row" style="margin:0 0 8px"><span class="featBadge" id="wsScore">Điểm: ${sp.score} · Combo ×${mult}</span><b id="wsClock">⏱ ${sp.left}s</b></div>
+   ${track(4*sp.left/60)}
+   ${promptHtml}
+   ${ctrlHtml}
+   <small id="wsMsg" role="status"></small>
+  `
+  if(sp.mode===1)_wsPlay()
+  if(sp.mode===2)el('wsInput')?.focus()
+ }
+
+ function _wsPlay(){
+  const w=state.sprint?.q?.w
+  if(!w)return
+  playItemAudio(w.id!=null?`audio/pic-${w.id}-en.mp3`:null,w.en)
+ }
+
+ function _wsStart(){
+  const sp=state.sprint
+  if(!sp)return
+  sp.running=true;sp.left=60;sp.score=0;sp.combo=0;sp.bestCombo=0;sp.answered=0;sp.right=0
+  _wsNextQ()
+  sp.timer=setInterval(()=>{
+   sp.left--
+   if(el('wsClock'))el('wsClock').textContent=`⏱ ${sp.left}s`
+   const bar=el('sprintBox')?.querySelector('.track div')
+   if(bar)bar.style.width=`${Math.max(0,100*sp.left/60)}%`
+   if(sp.left<=0)_wsFinish()
+  },1000)
+ }
+
+ function _wsAnswer(val){
+  const sp=state.sprint
+  if(!sp||!sp.running||!sp.q)return
+  sp.answered++
+  let ok=false
+  if(sp.mode===2){
+   ok=String(val||'').trim().toLowerCase()===sp.q.w.en.toLowerCase()
+  }else{
+   ok=sp.q.opts[val]?.en===sp.q.w.en
+  }
+  if(ok){
+   sp.right++
+   sp.combo++
+   if(sp.combo>sp.bestCombo)sp.bestCombo=sp.combo
+   const mult=sp.combo>=6?3:sp.combo>=3?2:1
+   sp.score+=10*mult
+  }else{
+   sp.combo=0
+  }
+  _wsNextQ()
+ }
+
+ function _wsFinish(){
+  const sp=state.sprint
+  if(!sp)return
+  if(sp.timer){clearInterval(sp.timer);sp.timer=null}
+  sp.running=false
+  const prevBest=Number(learning.sprintBest||0)
+  const isNew=sp.score>prevBest
+  if(isNew)learning.sprintBest=sp.score
+  saveLearning(sp.right>0)
+  const acc=sp.answered?Math.round(100*sp.right/sp.answered):0
+  if(el('sprintBox'))el('sprintBox').innerHTML=`
+   <div class="featBadge">${isNew?'🎉 Kỷ lục mới!':'Hết giờ · 60 giây'}</div>
+   <h2 style="margin:10px 0">${sp.score} điểm</h2>
+   <p>Đúng <b>${sp.right}/${sp.answered}</b> câu (${acc}%) · Combo cao nhất <b>${sp.bestCombo}</b> · Kỷ lục: <b>${Math.max(prevBest,sp.score)}</b> điểm</p>
+   <div class="filters" style="margin-top:14px">
+    <button type="button" class="primary" onclick="lingoFeatures._wsStart()">Chơi lại 60 giây ${arrow}</button>
+    <button type="button" onclick="show(3)">Xem tiến độ</button>
+   </div>
+  `
+ }
+
  return {
   dailySession,_playSessionAudio,_answerSession,_nextSession,
   handsFree,_hfToggle,_hfStep,_hfOpt,
@@ -1254,6 +1691,12 @@ const lingoFeatures=(()=>{
   analyticsHTML,computeSkills,useStreakFreeze,setWeeklyGoal,drillTopErrors,
   roleplay,_rpPick,_rpToggleTimer,
   quickSync,_copySync,_applySync,encodeSyncPayload,decodeSyncPayload,
+  onboarding,onboardingBannerHTML,hubSwitcherHTML,_obPick,_obDone,_obDismiss,
+  highlightReading,clearHighlights,
+  saveToFsrs,
+  examWeaknessHTML,examWeaknessDrill,
+  customAudioLab,_caLoadAudio,_caLoadSub,_caParseText,_caRate,_caSetLoop,_caSeek,_caToggleHide,_caCheckDictation,_caSendPron,
+  wordSprint,_wsStart,_wsPlay,_wsAnswer,_wsFinish,
   stopAll
  }
 })()
