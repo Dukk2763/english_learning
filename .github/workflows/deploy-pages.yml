@@ -1,0 +1,63 @@
+name: Test & Deploy GitHub Pages
+
+on:
+  push:
+    branches:
+      - dev
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: deploy-pages
+  cancel-in-progress: true
+
+jobs:
+  test-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout dev
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright & Chromium
+        run: |
+          python -m pip install --upgrade pip playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Run Node unit tests
+        run: node test.cjs
+
+      - name: Prepare gh-pages worktree
+        run: |
+          git fetch origin gh-pages:gh-pages
+          mkdir -p .test-tools/pages
+          git worktree add .test-tools/pages/english_learning gh-pages
+
+      - name: Build and verify Pages bundle
+        run: python -X utf8 build-pages.py
+
+      - name: Commit and push gh-pages if changed
+        run: |
+          cd .test-tools/pages/english_learning
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to publish."
+          else
+            git commit -m "chore(pages): auto-deploy from dev (${GITHUB_SHA::7})"
+            git push origin gh-pages
+          fi

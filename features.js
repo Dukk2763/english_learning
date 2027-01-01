@@ -1684,6 +1684,55 @@ const lingoFeatures=(()=>{
   `
  }
 
+ // ==========================================================================
+ // 13. REAL-DEVICE COMPATIBILITY CHECKER
+ // ==========================================================================
+ function deviceCheck(){
+  const swOk='serviceWorker' in navigator
+  const standalone=Boolean(window.matchMedia?.('(display-mode: standalone)').matches||navigator.standalone)
+  const idbOk='indexedDB' in window
+  const ttsOk='speechSynthesis' in window
+  const srOk=Boolean(window.SpeechRecognition||window.webkitSpeechRecognition)
+  const msOk='mediaSession' in navigator
+  const camOk=Boolean(navigator.mediaDevices?.getUserMedia)
+  const qrNative='BarcodeDetector' in window
+  const row=(name,ok,detail,tip='')=>`<div class="item" style="margin:8px 0;align-items:flex-start"><span style="flex:1"><b>${name}</b><small>${detail}</small>${tip?`<small style="opacity:.85">${tip}</small>`:''}</span><span class="pill" style="--bg:${ok?'#e2f8eb':'#fff0ed'};--ink:${ok?'#0d6b4d':'#a83b28'}">${ok?'Sẵn sàng':'Hạn chế'}</span></div>`
+  const voices=ttsOk?(speechSynthesis.getVoices()||[]).filter(v=>/^en\b/i.test(v.lang)):[]
+  const html=`
+   <p>Kiểm tra nhanh khả năng hỗ trợ ngoại tuyến, giọng đọc, micro và đồng bộ trên trình duyệt hiện tại.</p>
+   ${row('Cài đặt PWA & Ngoại tuyến',swOk,swOk?(standalone?'Đang chạy dạng ứng dụng cài đặt (Standalone) · Có Service Worker':'Trình duyệt hỗ trợ Service Worker (có thể chọn "Thêm vào Màn hình chính")'):'Trình duyệt không hỗ trợ Service Worker',swOk?'':'Mở bằng Chrome, Edge hoặc Safari mới hơn để lưu bài học ngoại tuyến.')}
+   <div id="dcStorage">${row('Bộ nhớ ngoại tuyến & IndexedDB',idbOk,idbOk?'IndexedDB sẵn sàng · Đang đo dung lượng còn trống…':'Không có IndexedDB','')}</div>
+   <div id="dcVoices">${row('Giọng đọc tiếng Anh (TTS)',ttsOk&&voices.length>0,ttsOk?(voices.length?`Tìm thấy ${voices.length} giọng tiếng Anh (${esc(voices.slice(0,3).map(v=>v.lang).join(', '))})`:'Có API đọc nhưng chưa tải danh sách giọng tiếng Anh'):'Trình duyệt không hỗ trợ SpeechSynthesis',ttsOk&&!voices.length?'Ứng dụng vẫn tự phát file MP3 thu sẵn của các bài học.':'')}</div>
+   ${row('Nhận diện giọng nói (Luyện phát âm)',srOk,srOk?'Hỗ trợ Web Speech API cho chấm điểm phát âm trực tiếp':'Trình duyệt chưa hỗ trợ Web Speech API',srOk?'':'Trên Safari/iOS hoặc Firefox, bạn vẫn có thể nghe mẫu và tự đối chiếu hoặc mở bằng Chrome/Edge.')}
+   ${row('Nghe rảnh tay (Media Session)',msOk,msOk?'Hỗ trợ điều khiển Phát/Tạm dừng ngoài màn hình khóa':'Không hỗ trợ nút điều khiển màn hình khóa','')}
+   ${row('Camera & Quét mã QR',camOk,camOk?(qrNative?'Hỗ trợ Camera + BarcodeDetector gốc':'Hỗ trợ Camera (dùng mã ngắn hoặc nhập ảnh nếu cần)'):'Không truy cập được Camera (cần HTTPS)',camOk?'':'Bạn luôn có thể đồng bộ bằng mã ngắn hoặc tệp JSON.')}
+   <div class="filters" style="margin-top:12px">
+    <button type="button" class="primary" onclick="speak('This device is ready for English practice.')">🔊 Thử giọng đọc tiếng Anh</button>
+    <button type="button" onclick="lingoFeatures.quickSync()">Mở đồng bộ QR / Mã ngắn</button>
+   </div>
+  `
+  if(typeof desk!=='undefined'&&desk.modal)desk.modal('Kiểm tra tương thích thiết bị',html)
+  else render('<div class="quiz">'+back('show(0)','Trang chủ')+heading('Kiểm tra tương thích thiết bị')+html+'</div>')
+  if(navigator.storage?.estimate){
+   navigator.storage.estimate().then(({usage=0,quota=0})=>{
+    const box=el('dcStorage')
+    if(!box)return
+    const mb=n=>(n/1048576).toFixed(1)
+    const pct=quota?Math.round(usage*100/quota):0
+    box.innerHTML=row('Bộ nhớ ngoại tuyến & IndexedDB',idbOk&&quota>50*1048576,`Đã dùng ${mb(usage)} MB / ${mb(quota)} MB (${pct}%) · IndexedDB ${idbOk?'bật':'tắt'}`,quota&&quota<50*1048576?'Dung lượng còn ít, nên giải phóng bộ nhớ trước khi tải gói audio lớn.':'Đủ dung lượng cho dữ liệu học và bộ nhớ đệm ngoại tuyến.')
+   }).catch(()=>{})
+  }
+  if(ttsOk&&!voices.length){
+   const refresh=()=>{
+    const list=(speechSynthesis.getVoices()||[]).filter(v=>/^en\b/i.test(v.lang))
+    const box=el('dcVoices')
+    if(box&&list.length)box.innerHTML=row('Giọng đọc tiếng Anh (TTS)',true,`Tìm thấy ${list.length} giọng tiếng Anh (${esc(list.slice(0,3).map(v=>v.lang).join(', '))})`,'')
+   }
+   setTimeout(refresh,400)
+   speechSynthesis.addEventListener?.('voiceschanged',refresh,{once:true})
+  }
+ }
+
  return {
   dailySession,_playSessionAudio,_answerSession,_nextSession,
   handsFree,_hfToggle,_hfStep,_hfOpt,
@@ -1697,6 +1746,7 @@ const lingoFeatures=(()=>{
   examWeaknessHTML,examWeaknessDrill,
   customAudioLab,_caLoadAudio,_caLoadSub,_caParseText,_caRate,_caSetLoop,_caSeek,_caToggleHide,_caCheckDictation,_caSendPron,
   wordSprint,_wsStart,_wsPlay,_wsAnswer,_wsFinish,
+  deviceCheck,
   stopAll
  }
 })()

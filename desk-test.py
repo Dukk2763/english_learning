@@ -19,7 +19,7 @@ with sync_playwright() as pw:
     ev("desk.home();desk.search();el('studyQuery').value='apple';el('studyQuery').dispatchEvent(new Event('input'))")
     assert ev("desk.hits[0].title.toLowerCase()==='apple'")
     ev("desk.dialog.close();examHome();desk.examTab(2)")
-    assert ev("main.querySelectorAll('[data-paper=\"2\"]:not([hidden])').length===21")
+    assert ev("main.querySelectorAll('[data-paper=\"2\"]:not([hidden])').length===tests.filter((_,i)=>!isToe(i)).length && tests.filter((_,i)=>!isToe(i)).length>=21")
     ev("desk.home();desk.chart();el('chartDraft').value='Draft in progress';el('chartDraft').oninput();desk.dialog.close()")
     ev("localStorage['lingo:/thi-thpt/2020:practice1']='{}';localStorage['lingo:/thi-thpt/2020/goc']='{}';localStorage.secret='secret'")
     with page.expect_download() as download:
