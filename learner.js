@@ -16,7 +16,7 @@ const due=w=>learning.cards[w.key]?.day<=dayKey()
 const clips=study.flatMap((l,i)=>l.audio?l.audio.split('|').map((text,k)=>({l,text,path:'audio/p-'+i+'-'+k+'.mp3',k})):[])
 function panelPage(path,title,body){
  page=7;visit('/tu-hoc'+path,title)
- render('<div class="quiz">'+(path?back('show(7)','Góc tự học'):'')+heading(title)+body+'</div>')
+ render('<div class="quiz'+(path?'':' hubWide')+'">'+(path?back('show(7)','Góc tự học'):'')+heading(title)+body+'</div>')
 }
 function daily(){
  const n=learning.days[dayKey()]||0
@@ -51,8 +51,8 @@ function learnHome(){
   ]]
  ]
  const switcher=typeof lingoFeatures!=='undefined'?lingoFeatures.hubSwitcherHTML('learn'):''
- const html=groups.map(([title,rows])=>`<h3 style="margin:20px 0 8px">${title}</h3>`+rows.map(([n,h,f],i)=>`<button class="item" onclick="${f}"><b>${String(i+1).padStart(2,'0')}</b><span>${n}<small>${h}</small></span>${arrow}</button>`).join('')).join('')
- panelPage('','Góc tự học',switcher+hub()+daily()+html)
+ const html=groups.map(([title,rows])=>`<h3 style="margin:20px 0 8px">${title}</h3><div class="learnGrid">`+rows.map(([n,h,f],i)=>`<button class="item" onclick="${f}"><b>${String(i+1).padStart(2,'0')}</b><span>${n}<small>${h}</small></span>${arrow}</button>`).join('')+'</div>').join('')
+ panelPage('','Góc tự học',switcher+'<p class="small" style="margin:-6px 0 12px">Luyện tập theo phiên thông minh, phát âm, phản xạ, nghe rảnh tay và ôn tập cốt lõi.</p>'+daily()+html)
 }
 function starButton(k){
  return `<button class="link" aria-pressed="${!!learning.stars[k]}" onclick="toggleStar(${k},this)">${learning.stars[k]?'★ Đã lưu':'☆ Lưu từ'}</button>`
