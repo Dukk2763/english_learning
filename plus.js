@@ -781,6 +781,7 @@ function frontPage(total,next){
  <div class="startLine"><button class="primary active" onclick="${open}">${total||zeroCount()?'Tiếp tục học':'Học bài đầu'} ${arrow}</button>${link('Kiểm tra đầu vào','placement()')}</div></div>
  <figure><img src="photos/10170.jpg" alt="Một cuốn sách đang mở"><figcaption><button onclick="picListen(170)" aria-label="Nghe phát âm book"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9v6h4l5 4V5L7 9H3Zm13-1q4 4 0 8m3-11q7 7 0 14"/></svg>book <span>/${picWords[170].ipa}/</span></button><button onclick="picTopic(17)">${picWords[170].vi} ${arrow}</button></figcaption></figure>
  </section>
+ ${typeof lingoFeatures!=='undefined'?lingoFeatures.onboardingBannerHTML():''}
  <div class="contents"><section><div class="row"><h2>Khóa học</h2>${link('Xem tất cả','show(1)')}</div>
  ${tracks.map(([name,level,fn,done,n],i)=>`<button class="courseLine" onclick="${fn}"><span>0${i+1}</span><div><b>${name}</b><small>${level}</small><progress aria-label="Tiến độ ${name}" value="${done}" max="${n}"></progress></div><small>${done?done+'/':''}${n} ${i?'phần':'bài'}</small>${arrow}</button>`).join('')}</section>
  <section><div class="row"><h2>Tự học</h2>${link('Bảng học tập','lab()')}</div>
@@ -2153,7 +2154,7 @@ function saveGloss(button){
 function entryHTML(w){
  if(w.unit!=null&&w.local)return '<section class="entry">'+studyHub.phraseRow(w)+'</section>'
  if(w.local)return `<section class="entry"><div class="entryTop"><div><h2 lang="en">${safe(w.en)}</h2><strong>${safe(w.vi)}</strong></div></div>
- <div class="wordActions"><button onclick="speak(this.closest('.entry').querySelector('h2').textContent)">▷ Nghe từ</button><button onclick="saveGloss(this)">☆ Lưu từ</button></div>
+ <div class="wordActions"><button onclick="speak(this.closest('.entry').querySelector('h2').textContent)">▷ Nghe từ</button><button onclick="saveGloss(this)">☆ Lưu từ</button><button onclick="lingoFeatures.saveToFsrs(this)">+ FSRS</button></div>
  ${w.example?`<div class="sentenceBlock"><button lang="en" onclick="speak(this.textContent)">${safe(w.example)}</button></div>`:''}
  ${lexDetails(w.en,true)}</section>`
  const id=w.photo
@@ -2163,7 +2164,7 @@ function entryHTML(w){
  return `<section class="entry"><div class="entryTop"><div><h2 lang="en">${safe(w.en)}</h2>
  <div class="phonetic">${w.ipa?'/'+safe(w.ipa)+'/':''} ${type}</div><strong>${safe(w.vi)}</strong></div>
  ${id==null?'':`<img src="${pictureArt[id]}" alt="${safe(w.vi)}">`}</div>
- <div class="wordActions"><button onclick="${sound}">${audio} Nghe</button>${starButton(w.key)}</div>
+ <div class="wordActions"><button onclick="${sound}">${audio} Nghe</button>${starButton(w.key)}<button onclick="lingoFeatures.saveToFsrs(this)">+ FSRS</button></div>
  <div class="sentenceBlock"><button lang="en" onclick="${id==null?`speak(deck[${w.key}].example)`:`picListen(${id},'example')`}">${safe(w.example)} ${audio}</button>${id!=null?`<p>${safe(pictureTranslations[id])}</p>`:w.translation?`<p>${safe(w.translation)}</p>`:''}</div>
  ${w.topic.tip?safe(w.topic.tip):lexDetails(w.en,true)}
  ${id!=null?`<details><summary>Báo lỗi thẻ</summary>${actions([['Ảnh sai nghĩa','flagPic('+id+',0,this)'],['Dịch chưa chuẩn','flagPic('+id+',1,this)']])}</details>`:''}</section>`

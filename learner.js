@@ -28,11 +28,14 @@ function learnHome(){
  const groups=[
   ['Luyện tập thông minh',[
    ['Phiên học thông minh 15 phút','Tự gom thẻ đến hạn, bài học và luyện nghe theo điểm yếu','lingoFeatures.dailySession()'],
+   ['Word Sprint · Thử thách 60 giây','Phản xạ từ vựng tốc độ cao có điểm combo và kỷ lục cá nhân','lingoFeatures.wordSprint()'],
    ['Chế độ Nghe rảnh tay','Phát liên tục kiểu podcast, hỗ trợ nút tai nghe Bluetooth','lingoFeatures.handsFree()'],
+   ['Phòng nghe Audio & Phụ đề cá nhân','Tải file .mp3/.wav + .srt/.vtt riêng để lặp A–B và chép chính tả','lingoFeatures.customAudioLab()'],
    ['Chấm phát âm từng từ','Tô màu từng từ đúng/sai bằng micro trình duyệt, không cần AI','lingoFeatures.pronounce()'],
    ['Hội thoại phản xạ (Offline)','6 tình huống giao tiếp rẽ nhánh có đếm giờ phản xạ','lingoFeatures.roleplay()']
   ]],
   ['Ôn tập cốt lõi',[
+   ['Thiết lập lộ trình (3 bước)','Chọn mục tiêu (Mất gốc / TOEIC / IELTS / THPT) & nhịp học hằng ngày','lingoFeatures.onboarding()'],
    ['Kiểm tra đầu vào','15 câu ngữ pháp · Gợi ý bài cần học','placement()'],
    ['Thẻ ghi nhớ',`${deck.length.toLocaleString("vi-VN")} thẻ · ${flashTopics.length} chủ đề · Ôn theo lịch`,'flashHome()'],
    ['Sổ câu sai','Làm lại từng câu chưa nắm vững','mistakes()'],
@@ -47,8 +50,9 @@ function learnHome(){
    ['Thử thách cùng bạn','Nhiệm vụ và xếp hạng theo nhóm',"lab('friends')"]
   ]]
  ]
+ const switcher=typeof lingoFeatures!=='undefined'?lingoFeatures.hubSwitcherHTML('learn'):''
  const html=groups.map(([title,rows])=>`<h3 style="margin:20px 0 8px">${title}</h3>`+rows.map(([n,h,f],i)=>`<button class="item" onclick="${f}"><b>${String(i+1).padStart(2,'0')}</b><span>${n}<small>${h}</small></span>${arrow}</button>`).join('')).join('')
- panelPage('','Góc tự học',hub()+daily()+html)
+ panelPage('','Góc tự học',switcher+hub()+daily()+html)
 }
 function starButton(k){
  return `<button class="link" aria-pressed="${!!learning.stars[k]}" onclick="toggleStar(${k},this)">${learning.stars[k]?'★ Đã lưu':'☆ Lưu từ'}</button>`
