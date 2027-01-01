@@ -851,6 +851,150 @@ const lingoFeatures=(()=>{
       {en:'Okay, eat one pill.',score:0,tip:'Dùng “take a tablet/pill”, không dùng “eat”.'}
      ]}
    ]
+  },
+  {
+   title:'Đổi trả hàng & Khiếu nại',
+   role:'Customer Service',
+   turns:[
+    {bot:'Hello, Customer Care speaking. How can I assist you today?',vi:'Xin chào, bộ phận Chăm sóc khách hàng nghe đây. Tôi có thể hỗ trợ gì ạ?',
+     opts:[
+      {en:'Hi, I ordered a headset last week, but it arrived with a cracked charger.',score:2,tip:'Nêu rõ sản phẩm, thời điểm mua và lỗi cụ thể ngay câu mở đầu.'},
+      {en:'My order is broken, I want change.',score:1,tip:'Hiểu ý nhưng nên dùng “damaged/faulty” và “exchange it” hoặc “request a replacement”.'},
+      {en:'Bad product, give money back now.',score:0,tip:'Quá gay gắt và thiếu thông tin đơn hàng.'}
+     ]},
+    {bot:'I’m really sorry about that. Could you share your order number so I can look it up?',vi:'Rất xin lỗi bạn vì sự cố này. Bạn cho tôi mã đơn hàng để kiểm tra nhé?',
+     opts:[
+      {en:'Sure, the order number is 48219. Would you prefer a replacement or a refund?',score:1,tip:'Đưa mã đơn tốt nhưng câu hỏi cuối bị ngược vai (nhân viên mới là người hỏi bạn).'},
+      {en:'Of course, it’s 48219. I’d prefer a replacement if it’s in stock.',score:2,tip:'Cung cấp mã đơn gọn gàng và nêu luôn phương án mong muốn một cách lịch sự.'},
+      {en:'Number 48219. Fix quick.',score:0,tip:'Thiếu lịch sự và chưa nói rõ muốn đổi mới hay hoàn tiền.'}
+     ]},
+    {bot:'We have it in stock and will ship a new one free of charge tomorrow.',vi:'Bên tôi còn hàng và sẽ gửi đổi mới miễn phí vào ngày mai ạ.',
+     opts:[
+      {en:'That sounds great. Do I need to return the damaged item as well?',score:2,tip:'Câu hỏi nối tiếp rất thực tế và tự nhiên.'},
+      {en:'Okay, thanks. Send old back?',score:1,tip:'Nên nói đủ câu “Should I send the damaged one back?”'},
+      {en:'Good, bye.',score:0,tip:'Chưa xác nhận quy trình hoàn trả hàng lỗi.'}
+     ]}
+   ]
+  },
+  {
+   title:'Thương lượng lương & Offer',
+   role:'HR Manager',
+   turns:[
+    {bot:'We’d love to offer you the position with a starting salary of 18 million VND per month.',vi:'Chúng tôi rất muốn mời bạn nhận vị trí này với mức lương khởi điểm 18 triệu/tháng.',
+     opts:[
+      {en:'Thank you for the offer—I’m excited about the role. Based on my experience, is there room to consider 21 million?',score:2,tip:'Cảm ơn trước, bày tỏ hào hứng rồi đề xuất mức mong muốn kèm cơ sở kinh nghiệm — chuẩn mẫu thương lượng.'},
+      {en:'Thanks, I want 21 million.',score:1,tip:'Hơi thẳng quá; nên thêm lý do kinh nghiệm và dùng câu hỏi mở “Is there any flexibility…?”'},
+      {en:'Too low. I cannot work for 18 million.',score:0,tip:'Quá cứng nhắc, dễ đóng cửa đàm phán.'}
+     ]},
+    {bot:'Our budget for this band tops out at 20 million, plus a quarterly performance bonus.',vi:'Ngân sách bậc này tối đa là 20 triệu, cộng thưởng hiệu suất theo quý.',
+     opts:[
+      {en:'I appreciate the transparency. Could you share how the quarterly bonus is calculated?',score:2,tip:'Rất chuyên nghiệp! Hỏi rõ cơ chế thưởng trước khi chốt.'},
+      {en:'Okay, how much is bonus?',score:1,tip:'Đúng ý nhưng thiếu mạo từ “the bonus” và hơi ngắn.'},
+      {en:'No bonus, give cash.',score:0,tip:'Nên lắng nghe tổng thu nhập (total compensation) một cách chuyên nghiệp.'}
+     ]},
+    {bot:'The bonus averages one month’s salary per year. Would you like a couple of days to review the written offer?',vi:'Thưởng trung bình khoảng 1 tháng lương/năm. Bạn có muốn vài ngày để xem thư mời chính thức không?',
+     opts:[
+      {en:'Yes, please. I’ll review the details and get back to you by Thursday.',score:2,tip:'Chốt mốc phản hồi cụ thể (“get back to you by Thursday”) rất đáng tin cậy.'},
+      {en:'Okay, I answer later.',score:1,tip:'Nên dùng “I’ll get back to you” kèm ngày cụ thể.'},
+      {en:'Send email fast.',score:0,tip:'Thiếu lịch sự trong giao tiếp nhân sự.'}
+     ]}
+   ]
+  },
+  {
+   title:'Hỏi đáp sau thuyết trình (Q&A)',
+   role:'Client',
+   turns:[
+    {bot:'Thanks for the presentation. How long will it take to roll out this system across all branches?',vi:'Cảm ơn bài thuyết trình. Mất bao lâu để triển khai hệ thống này cho toàn bộ chi nhánh?',
+     opts:[
+      {en:'Great question. We plan a two-week pilot first, followed by a full rollout within two months.',score:2,tip:'Cấu trúc trả lời Q&A chuẩn mực: ghi nhận câu hỏi + chia giai đoạn rõ ràng.'},
+      {en:'About two months maybe.',score:1,tip:'Đúng ý nhưng “maybe” tạo cảm giác thiếu chắc chắn.'},
+      {en:'I am not sure how long.',score:0,tip:'Nếu chưa chắc, hãy nói “I’ll confirm the exact timeline with our ops team and follow up by email.”'}
+     ]},
+    {bot:'What happens if our staff struggle to adapt during the first week?',vi:'Chuyện gì xảy ra nếu nhân viên bên tôi gặp khó khăn thích nghi trong tuần đầu?',
+     opts:[
+      {en:'We’ll provide hands-on training sessions and a dedicated support hotline throughout the first month.',score:2,tip:'Nêu giải pháp cụ thể giúp khách hàng yên tâm (“hands-on training”, “dedicated hotline”).'},
+      {en:'Don’t worry, it is very easy to use.',score:1,tip:'Hơi chủ quan; nên nêu rõ cơ chế hỗ trợ đi kèm.'},
+      {en:'They must read manual.',score:0,tip:'Nghe thiếu tinh thần hỗ trợ khách hàng.'}
+     ]},
+    {bot:'That sounds reassuring. Can you send us the slide deck after this meeting?',vi:'Nghe rất yên tâm. Bạn gửi bộ slide cho chúng tôi sau cuộc họp này nhé?',
+     opts:[
+      {en:'Certainly—I’ll email the slides along with a summary of today’s Q&A this afternoon.',score:2,tip:'Chuyên nghiệp và tạo thiện cảm khi chủ động gửi kèm tóm tắt Q&A.'},
+      {en:'Yes, I send you tonight.',score:1,tip:'Thiếu “will”: “Yes, I’ll send it to you this evening.”'},
+      {en:'Okay, later.',score:0,tip:'Quá cộc lốc khi chốt với khách hàng.'}
+     ]}
+   ]
+  },
+  {
+   title:'Đặt bàn nhà hàng & Gọi món',
+   role:'Waiter',
+   turns:[
+    {bot:'Good evening! Welcome to Green Leaf Bistro. Do you have a reservation?',vi:'Chào buổi tối! Chào mừng đến Green Leaf Bistro. Bạn đã đặt bàn trước chưa?',
+     opts:[
+      {en:'No, we don’t—would you have a table for two near the window?',score:2,tip:'Tự nhiên, lịch sự và nêu rõ yêu cầu chỗ ngồi.'},
+      {en:'No booking. Two people please.',score:1,tip:'Hiểu ý nhưng nên nói thành câu đầy đủ “A table for two, please.”'},
+      {en:'I want sit two chairs.',score:0,tip:'Trong nhà hàng luôn dùng “a table for two”, không dùng “two chairs”.'}
+     ]},
+    {bot:'Right this way! Are you ready to order, or do you need a few more minutes?',vi:'Mời bạn lối này! Bạn sẵn sàng gọi món chưa hay cần thêm vài phút?',
+     opts:[
+      {en:'We’re ready, thanks. I’ll have the grilled salmon, and my friend would like the mushroom pasta.',score:2,tip:'Mẫu “I’ll have…” và “would like…” chuẩn 100% khi gọi món.'},
+      {en:'Ready. One fish and one pasta.',score:1,tip:'Hơi cộc; thêm “please” và tên món cụ thể sẽ lịch sự hơn.'},
+      {en:'Bring food now.',score:0,tip:'Quá mệnh lệnh và chưa nêu tên món.'}
+     ]},
+    {bot:'Would you like anything to drink with your meal?',vi:'Bạn có muốn gọi thêm đồ uống dùng kèm bữa ăn không?',
+     opts:[
+      {en:'Just two glasses of sparkling water with lemon, please.',score:2,tip:'Cực kỳ tự nhiên và chuẩn từ vựng nhà hàng.'},
+      {en:'Two water, please.',score:1,tip:'“water” không đếm được; hãy nói “two glasses/bottles of water”.'},
+      {en:'No drink, I full.',score:0,tip:'Nên nói “Just tap water for now, thank you.”'}
+     ]}
+   ]
+  },
+  {
+   title:'Thuê nhà & Trao đổi chủ nhà',
+   role:'Landlord',
+   turns:[
+    {bot:'Thanks for coming to view the apartment. What do you think of the space so far?',vi:'Cảm ơn bạn đã đến xem căn hộ. Bạn thấy không gian đến giờ thế nào?',
+     opts:[
+      {en:'It’s very bright and quiet. Are utilities like water and internet included in the monthly rent?',score:2,tip:'Khen lịch sự rồi hỏi thẳng chi phí thực tế (“utilities”, “monthly rent”).'},
+      {en:'Nice room. Water and wifi free?',score:1,tip:'Nên hỏi “Are water and Wi-Fi included in the rent?”'},
+      {en:'Okay, how much all money?',score:0,tip:'Nên dùng “What are the total monthly costs?”'}
+     ]},
+    {bot:'Water and building fees are included, while electricity and internet are billed separately.',vi:'Nước và phí quản lý đã bao gồm, còn điện và mạng tính riêng.',
+     opts:[
+      {en:'That makes sense. What are the deposit terms and minimum lease length?',score:2,tip:'Hỏi đúng 2 điểm quan trọng nhất khi thuê nhà (“deposit”, “lease length”).'},
+      {en:'How many months I must stay?',score:1,tip:'Nên hỏi “What is the minimum lease term?”'},
+      {en:'Okay, pay deposit when?',score:0,tip:'Hỏi đầy đủ “How much is the security deposit?”'}
+     ]},
+    {bot:'One month’s deposit and a six-month minimum lease. Would you like to move in next month?',vi:'Cọc 1 tháng và hợp đồng tối thiểu 6 tháng. Bạn muốn chuyển vào tháng tới chứ?',
+     opts:[
+      {en:'Yes, if everything checks out, I’d be ready to sign the lease and move in on the first.',score:2,tip:'Chốt lịch rõ ràng và tự nhiên (“on the first”).'},
+      {en:'Yes, I come next month.',score:1,tip:'Dùng “move in” thay cho “come” khi nói về chuyển vào nhà mới.'},
+      {en:'Okay, give key.',score:0,tip:'Cần xác nhận ký hợp đồng trước khi nhận chìa khóa.'}
+     ]}
+   ]
+  },
+  {
+   title:'Xử lý sự cố kỹ thuật / IT',
+   role:'IT Specialist',
+   turns:[
+    {bot:'Hi, IT Helpdesk here. Could you describe the issue you’re experiencing?',vi:'Xin chào, bộ phận Hỗ trợ IT nghe đây. Bạn mô tả lỗi đang gặp phải nhé?',
+     opts:[
+      {en:'Since this morning, my laptop keeps disconnecting from the office VPN whenever I open the shared drive.',score:2,tip:'Mô tả cực rõ thời điểm, triệu chứng và hành động gây lỗi.'},
+      {en:'My computer internet broken.',score:1,tip:'Hơi chung chung; nên nói rõ lỗi mạng Wi-Fi hay VPN.'},
+      {en:'Fix laptop please, not work.',score:0,tip:'Thiếu thông tin để IT chẩn đoán sự cố.'}
+     ]},
+    {bot:'Have you tried restarting the VPN client or switching to the backup server?',vi:'Bạn đã thử khởi động lại ứng dụng VPN hoặc chuyển sang máy chủ dự phòng chưa?',
+     opts:[
+      {en:'I restarted the app twice, but I haven’t tried the backup server yet—could you walk me through it?',score:2,tip:'Báo rõ bước đã thử và nhờ hướng dẫn (“walk me through it”) rất tự nhiên.'},
+      {en:'Yes restart already, still error.',score:1,tip:'Thiếu chủ ngữ/trợ động từ: “I’ve already restarted it, and the error persists.”'},
+      {en:'No, I do not know.',score:0,tip:'Nên nói rõ mình chưa thử và nhờ hướng dẫn từng bước.'}
+     ]},
+    {bot:'Sure! Open Settings, choose “Asia-2 Backup”, and click Reconnect. Let me know if it holds.',vi:'Được chứ! Mở Settings, chọn “Asia-2 Backup” rồi bấm Reconnect. Báo mình nếu kết nối ổn nhé.',
+     opts:[
+      {en:'That worked—the shared drive loaded right away. Thanks a lot for your help!',score:2,tip:'Xác nhận đã khắc phục thành công và cảm ơn gọn gàng.'},
+      {en:'Okay, working now, bye.',score:1,tip:'Ổn nhưng nên nói lời cảm ơn lịch sự hơn.'},
+      {en:'Yes, done.',score:0,tip:'Nên xác nhận cụ thể xem lỗi đã hết hẳn chưa.'}
+     ]}
+   ]
   }
  ]
 
@@ -2208,6 +2352,138 @@ const lingoFeatures=(()=>{
   vocabExchange()
  }
 
+ // ==========================================================================
+ // 17. GRAMMAR CHEAT-SHEET (QUICK EXAM REFERENCE)
+ // ==========================================================================
+ const _grammarTabs=[
+  {
+   title:'12 Thì tiếng Anh',
+   rows:[
+    ['Hiện tại đơn','S + V(s/es) · do/does','Thói quen, sự thật hiển nhiên, lịch trình cố định · always, usually, every day','The train leaves at 7:30 every morning.'],
+    ['Hiện tại tiếp diễn','S + am/is/are + V-ing','Đang xảy ra lúc nói, kế hoạch đã chốt gần · now, at the moment, Look!','She is preparing the quarterly report right now.'],
+    ['Hiện tại hoàn thành','S + have/has + V3','Bắt đầu ở quá khứ kéo tới hiện tại / kinh nghiệm · since, for, already, yet, just, recently','We have worked together since 2022.'],
+    ['HT hoàn thành tiếp diễn','S + have/has + been + V-ing','Nhấn mạnh tính liên tục của hành động tới hiện tại · for 2 hours, all morning','He has been studying English for three hours.'],
+    ['Quá khứ đơn','S + V2/ed · did','Đã xảy ra và chấm dứt hẳn trong quá khứ · yesterday, ago, last…, in 2020','They launched the new branch last October.'],
+    ['Quá khứ tiếp diễn','S + was/were + V-ing','Đang diễn ra tại 1 thời điểm quá khứ / bị xen ngang · at 8 PM yesterday, while, when','I was reading when the phone rang.'],
+    ['Quá khứ hoàn thành','S + had + V3','Xảy ra TRƯỚC một hành động quá khứ khác · before, after, by the time + QKĐ','By the time we arrived, the meeting had started.'],
+    ['QK hoàn thành tiếp diễn','S + had + been + V-ing','Kéo dài liên tục trước 1 mốc quá khứ · for… before + QKĐ','She had been waiting for an hour before the bus came.'],
+    ['Tương lai đơn','S + will + V0','Quyết định tức thời, dự đoán không căn cứ, lời hứa · tomorrow, next…, probably, think','I will email you the contract this afternoon.'],
+    ['Tương lai tiếp diễn','S + will be + V-ing','Đang diễn ra tại 1 thời điểm xác định trong tương lai · at this time tomorrow','At 9 AM tomorrow, we will be flying to Da Nang.'],
+    ['Tương lai hoàn thành','S + will have + V3','Hoàn tất TRƯỚC 1 mốc tương lai · by + mốc tương lai, by the end of…','By Friday, the team will have completed all tests.'],
+    ['TL hoàn thành tiếp diễn','S + will have been + V-ing','Nhấn mạnh thời lượng tính tới 1 mốc tương lai · by… for + khoảng thời gian','By June, she will have been teaching here for ten years.']
+   ]
+  },
+  {
+   title:'Điều kiện & Wish',
+   rows:[
+    ['Loại 0 (Sự thật)','If + HTĐ, HTĐ','Chân lý khoa học, thói quen luôn đúng','If you heat ice, it melts.'],
+    ['Loại 1 (Có thể xảy ra)','If + HTĐ, will/can/may + V0','Khả năng thực tế ở hiện tại hoặc tương lai','If it rains, we will hold the event indoors.'],
+    ['Loại 2 (Trái hiện tại)','If + QKĐ (were), would/could + V0','Giả định không có thật ở hiện tại','If I were you, I would accept the offer.'],
+    ['Loại 3 (Trái quá khứ)','If + QKHT (had V3), would have + V3','Tiếc nuối / giả định trái ngược quá khứ','If they had booked earlier, they would have saved 20%.'],
+    ['Hỗn hợp (3 → 2)','If + had V3, would + V0 (now)','Nguyên nhân quá khứ → kết quả ở hiện tại','If I had slept earlier last night, I wouldn’t be tired now.'],
+    ['Đảo ngữ Điều kiện','Should + S + V0 / Were + S + to V / Had + S + V3','Bỏ "If", đảo trợ động từ lên đầu (hay ra trong TOEIC/THPT)','Should you need help, please contact reception. / Had he known, he would have come.'],
+    ['Unless (= If… not)','Unless + mệnh đề khẳng định','Không dùng phủ định ngay sau Unless','You won’t pass unless you practice regularly.'],
+    ['Wish / If only','Wish + QKĐ (hiện tại) · QKHT (quá khứ) · would V0 (tương lai)','Ước trái thực tế hoặc phàn nàn','I wish I had more time. / I wish I had revised yesterday.']
+   ]
+  },
+  {
+   title:'Bị động & Nhờ vả',
+   rows:[
+    ['Công thức tổng quát','S + be (chia theo thì) + V3 (+ by O)','Nhấn mạnh đối tượng chịu tác động (rất quan trọng trong IELTS Process)','The bottles are sorted and melted at 1500°C.'],
+    ['HTĐ / QKĐ bị động','am/is/are + V3 · was/were + V3','Sự việc lặp lại hoặc đã xong trong quá khứ','The policy was updated last week.'],
+    ['Tiếp diễn bị động','am/is/are/was/were + being + V3','Đang được thực hiện','The main bridge is currently being repaired.'],
+    ['Hoàn thành bị động','have/has/had + been + V3','Đã được hoàn tất tính tới mốc thời gian','All applications have been reviewed by HR.'],
+    ['Động từ khuyết thiếu','can/must/should/will + be + V3','Nghĩa vụ, khả năng, dự đoán bị động','Safety helmets must be worn on site.'],
+    ['Thể nhờ vả (Causative)','have/get + sth + V3 · have sb V0 · get sb to-V','Nhờ/thuê ai làm gì (bẫy kinh điển TOEIC Part 5)','We had the air conditioner serviced yesterday.'],
+    ['Bị động tường thuật','It is said that… / S + is said + to V0 / to have V3','Dùng nhiều trong IELTS Writing & đề THPT','The museum is believed to have been built in 1890.']
+   ]
+  },
+  {
+   title:'Mệnh đề quan hệ',
+   rows:[
+    ['who / whom / whose','who (S người) · whom (O người) · whose + N (sở hữu)','Sau whose LUÔN là danh từ không có mạo từ','The candidate whose résumé stood out was hired.'],
+    ['which / that','which (vật) · that (người/vật, KHÔNG dùng sau dấu phẩy hoặc giới từ)','Dùng "that" sau so sánh nhất, only, all, something','This is the clearest explanation that I have ever read.'],
+    ['where / when / why','where (= in/at which) · when (= on/in which) · why (= for which)','Nếu câu sau thiếu chủ ngữ hoặc tân ngữ thì dùng which, KHÔNG dùng where','The city where I grew up / The city which I visited.'],
+    ['MĐQH nối cả câu',', which + V (số ít)','Thay cho cả mệnh đề phía trước (bắt buộc có dấu phẩy)','She finished the project early, which impressed the client.'],
+    ['Rút gọn chủ động','V-ing','Thay cho who/which + động từ chủ động','Passengers waiting for Flight 204 should go to Gate 5.'],
+    ['Rút gọn bị động','V3 / ed','Thay cho who/which + be + V3','The report submitted yesterday contains two errors.'],
+    ['Rút gọn với to-V','the first / second / last / only + N + to V0','Hay gặp trong đề THPT & IELTS Reading','He was the first engineer to solve the bug.']
+   ]
+  },
+  {
+   title:'Đảo ngữ & So sánh',
+   rows:[
+    ['Phủ định đầu câu','Never / Rarely / Seldom / Little + trợ ĐT + S + V','Đưa trạng từ phủ định lên đầu để nhấn mạnh','Rarely have I seen such consistent progress.'],
+    ['Vừa mới… thì…','Hardly/Scarcely + had + S + V3 + when + QKĐ · No sooner + had + S + V3 + than + QKĐ','Nhớ cặp: Hardly…when / No sooner…than','No sooner had we left the station than it poured.'],
+    ['Not only… but also','Not only + trợ ĐT + S + V, but S + also…','Đảo ngữ ở vế đầu khi Not only đứng đầu câu','Not only did sales rise, but customer retention also improved.'],
+    ['Only after / Only when','Only after + N/V-ing/clause + trợ ĐT + S + V','Đảo ngữ ở MỆNH ĐỀ CHÍNH (vế sau), không đảo ở vế Only','Only after checking the data did they spot the mistake.'],
+    ['So sánh kép','The + so sánh hơn + S + V, the + so sánh hơn + S + V','Càng… càng…','The more regularly you review, the longer you remember.'],
+    ['So…that / Such…that','so + adj/adv + that · such + (a/an) + adj + N + that','Quá… đến nỗi mà (nhớ danh từ đi với such)','It was such a clear guide that everyone followed easily.']
+   ]
+  },
+  {
+   title:'Bẫy TOEIC · IELTS · THPT',
+   rows:[
+    ['Although vs Despite','Although/Though/Even though + S + V · Despite/In spite of + N / V-ing','KHÔNG bao giờ viết "Despite of" hay "Although + V-ing"','Despite the heavy rain, the match continued.'],
+    ['Because vs Because of','Because/Since/As + S + V · Because of/Due to/Owing to + N / V-ing','Kiểm tra xem phía sau có động từ chia thì hay chỉ là cụm danh từ','The flight was delayed due to technical issues.'],
+    ['Used to vs Be used to','used to + V0 (đã từng) · be/get used to + V-ing/N (quen với)','Bẫy cực hay ra: có "be/get" phía trước thì dùng V-ing','She is used to speaking in front of large crowds.'],
+    ['Another / Other / Others','another + N số ít · other + N số nhiều · others (đại từ) · the other (cái còn lại)','Không bao giờ viết "others + N"','Some prefer tea, while others choose coffee.'],
+    ['Few / A few · Little / A little','few/a few + N đếm được số nhiều · little/a little + N không đếm được','Có "a" = tích cực (có một ít); không "a" = tiêu cực (hầu như không)','We have a little time left, so let’s review quickly.'],
+    ['Động từ + V-ing hay to-V','+ V-ing: avoid, enjoy, suggest, consider, mind, finish, postpone, admit · + to-V: decide, plan, offer, refuse, manage, afford, agree, promise','Cẩn thận "suggest + V-ing" (KHÔNG dùng suggest to V)','They suggested postponing the meeting until Friday.'],
+    ['Giới từ thời gian','in (tháng/năm/mùa) · on (ngày/thứ/ngày cụ thể) · at (giờ/dịp lễ) · by (trước hạn chót) · until (kéo dài tới lúc)','Phân biệt by (trước hạn) và until (liên tục tới mốc)','Submit the form by 5 PM. / The office stays open until 5 PM.']
+   ]
+  }
+ ]
+
+ function grammarSheet(tab=0){
+  stopAll()
+  tab=Math.max(0,Math.min(_grammarTabs.length-1,Math.floor(+tab)||0))
+  const cur=_grammarTabs[tab]
+  const tabsHtml=_grammarTabs.map((t,i)=>`<button type="button" class="${i===tab?'active':''}" onclick="lingoFeatures.grammarSheet(${i})">${esc(t.title)}</button>`).join('')
+  const renderRows=rows=>rows.map(([name,form,note,ex])=>`
+   <section class="panel gsRow" style="margin:10px 0;padding:14px 16px">
+    <div class="row" style="margin:0 0 6px"><b>${esc(name)}</b><code style="font-size:.9rem;color:var(--accent)">${esc(form)}</code></div>
+    <p style="margin:4px 0"><small>${esc(note)}</small></p>
+    <p lang="en" style="margin:6px 0 0"><em>${esc(ex)}</em> <button type="button" class="link" style="font-size:.86rem;margin-left:6px" onclick="speak('${esc(ex)}')">🔊 Nghe</button></p>
+   </section>
+  `).join('')
+  panelPage('/on-tu-ngu-phap','Bảng ôn tủ Ngữ pháp nhanh',`
+   <p class="small" style="margin:-4px 0 10px">Tổng hợp công thức cốt lõi và bẫy ngữ pháp hay gặp nhất trong TOEIC, IELTS và THPT — tiện tra nhanh 5 phút trước giờ thi.</p>
+   <input type="search" id="gsSearch" placeholder="Tìm nhanh trong cả 6 bảng (vd: despite, đảo ngữ, bị động, since, used to)…" aria-label="Tìm công thức ngữ pháp" oninput="lingoFeatures._gsFilter(this.value)">
+   <div class="filters" style="margin:12px 0">${tabsHtml}</div>
+   <div id="gsBody">
+    <h3 style="margin:8px 0">${esc(cur.title)} (${cur.rows.length} mục)</h3>
+    ${renderRows(cur.rows)}
+   </div>
+  `)
+  state.gsTab=tab
+ }
+
+ function _gsFilter(q){
+  const box=el('gsBody')
+  if(!box)return
+  const needle=String(q||'').trim().toLowerCase()
+  if(!needle){grammarSheet(state.gsTab||0);return}
+  const hits=[]
+  for(const t of _grammarTabs){
+   for(const row of t.rows){
+    if(row.some(c=>c.toLowerCase().includes(needle))||t.title.toLowerCase().includes(needle))hits.push([t.title,...row])
+   }
+  }
+  if(!hits.length){
+   box.innerHTML='<p>Không tìm thấy công thức khớp với “'+esc(q)+'”.</p>'
+   return
+  }
+  box.innerHTML=`<small>Tìm thấy ${hits.length} mục phù hợp</small>`+hits.map(([cat,name,form,note,ex])=>`
+   <section class="panel gsRow" style="margin:10px 0;padding:14px 16px">
+    <small style="color:var(--accent)">${esc(cat)}</small>
+    <div class="row" style="margin:2px 0 6px"><b>${esc(name)}</b><code style="font-size:.9rem;color:var(--accent)">${esc(form)}</code></div>
+    <p style="margin:4px 0"><small>${esc(note)}</small></p>
+    <p lang="en" style="margin:6px 0 0"><em>${esc(ex)}</em> <button type="button" class="link" style="font-size:.86rem;margin-left:6px" onclick="speak('${esc(ex)}')">🔊 Nghe</button></p>
+   </section>
+  `).join('')
+ }
+
  if(typeof setTimeout==='function')setTimeout(hydrateCustomWords,0)
 
  return {
@@ -2227,6 +2503,7 @@ const lingoFeatures=(()=>{
   analyzeWriting,renderWritingAnalysis,
   saveCurrentRecording,speakingJournal,_sjDelete,_sjDownload,
   vocabExchange,hydrateCustomWords,parseVocabText,_veExport,_veImportText,_veImportFile,_veClearCustom,
+  grammarSheet,_gsFilter,
   stopAll
  }
 })()
