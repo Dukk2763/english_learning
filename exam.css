@@ -1202,12 +1202,18 @@ html.night .hm1{background:#1d4239}html.night .hm2{background:#286858}html.night
 
 
 
-.studyToday{display:flex;align-items:center;gap:12px;padding-block:14px;flex-wrap:wrap;border-bottom:1px solid currentColor}
-.studyToday div{margin-right:auto}.studyToday small{display:block}
+.studyToday:not(.panel){display:flex;align-items:center;gap:10px 14px;padding:12px 16px;margin:14px 0 8px;flex-wrap:wrap;background:var(--raised);border:1px solid var(--edge);border-radius:14px}
+.studyToday:not(.panel)>div{margin-right:auto}
+.studyToday small{display:block}
 .studyToday button,.featCard button{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.studyToday:not(.panel) button.primary{margin-top:0;padding:10px 16px}
+main .studyToday.panel{display:grid;grid-template-columns:1fr auto;gap:10px 12px;align-items:center;padding:0;margin:20px 0 24px;background:transparent;border:0}
+main .studyToday.panel #learnTools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;width:100%;margin:0}
+main .studyToday.panel .toolGroup{margin-right:0;min-width:0}
+@media(max-width:940px){main .studyToday.panel #learnTools{grid-template-columns:1fr;gap:12px}}
 .featCard textarea,.featCard input[type=file]{max-width:100%;width:100%;font-size:16px}
 .updateLingo{position:fixed;bottom:calc(80px + env(safe-area-inset-bottom));right:12px;z-index:100;max-width:90vw}
-@media(max-width:600px){.studyToday{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.studyToday div{grid-column:1/-1}.featCard .filters>*{min-width:0;max-width:100%}}
+@media(max-width:600px){.studyToday:not(.panel){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.studyToday:not(.panel)>div{grid-column:1/-1}.featCard .filters>*{min-width:0;max-width:100%}}
 
 .sceneCard {display:flex; align-items:center; gap:1rem; margin:.75rem 0}
 .sceneCard img {width:min(34%,155px); height:auto; max-height:145px; object-fit:contain; border-radius:12px}
@@ -1235,4 +1241,35 @@ mark.examHl{background:#ffe57f;color:#1b1b1b;padding:0 2px;border-radius:3px}
  .split>.examJump{display:none}
  .split>.reading,.split>.answers{max-height:calc(100dvh - 165px);overflow-y:auto;padding-right:6px}
 }
+
+/* Decluttered UI: clean spacing, 2-column hubs, styled settings grid, compact progress & exam layouts */
+.bar nav button{padding-inline:4px;transition:color .15s}
+.quiz.hubWide{max-width:960px}
+.learnGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 18px}
+.learnGrid .item{margin:0;height:100%}
+@media(max-width:720px){.learnGrid{grid-template-columns:1fr}}
+.deskDataBtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 16px}
+@media(max-width:860px){.deskDataBtns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.deskDataBtns{grid-template-columns:1fr}}
+.deskDataBtns button{display:flex;align-items:center;justify-content:flex-start;gap:8px;padding:10px 14px;min-height:44px;border-radius:10px;background:var(--raised);border:1px solid var(--edge);color:var(--ink);font-size:.93rem;text-align:left;transition:border-color .15s,background .15s}
+.deskDataBtns button:hover{border-color:var(--accent);background:var(--wash)}
+html.night .deskDataBtns button{background:#1b333a;border-color:#35545c;color:#ebf6f3}
+html.night .deskDataBtns button:hover{background:#21443e;border-color:var(--accent)}
+.compactExtras{padding:12px 16px;margin:10px 0 14px}
+.compactExtras summary{color:var(--accent);font-size:.95rem}
+.compactExtras .filters{margin:10px 0 2px}
+.courseBreakdown{padding:14px 18px;margin:10px 0}
+.courseBreakdown>summary{display:flex;align-items:center;gap:10px;list-style:none}
+.courseBreakdown>summary::-webkit-details-marker{display:none}
+.courseBreakdown>summary::after{content:'▾';color:var(--muted);font-size:1.1rem;transition:transform .15s}
+.courseBreakdown[open]>summary::after{transform:rotate(180deg)}
+.courseBreakdown>summary small{margin:0 0 0 auto;color:var(--accent);white-space:nowrap}
+.studyTools{display:flex;justify-content:flex-end;gap:8px;margin:10px 0 4px}
+.studyTools button{padding:5px 10px;border-radius:8px;font-size:.86rem;color:var(--muted);border:1px solid transparent}
+.studyTools button:hover{color:var(--accent);background:var(--raised);border-color:var(--edge)}
+@media(min-width:1080px){
+ main:has(#examTabs) .testgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+ main:has(#examTabs) .testgrid>.panel{padding:16px 18px;gap:8px}
+}
+
 

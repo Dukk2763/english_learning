@@ -667,7 +667,7 @@ const lingoFeatures=(()=>{
     </div>
 
     <div class="radarGrid">
-     <svg viewBox="0 0 220 210" class="radarSvg" role="img" aria-label="Biểu đồ 4 kỹ năng">${rings}${axes}<polygon points="${poly}" class="radarArea"/>${labelsSvg}</svg>
+     <svg viewBox="-28 0 276 210" class="radarSvg" role="img" aria-label="Biểu đồ 4 kỹ năng">${rings}${axes}<polygon points="${poly}" class="radarArea"/>${labelsSvg}</svg>
      <div class="radarBars">
       <h4>Cân bằng 4 kỹ năng</h4>
       ${skills.map(s=>`<div class="skillRow"><span>${s.name}</span><b>${s.val}%</b><div class="track" style="margin:4px 0 8px"><div style="width:${s.val}%"></div></div></div>`).join('')}

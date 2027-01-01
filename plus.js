@@ -774,7 +774,8 @@ function frontPage(total,next){
  <div><b>Hôm nay · ${learning.days[dayKey()]||0}/${learning.goal} lượt</b>
  <small>${deck.filter(due).length} thẻ đến hạn · ${Object.keys(learning.errors||{}).length} câu cần sửa</small></div>
  ${learning.smartDraft?'<button class="primary" onclick="lingoFeatures.dailySession()">Tiếp tục phiên học</button>':recent>=0?'<button class="primary" onclick="studyHub.resume('+recent+')">Làm tiếp · '+safe(pending[recent].title)+'</button>':'<button class="primary" onclick="lingoFeatures.dailySession()">Học 15 phút</button>'}
- <button class="link" onclick="desk.search()">Tìm học liệu</button></section>
+ <button class="link" onclick="desk.search()">Tìm học liệu</button>
+ <button class="link" onclick="desk.home()">Không gian cá nhân</button></section>
  <section class="opening zeroBanner">
  <div class="lessonLead"><div class="chapter">${courseName} <span>/</span> ${lesson?'Bài '+(groups[lesson.course].indexOf(next)+1):z<42?'Bài '+(z+1)+' trong 42':'A1'}</div>
  <h1>${safe(title)}</h1><p>${safe(note)}</p>
@@ -1055,7 +1056,7 @@ function lab(k='',n=k==='scores'?preferredBand():0,m=0){
   const count={read:100,dialog:100,grammar:grammarSteps.length,sentences:wordData.pairs.length,ipa:44}[k]
   currentPlus.errorKey=[k,n%count,k==='ipa'?contrasts[n%44].indexOf(currentPlus.target)+1:k==='grammar'?0:m].join(':')
  }
- render('<div class="quiz">'+back(item?'lab()':'show(0)',item?'Bảng học tập':'Trang chủ')+heading(title)+activityGuide(k,m)+(k==='read'?link('Thêm 300 bài từ thư viện kỹ năng','desk.readShelf()'):k==='dialog'?link('200 bài nghe theo vai từ đề TOEIC','desk.conversation()'):'')+body+'</div>')
+ render('<div class="quiz'+(item?'':' hubWide')+'">'+back(item?'lab()':'show(0)',item?'Bảng học tập':'Trang chủ')+heading(title)+activityGuide(k,m)+(k==='read'?link('Thêm 300 bài từ thư viện kỹ năng','desk.readShelf()'):k==='dialog'?link('200 bài nghe theo vai từ đề TOEIC','desk.conversation()'):'')+body+'</div>')
  if(k==='patterns'){
   bindPattern()
   if(changingPattern&&!restoring)main.querySelector('.patternNav')?.scrollIntoView({block:'start'})

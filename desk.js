@@ -158,8 +158,7 @@ const desk={
   if(el("learnTools"))upgrade.panel()
   const active=path==='/'?0:page===6?2:path.includes('loi-sai')||path.includes('cau-sai')||path.includes('/the-tu/')?3:path.startsWith('/goc-hoc')?4:[1,2,4,5,7].includes(page)?1:-1
   Array.from(el('studyDock').children).slice(0,5).forEach((b,i)=>b.setAttribute('aria-current',active===i?'page':'false'))
-  if(path==='/')main.insertAdjacentHTML('afterbegin',this.recent()+link('Không gian cá nhân · Học và ôn tập','desk.home()'))
-  if(path==='/khoa-hoc'||path==='/tien-do')main.insertAdjacentHTML('afterbegin',this.recent()+link('Không gian cá nhân · Tìm kiếm, trò chơi và sao lưu','desk.home()'))
+  if(path==='/'||path==='/khoa-hoc'||path==='/tien-do'){const r=this.recent();if(r)main.insertAdjacentHTML('afterbegin',r)}
   if(path!=='/'&&!exam&&path!=='/goc-hoc'){
    const tools=document.createElement('div')
    tools.className='studyTools'
@@ -345,14 +344,14 @@ const desk={
   const list=rows=>rows.map((r,i)=>'<button class="item" onclick="desk.open(desk.items['+(this.items.push(r)-1)+'])"><span>'+safe(r.label)+'<small>'+safe(d.notes?.[r.path]||'')+'</small></span></button>').join('')||'<p>Chưa có bài.</p>'
   this.items=[]
   const remaining=Math.round((Date.parse(d.date)-Date.parse(dayKey()))/86400000)
-  render('<h2>Không gian cá nhân</h2>'+(typeof lingoFeatures!=='undefined'?lingoFeatures.hubSwitcherHTML('desk'):'')+'<p class="small" style="margin:-6px 0 12px">Quản lý mục tiêu ngày thi, bài đã ghim, ghi chú cá nhân, bộ đề luyện nhanh và sao lưu dữ liệu.</p>'+this.hub()+this.practiceStats()+
+  render('<h2>Không gian cá nhân</h2>'+(typeof lingoFeatures!=='undefined'?lingoFeatures.hubSwitcherHTML('desk'):'')+'<p class="small deskSub" style="margin:-6px 0 12px">Quản lý mục tiêu ngày thi, bài đã ghim, ghi chú cá nhân, bộ đề luyện nhanh và sao lưu dữ liệu.</p>'+this.hub()+this.practiceStats()+
    '<section class="panel deskGoal"><h3>Mục tiêu '+(remaining>=0?'· Còn '+remaining+' ngày':'')+'</h3><label>Ngày thi <input type="date" value="'+safe(d.date||'')+'" onchange="desk.data.date=this.value;desk.save();desk.home()"></label><div class="testgrid">'+[7,30,365].map(n=>{
     const a=days.filter(([day])=>day>=dayKey(1-n)&&day<=dayKey())
     return '<p><b>'+n+' ngày qua</b><br>'+a.length+' ngày học · '+a.reduce((s,x)=>s+Number(x[1]),0)+' lượt</p>'
    }).join('')+'</div><p>'+due.length+' thẻ đến hạn · '+due.filter(w=>learning.cards[w.key].day<dayKey(-3)).length+' thẻ trễ hơn 3 ngày</p>'+link('Ôn thẻ đến hạn','desk.play(0,true)')+'</section>'+
    '<div class="testgrid"><section><h3>Đã ghim và ghi chú</h3>'+list(Object.values({...Object.fromEntries(Object.keys(d.notes||{}).map(path=>[path,{path,label:path}])),...d.pins}))+'</section><section><h3>Học gần đây</h3>'+list(d.recent||[])+'</section></div>'+
    '<details><summary>Tốc độ đọc</summary>'+(d.speeds||[]).map(x=>'<p>'+safe(x.date)+' · '+Number(x.speed)+' từ/phút</p>').join('')+'</details><details><summary>Lịch sử thi</summary>'+(learning.history||[]).map(x=>'<p>'+safe(x)+'</p>').join('')+'</details>'+
-   '<section class="panel"><h3>Hiển thị và dữ liệu</h3><button onclick="lingoFeatures.quickSync()">Đồng bộ nhanh QR / Mã ngắn</button><button onclick="desk.pairDevices()">Đồng bộ hai thiết bị</button><button onclick="lingoFeatures.vocabExchange()">Xuất Anki / Nhập CSV</button><button onclick="lingoFeatures.speakingJournal()">Nhật ký ghi âm Speaking</button><button onclick="lingoFeatures.deviceCheck()">Kiểm tra tương thích thiết bị</button><button onclick="desk.issueBoard()">Quản lý báo lỗi</button><label>Cỡ chữ <input type="range" min="90" max="130" step="5" value="'+d.size+'" oninput="desk.font(this.value)" onchange="desk.save()"></label><button class="link" onclick="desk.storage()">Quản lý lưu trữ ngoại tuyến</button><p>Tệp chứa dữ liệu học cá nhân, gồm cả bài viết. Hãy giữ riêng tư.</p><div class="filters"><button onclick="desk.backup()">Tải bản sao JSON</button><label>Khôi phục <input type="file" accept=".json" onchange="desk.restore(this.files[0]);this.value=\'\'"></label></div></section>')
+   '<section class="panel"><h3>Hiển thị và dữ liệu</h3><div class="deskDataBtns"><button type="button" onclick="lingoFeatures.quickSync()">📱 Đồng bộ nhanh QR / Mã ngắn</button><button type="button" onclick="desk.pairDevices()">🔄 Đồng bộ hai thiết bị</button><button type="button" onclick="lingoFeatures.vocabExchange()">📦 Xuất Anki / Nhập CSV</button><button type="button" onclick="lingoFeatures.speakingJournal()">🎙️ Nhật ký ghi âm Speaking</button><button type="button" onclick="lingoFeatures.deviceCheck()">🩺 Kiểm tra tương thích thiết bị</button><button type="button" onclick="desk.issueBoard()">🚩 Quản lý báo lỗi</button></div><label>Cỡ chữ <input type="range" min="90" max="130" step="5" value="'+d.size+'" oninput="desk.font(this.value)" onchange="desk.save()"></label><button class="link" onclick="desk.storage()">Quản lý lưu trữ ngoại tuyến</button><p>Tệp chứa dữ liệu học cá nhân, gồm cả bài viết. Hãy giữ riêng tư.</p><div class="filters"><button onclick="desk.backup()">Tải bản sao JSON</button><label>Khôi phục <input type="file" accept=".json" onchange="desk.restore(this.files[0]);this.value=\'\'"></label></div></section>')
  },
  reader(i){
   i=Math.max(0,Math.min(Math.floor((wordData.pairs.length-1)/10),i))
