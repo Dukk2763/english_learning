@@ -16,7 +16,7 @@ with sync_playwright() as pw:
                 assert page.locator("#showToolNotes").get_attribute("aria-expanded")==str(expanded).lower()
                 assert page.evaluate("""()=>{
                     const rect=s=>document.querySelector(s).getBoundingClientRect()
-                    return rect('.opening').bottom<=rect('.studyToday').top+1 &&
+                    return rect('.opening').bottom<=rect('.panel.studyToday').top+1 &&
                         document.documentElement.scrollWidth<=innerWidth+1 &&
                         [...document.querySelectorAll('#learnTools button')].every(b=>
                             b.offsetHeight>=44 && b.scrollWidth<=b.clientWidth+2)

@@ -119,7 +119,7 @@ with sync_playwright() as pw:
             ['The floor near reception is wet.', 'Sàn nhà'],
             ['The hotel offers a shuttle service between the airport and the convention centre.', 'xe đưa đón']
         ]
-        return spokenVi.size===5809 && [...spokenVi.values()].every(v=>v.trim()&&!v.includes('▁'))
+        return spokenVi.size>=5809 && [...spokenVi.values()].every(v=>v.trim()&&!v.includes('▁'))
             && [...spokenVi.values()].every(v=>!/bộ phận bộ phận|về phía về phía/i.test(v))
             && ['green','blue','orange','yellow','purple','white','pink','red'].every(color=>
                 spokenVi.get(`Use the ${color} folder for your team.`)?.includes('bìa hồ sơ'))

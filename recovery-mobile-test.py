@@ -14,7 +14,8 @@ with sync_playwright() as pw:
   return page
  p=start()
  count=p.evaluate("clips.length")
- p.goto(sys.argv[1]+'#/tu-hoc/chep-chinh-ta/'+str(count),timeout=90000)
+ prefix='#/' if p.evaluate("staticSite") else '/'
+ p.goto(sys.argv[1].rstrip('/')+prefix+'tu-hoc/chep-chinh-ta/'+str(count),timeout=90000)
  p.fill('#transcription','unfinished text')
  p.wait_for_function("el('draftNotice').textContent.includes('Đã lưu')")
  p.close()
