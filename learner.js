@@ -32,9 +32,10 @@ function learnHome(){
    ['Chế độ Nghe rảnh tay','Phát liên tục kiểu podcast, hỗ trợ nút tai nghe Bluetooth','lingoFeatures.handsFree()'],
    ['Phòng nghe Audio & Phụ đề cá nhân','Tải file .mp3/.wav + .srt/.vtt riêng để lặp A–B và chép chính tả','lingoFeatures.customAudioLab()'],
    ['Chấm phát âm từng từ','Tô màu từng từ đúng/sai bằng micro trình duyệt, không cần AI','lingoFeatures.pronounce()'],
-   ['Hội thoại phản xạ (Offline)','6 tình huống giao tiếp rẽ nhánh có đếm giờ phản xạ','lingoFeatures.roleplay()']
+   ['Hội thoại phản xạ (Offline)','12 tình huống giao tiếp đời sống & công sở có đếm giờ phản xạ','lingoFeatures.roleplay()']
   ]],
   ['Ôn tập cốt lõi',[
+   ['Bảng ôn tủ Ngữ pháp nhanh','12 thì, Câu điều kiện, Bị động, MĐQH, Đảo ngữ & bẫy TOEIC/IELTS/THPT','lingoFeatures.grammarSheet()'],
    ['Thiết lập lộ trình (3 bước)','Chọn mục tiêu (Mất gốc / TOEIC / IELTS / THPT) & nhịp học hằng ngày','lingoFeatures.onboarding()'],
    ['Kiểm tra đầu vào','15 câu ngữ pháp · Gợi ý bài cần học','placement()'],
    ['Thẻ ghi nhớ',`${deck.length.toLocaleString("vi-VN")} thẻ · ${flashTopics.length} chủ đề · Ôn theo lịch`,'flashHome()'],
