@@ -345,14 +345,14 @@ const desk={
   const list=rows=>rows.map((r,i)=>'<button class="item" onclick="desk.open(desk.items['+(this.items.push(r)-1)+'])"><span>'+safe(r.label)+'<small>'+safe(d.notes?.[r.path]||'')+'</small></span></button>').join('')||'<p>Chưa có bài.</p>'
   this.items=[]
   const remaining=Math.round((Date.parse(d.date)-Date.parse(dayKey()))/86400000)
-  render('<h2>Không gian cá nhân</h2>'+this.hub()+this.practiceStats()+
+  render('<h2>Không gian cá nhân</h2>'+(typeof lingoFeatures!=='undefined'?lingoFeatures.hubSwitcherHTML('desk'):'')+'<p class="small" style="margin:-6px 0 12px">Quản lý mục tiêu ngày thi, bài đã ghim, ghi chú cá nhân, bộ đề luyện nhanh và sao lưu dữ liệu.</p>'+this.hub()+this.practiceStats()+
    '<section class="panel deskGoal"><h3>Mục tiêu '+(remaining>=0?'· Còn '+remaining+' ngày':'')+'</h3><label>Ngày thi <input type="date" value="'+safe(d.date||'')+'" onchange="desk.data.date=this.value;desk.save();desk.home()"></label><div class="testgrid">'+[7,30,365].map(n=>{
     const a=days.filter(([day])=>day>=dayKey(1-n)&&day<=dayKey())
     return '<p><b>'+n+' ngày qua</b><br>'+a.length+' ngày học · '+a.reduce((s,x)=>s+Number(x[1]),0)+' lượt</p>'
    }).join('')+'</div><p>'+due.length+' thẻ đến hạn · '+due.filter(w=>learning.cards[w.key].day<dayKey(-3)).length+' thẻ trễ hơn 3 ngày</p>'+link('Ôn thẻ đến hạn','desk.play(0,true)')+'</section>'+
    '<div class="testgrid"><section><h3>Đã ghim và ghi chú</h3>'+list(Object.values({...Object.fromEntries(Object.keys(d.notes||{}).map(path=>[path,{path,label:path}])),...d.pins}))+'</section><section><h3>Học gần đây</h3>'+list(d.recent||[])+'</section></div>'+
    '<details><summary>Tốc độ đọc</summary>'+(d.speeds||[]).map(x=>'<p>'+safe(x.date)+' · '+Number(x.speed)+' từ/phút</p>').join('')+'</details><details><summary>Lịch sử thi</summary>'+(learning.history||[]).map(x=>'<p>'+safe(x)+'</p>').join('')+'</details>'+
-   '<section class="panel"><h3>Hiển thị và dữ liệu</h3><button onclick="lingoFeatures.quickSync()">Đồng bộ nhanh QR / Mã ngắn</button><button onclick="desk.pairDevices()">Đồng bộ hai thiết bị</button><button onclick="desk.issueBoard()">Quản lý báo lỗi</button><label>Cỡ chữ <input type="range" min="90" max="130" step="5" value="'+d.size+'" oninput="desk.font(this.value)" onchange="desk.save()"></label><button class="link" onclick="desk.storage()">Quản lý lưu trữ ngoại tuyến</button><p>Tệp chứa dữ liệu học cá nhân, gồm cả bài viết. Hãy giữ riêng tư.</p><div class="filters"><button onclick="desk.backup()">Tải bản sao JSON</button><label>Khôi phục <input type="file" accept=".json" onchange="desk.restore(this.files[0]);this.value=\'\'"></label></div></section>')
+   '<section class="panel"><h3>Hiển thị và dữ liệu</h3><button onclick="lingoFeatures.quickSync()">Đồng bộ nhanh QR / Mã ngắn</button><button onclick="desk.pairDevices()">Đồng bộ hai thiết bị</button><button onclick="lingoFeatures.deviceCheck()">Kiểm tra tương thích thiết bị</button><button onclick="desk.issueBoard()">Quản lý báo lỗi</button><label>Cỡ chữ <input type="range" min="90" max="130" step="5" value="'+d.size+'" oninput="desk.font(this.value)" onchange="desk.save()"></label><button class="link" onclick="desk.storage()">Quản lý lưu trữ ngoại tuyến</button><p>Tệp chứa dữ liệu học cá nhân, gồm cả bài viết. Hãy giữ riêng tư.</p><div class="filters"><button onclick="desk.backup()">Tải bản sao JSON</button><label>Khôi phục <input type="file" accept=".json" onchange="desk.restore(this.files[0]);this.value=\'\'"></label></div></section>')
  },
  reader(i){
   i=Math.max(0,Math.min(Math.floor((wordData.pairs.length-1)/10),i))
@@ -674,11 +674,69 @@ Object.assign(desk,{
    ['A permanent Sunday service has already been approved.','False','Before deciding cho biết quyết định vẫn chưa được đưa ra.']
   ].map(([p,a,e])=>({p,a,e,body,o:['True','False','Not Given']})),0,'IELTS · Đối chiếu thông tin')
  },
- chart(){
-  this.modal('IELTS Academic · Task 1','<p>The chart shows the percentage of commuters cycling to work in three cities in 2010 and 2020. Summarise the main features and make relevant comparisons. Write at least 150 words.</p><figure style="margin:0">'+[['York',12,18],['Leeds',6,14],['Derby',10,9]].map(([city,a,b])=>'<b>'+city+'</b>'+[a,b].map((v,i)=>'<div>'+(2010+10*i)+' <span style="display:inline-block;color:white;background:'+(i?'#146052':'#355582')+';width:'+v*4+'%">'+v+'%</span></div>').join('')).join('')+'<figcaption>Dữ liệu mô phỏng · Đơn vị %</figcaption></figure><textarea rows="8" id="chartDraft" placeholder="Your report…">'+safe(this.data.chart||'')+'</textarea><small id="chartCount"></small><details><summary>Gợi ý đối chiếu</summary><p>York dẫn đầu cả hai năm. Leeds tăng mạnh nhất, thêm 8 điểm phần trăm và vượt Derby. Derby là nơi duy nhất giảm.</p><p>Overall, cycling became more popular in York and Leeds, whereas Derby saw a slight decline. Although York retained the highest share, Leeds recorded the largest gain.</p></details>')
+ chart(i=0){
+  const tasks=[
+   {
+    tab:'Biểu đồ cột',
+    prompt:'The chart shows the percentage of commuters cycling to work in three cities in 2010 and 2020. Summarise the main features and make relevant comparisons. Write at least 150 words.',
+    visual:'<figure style="margin:0">'+[['York',12,18],['Leeds',6,14],['Derby',10,9]].map(([city,a,b])=>'<b>'+city+'</b>'+[a,b].map((v,k)=>'<div>'+(2010+10*k)+' <span style="display:inline-block;color:white;background:'+(k?'#146052':'#355582')+';width:'+v*4+'%;padding:0 6px;border-radius:4px">'+v+'%</span></div>').join('')).join('')+'<figcaption><small>Dữ liệu mô phỏng · Đơn vị %</small></figcaption></figure>',
+    bands:[
+     ['Band 5','In 2010, York was 12% and in 2020 it was 18%. Leeds was 6% in 2010 and 14% in 2020. Derby was 10% in 2010 and 9% in 2020. So York and Leeds go up and Derby go down.','Liệt kê số liệu rời rạc, thiếu câu tổng quan (Overview) rõ ràng, lặp cấu trúc "was ...%" và sai chia động từ ("Derby go down").'],
+     ['Band 6','Overall, more people cycled to work in York and Leeds in 2020, while Derby decreased slightly. York had the highest percentage in both years, rising from 12% to 18%. Leeds also grew strongly from 6% to 14%, overtaking Derby, which fell from 10% to 9%.','Đã có Overview và so sánh cơ bản ("overtaking"), ngữ pháp tương đối đúng nhưng từ vựng còn phổ thông ("more people", "grew strongly").'],
+     ['Band 7','Overall, commuter cycling gained popularity in York and Leeds over the decade, whereas Derby experienced a marginal decline. Although York consistently led the three cities—climbing by 6 percentage points to 18%—Leeds recorded the sharpest expansion, more than doubling from 6% to 14% and surpassing Derby (down slightly from 10% to 9%).','Overview súc tích, nhóm số liệu hợp lý, dùng chính xác "percentage points", "more than doubling", "marginal decline" và mệnh đề nhượng bộ linh hoạt.'],
+     ['Band 8','Overall, cycling became a markedly more common mode of commuting in York and Leeds between 2010 and 2020, bucking the modest downward trend observed in Derby. York retained its position as the foremost cycling city, expanding by half from 12% to 18%. Even more notably, Leeds saw its share more than double from a low base of 6% to 14%, overtaking Derby whose proportion edged down by one percentage point to 9%.','Diễn đạt tự nhiên, chính xác tuyệt đối về tỷ lệ ("expanding by half", "from a low base", "bucking the modest downward trend"), liên kết mạch lạc không gượng ép.']
+    ]
+   },
+   {
+    tab:'Bảng số liệu',
+    prompt:'The table compares the share of household electricity used for four purposes (%) in four countries in 2024. Summarise the main features and make relevant comparisons.',
+    visual:'<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr style="border-bottom:1px solid #cbd8d4"><th>Quốc gia</th><th>Sưởi / Làm mát</th><th>Chiếu sáng</th><th>Nấu ăn</th><th>Thiết bị điện</th></tr></thead><tbody>'+[['UK','42%','15%','13%','30%'],['Japan','31%','16%','18%','35%'],['Brazil','24%','18%','22%','36%'],['Vietnam','38%','17%','19%','26%']].map(r=>'<tr style="border-bottom:1px solid #e6eeeb">'+r.map((c,k)=>'<td style="padding:6px 4px;text-align:'+(k?'right':'left')+'">'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>',
+    bands:[
+     ['Band 5','UK uses 42% for heating and cooling, 15% for lighting, 13% for cooking and 30% for appliances. Japan uses 31% for heating and cooling and 35% for appliances. Vietnam is 38% for cooling.','Chép lại từng hàng trong bảng mà không nhóm đặc điểm nổi bật; thiếu so sánh đối chiếu giữa các quốc gia và thiếu Overview.'],
+     ['Band 6','Overall, heating/cooling and appliances took the largest share of electricity in all four countries, while lighting and cooking were smaller. The UK spent the most on heating/cooling (42%), followed by Vietnam (38%). In contrast, Brazil and Japan used the biggest portion on appliances at 36% and 35%.','Có Overview và biết gom 2 nhóm lớn/nhỏ, nhưng cách nối câu còn đơn giản và lặp mẫu "spent/used the most".'],
+     ['Band 7','Overall, climate control and household appliances accounted for the bulk of domestic electricity consumption across all four nations, whereas lighting and cooking made up under a quarter each. Climate control dominated in the UK (42%) and Vietnam (38%), while appliances represented the leading category in Brazil (36%) and Japan (35%).','Phân nhóm rõ 2 cặp quốc gia tương phản (UK/Vietnam vs Brazil/Japan), từ vựng học thuật tự nhiên ("accounted for the bulk", "climate control").'],
+     ['Band 8','Overall, domestic power demand in all four countries was overwhelmingly concentrated in temperature control and electrical appliances, leaving lighting and cooking with secondary shares. Notably, heating and cooling commanded the largest proportion in the UK (42%) and Vietnam (38%), whereas Brazil and Japan diverged by devoting just over a third of household electricity to appliances (36% and 35% respectively).','Khái quát hóa xuất sắc, đối chiếu mạch lạc bằng "diverged by devoting", dùng "respectively" và cấu trúc phân từ chính xác.']
+    ]
+   },
+   {
+    tab:'Quy trình (Process)',
+    prompt:'The diagram illustrates how used glass bottles are recycled into new ones. Summarise the main stages in the process.',
+    visual:'<div class="filters" style="gap:6px;margin:6px 0">'+['1. Thu gom chai cũ','2. Phân loại theo màu','3. Rửa & nghiền vụn (cullet)','4. Nung chảy ở 1500°C','5. Thổi khuôn tạo hình','6. Đóng gói chai mới'].map(s=>'<span class="pill" style="--bg:#e4f4ed;--ink:#0b5d4c">'+s+'</span>').join(' → ')+'</div>',
+    bands:[
+     ['Band 5','First, people collect old bottles. Next, they sort them by color. Then they wash and crush them. After that, they melt the glass at 1500 degrees and make new bottles.','Dùng toàn câu chủ động ("people/they") thay vì bị động chuẩn của Process; thiếu câu tổng quan số bước và điểm đầu–cuối.'],
+     ['Band 6','Overall, there are six main stages in recycling glass bottles, starting from collection and ending with new bottles. First, used bottles are collected and sorted by colour. Next, they are washed and crushed into small pieces before being melted at 1500°C and shaped in moulds.','Đã dùng bị động và có Overview nêu 6 bước, nhưng mô tả bước cuối còn ngắn và ít từ nối chuyển giai đoạn nâng cao.'],
+     ['Band 7','Overall, glass bottle recycling is a six-stage linear process that transforms discarded bottles into reusable containers through sorting, crushing, and high-temperature moulding. Initially, used bottles are gathered and separated by colour, after which they are thoroughly cleaned and crushed into fragments known as cullet. This material is subsequently liquefied in a furnace at 1500°C, blown into moulds, and finally packaged for distribution.','Cấu trúc bị động chuẩn xác, liên từ đa dạng ("after which", "subsequently"), biết gọi tên giai đoạn nhóm ("sorting, crushing, and high-temperature moulding").'],
+     ['Band 8','Overall, the recycling of glass bottles comprises six sequential stages, progressing from waste collection and mechanical preparation to thermal reshaping into new commercial containers. Once discarded bottles have been collected and segregated by colour, they undergo washing and crushing to yield fine cullet. In the thermal phase, this crushed glass is melted in a 1500°C furnace, moulded into uniform bottles, and ultimately packaged to re-enter the retail cycle.','Diễn đạt học thuật mượt mà, chia rõ 2 pha (mechanical preparation → thermal phase), đa dạng động từ bị động và danh từ hóa ("segregated", "undergo washing", "re-enter the retail cycle").']
+    ]
+   },
+   {
+    tab:'Bản đồ (Map)',
+    prompt:'The maps compare the waterfront area of Harbour Town in 2000 and 2025. Summarise the main changes.',
+    visual:'<div class="testgrid" style="margin:6px 0"><div class="panel" style="margin:0;padding:12px"><b>Năm 2000 (Trước)</b><small>• Phía Bắc: Bến tàu cũ (Old Pier)<br>• Phía Tây: 2 nhà kho hàng (Warehouses)<br>• Phía Đông: Đất nông nghiệp (Farmland)<br>• Phía Nam: Bãi đỗ xe lớn (Parking Lot)</small></div><div class="panel" style="margin:0;padding:12px"><b>Năm 2025 (Sau)</b><small>• Phía Bắc: Bến phà hiện đại (Ferry Terminal)<br>• Phía Tây: Quán cà phê ven sông & Phòng tranh<br>• Phía Đông: Công viên ven biển (Coastal Park)<br>• Phía Nam: Ga tàu điện (Tram Station)</small></div></div>',
+    bands:[
+     ['Band 5','In 2000, there was an old pier in the north and warehouses in the west. In 2025, the old pier changed to a ferry terminal. The warehouses became a cafe and gallery. The farmland is a park now.','Chỉ liệt kê từng vị trí bằng thì đơn giản, thiếu câu tổng quan xu hướng thay đổi (công nghiệp/nông nghiệp → du lịch & giao thông công cộng).'],
+     ['Band 6','Overall, Harbour Town waterfront became much more modern and tourist-friendly between 2000 and 2025. In the north, the old pier was replaced by a modern ferry terminal, while the western warehouses were converted into a waterfront café and an art gallery. Meanwhile, the eastern farmland turned into a coastal park, and a tram station replaced the southern parking lot.','Có Overview rõ và dùng được các động từ bản đồ cơ bản ("replaced by", "converted into"), câu văn rõ ràng đúng phương hướng.'],
+     ['Band 7','Overall, the Harbour Town waterfront underwent substantial redevelopment from a largely industrial and agricultural zone in 2000 into a leisure and public-transit hub by 2025. Most notably, the northern old pier was upgraded into a modern ferry terminal, and the two warehouses to the west were repurposed as a café and art gallery. To the east and south, farmland gave way to a coastal park, while the former parking lot was cleared to accommodate a tram station.','Overview khái quát bản chất chuyển đổi chức năng, từ vựng mô tả bản đồ chính xác ("underwent substantial redevelopment", "repurposed as", "gave way to", "accommodate").'],
+     ['Band 8','Overall, between 2000 and 2025 Harbour Town’s waterfront transitioned decisively from a utilitarian industrial-agricultural strip into a pedestrian-oriented cultural and transit precinct. Along the northern shoreline, the ageing pier was modernised into a ferry terminal, complemented by a new southern tram station built on the site of the former car park. Simultaneously, the western warehouses were adaptively reused as a waterfront café and art gallery, while eastern farmland was transformed into a coastal park.','Gom nhóm không gian thông minh (trục giao thông Bắc–Nam vs không gian văn hóa/xanh Tây–Đông), từ vựng sắc nét ("utilitarian", "adaptively reused", "built on the site of").']
+    ]
+   }
+  ]
+  i=Math.max(0,Math.min(tasks.length-1,Math.floor(+i)||0))
+  const cur=tasks[i]
+  const draft=i===0?(this.data.chart||''):(this.data.charts?.[i]||'')
+  this.modal('IELTS Academic · Task 1 ('+cur.tab+')',
+   '<div class="filters" style="margin:0 0 10px">'+tasks.map((t,idx)=>'<button type="button" class="'+(idx===i?'active':'')+'" onclick="desk.chart('+idx+')">'+t.tab+'</button>').join('')+'</div>'+
+   '<p>'+cur.prompt+'</p>'+cur.visual+
+   '<textarea rows="7" id="chartDraft" placeholder="Viết bài Task 1 của bạn (tối thiểu 150 từ)…">'+safe(draft)+'</textarea><small id="chartCount"></small>'+
+   '<h4 style="margin:14px 0 6px">Bài mẫu đối chiếu Band 5 → Band 8</h4>'+
+   cur.bands.map(([b,en,vi])=>'<details class="panel"><summary>'+b+' · Đối chiếu tiêu chí chấm</summary><p lang="en">'+en+'</p><small><b>Nhận xét giám khảo:</b> '+vi+'</small></details>').join(''))
   const t=el('chartDraft')
-  const count=()=>el('chartCount').textContent=(t.value.match(/\S+/g)||[]).length+' / 150 từ'
-  t.oninput=()=>{this.data.chart=t.value;this.save();count()};count()
+  const count=()=>{const n=(t.value.match(/\S+/g)||[]).length;el('chartCount').textContent=n+' / 150 từ'+(n>=150?' · Đạt độ dài tối thiểu':'')}
+  t.oninput=()=>{
+   if(i===0)this.data.chart=t.value
+   else (this.data.charts??={})[i]=t.value
+   this.save();count()
+  };count()
  },
  issueBoard(){
   const rows=this.data.issues||[]
