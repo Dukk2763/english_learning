@@ -113,10 +113,11 @@ function flash(){
  }
  flash.last=w
  const next=Math.min(5,(learning.cards[w.key]?.stage||0)+1)
+ const exVi=w.translation||(w.photo!=null?pictureTranslations[w.photo]:'')||(typeof spokenTranslation==='function'?spokenTranslation(w.example):'')||''
  panelPage('/the-tu/hoc','Ôn thẻ',`<div class="row"><span>${w.topic.title} · Còn ${cardQueue.length} thẻ</span>${starButton(w.key)}</div>
  <button class="panel flip" aria-expanded="false" onclick="const face=el('meaning');face.hidden=!face.hidden;this.setAttribute('aria-expanded',!face.hidden);el('reveal').textContent=face.hidden?'Chạm để lật thẻ':'Chạm để lật lại'"><strong lang="en">${w.en}</strong><small id="reveal">Chạm để lật thẻ</small></button>
  <div class="filters"><button onclick="cardAudio(false)">▶ Nghe từ</button><button onclick="cardAudio(true)">▶ Nghe ví dụ</button>${cardQueue.length>1?'<button onclick="deferCard()">Để ôn sau →</button>':''}</div>
- <section id="meaning" hidden><h3>${w.vi}</h3>${w.photo!=null?picImg(w.photo,w.vi)+w.ipa:""}<blockquote lang="en">${w.example}</blockquote>${w.topic.tip?safe(w.translation):""}<a href="https://dictionary.cambridge.org/dictionary/english/${encodeURIComponent(w.en.replaceAll(' ','-'))}" target="_blank" rel="noopener">Tra phát âm Anh và Mỹ trên Cambridge ↗</a><div class="filters"><button onclick="rateCard(false)">Chưa nhớ</button><button onclick="rateCard(true,0)">Khó</button><button onclick="rateCard(true,2)">Dễ</button><button class="active" onclick="rateCard(true)">Đã nhớ · FSRS</button></div></section>${link('Chọn bộ thẻ','flashHome('+w.topic.course+')')}`)
+ <section id="meaning" hidden><h3>${w.vi}</h3>${w.photo!=null?picImg(w.photo,w.vi)+w.ipa:""}<blockquote lang="en">${w.example}</blockquote>${exVi?'<p class="small" style="margin:-8px 0 12px">'+safe(exVi)+'</p>':""}<a href="https://dictionary.cambridge.org/dictionary/english/${encodeURIComponent(w.en.replaceAll(' ','-'))}" target="_blank" rel="noopener">Tra phát âm Anh và Mỹ trên Cambridge ↗</a><div class="filters"><button onclick="rateCard(false)">Chưa nhớ</button><button onclick="rateCard(true,0)">Khó</button><button onclick="rateCard(true,2)">Dễ</button><button class="active" onclick="rateCard(true)">Đã nhớ · FSRS</button></div></section>${link('Chọn bộ thẻ','flashHome('+w.topic.course+')')}`)
 }
 function rateCard(ok,step=1){
  const w=cardQueue.shift()

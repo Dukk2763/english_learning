@@ -742,12 +742,20 @@ Object.assign(desk,{
     ]
    }
   ]
+  const promptVi=[
+   'Biểu đồ cho thấy tỷ lệ người đi làm bằng xe đạp tại ba thành phố vào năm 2010 và 2020. Hãy tóm tắt các đặc điểm chính và đưa ra so sánh phù hợp. Viết ít nhất 150 từ.',
+   'Bảng số liệu so sánh tỷ trọng điện năng sinh hoạt dùng cho bốn mục đích (%) tại bốn quốc gia năm 2024. Hãy tóm tắt các đặc điểm chính và so sánh phù hợp.',
+   'Sơ đồ minh họa quy trình tái chế chai thủy tinh đã qua sử dụng thành chai mới. Hãy tóm tắt các giai đoạn chính trong quy trình.',
+   'Hai bản đồ so sánh khu vực ven sông của thị trấn Harbour Town giữa năm 2000 và 2025. Hãy tóm tắt những thay đổi chính.',
+   'Biểu đồ đường cho thấy tỷ lệ điện năng tạo ra từ ba nguồn tái tạo (Mặt trời, Gió, Thủy điện) tại một quốc gia châu Âu từ 2005 đến 2025. Hãy tóm tắt đặc điểm chính và so sánh phù hợp.',
+   'Hai biểu đồ tròn so sánh cơ cấu chi tiêu hộ gia đình trung bình theo năm nhóm vào năm 2000 và 2025. Hãy tóm tắt đặc điểm chính và so sánh phù hợp.'
+  ]
   i=Math.max(0,Math.min(tasks.length-1,Math.floor(+i)||0))
   const cur=tasks[i]
   const draft=i===0?(this.data.chart||''):(this.data.charts?.[i]||'')
   this.modal('IELTS Academic · Task 1 ('+cur.tab+')',
    '<div class="filters" style="margin:0 0 10px">'+tasks.map((t,idx)=>'<button type="button" class="'+(idx===i?'active':'')+'" onclick="desk.chart('+idx+')">'+t.tab+'</button>').join('')+'</div>'+
-   '<p>'+cur.prompt+'</p>'+cur.visual+
+   '<p lang="en">'+cur.prompt+'</p><details style="margin:4px 0 8px"><summary>Xem dịch đề tiếng Việt</summary><p>'+promptVi[i]+'</p></details>'+cur.visual+
    '<textarea rows="7" id="chartDraft" placeholder="Viết bài Task 1 của bạn (tối thiểu 150 từ)…">'+safe(draft)+'</textarea><small id="chartCount"></small>'+
    '<div style="margin:8px 0"><button type="button" class="primary" onclick="lingoFeatures.renderWritingAnalysis(\'chartAnalysis\',\'chartDraft\',150)">Phân tích bài viết (Offline)</button></div><div id="chartAnalysis"></div>'+
    '<h4 style="margin:14px 0 6px">Bài mẫu đối chiếu Band 5 → Band 8</h4>'+
@@ -1627,8 +1635,15 @@ Object.assign(desk,{
     ['The surge in adult music learners reflects both easier access and a cultural reaction against passive digital entertainment. On-demand video platforms and compact electronic instruments allow busy professionals to practise at midnight without disturbing neighbours, while years of screen-heavy jobs have created an appetite for tactile, creative skills. For individuals, mastering an instrument delivers compounding rewards: it exercises fine motor control and memory, fosters patience through deliberate practice, and provides an absorbing social outlet that buffers against workplace stress.','Trả lời trọn vẹn cả hai câu hỏi với độ sâu phân tích cao, liên kết mượt mà và dùng từ vựng phong phú, tự nhiên.']
    ]
   ]
+  const promptVi=[
+   'Các thành phố nên thu phí tài xế khi đi vào khu vực đông đúc vào giờ cao điểm. Bạn đồng ý hay không đồng ý ở mức độ nào?',
+   'Một số người tin rằng trẻ em nên được học nấu ăn ở trường. Những người khác cho rằng đây là trách nhiệm của cha mẹ. Hãy thảo luận cả hai quan điểm và nêu ý kiến của bạn.',
+   'Nhiều dịch vụ công hiện nay yêu cầu người dân phải đặt lịch hẹn trực tuyến. Lợi ích của xu hướng này có vượt trội hơn hạn chế không?',
+   'Nhiều thị trấn đang mất dần các cửa hàng độc lập. Điều này gây ra những vấn đề gì và chính quyền địa phương có thể áp dụng những biện pháp nào?',
+   'Ngày càng nhiều người trưởng thành học chơi một loại nhạc cụ. Tại sao xu hướng này lại xảy ra? Việc này có thể mang lại những lợi ích gì cho cá nhân?'
+  ]
   const samples=samplesByTask[i]||samplesByTask[0]
-  render(link('Không gian cá nhân','desk.home()')+'<h2>IELTS Writing · Task 2</h2><div class="filters">'+tasks.map(([x],j)=>'<button class="'+(i===j?'active':'')+'" onclick="desk.essay('+j+')">'+x+'</button>').join('')+'</div><section class="panel"><h3>'+tasks[i][1]+'</h3><p>Write at least 250 words. · 40 phút</p><textarea rows="12" id="essayDraft" placeholder="Write your essay…">'+safe(drafts[i]||'')+'</textarea><p id="essayCount"></p><div style="margin:8px 0"><button type="button" class="primary" onclick="lingoFeatures.renderWritingAnalysis(\'essayAnalysis\',\'essayDraft\',250)">Phân tích bài viết (Offline)</button></div><div id="essayAnalysis"></div><details><summary>Gợi ý lập dàn ý</summary>'+tasks[i][2]+'</details></section><h3>Cùng một ý, bốn cách triển khai</h3><p>Đoạn minh họa theo mức điểm tham khảo. Điểm thực tế phụ thuộc toàn bài và cả bốn tiêu chí.</p>'+samples.map(([text,note],j)=>'<details class="panel"><summary>Band '+(5+j)+' · Minh họa</summary><p lang="en">'+text+'</p>'+note+'</details>').join('')+(i===0?upgrade.modelHTML():''))
+  render(link('Không gian cá nhân','desk.home()')+'<h2>IELTS Writing · Task 2</h2><div class="filters">'+tasks.map(([x],j)=>'<button class="'+(i===j?'active':'')+'" onclick="desk.essay('+j+')">'+x+'</button>').join('')+'</div><section class="panel"><h3 lang="en">'+tasks[i][1]+'</h3><details style="margin:4px 0 8px"><summary>Xem dịch đề tiếng Việt</summary><p>'+promptVi[i]+'</p></details><p>Write at least 250 words. · 40 phút</p><textarea rows="12" id="essayDraft" placeholder="Write your essay…">'+safe(drafts[i]||'')+'</textarea><p id="essayCount"></p><div style="margin:8px 0"><button type="button" class="primary" onclick="lingoFeatures.renderWritingAnalysis(\'essayAnalysis\',\'essayDraft\',250)">Phân tích bài viết (Offline)</button></div><div id="essayAnalysis"></div><details><summary>Gợi ý lập dàn ý</summary>'+tasks[i][2]+'</details></section><h3>Cùng một ý, bốn cách triển khai</h3><p>Đoạn minh họa theo mức điểm tham khảo. Điểm thực tế phụ thuộc toàn bài và cả bốn tiêu chí.</p>'+samples.map(([text,note],j)=>'<details class="panel"><summary>Band '+(5+j)+' · Minh họa</summary><p lang="en">'+text+'</p>'+note+'</details>').join('')+(i===0?upgrade.modelHTML():''))
   const t=el('essayDraft')
   const draw=()=>el('essayCount').textContent=(t.value.match(/\S+/g)||[]).length+' / 250 từ · Tự lưu trên máy'
   draw();t.oninput=()=>{drafts[i]=t.value;this.save();draw()}
@@ -1844,7 +1859,16 @@ function pageHelp(path){
   'ly-thuyet':['Đọc câu và xác định dấu hiệu liên quan đến quy tắc vừa học.','Chọn phương án phù hợp, xem lời giải rồi đọc lại cả câu.','Quay về lý thuyết nếu chưa phân biệt được các phương án.'],
   'ky-nang':['Chọn khóa, chọn kỹ năng rồi mở bài theo chủ đề.','Nghe trước khi xem lời thoại, tìm câu làm bằng chứng khi đọc, hoặc lập dàn ý khi viết.','Sau khi làm, đối chiếu đáp án hoặc bài mẫu. Ghi lại một cụm từ bạn có thể dùng trong bài khác.'],
   'viet-bai':['Đọc yêu cầu và mục tiêu độ dài. Nếu đề yêu cầu một câu theo ảnh, hãy mô tả đúng ảnh và dùng đủ từ gợi ý.','Mở Gợi ý lập dàn ý khi cần. Viết bằng tiếng Anh vào ô, xem số từ và trạng thái lưu bên dưới.','Mở Bài mẫu sau khi viết rồi dùng Tự kiểm tra bài viết để rà ý, ngữ pháp và chính tả.'],
-  'toeic-linh-vuc':['Chọn một lĩnh vực thường gặp trong TOEIC.','Đọc các cụm từ trong tình huống, sau đó luyện nghe hoặc đọc cùng chủ đề.','Khi chữa bài, tìm cách diễn đạt khác của từ khóa trong phương án đúng.']
+  'toeic-linh-vuc':['Chọn một lĩnh vực thường gặp trong TOEIC.','Đọc các cụm từ trong tình huống, sau đó luyện nghe hoặc đọc cùng chủ đề.','Khi chữa bài, tìm cách diễn đạt khác của từ khóa trong phương án đúng.'],
+  'phien-15-phut':['Phiên học tự động gom thẻ đến hạn, câu sai cũ và bài nghe ngắn trong khoảng 15 phút.','Trả lời từng câu theo thứ tự; nếu cần dừng giữa chừng, tiến độ phiên vẫn được lưu tạm để làm tiếp.','Hoàn thành trọn phiên để cập nhật chuỗi ngày học và ôn lại các điểm yếu vừa phát hiện.'],
+  'word-sprint':['Chọn chế độ chơi (Chọn nghĩa, Nghe chọn từ hoặc Gõ từ nhanh) rồi bấm Bắt đầu 60 giây.','Trả lời đúng liên tiếp để tăng hệ số điểm combo (×2, ×3) và lập kỷ lục cá nhân mới.','Cuối lượt xem lại tỷ lệ chính xác và thử chế độ Gõ từ để nhớ mặt chữ chắc hơn.'],
+  'nghe-ranh-tay':['Chọn bộ câu cần nghe (từ vựng, mẫu câu hoặc luyện nghe), tốc độ đọc và số lần lặp mỗi câu.','Bấm Bắt đầu phát để nghe liên tục kiểu podcast; có thể dùng nút Phát/Tạm dừng/Chuyển bài trên tai nghe Bluetooth.','Bật tùy chọn đọc nghĩa tiếng Việt xen kẽ nếu bạn đang di chuyển và không nhìn màn hình.'],
+  'phong-nghe-ca-nhan':['Tải file âm thanh cá nhân (.mp3, .wav, .m4a) và file phụ đề (.srt, .vtt) hoặc dán văn bản tiếng Anh vào ô nhập.','Chọn tốc độ phát, chạm từng dòng phụ đề để tua nhanh, hoặc đặt mốc A–B để lặp riêng đoạn khó nghe.','Bật chế độ ẩn phụ đề để nghe chép chính tả, hoặc gửi trực tiếp câu khó sang mục Chấm phát âm.'],
+  'cham-phat-am':['Nghe câu mẫu trước (có thể đổi câu khác hoặc tự nhập câu tiếng Anh bạn muốn luyện).','Bấm Bắt đầu đọc và nói rõ ràng vào micro trình duyệt (hỗ trợ tốt nhất trên Chrome/Edge).','Các từ phát âm khớp hiện màu xanh, từ sai hoặc thiếu hiện màu đỏ — chạm thẳng vào từ màu đỏ để nghe lại và đọc lại.'],
+  'hoi-thoai-phan-xa':['Chọn 1 trong 12 tình huống đời sống & công sở ở thanh trên cùng.','Nghe câu hỏi của nhân vật, chọn câu đáp tự nhiên nhất trước khi hết giờ (nếu bật đồng hồ phản xạ).','Đọc nhận xét độ tự nhiên sau mỗi lượt để biết cách diễn đạt lịch sự, chuẩn ngữ cảnh hơn.'],
+  'on-tu-ngu-phap':['Gõ từ khóa vào ô tìm kiếm (vd: despite, đảo ngữ, bị động, since) để lọc nhanh trên cả 6 bảng.','Chuyển từng tab để ôn tủ 12 thì, Câu điều kiện, Bị động, Mệnh đề quan hệ, Đảo ngữ và các bẫy hay gặp trước giờ thi.','Bấm nút Nghe bên cạnh mỗi câu ví dụ để nhớ luôn ngữ điệu và cách dùng tự nhiên.'],
+  'lo-trinh-bat-dau':['Chọn mục tiêu chính của bạn (Mất gốc, Giao tiếp, TOEIC, IELTS hoặc THPT) ở Bước 1.','Chọn thời lượng học mỗi ngày và số ngày mục tiêu mỗi tuần ở Bước 2–3.','Bấm Hoàn tất để lưu lộ trình và đi thẳng tới khu vực bài học phù hợp nhất.'],
+  'dong-bo-nhanh':['Trên máy cũ, mở mục này để tạo mã QR và mã ngắn chứa tiến độ học hiện tại.','Trên máy mới, quét mã QR bằng camera hoặc dán mã ngắn vào ô Khôi phục rồi bấm Áp dụng.','Nếu dữ liệu quá lớn (gồm nhiều bài viết dài), hãy dùng nút Tải bản sao JSON trong Không gian cá nhân.']
  }
  if(root==='tu-hoc')return Object.hasOwn(self,key)?self[key]:['Chọn Kiểm tra đầu vào nếu chưa biết bắt đầu từ đâu.','Mỗi buổi, ôn thẻ đến hạn rồi chọn một kỹ năng để luyện.','Mở Sổ câu sai để làm lại những câu chưa nắm chắc.']
  if(root==='goc-hoc')return Object.hasOwn(personal,key)?personal[key]:['Chọn bài đang làm để tiếp tục, hoặc mở Thử thách hôm nay để luyện theo điểm yếu.','Dùng Tạo đề khi muốn tự chọn kỹ năng. Muốn thi có giờ, chọn Kiểm tra 15 phút mỗi ngày.','Xem Tiến bộ và mở Lịch ôn FSRS để biết thẻ nào cần ôn.']
