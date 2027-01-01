@@ -2359,78 +2359,78 @@ const lingoFeatures=(()=>{
   {
    title:'12 Thì tiếng Anh',
    rows:[
-    ['Hiện tại đơn','S + V(s/es) · do/does','Thói quen, sự thật hiển nhiên, lịch trình cố định · always, usually, every day','The train leaves at 7:30 every morning.'],
-    ['Hiện tại tiếp diễn','S + am/is/are + V-ing','Đang xảy ra lúc nói, kế hoạch đã chốt gần · now, at the moment, Look!','She is preparing the quarterly report right now.'],
-    ['Hiện tại hoàn thành','S + have/has + V3','Bắt đầu ở quá khứ kéo tới hiện tại / kinh nghiệm · since, for, already, yet, just, recently','We have worked together since 2022.'],
-    ['HT hoàn thành tiếp diễn','S + have/has + been + V-ing','Nhấn mạnh tính liên tục của hành động tới hiện tại · for 2 hours, all morning','He has been studying English for three hours.'],
-    ['Quá khứ đơn','S + V2/ed · did','Đã xảy ra và chấm dứt hẳn trong quá khứ · yesterday, ago, last…, in 2020','They launched the new branch last October.'],
-    ['Quá khứ tiếp diễn','S + was/were + V-ing','Đang diễn ra tại 1 thời điểm quá khứ / bị xen ngang · at 8 PM yesterday, while, when','I was reading when the phone rang.'],
-    ['Quá khứ hoàn thành','S + had + V3','Xảy ra TRƯỚC một hành động quá khứ khác · before, after, by the time + QKĐ','By the time we arrived, the meeting had started.'],
-    ['QK hoàn thành tiếp diễn','S + had + been + V-ing','Kéo dài liên tục trước 1 mốc quá khứ · for… before + QKĐ','She had been waiting for an hour before the bus came.'],
-    ['Tương lai đơn','S + will + V0','Quyết định tức thời, dự đoán không căn cứ, lời hứa · tomorrow, next…, probably, think','I will email you the contract this afternoon.'],
-    ['Tương lai tiếp diễn','S + will be + V-ing','Đang diễn ra tại 1 thời điểm xác định trong tương lai · at this time tomorrow','At 9 AM tomorrow, we will be flying to Da Nang.'],
-    ['Tương lai hoàn thành','S + will have + V3','Hoàn tất TRƯỚC 1 mốc tương lai · by + mốc tương lai, by the end of…','By Friday, the team will have completed all tests.'],
-    ['TL hoàn thành tiếp diễn','S + will have been + V-ing','Nhấn mạnh thời lượng tính tới 1 mốc tương lai · by… for + khoảng thời gian','By June, she will have been teaching here for ten years.']
+    ['Hiện tại đơn','S + V(s/es) · do/does','Thói quen, sự thật hiển nhiên, lịch trình cố định · always, usually, every day','The train leaves at 7:30 every morning.','Chuyến tàu rời bến lúc 7:30 mỗi sáng.'],
+    ['Hiện tại tiếp diễn','S + am/is/are + V-ing','Đang xảy ra lúc nói, kế hoạch đã chốt gần · now, at the moment, Look!','She is preparing the quarterly report right now.','Cô ấy đang chuẩn bị báo cáo quý ngay lúc này.'],
+    ['Hiện tại hoàn thành','S + have/has + V3','Bắt đầu ở quá khứ kéo tới hiện tại / kinh nghiệm · since, for, already, yet, just, recently','We have worked together since 2022.','Chúng tôi đã làm việc cùng nhau từ năm 2022.'],
+    ['HT hoàn thành tiếp diễn','S + have/has + been + V-ing','Nhấn mạnh tính liên tục của hành động tới hiện tại · for 2 hours, all morning','He has been studying English for three hours.','Anh ấy đã học tiếng Anh liên tục suốt ba tiếng rồi.'],
+    ['Quá khứ đơn','S + V2/ed · did','Đã xảy ra và chấm dứt hẳn trong quá khứ · yesterday, ago, last…, in 2020','They launched the new branch last October.','Họ đã khai trương chi nhánh mới vào tháng 10 năm ngoái.'],
+    ['Quá khứ tiếp diễn','S + was/were + V-ing','Đang diễn ra tại 1 thời điểm quá khứ / bị xen ngang · at 8 PM yesterday, while, when','I was reading when the phone rang.','Tôi đang đọc sách thì điện thoại reo.'],
+    ['Quá khứ hoàn thành','S + had + V3','Xảy ra TRƯỚC một hành động quá khứ khác · before, after, by the time + QKĐ','By the time we arrived, the meeting had started.','Khi chúng tôi tới nơi thì cuộc họp đã bắt đầu rồi.'],
+    ['QK hoàn thành tiếp diễn','S + had + been + V-ing','Kéo dài liên tục trước 1 mốc quá khứ · for… before + QKĐ','She had been waiting for an hour before the bus came.','Cô ấy đã đợi suốt một tiếng trước khi xe buýt tới.'],
+    ['Tương lai đơn','S + will + V0','Quyết định tức thời, dự đoán không căn cứ, lời hứa · tomorrow, next…, probably, think','I will email you the contract this afternoon.','Tôi sẽ gửi email hợp đồng cho bạn chiều nay.'],
+    ['Tương lai tiếp diễn','S + will be + V-ing','Đang diễn ra tại 1 thời điểm xác định trong tương lai · at this time tomorrow','At 9 AM tomorrow, we will be flying to Da Nang.','Lúc 9 giờ sáng mai, chúng tôi sẽ đang bay tới Đà Nẵng.'],
+    ['Tương lai hoàn thành','S + will have + V3','Hoàn tất TRƯỚC 1 mốc tương lai · by + mốc tương lai, by the end of…','By Friday, the team will have completed all tests.','Trước thứ Sáu, cả nhóm sẽ đã hoàn thành toàn bộ bài kiểm tra.'],
+    ['TL hoàn thành tiếp diễn','S + will have been + V-ing','Nhấn mạnh thời lượng tính tới 1 mốc tương lai · by… for + khoảng thời gian','By June, she will have been teaching here for ten years.','Tính tới tháng Sáu, cô ấy sẽ đã giảng dạy ở đây được 10 năm.']
    ]
   },
   {
    title:'Điều kiện & Wish',
    rows:[
-    ['Loại 0 (Sự thật)','If + HTĐ, HTĐ','Chân lý khoa học, thói quen luôn đúng','If you heat ice, it melts.'],
-    ['Loại 1 (Có thể xảy ra)','If + HTĐ, will/can/may + V0','Khả năng thực tế ở hiện tại hoặc tương lai','If it rains, we will hold the event indoors.'],
-    ['Loại 2 (Trái hiện tại)','If + QKĐ (were), would/could + V0','Giả định không có thật ở hiện tại','If I were you, I would accept the offer.'],
-    ['Loại 3 (Trái quá khứ)','If + QKHT (had V3), would have + V3','Tiếc nuối / giả định trái ngược quá khứ','If they had booked earlier, they would have saved 20%.'],
-    ['Hỗn hợp (3 → 2)','If + had V3, would + V0 (now)','Nguyên nhân quá khứ → kết quả ở hiện tại','If I had slept earlier last night, I wouldn’t be tired now.'],
-    ['Đảo ngữ Điều kiện','Should + S + V0 / Were + S + to V / Had + S + V3','Bỏ "If", đảo trợ động từ lên đầu (hay ra trong TOEIC/THPT)','Should you need help, please contact reception. / Had he known, he would have come.'],
-    ['Unless (= If… not)','Unless + mệnh đề khẳng định','Không dùng phủ định ngay sau Unless','You won’t pass unless you practice regularly.'],
-    ['Wish / If only','Wish + QKĐ (hiện tại) · QKHT (quá khứ) · would V0 (tương lai)','Ước trái thực tế hoặc phàn nàn','I wish I had more time. / I wish I had revised yesterday.']
+    ['Loại 0 (Sự thật)','If + HTĐ, HTĐ','Chân lý khoa học, thói quen luôn đúng','If you heat ice, it melts.','Nếu bạn đun nóng đá, nó sẽ tan chảy.'],
+    ['Loại 1 (Có thể xảy ra)','If + HTĐ, will/can/may + V0','Khả năng thực tế ở hiện tại hoặc tương lai','If it rains, we will hold the event indoors.','Nếu trời mưa, chúng tôi sẽ tổ chức sự kiện trong nhà.'],
+    ['Loại 2 (Trái hiện tại)','If + QKĐ (were), would/could + V0','Giả định không có thật ở hiện tại','If I were you, I would accept the offer.','Nếu tôi là bạn, tôi sẽ nhận lời mời đó.'],
+    ['Loại 3 (Trái quá khứ)','If + QKHT (had V3), would have + V3','Tiếc nuối / giả định trái ngược quá khứ','If they had booked earlier, they would have saved 20%.','Nếu họ đặt sớm hơn thì họ đã tiết kiệm được 20%.'],
+    ['Hỗn hợp (3 → 2)','If + had V3, would + V0 (now)','Nguyên nhân quá khứ → kết quả ở hiện tại','If I had slept earlier last night, I wouldn’t be tired now.','Nếu tối qua tôi ngủ sớm hơn thì giờ tôi đã không mệt.'],
+    ['Đảo ngữ Điều kiện','Should + S + V0 / Were + S + to V / Had + S + V3','Bỏ "If", đảo trợ động từ lên đầu (hay ra trong TOEIC/THPT)','Should you need help, please contact reception. / Had he known, he would have come.','Nếu bạn cần hỗ trợ, vui lòng liên hệ lễ tân. / Nếu anh ấy biết trước thì đã đến rồi.'],
+    ['Unless (= If… not)','Unless + mệnh đề khẳng định','Không dùng phủ định ngay sau Unless','You won’t pass unless you practice regularly.','Bạn sẽ không đỗ trừ khi bạn luyện tập đều đặn.'],
+    ['Wish / If only','Wish + QKĐ (hiện tại) · QKHT (quá khứ) · would V0 (tương lai)','Ước trái thực tế hoặc phàn nàn','I wish I had more time. / I wish I had revised yesterday.','Ước gì tôi có thêm thời gian. / Ước gì hôm qua tôi đã ôn bài.']
    ]
   },
   {
    title:'Bị động & Nhờ vả',
    rows:[
-    ['Công thức tổng quát','S + be (chia theo thì) + V3 (+ by O)','Nhấn mạnh đối tượng chịu tác động (rất quan trọng trong IELTS Process)','The bottles are sorted and melted at 1500°C.'],
-    ['HTĐ / QKĐ bị động','am/is/are + V3 · was/were + V3','Sự việc lặp lại hoặc đã xong trong quá khứ','The policy was updated last week.'],
-    ['Tiếp diễn bị động','am/is/are/was/were + being + V3','Đang được thực hiện','The main bridge is currently being repaired.'],
-    ['Hoàn thành bị động','have/has/had + been + V3','Đã được hoàn tất tính tới mốc thời gian','All applications have been reviewed by HR.'],
-    ['Động từ khuyết thiếu','can/must/should/will + be + V3','Nghĩa vụ, khả năng, dự đoán bị động','Safety helmets must be worn on site.'],
-    ['Thể nhờ vả (Causative)','have/get + sth + V3 · have sb V0 · get sb to-V','Nhờ/thuê ai làm gì (bẫy kinh điển TOEIC Part 5)','We had the air conditioner serviced yesterday.'],
-    ['Bị động tường thuật','It is said that… / S + is said + to V0 / to have V3','Dùng nhiều trong IELTS Writing & đề THPT','The museum is believed to have been built in 1890.']
+    ['Công thức tổng quát','S + be (chia theo thì) + V3 (+ by O)','Nhấn mạnh đối tượng chịu tác động (rất quan trọng trong IELTS Process)','The bottles are sorted and melted at 1500°C.','Các chai thủy tinh được phân loại và nung chảy ở 1500°C.'],
+    ['HTĐ / QKĐ bị động','am/is/are + V3 · was/were + V3','Sự việc lặp lại hoặc đã xong trong quá khứ','The policy was updated last week.','Chính sách đã được cập nhật vào tuần trước.'],
+    ['Tiếp diễn bị động','am/is/are/was/were + being + V3','Đang được thực hiện','The main bridge is currently being repaired.','Cây cầu chính hiện đang được sửa chữa.'],
+    ['Hoàn thành bị động','have/has/had + been + V3','Đã được hoàn tất tính tới mốc thời gian','All applications have been reviewed by HR.','Tất cả hồ sơ ứng tuyển đã được bộ phận Nhân sự xem xét.'],
+    ['Động từ khuyết thiếu','can/must/should/will + be + V3','Nghĩa vụ, khả năng, dự đoán bị động','Safety helmets must be worn on site.','Bắt buộc phải đội mũ bảo hộ tại công trường.'],
+    ['Thể nhờ vả (Causative)','have/get + sth + V3 · have sb V0 · get sb to-V','Nhờ/thuê ai làm gì (bẫy kinh điển TOEIC Part 5)','We had the air conditioner serviced yesterday.','Hôm qua chúng tôi đã gọi thợ bảo dưỡng điều hòa.'],
+    ['Bị động tường thuật','It is said that… / S + is said + to V0 / to have V3','Dùng nhiều trong IELTS Writing & đề THPT','The museum is believed to have been built in 1890.','Bảo tàng được cho là đã được xây dựng vào năm 1890.']
    ]
   },
   {
    title:'Mệnh đề quan hệ',
    rows:[
-    ['who / whom / whose','who (S người) · whom (O người) · whose + N (sở hữu)','Sau whose LUÔN là danh từ không có mạo từ','The candidate whose résumé stood out was hired.'],
-    ['which / that','which (vật) · that (người/vật, KHÔNG dùng sau dấu phẩy hoặc giới từ)','Dùng "that" sau so sánh nhất, only, all, something','This is the clearest explanation that I have ever read.'],
-    ['where / when / why','where (= in/at which) · when (= on/in which) · why (= for which)','Nếu câu sau thiếu chủ ngữ hoặc tân ngữ thì dùng which, KHÔNG dùng where','The city where I grew up / The city which I visited.'],
-    ['MĐQH nối cả câu',', which + V (số ít)','Thay cho cả mệnh đề phía trước (bắt buộc có dấu phẩy)','She finished the project early, which impressed the client.'],
-    ['Rút gọn chủ động','V-ing','Thay cho who/which + động từ chủ động','Passengers waiting for Flight 204 should go to Gate 5.'],
-    ['Rút gọn bị động','V3 / ed','Thay cho who/which + be + V3','The report submitted yesterday contains two errors.'],
-    ['Rút gọn với to-V','the first / second / last / only + N + to V0','Hay gặp trong đề THPT & IELTS Reading','He was the first engineer to solve the bug.']
+    ['who / whom / whose','who (S người) · whom (O người) · whose + N (sở hữu)','Sau whose LUÔN là danh từ không có mạo từ','The candidate whose résumé stood out was hired.','Ứng viên có hồ sơ nổi bật đã được tuyển dụng.'],
+    ['which / that','which (vật) · that (người/vật, KHÔNG dùng sau dấu phẩy hoặc giới từ)','Dùng "that" sau so sánh nhất, only, all, something','This is the clearest explanation that I have ever read.','Đây là lời giải thích rõ ràng nhất mà tôi từng đọc.'],
+    ['where / when / why','where (= in/at which) · when (= on/in which) · why (= for which)','Nếu câu sau thiếu chủ ngữ hoặc tân ngữ thì dùng which, KHÔNG dùng where','The city where I grew up / The city which I visited.','Thành phố nơi tôi lớn lên / Thành phố mà tôi đã ghé thăm.'],
+    ['MĐQH nối cả câu',', which + V (số ít)','Thay cho cả mệnh đề phía trước (bắt buộc có dấu phẩy)','She finished the project early, which impressed the client.','Cô ấy hoàn thành dự án sớm, điều này đã gây ấn tượng với khách hàng.'],
+    ['Rút gọn chủ động','V-ing','Thay cho who/which + động từ chủ động','Passengers waiting for Flight 204 should go to Gate 5.','Hành khách đang chờ chuyến bay 204 vui lòng đến cửa số 5.'],
+    ['Rút gọn bị động','V3 / ed','Thay cho who/which + be + V3','The report submitted yesterday contains two errors.','Bản báo cáo nộp hôm qua có hai lỗi sai.'],
+    ['Rút gọn với to-V','the first / second / last / only + N + to V0','Hay gặp trong đề THPT & IELTS Reading','He was the first engineer to solve the bug.','Anh ấy là kỹ sư đầu tiên xử lý được lỗi này.']
    ]
   },
   {
    title:'Đảo ngữ & So sánh',
    rows:[
-    ['Phủ định đầu câu','Never / Rarely / Seldom / Little + trợ ĐT + S + V','Đưa trạng từ phủ định lên đầu để nhấn mạnh','Rarely have I seen such consistent progress.'],
-    ['Vừa mới… thì…','Hardly/Scarcely + had + S + V3 + when + QKĐ · No sooner + had + S + V3 + than + QKĐ','Nhớ cặp: Hardly…when / No sooner…than','No sooner had we left the station than it poured.'],
-    ['Not only… but also','Not only + trợ ĐT + S + V, but S + also…','Đảo ngữ ở vế đầu khi Not only đứng đầu câu','Not only did sales rise, but customer retention also improved.'],
-    ['Only after / Only when','Only after + N/V-ing/clause + trợ ĐT + S + V','Đảo ngữ ở MỆNH ĐỀ CHÍNH (vế sau), không đảo ở vế Only','Only after checking the data did they spot the mistake.'],
-    ['So sánh kép','The + so sánh hơn + S + V, the + so sánh hơn + S + V','Càng… càng…','The more regularly you review, the longer you remember.'],
-    ['So…that / Such…that','so + adj/adv + that · such + (a/an) + adj + N + that','Quá… đến nỗi mà (nhớ danh từ đi với such)','It was such a clear guide that everyone followed easily.']
+    ['Phủ định đầu câu','Never / Rarely / Seldom / Little + trợ ĐT + S + V','Đưa trạng từ phủ định lên đầu để nhấn mạnh','Rarely have I seen such consistent progress.','Hiếm khi tôi thấy sự tiến bộ đều đặn như vậy.'],
+    ['Vừa mới… thì…','Hardly/Scarcely + had + S + V3 + when + QKĐ · No sooner + had + S + V3 + than + QKĐ','Nhớ cặp: Hardly…when / No sooner…than','No sooner had we left the station than it poured.','Chúng tôi vừa mới rời ga thì trời đổ mưa như trút.'],
+    ['Not only… but also','Not only + trợ ĐT + S + V, but S + also…','Đảo ngữ ở vế đầu khi Not only đứng đầu câu','Not only did sales rise, but customer retention also improved.','Không chỉ doanh số tăng mà tỷ lệ giữ chân khách hàng cũng cải thiện.'],
+    ['Only after / Only when','Only after + N/V-ing/clause + trợ ĐT + S + V','Đảo ngữ ở MỆNH ĐỀ CHÍNH (vế sau), không đảo ở vế Only','Only after checking the data did they spot the mistake.','Chỉ sau khi kiểm tra dữ liệu họ mới phát hiện ra sai sót.'],
+    ['So sánh kép','The + so sánh hơn + S + V, the + so sánh hơn + S + V','Càng… càng…','The more regularly you review, the longer you remember.','Bạn ôn tập càng đều đặn thì bạn nhớ càng lâu.'],
+    ['So…that / Such…that','so + adj/adv + that · such + (a/an) + adj + N + that','Quá… đến nỗi mà (nhớ danh từ đi với such)','It was such a clear guide that everyone followed easily.','Đó là bản hướng dẫn rõ ràng đến nỗi ai cũng làm theo dễ dàng.']
    ]
   },
   {
    title:'Bẫy TOEIC · IELTS · THPT',
    rows:[
-    ['Although vs Despite','Although/Though/Even though + S + V · Despite/In spite of + N / V-ing','KHÔNG bao giờ viết "Despite of" hay "Although + V-ing"','Despite the heavy rain, the match continued.'],
-    ['Because vs Because of','Because/Since/As + S + V · Because of/Due to/Owing to + N / V-ing','Kiểm tra xem phía sau có động từ chia thì hay chỉ là cụm danh từ','The flight was delayed due to technical issues.'],
-    ['Used to vs Be used to','used to + V0 (đã từng) · be/get used to + V-ing/N (quen với)','Bẫy cực hay ra: có "be/get" phía trước thì dùng V-ing','She is used to speaking in front of large crowds.'],
-    ['Another / Other / Others','another + N số ít · other + N số nhiều · others (đại từ) · the other (cái còn lại)','Không bao giờ viết "others + N"','Some prefer tea, while others choose coffee.'],
-    ['Few / A few · Little / A little','few/a few + N đếm được số nhiều · little/a little + N không đếm được','Có "a" = tích cực (có một ít); không "a" = tiêu cực (hầu như không)','We have a little time left, so let’s review quickly.'],
-    ['Động từ + V-ing hay to-V','+ V-ing: avoid, enjoy, suggest, consider, mind, finish, postpone, admit · + to-V: decide, plan, offer, refuse, manage, afford, agree, promise','Cẩn thận "suggest + V-ing" (KHÔNG dùng suggest to V)','They suggested postponing the meeting until Friday.'],
-    ['Giới từ thời gian','in (tháng/năm/mùa) · on (ngày/thứ/ngày cụ thể) · at (giờ/dịp lễ) · by (trước hạn chót) · until (kéo dài tới lúc)','Phân biệt by (trước hạn) và until (liên tục tới mốc)','Submit the form by 5 PM. / The office stays open until 5 PM.']
+    ['Although vs Despite','Although/Though/Even though + S + V · Despite/In spite of + N / V-ing','KHÔNG bao giờ viết "Despite of" hay "Although + V-ing"','Despite the heavy rain, the match continued.','Mặc dù trời mưa to, trận đấu vẫn tiếp tục.'],
+    ['Because vs Because of','Because/Since/As + S + V · Because of/Due to/Owing to + N / V-ing','Kiểm tra xem phía sau có động từ chia thì hay chỉ là cụm danh từ','The flight was delayed due to technical issues.','Chuyến bay bị hoãn do sự cố kỹ thuật.'],
+    ['Used to vs Be used to','used to + V0 (đã từng) · be/get used to + V-ing/N (quen với)','Bẫy cực hay ra: có "be/get" phía trước thì dùng V-ing','She is used to speaking in front of large crowds.','Cô ấy đã quen với việc nói chuyện trước đám đông lớn.'],
+    ['Another / Other / Others','another + N số ít · other + N số nhiều · others (đại từ) · the other (cái còn lại)','Không bao giờ viết "others + N"','Some prefer tea, while others choose coffee.','Một số người thích trà, trong khi những người khác chọn cà phê.'],
+    ['Few / A few · Little / A little','few/a few + N đếm được số nhiều · little/a little + N không đếm được','Có "a" = tích cực (có một ít); không "a" = tiêu cực (hầu như không)','We have a little time left, so let’s review quickly.','Chúng ta còn một chút thời gian, hãy ôn nhanh nhé.'],
+    ['Động từ + V-ing hay to-V','+ V-ing: avoid, enjoy, suggest, consider, mind, finish, postpone, admit · + to-V: decide, plan, offer, refuse, manage, afford, agree, promise','Cẩn thận "suggest + V-ing" (KHÔNG dùng suggest to V)','They suggested postponing the meeting until Friday.','Họ đề xuất hoãn cuộc họp sang thứ Sáu.'],
+    ['Giới từ thời gian','in (tháng/năm/mùa) · on (ngày/thứ/ngày cụ thể) · at (giờ/dịp lễ) · by (trước hạn chót) · until (kéo dài tới lúc)','Phân biệt by (trước hạn) và until (liên tục tới mốc)','Submit the form by 5 PM. / The office stays open until 5 PM.','Nộp biểu mẫu trước 5 giờ chiều. / Văn phòng mở cửa cho đến 5 giờ chiều.']
    ]
   }
  ]
@@ -2440,11 +2440,12 @@ const lingoFeatures=(()=>{
   tab=Math.max(0,Math.min(_grammarTabs.length-1,Math.floor(+tab)||0))
   const cur=_grammarTabs[tab]
   const tabsHtml=_grammarTabs.map((t,i)=>`<button type="button" class="${i===tab?'active':''}" onclick="lingoFeatures.grammarSheet(${i})">${esc(t.title)}</button>`).join('')
-  const renderRows=rows=>rows.map(([name,form,note,ex])=>`
+  const renderRows=rows=>rows.map(([name,form,note,ex,vi])=>`
    <section class="panel gsRow" style="margin:10px 0;padding:14px 16px">
     <div class="row" style="margin:0 0 6px"><b>${esc(name)}</b><code style="font-size:.9rem;color:var(--accent)">${esc(form)}</code></div>
     <p style="margin:4px 0"><small>${esc(note)}</small></p>
-    <p lang="en" style="margin:6px 0 0"><em>${esc(ex)}</em> <button type="button" class="link" style="font-size:.86rem;margin-left:6px" onclick="speak('${esc(ex)}')">🔊 Nghe</button></p>
+    <p lang="en" style="margin:6px 0 2px"><em>${esc(ex)}</em> <button type="button" class="link" style="font-size:.86rem;margin-left:6px" onclick="speak('${esc(ex)}')">🔊 Nghe</button></p>
+    ${vi?`<small style="opacity:.9">→ ${esc(vi)}</small>`:''}
    </section>
   `).join('')
   panelPage('/on-tu-ngu-phap','Bảng ôn tủ Ngữ pháp nhanh',`
@@ -2474,12 +2475,13 @@ const lingoFeatures=(()=>{
    box.innerHTML='<p>Không tìm thấy công thức khớp với “'+esc(q)+'”.</p>'
    return
   }
-  box.innerHTML=`<small>Tìm thấy ${hits.length} mục phù hợp</small>`+hits.map(([cat,name,form,note,ex])=>`
+  box.innerHTML=`<small>Tìm thấy ${hits.length} mục phù hợp</small>`+hits.map(([cat,name,form,note,ex,vi])=>`
    <section class="panel gsRow" style="margin:10px 0;padding:14px 16px">
     <small style="color:var(--accent)">${esc(cat)}</small>
     <div class="row" style="margin:2px 0 6px"><b>${esc(name)}</b><code style="font-size:.9rem;color:var(--accent)">${esc(form)}</code></div>
     <p style="margin:4px 0"><small>${esc(note)}</small></p>
-    <p lang="en" style="margin:6px 0 0"><em>${esc(ex)}</em> <button type="button" class="link" style="font-size:.86rem;margin-left:6px" onclick="speak('${esc(ex)}')">🔊 Nghe</button></p>
+    <p lang="en" style="margin:6px 0 2px"><em>${esc(ex)}</em> <button type="button" class="link" style="font-size:.86rem;margin-left:6px" onclick="speak('${esc(ex)}')">🔊 Nghe</button></p>
+    ${vi?`<small style="opacity:.9">→ ${esc(vi)}</small>`:''}
    </section>
   `).join('')
  }
