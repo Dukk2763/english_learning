@@ -1733,6 +1733,483 @@ const lingoFeatures=(()=>{
   }
  }
 
+ // ==========================================================================
+ // 14. OFFLINE IELTS WRITING ANALYZER (HEURISTIC GRADER)
+ // ==========================================================================
+ const _cohesiveLinkers=[
+  'overall','however','moreover','furthermore','nevertheless','consequently','therefore','whereas',
+  'although','though','while','meanwhile','similarly','likewise','conversely','instead','subsequently',
+  'initially','finally','ultimately','notably','specifically','particularly','indeed','thus','hence',
+  'in addition','in contrast','on the other hand','as a result','for example','for instance',
+  'in conclusion','to summarise','to summarize','in summary','by contrast','even though','due to',
+  'because of','as a consequence','for this reason','in particular','firstly','secondly','thirdly'
+ ]
+ const _informalPatterns=[
+  [/\b(don't|can't|won't|isn't|aren't|doesn't|didn't|haven't|hasn't|shouldn't|wouldn't|couldn't|it's|that's|there's)\b/gi,'Dạng viết tắt (contractions) như don’t / can’t — nên viết đầy đủ trong bài Academic.'],
+  [/\b(a lot of|lots of|kids|stuff|things|gonna|wanna|kinda|pretty good|very good|very bad|really big)\b/gi,'Từ ngữ khẩu ngữ (a lot of / kids / stuff / very good…) — nên thay bằng từ học thuật (numerous, children, factors, substantial…).']
+ ]
+ const _stopWords=new Set('the,and,for,that,with,this,from,they,have,were,been,their,which,there,about,would,could,should,into,more,most,some,such,than,then,them,when,what,where,also,only,very,much,many,each,both,other,over,under,between,through,during,before,after,while,because,since,until,although,though,does,doing,done,make,made,will,shall,must,being,these,those,your,ours,ourselves,itself,themselves,people,year,years,time,percent,percentage'.split(','))
+
+ function analyzeWriting(raw,minWords=250){
+  const text=String(raw||'').trim()
+  const wordsArr=text.match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g)||[]
+  const totalWords=(text.match(/\S+/g)||[]).length
+  const paragraphs=text?text.split(/\n\s*\n+/).filter(p=>p.trim().length>0).length:0
+  const sentences=text?text.split(/(?<=[.!?])\s+|\n+/).map(s=>s.trim()).filter(s=>/[A-Za-z]/.test(s)):[]
+  const sentCount=sentences.length
+  const avgLen=sentCount?+(totalWords/sentCount).toFixed(1):0
+  const lowerWords=wordsArr.map(w=>w.toLowerCase())
+  const uniqueSet=new Set(lowerWords)
+  const ttr=lowerWords.length?Math.round(100*uniqueSet.size/lowerWords.length):0
+
+  // Match Academic Word List (wordData.awl)
+  const awlBase=typeof wordData!=='undefined'&&Array.isArray(wordData.awl)?wordData.awl:[]
+  const awlSet=new Set(awlBase)
+  const awlStems=awlBase.filter(w=>w.length>=5)
+  const awlFound=new Set()
+  for(const w of uniqueSet){
+   if(w.length<4)continue
+   if(awlSet.has(w)){awlFound.add(w);continue}
+   const stem=awlStems.find(a=>w.startsWith(a.slice(0,Math.max(4,a.length-1)))&&w.length<=a.length+4)
+   if(stem)awlFound.add(w)
+  }
+
+  // Cohesive linkers
+  const lowerText=' '+text.toLowerCase().replace(/\s+/g,' ')+' '
+  const linkers=_cohesiveLinkers.filter(l=>new RegExp('(^|[^a-z])'+l.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'([^a-z]|$)').test(lowerText))
+
+  // Overused content words
+  const freq={}
+  for(const w of lowerWords){
+   if(w.length<4||_stopWords.has(w))continue
+   freq[w]=(freq[w]||0)+1
+  }
+  const repeatCut=totalWords>=200?5:4
+  const repeated=Object.entries(freq).filter(([,c])=>c>=repeatCut).sort((a,b)=>b[1]-a[1]).slice(0,5)
+
+  // Informal & mechanics checks
+  const informal=[]
+  for(const [re,msg] of _informalPatterns){
+   const m=[...new Set((text.match(re)||[]).map(x=>x.toLowerCase()))]
+   if(m.length)informal.push({hits:m.slice(0,5),msg})
+  }
+  const uncap=sentences.filter(s=>/^[a-z]/.test(s)).length
+  const noEndPunct=text&&!/[.!?]["'”’)]?$/.test(text)
+  const complexMarkers=(text.match(/\b(which|although|whereas|while|because|unless|despite|whose|who|that|if|whether|provided)\b/gi)||[]).length
+
+  // Component scores (4.0 .. 8.5)
+  const lenRatio=totalWords/Math.max(1,minWords)
+  let ta=lenRatio<0.4?4.0:lenRatio<0.7?5.0:lenRatio<0.95?5.5:lenRatio<1.0?6.0:6.5
+  if(lenRatio>=1&&paragraphs>=3)ta+=0.5
+  if(minWords<=160&&/\boverall\b|\bin summary\b|\bin general\b/i.test(text))ta+=0.5
+  if(minWords>=240&&paragraphs>=4)ta+=0.5
+  ta=Math.min(8.5,ta)
+
+  let cc=linkers.length>=6?7.5:linkers.length>=4?7.0:linkers.length>=2?6.0:5.0
+  if(paragraphs>=3&&totalWords>=minWords*0.8)cc=Math.min(8.5,cc+0.5)
+  if(paragraphs<=1&&totalWords>=120)cc=Math.min(cc,5.5)
+
+  let lr=5.0
+  if(awlFound.size>=12)lr=8.0
+  else if(awlFound.size>=8)lr=7.5
+  else if(awlFound.size>=5)lr=7.0
+  else if(awlFound.size>=3)lr=6.5
+  else if(awlFound.size>=1)lr=6.0
+  if(ttr>=55&&totalWords>=minWords*0.8)lr=Math.min(8.5,lr+0.5)
+  if(repeated.length>=3)lr=Math.max(4.5,lr-0.5)
+  if(informal.length)lr=Math.max(4.5,lr-0.5)
+
+  let gra=5.5
+  if(avgLen>=14&&avgLen<=24&&complexMarkers>=4)gra=7.5
+  else if(avgLen>=11&&complexMarkers>=2)gra=6.5
+  if(avgLen>=16&&avgLen<=23&&complexMarkers>=7&&!uncap&&!noEndPunct)gra=8.0
+  if(uncap>=2)gra=Math.max(4.5,gra-0.5)
+  if(avgLen>32||avgLen<8&&sentCount>0)gra=Math.max(4.5,gra-0.5)
+
+  const roundHalf=v=>Math.round(v*2)/2
+  const band=totalWords<30?0:roundHalf((ta+cc+lr+gra)/4)
+
+  const tips=[]
+  if(totalWords<minWords)tips.push(`Cần viết thêm ít nhất ${minWords-totalWords} từ để đạt mốc tối thiểu ${minWords} từ (hiện có ${totalWords} từ).`)
+  if(paragraphs<3&&totalWords>=80)tips.push(`Nên tách bài thành ${minWords<=160?'3–4':'4'} đoạn rõ ràng (Mở bài, ${minWords<=160?'Overview, ':''}Thân bài 1–2${minWords>=240?', Kết bài':''}) bằng dòng trống.`)
+  if(minWords<=160&&!/\boverall\b|\bin summary\b|\bin general\b/i.test(text))tips.push('Task 1 nên có câu tổng quan bắt đầu bằng "Overall, ..." để chốt xu hướng chính.')
+  if(linkers.length<3)tips.push('Bổ sung từ nối học thuật (However, Whereas, Furthermore, Consequently, In contrast...) để tăng điểm Coherence & Cohesion.')
+  if(awlFound.size<5)tips.push('Tăng vốn từ học thuật (AWL) thay cho từ phổ thông để nâng Lexical Resource lên Band 7+.')
+  if(repeated.length)tips.push('Lặp từ nhiều: '+repeated.map(([w,c])=>`"${w}" (${c} lần)`).join(', ')+' — nên dùng từ đồng nghĩa hoặc đại từ thay thế.')
+  for(const inf of informal)tips.push(`${inf.msg} (phát hiện: ${inf.hits.join(', ')})`)
+  if(uncap)tips.push(`Có ${uncap} câu chưa viết hoa chữ cái đầu câu.`)
+  if(noEndPunct)tips.push('Câu cuối bài chưa có dấu kết câu (. ! ?).')
+  if(sentCount&&avgLen<11)tips.push(`Độ dài câu trung bình hơi ngắn (${avgLen} từ/câu) — hãy ghép câu bằng mệnh đề quan hệ hoặc liên từ (although, whereas, which).`)
+  if(sentCount&&avgLen>28)tips.push(`Độ dài câu trung bình khá dài (${avgLen} từ/câu) — cân nhắc tách bớt để tránh câu rườm rà hoặc sai ngữ pháp.`)
+  if(!tips.length)tips.push('Cấu trúc, độ dài, từ nối và vốn từ học thuật đều cân bằng tốt. Hãy rà soát lại độ chính xác số liệu/lập luận và thì động từ.')
+
+  return {words:totalWords,sentences:sentCount,paragraphs,avgLen,ttr,awlHits:[...awlFound].slice(0,18),linkers:linkers.slice(0,12),repeated,informal,scores:{ta,cc,lr,gra},band,tips}
+ }
+
+ function renderWritingAnalysis(targetId,sourceId,minWords=250){
+  const box=el(targetId),src=el(sourceId)
+  if(!box||!src)return
+  const r=analyzeWriting(src.value,minWords)
+  if(r.words<15){
+   box.innerHTML='<section class="panel"><p>Hãy viết ít nhất <b>15 từ</b> tiếng Anh trước khi chạy phân tích cục bộ.</p></section>'
+   return
+  }
+  const pill=(label,val)=>`<span class="pill" style="--bg:#e4f4ed;--ink:#0b5d4c;margin:2px 4px 2px 0">${label}: <b>${val}</b></span>`
+  box.innerHTML=`
+   <section class="panel" style="margin-top:10px">
+    <div class="row" style="margin:0 0 8px">
+     <h4>Phân tích bài viết (Offline)</h4>
+     <span class="pill" style="--bg:#007b64;--ink:#fff">Ước lượng tham khảo: Band ${r.band?r.band.toFixed(1):'—'}</span>
+    </div>
+    <small style="margin-bottom:8px">Chỉ số phân tích tự động trên máy để tự rà lỗi nhanh — không thay thế giám khảo IELTS.</small>
+    <div style="margin:8px 0">
+     ${pill('Độ dài & Bố cục',r.scores.ta.toFixed(1))}
+     ${pill('Liên kết (CC)',r.scores.cc.toFixed(1))}
+     ${pill('Từ vựng (LR)',r.scores.lr.toFixed(1))}
+     ${pill('Câu & Ngữ pháp',r.scores.gra.toFixed(1))}
+    </div>
+    <p><small><b>${r.words}</b> từ · <b>${r.paragraphs}</b> đoạn · <b>${r.sentences}</b> câu (TB <b>${r.avgLen}</b> từ/câu) · Đa dạng từ vựng <b>${r.ttr}%</b> · Từ học thuật AWL: <b>${r.awlHits.length}</b> · Từ nối: <b>${r.linkers.length}</b></small></p>
+    ${r.awlHits.length?`<p><small><b>Từ học thuật đã dùng:</b> ${r.awlHits.map(esc).join(', ')}</small></p>`:''}
+    ${r.linkers.length?`<p><small><b>Từ nối phát hiện:</b> ${r.linkers.map(esc).join(', ')}</small></p>`:''}
+    <ul style="margin:8px 0 0;padding-left:20px">${r.tips.map(t=>`<li><small>${esc(t)}</small></li>`).join('')}</ul>
+   </section>
+  `
+ }
+
+ // ==========================================================================
+ // 15. LOCAL SPEAKING RECORDING JOURNAL (INDEXEDDB)
+ // ==========================================================================
+ const _sjDbName='lingo_speaking_journal'
+ const _sjStore='recordings'
+ let _sjUrls=[]
+
+ function _sjOpen(){
+  return new Promise((resolve,reject)=>{
+   if(!('indexedDB' in window))return reject(new Error('Trình duyệt không hỗ trợ IndexedDB'))
+   const req=indexedDB.open(_sjDbName,1)
+   req.onupgradeneeded=()=>{
+    const db=req.result
+    if(!db.objectStoreNames.contains(_sjStore))db.createObjectStore(_sjStore,{keyPath:'id'})
+   }
+   req.onsuccess=()=>resolve(req.result)
+   req.onerror=()=>reject(req.error||new Error('Không mở được kho ghi âm'))
+  })
+ }
+
+ async function _sjAll(){
+  const db=await _sjOpen()
+  return new Promise((resolve,reject)=>{
+   const tx=db.transaction(_sjStore,'readonly')
+   const req=tx.objectStore(_sjStore).getAll()
+   req.onsuccess=()=>{db.close();resolve((req.result||[]).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)))}
+   req.onerror=()=>{db.close();reject(req.error)}
+  })
+ }
+
+ async function _sjPut(rec){
+  const db=await _sjOpen()
+  return new Promise((resolve,reject)=>{
+   const tx=db.transaction(_sjStore,'readwrite')
+   tx.objectStore(_sjStore).put(rec)
+   tx.oncomplete=()=>{db.close();resolve(rec)}
+   tx.onerror=()=>{db.close();reject(tx.error)}
+  })
+ }
+
+ async function _sjDel(id){
+  const db=await _sjOpen()
+  return new Promise((resolve,reject)=>{
+   const tx=db.transaction(_sjStore,'readwrite')
+   tx.objectStore(_sjStore).delete(id)
+   tx.oncomplete=()=>{db.close();resolve()}
+   tx.onerror=()=>{db.close();reject(tx.error)}
+  })
+ }
+
+ function _sjRevoke(){
+  for(const u of _sjUrls)try{URL.revokeObjectURL(u)}catch{}
+  _sjUrls=[]
+ }
+
+ async function saveCurrentRecording(topic='',question='',part=1,statusId='voiceInfo'){
+  const msg=el(statusId)
+  if(typeof voiceSession==='undefined'||!voiceSession?.blob){
+   if(msg)msg.textContent='Chưa có bản ghi âm nào. Hãy bấm Ghi âm, nói rồi bấm Dừng trước khi lưu.'
+   return false
+  }
+  const blob=voiceSession.blob
+  const rec={
+   id:'rec_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),
+   createdAt:Date.now(),
+   date:dayKey(),
+   topic:String(topic||'IELTS Speaking'),
+   question:String(question||''),
+   part:Number(part)||1,
+   mimeType:blob.type||'audio/webm',
+   size:blob.size||0,
+   blob
+  }
+  try{
+   await _sjPut(rec)
+   if(msg)msg.innerHTML='Đã lưu vào <b>Nhật ký ghi âm</b> trên máy. <button type="button" class="link" onclick="lingoFeatures.speakingJournal()">Mở nhật ký</button>'
+   return true
+  }catch(err){
+   if(msg)msg.textContent='Không lưu được bản ghi: '+(err?.message||'lỗi bộ nhớ')
+   return false
+  }
+ }
+
+ async function speakingJournal(){
+  _sjRevoke()
+  let rows=[]
+  try{rows=await _sjAll()}catch(err){
+   const html='<p>Trình duyệt hiện tại không mở được IndexedDB để lưu bản ghi ('+esc(err?.message||'')+').</p>'
+   if(typeof desk!=='undefined'&&desk.modal)desk.modal('Nhật ký ghi âm Speaking',html)
+   return
+  }
+  const itemsHtml=rows.length?rows.map(r=>{
+   const url=r.blob?URL.createObjectURL(r.blob):''
+   if(url)_sjUrls.push(url)
+   const kb=Math.max(1,Math.round((r.size||r.blob?.size||0)/1024))
+   const dt=r.createdAt?new Date(r.createdAt).toLocaleString('vi-VN',{hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'}):r.date
+   return `<section class="panel" style="margin:10px 0">
+    <div class="row" style="margin:0 0 4px"><b>${esc(r.topic)} · Part ${Number(r.part)||1}</b><small>${esc(dt)} · ${kb} KB</small></div>
+    ${r.question?`<p lang="en" style="margin:4px 0 8px"><small>${esc(r.question)}</small></p>`:''}
+    ${url?`<audio controls preload="metadata" src="${url}" style="width:100%;margin:4px 0 8px"></audio>`:''}
+    <div class="filters" style="margin:4px 0 0">
+     <button type="button" onclick="lingoFeatures._sjDownload('${esc(r.id)}')">⬇ Tải file âm thanh</button>
+     <button type="button" onclick="lingoFeatures._sjDelete('${esc(r.id)}')">Xóa</button>
+    </div>
+   </section>`
+  }).join(''):'<p>Chưa có bản ghi nào được lưu. Khi luyện <b>IELTS Speaking</b>, sau khi ghi âm xong hãy bấm <b>Lưu vào nhật ký nói</b> để giữ lại nghe so sánh theo tuần.</p>'
+
+  const html=`<p>Các bản ghi được lưu riêng trong IndexedDB trên thiết bị của bạn (${rows.length} bản ghi).</p>${itemsHtml}`
+  if(typeof desk!=='undefined'&&desk.modal){
+   desk.modal('Nhật ký ghi âm Speaking',html)
+   const prevClose=desk.dialog.onclose
+   desk.dialog.onclose=()=>{_sjRevoke();prevClose?.()}
+  }
+ }
+
+ async function _sjDelete(id){
+  try{await _sjDel(id)}catch{}
+  speakingJournal()
+ }
+
+ async function _sjDownload(id){
+  try{
+   const rows=await _sjAll()
+   const r=rows.find(x=>x.id===id)
+   if(!r?.blob)return
+   const ext=(r.mimeType||'').includes('mp4')?'m4a':(r.mimeType||'').includes('ogg')?'ogg':'webm'
+   const url=URL.createObjectURL(r.blob)
+   const a=document.createElement('a')
+   a.href=url;a.download=`lingo-speaking-${r.date||'rec'}-${r.id.slice(-4)}.${ext}`
+   document.body.appendChild(a);a.click();a.remove()
+   setTimeout(()=>URL.revokeObjectURL(url),3000)
+  }catch{}
+ }
+
+ // ==========================================================================
+ // 16. ANKI / CSV VOCABULARY EXPORT & PERSONAL FSRS IMPORT
+ // ==========================================================================
+ function hydrateCustomWords(){
+  if(typeof learning==='undefined'||typeof deck==='undefined'||typeof flashTopics==='undefined')return 0
+  const list=Array.isArray(learning.customWords)?learning.customWords:[]
+  if(!list.length)return 0
+  let topic=flashTopics.find(t=>t._custom)
+  if(!topic){
+   topic={course:0,title:'Từ cá nhân (tự nhập)',en:'Custom vocabulary',vi:'Từ bạn tự nhập vào FSRS',tip:'Bộ từ cá nhân nhập từ CSV/TSV hoặc gõ tay.',words:[],i:flashTopics.length,t:flashTopics.length,_custom:true}
+   flashTopics.push(topic)
+  }
+  const existing=new Set(deck.map(w=>String(w.key)))
+  let added=0
+  for(const item of list){
+   const key='custom:'+item.id
+   if(existing.has(key))continue
+   const w={key,t:topic.t,topic,en:item.en,vi:item.vi,example:item.example||'',translation:item.translation||'',_custom:true}
+   deck.push(w);topic.words.push(w);existing.add(key);added++
+  }
+  return added
+ }
+
+ function parseVocabText(raw){
+  const lines=String(raw||'').replace(/\r\n?/g,'\n').split('\n').map(l=>l.trim()).filter(Boolean)
+  const out=[]
+  const splitCsv=line=>{
+   const cols=[];let cur='',q=false
+   for(let i=0;i<line.length;i++){
+    const ch=line[i]
+    if(ch==='"'){if(q&&line[i+1]==='"'){cur+='"';i++}else q=!q}
+    else if(ch===','&&!q){cols.push(cur.trim());cur=''}
+    else cur+=ch
+   }
+   cols.push(cur.trim())
+   return cols
+  }
+  for(let idx=0;idx<lines.length;idx++){
+   const line=lines[idx]
+   let cols
+   if(line.includes('\t'))cols=line.split('\t').map(s=>s.trim())
+   else if(line.includes('|'))cols=line.split('|').map(s=>s.trim())
+   else if(line.includes(';'))cols=line.split(';').map(s=>s.trim())
+   else cols=splitCsv(line)
+   const en=(cols[0]||'').trim(),vi=(cols[1]||'').trim(),example=(cols[2]||'').trim()
+   if(!en||!vi)continue
+   if(idx===0&&/^(word|front|english|term|từ)$/i.test(en)&&/^(meaning|back|vietnamese|definition|nghĩa)$/i.test(vi))continue
+   out.push({en:en.slice(0,120),vi:vi.slice(0,220),example:example.slice(0,300)})
+  }
+  return out
+ }
+
+ function _veCollect(scope){
+  hydrateCustomWords()
+  const rows=[]
+  if(scope==='errors'){
+   for(const [k,e] of Object.entries(learning.errors||{})){
+    let q=null
+    try{if(typeof describeError==='function')q=describeError(k)}catch{}
+    if(q)rows.push({en:q.prompt||k,vi:q.answer||'',example:q.detail||'',tags:'lingo-error'})
+   }
+   return rows
+  }
+  let list=[]
+  if(scope==='due')list=deck.filter(w=>learning.cards[w.key])
+  else if(scope==='saved')list=deck.filter(w=>learning.stars[w.key])
+  else if(scope==='custom')list=deck.filter(w=>w._custom)
+  else list=deck.filter(w=>w.topic?.course===(typeof flashCourse==='number'?flashCourse:0)).slice(0,200)
+  for(const w of list){
+   rows.push({en:w.en||'',vi:w.vi||'',example:w.example||'',tags:'lingo '+(w.topic?.title||'').replace(/\s+/g,'_')})
+  }
+  return rows
+ }
+
+ function vocabExchange(){
+  hydrateCustomWords()
+  const customCount=(learning.customWords||[]).length
+  const learnedCount=Object.keys(learning.cards||{}).length
+  const savedCount=Object.keys(learning.stars||{}).length
+  const errCount=Object.keys(learning.errors||{}).length
+  const html=`
+   <section class="panel" style="margin:8px 0">
+    <h4>1. Xuất thẻ sang Anki / Quizlet / Excel</h4>
+    <p><small>File <b>.tsv</b> nhập thẳng vào Anki (File → Import, ngăn cách Tab). File <b>.csv</b> mở chuẩn tiếng Việt trên Excel / Google Sheets.</small></p>
+    <label>Chọn nhóm thẻ cần xuất
+     <select id="veScope" style="width:100%;margin:6px 0 10px;padding:10px;border-radius:10px">
+      <option value="due">Thẻ đang học FSRS (${learnedCount} thẻ)</option>
+      <option value="saved">Thẻ đã gắn sao ★ (${savedCount} thẻ)</option>
+      <option value="custom">Từ cá nhân tự nhập (${customCount} thẻ)</option>
+      <option value="errors">Sổ tay lỗi sai (${errCount} mục)</option>
+      <option value="course">200 từ khóa hiện tại</option>
+     </select>
+    </label>
+    <div class="filters" style="margin:4px 0 0">
+     <button type="button" class="primary" onclick="lingoFeatures._veExport('tsv')">⬇ Tải file Anki (.tsv)</button>
+     <button type="button" onclick="lingoFeatures._veExport('csv')">⬇ Tải Excel / CSV (.csv)</button>
+    </div>
+    <small id="veExportMsg" role="status"></small>
+   </section>
+
+   <section class="panel" style="margin:12px 0">
+    <h4>2. Nhập từ vựng cá nhân vào FSRS</h4>
+    <p><small>Mỗi dòng gồm: <code>từ tiếng Anh, nghĩa tiếng Việt, câu ví dụ (tùy chọn)</code>. Hỗ trợ ngăn cách bằng dấu phẩy, Tab (Anki/Quizlet), <code>;</code> hoặc <code>|</code>.</small></p>
+    <textarea id="veInput" rows="5" placeholder="resilient, kiên cường / bền bỉ, Small businesses remained resilient during the crisis.&#10;mitigate, giảm nhẹ, Planting trees helps mitigate urban heat."></textarea>
+    <div class="filters" style="margin:8px 0">
+     <button type="button" class="primary" onclick="lingoFeatures._veImportText()">+ Nhập vào bộ thẻ FSRS</button>
+     <button type="button" onclick="el('veFile').click()">Chọn tệp .csv / .tsv / .txt</button>
+     <input id="veFile" type="file" accept=".csv,.tsv,.txt,text/plain" hidden onchange="lingoFeatures._veImportFile(this)">
+     ${customCount?`<button type="button" onclick="lingoFeatures._veClearCustom()">Xóa ${customCount} từ cá nhân</button>`:''}
+    </div>
+    <small id="veImportMsg" role="status"></small>
+   </section>
+  `
+  if(typeof desk!=='undefined'&&desk.modal)desk.modal('Xuất Anki / Nhập từ CSV vào FSRS',html)
+ }
+
+ function _veExport(fmt='tsv'){
+  const scope=el('veScope')?.value||'due'
+  const rows=_veCollect(scope)
+  const msg=el('veExportMsg')
+  if(!rows.length){
+   if(msg)msg.textContent='Nhóm này hiện chưa có thẻ nào. Hãy chọn nhóm khác (ví dụ: 200 từ khóa hiện tại).'
+   return
+  }
+  const cleanTsv=s=>String(s||'').replace(/[\t\r\n]+/g,' ').trim()
+  const escCsv=s=>'"'+String(s||'').replace(/"/g,'""').replace(/\r?\n/g,' ')+'"'
+  let content=''
+  if(fmt==='tsv'){
+   content=rows.map(r=>[r.en,r.vi,r.example,r.tags].map(cleanTsv).join('\t')).join('\n')
+  }else{
+   content='\uFEFFFront,Back,Example,Tags\n'+rows.map(r=>[r.en,r.vi,r.example,r.tags].map(escCsv).join(',')).join('\n')
+  }
+  const blob=new Blob([content],{type:fmt==='tsv'?'text/tab-separated-values;charset=utf-8':'text/csv;charset=utf-8'})
+  const url=URL.createObjectURL(blob)
+  const a=document.createElement('a')
+  a.href=url;a.download=`lingo-${scope}-${dayKey()}.${fmt}`
+  document.body.appendChild(a);a.click();a.remove()
+  setTimeout(()=>URL.revokeObjectURL(url),3000)
+  if(msg)msg.textContent=`Đã xuất ${rows.length} thẻ ra file .${fmt}.`
+ }
+
+ function _veImportLines(text){
+  const parsed=parseVocabText(text)
+  const msg=el('veImportMsg')
+  if(!parsed.length){
+   if(msg)msg.textContent='Không đọc được dòng hợp lệ nào. Mỗi dòng cần ít nhất: từ tiếng Anh, nghĩa tiếng Việt.'
+   return 0
+  }
+  learning.customWords=Array.isArray(learning.customWords)?learning.customWords:[]
+  const seen=new Set(learning.customWords.map(w=>w.en.toLowerCase()))
+  let added=0
+  for(const item of parsed){
+   if(seen.has(item.en.toLowerCase()))continue
+   const id=Date.now().toString(36)+Math.random().toString(36).slice(2,5)+added
+   learning.customWords.push({id,en:item.en,vi:item.vi,example:item.example})
+   learning.cards['custom:'+id]={stage:0,day:dayKey()}
+   seen.add(item.en.toLowerCase())
+   added++
+  }
+  hydrateCustomWords()
+  saveLearning(false)
+  if(msg)msg.innerHTML=added?`Đã nhập <b>${added}</b> từ mới vào FSRS (đã lên lịch ôn hôm nay). <button type="button" class="link" onclick="desk.dialog.close();flashHome(0)">Mở Thẻ ghi nhớ</button>`:'Tất cả các từ trong danh sách đã có trong bộ từ cá nhân.'
+  return added
+ }
+
+ function _veImportText(){
+  const ta=el('veInput')
+  if(!ta)return
+  if(_veImportLines(ta.value)>0)ta.value=''
+ }
+
+ function _veImportFile(input){
+  const file=input?.files?.[0]
+  if(!file)return
+  const reader=new FileReader()
+  reader.onload=()=>{
+   _veImportLines(String(reader.result||''))
+   input.value=''
+  }
+  reader.readAsText(file,'utf-8')
+ }
+
+ function _veClearCustom(){
+  if(!confirm('Xóa toàn bộ từ cá nhân bạn đã tự nhập?'))return
+  const ids=new Set((learning.customWords||[]).map(w=>'custom:'+w.id))
+  for(const k of ids){delete learning.cards[k];delete learning.stars[k]}
+  learning.customWords=[]
+  if(typeof deck!=='undefined'){
+   for(let i=deck.length-1;i>=0;i--)if(deck[i]._custom)deck.splice(i,1)
+  }
+  if(typeof flashTopics!=='undefined'){
+   const idx=flashTopics.findIndex(t=>t._custom)
+   if(idx>=0)flashTopics.splice(idx,1)
+  }
+  saveLearning(false)
+  vocabExchange()
+ }
+
+ if(typeof setTimeout==='function')setTimeout(hydrateCustomWords,0)
+
  return {
   dailySession,_playSessionAudio,_answerSession,_nextSession,
   handsFree,_hfToggle,_hfStep,_hfOpt,
@@ -1747,6 +2224,9 @@ const lingoFeatures=(()=>{
   customAudioLab,_caLoadAudio,_caLoadSub,_caParseText,_caRate,_caSetLoop,_caSeek,_caToggleHide,_caCheckDictation,_caSendPron,
   wordSprint,_wsStart,_wsPlay,_wsAnswer,_wsFinish,
   deviceCheck,
+  analyzeWriting,renderWritingAnalysis,
+  saveCurrentRecording,speakingJournal,_sjDelete,_sjDownload,
+  vocabExchange,hydrateCustomWords,parseVocabText,_veExport,_veImportText,_veImportFile,_veClearCustom,
   stopAll
  }
 })()
