@@ -1,11 +1,19 @@
-name: Check learning site
+name: Check & Deploy learning site
+
 on:
   push:
     branches: [dev]
   pull_request:
     branches: [dev]
+  workflow_dispatch:
+
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: pages-ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   pages:
     runs-on: ubuntu-latest
@@ -18,8 +26,30 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install playwright
-      - run: |
-          git fetch --depth=1 origin gh-pages
-          git worktree add --detach .test-tools/pages/english_learning FETCH_HEAD
+      - name: Install Playwright
+        run: python -m pip install playwright
+      - name: Run Node unit tests
+        run: node test.cjs
+      - name: Build and verify Pages bundle
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git fetch --depth=1 origin gh-pages
+            git worktree add --detach .test-tools/pages/english_learning FETCH_HEAD
+          else
+            git fetch --depth=1 origin gh-pages:gh-pages
+            git worktree add .test-tools/pages/english_learning gh-pages
+          fi
           python -X utf8 build-pages.py
+      - name: Auto-deploy gh-pages on push to dev
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/dev'
+        run: |
+          cd .test-tools/pages/english_learning
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to publish."
+          else
+            git commit -m "chore(pages): auto-deploy from dev (${GITHUB_SHA::7})"
+            git push origin gh-pages
+          fi
