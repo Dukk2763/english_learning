@@ -221,13 +221,17 @@ Mở **Không gian cá nhân** từ Trang chủ, Góc tự học, hoặc tab **C
 ## 12. Câu hỏi thường gặp (FAQ)
 
 **1. Tiến độ học của tôi được lưu ở đâu?**
+
 Toàn bộ tiến độ, thẻ FSRS, ghi chú và bản thu âm Speaking được lưu trực tiếp trên trình duyệt của thiết bị bạn đang dùng (localStorage / IndexedDB), không cần tạo tài khoản. Nên định kỳ xuất file JSON hoặc dùng **Đồng bộ QR / Mã ngắn** để sao lưu.
 
 **2. Tại sao chuyển sang trình duyệt khác hoặc thiết bị khác lại thấy tiến độ bằng 0?**
+
 Vì dữ liệu lưu cục bộ theo từng trình duyệt. Hãy dùng **Đồng bộ QR / Mã ngắn** hoặc **Xuất / Nhập JSON** để chuyển tiến độ sang máy mới trong vài giây.
 
 **3. Quét QR bằng camera không nhận dữ liệu thì làm sao?**
+
 Bạn có thể sao chép **Mã ngắn** (hoặc tải file **JSON sao lưu**) ở máy gửi rồi dán/nhập trực tiếp ở máy nhận — dữ liệu đồng bộ hoàn toàn giống hệt quét QR.
 
 **4. Tại sao một số câu nghe dùng giọng đọc của thiết bị?**
+
 Hơn 9.300 đoạn nghe cốt lõi dùng file âm thanh thu sẵn; riêng các bộ mở rộng (như Từ vựng IT, câu cá nhân nhập thêm) dùng giọng đọc tổng hợp (`speechSynthesis`) của trình duyệt để hoạt động tức thì và nhẹ dung lượng. Bạn có thể đổi giọng Mỹ/Anh/Úc và tốc độ đọc trong phần **Tùy chỉnh**.
