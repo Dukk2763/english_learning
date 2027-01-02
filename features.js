@@ -2505,7 +2505,13 @@ const lingoFeatures=(()=>{
     ['edge case','/edʒ keɪs/','trường hợp biên / ngoại lệ hiếm','Make sure your parser handles the empty-file edge case cleanly.','Hãy đảm bảo trình phân tích xử lý gọn trường hợp biên là tệp rỗng.'],
     ['idempotent','/ˌaɪdemˈpoʊtənt/','lũy đẳng (gọi nhiều lần kết quả như 1)','Our payment retry endpoint must be idempotent to avoid double charges.','Endpoint thử lại thanh toán phải có tính lũy đẳng để tránh trừ tiền hai lần.'],
     ['immutable','/ɪˈmjuːtəbəl/','bất biến (không thể thay đổi sau khi tạo)','Keeping state immutable helps prevent subtle UI rendering bugs.','Giữ trạng thái bất biến giúp tránh các lỗi hiển thị giao diện khó tìm.'],
-    ['modular','/ˈmɒdʒʊlər/','có tính mô-đun, tách khối độc lập','A modular codebase lets multiple teams work in parallel safely.','Một mã nguồn theo mô-đun cho phép nhiều nhóm làm việc song song an toàn.']
+    ['modular','/ˈmɒdʒʊlər/','có tính mô-đun, tách khối độc lập','A modular codebase lets multiple teams work in parallel safely.','Một mã nguồn theo mô-đun cho phép nhiều nhóm làm việc song song an toàn.'],
+    ['polymorphism','/ˌpɒliˈmɔːrfɪzəm/','tính đa hình trong lập trình hướng đối tượng','Polymorphism lets different payment providers share the same checkout interface.','Tính đa hình cho phép các cổng thanh toán khác nhau dùng chung một giao diện thanh toán.'],
+    ['recursion','/rɪˈkɜːrʒən/','đệ quy (hàm tự gọi lại chính nó)','Recursion is a natural fit for traversing nested folder trees.','Đệ quy rất phù hợp để duyệt các cây thư mục lồng nhau.'],
+    ['concurrency','/kənˈkʌrənsi/','xử lý đồng thời nhiều tác vụ','Go’s lightweight goroutines make high concurrency straightforward to manage.','Các goroutine nhẹ của Go giúp quản lý xử lý đồng thời quy mô lớn dễ dàng hơn.'],
+    ['asynchronous','/eɪˈsɪŋkrənəs/','bất đồng bộ (không chặn luồng chính)','Use asynchronous I/O so file reads never freeze the user interface.','Dùng I/O bất đồng bộ để việc đọc tệp không bao giờ làm đơ giao diện.'],
+    ['side effect','/saɪd ɪˈfekt/','tác dụng phụ (làm thay đổi trạng thái ngoài hàm)','Pure functions have no side effects and always return the same output.','Hàm thuần không có tác dụng phụ và luôn trả về cùng một kết quả.'],
+    ['type safety','/taɪp ˈseɪfti/','an toàn kiểu dữ liệu (bắt lỗi sớm khi biên dịch)','Migrating to TypeScript gave us strong type safety across API responses.','Chuyển sang TypeScript mang lại độ an toàn kiểu cao cho các phản hồi API.']
    ]
   },
   {
@@ -2523,7 +2529,13 @@ const lingoFeatures=(()=>{
     ['sharding','/ˈʃɑːrdɪŋ/','phân mảnh dữ liệu ngang ra nhiều máy chủ','We introduced database sharding once user records exceeded 100 million.','Chúng tôi triển khai phân mảnh dữ liệu khi bản ghi người dùng vượt 100 triệu.'],
     ['caching','/ˈkæʃɪŋ/','lưu bộ nhớ đệm để giảm tải truy vấn','Redis caching reduced database read load by nearly 70 percent.','Bộ nhớ đệm Redis đã giảm gần 70% tải đọc trên cơ sở dữ liệu.'],
     ['webhook','/ˈwebhʊk/','cơ chế gọi ngược HTTP khi có sự kiện','Stripe sends a webhook event as soon as the payment succeeds.','Stripe gửi một sự kiện webhook ngay khi thanh toán thành công.'],
-    ['pagination','/ˌpædʒɪˈneɪʃən/','phân trang dữ liệu trả về','Cursor-based pagination scales much better than offset on large tables.','Phân trang theo con trỏ mở rộng tốt hơn nhiều so với offset trên bảng lớn.']
+    ['pagination','/ˌpædʒɪˈneɪʃən/','phân trang dữ liệu trả về','Cursor-based pagination scales much better than offset on large tables.','Phân trang theo con trỏ mở rộng tốt hơn nhiều so với offset trên bảng lớn.'],
+    ['serialization','/ˌsɪəriəlaɪˈzeɪʃən/','tuần tự hóa đối tượng thành chuỗi/byte để truyền','JSON serialization converts our in-memory objects into API responses.','Tuần tự hóa JSON chuyển đối tượng trong bộ nhớ thành phản hồi API.'],
+    ['connection pool','/kəˈnekʃən puːl/','nhóm kết nối CSDL dùng lại để tiết kiệm tài nguyên','A connection pool avoids opening a new TCP connection for every query.','Nhóm kết nối giúp tránh phải mở kết nối TCP mới cho mỗi câu truy vấn.'],
+    ['ORM','/ˌoʊɑːrˈem/','ánh xạ đối tượng – quan hệ (Object-Relational Mapping)','An ORM speeds up CRUD code, though complex reports still need raw SQL.','ORM giúp viết mã CRUD nhanh hơn, dù báo cáo phức tạp vẫn cần SQL thuần.'],
+    ['GraphQL','/ˈɡræfkjuːel/','ngôn ngữ truy vấn API cho phép client chọn đúng trường','GraphQL prevents over-fetching by letting mobile apps request only needed fields.','GraphQL tránh lấy thừa dữ liệu bằng cách cho app di động chọn đúng trường cần dùng.'],
+    ['idempotency key','/ˌaɪdemˈpoʊtənsi kiː/','khóa định danh chống xử lý trùng yêu cầu','Send an idempotency key in the header so retries never create duplicate orders.','Gửi kèm idempotency key trong header để các lần thử lại không tạo đơn hàng trùng.'],
+    ['query optimization','/ˈkwɪəri ˌɒptɪmaɪˈzeɪʃən/','tối ưu hóa câu truy vấn CSDL','EXPLAIN ANALYZE is the first step in Postgres query optimization.','EXPLAIN ANALYZE là bước đầu tiên khi tối ưu truy vấn trên Postgres.']
    ]
   },
   {
@@ -2541,7 +2553,13 @@ const lingoFeatures=(()=>{
     ['progressive web app','/prəˈɡresɪv web æp/','ứng dụng web tiến bộ cài được offline (PWA)','Our progressive web app caches lessons locally so users can study offline.','Ứng dụng web tiến bộ của chúng tôi lưu bài học trên máy để học ngoại tuyến.'],
     ['viewport','/ˈvjuːpɔːrt/','vùng hiển thị thực tế của trình duyệt','Check for horizontal overflow on a 320px mobile viewport.','Hãy kiểm tra lỗi tràn ngang trên khung hiển thị di động 320px.'],
     ['cross-browser','/krɒs ˈbraʊzər/','tương thích đa trình duyệt','Run cross-browser tests on Chrome, Safari, and Firefox before launch.','Hãy chạy kiểm thử đa trình duyệt trên Chrome, Safari và Firefox trước khi ra mắt.'],
-    ['bundle size','/ˈbʌndəl saɪz/','dung lượng gói mã nguồn tải về trình duyệt','Tree-shaking unused libraries shrank our JavaScript bundle size by 35%.','Loại bỏ thư viện không dùng đã thu gọn dung lượng gói JavaScript đi 35%.']
+    ['bundle size','/ˈbʌndəl saɪz/','dung lượng gói mã nguồn tải về trình duyệt','Tree-shaking unused libraries shrank our JavaScript bundle size by 35%.','Loại bỏ thư viện không dùng đã thu gọn dung lượng gói JavaScript đi 35%.'],
+    ['virtual DOM','/ˈvɜːrtʃuəl dɒm/','cây DOM ảo trong bộ nhớ để tối ưu cập nhật UI','The virtual DOM compares changes in memory before updating real DOM nodes.','Virtual DOM so sánh thay đổi trong bộ nhớ trước khi cập nhật các nút DOM thật.'],
+    ['event bubbling','/ɪˈvent ˈbʌblɪŋ/','lan truyền sự kiện từ phần tử con lên phần tử cha','Call stopPropagation() to prevent event bubbling to the parent card.','Gọi stopPropagation() để ngăn sự kiện lan truyền lên thẻ cha.'],
+    ['memoization','/ˌmemoʊaɪˈzeɪʃən/','lưu đệm kết quả tính toán để tránh render lại thừa','Memoization saved expensive list filtering on every unrelated state change.','Memoization tránh phải lọc lại danh sách tốn tài nguyên mỗi khi trạng thái khác đổi.'],
+    ['server-side rendering','/ˈsɜːrvər saɪd ˈrendərɪŋ/','dựng HTML từ máy chủ (SSR) giúp tải nhanh & SEO','Server-side rendering improved our Largest Contentful Paint on slow phones.','Dựng HTML phía máy chủ đã cải thiện tốc độ hiển thị nội dung chính trên máy chậm.'],
+    ['skeleton screen','/ˈskelɪtən skriːn/','khung xương tải trang tạm thay cho vòng xoay','A skeleton screen makes loading feel faster than a blank white page.','Khung xương tạm giúp cảm giác tải trang nhanh hơn so với màn hình trắng trơn.'],
+    ['design system','/dɪˈzaɪn ˈsɪstəm/','hệ thống thành phần UI & quy chuẩn thiết kế chung','A shared design system keeps spacing, colors, and buttons consistent everywhere.','Hệ thống thiết kế chung giữ khoảng cách, màu sắc và nút bấm đồng nhất mọi nơi.']
    ]
   },
   {
@@ -2559,7 +2577,13 @@ const lingoFeatures=(()=>{
     ['latency','/ˈleɪtənsi/','độ trễ phản hồi mạng / hệ thống','Moving static assets to a CDN cut average latency for Asian users.','Đưa tệp tĩnh lên CDN đã giảm độ trễ trung bình cho người dùng tại châu Á.'],
     ['throughput','/ˈθruːpʊt/','thông lượng xử lý (số yêu cầu/giây)','The new worker pool doubled our message-processing throughput.','Nhóm worker mới đã tăng gấp đôi thông lượng xử lý thông điệp.'],
     ['provisioning','/prəˈvɪʒənɪŋ/','cấp phát & thiết lập hạ tầng tự động','Terraform automates cloud provisioning so staging matches production.','Terraform tự động hóa việc cấp phát hạ tầng để môi trường staging khớp production.'],
-    ['environment variable','/ɪnˈvaɪrənmənt ˈveəriəbəl/','biến môi trường (lưu cấu hình / khóa bí mật)','Never commit API keys; load them from environment variables instead.','Đừng bao giờ commit khóa API; hãy nạp chúng từ biến môi trường.']
+    ['environment variable','/ɪnˈvaɪrənmənt ˈveəriəbəl/','biến môi trường (lưu cấu hình / khóa bí mật)','Never commit API keys; load them from environment variables instead.','Đừng bao giờ commit khóa API; hãy nạp chúng từ biến môi trường.'],
+    ['blue-green deployment','/bluː ɡriːn dɪˈplɔɪmənt/','triển khai hai môi trường song song để chuyển đổi tức thì','Blue-green deployment lets us switch traffic back in seconds if a release fails.','Triển khai blue-green cho phép chuyển lưu lượng ngược lại trong vài giây nếu bản mới lỗi.'],
+    ['canary release','/kəˈneəri rɪˈliːs/','phát hành thử cho nhóm nhỏ người dùng trước (5%)','We rolled out the new checkout as a 5% canary release to monitor error rates.','Chúng tôi tung bản thanh toán mới dạng canary 5% để theo dõi tỷ lệ lỗi trước.'],
+    ['infrastructure as code','/ˈɪnfrəstrʌktʃər æz koʊd/','quản trị hạ tầng bằng mã nguồn (IaC)','Infrastructure as code lets us review server changes in pull requests.','Quản trị hạ tầng bằng mã cho phép duyệt mọi thay đổi máy chủ qua pull request.'],
+    ['reverse proxy','/rɪˈvɜːrs ˈprɒksi/','máy chủ trung gian đứng trước điều hướng & nén HTTP','Nginx acts as a reverse proxy handling TLS termination and gzip compression.','Nginx đóng vai trò reverse proxy xử lý mã hóa TLS và nén gzip.'],
+    ['health check','/helθ tʃek/','kiểm tra sức khỏe định kỳ của dịch vụ','If a container fails three health checks, the orchestrator restarts it automatically.','Nếu container lỗi ba lần health check liên tiếp, hệ thống sẽ tự khởi động lại.'],
+    ['immutable infrastructure','/ɪˈmjuːtəbəl ˈɪnfrəstrʌktʃər/','hạ tầng bất biến (thay mới hoàn toàn thay vì vá tay)','With immutable infrastructure, we build a fresh image instead of SSHing into servers.','Với hạ tầng bất biến, ta dựng image mới hoàn toàn thay vì SSH vào sửa tay trên server.']
    ]
   },
   {
@@ -2577,7 +2601,13 @@ const lingoFeatures=(()=>{
     ['blocker','/ˈblɒkər/','vướng mắc chặn tiến độ cần gỡ ngay','My only blocker right now is waiting for staging database credentials.','Vướng mắc duy nhất của tôi lúc này là đang chờ thông tin đăng nhập CSDL staging.'],
     ['acceptance criteria','/əkˈseptəns kraɪˈtɪəriə/','tiêu chí nghiệm thu của tính năng','Every user story needs clear acceptance criteria before development starts.','Mỗi yêu cầu tính năng cần có tiêu chí nghiệm thu rõ trước khi bắt đầu lập trình.'],
     ['release notes','/rɪˈliːs noʊts/','ghi chú thay đổi của phiên bản phát hành','Summarize user-facing improvements clearly in the release notes.','Hãy tóm tắt rõ các cải tiến dành cho người dùng trong ghi chú phát hành.'],
-    ['semantic versioning','/sɪˈmæntɪk ˈvɜːrʒənɪŋ/','đánh số phiên bản chuẩn (MAJOR.MINOR.PATCH)','Semantic versioning signals immediately whether an update has breaking changes.','Đánh số phiên bản chuẩn báo hiệu ngay bản cập nhật có thay đổi phá vỡ tương thích hay không.']
+    ['semantic versioning','/sɪˈmæntɪk ˈvɜːrʒənɪŋ/','đánh số phiên bản chuẩn (MAJOR.MINOR.PATCH)','Semantic versioning signals immediately whether an update has breaking changes.','Đánh số phiên bản chuẩn báo hiệu ngay bản cập nhật có thay đổi phá vỡ tương thích hay không.'],
+    ['branching strategy','/ˈbræntʃɪŋ ˈstrætədʒi/','chiến lược phân nhánh Git của nhóm','Trunk-based development is a simple branching strategy for continuous delivery.','Trunk-based development là chiến lược nhánh gọn nhẹ cho giao hàng liên tục.'],
+    ['squash commits','/skwɒʃ kəˈmɪts/','gộp nhiều commit nhỏ thành 1 commit gọn','Squash your work-in-progress commits before merging into main.','Hãy gộp các commit nháp lại thành một trước khi merge vào nhánh main.'],
+    ['technical spec','/ˈteknɪkəl spek/','tài liệu đặc tả kỹ thuật trước khi code','Write a short technical spec so everyone aligns on the API contract first.','Viết bản đặc tả kỹ thuật ngắn để cả nhóm thống nhất cấu trúc API trước.'],
+    ['story points','/ˈstɔːri pɔɪnts/','điểm ước lượng độ phức tạp công việc trong Agile','We estimated the OAuth migration at five story points for this sprint.','Chúng tôi ước lượng việc chuyển đổi OAuth là 5 điểm story cho sprint này.'],
+    ['standup meeting','/ˈstændʌp ˈmiːtɪŋ/','họp đứng nhanh 15 phút đầu ngày','In today’s standup meeting, I shared my progress and flagged an API blocker.','Trong buổi họp standup hôm nay, tôi đã báo tiến độ và nêu vướng mắc API.'],
+    ['post-mortem','/ˌpoʊst ˈmɔːrtəm/','báo cáo phân tích sự cố không đổ lỗi sau outage','Our blameless post-mortem identified three safeguards to prevent future outages.','Báo cáo hậu sự cố không đổ lỗi đã chỉ ra ba lớp bảo vệ để tránh sự cố lặp lại.']
    ]
   },
   {
@@ -2595,7 +2625,13 @@ const lingoFeatures=(()=>{
     ['mocking','/ˈmɒkɪŋ/','giả lập phụ thuộc ngoài khi viết test','Mocking the external payment gateway keeps our CI suite fast and deterministic.','Giả lập cổng thanh toán bên ngoài giúp bộ test CI chạy nhanh và ổn định.'],
     ['code coverage','/koʊd ˈkʌvərɪdʒ/','độ phủ kiểm thử của mã nguồn','Aim for meaningful assertions rather than chasing 100% code coverage blindly.','Hãy hướng tới các kiểm tra có ý nghĩa thay vì chạy theo 100% độ phủ một cách máy móc.'],
     ['root cause','/ruːt kɔːz/','nguyên nhân gốc rễ của sự cố','A quick restart hid the symptom, but we still need to find the root cause.','Khởi động lại nhanh chỉ che đi triệu chứng, chúng ta vẫn cần tìm nguyên nhân gốc rễ.'],
-    ['reproduce','/ˌriːprəˈduːs/','tái hiện lại lỗi để kiểm chứng','Include exact steps to reproduce the bug when filing an issue ticket.','Hãy ghi rõ các bước tái hiện lỗi khi tạo phiếu báo lỗi.']
+    ['reproduce','/ˌriːprəˈduːs/','tái hiện lại lỗi để kiểm chứng','Include exact steps to reproduce the bug when filing an issue ticket.','Hãy ghi rõ các bước tái hiện lỗi khi tạo phiếu báo lỗi.'],
+    ['end-to-end test','/end tuː end test/','kiểm thử đầu cuối mô phỏng thao tác người dùng thật','Playwright runs our end-to-end tests across mobile and desktop viewports.','Playwright chạy các bài test đầu cuối trên cả khung nhìn di động lẫn máy tính.'],
+    ['smoke test','/smoʊk test/','kiểm thử nhanh các luồng sống còn sau khi deploy','Run a five-minute smoke test right after deploying to verify login and search.','Chạy bài smoke test 5 phút ngay sau khi deploy để xác nhận đăng nhập và tìm kiếm.'],
+    ['load testing','/loʊd ˈtestɪŋ/','kiểm thử chịu tải với lượng truy cập lớn','Load testing revealed that our database saturates at 3,000 requests per second.','Kiểm thử tải cho thấy CSDL chạm ngưỡng ở 3.000 yêu cầu mỗi giây.'],
+    ['assertion','/əˈsɜːrʃən/','lệnh khẳng định kết quả mong đợi trong test','Every test case should have a clear assertion instead of just logging output.','Mỗi kịch bản test cần có lệnh assertion rõ ràng thay vì chỉ in log.'],
+    ['hot reload','/hɒt ˌriːˈloʊd/','tải lại thay đổi mã tức thì không mất trạng thái','Hot reload lets frontend developers tweak styles without refreshing the page.','Hot reload giúp lập trình viên frontend chỉnh giao diện mà không cần tải lại trang.'],
+    ['profiling','/ˈproʊfaɪlɪŋ/','đo đạc hiệu năng CPU/RAM để tìm đoạn mã chậm','CPU profiling showed that the regex parser was taking 60% of render time.','Đo hiệu năng CPU cho thấy bộ phân tích regex chiếm tới 60% thời gian dựng trang.']
    ]
   },
   {
@@ -2613,7 +2649,13 @@ const lingoFeatures=(()=>{
     ['least privilege','/liːst ˈprɪvəlɪdʒ/','nguyên tắc cấp quyền tối thiểu cần thiết','Follow the principle of least privilege when configuring CI workflow tokens.','Tuân thủ nguyên tắc quyền tối thiểu khi cấu hình token cho workflow CI.'],
     ['zero-trust','/ˈzɪəroʊ trʌst/','kiến trúc bảo mật không mặc định tin cậy','Under a zero-trust model, every internal service call must still be verified.','Theo mô hình zero-trust, mọi lời gọi giữa các service nội bộ vẫn phải được xác thực.'],
     ['audit log','/ˈɔːdɪt lɒɡ/','nhật ký kiểm toán truy cập & thay đổi','Every admin permission change is recorded in an immutable audit log.','Mọi thay đổi quyền quản trị đều được ghi vào nhật ký kiểm toán bất biến.'],
-    ['sanitization','/ˌsænɪtaɪˈzeɪʃən/','làm sạch dữ liệu đầu vào trước khi xử lý','Strict input sanitization protects both the database and downstream clients.','Làm sạch đầu vào nghiêm ngặt giúp bảo vệ cả cơ sở dữ liệu lẫn máy khách phía sau.']
+    ['sanitization','/ˌsænɪtaɪˈzeɪʃən/','làm sạch dữ liệu đầu vào trước khi xử lý','Strict input sanitization protects both the database and downstream clients.','Làm sạch đầu vào nghiêm ngặt giúp bảo vệ cả cơ sở dữ liệu lẫn máy khách phía sau.'],
+    ['OAuth','/ˈoʊɔːθ/','giao thức ủy quyền đăng nhập bên thứ ba','OAuth lets users sign in with Google without sharing their password with us.','OAuth cho phép người dùng đăng nhập bằng Google mà không cần đưa mật khẩu cho chúng tôi.'],
+    ['CORS','/kɔːrz/','chính sách chia sẻ tài nguyên khác nguồn gốc','Configure CORS headers to allow requests only from your trusted web domain.','Cấu hình header CORS chỉ cho phép yêu cầu từ tên miền web đáng tin cậy của bạn.'],
+    ['CSRF','/ˌsiːesɑːrˈef/','tấn công giả mạo yêu cầu liên trang','SameSite cookies and anti-CSRF tokens protect form submissions from hijackers.','Cookie SameSite và token chống CSRF bảo vệ biểu mẫu khỏi bị giả mạo gửi lệnh.'],
+    ['secret rotation','/ˈsiːkrət roʊˈteɪʃən/','xoay vòng thay mới khóa bí mật định kỳ','Automate secret rotation every ninety days to reduce exposure from old keys.','Tự động xoay vòng khóa bí mật mỗi 90 ngày để giảm rủi ro từ khóa cũ.'],
+    ['penetration testing','/ˌpenɪˈtreɪʃən ˈtestɪŋ/','kiểm thử xâm nhập tìm điểm yếu bảo mật','We schedule annual penetration testing before renewing our enterprise contracts.','Chúng tôi lên lịch kiểm thử xâm nhập hằng năm trước khi gia hạn hợp đồng doanh nghiệp.'],
+    ['rate-limit bypass','/reɪt ˈlɪmɪt ˈbaɪpæs/','lỗ hổng vượt qua giới hạn tần suất','Keying rate limits by user ID as well as IP blocks simple rate-limit bypasses.','Giới hạn tần suất theo cả ID người dùng và IP giúp chặn các cách vượt giới hạn đơn giản.']
    ]
   },
   {
@@ -2631,7 +2673,109 @@ const lingoFeatures=(()=>{
     ['message queue','/ˈmesɪdʒ kjuː/','hàng đợi thông điệp xử lý bất đồng bộ','Offload email notifications to a message queue so checkout responds instantly.','Đẩy thông báo email sang hàng đợi thông điệp để bước thanh toán phản hồi tức thì.'],
     ['fault tolerance','/fɔːlt ˈtɒlərəns/','khả năng chịu lỗi khi một nút gặp sự cố','Multi-region replication improves fault tolerance during cloud outages.','Nhân bản đa vùng giúp tăng khả năng chịu lỗi khi một cụm đám mây gặp sự cố.'],
     ['telemetry','/təˈlemətri/','dữ liệu đo lường gửi tự động từ hệ thống','Client telemetry revealed that 65% of learners study on mobile devices.','Dữ liệu đo lường cho thấy 65% người học sử dụng trên thiết bị di động.'],
-    ['benchmark','/ˈbentʃmɑːrk/','chuẩn đo lường / bài test so sánh hiệu năng','Run the benchmark before and after optimization to prove the speedup.','Hãy chạy bài đo hiệu năng trước và sau khi tối ưu để chứng minh mức cải thiện tốc độ.']
+    ['benchmark','/ˈbentʃmɑːrk/','chuẩn đo lường / bài test so sánh hiệu năng','Run the benchmark before and after optimization to prove the speedup.','Hãy chạy bài đo hiệu năng trước và sau khi tối ưu để chứng minh mức cải thiện tốc độ.'],
+    ['tokenization','/ˌtoʊkənaɪˈzeɪʃən/','tách văn bản thành các đơn vị token cho mô hình AI','Vietnamese text often uses more tokens per sentence depending on tokenization.','Tiếng Việt thường tốn nhiều token mỗi câu hơn tùy vào bộ tách token.'],
+    ['RAG','/ræɡ/','tạo sinh tăng cường truy xuất (Retrieval-Augmented Generation)','RAG lets the assistant answer questions using our latest internal docs.','RAG cho phép trợ lý trả lời dựa trên tài liệu nội bộ mới nhất của chúng tôi.'],
+    ['context window','/ˈkɒntekst ˈwɪndoʊ/','cửa sổ ngữ cảnh (giới hạn đầu vào của LLM)','A larger context window allows the model to analyze an entire codebase at once.','Cửa sổ ngữ cảnh lớn hơn giúp mô hình phân tích cả mã nguồn cùng lúc.'],
+    ['data warehouse','/ˈdeɪtə ˈweəhaʊs/','kho dữ liệu phân tích tập trung','Analysts query the data warehouse instead of running heavy reports on production.','Chuyên viên phân tích truy vấn trên kho dữ liệu thay vì chạy báo cáo nặng lên máy chủ thật.'],
+    ['stream processing','/striːm ˈprɒsesɪŋ/','xử lý luồng dữ liệu liên tục theo thời gian thực','Stream processing detects fraudulent card transactions within milliseconds.','Xử lý luồng thời gian thực phát hiện giao dịch thẻ gian lận chỉ trong vài mili-giây.'],
+    ['circuit breaker','/ˈsɜːrkɪt ˈbreɪkər/','cơ chế cầu dao ngắt tạm khi dịch vụ phụ thuộc lỗi','A circuit breaker stops cascading failures when a third-party API goes down.','Cơ chế cầu dao chặn lỗi lan truyền dây chuyền khi một API bên thứ ba bị sập.']
+   ]
+  },
+  {
+   title:'IT · Mạng máy tính & Giao thức (Network)',
+   desc:'HTTP, DNS, TLS, CDN và chẩn đoán kết nối mạng',
+   words:[
+    ['DNS','/ˌdiːenˈes/','hệ thống phân giải tên miền sang địa chỉ IP','After updating DNS records, allow a few minutes for global propagation.','Sau khi cập nhật bản ghi DNS, hãy chờ vài phút để hệ thống lan truyền toàn cầu.'],
+    ['TLS / SSL','/ˌtiːelˈes/','giao thức mã hóa kết nối HTTPS an toàn','Renew the TLS certificate automatically so users never see browser warnings.','Tự động gia hạn chứng chỉ TLS để người dùng không bao giờ gặp cảnh báo trình duyệt.'],
+    ['HTTP status code','/ˌeɪtʃtiːtiːˈpiː ˈsteɪtəs koʊd/','mã trạng thái phản hồi HTTP (200, 404, 500…)','Return a 429 HTTP status code whenever a client exceeds the rate limit.','Trả về mã trạng thái HTTP 429 bất cứ khi nào máy khách vượt giới hạn tần suất.'],
+    ['WebSocket','/ˈwebsɒkɪt/','kết nối hai chiều liên tục giữa client và server','We use WebSockets to push live chat messages without polling every second.','Chúng tôi dùng WebSocket để đẩy tin nhắn trực tiếp mà không cần gọi kiểm tra mỗi giây.'],
+    ['gRPC','/ˌdʒiːɑːrpiːˈsiː/','giao thức gọi thủ tục từ xa hiệu năng cao dùng Protobuf','Internal microservices talk over gRPC for lower overhead than REST JSON.','Các microservice nội bộ giao tiếp qua gRPC để nhẹ hơn so với REST JSON.'],
+    ['CDN','/ˌsiːdiːˈen/','mạng phân phối nội dung đặt gần người dùng','Serving images through a CDN reduced bandwidth costs on our origin server.','Phục vụ ảnh qua CDN đã giảm chi phí băng thông trên máy chủ gốc.'],
+    ['firewall','/ˈfaɪərwɔːl/','tường lửa lọc lưu lượng mạng ra vào','The cloud firewall blocks all inbound SSH ports except from the office VPN.','Tường lửa đám mây chặn mọi cổng SSH vào trừ kết nối từ VPN văn phòng.'],
+    ['subnet','/ˈsʌbnet/','mạng con phân tách dải địa chỉ IP nội bộ','Keep databases inside a private subnet with no direct internet access.','Đặt cơ sở dữ liệu trong mạng con riêng tư không có truy cập internet trực tiếp.'],
+    ['bandwidth','/ˈbændwɪdθ/','băng thông truyền tải dữ liệu tối đa','Compressing audio files saves mobile bandwidth for learners on 4G.','Nén tệp âm thanh giúp tiết kiệm băng thông di động cho người học dùng 4G.'],
+    ['packet loss','/ˈpækɪt lɒs/','mất gói tin trên đường truyền mạng','High packet loss causes robotic voices and freezes during video calls.','Tỷ lệ mất gói tin cao khiến giọng bị giật méo và đứng hình khi gọi video.'],
+    ['TCP handshake','/ˌtiːsiːˈpiː ˈhændʃeɪk/','bắt tay 3 bước thiết lập kết nối TCP tin cậy','Reusing HTTP keep-alive connections avoids repeating the TCP handshake.','Tái sử dụng kết nối HTTP keep-alive giúp tránh lặp lại bước bắt tay TCP.'],
+    ['port forwarding','/pɔːrt ˈfɔːrwərdɪŋ/','chuyển tiếp cổng mạng để truy cập dịch vụ cục bộ','Use SSH port forwarding to inspect the staging dashboard securely.','Dùng chuyển tiếp cổng SSH để xem bảng điều khiển staging một cách an toàn.'],
+    ['proxy server','/ˈprɒksi ˈsɜːrvər/','máy chủ ủy nhiệm chuyển tiếp yêu cầu mạng','Corporate networks often route outbound web traffic through a proxy server.','Mạng doanh nghiệp thường điều hướng lưu lượng web đi ra qua một proxy server.'],
+    ['VPN tunnel','/ˌviːpiːˈen ˈtʌnəl/','đường hầm mạng riêng ảo mã hóa kết nối','Connect to the VPN tunnel before accessing internal admin tools remotely.','Kết nối vào đường hầm VPN trước khi truy cập công cụ quản trị nội bộ từ xa.'],
+    ['TTL','/ˌtiːtiːˈel/','thời gian sống của bản ghi cache / DNS (Time to Live)','Set a shorter cache TTL before launching a major homepage redesign.','Đặt TTL bộ nhớ đệm ngắn hơn trước khi ra mắt bản thiết kế lại trang chủ.'],
+    ['DNS propagation','/ˌdiːenˈes ˌprɒpəˈɡeɪʃən/','quá trình cập nhật tên miền lan tỏa các máy chủ','DNS propagation usually finishes within an hour if the old TTL was low.','Quá trình cập nhật DNS thường hoàn tất trong một giờ nếu TTL cũ được đặt thấp.'],
+    ['timeout','/ˈtaɪmaʊt/','hết thời gian chờ phản hồi kết nối','Always configure a sensible request timeout so workers never hang forever.','Luôn cấu hình thời gian chờ hợp lý để tiến trình không bị treo vĩnh viễn.'],
+    ['webhook retry','/ˈwebhʊk ˈriːtraɪ/','cơ chế thử gửi lại webhook khi đích tạm lỗi','Use exponential backoff for webhook retries when a partner server is busy.','Dùng giãn cách lũy tiến khi thử lại webhook lúc máy chủ đối tác đang bận.']
+   ]
+  },
+  {
+   title:'IT · Mobile & Đa nền tảng (iOS/Android)',
+   desc:'Phát triển ứng dụng di động, hiệu năng và phát hành store',
+   words:[
+    ['push notification','/pʊʃ ˌnoʊtɪfɪˈkeɪʃən/','thông báo đẩy gửi tới điện thoại','Daily push notifications remind learners when their FSRS cards are due.','Thông báo đẩy hằng ngày nhắc người học khi có thẻ FSRS đến hạn ôn.'],
+    ['deep linking','/diːp ˈlɪŋkɪŋ/','liên kết mở thẳng màn hình cụ thể bên trong app','Deep linking opens the exact vocabulary lesson when a user taps a shared URL.','Deep linking mở thẳng đúng bài từ vựng khi người dùng chạm vào đường dẫn được chia sẻ.'],
+    ['offline-first','/ˈɒflaɪn fɜːrst/','thiết kế ưu tiên hoạt động mượt ngay cả khi mất mạng','An offline-first app saves study progress locally and syncs whenever online.','Ứng dụng ưu tiên ngoại tuyến lưu tiến độ trên máy và đồng bộ khi có mạng lại.'],
+    ['background sync','/ˈbækɡraʊnd sɪŋk/','đồng bộ dữ liệu chạy ngầm','Background sync uploads queued quiz results once the phone regains signal.','Đồng bộ ngầm tải lên các kết quả bài làm đã xếp hàng khi điện thoại có sóng lại.'],
+    ['biometric auth','/ˌbaɪoʊˈmetrɪk ɔːθ/','xác thực sinh trắc học (Face ID / vân tay)','Biometric auth lets users unlock the banking app in less than a second.','Xác thực sinh trắc học cho phép mở khóa ứng dụng ngân hàng chưa tới một giây.'],
+    ['cold start','/koʊld stɑːrt/','khởi động nguội ứng dụng từ trạng thái tắt hẳn','Trimming startup SDKs cut our Android cold start time from 3s to 1.2s.','Cắt bớt SDK lúc khởi động đã giảm thời gian mở nguội trên Android từ 3 giây xuống 1,2 giây.'],
+    ['safe area','/seɪf ˈeəriə/','vùng hiển thị an toàn tránh tai thỏ / thanh điều hướng','Add safe area bottom padding so buttons never sit behind the iOS home bar.','Thêm đệm safe area phía dưới để nút bấm không bị thanh home iOS che khuất.'],
+    ['over-the-air update','/ˌoʊvər ði eər ˈʌpdeɪt/','cập nhật mã JS/tài nguyên trực tiếp không qua store (OTA)','Over-the-air updates let us ship small copy fixes without waiting for store review.','Cập nhật OTA cho phép sửa chữ nhỏ ngay mà không cần chờ duyệt lại trên store.'],
+    ['crash reporting','/kræʃ rɪˈpɔːrtɪŋ/','báo cáo tự động khi ứng dụng bị văng','Crash reporting pinpointed a null pointer bug affecting Android 13 tablets.','Báo cáo văng app đã chỉ đích danh lỗi con trỏ null trên máy tính bảng Android 13.'],
+    ['memory footprint','/ˈmeməri ˈfʊtprɪnt/','mức chiếm dụng RAM của ứng dụng','Downscaling large thumbnails lowered the app’s memory footprint dramatically.','Thu nhỏ ảnh đại diện đã giảm mạnh mức chiếm dụng RAM của ứng dụng.'],
+    ['battery drain','/ˈbætəri dreɪn/','mức hao pin do tác vụ chạy nền / GPS','Avoid continuous GPS polling in the background to prevent heavy battery drain.','Tránh gọi định vị GPS liên tục chạy nền để không gây hao pin nặng.'],
+    ['native module','/ˈneɪtɪv ˈmɒdʒuːl/','mô-đun viết bằng mã gốc Swift/Kotlin','We wrote a small native module to access low-latency Bluetooth audio controls.','Chúng tôi viết một mô-đun native nhỏ để điều khiển âm thanh Bluetooth độ trễ thấp.'],
+    ['permission prompt','/pərˈmɪʃən prɒmpt/','hộp thoại xin quyền (micro, camera, thông báo)','Explain why the app needs the microphone before showing the permission prompt.','Hãy giải thích lý do cần micro trước khi bật hộp thoại xin quyền hệ thống.'],
+    ['app store review','/æp stɔːr rɪˈvjuː/','quy trình kiểm duyệt ứng dụng của Apple / Google','Include a demo account so app store review can test protected screens smoothly.','Đính kèm tài khoản dùng thử để đội duyệt ứng dụng kiểm tra các màn hình dễ dàng.'],
+    ['gesture handler','/ˈdʒestʃər ˈhændlər/','bộ xử lý thao tác chạm, vuốt, phóng to','A smooth gesture handler makes swiping flashcards feel snappy at 60 fps.','Bộ xử lý cử chỉ mượt mà giúp thao tác vuốt thẻ ghi nhớ nhạy ở 60 khung hình/giây.'],
+    ['screen density','/skriːn ˈdensəti/','mật độ điểm ảnh màn hình (1x, 2x, 3x / dpi)','Export icons as SVG or 3x PNG so they look sharp on every screen density.','Xuất biểu tượng dạng SVG hoặc PNG 3x để sắc nét trên mọi mật độ màn hình.'],
+    ['touch target','/tʌtʃ ˈtɑːrɡɪt/','vùng chạm tối thiểu cho ngón tay (≥ 44px)','Keep every mobile button at least 44 pixels tall for comfortable touch targets.','Giữ mọi nút trên di động cao ít nhất 44px để bấm bằng ngón tay thật thoải mái.'],
+    ['local storage','/ˈloʊkəl ˈstɔːrɪdʒ/','bộ nhớ lưu trữ cục bộ trên thiết bị','Use IndexedDB alongside local storage when saving larger audio recordings.','Dùng IndexedDB cùng với local storage khi cần lưu các tệp ghi âm dung lượng lớn.']
+   ]
+  },
+  {
+   title:'IT · Phỏng vấn kỹ thuật & System Design',
+   desc:'Thuật toán, độ phức tạp và thiết kế hệ thống quy mô lớn',
+   words:[
+    ['time complexity','/taɪm kəmˈpleksəti/','độ phức tạp thời gian của thuật toán','Switching from a nested loop to a hash map lowered time complexity to O(n).','Đổi từ vòng lặp lồng sang bảng băm đã hạ độ phức tạp thời gian xuống O(n).'],
+    ['space complexity','/speɪs kəmˈpleksəti/','độ phức tạp bộ nhớ (RAM tiêu thụ)','An in-place sort keeps space complexity at O(1) without extra arrays.','Thuật toán sắp xếp tại chỗ giữ độ phức tạp bộ nhớ ở mức O(1) không cần mảng phụ.'],
+    ['hash table','/hæʃ ˈteɪbəl/','bảng băm cho tra cứu trung bình O(1)','A hash table gives constant-time lookup when checking duplicate word keys.','Bảng băm cho tốc độ tra cứu hằng số khi kiểm tra trùng khóa từ vựng.'],
+    ['binary search','/ˈbaɪnəri sɜːrtʃ/','tìm kiếm nhị phân trên dữ liệu đã sắp xếp','Binary search finds a timestamp in a million sorted logs in twenty steps.','Tìm kiếm nhị phân tìm một mốc thời gian trong một triệu dòng log chỉ sau 20 bước.'],
+    ['sliding window','/ˈslaɪdɪŋ ˈwɪndoʊ/','kỹ thuật cửa sổ trượt trên mảng / chuỗi','Use a sliding window to track the longest streak within any 7-day period.','Dùng kỹ thuật cửa sổ trượt để tính chuỗi dài nhất trong bất kỳ giai đoạn 7 ngày nào.'],
+    ['dynamic programming','/daɪˈnæmɪk ˈprɒɡræmɪŋ/','quy hoạch động (chia nhỏ & lưu bài toán con)','Dynamic programming solves overlapping subproblems without recomputing them.','Quy hoạch động giải các bài toán con gối nhau mà không cần tính lại nhiều lần.'],
+    ['trade-off','/ˈtreɪd ɒf/','sự đánh đổi kỹ thuật giữa hai mục tiêu','Caching improves read speed at the trade-off of handling stale data.','Dùng cache giúp tăng tốc đọc nhưng đánh đổi bằng việc phải xử lý dữ liệu cũ.'],
+    ['horizontal scaling','/ˌhɒrɪˈzɒntəl ˈskeɪlɪŋ/','mở rộng ngang (thêm nhiều máy chủ song song)','Stateless API servers make horizontal scaling straightforward under high traffic.','Máy chủ API không lưu trạng thái giúp mở rộng ngang rất dễ khi lưu lượng tăng cao.'],
+    ['vertical scaling','/ˈvɜːrtɪkəl ˈskeɪlɪŋ/','mở rộng dọc (nâng cấp CPU/RAM máy hiện tại)','Vertical scaling is fast to apply, but eventually hits hardware limits.','Mở rộng dọc triển khai nhanh nhưng cuối cùng sẽ chạm giới hạn phần cứng.'],
+    ['single point of failure','/ˈsɪŋɡəl pɔɪnt əv ˈfeɪljər/','điểm lỗi đơn lẻ làm sập toàn hệ thống (SPOF)','Add a standby replica so the primary database is not a single point of failure.','Thêm bản sao dự phòng để cơ sở dữ liệu chính không phải là điểm lỗi đơn lẻ.'],
+    ['CAP theorem','/kæp ˈθɪərəm/','định lý CAP (Nhất quán, Sẵn sàng, Chịu phân vùng)','Under a network partition, the CAP theorem forces a choice between consistency and availability.','Khi mạng bị chia cắt, định lý CAP buộc chọn giữa tính nhất quán hoặc tính sẵn sàng.'],
+    ['consistent hashing','/kənˈsɪstənt ˈhæʃɪŋ/','băm nhất quán giảm di chuyển khóa khi thêm/bớt node','Consistent hashing minimizes cache misses whenever a Redis node is added.','Băm nhất quán giảm thiểu hụt cache mỗi khi thêm một nút Redis mới.'],
+    ['backpressure','/ˈbækpreʃər/','áp suất ngược điều tiết tốc độ nguồn gửi khi đích quá tải','Apply backpressure so slow consumers don’t run out of memory from queued events.','Áp dụng áp suất ngược để bên nhận chậm không bị tràn RAM vì hàng đợi sự kiện.'],
+    ['SLA','/ˌeselˈeɪ/','cam kết chất lượng dịch vụ (ví dụ uptime 99.9%)','Our enterprise SLA guarantees 99.95% uptime and 1-hour incident response.','Cam kết SLA doanh nghiệp đảm bảo thời gian hoạt động 99,95% và phản hồi sự cố trong 1 giờ.'],
+    ['read replica','/riːd ˈreplɪkə/','bản sao cơ sở dữ liệu chuyên phục vụ truy vấn đọc','Route analytics dashboards to a read replica to protect checkout performance.','Chuyển bảng thống kê sang read replica để bảo vệ hiệu năng luồng thanh toán.'],
+    ['write-through cache','/raɪt θruː kæʃ/','cơ chế ghi đồng thời vào cả cache và database','A write-through cache keeps cached values fresh at the cost of slightly slower writes.','Write-through cache giữ dữ liệu đệm luôn mới nhưng đánh đổi tốc độ ghi chậm hơn chút.'],
+    ['distributed lock','/dɪˈstrɪbjuːtɪd lɒk/','khóa phân tán ngăn hai máy chủ chạy cùng tác vụ','Acquire a Redis distributed lock so only one worker runs the nightly billing job.','Lấy khóa phân tán trên Redis để chỉ một worker chạy tác vụ tính cước hằng đêm.'],
+    ['capacity planning','/kəˈpæsəti ˈplænɪŋ/','hoạch định năng lực hạ tầng theo tăng trưởng','Capacity planning estimates storage and QPS needs before peak exam season.','Hoạch định năng lực ước tính nhu cầu lưu trữ và QPS trước mùa cao điểm thi cử.']
+   ]
+  },
+  {
+   title:'IT · Giao tiếp Công sở & Sản phẩm',
+   desc:'Họp sản phẩm, báo cáo tiến độ và xử lý sự cố với nhóm',
+   words:[
+    ['stakeholder','/ˈsteɪkhoʊldər/','các bên liên quan (PM, khách hàng, lãnh đạo)','Share the revised launch date with all stakeholders before Friday.','Hãy chia sẻ ngày ra mắt mới với tất cả các bên liên quan trước thứ Sáu.'],
+    ['roadmap','/ˈroʊdmæp/','lộ trình phát triển sản phẩm theo quý/năm','Offline speaking recordings are at the top of our Q2 product roadmap.','Tính năng lưu ghi âm Speaking ngoại tuyến đứng đầu lộ trình sản phẩm quý 2.'],
+    ['MVP','/ˌemviːˈpiː/','sản phẩm khả dụng tối thiểu (Minimum Viable Product)','Ship a focused MVP first, then iterate based on real learner feedback.','Ra mắt một bản MVP tập trung trước, sau đó cải tiến theo phản hồi người học thật.'],
+    ['scope creep','/skoʊp kriːp/','phình to phạm vi yêu cầu làm trễ tiến độ','Adding three unscheduled screens mid-sprint caused serious scope creep.','Thêm ba màn hình ngoài kế hoạch giữa sprint đã gây phình phạm vi nghiêm trọng.'],
+    ['deliverable','/dɪˈlɪvərəbəl/','đầu ra / sản phẩm bàn giao cụ thể','The main deliverable for this milestone is a working offline PWA bundle.','Sản phẩm bàn giao chính của cột mốc này là gói PWA hoạt động ngoại tuyến hoàn chỉnh.'],
+    ['milestone','/ˈmaɪlstoʊn/','cột mốc quan trọng của dự án','Reaching 100% green CI tests was a major milestone for the team.','Đạt 100% bài test CI xanh là một cột mốc lớn của cả nhóm.'],
+    ['handoff','/ˈhændɒf/','bàn giao giữa thiết kế – lập trình – QA','A clear Figma handoff with spacing tokens saves hours of back-and-forth.','Bàn giao Figma rõ ràng kèm thông số khoảng cách giúp tiết kiệm nhiều giờ hỏi lại.'],
+    ['onboarding','/ˈɒnbɔːrdɪŋ/','quy trình làm quen cho thành viên / người dùng mới','A three-step onboarding wizard helps new learners pick the right course fast.','Hướng dẫn 3 bước ban đầu giúp người học mới chọn đúng khóa học nhanh chóng.'],
+    ['documentation','/ˌdɒkjʊmenˈteɪʃən/','tài liệu hướng dẫn kỹ thuật & vận hành','Keep setup documentation up to date so new engineers can run tests in ten minutes.','Giữ tài liệu cài đặt luôn mới để kỹ sư mới chạy được bài test trong 10 phút.'],
+    ['migration guide','/maɪˈɡreɪʃən ɡaɪd/','hướng dẫn nâng cấp từ phiên bản cũ sang mới','Publish a step-by-step migration guide whenever an API introduces breaking changes.','Công bố hướng dẫn nâng cấp từng bước mỗi khi API có thay đổi phá vỡ tương thích.'],
+    ['incident response','/ˈɪnsɪdənt rɪˈspɒns/','quy trình ứng phó sự cố sản phẩm','Fast incident response focuses on restoring service first, then investigating root cause.','Ứng phó sự cố nhanh ưu tiên khôi phục dịch vụ trước rồi mới điều tra nguyên nhân gốc.'],
+    ['on-call rotation','/ɒn kɔːl roʊˈteɪʃən/','lịch trực sự cố luân phiên của kỹ sư','Engineers take turns on the weekly on-call rotation with clear escalation rules.','Các kỹ sư thay phiên nhau theo lịch trực tuần với quy tắc báo cáo cấp trên rõ ràng.'],
+    ['action item','/ˈækʃən ˈaɪtəm/','đầu việc cụ thể cần làm ngay sau cuộc họp','Let’s assign an owner and due date to every action item before ending the call.','Hãy gán người phụ trách và hạn chót cho từng đầu việc trước khi kết thúc cuộc họp.'],
+    ['follow-up','/ˈfɒloʊ ʌp/','việc theo dõi tiếp / phản hồi nối tiếp','I’ll send a quick follow-up email summarizing the agreed API changes.','Tôi sẽ gửi email tóm tắt nối tiếp về các thay đổi API đã thống nhất.'],
+    ['escalation','/ˌeskəˈleɪʃən/','chuyển cấp xử lý cao hơn khi vượt thẩm quyền','Trigger an immediate escalation if production checkout stays down over five minutes.','Kích hoạt báo cáo vượt cấp ngay nếu cổng thanh toán lỗi quá năm phút.'],
+    ['trade-off analysis','/ˈtreɪd ɒf əˈnæləsɪs/','phân tích được – mất giữa các phương án','Include a brief trade-off analysis comparing IndexedDB and localStorage.','Thêm phân tích được – mất ngắn gọn so sánh giữa IndexedDB và localStorage.'],
+    ['user feedback','/ˈjuːzər ˈfiːdbæk/','phản hồi thực tế từ người dùng cuối','Early user feedback showed that mobile learners wanted a cleaner navigation bar.','Phản hồi sớm cho thấy người học trên di động muốn thanh điều hướng gọn hơn.'],
+    ['workaround','/ˈwɜːrkəraʊnd/','giải pháp tình thế tạm thời trước khi sửa triệt để','Using short sync codes is a reliable workaround when camera scanning is unavailable.','Dùng mã đồng bộ ngắn là giải pháp tạm thời tin cậy khi không quét được bằng camera.']
    ]
   }
  ]

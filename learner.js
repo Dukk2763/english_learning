@@ -36,7 +36,7 @@ function learnHome(){
   ]],
   ['Ôn tập cốt lõi',[
    ['Bảng ôn tủ Ngữ pháp nhanh','12 thì, Câu điều kiện, Bị động, MĐQH, Đảo ngữ & bẫy TOEIC/IELTS/THPT','lingoFeatures.grammarSheet()'],
-   ['Từ vựng chuyên ngành IT','96 thuật ngữ thực chiến (Lập trình, API, Frontend, DevOps, Git, QA, Bảo mật, AI)','lingoFeatures.itVocab()'],
+   ['Từ vựng chuyên ngành IT','216 thuật ngữ thực chiến · 12 mảng (Code, API, Web, DevOps, Git, QA, Security, AI, Network, Mobile, System Design, Product)','lingoFeatures.itVocab()'],
    ['Thiết lập lộ trình (3 bước)','Chọn mục tiêu (Mất gốc / TOEIC / IELTS / THPT) & nhịp học hằng ngày','lingoFeatures.onboarding()'],
    ['Kiểm tra đầu vào','15 câu ngữ pháp · Gợi ý bài cần học','placement()'],
    ['Thẻ ghi nhớ',`${deck.length.toLocaleString("vi-VN")} thẻ · ${flashTopics.length} chủ đề · Ôn theo lịch`,'flashHome()'],
