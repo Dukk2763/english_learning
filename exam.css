@@ -1307,6 +1307,9 @@ html.night main:has(#examTabs) #examGroup .filters button:not(.active){backgroun
 .itTabs button.active{background:var(--accent);border-color:var(--accent);color:var(--paper)}
 html.night .itTabs button:not(.active){background:#172e34;border-color:#35545c;color:#e5f2ef}
 .itCard{margin:10px 0;padding:15px 18px;border-radius:12px}
+.itCard em{font-style:italic;color:var(--ink)}
+html.night em{color:#a8ebd4}
+html.night .itCard em{color:var(--ink);opacity:.94}
 .itCard .filters{gap:8px;margin:10px 0 0}
 .itCard .filters button{min-height:36px;padding:5px 12px;font-size:.86rem;border-radius:8px;background:var(--sheet);border:1px solid var(--edge);color:var(--ink)}
 .itCard .filters button:hover{border-color:var(--accent);color:var(--accent);background:var(--wash)}
