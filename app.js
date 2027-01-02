@@ -170,8 +170,9 @@ return `<div class="word">${starButton(wordKeys.get(t.first)+j)}<button onclick=
 function wordList(t){return '<details><summary>Học 8 từ và nghe phát âm</summary>'+t.words.map((_,j)=>word(t,j)).join('')+'</details>'}
 let filter=-1
 function vocabulary(c=-1,query='',pg=0){
+if(typeof lingoFeatures!=='undefined'&&lingoFeatures.hydrateItVocab)lingoFeatures.hydrateItVocab()
 page=4;filter=c
-render(heading('Kho từ vựng',link('Ôn thẻ','flashHome()'))+`<div class="filters"><button onclick="studyHub.notes()">Sổ tay của tôi</button><button onclick="studyHub.units(${c<0?0:c})">3.000 cụm từ và cấu trúc</button></div>`+picJump()+`<input id="search" type="search" placeholder="Tìm từ, nghĩa hoặc chủ đề…" aria-label="Tra từ" oninput="lookup()"><div class="filters">${['Tất cả',...names].map((n,i)=>`<button onclick="lookup(${i-1})">${n}</button>`).join('')}</div><div id="results"></div>`)
+render(heading('Kho từ vựng',link('Ôn thẻ','flashHome()'))+`<div class="filters"><button onclick="studyHub.notes()">Sổ tay của tôi</button><button onclick="studyHub.units(${c<0?0:c})">3.000 cụm từ và cấu trúc</button><button onclick="lingoFeatures.itVocab()">Từ vựng chuyên ngành IT (96 từ)</button></div>`+picJump()+`<input id="search" type="search" placeholder="Tìm từ, nghĩa hoặc chủ đề…" aria-label="Tra từ" oninput="lookup()"><div class="filters">${['Tất cả',...names].map((n,i)=>`<button onclick="lookup(${i-1})">${n}</button>`).join('')}</div><div id="results"></div>`)
 el('search').value=query
 lookup(c,pg)
 }

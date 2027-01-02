@@ -17,7 +17,7 @@ with sync_playwright() as pw:
     paths=ev("""()=>{
       const refs=[...document.querySelectorAll('#reference article p[lang=en]')]
       if(refs.length!==216)throw Error('reference list')
-      return [...new Set([...refs.map(x=>spokenPath(x.textContent)),...deck.flatMap(w=>['en','example'].map(f=>w.photo!=null?'audio/pic-'+w.photo+'-'+f+'.mp3':w.frame?null:spokenPath(w[f]))).filter(Boolean),...clips.map(c=>c.path),...interviewTopics.flatMap(t=>t.slice(1,7).map(recordedVoice)),...lingoIndependentReading.slice(6,8).flatMap(s=>[...s.questions.map(q=>recordedVoice(q.lines[0])),...s.terms.map(t=>recordedVoice(t[0]))])])]
+      return [...new Set([...refs.map(x=>spokenPath(x.textContent)),...deck.flatMap(w=>['en','example'].map(f=>w.photo!=null?'audio/pic-'+w.photo+'-'+f+'.mp3':(w.frame||w._domain)?null:spokenPath(w[f]))).filter(Boolean),...clips.map(c=>c.path),...interviewTopics.flatMap(t=>t.slice(1,7).map(recordedVoice)),...lingoIndependentReading.slice(6,8).flatMap(s=>[...s.questions.map(q=>recordedVoice(q.lines[0])),...s.terms.map(t=>recordedVoice(t[0]))])])]
     }""")
     files=set(json.loads(Path('offline-list.json').read_text('utf8')))
     missing=[path for path in paths if not path or '/'+path not in files or not Path(path).is_file()]

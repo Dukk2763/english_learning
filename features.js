@@ -2486,7 +2486,248 @@ const lingoFeatures=(()=>{
   `).join('')
  }
 
- if(typeof setTimeout==='function')setTimeout(hydrateCustomWords,0)
+ // ==========================================================================
+ // 18. IT & SOFTWARE ENGINEERING VOCABULARY PACK (8 TOPICS · 96 TERMS)
+ // ==========================================================================
+ const _itVocabTopics=[
+  {
+   title:'IT · Lập trình & Kiến trúc mã',
+   desc:'Viết mã sạch, tái cấu trúc và thiết kế hệ thống',
+   words:[
+    ['refactor','/ˌriːˈfæktər/','tái cấu trúc mã (không đổi hành vi)','We should refactor this payment module before adding new features.','Chúng ta nên tái cấu trúc mô-đun thanh toán này trước khi thêm tính năng mới.'],
+    ['deprecated','/ˈdeprəkeɪtɪd/','lỗi thời, sắp bị loại bỏ','This authentication method is deprecated and will be removed in v4.','Phương thức xác thực này đã lỗi thời và sẽ bị gỡ bỏ ở phiên bản v4.'],
+    ['boilerplate','/ˈbɔɪlərpleɪt/','mã khuôn mẫu lặp đi lặp lại','The new CLI tool removes a lot of configuration boilerplate.','Công cụ CLI mới giúp loại bỏ rất nhiều mã cấu hình lặp đi lặp lại.'],
+    ['abstraction','/æbˈstrækʃən/','tính trừu tượng hóa','Good abstraction hides low-level details behind a clean interface.','Trừu tượng hóa tốt sẽ giấu các chi tiết tầng thấp sau một giao diện gọn gàng.'],
+    ['encapsulation','/ɪnˌkæpsjʊˈleɪʃən/','tính đóng gói dữ liệu','Encapsulation prevents external code from mutating internal state directly.','Tính đóng gói ngăn mã bên ngoài sửa trực tiếp trạng thái nội bộ.'],
+    ['dependency injection','/dɪˈpendənsi ɪnˈdʒekʃən/','tiêm phụ thuộc (DI)','Using dependency injection makes our services much easier to unit test.','Dùng dependency injection giúp các service dễ viết unit test hơn nhiều.'],
+    ['design pattern','/dɪˈzaɪn ˈpætərn/','mẫu thiết kế phần mềm','We applied the Observer design pattern to broadcast real-time updates.','Chúng tôi áp dụng mẫu thiết kế Observer để phát các cập nhật thời gian thực.'],
+    ['technical debt','/ˈteknɪkəl det/','nợ kỹ thuật','Skipping tests today will only create more technical debt next quarter.','Bỏ qua kiểm thử hôm nay chỉ tạo thêm nợ kỹ thuật vào quý sau.'],
+    ['edge case','/edʒ keɪs/','trường hợp biên / ngoại lệ hiếm','Make sure your parser handles the empty-file edge case cleanly.','Hãy đảm bảo trình phân tích xử lý gọn trường hợp biên là tệp rỗng.'],
+    ['idempotent','/ˌaɪdemˈpoʊtənt/','lũy đẳng (gọi nhiều lần kết quả như 1)','Our payment retry endpoint must be idempotent to avoid double charges.','Endpoint thử lại thanh toán phải có tính lũy đẳng để tránh trừ tiền hai lần.'],
+    ['immutable','/ɪˈmjuːtəbəl/','bất biến (không thể thay đổi sau khi tạo)','Keeping state immutable helps prevent subtle UI rendering bugs.','Giữ trạng thái bất biến giúp tránh các lỗi hiển thị giao diện khó tìm.'],
+    ['modular','/ˈmɒdʒʊlər/','có tính mô-đun, tách khối độc lập','A modular codebase lets multiple teams work in parallel safely.','Một mã nguồn theo mô-đun cho phép nhiều nhóm làm việc song song an toàn.']
+   ]
+  },
+  {
+   title:'IT · Backend, API & Cơ sở dữ liệu',
+   desc:'Thiết kế API, truy vấn và tối ưu dữ liệu máy chủ',
+   words:[
+    ['endpoint','/ˈendpɔɪnt/','điểm cuối API (địa chỉ nhận yêu cầu)','The /v2/orders endpoint returns paginated results in JSON format.','Endpoint /v2/orders trả về kết quả phân trang ở định dạng JSON.'],
+    ['payload','/ˈpeɪloʊd/','dữ liệu thực gửi kèm trong request/response','Validate the request payload before writing anything to the database.','Hãy kiểm tra hợp lệ payload của yêu cầu trước khi ghi gì vào cơ sở dữ liệu.'],
+    ['middleware','/ˈmɪdəlweər/','phần mềm trung gian xử lý request','We added rate-limiting middleware to protect public API routes.','Chúng tôi đã thêm middleware giới hạn tần suất để bảo vệ các route API công khai.'],
+    ['rate limiting','/reɪt ˈlɪmɪtɪŋ/','giới hạn số lượng yêu cầu theo thời gian','Rate limiting stopped the bot from flooding our login endpoint.','Giới hạn tần suất đã chặn bot gửi yêu cầu ồ ạt vào trang đăng nhập.'],
+    ['schema migration','/ˈskiːmə maɪˈɡreɪʃən/','di chuyển / cập nhật lược đồ CSDL','Always back up production data before running a schema migration.','Luôn sao lưu dữ liệu production trước khi chạy cập nhật lược đồ CSDL.'],
+    ['database index','/ˈdeɪtəbeɪs ˈɪndeks/','chỉ mục cơ sở dữ liệu (tăng tốc tìm kiếm)','Adding a composite index cut the query time from 2 seconds to 15 ms.','Thêm chỉ mục kết hợp đã giảm thời gian truy vấn từ 2 giây xuống 15 mili-giây.'],
+    ['transaction','/trænˈzækʃən/','giao dịch nguyên tử trong CSDL','Wrap both balance updates in a single transaction so neither fails alone.','Gói cả hai lệnh cập nhật số dư trong một giao dịch để không bị lỗi nửa chừng.'],
+    ['deadlock','/ˈdedlɒk/','tắc nghẽn khóa chéo giữa hai tiến trình','Two concurrent updates triggered a database deadlock during peak traffic.','Hai lệnh cập nhật đồng thời đã gây ra tắc nghẽn khóa chéo vào giờ cao điểm.'],
+    ['sharding','/ˈʃɑːrdɪŋ/','phân mảnh dữ liệu ngang ra nhiều máy chủ','We introduced database sharding once user records exceeded 100 million.','Chúng tôi triển khai phân mảnh dữ liệu khi bản ghi người dùng vượt 100 triệu.'],
+    ['caching','/ˈkæʃɪŋ/','lưu bộ nhớ đệm để giảm tải truy vấn','Redis caching reduced database read load by nearly 70 percent.','Bộ nhớ đệm Redis đã giảm gần 70% tải đọc trên cơ sở dữ liệu.'],
+    ['webhook','/ˈwebhʊk/','cơ chế gọi ngược HTTP khi có sự kiện','Stripe sends a webhook event as soon as the payment succeeds.','Stripe gửi một sự kiện webhook ngay khi thanh toán thành công.'],
+    ['pagination','/ˌpædʒɪˈneɪʃən/','phân trang dữ liệu trả về','Cursor-based pagination scales much better than offset on large tables.','Phân trang theo con trỏ mở rộng tốt hơn nhiều so với offset trên bảng lớn.']
+   ]
+  },
+  {
+   title:'IT · Frontend, Web & UI/UX',
+   desc:'Giao diện, tối ưu trình duyệt và trải nghiệm người dùng',
+   words:[
+    ['responsive design','/rɪˈspɒnsɪv dɪˈzaɪn/','thiết kế đáp ứng đa kích thước màn hình','Responsive design ensures the layout stays readable from 320px to 4K.','Thiết kế đáp ứng đảm bảo bố cục dễ đọc từ màn hình 320px đến 4K.'],
+    ['hydration','/haɪˈdreɪʃən/','gắn trạng thái/sự kiện JS vào HTML dựng sẵn','Slow hydration can delay when buttons respond to user clicks.','Hydration chậm có thể làm nút bấm phản hồi trễ khi người dùng nhấp vào.'],
+    ['state management','/steɪt ˈmænɪdʒmənt/','quản lý trạng thái ứng dụng','Centralized state management keeps the cart count synced across tabs.','Quản lý trạng thái tập trung giúp số lượng giỏ hàng đồng bộ giữa các tab.'],
+    ['accessibility','/əkˌsesəˈbɪləti/','khả năng tiếp cận (a11y, bàn phím, đọc màn hình)','Good accessibility includes clear focus rings and proper ARIA labels.','Khả năng tiếp cận tốt bao gồm viền focus rõ và nhãn ARIA đầy đủ.'],
+    ['lazy loading','/ˈleɪzi ˈloʊdɪŋ/','tải lười (chỉ tải tài nguyên khi cần)','Lazy loading off-screen images cut initial page weight in half.','Tải lười các ảnh ngoài khung nhìn đã giảm một nửa dung lượng tải ban đầu.'],
+    ['debouncing','/diːˈbaʊnsɪŋ/','trì hoãn gọi hàm cho đến khi ngừng nhập','Debouncing the search input avoids firing an API call on every keystroke.','Áp dụng debouncing cho ô tìm kiếm giúp tránh gọi API ở từng phím gõ.'],
+    ['throttling','/ˈθrɒtlɪŋ/','giới hạn tần suất chạy hàm (vd khi cuộn)','Use throttling on scroll listeners to keep frame rates smooth.','Dùng throttling cho sự kiện cuộn trang để giữ tốc độ khung hình mượt mà.'],
+    ['layout shift','/ˈleɪaʊt ʃɪft/','xô lệch bố cục khi trang đang tải (CLS)','Always set explicit image dimensions to prevent unexpected layout shift.','Luôn khai báo kích thước ảnh rõ ràng để tránh xô lệch bố cục bất ngờ.'],
+    ['progressive web app','/prəˈɡresɪv web æp/','ứng dụng web tiến bộ cài được offline (PWA)','Our progressive web app caches lessons locally so users can study offline.','Ứng dụng web tiến bộ của chúng tôi lưu bài học trên máy để học ngoại tuyến.'],
+    ['viewport','/ˈvjuːpɔːrt/','vùng hiển thị thực tế của trình duyệt','Check for horizontal overflow on a 320px mobile viewport.','Hãy kiểm tra lỗi tràn ngang trên khung hiển thị di động 320px.'],
+    ['cross-browser','/krɒs ˈbraʊzər/','tương thích đa trình duyệt','Run cross-browser tests on Chrome, Safari, and Firefox before launch.','Hãy chạy kiểm thử đa trình duyệt trên Chrome, Safari và Firefox trước khi ra mắt.'],
+    ['bundle size','/ˈbʌndəl saɪz/','dung lượng gói mã nguồn tải về trình duyệt','Tree-shaking unused libraries shrank our JavaScript bundle size by 35%.','Loại bỏ thư viện không dùng đã thu gọn dung lượng gói JavaScript đi 35%.']
+   ]
+  },
+  {
+   title:'IT · DevOps, Cloud & CI/CD',
+   desc:'Triển khai tự động, hạ tầng đám mây và giám sát',
+   words:[
+    ['containerization','/kənˌteɪnəraɪˈzeɪʃən/','đóng gói ứng dụng dạng container (Docker)','Containerization eliminates the “it works on my machine” problem.','Đóng gói container xóa bỏ tình trạng “chạy được trên máy tôi nhưng lỗi trên server”.'],
+    ['orchestration','/ˌɔːrkɪˈstreɪʃən/','điều phối tự động cụm container (Kubernetes)','Kubernetes handles container orchestration, restarts, and traffic routing.','Kubernetes đảm nhận việc điều phối container, tự khởi động lại và định tuyến lưu lượng.'],
+    ['CI/CD pipeline','/ˌsiːaɪˌsiːˈdiː ˈpaɪplaɪn/','luồng tích hợp & triển khai tự động','Our CI/CD pipeline runs all Playwright tests before deploying to Pages.','Luồng CI/CD của chúng tôi chạy hết bài test Playwright trước khi triển khai lên Pages.'],
+    ['rollback','/ˈroʊlbæk/','hoàn tác về phiên bản ổn định trước đó','When error rates spiked, the on-call engineer triggered an instant rollback.','Khi tỷ lệ lỗi tăng vọt, kỹ sư trực sự cố đã kích hoạt rollback tức thì.'],
+    ['load balancer','/loʊd ˈbælənsər/','bộ cân bằng tải phân phối lưu lượng','The load balancer distributes incoming requests across four healthy nodes.','Bộ cân bằng tải phân phối yêu cầu đến đều cho bốn máy chủ đang khỏe mạnh.'],
+    ['auto-scaling','/ˈɔːtoʊ ˈskeɪlɪŋ/','tự động mở rộng/thu gọn tài nguyên theo tải','Auto-scaling spun up extra instances automatically during the flash sale.','Tự động mở rộng đã khởi chạy thêm máy chủ trong đợt giảm giá cao điểm.'],
+    ['observability','/əbˌzɜːrvəˈbɪləti/','khả năng quan sát hệ thống (log, metric, trace)','Strong observability lets us pinpoint slow queries within minutes.','Khả năng quan sát tốt giúp chúng tôi khoanh vùng truy vấn chậm chỉ trong vài phút.'],
+    ['downtime','/ˈdaʊntaɪm/','thời gian hệ thống ngừng hoạt động','Blue-green deployments let us ship updates with zero downtime.','Triển khai xanh-lam giúp chúng tôi phát hành bản cập nhật không gián đoạn dịch vụ.'],
+    ['latency','/ˈleɪtənsi/','độ trễ phản hồi mạng / hệ thống','Moving static assets to a CDN cut average latency for Asian users.','Đưa tệp tĩnh lên CDN đã giảm độ trễ trung bình cho người dùng tại châu Á.'],
+    ['throughput','/ˈθruːpʊt/','thông lượng xử lý (số yêu cầu/giây)','The new worker pool doubled our message-processing throughput.','Nhóm worker mới đã tăng gấp đôi thông lượng xử lý thông điệp.'],
+    ['provisioning','/prəˈvɪʒənɪŋ/','cấp phát & thiết lập hạ tầng tự động','Terraform automates cloud provisioning so staging matches production.','Terraform tự động hóa việc cấp phát hạ tầng để môi trường staging khớp production.'],
+    ['environment variable','/ɪnˈvaɪrənmənt ˈveəriəbəl/','biến môi trường (lưu cấu hình / khóa bí mật)','Never commit API keys; load them from environment variables instead.','Đừng bao giờ commit khóa API; hãy nạp chúng từ biến môi trường.']
+   ]
+  },
+  {
+   title:'IT · Git, Code Review & Agile',
+   desc:'Làm việc nhóm, quản lý nhánh và họp Sprint thực tế',
+   words:[
+    ['pull request','/pʊl rɪˈkwest/','yêu cầu gộp mã nguồn để duyệt (PR)','Please keep each pull request small and focused on one clear change.','Hãy giữ mỗi pull request nhỏ gọn và tập trung vào một thay đổi rõ ràng.'],
+    ['merge conflict','/mɜːrdʒ ˈkɒnflɪkt/','xung đột mã khi gộp nhánh Git','I resolved the merge conflict in exam.css after pulling the latest dev.','Tôi đã xử lý xung đột gộp nhánh trong exam.css sau khi pull nhánh dev mới nhất.'],
+    ['rebase','/ˌriːˈbeɪs/','tái đặt gốc lịch sử commit cho gọn','Rebase your feature branch onto main before requesting a review.','Hãy rebase nhánh tính năng của bạn lên main trước khi gửi duyệt mã.'],
+    ['cherry-pick','/ˈtʃeri pɪk/','nhặt riêng một commit cụ thể sang nhánh khác','We cherry-picked the security fix onto the release branch right away.','Chúng tôi đã cherry-pick bản vá bảo mật sang nhánh phát hành ngay lập tức.'],
+    ['hotfix','/ˈhɒtfɪks/','bản vá lỗi khẩn cấp trên bản chạy thật','A hotfix was deployed within twenty minutes to restore checkout.','Một bản vá nóng đã được triển khai trong 20 phút để khôi phục thanh toán.'],
+    ['code review','/koʊd rɪˈvjuː/','đánh giá / duyệt mã nguồn chéo','Thoughtful code reviews catch subtle edge cases and share team knowledge.','Duyệt mã kỹ lưỡng giúp bắt lỗi biên tinh vi và chia sẻ kiến thức trong nhóm.'],
+    ['retrospective','/ˌretrəˈspektɪv/','buổi họp nhìn lại sau mỗi Sprint','During the retrospective, we agreed to automate our manual QA checklist.','Trong buổi họp nhìn lại Sprint, cả nhóm thống nhất tự động hóa danh sách kiểm thử tay.'],
+    ['backlog','/ˈbæklɒɡ/','danh sách công việc tồn đọng chờ ưu tiên','Let’s groom the product backlog and estimate tasks for next sprint.','Hãy rà soát backlog sản phẩm và ước lượng công việc cho sprint tới.'],
+    ['blocker','/ˈblɒkər/','vướng mắc chặn tiến độ cần gỡ ngay','My only blocker right now is waiting for staging database credentials.','Vướng mắc duy nhất của tôi lúc này là đang chờ thông tin đăng nhập CSDL staging.'],
+    ['acceptance criteria','/əkˈseptəns kraɪˈtɪəriə/','tiêu chí nghiệm thu của tính năng','Every user story needs clear acceptance criteria before development starts.','Mỗi yêu cầu tính năng cần có tiêu chí nghiệm thu rõ trước khi bắt đầu lập trình.'],
+    ['release notes','/rɪˈliːs noʊts/','ghi chú thay đổi của phiên bản phát hành','Summarize user-facing improvements clearly in the release notes.','Hãy tóm tắt rõ các cải tiến dành cho người dùng trong ghi chú phát hành.'],
+    ['semantic versioning','/sɪˈmæntɪk ˈvɜːrʒənɪŋ/','đánh số phiên bản chuẩn (MAJOR.MINOR.PATCH)','Semantic versioning signals immediately whether an update has breaking changes.','Đánh số phiên bản chuẩn báo hiệu ngay bản cập nhật có thay đổi phá vỡ tương thích hay không.']
+   ]
+  },
+  {
+   title:'IT · Kiểm thử & Gỡ lỗi (QA & Debug)',
+   desc:'Viết test tự động, truy vết lỗi và xử lý sự cố',
+   words:[
+    ['regression','/rɪˈɡreʃən/','lỗi hồi quy (tính năng cũ hỏng sau khi sửa)','Adding automated tests helps catch regressions before they reach users.','Thêm kiểm thử tự động giúp bắt lỗi hồi quy trước khi đến tay người dùng.'],
+    ['unit test','/ˈjuːnɪt test/','kiểm thử đơn vị (từng hàm / mô-đun nhỏ)','Write unit tests for the scoring logic before touching the UI layer.','Hãy viết kiểm thử đơn vị cho logic tính điểm trước khi đụng vào tầng giao diện.'],
+    ['integration test','/ˌɪntɪˈɡreɪʃən test/','kiểm thử tích hợp giữa nhiều thành phần','Integration tests verify that the API layer communicates properly with Postgres.','Kiểm thử tích hợp xác nhận tầng API giao tiếp đúng với Postgres.'],
+    ['flaky test','/ˈfleɪki test/','bài test chập chờn (lúc pass lúc fail)','We fixed the flaky test by waiting for network idle instead of a fixed sleep.','Chúng tôi sửa bài test chập chờn bằng cách chờ mạng ổn định thay vì đặt sleep cứng.'],
+    ['stack trace','/stæk treɪs/','dấu vết ngăn xếp gọi hàm khi xảy ra lỗi','Share the full stack trace so we can see which line threw the exception.','Hãy gửi toàn bộ stack trace để chúng tôi thấy dòng nào ném ra ngoại lệ.'],
+    ['breakpoint','/ˈbreɪkpɔɪnt/','điểm dừng khi gỡ lỗi từng bước','Set a breakpoint inside the reducer to inspect the incoming payload.','Đặt một điểm dừng trong hàm reducer để kiểm tra payload đi vào.'],
+    ['memory leak','/ˈmeməri liːk/','rò rỉ bộ nhớ (không giải phóng được)','Unclosed audio object URLs caused a gradual memory leak on mobile.','Các URL đối tượng âm thanh không được thu hồi đã gây rò rỉ bộ nhớ dần trên di động.'],
+    ['race condition','/reɪs kənˈdɪʃən/','lỗi tranh chấp thứ tự thực thi bất đồng bộ','Loading two dependent scripts asynchronously caused a race condition on reload.','Tải bất đồng bộ hai script phụ thuộc nhau đã gây lỗi tranh chấp thứ tự khi tải lại trang.'],
+    ['mocking','/ˈmɒkɪŋ/','giả lập phụ thuộc ngoài khi viết test','Mocking the external payment gateway keeps our CI suite fast and deterministic.','Giả lập cổng thanh toán bên ngoài giúp bộ test CI chạy nhanh và ổn định.'],
+    ['code coverage','/koʊd ˈkʌvərɪdʒ/','độ phủ kiểm thử của mã nguồn','Aim for meaningful assertions rather than chasing 100% code coverage blindly.','Hãy hướng tới các kiểm tra có ý nghĩa thay vì chạy theo 100% độ phủ một cách máy móc.'],
+    ['root cause','/ruːt kɔːz/','nguyên nhân gốc rễ của sự cố','A quick restart hid the symptom, but we still need to find the root cause.','Khởi động lại nhanh chỉ che đi triệu chứng, chúng ta vẫn cần tìm nguyên nhân gốc rễ.'],
+    ['reproduce','/ˌriːprəˈduːs/','tái hiện lại lỗi để kiểm chứng','Include exact steps to reproduce the bug when filing an issue ticket.','Hãy ghi rõ các bước tái hiện lỗi khi tạo phiếu báo lỗi.']
+   ]
+  },
+  {
+   title:'IT · Bảo mật & Xác thực (Security)',
+   desc:'An toàn ứng dụng web, mã hóa và phân quyền',
+   words:[
+    ['authentication','/ɔːˌθentɪˈkeɪʃən/','xác thực danh tính người dùng (AuthN)','Multi-factor authentication adds a strong second layer beyond passwords.','Xác thực đa yếu tố bổ sung lớp bảo vệ vững chắc ngoài mật khẩu.'],
+    ['authorization','/ˌɔːθəraɪˈzeɪʃən/','phân quyền truy cập tài nguyên (AuthZ)','Check authorization on every server route, never trust client-side checks alone.','Luôn kiểm tra phân quyền ở mọi route phía máy chủ, đừng chỉ tin kiểm tra ở trình duyệt.'],
+    ['encryption','/ɪnˈkrɪpʃən/','mã hóa dữ liệu (có thể giải mã bằng khóa)','All backups are protected with end-to-end encryption in transit and at rest.','Mọi bản sao lưu được bảo vệ bằng mã hóa đầu cuối khi truyền tải và khi lưu trữ.'],
+    ['hashing','/ˈhæʃɪŋ/','băm mật khẩu một chiều (không đảo ngược)','Store user passwords using slow salted hashing like bcrypt or Argon2.','Lưu mật khẩu người dùng bằng hàm băm có muối chậm như bcrypt hoặc Argon2.'],
+    ['vulnerability','/ˌvʌlnərəˈbɪləti/','lỗ hổng bảo mật','Run dependency audits weekly to patch known security vulnerabilities early.','Chạy rà soát thư viện hàng tuần để vá sớm các lỗ hổng bảo mật đã biết.'],
+    ['cross-site scripting','/krɒs saɪt ˈskrɪptɪŋ/','lỗ hổng chèn mã JS độc hại (XSS)','Escaping user input before rendering HTML prevents cross-site scripting.','Escape dữ liệu người dùng trước khi dựng HTML giúp ngăn chặn tấn công XSS.'],
+    ['SQL injection','/ˌeskjuːˈel ɪnˈdʒekʃən/','tấn công chèn câu lệnh SQL độc hại','Always use parameterized queries to eliminate SQL injection risks.','Luôn dùng truy vấn có tham số để loại bỏ hoàn toàn nguy cơ SQL injection.'],
+    ['token expiration','/ˈtoʊkən ˌekspəˈreɪʃən/','thời hạn hết hiệu lực của mã phiên (JWT)','Short token expiration limits the impact if an access token is leaked.','Thời hạn token ngắn giúp hạn chế thiệt hại nếu mã truy cập bị lộ.'],
+    ['least privilege','/liːst ˈprɪvəlɪdʒ/','nguyên tắc cấp quyền tối thiểu cần thiết','Follow the principle of least privilege when configuring CI workflow tokens.','Tuân thủ nguyên tắc quyền tối thiểu khi cấu hình token cho workflow CI.'],
+    ['zero-trust','/ˈzɪəroʊ trʌst/','kiến trúc bảo mật không mặc định tin cậy','Under a zero-trust model, every internal service call must still be verified.','Theo mô hình zero-trust, mọi lời gọi giữa các service nội bộ vẫn phải được xác thực.'],
+    ['audit log','/ˈɔːdɪt lɒɡ/','nhật ký kiểm toán truy cập & thay đổi','Every admin permission change is recorded in an immutable audit log.','Mọi thay đổi quyền quản trị đều được ghi vào nhật ký kiểm toán bất biến.'],
+    ['sanitization','/ˌsænɪtaɪˈzeɪʃən/','làm sạch dữ liệu đầu vào trước khi xử lý','Strict input sanitization protects both the database and downstream clients.','Làm sạch đầu vào nghiêm ngặt giúp bảo vệ cả cơ sở dữ liệu lẫn máy khách phía sau.']
+   ]
+  },
+  {
+   title:'IT · AI, Dữ liệu & Hệ thống phân tán',
+   desc:'Mô hình ngôn ngữ, pipeline dữ liệu và hiệu năng quy mô lớn',
+   words:[
+    ['inference','/ˈɪnfərəns/','suy luận / chạy dự đoán của mô hình AI','Quantizing the model reduced inference latency by nearly forty percent.','Lượng tử hóa mô hình đã giảm độ trễ suy luận xuống gần 40%.'],
+    ['fine-tuning','/faɪn ˈtjuːnɪŋ/','tinh chỉnh mô hình AI trên dữ liệu riêng','Fine-tuning on domain examples improved accuracy on Vietnamese technical terms.','Tinh chỉnh trên dữ liệu chuyên ngành đã cải thiện độ chính xác với thuật ngữ kỹ thuật tiếng Việt.'],
+    ['embedding','/ɪmˈbedɪŋ/','vector biểu diễn ngữ nghĩa của văn bản','We store document embeddings in a vector index for semantic search.','Chúng tôi lưu vector biểu diễn tài liệu trong chỉ mục vector để tìm kiếm theo ngữ nghĩa.'],
+    ['hallucination','/həˌluːsɪˈneɪʃən/','ảo giác (AI tự bịa thông tin sai sự thật)','Grounding answers in retrieved documents sharply reduces AI hallucinations.','Bám sát tài liệu truy xuất được giúp giảm mạnh tình trạng ảo giác của AI.'],
+    ['prompt engineering','/prɒmpt ˌendʒɪˈnɪərɪŋ/','kỹ thuật thiết kế câu lệnh cho AI','Clear examples in prompt engineering produce much more consistent JSON output.','Đưa ví dụ rõ ràng trong thiết kế prompt giúp đầu ra JSON ổn định hơn nhiều.'],
+    ['data pipeline','/ˈdeɪtə ˈpaɪplaɪn/','luồng thu thập, biến đổi và nạp dữ liệu','The nightly data pipeline aggregates learning streaks into summary tables.','Luồng dữ liệu chạy hằng đêm tổng hợp chuỗi ngày học vào các bảng tóm tắt.'],
+    ['bottleneck','/ˈbɒtəlnek/','nút cổ chai làm chậm toàn bộ hệ thống','Profiling showed that synchronous JSON parsing was the main CPU bottleneck.','Đo hiệu năng cho thấy việc phân tích JSON đồng bộ là nút cổ chai CPU chính.'],
+    ['eventual consistency','/ɪˈventʃuəl kənˈsɪstənsi/','tính nhất quán cuối cùng trên hệ thống phân tán','Read replicas use eventual consistency, so updates appear within a second.','Các bản sao chỉ đọc dùng tính nhất quán cuối cùng nên cập nhật hiện sau khoảng một giây.'],
+    ['message queue','/ˈmesɪdʒ kjuː/','hàng đợi thông điệp xử lý bất đồng bộ','Offload email notifications to a message queue so checkout responds instantly.','Đẩy thông báo email sang hàng đợi thông điệp để bước thanh toán phản hồi tức thì.'],
+    ['fault tolerance','/fɔːlt ˈtɒlərəns/','khả năng chịu lỗi khi một nút gặp sự cố','Multi-region replication improves fault tolerance during cloud outages.','Nhân bản đa vùng giúp tăng khả năng chịu lỗi khi một cụm đám mây gặp sự cố.'],
+    ['telemetry','/təˈlemətri/','dữ liệu đo lường gửi tự động từ hệ thống','Client telemetry revealed that 65% of learners study on mobile devices.','Dữ liệu đo lường cho thấy 65% người học sử dụng trên thiết bị di động.'],
+    ['benchmark','/ˈbentʃmɑːrk/','chuẩn đo lường / bài test so sánh hiệu năng','Run the benchmark before and after optimization to prove the speedup.','Hãy chạy bài đo hiệu năng trước và sau khi tối ưu để chứng minh mức cải thiện tốc độ.']
+   ]
+  }
+ ]
+
+ let _itHydrated=false
+ function hydrateItVocab(){
+  if(_itHydrated||typeof deck==='undefined'||typeof flashTopics==='undefined')return 0
+  _itHydrated=true
+  let added=0
+  for(const grp of _itVocabTopics){
+   const topic={course:1,title:grp.title,en:grp.title,vi:grp.desc,tip:grp.desc,words:[],i:flashTopics.length,t:flashTopics.length,_domain:'it'}
+   for(const [en,ipa,vi,example,translation] of grp.words){
+    const w={key:deck.length,t:topic.t,topic,en,ipa,vi,example,translation,_domain:'it'}
+    deck.push(w);topic.words.push(w);added++
+   }
+   flashTopics.push(topic)
+  }
+  if(typeof wordIndex!=='undefined')wordIndex=null
+  return added
+ }
+
+ function itVocab(tab=0){
+  stopAll()
+  hydrateItVocab()
+  const topics=flashTopics.filter(t=>t._domain==='it')
+  tab=Math.max(0,Math.min(topics.length-1,Math.floor(+tab)||0))
+  const cur=topics[tab]
+  const total=topics.reduce((s,t)=>s+t.words.length,0)
+  const tabsHtml=topics.map((t,i)=>`<button type="button" class="${i===tab?'active':''}" onclick="lingoFeatures.itVocab(${i})">${esc(t.title.replace(/^IT · /,''))}</button>`).join('')
+  const renderCard=w=>`
+   <section class="panel itCard" style="margin:10px 0;padding:14px 16px">
+    <div class="row" style="margin:0 0 6px">
+     <span><b lang="en" style="font-size:1.08rem">${esc(w.en)}</b> <small style="display:inline;margin-left:6px;color:var(--accent)">${esc(w.ipa||'')}</small></span>
+     ${typeof starButton==='function'?starButton(w.key):''}
+    </div>
+    <p style="margin:4px 0 6px"><b>${esc(w.vi)}</b></p>
+    <p lang="en" style="margin:4px 0 2px"><em>${esc(w.example)}</em></p>
+    <small style="opacity:.9">→ ${esc(w.translation)}</small>
+    <div class="filters" style="margin:8px 0 0">
+     <button type="button" onclick="speak('${esc(w.en)}')">🔊 Nghe từ</button>
+     <button type="button" onclick="speak('${esc(w.example)}')">▶ Nghe ví dụ</button>
+     <button type="button" onclick="lingoFeatures.saveToFsrs('${esc(w.en)}',this)">+ FSRS</button>
+    </div>
+   </section>
+  `
+  panelPage('/tu-vung-it','Từ vựng chuyên ngành IT ('+total+' từ)',`
+   <p class="small" style="margin:-4px 0 10px">Bộ ${total} thuật ngữ và cụm từ tiếng Anh công nghệ thông tin thực chiến (Lập trình, Backend/API, Frontend, DevOps, Git/Agile, QA, Bảo mật, AI/Data) — tích hợp sẵn vào hệ thống ôn thẻ FSRS.</p>
+   <input type="search" id="itSearch" placeholder="Tìm nhanh thuật ngữ IT (vd: refactor, latency, deadlock, XSS, webhook)…" aria-label="Tìm từ vựng IT" oninput="lingoFeatures._itFilter(this.value)">
+   <div class="filters" style="margin:12px 0">${tabsHtml}</div>
+   <div id="itBody">
+    <div class="row" style="margin:6px 0 10px">
+     <div><h3 style="margin:0">${esc(cur.title)}</h3><small>${esc(cur.vi)} · ${cur.words.length} từ</small></div>
+     <button type="button" class="primary" onclick="beginCards(${cur.t})">Ôn bộ này bằng FSRS ${arrow}</button>
+    </div>
+    ${cur.words.map(renderCard).join('')}
+   </div>
+  `)
+  state.itTab=tab
+ }
+
+ function _itFilter(q){
+  const box=el('itBody')
+  if(!box)return
+  const needle=String(q||'').trim().toLowerCase()
+  if(!needle){itVocab(state.itTab||0);return}
+  const topics=flashTopics.filter(t=>t._domain==='it')
+  const hits=[]
+  for(const t of topics){
+   for(const w of t.words){
+    if([w.en,w.vi,w.example,w.translation,t.title].some(s=>String(s||'').toLowerCase().includes(needle)))hits.push(w)
+   }
+  }
+  if(!hits.length){
+   box.innerHTML='<p>Không tìm thấy thuật ngữ IT khớp với “'+esc(q)+'”.</p>'
+   return
+  }
+  box.innerHTML=`<small>Tìm thấy ${hits.length} thuật ngữ phù hợp</small>`+hits.map(w=>`
+   <section class="panel itCard" style="margin:10px 0;padding:14px 16px">
+    <small style="color:var(--accent)">${esc(w.topic.title)}</small>
+    <div class="row" style="margin:2px 0 6px">
+     <span><b lang="en" style="font-size:1.08rem">${esc(w.en)}</b> <small style="display:inline;margin-left:6px;color:var(--accent)">${esc(w.ipa||'')}</small></span>
+     ${typeof starButton==='function'?starButton(w.key):''}
+    </div>
+    <p style="margin:4px 0 6px"><b>${esc(w.vi)}</b></p>
+    <p lang="en" style="margin:4px 0 2px"><em>${esc(w.example)}</em></p>
+    <small style="opacity:.9">→ ${esc(w.translation)}</small>
+    <div class="filters" style="margin:8px 0 0">
+     <button type="button" onclick="speak('${esc(w.en)}')">🔊 Nghe từ</button>
+     <button type="button" onclick="speak('${esc(w.example)}')">▶ Nghe ví dụ</button>
+     <button type="button" onclick="lingoFeatures.saveToFsrs('${esc(w.en)}',this)">+ FSRS</button>
+    </div>
+   </section>
+  `).join('')
+ }
+
+ if(typeof setTimeout==='function')setTimeout(()=>{hydrateItVocab();hydrateCustomWords()},0)
 
  return {
   dailySession,_playSessionAudio,_answerSession,_nextSession,
@@ -2506,6 +2747,7 @@ const lingoFeatures=(()=>{
   saveCurrentRecording,speakingJournal,_sjDelete,_sjDownload,
   vocabExchange,hydrateCustomWords,parseVocabText,_veExport,_veImportText,_veImportFile,_veClearCustom,
   grammarSheet,_gsFilter,
+  hydrateItVocab,itVocab,_itFilter,
   stopAll
  }
 })()
