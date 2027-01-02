@@ -36,6 +36,7 @@ function learnHome(){
   ]],
   ['Ôn tập cốt lõi',[
    ['Bảng ôn tủ Ngữ pháp nhanh','12 thì, Câu điều kiện, Bị động, MĐQH, Đảo ngữ & bẫy TOEIC/IELTS/THPT','lingoFeatures.grammarSheet()'],
+   ['Từ vựng chuyên ngành IT','96 thuật ngữ thực chiến (Lập trình, API, Frontend, DevOps, Git, QA, Bảo mật, AI)','lingoFeatures.itVocab()'],
    ['Thiết lập lộ trình (3 bước)','Chọn mục tiêu (Mất gốc / TOEIC / IELTS / THPT) & nhịp học hằng ngày','lingoFeatures.onboarding()'],
    ['Kiểm tra đầu vào','15 câu ngữ pháp · Gợi ý bài cần học','placement()'],
    ['Thẻ ghi nhớ',`${deck.length.toLocaleString("vi-VN")} thẻ · ${flashTopics.length} chủ đề · Ôn theo lịch`,'flashHome()'],
@@ -56,7 +57,8 @@ function learnHome(){
  panelPage('','Góc tự học',switcher+'<p class="small" style="margin:-6px 0 12px">Luyện tập theo phiên thông minh, phát âm, phản xạ, nghe rảnh tay và ôn tập cốt lõi.</p>'+daily()+html)
 }
 function starButton(k){
- return `<button class="link" aria-pressed="${!!learning.stars[k]}" onclick="toggleStar(${k},this)">${learning.stars[k]?'★ Đã lưu':'☆ Lưu từ'}</button>`
+ const arg=typeof k==='number'?k:`'${String(k).replace(/'/g,"\\'")}'`
+ return `<button class="link" aria-pressed="${!!learning.stars[k]}" onclick="toggleStar(${arg},this)">${learning.stars[k]?'★ Đã lưu':'☆ Lưu từ'}</button>`
 }
 function toggleStar(k,node){
  if(learning.stars[k])delete learning.stars[k];else learning.stars[k]=true
@@ -64,6 +66,7 @@ function toggleStar(k,node){
 }
 let flashCourse=0
 function flashHome(c=0){
+ if(typeof lingoFeatures!=='undefined'&&lingoFeatures.hydrateItVocab)lingoFeatures.hydrateItVocab()
  if(typeof lingoFeatures!=='undefined'&&lingoFeatures.hydrateCustomWords)lingoFeatures.hydrateCustomWords()
  if(!cardQueue.length)restoreCards()
  flashCourse=c
