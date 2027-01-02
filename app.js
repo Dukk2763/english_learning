@@ -57,7 +57,7 @@ if(p===6)return examHome()
 if(p===4)return vocabulary()
 let total=Object.keys(scores).length,next=groups.flat().find(i=>!done(i))??-1
 if(!p)return render(frontPage(total,next))
-if(p===1)return render(heading('Tất cả khóa học')+zeroBanner()+cards()+heading('Kho từ theo chủ đề',link('Tra từ và nghe','show(4)'))+catalogue())
+if(p===1)return render(heading('Tất cả khóa học')+zeroBanner()+cards()+heading('Kho từ theo chủ đề',link('Tra từ và nghe','show(4)'))+'<div class="catGrid">'+catalogue()+'</div>')
 if(p===2){
 const query=referenceQuery
 render(heading('Thư viện tài liệu')+studyReference()+'<p>Bài luyện trên Lingo được biên soạn riêng, có tham khảo các dạng bài dưới đây. Các liên kết mở tài liệu gốc trong thẻ mới.</p>'+sources.map((s,i)=>{const related=lessons.map((l,j)=>l.src==i&&!l.words?item(j):'').join('')+topics.filter(t=>t.src===i).map(topicRow).join('');return `<section class="panel">${source(i)}${related?'<p>Bài luyện liên quan</p>'+related:''}</section>`}).join(''))

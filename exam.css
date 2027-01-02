@@ -1272,4 +1272,55 @@ html.night .deskDataBtns button:hover{background:#21443e;border-color:var(--acce
  main:has(#examTabs) .testgrid>.panel{padding:16px 18px;gap:8px}
 }
 
+/* Human-crafted visual hierarchy: calmer CTAs, readable grids, compact heatmap & IT tabs */
+.learnGroupTitle{margin:24px 0 10px;font-size:1.05rem;font-weight:650;color:var(--muted);letter-spacing:.01em}
+.learnGrid .item{padding:15px 18px;gap:12px;border-radius:12px;transition:border-color .15s,background .15s}
+.learnGrid .item strong{display:block;font-size:1rem;font-weight:600;color:var(--ink);margin-bottom:2px}
+.learnGrid .item small{font-size:.87rem;line-height:1.42}
+.learnGrid .item:hover{background:var(--raised);border-color:var(--accent)}
 
+/* Soften the wall of 50+ dark-green buttons on Phòng thi thử */
+main:has(#examTabs) .testgrid>.panel{border-radius:12px;transition:border-color .15s,background .15s}
+main:has(#examTabs) .testgrid>.panel .primary{background:var(--sheet);color:var(--accent)!important;border:1px solid var(--edge);padding:9px 14px;border-radius:9px;font-size:.92rem;font-weight:600;margin-top:auto}
+main:has(#examTabs) .testgrid>.panel .primary:hover{background:var(--wash);border-color:var(--accent)}
+html.night main:has(#examTabs) .testgrid>.panel .primary{background:#183037;color:#9addc5!important;border-color:#35545c}
+html.night main:has(#examTabs) .testgrid>.panel .primary:hover{background:#1e423b;border-color:#9addc5}
+main:has(#examTabs) #examGroup .filters button:not(.active){background:var(--sheet);border:1px solid var(--edge);color:var(--ink);font-size:.88rem;padding:6px 11px;min-height:36px}
+main:has(#examTabs) #examGroup .filters button:not(.active):hover{border-color:var(--accent);color:var(--accent)}
+html.night main:has(#examTabs) #examGroup .filters button:not(.active){background:#162b31;border-color:#324f57;color:#e4f1ee}
+
+/* Courses page: 2-column vocabulary catalogue on desktop */
+.catGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0 24px;align-items:start}
+.catGrid>details.panel{margin:0;padding:13px 16px;border-radius:12px}
+@media(max-width:760px){.catGrid{grid-template-columns:1fr}}
+
+/* Progress heatmap: compact GitHub-style sizing instead of oversized tiles */
+.featAnalytics .hmWrap{max-width:460px;gap:3px;margin:12px 0 6px}
+.featAnalytics .hmLegend{max-width:460px}
+.mileChip{border-radius:8px;padding:4px 10px;font-size:.82rem;font-weight:500;opacity:.82}
+.mileOn{background:color-mix(in srgb,var(--accent) 12%,var(--sheet));font-weight:600}
+
+/* IT vocabulary: single-row horizontal tab strip & cleaner cards */
+.itTabs{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:12px 0 8px;scrollbar-width:thin;scrollbar-color:var(--edge) transparent;-webkit-overflow-scrolling:touch}
+.itTabs button{flex:none;white-space:nowrap;padding:7px 13px;min-height:38px;border-radius:99px;font-size:.88rem;background:var(--sheet);border:1px solid var(--edge);color:var(--ink)}
+.itTabs button:hover{border-color:var(--accent);color:var(--accent)}
+.itTabs button.active{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+html.night .itTabs button:not(.active){background:#172e34;border-color:#35545c;color:#e5f2ef}
+.itCard{margin:10px 0;padding:15px 18px;border-radius:12px}
+.itCard .filters{gap:8px;margin:10px 0 0}
+.itCard .filters button{min-height:36px;padding:5px 12px;font-size:.86rem;border-radius:8px;background:var(--sheet);border:1px solid var(--edge);color:var(--ink)}
+.itCard .filters button:hover{border-color:var(--accent);color:var(--accent);background:var(--wash)}
+html.night .itCard .filters button{background:#183037;border-color:#35545c;color:#e6f4f1}
+
+/* Calmer onboarding strip directly beneath hero */
+.obBanner{background:var(--raised);border:1px solid var(--edge);border-radius:14px;padding:14px 18px;margin:12px 0 4px}
+.obBanner b{display:block;font-size:.98rem;margin-bottom:2px}
+.obBanner .filters button{min-height:38px;padding:7px 14px;font-size:.9rem}
+
+/* Mobile top study bar polish */
+@media(max-width:600px){
+ .studyToday:not(.panel){display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:12px 14px}
+ .studyToday:not(.panel)>div{flex:1 0 100%}
+ .studyToday:not(.panel) button.primary{flex:1 1 auto;justify-content:center}
+ .studyToday:not(.panel) button.link{font-size:.88rem;padding:4px 2px}
+}

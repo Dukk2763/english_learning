@@ -144,7 +144,8 @@ const studyHub={
    const d=this.data
    const resume=this.draftHTML()
    const block='<section class="panel studyToday"><h3>Hôm nay · '+Math.floor((d.time?.[dayKey()]||0)/60)+' phút học</h3><div id="pendingPractice">'+resume+'</div><div id="learnTools"></div></section>'
-   if(main.querySelector('.opening'))main.querySelector('.opening').insertAdjacentHTML('afterend',block)
+   const anchor=el('onboardingBanner')||main.querySelector('.opening')
+   if(anchor)anchor.insertAdjacentHTML('afterend',block)
    else main.insertAdjacentHTML('afterbegin',block)
   }
   if(path.split('/').length>2&&!exam){

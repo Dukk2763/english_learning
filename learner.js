@@ -26,17 +26,17 @@ function daily(){
 }
 function learnHome(){
  const groups=[
-  ['Luyện tập thông minh',[
-   ['Phiên học thông minh 15 phút','Tự gom thẻ đến hạn, bài học và luyện nghe theo điểm yếu','lingoFeatures.dailySession()'],
-   ['Word Sprint · Thử thách 60 giây','Phản xạ từ vựng tốc độ cao có điểm combo và kỷ lục cá nhân','lingoFeatures.wordSprint()'],
-   ['Chế độ Nghe rảnh tay','Phát liên tục kiểu podcast, hỗ trợ nút tai nghe Bluetooth','lingoFeatures.handsFree()'],
-   ['Phòng nghe Audio & Phụ đề cá nhân','Tải file .mp3/.wav + .srt/.vtt riêng để lặp A–B và chép chính tả','lingoFeatures.customAudioLab()'],
-   ['Chấm phát âm từng từ','Tô màu từng từ đúng/sai bằng micro trình duyệt, không cần AI','lingoFeatures.pronounce()'],
-   ['Hội thoại phản xạ (Offline)','12 tình huống giao tiếp đời sống & công sở có đếm giờ phản xạ','lingoFeatures.roleplay()']
+  ['Luyện hằng ngày',[
+   ['Phiên học 15 phút','Gom thẻ đến hạn, bài học và luyện nghe theo điểm cần cải thiện','lingoFeatures.dailySession()'],
+   ['Word Sprint · 60 giây','Phản xạ từ vựng nhanh có điểm combo và kỷ lục cá nhân','lingoFeatures.wordSprint()'],
+   ['Nghe rảnh tay','Phát liên tục kiểu podcast, hỗ trợ nút tai nghe Bluetooth','lingoFeatures.handsFree()'],
+   ['Phòng nghe Audio & Phụ đề','Tải file .mp3/.wav + .srt/.vtt riêng để lặp A–B và chép chính tả','lingoFeatures.customAudioLab()'],
+   ['Luyện phát âm từng từ','Đánh dấu từng từ đúng/sai bằng micro trình duyệt, dùng ngoại tuyến','lingoFeatures.pronounce()'],
+   ['Hội thoại phản xạ','12 tình huống giao tiếp đời sống & công sở có đếm giờ trả lời','lingoFeatures.roleplay()']
   ]],
-  ['Ôn tập cốt lõi',[
-   ['Bảng ôn tủ Ngữ pháp nhanh','12 thì, Câu điều kiện, Bị động, MĐQH, Đảo ngữ & bẫy TOEIC/IELTS/THPT','lingoFeatures.grammarSheet()'],
-   ['Từ vựng chuyên ngành IT','216 thuật ngữ thực chiến · 12 mảng (Code, API, Web, DevOps, Git, QA, Security, AI, Network, Mobile, System Design, Product)','lingoFeatures.itVocab()'],
+  ['Tài liệu & Ôn tập',[
+   ['Bảng ôn tủ Ngữ pháp','12 thì, Câu điều kiện, Bị động, MĐQH, Đảo ngữ & bẫy TOEIC/IELTS/THPT','lingoFeatures.grammarSheet()'],
+   ['Từ vựng chuyên ngành IT','216 thuật ngữ theo 12 mảng (Code, API, Web, DevOps, AI, System Design…)','lingoFeatures.itVocab()'],
    ['Thiết lập lộ trình (3 bước)','Chọn mục tiêu (Mất gốc / TOEIC / IELTS / THPT) & nhịp học hằng ngày','lingoFeatures.onboarding()'],
    ['Kiểm tra đầu vào','15 câu ngữ pháp · Gợi ý bài cần học','placement()'],
    ['Thẻ ghi nhớ',`${deck.length.toLocaleString("vi-VN")} thẻ · ${flashTopics.length} chủ đề · Ôn theo lịch`,'flashHome()'],
@@ -45,7 +45,7 @@ function learnHome(){
    ['Shadowing','So sánh bản thu và câu mẫu',"lab('shadow')"]
   ]],
   ['Mở rộng & Đồng bộ',[
-   ['Đồng bộ nhanh QR / Mã ngắn','Chuyển tiến độ giữa máy tính và điện thoại trong 5 giây','lingoFeatures.quickSync()'],
+   ['Đồng bộ QR / Mã ngắn','Chuyển tiến độ giữa máy tính và điện thoại trong vài giây','lingoFeatures.quickSync()'],
    ['Kiểm tra tổng hợp','Cuối chương và cuối khóa',"lab('tests')"],
    ['Chấm bài AI','Phát âm · IELTS Writing và Speaking','studio()'],
    ['Hội thoại với AI','Luyện nói hoặc viết theo tình huống',"lab('chat')"],
@@ -53,8 +53,8 @@ function learnHome(){
   ]]
  ]
  const switcher=typeof lingoFeatures!=='undefined'?lingoFeatures.hubSwitcherHTML('learn'):''
- const html=groups.map(([title,rows])=>`<h3 style="margin:20px 0 8px">${title}</h3><div class="learnGrid">`+rows.map(([n,h,f],i)=>`<button class="item" onclick="${f}"><b>${String(i+1).padStart(2,'0')}</b><span>${n}<small>${h}</small></span>${arrow}</button>`).join('')+'</div>').join('')
- panelPage('','Góc tự học',switcher+'<p class="small" style="margin:-6px 0 12px">Luyện tập theo phiên thông minh, phát âm, phản xạ, nghe rảnh tay và ôn tập cốt lõi.</p>'+daily()+html)
+ const html=groups.map(([title,rows])=>`<h3 class="learnGroupTitle">${title}</h3><div class="learnGrid">`+rows.map(([n,h,f])=>`<button class="item" onclick="${f}"><span><strong>${n}</strong><small>${h}</small></span>${arrow}</button>`).join('')+'</div>').join('')
+ panelPage('','Góc tự học',switcher+'<p class="small" style="margin:-6px 0 12px">Chọn một công cụ bên dưới để luyện nhanh mỗi ngày, ôn thẻ hoặc đồng bộ tiến độ.</p>'+daily()+html)
 }
 function starButton(k){
  const arg=typeof k==='number'?k:`'${String(k).replace(/'/g,"\\'")}'`
