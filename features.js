@@ -659,10 +659,10 @@ const lingoFeatures=(()=>{
      </div>
      ${track(Math.min(4,4*weekDone/weeklyGoal))}
      <div class="milestoneRow" aria-label="Huy hiệu chuỗi ngày">
-      ${milestones.map(m=>`<span class="mileChip ${bestStreak>=m?'mileOn':''}">${bestStreak>=m?'🏅':'🔒'} ${m} ngày</span>`).join('')}
+      ${milestones.map(m=>`<span class="mileChip ${bestStreak>=m?'mileOn':''}">${bestStreak>=m?'✓ ':''}${m} ngày</span>`).join('')}
      </div>
      <div class="filters" style="margin:10px 0 0">
-      ${canFreeze?`<button type="button" class="primary" onclick="lingoFeatures.useStreakFreeze()">🛡️ Dùng Bảo vệ chuỗi cho hôm qua</button>`:`<small>🛡️ Bảo vệ chuỗi: ${freezeUsedThisWeek?'Đã dùng trong tuần này ('+esc(frozenDay)+')':'Sẵn sàng (1 lần/tuần nếu lỡ nghỉ 1 ngày)'}</small>`}
+      ${canFreeze?`<button type="button" class="primary" onclick="lingoFeatures.useStreakFreeze()">Dùng bảo vệ chuỗi cho hôm qua</button>`:`<small>Bảo vệ chuỗi: ${freezeUsedThisWeek?'Đã dùng trong tuần này ('+esc(frozenDay)+')':'Sẵn sàng (1 lần/tuần nếu lỡ nghỉ 1 ngày)'}</small>`}
      </div>
     </div>
 
@@ -1409,7 +1409,7 @@ const lingoFeatures=(()=>{
    const t=obTracks.find(x=>x.id===p.track)||obTracks[0]
    return `<section class="panel obBanner" id="onboardingBanner"><div><span class="featBadge">Lộ trình của bạn · ${esc(t.label)}</span><p style="margin:6px 0 0"><small>Mục tiêu ${Number(p.minutes||15)} phút/ngày · ${Number(learning.weeklyGoal||5)} ngày/tuần</small></p></div><div class="filters" style="margin:0"><button type="button" class="primary" onclick="${t.go}">Học theo lộ trình ${arrow}</button><button type="button" onclick="lingoFeatures.onboarding()">Đổi mục tiêu</button></div></section>`
   }
-  return `<section class="panel obBanner" id="onboardingBanner"><div><b>Mới dùng Lingo? Thiết lập lộ trình 3 bước</b><small>Chọn mục tiêu (Mất gốc / Giao tiếp / TOEIC / IELTS / THPT) để web tự gợi ý bài phù hợp mỗi ngày.</small></div><div class="filters" style="margin:0"><button type="button" class="primary" onclick="lingoFeatures.onboarding()">Thiết lập ngay ${arrow}</button><button type="button" onclick="lingoFeatures._obDismiss()">Để sau</button></div></section>`
+  return `<section class="panel obBanner" id="onboardingBanner"><div><b>Chưa biết bắt đầu từ đâu? Chọn lộ trình trong 30 giây</b><small>Chọn mục tiêu (Mất gốc, Giao tiếp, TOEIC, IELTS, THPT) để gợi ý bài học phù hợp mỗi ngày.</small></div><div class="filters" style="margin:0"><button type="button" class="primary" onclick="lingoFeatures.onboarding()">Chọn mục tiêu ${arrow}</button><button type="button" onclick="lingoFeatures._obDismiss()">Để sau</button></div></section>`
  }
 
  function hubSwitcherHTML(active=''){
@@ -2806,25 +2806,25 @@ const lingoFeatures=(()=>{
   const total=topics.reduce((s,t)=>s+t.words.length,0)
   const tabsHtml=topics.map((t,i)=>`<button type="button" class="${i===tab?'active':''}" onclick="lingoFeatures.itVocab(${i})">${esc(t.title.replace(/^IT · /,''))}</button>`).join('')
   const renderCard=w=>`
-   <section class="panel itCard" style="margin:10px 0;padding:14px 16px">
+   <section class="panel itCard">
     <div class="row" style="margin:0 0 6px">
      <span><b lang="en" style="font-size:1.08rem">${esc(w.en)}</b> <small style="display:inline;margin-left:6px;color:var(--accent)">${esc(w.ipa||'')}</small></span>
      ${typeof starButton==='function'?starButton(w.key):''}
     </div>
     <p style="margin:4px 0 6px"><b>${esc(w.vi)}</b></p>
     <p lang="en" style="margin:4px 0 2px"><em>${esc(w.example)}</em></p>
-    <small style="opacity:.9">→ ${esc(w.translation)}</small>
-    <div class="filters" style="margin:8px 0 0">
-     <button type="button" onclick="speak('${esc(w.en)}')">🔊 Nghe từ</button>
-     <button type="button" onclick="speak('${esc(w.example)}')">▶ Nghe ví dụ</button>
+    <small style="opacity:.9">${esc(w.translation)}</small>
+    <div class="filters">
+     <button type="button" onclick="speak('${esc(w.en)}')">Nghe từ</button>
+     <button type="button" onclick="speak('${esc(w.example)}')">Nghe ví dụ</button>
      <button type="button" onclick="lingoFeatures.saveToFsrs('${esc(w.en)}',this)">+ FSRS</button>
     </div>
    </section>
   `
   panelPage('/tu-vung-it','Từ vựng chuyên ngành IT ('+total+' từ)',`
-   <p class="small" style="margin:-4px 0 10px">Bộ ${total} thuật ngữ và cụm từ tiếng Anh công nghệ thông tin thực chiến (Lập trình, Backend/API, Frontend, DevOps, Git/Agile, QA, Bảo mật, AI/Data) — tích hợp sẵn vào hệ thống ôn thẻ FSRS.</p>
+   <p class="small" style="margin:-4px 0 10px">${total} thuật ngữ tiếng Anh công nghệ thông tin thường gặp khi đọc tài liệu, viết code và trao đổi kỹ thuật — tích hợp sẵn vào ôn thẻ FSRS.</p>
    <input type="search" id="itSearch" placeholder="Tìm nhanh thuật ngữ IT (vd: refactor, latency, deadlock, XSS, webhook)…" aria-label="Tìm từ vựng IT" oninput="lingoFeatures._itFilter(this.value)">
-   <div class="filters" style="margin:12px 0">${tabsHtml}</div>
+   <div class="itTabs" role="tablist" aria-label="12 mảng từ vựng IT">${tabsHtml}</div>
    <div id="itBody">
     <div class="row" style="margin:6px 0 10px">
      <div><h3 style="margin:0">${esc(cur.title)}</h3><small>${esc(cur.vi)} · ${cur.words.length} từ</small></div>
@@ -2853,7 +2853,7 @@ const lingoFeatures=(()=>{
    return
   }
   box.innerHTML=`<small>Tìm thấy ${hits.length} thuật ngữ phù hợp</small>`+hits.map(w=>`
-   <section class="panel itCard" style="margin:10px 0;padding:14px 16px">
+   <section class="panel itCard">
     <small style="color:var(--accent)">${esc(w.topic.title)}</small>
     <div class="row" style="margin:2px 0 6px">
      <span><b lang="en" style="font-size:1.08rem">${esc(w.en)}</b> <small style="display:inline;margin-left:6px;color:var(--accent)">${esc(w.ipa||'')}</small></span>
@@ -2861,10 +2861,10 @@ const lingoFeatures=(()=>{
     </div>
     <p style="margin:4px 0 6px"><b>${esc(w.vi)}</b></p>
     <p lang="en" style="margin:4px 0 2px"><em>${esc(w.example)}</em></p>
-    <small style="opacity:.9">→ ${esc(w.translation)}</small>
-    <div class="filters" style="margin:8px 0 0">
-     <button type="button" onclick="speak('${esc(w.en)}')">🔊 Nghe từ</button>
-     <button type="button" onclick="speak('${esc(w.example)}')">▶ Nghe ví dụ</button>
+    <small style="opacity:.9">${esc(w.translation)}</small>
+    <div class="filters">
+     <button type="button" onclick="speak('${esc(w.en)}')">Nghe từ</button>
+     <button type="button" onclick="speak('${esc(w.example)}')">Nghe ví dụ</button>
      <button type="button" onclick="lingoFeatures.saveToFsrs('${esc(w.en)}',this)">+ FSRS</button>
     </div>
    </section>
