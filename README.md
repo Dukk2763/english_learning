@@ -1,5 +1,7 @@
 # Lingo
 
+> **Người dùng mới?** Xem tài liệu hướng dẫn sử dụng chi tiết từng chức năng tại [**HUONG_DAN_SU_DUNG.md**](HUONG_DAN_SU_DUNG.md).
+
 Ứng dụng học tiếng Anh có giao diện tiếng Việt. Cài Node.js 24, mở terminal trong thư mục dự án và chạy `node server.cjs`. Mở [Lingo](http://localhost:4388) trong Chrome hoặc Edge.
 
 ## [Bảng học tập](http://localhost:4388/hoc)
